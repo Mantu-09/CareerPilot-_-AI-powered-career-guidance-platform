@@ -1,0 +1,946 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+
+// Types
+interface PropertyDetails {
+  id: string;
+  property_name: string;
+  slug: string;
+  property_type: string;
+  gender_preference: string;
+  description: string;
+  highlights: string[];
+  address_line1: string;
+  address_line2?: string;
+  landmark?: string;
+  locality: string;
+  city: string;
+  state: string;
+  pincode: string;
+  latitude?: number;
+  longitude?: number;
+  nearby_colleges?: { name: string; distance_km: number }[];
+  nearby_metro?: string;
+  metro_distance_km?: number;
+  nearby_railway?: string;
+  railway_distance_km?: number;
+  min_rent: number;
+  max_rent: number;
+  security_deposit: number;
+  security_deposit_months: number;
+  maintenance_charges: number;
+  electricity_charges: string;
+  water_charges?: string;
+  total_rooms: number;
+  available_rooms: number;
+  total_beds: number;
+  available_beds: number;
+  total_floors: number;
+  gate_closing_time?: string;
+  visitor_allowed: boolean;
+  visitor_timing?: string;
+  opposite_gender_allowed?: boolean;
+  food_available: boolean;
+  food_type?: string;
+  meals_provided?: { breakfast: boolean; lunch: boolean; dinner: boolean };
+  food_charges?: number;
+  status: string;
+  is_featured: boolean;
+  is_verified: boolean;
+  rating: number;
+  total_reviews: number;
+  views_count: number;
+  inquiries_count: number;
+  images: { id: string; image_url: string; image_type: string; is_primary: boolean }[];
+  rooms: {
+    id: string;
+    room_name: string;
+    room_type: string;
+    total_beds: number;
+    available_beds: number;
+    rent_per_bed: number;
+    is_attached_bathroom: boolean;
+    is_ac: boolean;
+    is_furnished: boolean;
+    floor_number: number;
+  }[];
+  amenities: { name: string; display_name: string; icon: string; category: string }[];
+  owner: {
+    id: string;
+    owner_name: string;
+    owner_type: string;
+    rating: number;
+    total_reviews: number;
+    response_rate?: number;
+    is_verified: boolean;
+    bio?: string;
+  };
+}
+
+// Icons
+const MapPinIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+);
+
+const HeartIcon = ({ filled }: { filled?: boolean }) => (
+  <svg className="w-6 h-6" fill={filled ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+  </svg>
+);
+
+const ShareIcon = () => (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+  </svg>
+);
+
+const StarIcon = () => (
+  <svg className="w-5 h-5 fill-current" viewBox="0 0 20 20">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+  </svg>
+);
+
+const VerifiedIcon = () => (
+  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+  </svg>
+);
+
+const PhoneIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+  </svg>
+);
+
+const WhatsAppIcon = () => (
+  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+);
+
+const ChevronLeftIcon = () => (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+  </svg>
+);
+
+const ChevronRightIcon = () => (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+  </svg>
+);
+
+// Amenity Icon Map
+const amenityIcons: { [key: string]: string } = {
+  wifi: '📶',
+  ac: '❄️',
+  power_backup: '🔌',
+  geyser: '🚿',
+  washing_machine: '🧺',
+  water_supply: '💧',
+  attached_bathroom: '🚽',
+  furnished: '🛋️',
+  wardrobe: '🗄️',
+  study_table: '📚',
+  cctv: '📹',
+  security_guard: '👮',
+  mess_facility: '🍽️',
+  kitchen_access: '👨‍🍳',
+  study_room: '📖',
+  parking: '🅿️',
+  two_wheeler_parking: '🏍️',
+  housekeeping: '🧹',
+};
+
+// Image Gallery Component
+const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images }) => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [showLightbox, setShowLightbox] = useState(false);
+
+  const nextImage = () => setCurrentIndex((prev) => (prev + 1) % images.length);
+  const prevImage = () => setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+
+  if (!images || images.length === 0) {
+    return (
+      <div className="aspect-video bg-gray-200 rounded-xl flex items-center justify-center">
+        <span className="text-gray-400 text-4xl">🏠</span>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="grid grid-cols-4 gap-3 h-[400px]">
+        <div className="col-span-2 row-span-2 relative rounded-xl overflow-hidden cursor-pointer" onClick={() => setShowLightbox(true)}>
+          <img src={images[0]?.image_url} alt="Main" className="w-full h-full object-cover" />
+        </div>
+        {images.slice(1, 5).map((img, idx) => (
+          <div key={img.id} className="relative rounded-xl overflow-hidden cursor-pointer" onClick={() => { setCurrentIndex(idx + 1); setShowLightbox(true); }}>
+            <img src={img.image_url} alt={`Property view ${idx + 2}`} className="w-full h-full object-cover" />
+            {idx === 3 && images.length > 5 && (
+              <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white font-semibold">
+                +{images.length - 5} more
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {showLightbox && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center"
+            onClick={() => setShowLightbox(false)}
+          >
+            <button aria-label="Close gallery" className="absolute top-4 right-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={() => setShowLightbox(false)}>
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            
+            <button aria-label="Previous image" className="absolute left-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={(e) => { e.stopPropagation(); prevImage(); }}>
+              <ChevronLeftIcon />
+            </button>
+            
+            <motion.img
+              key={currentIndex}
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              src={images[currentIndex]?.image_url}
+              alt=""
+              className="max-h-[80vh] max-w-[80vw] object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+            
+            <button aria-label="Next image" className="absolute right-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={(e) => { e.stopPropagation(); nextImage(); }}>
+              <ChevronRightIcon />
+            </button>
+
+            <div className="absolute bottom-4 text-white">
+              {currentIndex + 1} / {images.length}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+// Inquiry Form Modal
+const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }> = ({ property, onClose }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    message: '',
+    preferredMoveIn: '',
+    roomType: ''
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    setSubmitted(true);
+    setSubmitting(false);
+  };
+
+  if (submitted) {
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className="bg-white rounded-2xl p-8 max-w-md w-full text-center"
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="text-6xl mb-4">✅</div>
+          <h3 className="text-2xl font-bold text-gray-900 mb-2">Inquiry Sent!</h3>
+          <p className="text-gray-600 mb-6">The property owner will contact you shortly.</p>
+          <button onClick={onClose} className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
+            Close
+          </button>
+        </motion.div>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        className="bg-white rounded-2xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-xl font-bold text-gray-900">Send Inquiry</h3>
+          <button onClick={onClose} aria-label="Close inquiry form" className="p-2 hover:bg-gray-100 rounded-lg">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <p className="text-gray-600 mb-4">{property.property_name}</p>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+            <input
+              type="text"
+              required
+              value={formData.name}
+              onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              placeholder="Your name"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+            <input
+              type="tel"
+              required
+              value={formData.phone}
+              onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              placeholder="10-digit mobile number"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+            <input
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              placeholder="your@email.com"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="roomType" className="block text-sm font-medium text-gray-700 mb-1">Preferred Room Type</label>
+            <select
+              id="roomType"
+              aria-label="Preferred Room Type"
+              value={formData.roomType}
+              onChange={(e) => setFormData(prev => ({ ...prev, roomType: e.target.value }))}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="">Select room type</option>
+              <option value="single">Single Occupancy</option>
+              <option value="double">Double Sharing</option>
+              <option value="triple">Triple Sharing</option>
+              <option value="any">Any</option>
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="moveInDate" className="block text-sm font-medium text-gray-700 mb-1">Preferred Move-in Date</label>
+            <input
+              id="moveInDate"
+              type="date"
+              aria-label="Preferred Move-in Date"
+              value={formData.preferredMoveIn}
+              onChange={(e) => setFormData(prev => ({ ...prev, preferredMoveIn: e.target.value }))}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+            <textarea
+              value={formData.message}
+              onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
+              rows={3}
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 resize-none"
+              placeholder="Any specific requirements or questions?"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          >
+            {submitting ? (
+              <>
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                Sending...
+              </>
+            ) : (
+              'Send Inquiry'
+            )}
+          </button>
+        </form>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+// Main Component
+const PropertyDetailPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>();
+  const [property, setProperty] = useState<PropertyDetails | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [isWishlisted, setIsWishlisted] = useState(false);
+  const [showInquiryModal, setShowInquiryModal] = useState(false);
+  const [activeTab, setActiveTab] = useState<'overview' | 'rooms' | 'amenities' | 'location' | 'reviews'>('overview');
+
+  useEffect(() => {
+    const fetchProperty = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(`http://localhost:3009/api/v1/accommodation/properties/${id}`);
+        const data = await response.json();
+        if (data.success) {
+          setProperty(data.data.property);
+        }
+      } catch (error) {
+        console.error('Error fetching property:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchProperty();
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 animate-pulse">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <div className="h-[400px] bg-gray-200 rounded-xl mb-8" />
+          <div className="grid grid-cols-3 gap-8">
+            <div className="col-span-2 space-y-4">
+              <div className="h-8 bg-gray-200 rounded w-3/4" />
+              <div className="h-4 bg-gray-200 rounded w-1/2" />
+              <div className="h-32 bg-gray-200 rounded" />
+            </div>
+            <div className="h-64 bg-gray-200 rounded" />
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!property) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="text-6xl mb-4">😔</div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Property Not Found</h2>
+          <p className="text-gray-600 mb-6">The property you're looking for doesn't exist or has been removed.</p>
+          <Link to="/accommodation" className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
+            Browse Properties
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  const genderBadge = {
+    male: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Boys Only' },
+    female: { bg: 'bg-pink-100', text: 'text-pink-700', label: 'Girls Only' },
+    coed: { bg: 'bg-purple-100', text: 'text-purple-700', label: 'Co-ed' },
+  };
+
+  const propertyTypeLabel: { [key: string]: string } = {
+    pg: 'Paying Guest',
+    hostel: 'Hostel',
+    flat: 'Flat',
+    room: 'Room',
+    apartment: 'Apartment'
+  };
+
+  const roomTypeLabel: { [key: string]: string } = {
+    single: 'Single',
+    sharing_2: 'Double Sharing',
+    sharing_3: 'Triple Sharing',
+    sharing_4: 'Four Sharing',
+    dormitory: 'Dormitory'
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Breadcrumb */}
+      <div className="bg-white border-b">
+        <div className="max-w-7xl mx-auto px-4 py-3">
+          <nav className="flex items-center gap-2 text-sm">
+            <Link to="/" className="text-gray-500 hover:text-indigo-600">Home</Link>
+            <span className="text-gray-400">/</span>
+            <Link to="/accommodation" className="text-gray-500 hover:text-indigo-600">PG & Hostels</Link>
+            <span className="text-gray-400">/</span>
+            <Link to={`/accommodation?city=${property.city}`} className="text-gray-500 hover:text-indigo-600">{property.city}</Link>
+            <span className="text-gray-400">/</span>
+            <span className="text-gray-900">{property.property_name}</span>
+          </nav>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Image Gallery */}
+        <ImageGallery images={property.images} />
+
+        {/* Property Header */}
+        <div className="flex items-start justify-between mt-6 mb-8">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className={`px-3 py-1 text-sm font-medium rounded-full ${genderBadge[property.gender_preference as keyof typeof genderBadge]?.bg} ${genderBadge[property.gender_preference as keyof typeof genderBadge]?.text}`}>
+                {genderBadge[property.gender_preference as keyof typeof genderBadge]?.label}
+              </span>
+              <span className="px-3 py-1 bg-gray-100 text-gray-700 text-sm font-medium rounded-full">
+                {propertyTypeLabel[property.property_type]}
+              </span>
+              {property.is_verified && (
+                <span className="text-green-500 flex items-center gap-1 text-sm font-medium">
+                  <VerifiedIcon /> Verified
+                </span>
+              )}
+              {property.is_featured && (
+                <span className="px-3 py-1 bg-yellow-100 text-yellow-700 text-sm font-medium rounded-full">
+                  ⭐ Featured
+                </span>
+              )}
+            </div>
+
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">{property.property_name}</h1>
+            
+            <p className="text-gray-600 flex items-center gap-2 mb-4">
+              <MapPinIcon />
+              {property.address_line1}, {property.locality}, {property.city}, {property.state} - {property.pincode}
+            </p>
+
+            {property.rating > 0 && (
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1 bg-green-100 px-3 py-1 rounded-lg">
+                  <span className="text-yellow-500"><StarIcon /></span>
+                  <span className="font-bold text-green-700">{property.rating}</span>
+                </div>
+                <span className="text-gray-500">({property.total_reviews} reviews)</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsWishlisted(!isWishlisted)}
+              aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+              className={`p-3 rounded-full border ${isWishlisted ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
+            >
+              <HeartIcon filled={isWishlisted} />
+            </button>
+            <button aria-label="Share property" className="p-3 bg-white rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50">
+              <ShareIcon />
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Main Content */}
+          <div className="lg:col-span-2 space-y-8">
+            {/* Tabs */}
+            <div className="flex gap-4 border-b border-gray-200 overflow-x-auto">
+              {(['overview', 'rooms', 'amenities', 'location', 'reviews'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-4 py-3 font-medium whitespace-nowrap border-b-2 transition-colors ${
+                    activeTab === tab
+                      ? 'text-indigo-600 border-indigo-600'
+                      : 'text-gray-500 border-transparent hover:text-gray-700'
+                  }`}
+                >
+                  {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                </button>
+              ))}
+            </div>
+
+            {/* Tab Content */}
+            <AnimatePresence mode="wait">
+              {activeTab === 'overview' && (
+                <motion.div
+                  key="overview"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="space-y-6"
+                >
+                  {/* Highlights */}
+                  {property.highlights && property.highlights.length > 0 && (
+                    <div className="bg-indigo-50 rounded-xl p-6">
+                      <h3 className="font-semibold text-gray-900 mb-3">Highlights</h3>
+                      <div className="flex flex-wrap gap-3">
+                        {property.highlights.map((highlight, idx) => (
+                          <span key={idx} className="px-4 py-2 bg-white text-indigo-700 rounded-full text-sm font-medium shadow-sm">
+                            ✨ {highlight}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Description */}
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-3">About this Property</h3>
+                    <p className="text-gray-600 leading-relaxed">{property.description}</p>
+                  </div>
+
+                  {/* Quick Info */}
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div className="bg-white p-4 rounded-xl border border-gray-200">
+                      <p className="text-gray-500 text-sm">Available Beds</p>
+                      <p className="text-2xl font-bold text-gray-900">{property.available_beds}</p>
+                      <p className="text-gray-400 text-sm">of {property.total_beds} total</p>
+                    </div>
+                    <div className="bg-white p-4 rounded-xl border border-gray-200">
+                      <p className="text-gray-500 text-sm">Available Rooms</p>
+                      <p className="text-2xl font-bold text-gray-900">{property.available_rooms}</p>
+                      <p className="text-gray-400 text-sm">of {property.total_rooms} total</p>
+                    </div>
+                    <div className="bg-white p-4 rounded-xl border border-gray-200">
+                      <p className="text-gray-500 text-sm">Total Floors</p>
+                      <p className="text-2xl font-bold text-gray-900">{property.total_floors}</p>
+                    </div>
+                    <div className="bg-white p-4 rounded-xl border border-gray-200">
+                      <p className="text-gray-500 text-sm">Security Deposit</p>
+                      <p className="text-2xl font-bold text-gray-900">₹{property.security_deposit?.toLocaleString()}</p>
+                      <p className="text-gray-400 text-sm">{property.security_deposit_months} month(s)</p>
+                    </div>
+                  </div>
+
+                  {/* Rules */}
+                  <div className="bg-white rounded-xl border border-gray-200 p-6">
+                    <h3 className="font-semibold text-gray-900 mb-4">House Rules</h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {property.gate_closing_time && (
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">🚪</span>
+                          <div>
+                            <p className="font-medium">Gate Closing Time</p>
+                            <p className="text-gray-500 text-sm">{property.gate_closing_time}</p>
+                          </div>
+                        </div>
+                      )}
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{property.visitor_allowed ? '✅' : '❌'}</span>
+                        <div>
+                          <p className="font-medium">Visitors</p>
+                          <p className="text-gray-500 text-sm">{property.visitor_allowed ? property.visitor_timing || 'Allowed' : 'Not Allowed'}</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="text-2xl">{property.opposite_gender_allowed ? '✅' : '❌'}</span>
+                        <div>
+                          <p className="font-medium">Opposite Gender</p>
+                          <p className="text-gray-500 text-sm">{property.opposite_gender_allowed ? 'Allowed in common areas' : 'Not Allowed'}</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Food */}
+                  {property.food_available && (
+                    <div className="bg-orange-50 rounded-xl p-6">
+                      <h3 className="font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <span className="text-2xl">🍽️</span> Food Details
+                      </h3>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                          <p className="text-gray-500 text-sm">Food Type</p>
+                          <p className="font-medium capitalize">{property.food_type === 'both' ? 'Veg & Non-Veg' : property.food_type}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-500 text-sm">Monthly Charges</p>
+                          <p className="font-medium">₹{property.food_charges?.toLocaleString()}</p>
+                        </div>
+                        {property.meals_provided && (
+                          <div className="col-span-2">
+                            <p className="text-gray-500 text-sm">Meals Included</p>
+                            <div className="flex gap-2 mt-1">
+                              {property.meals_provided.breakfast && <span className="px-2 py-1 bg-white rounded text-sm">🌅 Breakfast</span>}
+                              {property.meals_provided.lunch && <span className="px-2 py-1 bg-white rounded text-sm">☀️ Lunch</span>}
+                              {property.meals_provided.dinner && <span className="px-2 py-1 bg-white rounded text-sm">🌙 Dinner</span>}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === 'rooms' && (
+                <motion.div
+                  key="rooms"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="space-y-4"
+                >
+                  <h3 className="font-semibold text-gray-900 mb-4">Available Rooms</h3>
+                  {property.rooms && property.rooms.length > 0 ? (
+                    property.rooms.map((room) => (
+                      <div key={room.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                        <div className="flex items-start justify-between">
+                          <div>
+                            <h4 className="font-semibold text-gray-900">{room.room_name || roomTypeLabel[room.room_type]}</h4>
+                            <p className="text-gray-500 text-sm">Floor {room.floor_number} • {room.total_beds} beds</p>
+                            <div className="flex gap-2 mt-2">
+                              {room.is_attached_bathroom && <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Attached Bath</span>}
+                              {room.is_ac && <span className="px-2 py-1 bg-cyan-100 text-cyan-700 text-xs rounded-full">AC</span>}
+                              {room.is_furnished && <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">Furnished</span>}
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <p className="text-2xl font-bold text-indigo-600">₹{room.rent_per_bed.toLocaleString()}</p>
+                            <p className="text-gray-500 text-sm">/bed/month</p>
+                            <p className={`text-sm mt-1 ${room.available_beds > 0 ? 'text-green-600' : 'text-red-600'}`}>
+                              {room.available_beds > 0 ? `${room.available_beds} bed(s) available` : 'No vacancy'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <p className="text-gray-500 text-center py-8">Room details not available. Please contact owner for more information.</p>
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === 'amenities' && (
+                <motion.div
+                  key="amenities"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                >
+                  <h3 className="font-semibold text-gray-900 mb-4">Amenities & Facilities</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    {property.amenities?.map((amenity) => (
+                      <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-gray-200">
+                        <span className="text-2xl">{amenityIcons[amenity.name] || '✨'}</span>
+                        <span className="text-gray-700">{amenity.display_name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+
+              {activeTab === 'location' && (
+                <motion.div
+                  key="location"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="space-y-6"
+                >
+                  <div>
+                    <h3 className="font-semibold text-gray-900 mb-4">Location</h3>
+                    <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center mb-4">
+                      <p className="text-gray-500">Map will be displayed here</p>
+                    </div>
+                    <p className="text-gray-600">
+                      {property.address_line1}
+                      {property.address_line2 && `, ${property.address_line2}`}
+                      {property.landmark && ` (Near ${property.landmark})`}
+                      <br />
+                      {property.locality}, {property.city}, {property.state} - {property.pincode}
+                    </p>
+                  </div>
+
+                  {/* Nearby */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {property.nearby_metro && (
+                      <div className="bg-white p-4 rounded-xl border border-gray-200">
+                        <p className="text-gray-500 text-sm">Nearest Metro</p>
+                        <p className="font-medium">{property.nearby_metro}</p>
+                        <p className="text-indigo-600">{property.metro_distance_km} km away</p>
+                      </div>
+                    )}
+                    {property.nearby_railway && (
+                      <div className="bg-white p-4 rounded-xl border border-gray-200">
+                        <p className="text-gray-500 text-sm">Nearest Railway Station</p>
+                        <p className="font-medium">{property.nearby_railway}</p>
+                        <p className="text-indigo-600">{property.railway_distance_km} km away</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {property.nearby_colleges && property.nearby_colleges.length > 0 && (
+                    <div>
+                      <h4 className="font-medium text-gray-900 mb-3">Nearby Colleges & Institutes</h4>
+                      <div className="space-y-2">
+                        {property.nearby_colleges.map((college, idx) => (
+                          <div key={idx} className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
+                            <span className="text-gray-700">🎓 {college.name}</span>
+                            <span className="text-indigo-600 font-medium">{college.distance_km} km</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === 'reviews' && (
+                <motion.div
+                  key="reviews"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="text-center py-8"
+                >
+                  <div className="text-6xl mb-4">📝</div>
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No Reviews Yet</h3>
+                  <p className="text-gray-500">Be the first to review this property after staying here!</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Sidebar */}
+          <div className="lg:col-span-1">
+            <div className="sticky top-4 space-y-4">
+              {/* Price Card */}
+              <div className="bg-white rounded-xl border border-gray-200 p-6 shadow-lg">
+                <div className="flex items-baseline gap-2 mb-4">
+                  <span className="text-3xl font-bold text-indigo-600">₹{property.min_rent.toLocaleString()}</span>
+                  {property.max_rent !== property.min_rent && (
+                    <span className="text-lg text-gray-400">- ₹{property.max_rent.toLocaleString()}</span>
+                  )}
+                  <span className="text-gray-500">/month</span>
+                </div>
+
+                <div className="space-y-3 mb-6 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Security Deposit</span>
+                    <span className="font-medium">₹{property.security_deposit?.toLocaleString()}</span>
+                  </div>
+                  {property.maintenance_charges > 0 && (
+                    <div className="flex justify-between">
+                      <span className="text-gray-500">Maintenance</span>
+                      <span className="font-medium">₹{property.maintenance_charges}/month</span>
+                    </div>
+                  )}
+                  <div className="flex justify-between">
+                    <span className="text-gray-500">Electricity</span>
+                    <span className="font-medium capitalize">{property.electricity_charges}</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => setShowInquiryModal(true)}
+                  className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors mb-3"
+                >
+                  Send Inquiry
+                </button>
+
+                <div className="flex gap-3">
+                  <a
+                    href={`tel:+91${property.owner?.id ? '9876543210' : ''}`}
+                    className="flex-1 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
+                  >
+                    <PhoneIcon /> Call
+                  </a>
+                  <a
+                    href={`https://wa.me/91${'9876543210'}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-3 bg-[#25D366] text-white font-semibold rounded-lg hover:bg-[#1fb855] transition-colors flex items-center justify-center gap-2"
+                  >
+                    <WhatsAppIcon /> WhatsApp
+                  </a>
+                </div>
+              </div>
+
+              {/* Owner Card */}
+              {property.owner && (
+                <div className="bg-white rounded-xl border border-gray-200 p-6">
+                  <h3 className="font-semibold text-gray-900 mb-4">Property Owner</h3>
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold text-xl">
+                      {property.owner.owner_name.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-900 flex items-center gap-1">
+                        {property.owner.owner_name}
+                        {property.owner.is_verified && <span className="text-green-500"><VerifiedIcon /></span>}
+                      </p>
+                      <p className="text-gray-500 text-sm capitalize">{property.owner.owner_type}</p>
+                    </div>
+                  </div>
+                  
+                  {property.owner.rating > 0 && (
+                    <div className="flex items-center gap-2 mb-3">
+                      <span className="text-yellow-500"><StarIcon /></span>
+                      <span className="font-medium">{property.owner.rating}</span>
+                      <span className="text-gray-400">({property.owner.total_reviews} reviews)</span>
+                    </div>
+                  )}
+
+                  {property.owner.response_rate && (
+                    <p className="text-gray-500 text-sm">
+                      Response rate: <span className="font-medium text-green-600">{property.owner.response_rate}%</span>
+                    </p>
+                  )}
+
+                  {property.owner.bio && (
+                    <p className="text-gray-600 text-sm mt-3">{property.owner.bio}</p>
+                  )}
+                </div>
+              )}
+
+              {/* Safety Tips */}
+              <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-200">
+                <h4 className="font-semibold text-yellow-800 mb-2">🔒 Safety Tips</h4>
+                <ul className="text-yellow-700 text-sm space-y-1">
+                  <li>• Visit the property before making any payment</li>
+                  <li>• Verify documents and ownership</li>
+                  <li>• Get a proper rent agreement</li>
+                  <li>• Don't share OTP or bank details</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Inquiry Modal */}
+      <AnimatePresence>
+        {showInquiryModal && property && (
+          <InquiryModal property={property} onClose={() => setShowInquiryModal(false)} />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default PropertyDetailPage;

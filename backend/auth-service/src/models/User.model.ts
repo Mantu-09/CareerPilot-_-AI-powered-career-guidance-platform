@@ -1,0 +1,135 @@
+import { DataTypes, Model, Optional } from 'sequelize';
+import bcrypt from 'bcryptjs';
+import { sequelize } from '../config/database';
+import { UserRole, UserStatus } from '../types';
+
+/**
+ * User Attributes Interface
+ */
+interface UserAttributes {
+  id: string;
+  email: string;
+  phone?: string;
+  password: string;
+  role: UserRole;
+  status: UserStatus;
+  emailVerified: boolean;
+  phoneVerified: boolean;
+  lastLoginAt?: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'createdAt' | 'updatedAt'> {}
+
+/**
+ * User Model
+ */
+class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
+  public id!: string;
+  public email!: string;
+  public phone?: string;
+  public password!: string;
+  public role!: UserRole;
+  public status!: UserStatus;
+  public emailVerified!: boolean;
+  public phoneVerified!: boolean;
+  public lastLoginAt?: Date;
+
+  public readonly createdAt!: Date;
+  public readonly updatedAt!: Date;
+
+  /**
+   * Hash password before saving
+   */
+  public async hashPassword(): Promise<void> {
+    if (this.changed('password')) {
+      const salt = await bcrypt.genSalt(10);
+      this.password = await bcrypt.hash(this.password, salt);
+    }
+  }
+
+  /**
+   * Validate password
+   */
+  public async validatePassword(password: string): Promise<boolean> {
+    return bcrypt.compare(password, this.password);
+  }
+
+  /**
+   * Convert to JSON (exclude password)
+   */
+  public toJSON(): Partial<UserAttributes> {
+    const values = { ...this.get() } as any;
+    delete values.password;
+    return values;
+  }
+}
+
+/**
+ * Initialize User Model
+ */
+User.init(
+  {
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+      validate: {
+        isEmail: true,
+      },
+    },
+    phone: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      unique: true,
+    },
+    password: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    role: {
+      type: DataTypes.ENUM(...Object.values(UserRole)),
+      allowNull: false,
+      defaultValue: UserRole.STUDENT,
+    },
+    status: {
+      type: DataTypes.ENUM(...Object.values(UserStatus)),
+      allowNull: false,
+      defaultValue: UserStatus.PENDING_VERIFICATION,
+    },
+    emailVerified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    phoneVerified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+    },
+    lastLoginAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+  },
+  {
+    sequelize,
+    tableName: 'users',
+    hooks: {
+      beforeCreate: async (user: User) => {
+        await user.hashPassword();
+      },
+      beforeUpdate: async (user: User) => {
+        await user.hashPassword();
+      },
+    },
+  }
+);
+
+export default User;

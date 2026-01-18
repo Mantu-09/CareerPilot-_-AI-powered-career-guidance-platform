@@ -1,0 +1,420 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+  Brain,
+  Target,
+  ClipboardCheck,
+  ArrowRight,
+  Clock,
+  BarChart3,
+  Award,
+  Users,
+  Sparkles,
+  CheckCircle,
+  Play,
+  BookOpen,
+  Compass
+} from 'lucide-react';
+
+const AssessmentPage: React.FC = () => {
+  const [selectedAssessment, setSelectedAssessment] = useState<number | null>(null);
+
+  const assessments = [
+    {
+      id: 1,
+      title: 'Career Aptitude Test',
+      description: 'Discover your natural abilities and strengths across different career domains.',
+      duration: '20-25 mins',
+      questions: 60,
+      icon: Target,
+      color: 'from-blue-500 to-indigo-600',
+      bgColor: 'bg-blue-50',
+      features: [
+        'Verbal Reasoning',
+        'Numerical Ability',
+        'Spatial Intelligence',
+        'Logical Thinking',
+        'Abstract Reasoning'
+      ]
+    },
+    {
+      id: 2,
+      title: 'Personality Assessment',
+      description: 'Understand your personality traits and how they influence your career choices.',
+      duration: '15-20 mins',
+      questions: 50,
+      icon: Brain,
+      color: 'from-purple-500 to-violet-600',
+      bgColor: 'bg-purple-50',
+      features: [
+        'Big Five Personality Traits',
+        'Work Style Preferences',
+        'Stress Management',
+        'Team Dynamics',
+        'Leadership Potential'
+      ]
+    },
+    {
+      id: 3,
+      title: 'Interest Profiler',
+      description: 'Find careers that align with your interests using the Holland Code framework.',
+      duration: '10-15 mins',
+      questions: 40,
+      icon: Compass,
+      color: 'from-teal-500 to-emerald-600',
+      bgColor: 'bg-teal-50',
+      features: [
+        'Realistic Activities',
+        'Investigative Pursuits',
+        'Artistic Expression',
+        'Social Interactions',
+        'Enterprising Tasks',
+        'Conventional Work'
+      ]
+    }
+  ];
+
+  const benefits = [
+    {
+      icon: BarChart3,
+      title: 'Data-Driven Insights',
+      description: 'Get scientifically validated results based on proven psychological frameworks.'
+    },
+    {
+      icon: Award,
+      title: 'Personalized Reports',
+      description: 'Receive detailed reports with specific career recommendations tailored to you.'
+    },
+    {
+      icon: Users,
+      title: 'Expert Guidance',
+      description: 'Option to discuss results with certified career counselors for deeper insights.'
+    },
+    {
+      icon: BookOpen,
+      title: 'Career Resources',
+      description: 'Access curated resources and learning paths for your recommended careers.'
+    }
+  ];
+
+  const testimonials = [
+    {
+      name: 'Rahul Verma',
+      role: 'Engineering Student',
+      image: 'https://randomuser.me/api/portraits/men/22.jpg',
+      text: 'The assessment helped me realize that my true calling was in data science, not traditional software engineering. Now I\'m pursuing my dream career!'
+    },
+    {
+      name: 'Priya Singh',
+      role: 'Class 12 Student',
+      image: 'https://randomuser.me/api/portraits/women/33.jpg',
+      text: 'I was confused between medicine and biotechnology. The personality assessment showed me which field suits my working style better.'
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 pt-20">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-accent-600 via-purple-700 to-violet-800 py-20 relative overflow-hidden">
+        <div className="absolute inset-0 bg-pattern opacity-10"></div>
+        {/* Animated Background Elements */}
+        <div className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-float"></div>
+        <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute top-40 right-1/4 w-24 h-24 bg-pink-400/20 rounded-full blur-2xl animate-float" style={{ animationDelay: '2s' }}></div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="text-center text-white"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm mb-6">
+              <Sparkles className="w-4 h-4" />
+              Scientifically Designed Assessments
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+              Discover Your
+              <span className="block mt-2 bg-gradient-to-r from-pink-300 to-yellow-300 bg-clip-text text-transparent">
+                Perfect Career Path
+              </span>
+            </h1>
+            <p className="text-xl text-white/80 mb-8 max-w-2xl mx-auto">
+              Take our comprehensive career assessments to uncover your strengths, 
+              interests, and personality traits for informed career decisions.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              <a href="#assessments" className="btn-primary bg-white text-purple-700 hover:bg-gray-100">
+                Start Assessment
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </a>
+              <button className="btn-secondary border-white/30 text-white hover:bg-white/10 flex items-center gap-2">
+                <Play className="w-5 h-5" />
+                Watch Demo
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="bg-white py-12 border-b">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { value: '100K+', label: 'Assessments Completed' },
+              { value: '95%', label: 'User Satisfaction' },
+              { value: '500+', label: 'Career Paths Mapped' },
+              { value: '50+', label: 'Expert Counselors' }
+            ].map((stat, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+              >
+                <div className="text-3xl font-bold text-accent-600">{stat.value}</div>
+                <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Assessments Section */}
+      <section id="assessments" className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              Choose Your Assessment
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Each assessment is designed to evaluate different aspects of your career potential
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {assessments.map((assessment, index) => (
+              <motion.div
+                key={assessment.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={`bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer ${
+                  selectedAssessment === assessment.id ? 'ring-2 ring-accent-500' : ''
+                }`}
+                onClick={() => setSelectedAssessment(assessment.id)}
+              >
+                {/* Header */}
+                <div className={`bg-gradient-to-r ${assessment.color} p-6 text-white`}>
+                  <assessment.icon className="w-12 h-12 mb-4" />
+                  <h3 className="text-xl font-bold mb-2">{assessment.title}</h3>
+                  <p className="text-white/80 text-sm">{assessment.description}</p>
+                </div>
+
+                {/* Body */}
+                <div className="p-6">
+                  <div className="flex items-center gap-6 mb-6 text-sm text-gray-600">
+                    <span className="flex items-center gap-2">
+                      <Clock className="w-4 h-4" />
+                      {assessment.duration}
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <ClipboardCheck className="w-4 h-4" />
+                      {assessment.questions} Questions
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 mb-6">
+                    {assessment.features.slice(0, 4).map((feature, i) => (
+                      <div key={i} className="flex items-center gap-2 text-sm text-gray-600">
+                        <CheckCircle className="w-4 h-4 text-green-500" />
+                        {feature}
+                      </div>
+                    ))}
+                    {assessment.features.length > 4 && (
+                      <div className="text-sm text-gray-400">
+                        +{assessment.features.length - 4} more
+                      </div>
+                    )}
+                  </div>
+
+                  <Link
+                    to={`/assessment/start/${assessment.id}`}
+                    className={`w-full btn-primary bg-gradient-to-r ${assessment.color} border-none flex items-center justify-center gap-2`}
+                  >
+                    Start Assessment
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          {/* Complete Package */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="mt-12 bg-gradient-to-r from-accent-600 to-purple-600 rounded-2xl p-8 md:p-12 text-white"
+          >
+            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-sm mb-4">
+                  <Sparkles className="w-4 h-4" />
+                  Best Value
+                </div>
+                <h3 className="text-2xl md:text-3xl font-bold mb-3">Complete Career Assessment Package</h3>
+                <p className="text-white/80 mb-4 max-w-lg">
+                  Take all three assessments and get a comprehensive career report with 
+                  personalized recommendations and a free counseling session.
+                </p>
+                <ul className="flex flex-wrap gap-4 text-sm">
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4" />
+                    All 3 Assessments
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4" />
+                    Detailed Report
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4" />
+                    Free Counseling
+                  </li>
+                </ul>
+              </div>
+              <div className="text-center">
+                <div className="text-4xl font-bold mb-2">₹999</div>
+                <div className="text-white/60 line-through text-sm mb-4">₹1,499</div>
+                <button className="btn-primary bg-white text-purple-700 hover:bg-gray-100">
+                  Get Complete Package
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Benefits Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              Why Take Our Assessments?
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Our assessments are designed by experts and backed by research
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {benefits.map((benefit, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="text-center"
+              >
+                <div className="w-16 h-16 mx-auto mb-4 bg-accent-100 rounded-2xl flex items-center justify-center">
+                  <benefit.icon className="w-8 h-8 text-accent-600" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-800 mb-2">{benefit.title}</h3>
+                <p className="text-gray-600 text-sm">{benefit.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+              Success Stories
+            </h2>
+            <p className="text-lg text-gray-600">
+              Hear from students who found their path
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            {testimonials.map((testimonial, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white rounded-2xl p-6 shadow-soft"
+              >
+                <p className="text-gray-600 mb-6 italic">"{testimonial.text}"</p>
+                <div className="flex items-center gap-4">
+                  <img
+                    src={testimonial.image}
+                    alt={testimonial.name}
+                    className="w-12 h-12 rounded-full object-cover"
+                  />
+                  <div>
+                    <div className="font-semibold text-gray-800">{testimonial.name}</div>
+                    <div className="text-sm text-gray-500">{testimonial.role}</div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-gradient-to-r from-accent-600 to-purple-600">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              Ready to Discover Your Career Path?
+            </h2>
+            <p className="text-xl text-white/80 mb-8">
+              Join over 100,000 students who have found clarity in their career journey
+            </p>
+            <a href="#assessments" className="btn-primary bg-white text-purple-700 hover:bg-gray-100 inline-flex items-center">
+              Start Free Assessment
+              <ArrowRight className="ml-2 w-5 h-5" />
+            </a>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default AssessmentPage;

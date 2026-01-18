@@ -1,0 +1,488 @@
+import React, { useState } from 'react';
+import {
+  FileText,
+  Upload,
+  Download,
+  Folder,
+  File,
+  Video,
+  Image,
+  Link,
+  Plus,
+  Search,
+  Filter,
+  MoreVertical,
+  Edit2,
+  Trash2,
+  Share2,
+  Eye,
+  Clock,
+  Users,
+  ChevronRight,
+  X,
+  FolderPlus
+} from 'lucide-react';
+
+// Mock data
+const mockFolders = [
+  { id: '1', name: 'Mathematics', itemCount: 24, color: 'bg-blue-500' },
+  { id: '2', name: 'Physics', itemCount: 18, color: 'bg-green-500' },
+  { id: '3', name: 'Chemistry', itemCount: 12, color: 'bg-purple-500' },
+  { id: '4', name: 'JEE Prep', itemCount: 45, color: 'bg-orange-500' },
+];
+
+const mockMaterials = [
+  {
+    id: '1',
+    name: 'Calculus - Complete Notes',
+    type: 'pdf',
+    size: '2.4 MB',
+    folder: 'Mathematics',
+    uploadDate: '2025-12-25',
+    downloads: 45,
+    views: 128,
+    shared: true,
+  },
+  {
+    id: '2',
+    name: 'Integration Techniques Video',
+    type: 'video',
+    size: '156 MB',
+    folder: 'Mathematics',
+    uploadDate: '2025-12-24',
+    downloads: 32,
+    views: 89,
+    shared: true,
+  },
+  {
+    id: '3',
+    name: 'Physics Formulas Sheet',
+    type: 'pdf',
+    size: '856 KB',
+    folder: 'Physics',
+    uploadDate: '2025-12-23',
+    downloads: 67,
+    views: 201,
+    shared: true,
+  },
+  {
+    id: '4',
+    name: 'Thermodynamics Diagrams',
+    type: 'image',
+    size: '4.2 MB',
+    folder: 'Physics',
+    uploadDate: '2025-12-22',
+    downloads: 28,
+    views: 76,
+    shared: false,
+  },
+  {
+    id: '5',
+    name: 'Organic Chemistry Reactions',
+    type: 'pdf',
+    size: '3.1 MB',
+    folder: 'Chemistry',
+    uploadDate: '2025-12-20',
+    downloads: 53,
+    views: 142,
+    shared: true,
+  },
+  {
+    id: '6',
+    name: 'JEE Previous Year Papers',
+    type: 'pdf',
+    size: '12.8 MB',
+    folder: 'JEE Prep',
+    uploadDate: '2025-12-18',
+    downloads: 89,
+    views: 312,
+    shared: true,
+  },
+];
+
+const mockStats = {
+  totalMaterials: 156,
+  totalDownloads: 2340,
+  totalViews: 8760,
+  storageUsed: '2.4 GB',
+  storageTotal: '5 GB',
+};
+
+const TeacherMaterials: React.FC = () => {
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
+  const [showUploadModal, setShowUploadModal] = useState(false);
+  const [showCreateFolderModal, setShowCreateFolderModal] = useState(false);
+
+  const getFileIcon = (type: string) => {
+    switch (type) {
+      case 'pdf': return <FileText className="w-8 h-8 text-red-500" />;
+      case 'video': return <Video className="w-8 h-8 text-purple-500" />;
+      case 'image': return <Image className="w-8 h-8 text-green-500" />;
+      case 'link': return <Link className="w-8 h-8 text-blue-500" />;
+      default: return <File className="w-8 h-8 text-gray-500" />;
+    }
+  };
+
+  const filteredMaterials = mockMaterials.filter(material => {
+    const matchesSearch = material.name.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesFolder = !selectedFolder || material.folder === selectedFolder;
+    return matchesSearch && matchesFolder;
+  });
+
+  const storagePercentage = (parseFloat(mockStats.storageUsed) / parseFloat(mockStats.storageTotal)) * 100;
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Study Materials</h1>
+          <p className="text-gray-500">Upload and manage your teaching resources</p>
+        </div>
+        <div className="flex gap-3">
+          <button 
+            onClick={() => setShowCreateFolderModal(true)}
+            className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+          >
+            <FolderPlus size={18} />
+            New Folder
+          </button>
+          <button 
+            onClick={() => setShowUploadModal(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+          >
+            <Upload size={18} />
+            Upload
+          </button>
+        </div>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-indigo-100 rounded-lg">
+              <FileText className="w-5 h-5 text-indigo-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-gray-800">{mockStats.totalMaterials}</p>
+              <p className="text-sm text-gray-500">Total Materials</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <Download className="w-5 h-5 text-green-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-gray-800">{mockStats.totalDownloads}</p>
+              <p className="text-sm text-gray-500">Downloads</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-purple-100 rounded-lg">
+              <Eye className="w-5 h-5 text-purple-600" />
+            </div>
+            <div>
+              <p className="text-2xl font-bold text-gray-800">{mockStats.totalViews}</p>
+              <p className="text-sm text-gray-500">Views</p>
+            </div>
+          </div>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-2">
+              <p className="text-sm text-gray-500">Storage</p>
+              <p className="text-sm font-medium text-gray-800">{mockStats.storageUsed} / {mockStats.storageTotal}</p>
+            </div>
+            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div 
+                className="h-full bg-indigo-500 rounded-full"
+                style={{ width: `${storagePercentage}%` }}
+              ></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Folders */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-gray-800">Folders</h3>
+          {selectedFolder && (
+            <button 
+              onClick={() => setSelectedFolder(null)}
+              className="text-sm text-indigo-600 hover:text-indigo-800"
+            >
+              Show All
+            </button>
+          )}
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {mockFolders.map((folder) => (
+            <button
+              key={folder.id}
+              onClick={() => setSelectedFolder(folder.name)}
+              className={`p-4 rounded-xl border-2 transition-all text-left ${
+                selectedFolder === folder.name 
+                  ? 'border-indigo-500 bg-indigo-50' 
+                  : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50'
+              }`}
+            >
+              <div className="flex items-center gap-3 mb-2">
+                <div className={`p-2 ${folder.color} rounded-lg`}>
+                  <Folder className="w-5 h-5 text-white" />
+                </div>
+                <ChevronRight className="w-4 h-4 text-gray-400 ml-auto" />
+              </div>
+              <h4 className="font-medium text-gray-800">{folder.name}</h4>
+              <p className="text-sm text-gray-500">{folder.itemCount} items</p>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Materials List */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
+        {/* Filters */}
+        <div className="p-4 border-b border-gray-100 flex flex-col md:flex-row gap-4">
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+            <input
+              type="text"
+              placeholder="Search materials..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            />
+          </div>
+          <div className="flex gap-2">
+            <button className="flex items-center gap-2 px-4 py-2.5 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+              <Filter size={18} />
+              Filter
+            </button>
+            <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+              <button 
+                onClick={() => setViewMode('grid')}
+                className={`p-2.5 ${viewMode === 'grid' ? 'bg-indigo-50 text-indigo-600' : 'text-gray-400'}`}
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+              </button>
+              <button 
+                onClick={() => setViewMode('list')}
+                className={`p-2.5 ${viewMode === 'list' ? 'bg-indigo-50 text-indigo-600' : 'text-gray-400'}`}
+              >
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clipRule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="p-4">
+          {viewMode === 'grid' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filteredMaterials.map((material) => (
+                <div key={material.id} className="p-4 border border-gray-200 rounded-xl hover:border-indigo-200 hover:shadow-sm transition-all group">
+                  <div className="flex items-start justify-between mb-3">
+                    {getFileIcon(material.type)}
+                    <button className="p-1 text-gray-400 hover:text-gray-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <MoreVertical size={18} />
+                    </button>
+                  </div>
+                  <h4 className="font-medium text-gray-800 mb-1 truncate">{material.name}</h4>
+                  <p className="text-sm text-gray-500 mb-3">{material.folder} • {material.size}</p>
+                  <div className="flex items-center justify-between text-xs text-gray-400">
+                    <div className="flex items-center gap-3">
+                      <span className="flex items-center gap-1">
+                        <Eye size={14} />
+                        {material.views}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Download size={14} />
+                        {material.downloads}
+                      </span>
+                    </div>
+                    {material.shared && (
+                      <span className="px-2 py-0.5 bg-green-100 text-green-700 rounded-full">
+                        Shared
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Name</th>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Folder</th>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Size</th>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Views</th>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Downloads</th>
+                    <th className="text-left px-4 py-3 text-sm font-medium text-gray-500">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {filteredMaterials.map((material) => (
+                    <tr key={material.id} className="hover:bg-gray-50">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          {getFileIcon(material.type)}
+                          <span className="font-medium text-gray-800">{material.name}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-gray-600">{material.folder}</td>
+                      <td className="px-4 py-3 text-gray-600">{material.size}</td>
+                      <td className="px-4 py-3 text-gray-600">{material.views}</td>
+                      <td className="px-4 py-3 text-gray-600">{material.downloads}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+                          <button className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded">
+                            <Share2 size={16} />
+                          </button>
+                          <button className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded">
+                            <Edit2 size={16} />
+                          </button>
+                          <button className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded">
+                            <Trash2 size={16} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        {filteredMaterials.length === 0 && (
+          <div className="text-center py-12">
+            <FileText className="w-12 h-12 text-gray-300 mx-auto mb-4" />
+            <p className="text-gray-500">No materials found</p>
+          </div>
+        )}
+      </div>
+
+      {/* Upload Modal */}
+      {showUploadModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg">
+            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-gray-800">Upload Material</h2>
+              <button onClick={() => setShowUploadModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              {/* Upload Area */}
+              <div className="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center hover:border-indigo-500 transition-colors cursor-pointer">
+                <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                <p className="text-gray-600 mb-2">Drag and drop files here</p>
+                <p className="text-sm text-gray-500 mb-4">or</p>
+                <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                  Browse Files
+                </button>
+                <p className="text-xs text-gray-400 mt-4">
+                  Supported: PDF, DOC, PPT, Images, Videos (max 100MB)
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Folder</label>
+                <select className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
+                  <option value="">Select folder</option>
+                  {mockFolders.map((folder) => (
+                    <option key={folder.id} value={folder.name}>{folder.name}</option>
+                  ))}
+                </select>
+              </div>
+
+              <label className="flex items-center gap-2">
+                <input type="checkbox" className="rounded text-indigo-600 focus:ring-indigo-500" defaultChecked />
+                <span className="text-sm text-gray-600">Share with enrolled students</span>
+              </label>
+            </div>
+            <div className="p-6 border-t border-gray-100 flex gap-3">
+              <button 
+                onClick={() => setShowUploadModal(false)}
+                className="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={() => setShowUploadModal(false)}
+                className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+              >
+                Upload
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create Folder Modal */}
+      {showCreateFolderModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-md">
+            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-gray-800">Create New Folder</h2>
+              <button onClick={() => setShowCreateFolderModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Folder Name</label>
+                <input
+                  type="text"
+                  placeholder="e.g., Advanced Mathematics"
+                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Color</label>
+                <div className="flex gap-2">
+                  {['bg-blue-500', 'bg-green-500', 'bg-purple-500', 'bg-orange-500', 'bg-red-500', 'bg-pink-500'].map((color) => (
+                    <button
+                      key={color}
+                      className={`w-8 h-8 ${color} rounded-lg hover:ring-2 ring-offset-2 ring-gray-300`}
+                    ></button>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="p-6 border-t border-gray-100 flex gap-3">
+              <button 
+                onClick={() => setShowCreateFolderModal(false)}
+                className="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button 
+                onClick={() => setShowCreateFolderModal(false)}
+                className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
+              >
+                Create
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TeacherMaterials;

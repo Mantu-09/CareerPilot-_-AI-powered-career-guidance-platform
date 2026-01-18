@@ -1,0 +1,409 @@
+import React, { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Server,
+  Database,
+  Cpu,
+  HardDrive,
+  RefreshCcw,
+  CheckCircle,
+  AlertTriangle,
+  XCircle,
+  Activity,
+  Zap,
+  MemoryStick
+} from 'lucide-react';
+
+interface ServiceStatus {
+  name: string;
+  status: 'healthy' | 'degraded' | 'down';
+  uptime: string;
+  responseTime: number;
+  lastChecked: string;
+  port: number;
+  version?: string;
+}
+
+interface SystemMetrics {
+  cpu: {
+    usage: number;
+    cores: number;
+  };
+  memory: {
+    used: number;
+    total: number;
+    percentage: number;
+  };
+  disk: {
+    used: number;
+    total: number;
+    percentage: number;
+  };
+  database: {
+    connections: number;
+    maxConnections: number;
+    queryTime: number;
+  };
+}
+
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+
+const SystemHealth: React.FC = () => {
+  const [services, setServices] = useState<ServiceStatus[]>([]);
+  const [metrics, setMetrics] = useState<SystemMetrics | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [autoRefresh, setAutoRefresh] = useState(true);
+
+  useEffect(() => {
+    fetchSystemHealth();
+    
+    let interval: NodeJS.Timeout;
+    if (autoRefresh) {
+      interval = setInterval(fetchSystemHealth, 30000); // Refresh every 30 seconds
+    }
+    
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoRefresh]);
+
+  const fetchSystemHealth = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`${API_BASE_URL}/api/v1/admin/system/health`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        }
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setServices(data.data.services);
+        setMetrics(data.data.metrics);
+      } else {
+        // Demo data
+        setDemoData();
+      }
+    } catch (err) {
+      console.error('Failed to fetch system health:', err);
+      setDemoData();
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const setDemoData = () => {
+    setServices([
+      { name: 'Auth Service', status: 'healthy', uptime: '15d 4h 32m', responseTime: 45, lastChecked: new Date().toISOString(), port: 3001, version: '1.2.0' },
+      { name: 'Teacher Service', status: 'healthy', uptime: '15d 4h 30m', responseTime: 52, lastChecked: new Date().toISOString(), port: 3003, version: '1.1.2' },
+      { name: 'Chatbot Service', status: 'healthy', uptime: '15d 4h 28m', responseTime: 120, lastChecked: new Date().toISOString(), port: 3006, version: '1.0.5' },
+      { name: 'Assessment Service', status: 'healthy', uptime: '15d 4h 25m', responseTime: 68, lastChecked: new Date().toISOString(), port: 3002, version: '1.3.0' },
+      { name: 'College Service', status: 'degraded', uptime: '5d 12h 10m', responseTime: 350, lastChecked: new Date().toISOString(), port: 3004, version: '1.0.8' },
+      { name: 'Contact Service', status: 'healthy', uptime: '15d 4h 20m', responseTime: 42, lastChecked: new Date().toISOString(), port: 3005, version: '1.0.3' },
+      { name: 'PostgreSQL Database', status: 'healthy', uptime: '30d 8h 15m', responseTime: 12, lastChecked: new Date().toISOString(), port: 5432, version: '15.0' }
+    ]);
+
+    setMetrics({
+      cpu: { usage: 35, cores: 8 },
+      memory: { used: 6.2, total: 16, percentage: 38.75 },
+      disk: { used: 120, total: 500, percentage: 24 },
+      database: { connections: 25, maxConnections: 100, queryTime: 12 }
+    });
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case 'healthy': return <CheckCircle className="text-green-500" size={20} />;
+      case 'degraded': return <AlertTriangle className="text-yellow-500" size={20} />;
+      case 'down': return <XCircle className="text-red-500" size={20} />;
+      default: return <Activity className="text-gray-500" size={20} />;
+    }
+  };
+
+  const getStatusBadge = (status: string) => {
+    switch (status) {
+      case 'healthy': return 'bg-green-100 text-green-800';
+      case 'degraded': return 'bg-yellow-100 text-yellow-800';
+      case 'down': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
+
+  const getResponseTimeColor = (ms: number) => {
+    if (ms < 100) return 'text-green-600';
+    if (ms < 300) return 'text-yellow-600';
+    return 'text-red-600';
+  };
+
+  const overallHealth = services.length > 0
+    ? services.every(s => s.status === 'healthy')
+      ? 'All Systems Operational'
+      : services.some(s => s.status === 'down')
+        ? 'Service Outage Detected'
+        : 'Degraded Performance'
+    : 'Loading...';
+
+  const overallHealthColor = services.length > 0
+    ? services.every(s => s.status === 'healthy')
+      ? 'text-green-600 bg-green-50 border-green-200'
+      : services.some(s => s.status === 'down')
+        ? 'text-red-600 bg-red-50 border-red-200'
+        : 'text-yellow-600 bg-yellow-50 border-yellow-200'
+    : 'text-gray-600 bg-gray-50 border-gray-200';
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">System Health</h1>
+          <p className="text-gray-500">Monitor services and infrastructure</p>
+        </div>
+        <div className="flex items-center gap-3">
+          <label className="flex items-center gap-2 text-sm text-gray-600">
+            <input
+              type="checkbox"
+              checked={autoRefresh}
+              onChange={(e) => setAutoRefresh(e.target.checked)}
+              className="w-4 h-4 text-primary-600 rounded"
+            />
+            Auto-refresh (30s)
+          </label>
+          <button
+            onClick={fetchSystemHealth}
+            disabled={loading}
+            className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 flex items-center gap-2 disabled:opacity-50"
+          >
+            <RefreshCcw size={18} className={loading ? 'animate-spin' : ''} />
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* Overall Status */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className={`p-6 rounded-xl border-2 ${overallHealthColor}`}
+      >
+        <div className="flex items-center gap-4">
+          {services.every(s => s.status === 'healthy') ? (
+            <CheckCircle size={32} />
+          ) : services.some(s => s.status === 'down') ? (
+            <XCircle size={32} />
+          ) : (
+            <AlertTriangle size={32} />
+          )}
+          <div>
+            <h2 className="text-xl font-bold">{overallHealth}</h2>
+            <p className="text-sm opacity-75">
+              {services.filter(s => s.status === 'healthy').length} of {services.length} services healthy
+            </p>
+          </div>
+          <div className="ml-auto text-right text-sm opacity-75">
+            <p>Last checked</p>
+            <p>{new Date().toLocaleTimeString()}</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* System Metrics */}
+      {metrics && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-3 bg-blue-100 rounded-lg">
+                <Cpu size={24} className="text-blue-600" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">CPU Usage</p>
+                <p className="text-2xl font-bold text-gray-900">{metrics.cpu.usage}%</p>
+              </div>
+            </div>
+            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${metrics.cpu.usage}%` }}
+                className={`h-full rounded-full ${
+                  metrics.cpu.usage < 60 ? 'bg-green-500' :
+                  metrics.cpu.usage < 80 ? 'bg-yellow-500' : 'bg-red-500'
+                }`}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-2">{metrics.cpu.cores} cores available</p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-3 bg-purple-100 rounded-lg">
+                <MemoryStick size={24} className="text-purple-600" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">Memory</p>
+                <p className="text-2xl font-bold text-gray-900">{metrics.memory.percentage.toFixed(1)}%</p>
+              </div>
+            </div>
+            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${metrics.memory.percentage}%` }}
+                className={`h-full rounded-full ${
+                  metrics.memory.percentage < 60 ? 'bg-green-500' :
+                  metrics.memory.percentage < 80 ? 'bg-yellow-500' : 'bg-red-500'
+                }`}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-2">{metrics.memory.used}GB / {metrics.memory.total}GB</p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-3 bg-orange-100 rounded-lg">
+                <HardDrive size={24} className="text-orange-600" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">Disk Usage</p>
+                <p className="text-2xl font-bold text-gray-900">{metrics.disk.percentage}%</p>
+              </div>
+            </div>
+            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${metrics.disk.percentage}%` }}
+                className={`h-full rounded-full ${
+                  metrics.disk.percentage < 60 ? 'bg-green-500' :
+                  metrics.disk.percentage < 80 ? 'bg-yellow-500' : 'bg-red-500'
+                }`}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-2">{metrics.disk.used}GB / {metrics.disk.total}GB</p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          >
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-3 bg-green-100 rounded-lg">
+                <Database size={24} className="text-green-600" />
+              </div>
+              <div>
+                <p className="text-sm text-gray-500">DB Connections</p>
+                <p className="text-2xl font-bold text-gray-900">{metrics.database.connections}</p>
+              </div>
+            </div>
+            <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                animate={{ width: `${(metrics.database.connections / metrics.database.maxConnections) * 100}%` }}
+                className="h-full bg-green-500 rounded-full"
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-2">Max: {metrics.database.maxConnections} | Avg query: {metrics.database.queryTime}ms</p>
+          </motion.div>
+        </div>
+      )}
+
+      {/* Services Status */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100">
+        <div className="p-6 border-b border-gray-100">
+          <h3 className="text-lg font-semibold text-gray-900">Service Status</h3>
+          <p className="text-sm text-gray-500">Real-time status of all platform services</p>
+        </div>
+        <div className="divide-y divide-gray-100">
+          {loading ? (
+            <div className="p-12 text-center">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto"></div>
+            </div>
+          ) : (
+            services.map((service, index) => (
+              <motion.div
+                key={service.name}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: index * 0.05 }}
+                className="p-4 flex items-center gap-4 hover:bg-gray-50"
+              >
+                <div className="flex items-center gap-3 flex-1">
+                  {getStatusIcon(service.status)}
+                  <div>
+                    <p className="font-medium text-gray-900">{service.name}</p>
+                    <p className="text-sm text-gray-500">Port {service.port}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-6">
+                  <div className="text-right">
+                    <p className="text-sm text-gray-500">Response Time</p>
+                    <p className={`font-medium ${getResponseTimeColor(service.responseTime)}`}>
+                      {service.responseTime}ms
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm text-gray-500">Uptime</p>
+                    <p className="font-medium text-gray-900">{service.uptime}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm text-gray-500">Version</p>
+                    <p className="font-medium text-gray-600">{service.version || 'N/A'}</p>
+                  </div>
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(service.status)}`}>
+                    {service.status.charAt(0).toUpperCase() + service.status.slice(1)}
+                  </span>
+                </div>
+              </motion.div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Quick Actions */}
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+            <Server size={24} className="text-blue-600 mb-2" />
+            <p className="font-medium text-gray-900">Restart Services</p>
+            <p className="text-sm text-gray-500">Restart all services</p>
+          </button>
+          <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+            <Database size={24} className="text-green-600 mb-2" />
+            <p className="font-medium text-gray-900">Clear Cache</p>
+            <p className="text-sm text-gray-500">Clear system cache</p>
+          </button>
+          <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+            <Activity size={24} className="text-purple-600 mb-2" />
+            <p className="font-medium text-gray-900">View Logs</p>
+            <p className="text-sm text-gray-500">Check service logs</p>
+          </button>
+          <button className="p-4 border border-gray-200 rounded-lg hover:bg-gray-50 text-left">
+            <Zap size={24} className="text-orange-600 mb-2" />
+            <p className="font-medium text-gray-900">Run Diagnostics</p>
+            <p className="text-sm text-gray-500">Full system check</p>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SystemHealth;

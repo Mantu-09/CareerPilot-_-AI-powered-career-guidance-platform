@@ -1,0 +1,202 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { 
+  Facebook, 
+  Twitter, 
+  Instagram, 
+  Linkedin, 
+  Youtube,
+  Mail,
+  Phone,
+  MapPin,
+  Heart,
+  ArrowUp
+} from 'lucide-react';
+
+const Footer: React.FC = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const footerLinks = {
+    services: [
+      { name: 'Find Teachers', path: '/teachers' },
+      { name: 'Find Counselors', path: '/counselors' },
+      { name: 'Career Assessment', path: '/assessment' },
+      { name: 'AI Career Guide', path: '/chatbot' },
+      { name: 'Find PG & Rooms', path: '/accommodation' },
+    ],
+    company: [
+      { name: 'About Us', path: '/about' },
+      { name: 'Our Team', path: '/team' },
+      { name: 'Careers', path: '/careers' },
+      { name: 'Blog', path: '/blog' },
+    ],
+    support: [
+      { name: 'Help Center', path: '/help' },
+      { name: 'Contact Us', path: '/contact' },
+      { name: 'Privacy Policy', path: '/privacy' },
+      { name: 'Terms of Service', path: '/terms' },
+    ],
+  };
+
+  const socialLinks = [
+    { icon: Facebook, href: '#', label: 'Facebook' },
+    { icon: Twitter, href: '#', label: 'Twitter' },
+    { icon: Instagram, href: '#', label: 'Instagram' },
+    { icon: Linkedin, href: '#', label: 'LinkedIn' },
+    { icon: Youtube, href: '#', label: 'YouTube' },
+  ];
+
+  return (
+    <footer className="bg-gray-900 text-gray-300 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 bg-pattern opacity-5"></div>
+      
+      {/* Gradient Overlay */}
+      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary-500 via-accent-500 to-secondary-500"></div>
+
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Footer Content */}
+        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+          {/* Brand Column */}
+          <div className="lg:col-span-2">
+            <Link to="/" className="flex items-center space-x-3 mb-6">
+              <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center">
+                <span className="text-white font-bold text-2xl">C</span>
+              </div>
+              <span className="text-2xl font-display font-bold text-white">
+                CareerPilot
+              </span>
+            </Link>
+            <p className="text-gray-400 mb-6 leading-relaxed">
+              Empowering students and professionals to navigate their career journey 
+              with expert guidance, personalized assessments, and AI-powered insights.
+            </p>
+            
+            {/* Contact Info */}
+            <div className="space-y-3">
+              <a href="mailto:contact@careerpilot.com" className="flex items-center gap-3 text-gray-400 hover:text-primary-400 transition-colors">
+                <Mail className="w-5 h-5" />
+                <span>contact@careerpilot.com</span>
+              </a>
+              <a href="tel:+911234567890" className="flex items-center gap-3 text-gray-400 hover:text-primary-400 transition-colors">
+                <Phone className="w-5 h-5" />
+                <span>+91 123 456 7890</span>
+              </a>
+              <div className="flex items-center gap-3 text-gray-400">
+                <MapPin className="w-5 h-5" />
+                <span>New Delhi, India</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Services Links */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6">Services</h3>
+            <ul className="space-y-3">
+              {footerLinks.services.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.path}
+                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company Links */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6">Company</h3>
+            <ul className="space-y-3">
+              {footerLinks.company.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.path}
+                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support Links */}
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6">Support</h3>
+            <ul className="space-y-3">
+              {footerLinks.support.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.path}
+                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Newsletter Section */}
+        <div className="py-8 border-t border-gray-800">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+              <h3 className="text-white font-semibold text-lg mb-2">Subscribe to our newsletter</h3>
+              <p className="text-gray-400 text-sm">Get career tips and updates delivered to your inbox.</p>
+            </div>
+            <div className="flex w-full md:w-auto gap-3">
+              <input
+                type="email"
+                placeholder="Enter your email"
+                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              />
+              <button className="btn-primary whitespace-nowrap">
+                Subscribe
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="py-6 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-gray-500 text-sm flex items-center gap-1">
+            © {new Date().getFullYear()} CareerPilot. Made with 
+            <Heart className="w-4 h-4 text-red-500 fill-red-500" /> 
+            in India
+          </p>
+
+          {/* Social Links */}
+          <div className="flex items-center gap-4">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                aria-label={social.label}
+                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-all duration-300"
+              >
+                <social.icon className="w-5 h-5" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll to Top Button */}
+      <button
+        onClick={scrollToTop}
+        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg hover:bg-primary-700 transition-all duration-300 flex items-center justify-center z-40 hover:-translate-y-1"
+        aria-label="Scroll to top"
+      >
+        <ArrowUp className="w-5 h-5" />
+      </button>
+    </footer>
+  );
+};
+
+export default Footer;
