@@ -1,0 +1,71 @@
+import { Sequelize, Options } from 'sequelize';
+import dotenv from 'dotenv';
+import path from 'path';
+
+dotenv.config();
+
+const isProduction = process.env.NODE_ENV === 'production';
+const useSQLite = process.env.USE_SQLITE === 'true';
+
+const postgresConfig: Options = {
+  dialect: 'postgres',
+  host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT) || 5432,
+  database: process.env.DB_NAME || 'carrierpilot',
+  username: process.env.DB_USER || 'postgres',
+  password: process.env.DB_PASSWORD || 'postgres',
+  logging: isProduction ? false : console.log,
+  pool: {
+    max: 20,
+    min: 5,
+    acquire: 60000,
+    idle: 10000
+  },
+  define: {
+    timestamps: true,
+    underscored: true,
+    freezeTableName: true
+  },
+  dialectOptions: isProduction ? {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  } : {}
+};
+
+const sqliteConfig: Options = {
+  dialect: 'sqlite',
+  storage: path.join(__dirname, '../../data/study-planner.db'),
+  logging: false,
+  define: {
+    timestamps: true,
+    underscored: true,
+    freezeTableName: true
+  }
+};
+
+export const sequelize = new Sequelize(useSQLite ? sqliteConfig : postgresConfig);
+
+export const connectDatabase = async (maxRetries = 5): Promise<void> => {
+  let retries = 0;
+  
+  while (retries < maxRetries) {
+    try {
+      await sequelize.authenticate();
+      console.log(`✅ Study Planner Service: ${useSQLite ? 'SQLite' : 'PostgreSQL'} connected`);
+      
+      await sequelize.sync({ alter: !isProduction });
+      console.log('📊 Study Planner Service: Database synchronized');
+      return;
+    } catch (error) {
+      retries++;
+      console.error(`❌ Study Planner Service: Connection failed (${retries}/${maxRetries})`);
+      
+      if (retries === maxRetries) throw error;
+      await new Promise(r => setTimeout(r, 5000));
+    }
+  }
+};
+
+export default sequelize;

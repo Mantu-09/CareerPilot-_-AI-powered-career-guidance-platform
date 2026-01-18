@@ -1,0 +1,1047 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
+  Calendar, BookOpen, Target, Clock, Plus, Trash2, Edit3,
+  TrendingUp, Award, ChevronRight,
+  Lightbulb, BarChart3,
+  Check, X, Save, Play, Pause
+} from 'lucide-react';
+
+interface StudyGoal {
+  id: string;
+  title: string;
+  description: string;
+  targetDate: string;
+  category: string;
+  priority: 'high' | 'medium' | 'low';
+  progress: number;
+  milestones: Milestone[];
+  tasks: Task[];
+  createdAt: string;
+}
+
+interface Milestone {
+  id: string;
+  title: string;
+  dueDate: string;
+  completed: boolean;
+}
+
+interface Task {
+  id: string;
+  title: string;
+  duration: number; // in minutes
+  completed: boolean;
+  scheduledDate?: string;
+}
+
+interface StudySession {
+  id: string;
+  goalId: string;
+  duration: number;
+  date: string;
+  notes: string;
+}
+
+const StudyPlannerPage: React.FC = () => {
+  const [goals, setGoals] = useState<StudyGoal[]>([]);
+  const [sessions, setSessions] = useState<StudySession[]>([]);
+  const [activeTab, setActiveTab] = useState<'goals' | 'schedule' | 'progress' | 'resources'>('goals');
+  const [showAddGoal, setShowAddGoal] = useState(false);
+  const [selectedGoal, setSelectedGoal] = useState<StudyGoal | null>(null);
+  const [isTimerRunning, setIsTimerRunning] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState(0);
+  const [timerGoalId, setTimerGoalId] = useState<string | null>(null);
+
+  // Sample study templates
+  const studyTemplates = [
+    {
+      id: '1',
+      name: 'IIT JEE Preparation',
+      duration: '2 Years',
+      subjects: ['Physics', 'Chemistry', 'Mathematics'],
+      icon: '🎯',
+      color: 'from-orange-500 to-red-500',
+      description: 'Complete preparation plan for IIT JEE Main & Advanced',
+      milestones: [
+        'Complete NCERT syllabus',
+        'Practice previous year papers',
+        'Mock test series',
+        'Revision and final prep'
+      ]
+    },
+    {
+      id: '2',
+      name: 'NEET Preparation',
+      duration: '2 Years',
+      subjects: ['Biology', 'Physics', 'Chemistry'],
+      icon: '🏥',
+      color: 'from-green-500 to-teal-500',
+      description: 'Comprehensive NEET-UG preparation roadmap',
+      milestones: [
+        'Master NCERT Biology',
+        'Complete Physics & Chemistry',
+        'Solve NEET PYQs',
+        'Full-length mock tests'
+      ]
+    },
+    {
+      id: '3',
+      name: 'UPSC Civil Services',
+      duration: '2-3 Years',
+      subjects: ['History', 'Geography', 'Polity', 'Economics', 'Current Affairs'],
+      icon: '🏛️',
+      color: 'from-blue-500 to-indigo-500',
+      description: 'Strategic preparation for UPSC CSE Prelims & Mains',
+      milestones: [
+        'Complete standard books',
+        'Current affairs daily reading',
+        'Answer writing practice',
+        'Mock interviews'
+      ]
+    },
+    {
+      id: '4',
+      name: 'CAT/MBA Preparation',
+      duration: '1 Year',
+      subjects: ['Quantitative Aptitude', 'Verbal Ability', 'Data Interpretation', 'Logical Reasoning'],
+      icon: '📊',
+      color: 'from-purple-500 to-pink-500',
+      description: 'CAT exam preparation for top MBA colleges',
+      milestones: [
+        'Build fundamentals',
+        'Sectional practice',
+        'Mock CATs',
+        'GD/PI preparation'
+      ]
+    },
+    {
+      id: '5',
+      name: 'GRE/GMAT Preparation',
+      duration: '6 Months',
+      subjects: ['Verbal Reasoning', 'Quantitative Reasoning', 'Analytical Writing'],
+      icon: '🌍',
+      color: 'from-teal-500 to-cyan-500',
+      description: 'Score 320+ on GRE or 700+ on GMAT',
+      milestones: [
+        'Vocabulary building',
+        'Math concepts review',
+        'AWA practice',
+        'Full-length tests'
+      ]
+    },
+    {
+      id: '6',
+      name: 'IELTS/TOEFL Preparation',
+      duration: '3 Months',
+      subjects: ['Reading', 'Writing', 'Listening', 'Speaking'],
+      icon: '🗣️',
+      color: 'from-yellow-500 to-orange-500',
+      description: 'Achieve Band 7+ in IELTS or 100+ in TOEFL',
+      milestones: [
+        'Listening practice',
+        'Reading strategies',
+        'Writing templates',
+        'Speaking mock tests'
+      ]
+    }
+  ];
+
+  // Study resources
+  const studyResources = [
+    {
+      category: 'Online Courses',
+      items: [
+        { name: 'NPTEL', url: '#', description: 'Free courses from IITs', icon: '📚' },
+        { name: 'Coursera', url: '#', description: 'World-class courses', icon: '🎓' },
+        { name: 'Unacademy', url: '#', description: 'Competitive exam prep', icon: '🎯' },
+        { name: 'Khan Academy', url: '#', description: 'Free learning resources', icon: '📖' }
+      ]
+    },
+    {
+      category: 'Books & Materials',
+      items: [
+        { name: 'NCERT Textbooks', url: '#', description: 'Foundation for all exams', icon: '📕' },
+        { name: 'Previous Year Papers', url: '#', description: 'Practice with real questions', icon: '📝' },
+        { name: 'Reference Books', url: '#', description: 'Subject-wise recommendations', icon: '📘' },
+        { name: 'Study Notes', url: '#', description: 'Concise revision materials', icon: '📒' }
+      ]
+    },
+    {
+      category: 'Practice & Tests',
+      items: [
+        { name: 'Mock Test Series', url: '#', description: 'Simulate real exams', icon: '✍️' },
+        { name: 'Daily Quizzes', url: '#', description: 'Test your knowledge daily', icon: '❓' },
+        { name: 'Problem Sets', url: '#', description: 'Topic-wise practice', icon: '🧮' },
+        { name: 'Analysis Tools', url: '#', description: 'Track your performance', icon: '📈' }
+      ]
+    }
+  ];
+
+  // Load data from localStorage
+  useEffect(() => {
+    const savedGoals = localStorage.getItem('studyGoals');
+    const savedSessions = localStorage.getItem('studySessions');
+    if (savedGoals) setGoals(JSON.parse(savedGoals));
+    if (savedSessions) setSessions(JSON.parse(savedSessions));
+  }, []);
+
+  // Save data to localStorage
+  useEffect(() => {
+    localStorage.setItem('studyGoals', JSON.stringify(goals));
+  }, [goals]);
+
+  useEffect(() => {
+    localStorage.setItem('studySessions', JSON.stringify(sessions));
+  }, [sessions]);
+
+  // Timer functionality
+  useEffect(() => {
+    let interval: NodeJS.Timeout;
+    if (isTimerRunning) {
+      interval = setInterval(() => {
+        setTimerSeconds(prev => prev + 1);
+      }, 1000);
+    }
+    return () => clearInterval(interval);
+  }, [isTimerRunning]);
+
+  const formatTime = (seconds: number) => {
+    const hrs = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  const startTimer = (goalId: string) => {
+    setTimerGoalId(goalId);
+    setTimerSeconds(0);
+    setIsTimerRunning(true);
+  };
+
+  const stopTimer = () => {
+    if (timerGoalId && timerSeconds > 60) {
+      const newSession: StudySession = {
+        id: Date.now().toString(),
+        goalId: timerGoalId,
+        duration: Math.floor(timerSeconds / 60),
+        date: new Date().toISOString().split('T')[0],
+        notes: ''
+      };
+      setSessions([...sessions, newSession]);
+    }
+    setIsTimerRunning(false);
+    setTimerSeconds(0);
+    setTimerGoalId(null);
+  };
+
+  const addGoalFromTemplate = (template: typeof studyTemplates[0]) => {
+    const newGoal: StudyGoal = {
+      id: Date.now().toString(),
+      title: template.name,
+      description: template.description,
+      targetDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+      category: template.subjects[0],
+      priority: 'high',
+      progress: 0,
+      milestones: template.milestones.map((m, i) => ({
+        id: `${Date.now()}-${i}`,
+        title: m,
+        dueDate: new Date(Date.now() + (i + 1) * 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+        completed: false
+      })),
+      tasks: [],
+      createdAt: new Date().toISOString()
+    };
+    setGoals([...goals, newGoal]);
+  };
+
+  const toggleMilestone = (goalId: string, milestoneId: string) => {
+    setGoals(goals.map(goal => {
+      if (goal.id === goalId) {
+        const updatedMilestones = goal.milestones.map(m => 
+          m.id === milestoneId ? { ...m, completed: !m.completed } : m
+        );
+        const completedCount = updatedMilestones.filter(m => m.completed).length;
+        const progress = Math.round((completedCount / updatedMilestones.length) * 100);
+        return { ...goal, milestones: updatedMilestones, progress };
+      }
+      return goal;
+    }));
+  };
+
+  const deleteGoal = (goalId: string) => {
+    setGoals(goals.filter(g => g.id !== goalId));
+    setSessions(sessions.filter(s => s.goalId !== goalId));
+  };
+
+  const getTotalStudyTime = () => {
+    return sessions.reduce((acc, s) => acc + s.duration, 0);
+  };
+
+  const getWeeklyStudyTime = () => {
+    const weekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    return sessions.filter(s => s.date >= weekAgo).reduce((acc, s) => acc + s.duration, 0);
+  };
+
+  const getStreakDays = () => {
+    if (sessions.length === 0) return 0;
+    const dates = Array.from(new Set(sessions.map(s => s.date))).sort().reverse();
+    let streak = 0;
+    const today = new Date().toISOString().split('T')[0];
+    let currentDate = today;
+    
+    for (const date of dates) {
+      if (date === currentDate || date === new Date(new Date(currentDate).getTime() - 24 * 60 * 60 * 1000).toISOString().split('T')[0]) {
+        streak++;
+        currentDate = date;
+      } else {
+        break;
+      }
+    }
+    return streak;
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 pt-20 pb-16">
+      {/* Hero Section */}
+      <section className="relative py-12 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-600 to-accent-600 opacity-95"></div>
+        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yIDItNCAyLTRzLTIgMi0yIDR6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-20"></div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center text-white"
+          >
+            <h1 className="text-4xl md:text-5xl font-display font-bold mb-4">
+              📚 Study Planner & Career Roadmap
+            </h1>
+            <p className="text-xl text-white/90 max-w-3xl mx-auto">
+              Plan your academic journey, track your progress, and achieve your career goals with our comprehensive study planner
+            </p>
+          </motion.div>
+
+          {/* Stats Cards */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+            {[
+              { label: 'Active Goals', value: goals.length, icon: Target, color: 'from-blue-500 to-blue-600' },
+              { label: 'Total Study Time', value: `${getTotalStudyTime()}m`, icon: Clock, color: 'from-green-500 to-green-600' },
+              { label: 'This Week', value: `${getWeeklyStudyTime()}m`, icon: TrendingUp, color: 'from-purple-500 to-purple-600' },
+              { label: 'Day Streak', value: getStreakDays(), icon: Award, color: 'from-orange-500 to-orange-600' }
+            ].map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                className="bg-white/10 backdrop-blur-sm rounded-2xl p-4 border border-white/20"
+              >
+                <div className={`w-10 h-10 rounded-xl bg-gradient-to-r ${stat.color} flex items-center justify-center mb-2`}>
+                  <stat.icon className="w-5 h-5 text-white" />
+                </div>
+                <div className="text-2xl font-bold text-white">{stat.value}</div>
+                <div className="text-white/70 text-sm">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Timer Bar (when active) */}
+      <AnimatePresence>
+        {isTimerRunning && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="sticky top-16 z-40 bg-gradient-to-r from-green-500 to-teal-500 text-white py-3 shadow-lg"
+          >
+            <div className="max-w-7xl mx-auto px-4 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+                <span className="font-medium">
+                  Studying: {goals.find(g => g.id === timerGoalId)?.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="text-2xl font-mono font-bold">{formatTime(timerSeconds)}</span>
+                <button
+                  onClick={stopTimer}
+                  className="flex items-center gap-2 px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors"
+                >
+                  <Pause className="w-4 h-4" />
+                  Stop & Save
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Navigation Tabs */}
+      <div className="sticky top-16 z-30 bg-white/80 backdrop-blur-sm border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex gap-1 py-2 overflow-x-auto">
+            {[
+              { id: 'goals', label: 'My Goals', icon: Target },
+              { id: 'schedule', label: 'Study Templates', icon: Calendar },
+              { id: 'progress', label: 'Progress', icon: BarChart3 },
+              { id: 'resources', label: 'Resources', icon: BookOpen }
+            ].map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id as any)}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
+                  activeTab === tab.id
+                    ? 'bg-primary-100 text-primary-600'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                <tab.icon className="w-4 h-4" />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* Goals Tab */}
+        {activeTab === 'goals' && (
+          <div className="space-y-6">
+            {/* Quick Actions */}
+            <div className="flex flex-wrap gap-4 items-center justify-between">
+              <h2 className="text-2xl font-bold text-gray-800">Your Study Goals</h2>
+              <button
+                onClick={() => setShowAddGoal(true)}
+                className="btn-primary flex items-center gap-2"
+              >
+                <Plus className="w-5 h-5" />
+                Add Custom Goal
+              </button>
+            </div>
+
+            {goals.length === 0 ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center py-16 bg-white rounded-3xl shadow-soft"
+              >
+                <div className="w-20 h-20 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-4">
+                  <Target className="w-10 h-10 text-primary-500" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">No Goals Yet</h3>
+                <p className="text-gray-600 mb-6 max-w-md mx-auto">
+                  Start by choosing a study template or create your own custom goal to begin your journey
+                </p>
+                <button
+                  onClick={() => setActiveTab('schedule')}
+                  className="btn-primary"
+                >
+                  Browse Study Templates
+                </button>
+              </motion.div>
+            ) : (
+              <div className="grid md:grid-cols-2 gap-6">
+                {goals.map((goal, index) => (
+                  <motion.div
+                    key={goal.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-white rounded-2xl shadow-soft overflow-hidden"
+                  >
+                    <div className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div>
+                          <h3 className="text-xl font-bold text-gray-800">{goal.title}</h3>
+                          <p className="text-gray-600 text-sm mt-1">{goal.description}</p>
+                        </div>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => deleteGoal(goal.id)}
+                            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Progress Bar */}
+                      <div className="mb-4">
+                        <div className="flex items-center justify-between text-sm mb-2">
+                          <span className="text-gray-600">Progress</span>
+                          <span className="font-semibold text-primary-600">{goal.progress}%</span>
+                        </div>
+                        <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${goal.progress}%` }}
+                            className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Milestones */}
+                      <div className="space-y-2 mb-4">
+                        <h4 className="text-sm font-semibold text-gray-700">Milestones</h4>
+                        {goal.milestones.slice(0, 3).map((milestone) => (
+                          <div
+                            key={milestone.id}
+                            onClick={() => toggleMilestone(goal.id, milestone.id)}
+                            className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer transition-colors ${
+                              milestone.completed ? 'bg-green-50' : 'bg-gray-50 hover:bg-gray-100'
+                            }`}
+                          >
+                            <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                              milestone.completed 
+                                ? 'bg-green-500 border-green-500' 
+                                : 'border-gray-300'
+                            }`}>
+                              {milestone.completed && <Check className="w-3 h-3 text-white" />}
+                            </div>
+                            <span className={`text-sm ${milestone.completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+                              {milestone.title}
+                            </span>
+                          </div>
+                        ))}
+                        {goal.milestones.length > 3 && (
+                          <button
+                            onClick={() => setSelectedGoal(goal)}
+                            className="text-sm text-primary-600 hover:text-primary-700"
+                          >
+                            +{goal.milestones.length - 3} more milestones
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Actions */}
+                      <div className="flex gap-2">
+                        {!isTimerRunning && (
+                          <button
+                            onClick={() => startTimer(goal.id)}
+                            className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-xl transition-colors"
+                          >
+                            <Play className="w-4 h-4" />
+                            Start Studying
+                          </button>
+                        )}
+                        <button
+                          onClick={() => setSelectedGoal(goal)}
+                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 text-gray-600 hover:bg-gray-50 rounded-xl transition-colors"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                          View Details
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Footer Stats */}
+                    <div className="px-6 py-3 bg-gray-50 border-t border-gray-100 flex items-center justify-between text-sm">
+                      <span className="text-gray-600">
+                        <Calendar className="w-4 h-4 inline mr-1" />
+                        Target: {new Date(goal.targetDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                      </span>
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                        goal.priority === 'high' ? 'bg-red-100 text-red-600' :
+                        goal.priority === 'medium' ? 'bg-yellow-100 text-yellow-600' :
+                        'bg-green-100 text-green-600'
+                      }`}>
+                        {goal.priority.charAt(0).toUpperCase() + goal.priority.slice(1)} Priority
+                      </span>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Study Templates Tab */}
+        {activeTab === 'schedule' && (
+          <div className="space-y-6">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">Study Templates</h2>
+              <p className="text-gray-600">Choose a pre-built study plan for popular exams and courses</p>
+            </div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {studyTemplates.map((template, index) => (
+                <motion.div
+                  key={template.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                  className="bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-lg transition-all group"
+                >
+                  <div className={`h-2 bg-gradient-to-r ${template.color}`}></div>
+                  <div className="p-6">
+                    <div className="flex items-center gap-3 mb-4">
+                      <span className="text-3xl">{template.icon}</span>
+                      <div>
+                        <h3 className="font-bold text-gray-800">{template.name}</h3>
+                        <span className="text-sm text-gray-500">{template.duration}</span>
+                      </div>
+                    </div>
+
+                    <p className="text-gray-600 text-sm mb-4">{template.description}</p>
+
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {template.subjects.slice(0, 3).map((subject, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-lg"
+                        >
+                          {subject}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="space-y-2 mb-4">
+                      <h4 className="text-sm font-semibold text-gray-700">Key Milestones:</h4>
+                      {template.milestones.map((milestone, i) => (
+                        <div key={i} className="flex items-center gap-2 text-sm text-gray-600">
+                          <ChevronRight className="w-4 h-4 text-primary-500" />
+                          {milestone}
+                        </div>
+                      ))}
+                    </div>
+
+                    <button
+                      onClick={() => addGoalFromTemplate(template)}
+                      className={`w-full py-3 rounded-xl font-medium text-white bg-gradient-to-r ${template.color} hover:opacity-90 transition-opacity flex items-center justify-center gap-2`}
+                    >
+                      <Plus className="w-5 h-5" />
+                      Add to My Goals
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Custom Goal Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-gradient-to-r from-gray-800 to-gray-900 rounded-3xl p-8 text-white mt-8"
+            >
+              <div className="flex flex-col md:flex-row items-center gap-6">
+                <div className="w-20 h-20 bg-white/10 rounded-2xl flex items-center justify-center">
+                  <Lightbulb className="w-10 h-10 text-yellow-400" />
+                </div>
+                <div className="flex-1 text-center md:text-left">
+                  <h3 className="text-2xl font-bold mb-2">Create Custom Study Plan</h3>
+                  <p className="text-gray-300">
+                    Have a specific goal in mind? Create a personalized study plan with your own milestones and timeline
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowAddGoal(true)}
+                  className="px-6 py-3 bg-white text-gray-800 rounded-xl font-medium hover:bg-gray-100 transition-colors flex items-center gap-2"
+                >
+                  <Plus className="w-5 h-5" />
+                  Create Custom Goal
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+
+        {/* Progress Tab */}
+        {activeTab === 'progress' && (
+          <div className="space-y-6">
+            <h2 className="text-2xl font-bold text-gray-800">Your Progress</h2>
+
+            {sessions.length === 0 ? (
+              <div className="text-center py-16 bg-white rounded-3xl shadow-soft">
+                <div className="w-20 h-20 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                  <BarChart3 className="w-10 h-10 text-purple-500" />
+                </div>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">No Study Sessions Yet</h3>
+                <p className="text-gray-600 mb-6">
+                  Start a study session to track your progress
+                </p>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Weekly Summary */}
+                <div className="bg-white rounded-2xl shadow-soft p-6 md:col-span-2 lg:col-span-3">
+                  <h3 className="font-bold text-gray-800 mb-4">Weekly Activity</h3>
+                  <div className="flex items-end gap-2 h-40">
+                    {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, i) => {
+                      const dayDate = new Date();
+                      dayDate.setDate(dayDate.getDate() - dayDate.getDay() + i + 1);
+                      const dateStr = dayDate.toISOString().split('T')[0];
+                      const dayMinutes = sessions
+                        .filter(s => s.date === dateStr)
+                        .reduce((acc, s) => acc + s.duration, 0);
+                      const maxMinutes = Math.max(...sessions.map(s => s.duration), 60);
+                      const height = Math.max((dayMinutes / maxMinutes) * 100, 5);
+
+                      return (
+                        <div key={day} className="flex-1 flex flex-col items-center">
+                          <div className="w-full flex flex-col items-center gap-1">
+                            <span className="text-xs text-gray-500">{dayMinutes}m</span>
+                            <div 
+                              className="w-full bg-gradient-to-t from-primary-500 to-primary-400 rounded-t-lg transition-all"
+                              style={{ height: `${height}px` }}
+                            ></div>
+                          </div>
+                          <span className="text-xs text-gray-600 mt-2">{day}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Recent Sessions */}
+                <div className="bg-white rounded-2xl shadow-soft p-6 md:col-span-2 lg:col-span-3">
+                  <h3 className="font-bold text-gray-800 mb-4">Recent Study Sessions</h3>
+                  <div className="space-y-3">
+                    {sessions.slice(-10).reverse().map((session) => {
+                      const goal = goals.find(g => g.id === session.goalId);
+                      return (
+                        <div
+                          key={session.id}
+                          className="flex items-center justify-between p-3 bg-gray-50 rounded-xl"
+                        >
+                          <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
+                              <BookOpen className="w-5 h-5 text-primary-500" />
+                            </div>
+                            <div>
+                              <h4 className="font-medium text-gray-800">{goal?.title || 'Study Session'}</h4>
+                              <span className="text-sm text-gray-500">{session.date}</span>
+                            </div>
+                          </div>
+                          <span className="font-medium text-gray-700">{session.duration} minutes</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Resources Tab */}
+        {activeTab === 'resources' && (
+          <div className="space-y-8">
+            <div className="text-center mb-8">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">Study Resources</h2>
+              <p className="text-gray-600">Curated learning materials to support your journey</p>
+            </div>
+
+            {studyResources.map((category, index) => (
+              <motion.div
+                key={category.category}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.1 }}
+              >
+                <h3 className="text-lg font-bold text-gray-800 mb-4">{category.category}</h3>
+                <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {category.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className="bg-white p-4 rounded-xl shadow-soft hover:shadow-lg transition-all cursor-pointer group"
+                    >
+                      <div className="flex items-center gap-3 mb-2">
+                        <span className="text-2xl">{item.icon}</span>
+                        <h4 className="font-medium text-gray-800 group-hover:text-primary-600 transition-colors">
+                          {item.name}
+                        </h4>
+                      </div>
+                      <p className="text-sm text-gray-600">{item.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
+
+            {/* Tips Section */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-3xl p-8 border border-yellow-200"
+            >
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Lightbulb className="w-6 h-6 text-yellow-600" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3">Study Tips for Success</h3>
+                  <ul className="space-y-2 text-gray-600">
+                    <li className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span>Use the Pomodoro Technique: 25 minutes of focused study, 5 minutes break</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span>Review notes within 24 hours to improve retention by 60%</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span>Practice active recall instead of passive reading</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span>Get 7-8 hours of sleep - it's crucial for memory consolidation</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Check className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                      <span>Teach what you learn to reinforce understanding</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </div>
+
+      {/* Add Custom Goal Modal */}
+      <AnimatePresence>
+        {showAddGoal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setShowAddGoal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-bold text-gray-800">Create Study Goal</h2>
+                  <button
+                    onClick={() => setShowAddGoal(false)}
+                    className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <form onSubmit={(e) => {
+                  e.preventDefault();
+                  const formData = new FormData(e.currentTarget);
+                  const newGoal: StudyGoal = {
+                    id: Date.now().toString(),
+                    title: formData.get('title') as string,
+                    description: formData.get('description') as string,
+                    targetDate: formData.get('targetDate') as string,
+                    category: formData.get('category') as string,
+                    priority: formData.get('priority') as 'high' | 'medium' | 'low',
+                    progress: 0,
+                    milestones: [],
+                    tasks: [],
+                    createdAt: new Date().toISOString()
+                  };
+                  setGoals([...goals, newGoal]);
+                  setShowAddGoal(false);
+                }} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Goal Title</label>
+                    <input
+                      type="text"
+                      name="title"
+                      required
+                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      placeholder="e.g., Complete JEE Preparation"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                    <textarea
+                      name="description"
+                      rows={3}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      placeholder="Describe your goal..."
+                    ></textarea>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Target Date</label>
+                      <input
+                        type="date"
+                        name="targetDate"
+                        required
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                      <select
+                        name="category"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      >
+                        <option value="Engineering">Engineering</option>
+                        <option value="Medical">Medical</option>
+                        <option value="Management">Management</option>
+                        <option value="Civil Services">Civil Services</option>
+                        <option value="Abroad Studies">Abroad Studies</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+                    <div className="flex gap-4">
+                      {['high', 'medium', 'low'].map((priority) => (
+                        <label key={priority} className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="radio"
+                            name="priority"
+                            value={priority}
+                            defaultChecked={priority === 'medium'}
+                            className="text-primary-600 focus:ring-primary-500"
+                          />
+                          <span className="capitalize">{priority}</span>
+                        </label>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-3 pt-4">
+                    <button
+                      type="button"
+                      onClick={() => setShowAddGoal(false)}
+                      className="flex-1 px-4 py-2 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      className="flex-1 btn-primary flex items-center justify-center gap-2"
+                    >
+                      <Save className="w-4 h-4" />
+                      Create Goal
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Goal Details Modal */}
+      <AnimatePresence>
+        {selectedGoal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            onClick={() => setSelectedGoal(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-6">
+                  <h2 className="text-2xl font-bold text-gray-800">{selectedGoal.title}</h2>
+                  <button
+                    onClick={() => setSelectedGoal(null)}
+                    className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <p className="text-gray-600 mb-6">{selectedGoal.description}</p>
+
+                {/* Progress */}
+                <div className="mb-6">
+                  <div className="flex items-center justify-between text-sm mb-2">
+                    <span className="font-medium text-gray-700">Overall Progress</span>
+                    <span className="font-bold text-primary-600">{selectedGoal.progress}%</span>
+                  </div>
+                  <div className="h-4 bg-gray-100 rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full"
+                      style={{ width: `${selectedGoal.progress}%` }}
+                    />
+                  </div>
+                </div>
+
+                {/* All Milestones */}
+                <div className="mb-6">
+                  <h3 className="font-bold text-gray-800 mb-4">All Milestones</h3>
+                  <div className="space-y-2">
+                    {selectedGoal.milestones.map((milestone) => (
+                      <div
+                        key={milestone.id}
+                        onClick={() => toggleMilestone(selectedGoal.id, milestone.id)}
+                        className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors ${
+                          milestone.completed ? 'bg-green-50' : 'bg-gray-50 hover:bg-gray-100'
+                        }`}
+                      >
+                        <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                          milestone.completed 
+                            ? 'bg-green-500 border-green-500' 
+                            : 'border-gray-300'
+                        }`}>
+                          {milestone.completed && <Check className="w-4 h-4 text-white" />}
+                        </div>
+                        <div className="flex-1">
+                          <span className={`${milestone.completed ? 'line-through text-gray-400' : 'text-gray-700'}`}>
+                            {milestone.title}
+                          </span>
+                        </div>
+                        <span className="text-sm text-gray-500">
+                          Due: {new Date(milestone.dueDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="flex gap-3">
+                  {!isTimerRunning && (
+                    <button
+                      onClick={() => {
+                        startTimer(selectedGoal.id);
+                        setSelectedGoal(null);
+                      }}
+                      className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-green-500 hover:bg-green-600 text-white rounded-xl transition-colors"
+                    >
+                      <Play className="w-5 h-5" />
+                      Start Studying
+                    </button>
+                  )}
+                  <button
+                    onClick={() => setSelectedGoal(null)}
+                    className="flex-1 px-4 py-3 border border-gray-200 text-gray-600 hover:bg-gray-50 rounded-xl transition-colors"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default StudyPlannerPage;

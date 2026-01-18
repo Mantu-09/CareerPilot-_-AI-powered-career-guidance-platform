@@ -1,0 +1,493 @@
+import React, { useState } from 'react';
+import {
+  Search,
+  Filter,
+  Plus,
+  MoreVertical,
+  Mail,
+  Phone,
+  Calendar,
+  TrendingUp,
+  Download,
+  UserPlus,
+  ChevronDown,
+  Eye,
+  Edit2,
+  MessageSquare,
+  Award,
+  X
+} from 'lucide-react';
+
+// Mock students data
+const mockStudents = [
+  {
+    id: '1',
+    name: 'Rahul Kumar',
+    email: 'rahul@example.com',
+    phone: '+91 98765 43210',
+    class: 'Mathematics - JEE Advanced',
+    grade: '11th',
+    enrollmentDate: '2025-10-15',
+    status: 'active',
+    sessionsAttended: 24,
+    sessionsMissed: 2,
+    progress: 78,
+    lastAttendance: '2025-12-25',
+    paymentStatus: 'paid',
+    avatar: null,
+    parentName: 'Mr. Kumar',
+    parentPhone: '+91 98765 43211',
+  },
+  {
+    id: '2',
+    name: 'Priya Sharma',
+    email: 'priya@example.com',
+    phone: '+91 98765 43220',
+    class: 'Physics - NEET',
+    grade: '12th',
+    enrollmentDate: '2025-09-01',
+    status: 'active',
+    sessionsAttended: 36,
+    sessionsMissed: 1,
+    progress: 85,
+    lastAttendance: '2025-12-26',
+    paymentStatus: 'paid',
+    avatar: null,
+    parentName: 'Mrs. Sharma',
+    parentPhone: '+91 98765 43221',
+  },
+  {
+    id: '3',
+    name: 'Amit Singh',
+    email: 'amit@example.com',
+    phone: '+91 98765 43230',
+    class: 'Chemistry - JEE Main',
+    grade: '11th',
+    enrollmentDate: '2025-11-01',
+    status: 'active',
+    sessionsAttended: 16,
+    sessionsMissed: 4,
+    progress: 62,
+    lastAttendance: '2025-12-24',
+    paymentStatus: 'pending',
+    avatar: null,
+    parentName: 'Mr. Singh',
+    parentPhone: '+91 98765 43231',
+  },
+  {
+    id: '4',
+    name: 'Neha Gupta',
+    email: 'neha@example.com',
+    phone: '+91 98765 43240',
+    class: 'Mathematics - Board',
+    grade: '10th',
+    enrollmentDate: '2025-08-15',
+    status: 'paused',
+    sessionsAttended: 28,
+    sessionsMissed: 3,
+    progress: 70,
+    lastAttendance: '2025-12-20',
+    paymentStatus: 'overdue',
+    avatar: null,
+    parentName: 'Mr. Gupta',
+    parentPhone: '+91 98765 43241',
+  },
+];
+
+const TeacherStudents: React.FC = () => {
+  const [students, setStudents] = useState(mockStudents);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [selectedStudent, setSelectedStudent] = useState<any>(null);
+  const [showDetailModal, setShowDetailModal] = useState(false);
+
+  const filteredStudents = students.filter(student => {
+    const matchesSearch = student.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                         student.email.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesStatus = statusFilter === 'all' || student.status === statusFilter;
+    return matchesSearch && matchesStatus;
+  });
+
+  const stats = {
+    total: students.length,
+    active: students.filter(s => s.status === 'active').length,
+    paused: students.filter(s => s.status === 'paused').length,
+    pendingPayments: students.filter(s => s.paymentStatus === 'pending' || s.paymentStatus === 'overdue').length,
+  };
+
+  const getStatusBadge = (status: string) => {
+    const styles: Record<string, string> = {
+      active: 'bg-green-100 text-green-700',
+      paused: 'bg-yellow-100 text-yellow-700',
+      dropped: 'bg-red-100 text-red-700',
+      pending: 'bg-gray-100 text-gray-700',
+    };
+    return styles[status] || styles.pending;
+  };
+
+  const getPaymentBadge = (status: string) => {
+    const styles: Record<string, string> = {
+      paid: 'bg-green-100 text-green-700',
+      pending: 'bg-yellow-100 text-yellow-700',
+      overdue: 'bg-red-100 text-red-700',
+    };
+    return styles[status] || styles.pending;
+  };
+
+  const getProgressColor = (progress: number) => {
+    if (progress >= 80) return 'bg-green-500';
+    if (progress >= 60) return 'bg-yellow-500';
+    return 'bg-red-500';
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">Students</h1>
+          <p className="text-gray-500">Manage your enrolled students</p>
+        </div>
+        <div className="flex gap-3">
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+            <Download size={18} />
+            Export
+          </button>
+          <button 
+            onClick={() => setShowAddModal(true)}
+            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+          >
+            <UserPlus size={18} />
+            Add Student
+          </button>
+        </div>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <p className="text-sm text-gray-500">Total Students</p>
+          <p className="text-2xl font-bold text-gray-800">{stats.total}</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <p className="text-sm text-gray-500">Active</p>
+          <p className="text-2xl font-bold text-green-600">{stats.active}</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <p className="text-sm text-gray-500">Paused</p>
+          <p className="text-2xl font-bold text-yellow-600">{stats.paused}</p>
+        </div>
+        <div className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
+          <p className="text-sm text-gray-500">Payment Pending</p>
+          <p className="text-2xl font-bold text-red-600">{stats.pendingPayments}</p>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-4">
+        <div className="flex flex-col md:flex-row gap-4">
+          <div className="flex-1 relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+            <input
+              type="text"
+              placeholder="Search students..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            />
+          </div>
+          <div className="flex gap-3">
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+            >
+              <option value="all">All Status</option>
+              <option value="active">Active</option>
+              <option value="paused">Paused</option>
+              <option value="dropped">Dropped</option>
+            </select>
+            <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+              <Filter size={18} />
+              More Filters
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Students Table */}
+      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Student</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Class</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Progress</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Attendance</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Payment</th>
+                <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {filteredStudents.map((student) => (
+                <tr key={student.id} className="hover:bg-gray-50 transition-colors">
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center">
+                        <span className="font-medium text-indigo-600">
+                          {student.name.charAt(0)}
+                        </span>
+                      </div>
+                      <div>
+                        <p className="font-medium text-gray-800">{student.name}</p>
+                        <p className="text-sm text-gray-500">{student.email}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <p className="text-gray-800">{student.class}</p>
+                    <p className="text-sm text-gray-500">Grade {student.grade}</p>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-2">
+                      <div className="w-20 bg-gray-200 rounded-full h-2">
+                        <div 
+                          className={`h-2 rounded-full ${getProgressColor(student.progress)}`}
+                          style={{ width: `${student.progress}%` }}
+                        ></div>
+                      </div>
+                      <span className="text-sm text-gray-600">{student.progress}%</span>
+                    </div>
+                  </td>
+                  <td className="px-6 py-4">
+                    <p className="text-gray-800">{student.sessionsAttended} sessions</p>
+                    <p className="text-sm text-gray-500">{student.sessionsMissed} missed</p>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStatusBadge(student.status)}`}>
+                      {student.status}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getPaymentBadge(student.paymentStatus)}`}>
+                      {student.paymentStatus}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4">
+                    <div className="flex items-center gap-2">
+                      <button 
+                        onClick={() => {
+                          setSelectedStudent(student);
+                          setShowDetailModal(true);
+                        }}
+                        className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                        title="View Details"
+                      >
+                        <Eye size={18} />
+                      </button>
+                      <button 
+                        className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                        title="Send Message"
+                      >
+                        <MessageSquare size={18} />
+                      </button>
+                      <button 
+                        className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                        title="More Options"
+                      >
+                        <MoreVertical size={18} />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {filteredStudents.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-gray-500">No students found</p>
+          </div>
+        )}
+      </div>
+
+      {/* Add Student Modal */}
+      {showAddModal && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-gray-800">Add New Student</h2>
+              <button onClick={() => setShowAddModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                  <input type="text" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                  <input type="text" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                <input type="email" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                <input type="tel" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Select Class</label>
+                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                  <option>Mathematics - JEE Advanced</option>
+                  <option>Physics - NEET</option>
+                  <option>Chemistry - JEE Main</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">Grade</label>
+                <select className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500">
+                  <option>10th</option>
+                  <option>11th</option>
+                  <option>12th</option>
+                </select>
+              </div>
+              <div className="border-t border-gray-100 pt-4">
+                <h3 className="font-medium text-gray-800 mb-3">Parent/Guardian Details</h3>
+                <div className="space-y-3">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Parent Name</label>
+                    <input type="text" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Parent Phone</label>
+                    <input type="tel" className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="p-6 border-t border-gray-100 flex gap-3 justify-end">
+              <button 
+                onClick={() => setShowAddModal(false)}
+                className="px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                Add Student
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Student Detail Modal */}
+      {showDetailModal && selectedStudent && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-gray-800">Student Details</h2>
+              <button onClick={() => setShowDetailModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <X size={20} />
+              </button>
+            </div>
+            <div className="p-6">
+              {/* Profile Header */}
+              <div className="flex items-center gap-4 mb-6">
+                <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center">
+                  <span className="text-2xl font-bold text-indigo-600">
+                    {selectedStudent.name.charAt(0)}
+                  </span>
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-800">{selectedStudent.name}</h3>
+                  <p className="text-gray-500">{selectedStudent.class} • Grade {selectedStudent.grade}</p>
+                  <div className="flex gap-2 mt-2">
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStatusBadge(selectedStudent.status)}`}>
+                      {selectedStudent.status}
+                    </span>
+                    <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getPaymentBadge(selectedStudent.paymentStatus)}`}>
+                      {selectedStudent.paymentStatus}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Contact Info */}
+              <div className="grid grid-cols-2 gap-4 mb-6">
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                  <Mail className="text-gray-400" size={18} />
+                  <div>
+                    <p className="text-xs text-gray-500">Email</p>
+                    <p className="text-sm text-gray-800">{selectedStudent.email}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                  <Phone className="text-gray-400" size={18} />
+                  <div>
+                    <p className="text-xs text-gray-500">Phone</p>
+                    <p className="text-sm text-gray-800">{selectedStudent.phone}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Progress & Stats */}
+              <div className="mb-6">
+                <h4 className="font-medium text-gray-800 mb-3">Progress & Attendance</h4>
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="p-4 bg-gray-50 rounded-lg text-center">
+                    <p className="text-2xl font-bold text-indigo-600">{selectedStudent.progress}%</p>
+                    <p className="text-xs text-gray-500">Overall Progress</p>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg text-center">
+                    <p className="text-2xl font-bold text-green-600">{selectedStudent.sessionsAttended}</p>
+                    <p className="text-xs text-gray-500">Sessions Attended</p>
+                  </div>
+                  <div className="p-4 bg-gray-50 rounded-lg text-center">
+                    <p className="text-2xl font-bold text-red-600">{selectedStudent.sessionsMissed}</p>
+                    <p className="text-xs text-gray-500">Sessions Missed</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Parent Info */}
+              <div className="mb-6">
+                <h4 className="font-medium text-gray-800 mb-3">Parent/Guardian</h4>
+                <div className="p-4 bg-gray-50 rounded-lg">
+                  <p className="text-gray-800">{selectedStudent.parentName}</p>
+                  <p className="text-sm text-gray-500">{selectedStudent.parentPhone}</p>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex gap-3">
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+                  <MessageSquare size={18} />
+                  Send Message
+                </button>
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+                  <Edit2 size={18} />
+                  Edit Details
+                </button>
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                  <Award size={18} />
+                  Update Progress
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default TeacherStudents;

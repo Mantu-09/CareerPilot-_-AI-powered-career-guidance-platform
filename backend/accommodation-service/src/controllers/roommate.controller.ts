@@ -1,0 +1,875 @@
+import { Request, Response } from 'express';
+import { Op } from 'sequelize';
+import { RoommateProfile, RoommateMatch } from '../models';
+import { v4 as uuidv4 } from 'uuid';
+
+// ============================================
+// RentMate - Smart Roommate Matching Controller
+// Privacy-First, Personality-Based Matching
+// ============================================
+
+/**
+ * Calculate compatibility score between two roommate profiles
+ * Uses weighted scoring across multiple lifestyle categories
+ */
+const calculateCompatibility = (profile1: any, profile2: any): {
+  overall: number;
+  lifestyle: number;
+  habits: number;
+  social: number;
+  preferences: number;
+  details: object;
+} => {
+  let lifestyleScore = 0;
+  let habitsScore = 0;
+  let socialScore = 0;
+  let preferencesScore = 0;
+  const details: any = {};
+
+  // ===== LIFESTYLE SCORE (Weight: 30%) =====
+  // Sleep schedule matching
+  const sleepMatch = profile1.sleep_schedule === profile2.sleep_schedule;
+  details.sleep_schedule = sleepMatch ? 100 : 
+    (Math.abs(['early_bird', 'normal', 'night_owl', 'flexible'].indexOf(profile1.sleep_schedule) - 
+     ['early_bird', 'normal', 'night_owl', 'flexible'].indexOf(profile2.sleep_schedule)) === 1 ? 60 : 30);
+  lifestyleScore += details.sleep_schedule * 0.35;
+
+  // Cleanliness matching
+  const cleanMatch = profile1.cleanliness_level === profile2.cleanliness_level;
+  details.cleanliness = cleanMatch ? 100 :
+    (Math.abs(['very_tidy', 'tidy', 'moderate', 'relaxed'].indexOf(profile1.cleanliness_level) -
+     ['very_tidy', 'tidy', 'moderate', 'relaxed'].indexOf(profile2.cleanliness_level)) === 1 ? 70 : 40);
+  lifestyleScore += details.cleanliness * 0.35;
+
+  // Noise tolerance matching
+  const noiseMatch = profile1.noise_tolerance === profile2.noise_tolerance;
+  details.noise_tolerance = noiseMatch ? 100 :
+    (Math.abs(['silent', 'quiet', 'moderate', 'loud_ok'].indexOf(profile1.noise_tolerance) -
+     ['silent', 'quiet', 'moderate', 'loud_ok'].indexOf(profile2.noise_tolerance)) === 1 ? 65 : 35);
+  lifestyleScore += details.noise_tolerance * 0.30;
+
+  // ===== HABITS SCORE (Weight: 25%) =====
+  // Smoking preference
+  if (profile1.smoking_preference === profile2.smoking_preference) {
+    details.smoking = 100;
+  } else if (profile1.smoking_preference === 'flexible' || profile2.smoking_preference === 'flexible') {
+    details.smoking = 75;
+  } else if (profile1.smoking_preference === 'outside_only' || profile2.smoking_preference === 'outside_only') {
+    details.smoking = 50;
+  } else {
+    details.smoking = 0; // Smoker + No smoking is incompatible
+  }
+  habitsScore += details.smoking * 0.35;
+
+  // Drinking preference
+  if (profile1.drinking_preference === profile2.drinking_preference) {
+    details.drinking = 100;
+  } else if (profile1.drinking_preference === 'social_drinker' || profile2.drinking_preference === 'social_drinker') {
+    details.drinking = 80;
+  } else {
+    details.drinking = 50;
+  }
+  habitsScore += details.drinking * 0.25;
+
+  // Food preference
+  if (profile1.food_preference === profile2.food_preference) {
+    details.food = 100;
+  } else if (profile1.food_preference === 'no_preference' || profile2.food_preference === 'no_preference') {
+    details.food = 90;
+  } else {
+    details.food = 60; // Different but manageable
+  }
+  habitsScore += details.food * 0.20;
+
+  // Pet preference
+  if (profile1.pet_preference === profile2.pet_preference) {
+    details.pets = 100;
+  } else if (profile1.pet_preference === 'loves_pets' && profile2.pet_preference === 'ok_with_pets') {
+    details.pets = 85;
+  } else if (profile1.pet_preference === 'no_pets' && profile2.pet_preference !== 'no_pets') {
+    details.pets = 20; // Incompatible
+  } else {
+    details.pets = 60;
+  }
+  habitsScore += details.pets * 0.20;
+
+  // ===== SOCIAL SCORE (Weight: 25%) =====
+  // Social level matching
+  const socialLevels = ['very_private', 'private', 'ambivert', 'social', 'very_social'];
+  const socialDiff = Math.abs(socialLevels.indexOf(profile1.social_level) - socialLevels.indexOf(profile2.social_level));
+  details.social_level = socialDiff === 0 ? 100 : socialDiff === 1 ? 80 : socialDiff === 2 ? 50 : 30;
+  socialScore += details.social_level * 0.40;
+
+  // Guest policy matching
+  if (profile1.guest_policy === profile2.guest_policy) {
+    details.guests = 100;
+  } else if (profile1.guest_policy === 'flexible' || profile2.guest_policy === 'flexible') {
+    details.guests = 80;
+  } else {
+    details.guests = 40;
+  }
+  socialScore += details.guests * 0.30;
+
+  // Personality type (general compatibility)
+  const introvertTypes = ['introvert', 'ambivert'];
+  const extrovertTypes = ['extrovert', 'ambivert'];
+  if (profile1.personality_type === profile2.personality_type ||
+      (introvertTypes.includes(profile1.personality_type) && introvertTypes.includes(profile2.personality_type)) ||
+      (extrovertTypes.includes(profile1.personality_type) && extrovertTypes.includes(profile2.personality_type))) {
+    details.personality = 100;
+  } else {
+    details.personality = 60; // Opposites can work too
+  }
+  socialScore += details.personality * 0.30;
+
+  // ===== PREFERENCES SCORE (Weight: 20%) =====
+  // Budget overlap
+  const budgetOverlap = !(profile1.budget_max < profile2.budget_min || profile2.budget_max < profile1.budget_min);
+  details.budget = budgetOverlap ? 100 : 40;
+  preferencesScore += details.budget * 0.35;
+
+  // Location preference
+  if (profile1.preferred_city === profile2.preferred_city) {
+    details.location = 100;
+    if (profile1.preferred_locality && profile2.preferred_locality &&
+        profile1.preferred_locality === profile2.preferred_locality) {
+      details.location = 100;
+    }
+  } else {
+    details.location = 30;
+  }
+  preferencesScore += details.location * 0.35;
+
+  // Gender preference compatibility
+  let genderCompatible = false;
+  if (profile1.looking_for_gender === 'any' || profile2.looking_for_gender === 'any') {
+    genderCompatible = true;
+  } else if (profile1.looking_for_gender === profile2.gender && 
+             profile2.looking_for_gender === profile1.gender) {
+    genderCompatible = true;
+  } else if (profile1.looking_for_gender === 'same_gender' && 
+             profile1.gender === profile2.gender) {
+    genderCompatible = true;
+  }
+  details.gender_match = genderCompatible ? 100 : 0;
+  preferencesScore += details.gender_match * 0.30;
+
+  // Calculate final scores (normalized to 100)
+  const finalLifestyle = Math.round(lifestyleScore);
+  const finalHabits = Math.round(habitsScore);
+  const finalSocial = Math.round(socialScore);
+  const finalPreferences = Math.round(preferencesScore);
+
+  // Weighted overall score
+  const overall = Math.round(
+    finalLifestyle * 0.30 +
+    finalHabits * 0.25 +
+    finalSocial * 0.25 +
+    finalPreferences * 0.20
+  );
+
+  return {
+    overall,
+    lifestyle: finalLifestyle,
+    habits: finalHabits,
+    social: finalSocial,
+    preferences: finalPreferences,
+    details
+  };
+};
+
+/**
+ * Apply privacy filters to profile data based on settings
+ */
+const applyPrivacyFilters = (profile: any, viewerProfile: any, isMatched: boolean): any => {
+  const filtered = { ...profile.toJSON() };
+
+  // Remove sensitive fields always
+  delete filtered.email;
+  delete filtered.phone;
+  delete filtered.user_id;
+
+  // Apply photo visibility
+  if (filtered.show_photo_to === 'no_one' ||
+      (filtered.show_photo_to === 'matches_only' && !isMatched) ||
+      (filtered.show_photo_to === 'verified_only' && !viewerProfile.is_verified)) {
+    filtered.profile_photo = null;
+  }
+
+  // Apply contact visibility
+  if (filtered.show_contact_to === 'no_one' ||
+      (filtered.show_contact_to === 'matches_only' && !isMatched) ||
+      (filtered.show_contact_to === 'connected_only' && !isMatched)) {
+    filtered.phone = null;
+    filtered.email = null;
+  }
+
+  // Anonymous mode
+  if (filtered.anonymous_until_match && !isMatched) {
+    filtered.first_name = 'Anonymous';
+    filtered.last_name = '';
+    filtered.profile_photo = null;
+    filtered.institution_name = null;
+    filtered.occupation_details = null;
+  }
+
+  // Hide institution if setting is off
+  if (!filtered.show_institution) {
+    filtered.institution_name = null;
+    filtered.occupation_details = null;
+  }
+
+  // Hide exact location if setting is off
+  if (!filtered.show_exact_location) {
+    filtered.current_locality = 'Area hidden';
+  }
+
+  return filtered;
+};
+
+// ============================================
+// Controller Methods
+// ============================================
+
+/**
+ * Create or update roommate profile
+ */
+export const createOrUpdateProfile = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.body.user_id || uuidv4(); // In real app, get from auth
+    
+    // Check if profile exists
+    let profile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    
+    if (profile) {
+      // Update existing
+      await profile.update(req.body);
+      res.json({
+        success: true,
+        message: 'Profile updated successfully',
+        data: profile
+      });
+    } else {
+      // Create new
+      profile = await RoommateProfile.create({
+        ...req.body,
+        user_id: userId,
+        id: uuidv4()
+      });
+      res.status(201).json({
+        success: true,
+        message: 'Profile created successfully',
+        data: profile
+      });
+    }
+  } catch (error: any) {
+    console.error('Error creating/updating profile:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to save profile',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Get current user's profile
+ */
+export const getMyProfile = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.query.user_id as string || req.body.user_id;
+    
+    const profile = await RoommateProfile.findOne({
+      where: { user_id: userId }
+    });
+
+    if (!profile) {
+      res.status(404).json({
+        success: false,
+        message: 'Profile not found. Please create your roommate profile first.'
+      });
+      return;
+    }
+
+    res.json({
+      success: true,
+      data: profile
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch profile',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Get profile by ID (with privacy filters)
+ */
+export const getProfileById = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const viewerId = req.query.viewer_id as string;
+
+    const profile = await RoommateProfile.findByPk(id);
+
+    if (!profile) {
+      res.status(404).json({
+        success: false,
+        message: 'Profile not found'
+      });
+      return;
+    }
+
+    // Check if viewer and profile are matched
+    let isMatched = false;
+    if (viewerId) {
+      const viewerProfile = await RoommateProfile.findOne({ where: { user_id: viewerId } });
+      if (viewerProfile) {
+        const match = await RoommateMatch.findOne({
+          where: {
+            is_mutual: true,
+            [Op.or]: [
+              { profile_id_1: viewerProfile.id, profile_id_2: id },
+              { profile_id_1: id, profile_id_2: viewerProfile.id }
+            ]
+          }
+        });
+        isMatched = !!match;
+
+        // Apply privacy filters
+        const filteredProfile = applyPrivacyFilters(profile, viewerProfile, isMatched);
+        res.json({
+          success: true,
+          data: filteredProfile,
+          is_matched: isMatched
+        });
+        return;
+      }
+    }
+
+    // No viewer, apply strict privacy
+    const filteredProfile = applyPrivacyFilters(profile, {}, false);
+    res.json({
+      success: true,
+      data: filteredProfile
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch profile',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Find compatible roommates with smart matching
+ */
+export const findMatches = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.query.user_id as string;
+    const { min_score = 50, limit = 20, offset = 0 } = req.query;
+
+    // Get current user's profile
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({
+        success: false,
+        message: 'Please create your profile first'
+      });
+      return;
+    }
+
+    // Get blocked profile IDs
+    const blockedMatches = await RoommateMatch.findAll({
+      where: {
+        [Op.or]: [
+          { profile_id_1: myProfile.id, user_1_action: 'blocked' },
+          { profile_id_2: myProfile.id, user_2_action: 'blocked' }
+        ]
+      }
+    });
+    const blockedIds = blockedMatches.map(m => 
+      m.profile_id_1 === myProfile.id ? m.profile_id_2 : m.profile_id_1
+    );
+
+    // Find potential matches based on basic criteria
+    const whereClause: any = {
+      id: { [Op.ne]: myProfile.id },
+      is_actively_searching: true,
+      is_profile_complete: true
+    };
+
+    // Exclude blocked profiles
+    if (blockedIds.length > 0) {
+      whereClause.id = { [Op.notIn]: [...blockedIds, myProfile.id] };
+    }
+
+    // Filter by preferred cities if set
+    if (myProfile.preferred_cities) {
+      try {
+        const cities = JSON.parse(myProfile.preferred_cities);
+        if (Array.isArray(cities) && cities.length > 0) {
+          // Find profiles whose preferred_cities overlap with user's preferred cities
+          whereClause[Op.or as any] = cities.map((city: string) => ({
+            preferred_cities: { [Op.like]: `%${city}%` }
+          }));
+        }
+      } catch (e) {
+        // Invalid JSON, skip city filter
+      }
+    }
+
+    const potentialMatches = await RoommateProfile.findAll({
+      where: whereClause
+    });
+
+    // Calculate compatibility for each
+    const matchesWithScores = potentialMatches
+      .map(profile => {
+        const compatibility = calculateCompatibility(myProfile, profile);
+        return {
+          profile: applyPrivacyFilters(profile, myProfile, false),
+          compatibility
+        };
+      })
+      .filter(m => m.compatibility.overall >= Number(min_score))
+      .sort((a, b) => b.compatibility.overall - a.compatibility.overall);
+
+    // Paginate
+    const paginatedMatches = matchesWithScores.slice(
+      Number(offset),
+      Number(offset) + Number(limit)
+    );
+
+    res.json({
+      success: true,
+      data: {
+        matches: paginatedMatches,
+        total: matchesWithScores.length,
+        my_profile_id: myProfile.id
+      }
+    });
+  } catch (error: any) {
+    console.error('Error finding matches:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to find matches',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Like or pass on a profile
+ */
+export const likeOrPass = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { target_profile_id, action, is_super_like = false } = req.body;
+    const userId = req.body.user_id;
+
+    // Get my profile
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    // Get target profile
+    const targetProfile = await RoommateProfile.findByPk(target_profile_id);
+    if (!targetProfile) {
+      res.status(404).json({ success: false, message: 'Target profile not found' });
+      return;
+    }
+
+    // Calculate compatibility
+    const compatibility = calculateCompatibility(myProfile, targetProfile);
+
+    // Check if match record exists
+    let match = await RoommateMatch.findOne({
+      where: {
+        [Op.or]: [
+          { profile_id_1: myProfile.id, profile_id_2: target_profile_id },
+          { profile_id_1: target_profile_id, profile_id_2: myProfile.id }
+        ]
+      }
+    });
+
+    const actionValue = is_super_like ? 'super_liked' : action;
+    const now = new Date();
+
+    if (match) {
+      // Update existing match
+      if (match.profile_id_1 === myProfile.id) {
+        match.user_1_action = actionValue;
+        match.user_1_action_date = now;
+      } else {
+        match.user_2_action = actionValue;
+        match.user_2_action_date = now;
+      }
+
+      // Check for mutual like
+      const bothLiked = 
+        (match.user_1_action === 'liked' || match.user_1_action === 'super_liked') &&
+        (match.user_2_action === 'liked' || match.user_2_action === 'super_liked');
+
+      if (bothLiked && !match.is_mutual) {
+        match.is_mutual = true;
+        match.mutual_date = now;
+        match.status = 'mutual';
+        match.chat_enabled = true;
+      }
+
+      // Update status based on actions
+      if (action === 'blocked') {
+        match.status = 'blocked';
+      } else if (action === 'passed') {
+        match.status = 'passed';
+      } else if (action === 'liked' && !match.is_mutual) {
+        match.status = 'liked';
+      }
+
+      if (is_super_like) {
+        match.is_super_like = true;
+        match.super_like_by = myProfile.id;
+      }
+
+      await match.save();
+    } else {
+      // Create new match record
+      match = await RoommateMatch.create({
+        id: uuidv4(),
+        profile_id_1: myProfile.id,
+        profile_id_2: target_profile_id,
+        overall_score: compatibility.overall,
+        lifestyle_score: compatibility.lifestyle,
+        habits_score: compatibility.habits,
+        social_score: compatibility.social,
+        preferences_score: compatibility.preferences,
+        compatibility_details: JSON.stringify(compatibility.details),
+        status: action === 'liked' ? 'liked' : action === 'passed' ? 'passed' : 'pending',
+        user_1_action: actionValue,
+        user_1_action_date: now,
+        user_2_action: 'none',
+        is_super_like: is_super_like,
+        super_like_by: is_super_like ? myProfile.id : undefined
+      });
+    }
+
+    res.json({
+      success: true,
+      message: match.is_mutual ? "It's a match! 🎉" : 
+               action === 'liked' ? 'Interest sent!' : 'Profile passed',
+      data: {
+        match_id: match.id,
+        is_mutual: match.is_mutual,
+        compatibility: match.is_mutual ? compatibility : undefined
+      }
+    });
+  } catch (error: any) {
+    console.error('Error processing action:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to process action',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Get my matches (mutual likes)
+ */
+export const getMyMatches = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.query.user_id as string;
+    const { status = 'all' } = req.query;
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    const whereClause: any = {
+      [Op.or]: [
+        { profile_id_1: myProfile.id },
+        { profile_id_2: myProfile.id }
+      ]
+    };
+
+    if (status === 'mutual') {
+      whereClause.is_mutual = true;
+    } else if (status === 'pending') {
+      whereClause.is_mutual = false;
+      whereClause.status = { [Op.ne]: 'blocked' };
+    } else if (status === 'connected') {
+      whereClause.status = 'connected';
+    }
+
+    const matches = await RoommateMatch.findAll({
+      where: whereClause,
+      include: [
+        { model: RoommateProfile, as: 'initiator_profile' },
+        { model: RoommateProfile, as: 'matched_profile' }
+      ],
+      order: [['updated_at', 'DESC']]
+    });
+
+    // Format matches with privacy applied
+    const formattedMatches = matches.map(match => {
+      const isInitiator = match.profile_id_1 === myProfile.id;
+      const otherProfile = isInitiator ? 
+        (match as any).matched_profile : 
+        (match as any).initiator_profile;
+      
+      return {
+        match_id: match.id,
+        status: match.status,
+        is_mutual: match.is_mutual,
+        mutual_date: match.mutual_date,
+        compatibility: {
+          overall: match.overall_score,
+          lifestyle: match.lifestyle_score,
+          habits: match.habits_score,
+          social: match.social_score,
+          preferences: match.preferences_score,
+          details: JSON.parse(match.compatibility_details || '{}')
+        },
+        my_action: isInitiator ? match.user_1_action : match.user_2_action,
+        their_action: isInitiator ? match.user_2_action : match.user_1_action,
+        chat_enabled: match.chat_enabled,
+        contact_shared: match.contact_shared,
+        is_super_like: match.is_super_like,
+        they_super_liked: match.is_super_like && match.super_like_by !== myProfile.id,
+        profile: otherProfile ? 
+          applyPrivacyFilters(otherProfile, myProfile, match.is_mutual) : null
+      };
+    });
+
+    res.json({
+      success: true,
+      data: formattedMatches
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch matches',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Share contact with a match
+ */
+export const shareContact = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { match_id } = req.params;
+    const userId = req.body.user_id;
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    const match = await RoommateMatch.findByPk(match_id);
+    if (!match) {
+      res.status(404).json({ success: false, message: 'Match not found' });
+      return;
+    }
+
+    // Verify user is part of this match
+    if (match.profile_id_1 !== myProfile.id && match.profile_id_2 !== myProfile.id) {
+      res.status(403).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    // Must be mutual match
+    if (!match.is_mutual) {
+      res.status(400).json({
+        success: false,
+        message: 'Can only share contact with mutual matches'
+      });
+      return;
+    }
+
+    match.contact_shared = true;
+    match.contact_shared_date = new Date();
+    match.status = 'connected';
+    await match.save();
+
+    res.json({
+      success: true,
+      message: 'Contact shared successfully! You can now view each other\'s contact details.'
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to share contact',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Report a profile
+ */
+export const reportProfile = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { profile_id } = req.params;
+    const { reason } = req.body;
+    const userId = req.body.user_id;
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    // Find or create match record to store report
+    let match = await RoommateMatch.findOne({
+      where: {
+        [Op.or]: [
+          { profile_id_1: myProfile.id, profile_id_2: profile_id },
+          { profile_id_1: profile_id, profile_id_2: myProfile.id }
+        ]
+      }
+    });
+
+    if (match) {
+      match.reported = true;
+      match.reported_by = myProfile.id;
+      match.report_reason = reason;
+      match.status = 'blocked';
+      
+      if (match.profile_id_1 === myProfile.id) {
+        match.user_1_action = 'blocked';
+      } else {
+        match.user_2_action = 'blocked';
+      }
+      
+      await match.save();
+    } else {
+      await RoommateMatch.create({
+        id: uuidv4(),
+        profile_id_1: myProfile.id,
+        profile_id_2: profile_id,
+        overall_score: 0,
+        status: 'blocked',
+        user_1_action: 'blocked',
+        user_1_action_date: new Date(),
+        user_2_action: 'none',
+        reported: true,
+        reported_by: myProfile.id,
+        report_reason: reason
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Profile reported and blocked. Thank you for helping keep our community safe.'
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to report profile',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Update profile privacy settings
+ */
+export const updatePrivacySettings = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.body.user_id;
+    const privacyFields = [
+      'privacy_level', 'show_photo_to', 'show_contact_to',
+      'anonymous_until_match', 'show_institution', 'show_exact_location'
+    ];
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    // Only update privacy-related fields
+    const updateData: any = {};
+    privacyFields.forEach(field => {
+      if (req.body[field] !== undefined) {
+        updateData[field] = req.body[field];
+      }
+    });
+
+    await myProfile.update(updateData);
+
+    res.json({
+      success: true,
+      message: 'Privacy settings updated',
+      data: {
+        privacy_level: myProfile.privacy_level,
+        show_photo_to: myProfile.show_photo_to,
+        show_contact_to: myProfile.show_contact_to,
+        anonymous_until_match: myProfile.anonymous_until_match,
+        show_institution: myProfile.show_institution,
+        show_exact_location: myProfile.show_exact_location
+      }
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to update privacy settings',
+      error: error.message
+    });
+  }
+};
+
+/**
+ * Toggle profile active status
+ */
+export const toggleActiveStatus = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.body.user_id;
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'Profile not found' });
+      return;
+    }
+
+    myProfile.is_actively_searching = !myProfile.is_actively_searching;
+    await myProfile.save();
+
+    res.json({
+      success: true,
+      message: myProfile.is_actively_searching ? 
+        'Your profile is now visible to potential roommates' : 
+        'Your profile is now hidden from search',
+      data: { is_actively_searching: myProfile.is_actively_searching }
+    });
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: 'Failed to update status',
+      error: error.message
+    });
+  }
+};
+
+export default {
+  createOrUpdateProfile,
+  getMyProfile,
+  getProfileById,
+  findMatches,
+  likeOrPass,
+  getMyMatches,
+  shareContact,
+  reportProfile,
+  updatePrivacySettings,
+  toggleActiveStatus
+};
