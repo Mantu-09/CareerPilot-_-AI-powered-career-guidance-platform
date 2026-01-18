@@ -1,0 +1,59 @@
+{
+  "name": "careerpilot",
+  "version": "1.0.0",
+  "description": "AI-Powered Student Career Guidance Platform - Complete Workflow from Class 10 to Employment",
+  "private": true,
+  "workspaces": [
+    "backend/shared",
+    "backend/auth-service",
+    "backend/assessment-service",
+    "backend/recommendation-service",
+    "backend/college-service",
+    "backend/application-service",
+    "backend/notification-service",
+    "backend/api-gateway",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev --workspaces",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:auth": "cd backend/auth-service && npm run dev",
+    "build": "npm run build --workspaces",
+    "build:backend": "cd backend && npm run build --workspaces",
+    "build:frontend": "cd frontend && npm run build",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\"",
+    "install:all": "npm install && npm install --workspaces",
+    "clean": "rimraf node_modules **/node_modules **/dist **/build",
+    "db:migrate": "cd backend/auth-service && npm run migrate",
+    "db:seed": "cd backend/auth-service && npm run seed"
+  },
+  "keywords": [
+    "career-guidance",
+    "education",
+    "ai",
+    "machine-learning",
+    "student",
+    "college",
+    "india",
+    "psychometric",
+    "assessment"
+  ],
+  "author": "CareerPilot Team",
+  "license": "PROPRIETARY",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/careerpilot.git"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "prettier": "^3.1.0",
+    "rimraf": "^5.0.5"
+  }
+}

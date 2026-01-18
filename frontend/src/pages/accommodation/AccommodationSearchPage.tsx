@@ -1,0 +1,1061 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useSearchParams } from 'react-router-dom';
+
+// Types
+interface Property {
+  id: string;
+  property_name: string;
+  slug: string;
+  property_type: 'pg' | 'hostel' | 'flat' | 'room' | 'apartment';
+  gender_preference: 'male' | 'female' | 'coed';
+  locality: string;
+  city: string;
+  state: string;
+  min_rent: number;
+  max_rent: number;
+  available_beds: number;
+  available_rooms: number;
+  is_featured: boolean;
+  is_verified: boolean;
+  food_available: boolean;
+  food_type?: string;
+  rating?: number;
+  total_reviews?: number;
+  views_count: number;
+  images: { image_url: string; is_primary: boolean }[];
+  amenities: { name: string; display_name: string; icon: string }[];
+  highlights?: string[];
+}
+
+interface SearchFilters {
+  city: string;
+  locality: string;
+  propertyType: string;
+  gender: string;
+  minRent: number;
+  maxRent: number;
+  roomType: string;
+  amenities: string[];
+  foodAvailable: boolean | null;
+  isVerified: boolean | null;
+  sortBy: string;
+}
+
+// Icons
+const SearchIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+  </svg>
+);
+
+const MapPinIcon = () => (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  </svg>
+);
+
+const HeartIcon = ({ filled }: { filled?: boolean }) => (
+  <svg className="w-5 h-5" fill={filled ? "currentColor" : "none"} stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+  </svg>
+);
+
+const StarIcon = () => (
+  <svg className="w-4 h-4 fill-current" viewBox="0 0 20 20">
+    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+  </svg>
+);
+
+const FilterIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+  </svg>
+);
+
+const VerifiedIcon = () => (
+  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+    <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+  </svg>
+);
+
+const GridIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+  </svg>
+);
+
+const ListIcon = () => (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+  </svg>
+);
+
+// Popular Cities Data
+const popularCities = [
+  { name: 'Delhi', count: 2500, image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400' },
+  { name: 'Mumbai', count: 3200, image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400' },
+  { name: 'Bangalore', count: 2800, image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=400' },
+  { name: 'Pune', count: 1800, image: 'https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=400' },
+  { name: 'Kota', count: 1200, image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400' },
+  { name: 'Hyderabad', count: 2100, image: 'https://images.unsplash.com/photo-1572679959406-a2e2bf901c06?w=400' },
+];
+
+// Property Card Component
+const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> = ({ property, viewMode }) => {
+  const [isWishlisted, setIsWishlisted] = useState(false);
+
+  const primaryImage = property.images?.find(img => img.is_primary)?.image_url || 
+                       property.images?.[0]?.image_url || 
+                       'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800';
+
+  const genderBadge = {
+    male: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Boys' },
+    female: { bg: 'bg-pink-100', text: 'text-pink-700', label: 'Girls' },
+    coed: { bg: 'bg-purple-100', text: 'text-purple-700', label: 'Co-ed' },
+  };
+
+  const propertyTypeLabel = {
+    pg: 'PG',
+    hostel: 'Hostel',
+    flat: 'Flat',
+    room: 'Room',
+    apartment: 'Apartment'
+  };
+
+  if (viewMode === 'list') {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex"
+      >
+        <div className="relative w-72 h-52 flex-shrink-0">
+          <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover" />
+          <button
+            onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
+            aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white transition-colors"
+          >
+            <span className={isWishlisted ? 'text-red-500' : 'text-gray-400'}>
+              <HeartIcon filled={isWishlisted} />
+            </span>
+          </button>
+          {property.is_featured && (
+            <span className="absolute top-3 left-3 px-2 py-1 bg-yellow-400 text-yellow-900 text-xs font-semibold rounded-full">
+              Featured
+            </span>
+          )}
+        </div>
+
+        <div className="p-5 flex-1 flex flex-col">
+          <div className="flex items-start justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
+                  {genderBadge[property.gender_preference].label}
+                </span>
+                <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
+                  {propertyTypeLabel[property.property_type]}
+                </span>
+                {property.is_verified && (
+                  <span className="text-green-500 flex items-center gap-1 text-xs">
+                    <VerifiedIcon /> Verified
+                  </span>
+                )}
+              </div>
+              <Link to={`/accommodation/${property.slug || property.id}`}>
+                <h3 className="text-lg font-semibold text-gray-900 hover:text-indigo-600 transition-colors">
+                  {property.property_name}
+                </h3>
+              </Link>
+              <p className="text-gray-500 text-sm flex items-center gap-1 mt-1">
+                <MapPinIcon />
+                {property.locality}, {property.city}
+              </p>
+            </div>
+            {property.rating && (
+              <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
+                <StarIcon />
+                <span className="font-semibold text-green-700">{property.rating}</span>
+                <span className="text-gray-500 text-xs">({property.total_reviews})</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap gap-2 mt-3">
+            {property.amenities?.slice(0, 6).map((amenity, idx) => (
+              <span key={idx} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                {amenity.display_name}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100">
+            <div>
+              <p className="text-2xl font-bold text-indigo-600">
+                ₹{property.min_rent.toLocaleString()}
+                {property.max_rent !== property.min_rent && (
+                  <span className="text-lg font-normal text-gray-400"> - ₹{property.max_rent.toLocaleString()}</span>
+                )}
+                <span className="text-sm font-normal text-gray-500">/month</span>
+              </p>
+              <p className="text-sm text-gray-500">
+                {property.available_beds} beds available
+              </p>
+            </div>
+            <Link
+              to={`/accommodation/${property.slug || property.id}`}
+              className="px-5 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+            >
+              View Details
+            </Link>
+          </div>
+        </div>
+      </motion.div>
+    );
+  }
+
+  // Grid View
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group"
+    >
+      <div className="relative h-48">
+        <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <button
+          onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
+          aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+          className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white transition-colors"
+        >
+          <span className={isWishlisted ? 'text-red-500' : 'text-gray-400'}>
+            <HeartIcon filled={isWishlisted} />
+          </span>
+        </button>
+        {property.is_featured && (
+          <span className="absolute top-3 left-3 px-2 py-1 bg-yellow-400 text-yellow-900 text-xs font-semibold rounded-full">
+            Featured
+          </span>
+        )}
+        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
+          <div className="flex items-center gap-2">
+            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
+              {genderBadge[property.gender_preference].label}
+            </span>
+            {property.food_available && (
+              <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-medium rounded-full">
+                🍽️ Food
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="p-4">
+        <div className="flex items-start justify-between mb-2">
+          <Link to={`/accommodation/${property.slug || property.id}`}>
+            <h3 className="font-semibold text-gray-900 hover:text-indigo-600 transition-colors line-clamp-1">
+              {property.property_name}
+            </h3>
+          </Link>
+          {property.is_verified && (
+            <span className="text-green-500">
+              <VerifiedIcon />
+            </span>
+          )}
+        </div>
+
+        <p className="text-gray-500 text-sm flex items-center gap-1 mb-3">
+          <MapPinIcon />
+          {property.locality}, {property.city}
+        </p>
+
+        <div className="flex flex-wrap gap-1 mb-3">
+          {property.amenities?.slice(0, 3).map((amenity, idx) => (
+            <span key={idx} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+              {amenity.display_name}
+            </span>
+          ))}
+          {property.amenities?.length > 3 && (
+            <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+              +{property.amenities.length - 3} more
+            </span>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+          <div>
+            <p className="text-lg font-bold text-indigo-600">
+              ₹{property.min_rent.toLocaleString()}
+              <span className="text-sm font-normal text-gray-500">/mo</span>
+            </p>
+          </div>
+          <div className="flex items-center gap-1 text-sm">
+            {property.rating && (
+              <>
+                <span className="text-yellow-500"><StarIcon /></span>
+                <span className="font-medium">{property.rating}</span>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+// Filter Sidebar
+const FilterSidebar: React.FC<{
+  filters: SearchFilters;
+  setFilters: React.Dispatch<React.SetStateAction<SearchFilters>>;
+  isOpen: boolean;
+  onClose: () => void;
+}> = ({ filters, setFilters, isOpen, onClose }) => {
+  const toggleAmenity = (amenity: string) => {
+    setFilters(prev => ({
+      ...prev,
+      amenities: prev.amenities.includes(amenity)
+        ? prev.amenities.filter(a => a !== amenity)
+        : [...prev.amenities, amenity]
+    }));
+  };
+
+  return (
+    <>
+      {/* Mobile overlay */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 z-40 xl:hidden"
+            onClick={onClose}
+          />
+        )}
+      </AnimatePresence>
+
+      {/* Sidebar - Desktop: always visible, Mobile: slide in */}
+      <aside
+        className={`
+          xl:block xl:w-64 xl:shrink-0 xl:sticky xl:top-24 xl:self-start
+          fixed inset-y-0 left-0 w-72 bg-gradient-to-b from-white to-gray-50 
+          border-r xl:border border-gray-200 z-50 xl:z-0 overflow-y-auto 
+          shadow-2xl xl:shadow-lg xl:rounded-2xl xl:max-h-[calc(100vh-120px)] 
+          transform transition-transform duration-300
+          ${isOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'}
+        `}
+      >
+        {/* Header */}
+        <div className="sticky top-0 bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 xl:rounded-t-2xl">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              <h2 className="text-lg font-bold">Filters</h2>
+            </div>
+            <button onClick={onClose} aria-label="Close filters" className="xl:hidden p-1.5 hover:bg-white/20 rounded-lg transition-colors">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div className="p-4 space-y-5">
+          {/* Property Type */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-blue-100 rounded-lg flex items-center justify-center">🏠</span>
+              Property Type
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { value: 'all', label: 'All', icon: '📋' },
+                { value: 'pg', label: 'PG', icon: '🏢' },
+                { value: 'hostel', label: 'Hostel', icon: '🏨' },
+                { value: 'flat', label: 'Flat', icon: '🏠' },
+                { value: 'room', label: 'Room', icon: '🚪' },
+              ].map((type) => (
+                <button
+                  key={type.value}
+                  onClick={() => setFilters(prev => ({ ...prev, propertyType: type.value }))}
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+                    filters.propertyType === type.value
+                      ? 'bg-indigo-600 text-white shadow-md scale-[1.02]'
+                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                >
+                  <span>{type.icon}</span>
+                  {type.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Gender */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-pink-100 rounded-lg flex items-center justify-center">👥</span>
+              Gender Preference
+            </h3>
+            <div className="flex gap-2 flex-wrap">
+              {[
+                { value: 'all', label: 'All', color: 'gray' },
+                { value: 'male', label: '👦 Boys', color: 'blue' },
+                { value: 'female', label: '👧 Girls', color: 'pink' },
+                { value: 'coed', label: '👫 Co-ed', color: 'purple' },
+              ].map((option) => (
+                <button
+                  key={option.value}
+                  onClick={() => setFilters(prev => ({ ...prev, gender: option.value }))}
+                  className={`px-3 py-2 rounded-lg text-xs font-medium transition-all flex-1 min-w-[70px] ${
+                    filters.gender === option.value
+                      ? 'bg-indigo-600 text-white shadow-md'
+                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Room Type */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-green-100 rounded-lg flex items-center justify-center">🛏️</span>
+              Room Type
+            </h3>
+            <div className="space-y-2">
+              {[
+                { value: 'all', label: 'All Types', desc: 'Show all' },
+                { value: 'single', label: 'Single', desc: 'Private room' },
+                { value: 'sharing_2', label: 'Double', desc: '2 sharing' },
+                { value: 'sharing_3', label: 'Triple', desc: '3 sharing' },
+                { value: 'sharing_4', label: '4+ Sharing', desc: 'Dormitory' },
+              ].map((type) => (
+                <label
+                  key={type.value}
+                  className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all ${
+                    filters.roomType === type.value
+                      ? 'bg-indigo-50 border-2 border-indigo-500'
+                      : 'bg-gray-50 border-2 border-transparent hover:bg-gray-100'
+                  }`}
+                >
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="radio"
+                      name="roomType"
+                      value={type.value}
+                      checked={filters.roomType === type.value}
+                      onChange={(e) => setFilters(prev => ({ ...prev, roomType: e.target.value }))}
+                      className="w-4 h-4 text-indigo-600"
+                    />
+                    <span className="text-gray-800 text-sm font-medium">{type.label}</span>
+                  </div>
+                  <span className="text-xs text-gray-500">{type.desc}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          {/* Budget Range */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-yellow-100 rounded-lg flex items-center justify-center">💰</span>
+              Budget / Month
+            </h3>
+            <div className="flex gap-2 mb-3">
+              <div className="flex-1">
+                <label className="text-xs text-gray-500 mb-1 block">Min ₹</label>
+                <input
+                  type="number"
+                  placeholder="0"
+                  value={filters.minRent || ''}
+                  onChange={(e) => setFilters(prev => ({ ...prev, minRent: parseInt(e.target.value) || 0 }))}
+                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                />
+              </div>
+              <div className="flex items-end pb-2 text-gray-400">—</div>
+              <div className="flex-1">
+                <label className="text-xs text-gray-500 mb-1 block">Max ₹</label>
+                <input
+                  type="number"
+                  placeholder="50000"
+                  value={filters.maxRent || ''}
+                  onChange={(e) => setFilters(prev => ({ ...prev, maxRent: parseInt(e.target.value) || 0 }))}
+                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-4 gap-1.5">
+              {[
+                { min: 0, max: 5000, label: '< 5K' },
+                { min: 5000, max: 10000, label: '5-10K' },
+                { min: 10000, max: 15000, label: '10-15K' },
+                { min: 15000, max: 100000, label: '15K+' },
+              ].map((range, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setFilters(prev => ({ ...prev, minRent: range.min, maxRent: range.max }))}
+                  className={`py-1.5 text-xs rounded-lg font-medium transition-all ${
+                    filters.minRent === range.min && filters.maxRent === range.max
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                  }`}
+                >
+                  {range.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Food & Verified */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-orange-100 rounded-lg flex items-center justify-center">🍽️</span>
+              Food & Verification
+            </h3>
+            
+            <div className="mb-3">
+              <p className="text-xs text-gray-500 mb-2">Meals Included</p>
+              <div className="flex gap-2">
+                {[
+                  { value: null, label: 'Any', icon: '📋' },
+                  { value: true, label: 'Yes', icon: '✅' },
+                  { value: false, label: 'No', icon: '❌' },
+                ].map((option) => (
+                  <button
+                    key={String(option.value)}
+                    onClick={() => setFilters(prev => ({ ...prev, foodAvailable: option.value }))}
+                    className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
+                      filters.foodAvailable === option.value
+                        ? 'bg-indigo-600 text-white shadow-md'
+                        : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                    }`}
+                  >
+                    {option.icon} {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <label className="flex items-center gap-3 p-2 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg cursor-pointer border-2 border-green-200 hover:border-green-400 transition-all">
+              <input
+                type="checkbox"
+                checked={filters.isVerified === true}
+                onChange={(e) => setFilters(prev => ({ ...prev, isVerified: e.target.checked ? true : null }))}
+                className="w-5 h-5 text-green-600 rounded"
+              />
+              <div>
+                <span className="text-gray-800 text-sm font-semibold flex items-center gap-1">
+                  ✅ Verified Only
+                </span>
+                <span className="text-xs text-gray-500">Trusted properties</span>
+              </div>
+            </label>
+          </div>
+
+          {/* Amenities */}
+          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
+            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+              <span className="w-6 h-6 bg-purple-100 rounded-lg flex items-center justify-center">⭐</span>
+              Amenities
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { value: 'wifi', label: 'WiFi', icon: '📶' },
+                { value: 'ac', label: 'AC', icon: '❄️' },
+                { value: 'attached_bathroom', label: 'Bathroom', icon: '🚿' },
+                { value: 'power_backup', label: 'Power', icon: '⚡' },
+                { value: 'geyser', label: 'Geyser', icon: '🔥' },
+                { value: 'washing_machine', label: 'Laundry', icon: '👕' },
+                { value: 'study_table', label: 'Study', icon: '📚' },
+                { value: 'wardrobe', label: 'Wardrobe', icon: '🚪' },
+                { value: 'cctv', label: 'CCTV', icon: '📹' },
+                { value: 'security_guard', label: 'Security', icon: '👮' },
+              ].map((amenity) => (
+                <button
+                  key={amenity.value}
+                  onClick={() => toggleAmenity(amenity.value)}
+                  className={`flex items-center gap-1.5 px-2 py-2 rounded-lg text-xs font-medium transition-all ${
+                    filters.amenities.includes(amenity.value)
+                      ? 'bg-indigo-600 text-white shadow-md'
+                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                  }`}
+                >
+                  <span>{amenity.icon}</span>
+                  {amenity.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Clear Filters */}
+          <button
+            onClick={() => setFilters({
+              city: '',
+              locality: '',
+              propertyType: 'all',
+              gender: 'all',
+              minRent: 0,
+              maxRent: 0,
+              roomType: 'all',
+              amenities: [],
+              foodAvailable: null,
+              isVerified: null,
+              sortBy: 'relevance'
+            })}
+            className="w-full py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white font-semibold rounded-xl hover:from-gray-700 hover:to-gray-800 transition-all shadow-lg flex items-center justify-center gap-2"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Clear All Filters
+          </button>
+        </div>
+      </aside>
+    </>
+  );
+};
+
+// Main Page Component
+const AccommodationSearchPage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const [properties, setProperties] = useState<Property[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [showFilters, setShowFilters] = useState(false);
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('city') || '');
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [totalResults, setTotalResults] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const [filters, setFilters] = useState<SearchFilters>({
+    city: searchParams.get('city') || '',
+    locality: searchParams.get('locality') || '',
+    propertyType: searchParams.get('type') || 'all',
+    gender: searchParams.get('gender') || 'all',
+    minRent: parseInt(searchParams.get('minRent') || '0'),
+    maxRent: parseInt(searchParams.get('maxRent') || '0'),
+    roomType: searchParams.get('roomType') || 'all',
+    amenities: searchParams.get('amenities')?.split(',').filter(Boolean) || [],
+    foodAvailable: searchParams.get('food') === 'true' ? true : searchParams.get('food') === 'false' ? false : null,
+    isVerified: searchParams.get('verified') === 'true' ? true : null,
+    sortBy: searchParams.get('sort') || 'relevance'
+  });
+
+  // Fetch properties
+  const fetchProperties = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (filters.city) params.set('city', filters.city);
+      if (filters.locality) params.set('locality', filters.locality);
+      if (filters.propertyType !== 'all') params.set('propertyType', filters.propertyType);
+      if (filters.gender !== 'all') params.set('gender', filters.gender);
+      if (filters.minRent) params.set('minRent', filters.minRent.toString());
+      if (filters.maxRent) params.set('maxRent', filters.maxRent.toString());
+      if (filters.roomType !== 'all') params.set('roomType', filters.roomType);
+      if (filters.amenities.length) params.set('amenities', filters.amenities.join(','));
+      if (filters.foodAvailable !== null) params.set('foodAvailable', filters.foodAvailable.toString());
+      if (filters.isVerified) params.set('isVerified', 'true');
+      params.set('sortBy', filters.sortBy);
+      params.set('page', currentPage.toString());
+
+      const response = await fetch(`http://localhost:3009/api/v1/accommodation/search?${params}`);
+      const data = await response.json();
+      
+      if (data.success) {
+        setProperties(data.data.properties || []);
+        setTotalResults(data.data.pagination?.total || 0);
+      }
+    } catch (error) {
+      console.error('Error fetching properties:', error);
+      // Use sample data for demo
+      setProperties([]);
+    } finally {
+      setLoading(false);
+    }
+  }, [filters, currentPage]);
+
+  // Fetch suggestions
+  const fetchSuggestions = async (query: string) => {
+    if (query.length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    try {
+      const response = await fetch(`http://localhost:3009/api/v1/accommodation/search/suggestions?query=${query}`);
+      const data = await response.json();
+      if (data.success) {
+        setSuggestions(data.data?.suggestions?.map((s: any) => s.text) || []);
+      }
+    } catch {
+      setSuggestions([]);
+    }
+  };
+
+  useEffect(() => {
+    fetchProperties();
+  }, [fetchProperties]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      fetchSuggestions(searchQuery);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
+
+  const handleSearch = () => {
+    setFilters(prev => ({ ...prev, city: searchQuery }));
+    setShowSuggestions(false);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Search Section */}
+      <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-center mb-8"
+          >
+            <h1 className="text-4xl font-bold mb-3">Find Your Perfect PG & Hostel</h1>
+            <p className="text-indigo-200 text-lg">Discover verified accommodations near your college or workplace</p>
+          </motion.div>
+
+          {/* Search Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="max-w-3xl mx-auto relative"
+          >
+            <div className="flex gap-2">
+              <div className="flex-1 relative">
+                <input
+                  type="text"
+                  placeholder="Search by city, locality, or near college..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setShowSuggestions(true);
+                  }}
+                  onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
+                  className="w-full px-5 py-4 pl-12 text-gray-900 bg-white rounded-xl shadow-lg focus:ring-4 focus:ring-indigo-300 focus:outline-none"
+                />
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                  <SearchIcon />
+                </span>
+                
+                {/* Suggestions Dropdown */}
+                <AnimatePresence>
+                  {showSuggestions && suggestions.length > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-lg overflow-hidden z-50"
+                    >
+                      {suggestions.map((suggestion, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setSearchQuery(suggestion);
+                            setShowSuggestions(false);
+                            setFilters(prev => ({ ...prev, city: suggestion }));
+                          }}
+                          className="w-full px-5 py-3 text-left text-gray-700 hover:bg-indigo-50 flex items-center gap-3"
+                        >
+                          <MapPinIcon />
+                          {suggestion}
+                        </button>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              <button
+                onClick={handleSearch}
+                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-xl shadow-lg transition-colors"
+              >
+                Search
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Popular Cities */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="mt-6 flex flex-wrap justify-center gap-3"
+          >
+            <span className="text-indigo-200">Popular:</span>
+            {popularCities.slice(0, 5).map((city) => (
+              <button
+                key={city.name}
+                onClick={() => {
+                  setSearchQuery(city.name);
+                  setFilters(prev => ({ ...prev, city: city.name }));
+                }}
+                className="px-4 py-1.5 bg-white/20 hover:bg-white/30 rounded-full text-sm transition-colors"
+              >
+                {city.name}
+              </button>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* RentMate - Roommate Matching Banner */}
+      <section className="max-w-7xl mx-auto px-4 -mt-6 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <Link
+            to="/accommodation/rentmate"
+            className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow"
+          >
+            <div className="flex items-center justify-between p-5 md:p-6">
+              <div className="flex items-center gap-4">
+                <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                  <span className="text-3xl">🤝</span>
+                </div>
+                <div className="text-white">
+                  <h3 className="text-xl font-bold flex items-center gap-2">
+                    RentMate 
+                    <span className="text-xs bg-white/30 px-2 py-0.5 rounded-full font-normal">NEW</span>
+                  </h3>
+                  <p className="text-white/90 text-sm md:text-base">
+                    Find your perfect roommate with smart compatibility matching!
+                  </p>
+                </div>
+              </div>
+              <div className="hidden sm:flex items-center gap-2 bg-white text-purple-600 px-5 py-2.5 rounded-xl font-semibold hover:bg-white/90 transition-colors">
+                Find Roommates
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </div>
+              <svg className="w-6 h-6 text-white sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </div>
+          </Link>
+        </motion.div>
+      </section>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <div className="flex gap-4 xl:gap-6">
+          {/* Filter Sidebar */}
+          <FilterSidebar
+            filters={filters}
+            setFilters={setFilters}
+            isOpen={showFilters}
+            onClose={() => setShowFilters(false)}
+          />
+
+          {/* Results Section */}
+          <div className="flex-1">
+            {/* Results Header */}
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-semibold text-gray-900">
+                  {filters.city ? `PG in ${filters.city}` : 'All Properties'}
+                </h2>
+                <p className="text-gray-500">{totalResults} properties found</p>
+              </div>
+
+              <div className="flex items-center gap-4">
+                {/* Mobile Filter Button */}
+                <button
+                  onClick={() => setShowFilters(true)}
+                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                >
+                  <FilterIcon />
+                  Filters
+                </button>
+
+                {/* Sort */}
+                <select
+                  value={filters.sortBy}
+                  onChange={(e) => setFilters(prev => ({ ...prev, sortBy: e.target.value }))}
+                  aria-label="Sort properties"
+                  className="px-4 py-2 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="relevance">Relevance</option>
+                  <option value="price_low">Price: Low to High</option>
+                  <option value="price_high">Price: High to Low</option>
+                  <option value="rating">Top Rated</option>
+                  <option value="newest">Newest First</option>
+                </select>
+
+                {/* View Toggle */}
+                <div className="hidden sm:flex bg-white border border-gray-300 rounded-lg overflow-hidden">
+                  <button
+                    onClick={() => setViewMode('grid')}
+                    aria-label="Grid view"
+                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  >
+                    <GridIcon />
+                  </button>
+                  <button
+                    onClick={() => setViewMode('list')}
+                    aria-label="List view"
+                    className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                  >
+                    <ListIcon />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Active Filters */}
+            {(filters.city || filters.amenities.length > 0 || filters.gender !== 'all' || filters.propertyType !== 'all') && (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {filters.city && (
+                  <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm flex items-center gap-1">
+                    {filters.city}
+                    <button onClick={() => setFilters(prev => ({ ...prev, city: '' }))} className="ml-1 hover:text-indigo-900">×</button>
+                  </span>
+                )}
+                {filters.gender !== 'all' && (
+                  <span className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm flex items-center gap-1">
+                    {filters.gender === 'male' ? 'Boys' : filters.gender === 'female' ? 'Girls' : 'Co-ed'}
+                    <button onClick={() => setFilters(prev => ({ ...prev, gender: 'all' }))} className="ml-1 hover:text-indigo-900">×</button>
+                  </span>
+                )}
+                {filters.amenities.map(amenity => (
+                  <span key={amenity} className="px-3 py-1 bg-indigo-100 text-indigo-700 rounded-full text-sm flex items-center gap-1">
+                    {amenity}
+                    <button onClick={() => setFilters(prev => ({ ...prev, amenities: prev.amenities.filter(a => a !== amenity) }))} className="ml-1 hover:text-indigo-900">×</button>
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {/* Loading State */}
+            {loading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="bg-white rounded-xl overflow-hidden animate-pulse">
+                    <div className="h-44 bg-gray-200" />
+                    <div className="p-4">
+                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
+                      <div className="h-3 bg-gray-200 rounded w-1/2 mb-4" />
+                      <div className="flex gap-2">
+                        <div className="h-6 bg-gray-200 rounded-full w-16" />
+                        <div className="h-6 bg-gray-200 rounded-full w-16" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : properties.length > 0 ? (
+              <>
+                <div className={viewMode === 'grid' 
+                  ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'
+                  : 'space-y-4'
+                }>
+                  {properties.map((property) => (
+                    <PropertyCard key={property.id} property={property} viewMode={viewMode} />
+                  ))}
+                </div>
+
+                {/* Pagination */}
+                <div className="mt-8 flex justify-center gap-2">
+                  <button
+                    onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                    disabled={currentPage === 1}
+                    className="px-4 py-2 bg-white border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                  >
+                    Previous
+                  </button>
+                  <span className="px-4 py-2 bg-indigo-600 text-white rounded-lg">
+                    Page {currentPage}
+                  </span>
+                  <button
+                    onClick={() => setCurrentPage(prev => prev + 1)}
+                    disabled={properties.length < 12}
+                    className="px-4 py-2 bg-white border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                  >
+                    Next
+                  </button>
+                </div>
+              </>
+            ) : (
+              <div className="text-center py-16">
+                <div className="text-6xl mb-4">🏠</div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">No properties found</h3>
+                <p className="text-gray-500 mb-6">Try adjusting your filters or search in a different location</p>
+                <button
+                  onClick={() => {
+                    setFilters({
+                      city: '',
+                      locality: '',
+                      propertyType: 'all',
+                      gender: 'all',
+                      minRent: 0,
+                      maxRent: 0,
+                      roomType: 'all',
+                      amenities: [],
+                      foodAvailable: null,
+                      isVerified: null,
+                      sortBy: 'relevance'
+                    });
+                    setSearchQuery('');
+                  }}
+                  className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Popular Cities Section */}
+        {!filters.city && (
+          <section className="mt-12">
+            <h2 className="text-xl font-bold text-gray-900 mb-4">Popular Cities for PG</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3">
+              {popularCities.map((city) => (
+                <motion.button
+                  key={city.name}
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => {
+                    setSearchQuery(city.name);
+                    setFilters(prev => ({ ...prev, city: city.name }));
+                  }}
+                  className="relative h-40 rounded-xl overflow-hidden group"
+                >
+                  <img src={city.image} alt={city.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+                  <div className="absolute bottom-3 left-3 text-white">
+                    <h3 className="font-semibold">{city.name}</h3>
+                    <p className="text-sm text-gray-300">{city.count}+ PGs</p>
+                  </div>
+                </motion.button>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AccommodationSearchPage;

@@ -1,0 +1,78 @@
+import { Request, Response, NextFunction } from 'express';
+import jwt from 'jsonwebtoken';
+import { UserRole } from '../types';
+
+/**
+ * Extended Request Interface with user data
+ */
+export interface AuthRequest extends Request {
+  user?: {
+    userId: string;
+    role: UserRole;
+    email: string;
+  };
+}
+
+/**
+ * Authentication Middleware
+ */
+export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+  try {
+    // Get token from header
+    const authHeader = req.headers.authorization;
+    
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return res.status(401).json({
+        success: false,
+        message: 'No token provided',
+      });
+    }
+
+    const token = authHeader.substring(7);
+
+    // Verify token
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || 'your_jwt_secret'
+    ) as { userId: string; role: UserRole; email: string };
+
+    // Attach user to request
+    (req as AuthRequest).user = {
+      userId: decoded.userId,
+      role: decoded.role,
+      email: decoded.email,
+    };
+
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      success: false,
+      message: 'Invalid or expired token',
+    });
+  }
+};
+
+/**
+ * Role-based Authorization Middleware
+ */
+export const authorize = (...roles: UserRole[]) => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const user = (req as AuthRequest).user;
+
+    if (!user) {
+      return res.status(401).json({
+        success: false,
+        message: 'Unauthorized',
+      });
+    }
+
+    if (!roles.includes(user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'You do not have permission to perform this action',
+      });
+    }
+
+    next();
+  };
+};
