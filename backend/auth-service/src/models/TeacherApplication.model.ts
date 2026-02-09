@@ -14,6 +14,7 @@ export interface TeacherApplicationAttributes {
   experience: number;
   education: string;
   institution: string;
+  coachingName?: string;
   city: string;
   state: string;
   bio: string;
@@ -25,6 +26,7 @@ export interface TeacherApplicationAttributes {
     resume?: string;
     idProof?: string;
     certificates?: string[];
+    coachingPhoto?: string | null;
   };
   status: 'pending' | 'approved' | 'rejected' | 'under_review';
   reviewNotes?: string;
@@ -51,6 +53,7 @@ export class TeacherApplication extends Model<TeacherApplicationAttributes, Teac
   public experience!: number;
   public education!: string;
   public institution!: string;
+  public coachingName?: string;
   public city!: string;
   public state!: string;
   public bio!: string;
@@ -62,6 +65,7 @@ export class TeacherApplication extends Model<TeacherApplicationAttributes, Teac
     resume?: string;
     idProof?: string;
     certificates?: string[];
+    coachingPhoto?: string | null;
   };
   public status!: 'pending' | 'approved' | 'rejected' | 'under_review';
   public reviewNotes?: string;
@@ -124,6 +128,11 @@ TeacherApplication.init(
     institution: {
       type: DataTypes.STRING(200),
       allowNull: false,
+    },
+    coachingName: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: 'coaching_name',
     },
     city: {
       type: DataTypes.STRING(100),

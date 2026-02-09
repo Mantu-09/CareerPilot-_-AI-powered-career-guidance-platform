@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import axios from 'axios';
 import {
   Search,
@@ -13,7 +14,6 @@ import {
   Video,
   Users,
   X,
-  ChevronDown,
   Heart,
   Phone,
   Mail,
@@ -23,9 +23,25 @@ import {
   Calendar,
   ExternalLink,
   Bookmark,
-  Globe,
-  TrendingUp
+  TrendingUp,
+  MessageCircle,
+  Send,
+  Eye,
+  ThumbsUp
 } from 'lucide-react';
+
+const AUTH_BASE_URL = 'http://localhost:3001';
+
+// Helper function to resolve image URLs
+const resolveImageUrl = (imagePath: string | null | undefined): string | null => {
+  if (!imagePath) return null;
+  // If it's already a full URL, return as-is
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+    return imagePath;
+  }
+  // If it's a relative path, prepend the auth service base URL
+  return `${AUTH_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+};
 
 interface Teacher {
   id: string;
@@ -34,6 +50,7 @@ interface Teacher {
   phone: string;
   city: string;
   state: string;
+  coaching_name?: string;
   subjects: string;
   grades: string;
   qualifications: string;
@@ -75,6 +92,8 @@ interface CoachingInstitute {
 }
 
 const TeacherSearchPage: React.FC = () => {
+  const navigate = useNavigate();
+  
   // Tab state
   const [activeTab, setActiveTab] = useState<'teachers' | 'coaching'>('teachers');
 
@@ -87,6 +106,13 @@ const TeacherSearchPage: React.FC = () => {
   const [selectedMode, setSelectedMode] = useState('');
   const [showFilters, setShowFilters] = useState(false);
   const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
+  
+  // Rating and feedback states
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [userRating, setUserRating] = useState(0);
+  const [hoverRating, setHoverRating] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
 
   // Coaching institute states
   const [coachingSearchQuery, setCoachingSearchQuery] = useState('');
@@ -121,294 +147,10 @@ const TeacherSearchPage: React.FC = () => {
     { value: 'both', label: 'Both' }
   ];
 
-  // Demo Coaching Institutes Data
-  const coachingInstitutes: CoachingInstitute[] = [
-    {
-      id: 'c1',
-      name: 'Drishti IAS',
-      city: 'Gurgaon',
-      state: 'Haryana',
-      address: 'Sector 14, Gurgaon, Haryana 122001',
-      phone: '+91 98765 00001',
-      email: 'info@drishtiias.com',
-      website: 'https://www.drishtiias.com',
-      type: 'coaching',
-      specialization: ['IAS/UPSC', 'State PSC'],
-      courses: ['UPSC CSE', 'State PCS', 'Interview Guidance', 'Test Series'],
-      rating: 4.8,
-      totalReviews: 2456,
-      established: 1999,
-      image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=400',
-      description: 'One of India\'s leading UPSC coaching institutes with comprehensive study material and experienced faculty. Known for producing top rankers consistently.',
-      facilities: ['Library', 'AC Classrooms', 'Online Classes', 'Test Series', 'Interview Prep', 'Hostel'],
-      feeRange: { min: 100000, max: 150000 },
-      batchSize: '50-60 students',
-      successRate: 35,
-      topRankers: 150,
-      verified: true
-    },
-    {
-      id: 'c2',
-      name: 'KGS Institute',
-      city: 'Patna',
-      state: 'Bihar',
-      address: 'Boring Road, Patna, Bihar 800001',
-      phone: '+91 98765 00002',
-      email: 'info@kgsinstitute.com',
-      website: 'https://www.kgsinstitute.com',
-      type: 'coaching',
-      specialization: ['IAS/UPSC', 'BPSC', 'State PSC'],
-      courses: ['UPSC CSE', 'BPSC', 'JPSC', 'Foundation Course'],
-      rating: 4.7,
-      totalReviews: 1890,
-      established: 2005,
-      image: 'https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400',
-      description: 'Premier coaching institute in Bihar for civil services preparation. Known for affordable quality education and strong results in BPSC exams.',
-      facilities: ['Library', 'Study Hall', 'Online Classes', 'Mock Tests', 'Current Affairs'],
-      feeRange: { min: 60000, max: 90000 },
-      batchSize: '40-50 students',
-      successRate: 28,
-      topRankers: 85,
-      verified: true
-    },
-    {
-      id: 'c3',
-      name: 'Allen Career Institute',
-      city: 'Kota',
-      state: 'Rajasthan',
-      address: 'Indra Vihar, Kota, Rajasthan 324005',
-      phone: '+91 98765 00003',
-      email: 'info@allen.ac.in',
-      website: 'https://www.allen.ac.in',
-      type: 'coaching',
-      specialization: ['IIT-JEE', 'NEET'],
-      courses: ['JEE Main', 'JEE Advanced', 'NEET-UG', 'Foundation', 'Dropper Batch'],
-      rating: 4.9,
-      totalReviews: 15678,
-      established: 1988,
-      image: 'https://images.unsplash.com/photo-1562774053-701939374585?w=400',
-      description: 'India\'s largest coaching institute for JEE and NEET preparation. Consistently producing top ranks including AIR 1 in multiple years.',
-      facilities: ['Hostels', 'AC Classrooms', 'Library', 'Labs', 'Medical Facility', 'Sports'],
-      feeRange: { min: 150000, max: 250000 },
-      batchSize: '100-150 students',
-      successRate: 45,
-      topRankers: 500,
-      verified: true
-    },
-    {
-      id: 'c4',
-      name: 'Vajiram & Ravi',
-      city: 'Delhi',
-      state: 'Delhi',
-      address: 'Old Rajinder Nagar, New Delhi 110060',
-      phone: '+91 98765 00004',
-      email: 'info@vajiramandravi.com',
-      website: 'https://www.vajiramandravi.com',
-      type: 'coaching',
-      specialization: ['IAS/UPSC'],
-      courses: ['UPSC CSE', 'Interview Guidance', 'Optional Subjects', 'Test Series'],
-      rating: 4.8,
-      totalReviews: 3245,
-      established: 1976,
-      image: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=400',
-      description: 'One of the oldest and most reputed UPSC coaching institutes in India. Known for excellent GS and optional subject preparation.',
-      facilities: ['Library', 'AC Classrooms', 'Study Material', 'Test Series', 'Interview Prep'],
-      feeRange: { min: 120000, max: 180000 },
-      batchSize: '80-100 students',
-      successRate: 40,
-      topRankers: 200,
-      verified: true
-    },
-    {
-      id: 'c5',
-      name: 'Resonance',
-      city: 'Kota',
-      state: 'Rajasthan',
-      address: 'CG Tower, Kota, Rajasthan 324005',
-      phone: '+91 98765 00005',
-      email: 'info@resonance.ac.in',
-      website: 'https://www.resonance.ac.in',
-      type: 'coaching',
-      specialization: ['IIT-JEE', 'NEET', 'Foundation'],
-      courses: ['JEE Main', 'JEE Advanced', 'NEET', 'Pre-Foundation', 'KVPY', 'Olympiads'],
-      rating: 4.7,
-      totalReviews: 8956,
-      established: 2001,
-      image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400',
-      description: 'Leading coaching for engineering and medical entrance exams with strong focus on fundamentals and concept clarity.',
-      facilities: ['Hostels', 'AC Classrooms', 'Labs', 'Library', 'Recreation', 'Medical'],
-      feeRange: { min: 130000, max: 200000 },
-      batchSize: '80-100 students',
-      successRate: 38,
-      topRankers: 350,
-      verified: true
-    },
-    {
-      id: 'c6',
-      name: 'Aakash Institute',
-      city: 'Delhi',
-      state: 'Delhi',
-      address: 'Aakash Tower, Dwarka, New Delhi 110077',
-      phone: '+91 98765 00006',
-      email: 'info@aakash.ac.in',
-      website: 'https://www.aakash.ac.in',
-      type: 'coaching',
-      specialization: ['NEET', 'IIT-JEE', 'Foundation'],
-      courses: ['NEET-UG', 'JEE Main', 'JEE Advanced', 'Foundation', 'Olympiads'],
-      rating: 4.6,
-      totalReviews: 12456,
-      established: 1988,
-      image: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=400',
-      description: 'Pan-India presence with 200+ centers. Strong focus on NEET preparation with comprehensive study material.',
-      facilities: ['Digital Classes', 'Test Series', 'Mobile App', 'Study Material', 'Doubt Sessions'],
-      feeRange: { min: 100000, max: 180000 },
-      batchSize: '60-80 students',
-      successRate: 32,
-      topRankers: 400,
-      verified: true
-    },
-    {
-      id: 'c7',
-      name: 'Career Launcher',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      address: 'Andheri West, Mumbai 400053',
-      phone: '+91 98765 00007',
-      email: 'info@careerlauncher.com',
-      website: 'https://www.careerlauncher.com',
-      type: 'coaching',
-      specialization: ['CAT/MBA', 'Banking', 'CLAT'],
-      courses: ['CAT', 'XAT', 'SNAP', 'Bank PO', 'SSC CGL', 'CLAT'],
-      rating: 4.5,
-      totalReviews: 5678,
-      established: 1995,
-      image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400',
-      description: 'Premier coaching for MBA entrance exams and competitive exams. Known for innovative teaching methods.',
-      facilities: ['Online Classes', 'Test Series', 'GD/PI Prep', 'Study Material', 'Mentorship'],
-      feeRange: { min: 40000, max: 80000 },
-      batchSize: '30-40 students',
-      successRate: 35,
-      topRankers: 120,
-      verified: true
-    },
-    {
-      id: 'c8',
-      name: 'TIME Institute',
-      city: 'Hyderabad',
-      state: 'Telangana',
-      address: 'Ameerpet, Hyderabad 500016',
-      phone: '+91 98765 00008',
-      email: 'info@time4education.com',
-      website: 'https://www.time4education.com',
-      type: 'coaching',
-      specialization: ['CAT/MBA', 'Banking', 'GATE'],
-      courses: ['CAT', 'Bank PO', 'GATE', 'GRE', 'GMAT', 'SSC'],
-      rating: 4.6,
-      totalReviews: 7890,
-      established: 1992,
-      image: 'https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=400',
-      description: 'One of India\'s largest test-prep organizations with presence across 200+ cities.',
-      facilities: ['Online Platform', 'Test Series', 'Study Material', 'Mobile App', 'Doubt Support'],
-      feeRange: { min: 35000, max: 70000 },
-      batchSize: '40-50 students',
-      successRate: 30,
-      topRankers: 180,
-      verified: true
-    },
-    {
-      id: 'c9',
-      name: 'Shri Ram Classes',
-      city: 'Patna',
-      state: 'Bihar',
-      address: 'SP Verma Road, Patna 800001',
-      phone: '+91 98765 00009',
-      email: 'info@shriramclasses.com',
-      type: 'tuition',
-      specialization: ['Board Exams', 'Foundation', 'IIT-JEE'],
-      courses: ['Class 9-10', 'Class 11-12', 'JEE Foundation', 'Board Prep'],
-      rating: 4.4,
-      totalReviews: 1234,
-      established: 2010,
-      image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400',
-      description: 'Quality tuition classes for school students with focus on board exams and competitive exam preparation.',
-      facilities: ['Small Batches', 'Doubt Sessions', 'Regular Tests', 'Parent Meetings'],
-      feeRange: { min: 15000, max: 40000 },
-      batchSize: '20-25 students',
-      verified: true
-    },
-    {
-      id: 'c10',
-      name: 'Chanakya IAS Academy',
-      city: 'Delhi',
-      state: 'Delhi',
-      address: 'Mukherjee Nagar, New Delhi 110009',
-      phone: '+91 98765 00010',
-      email: 'info@chanakyaiasacademy.com',
-      website: 'https://www.chanakyaiasacademy.com',
-      type: 'academy',
-      specialization: ['IAS/UPSC', 'State PSC'],
-      courses: ['UPSC CSE', 'Delhi PSC', 'State PCS', 'Essay Writing'],
-      rating: 4.5,
-      totalReviews: 2345,
-      established: 1993,
-      image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400',
-      description: 'Well-established IAS coaching with focus on answer writing and interview preparation.',
-      facilities: ['Library', 'AC Classrooms', 'Test Series', 'Interview Guidance', 'Current Affairs'],
-      feeRange: { min: 80000, max: 130000 },
-      batchSize: '60-70 students',
-      successRate: 25,
-      topRankers: 100,
-      verified: true
-    },
-    {
-      id: 'c11',
-      name: 'Physics Wallah',
-      city: 'Gurgaon',
-      state: 'Haryana',
-      address: 'Sector 44, Gurgaon, Haryana 122003',
-      phone: '+91 98765 00011',
-      email: 'info@physicswallah.com',
-      website: 'https://www.pw.live',
-      type: 'coaching',
-      specialization: ['IIT-JEE', 'NEET', 'Foundation'],
-      courses: ['JEE Main', 'JEE Advanced', 'NEET', 'Foundation', 'Board Prep'],
-      rating: 4.8,
-      totalReviews: 25000,
-      established: 2020,
-      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400',
-      description: 'Revolutionary edtech company providing affordable quality education for JEE and NEET at minimal cost.',
-      facilities: ['Online Classes', 'Offline Centers', 'Mobile App', 'Doubt Resolution', 'Test Series'],
-      feeRange: { min: 5000, max: 50000 },
-      batchSize: 'Online: Unlimited, Offline: 100-150',
-      successRate: 30,
-      topRankers: 200,
-      verified: true
-    },
-    {
-      id: 'c12',
-      name: 'Super 30',
-      city: 'Patna',
-      state: 'Bihar',
-      address: 'Kumhrar, Patna, Bihar 800020',
-      phone: '+91 98765 00012',
-      email: 'info@super30.org',
-      type: 'academy',
-      specialization: ['IIT-JEE'],
-      courses: ['JEE Advanced', 'JEE Main'],
-      rating: 4.9,
-      totalReviews: 5000,
-      established: 2002,
-      image: 'https://images.unsplash.com/photo-1577896851231-70ef18881754?w=400',
-      description: 'Free IIT coaching for underprivileged students by mathematician Anand Kumar. Legendary success rate.',
-      facilities: ['Free Coaching', 'Free Stay', 'Free Food', 'Mentorship'],
-      feeRange: { min: 0, max: 0 },
-      batchSize: '30 students',
-      successRate: 95,
-      topRankers: 450,
-      verified: true
-    }
-  ];
+  // Coaching Institutes - should come from API/database
+  const coachingInstitutes: CoachingInstitute[] = [];
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchTeachers();
   }, [selectedCity, selectedSubject, selectedMode]);
@@ -422,82 +164,16 @@ const TeacherSearchPage: React.FC = () => {
       if (selectedSubject) params.append('subject', selectedSubject);
       if (selectedMode) params.append('teaching_mode', selectedMode);
 
-      const response = await axios.get(`http://localhost:3003/api/v1/teachers?${params.toString()}`);
+      const response = await axios.get(`http://localhost:3010/api/v1/teachers/search?${params.toString()}`);
       setTeachers(response.data.data.teachers || []);
     } catch (error) {
       console.error('Error fetching teachers:', error);
-      // Set demo data if API fails
-      setTeachers(demoTeachers);
+      // No data available
+      setTeachers([]);
     } finally {
       setLoading(false);
     }
   };
-
-  const demoTeachers: Teacher[] = [
-    {
-      id: '1',
-      name: 'Dr. Rajesh Kumar',
-      email: 'rajesh@example.com',
-      phone: '+91 98765 43210',
-      city: 'Delhi',
-      state: 'Delhi',
-      subjects: JSON.stringify(['Mathematics', 'Physics']),
-      grades: JSON.stringify(['Class 11', 'Class 12']),
-      qualifications: 'PhD Mathematics, IIT Delhi',
-      experience_years: 15,
-      rating: 4.9,
-      total_reviews: 234,
-      bio: 'Passionate about making complex concepts simple. Specialized in JEE and board exam preparation.',
-      profile_image: 'https://randomuser.me/api/portraits/men/1.jpg',
-      availability: JSON.stringify({ days: ['Mon', 'Wed', 'Fri'], time: '4PM-8PM' }),
-      fee_range_min: 800,
-      fee_range_max: 1500,
-      teaching_mode: 'both',
-      verified: true
-    },
-    {
-      id: '2',
-      name: 'Mrs. Priya Sharma',
-      email: 'priya@example.com',
-      phone: '+91 98765 43211',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      subjects: JSON.stringify(['English', 'Hindi']),
-      grades: JSON.stringify(['Class 6', 'Class 7', 'Class 8']),
-      qualifications: 'MA English Literature',
-      experience_years: 10,
-      rating: 4.8,
-      total_reviews: 189,
-      bio: 'Expert in language skills development with a focus on communication and creative writing.',
-      profile_image: 'https://randomuser.me/api/portraits/women/2.jpg',
-      availability: JSON.stringify({ days: ['Tue', 'Thu', 'Sat'], time: '10AM-2PM' }),
-      fee_range_min: 500,
-      fee_range_max: 1000,
-      teaching_mode: 'online',
-      verified: true
-    },
-    {
-      id: '3',
-      name: 'Mr. Arun Patel',
-      email: 'arun@example.com',
-      phone: '+91 98765 43212',
-      city: 'Bangalore',
-      state: 'Karnataka',
-      subjects: JSON.stringify(['Chemistry', 'Biology']),
-      grades: JSON.stringify(['Class 9', 'Class 10', 'Class 11', 'Class 12']),
-      qualifications: 'MSc Chemistry, B.Ed',
-      experience_years: 12,
-      rating: 4.7,
-      total_reviews: 156,
-      bio: 'Making science fun and accessible. Specialized in NEET and board preparation.',
-      profile_image: 'https://randomuser.me/api/portraits/men/3.jpg',
-      availability: JSON.stringify({ days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], time: '5PM-9PM' }),
-      fee_range_min: 600,
-      fee_range_max: 1200,
-      teaching_mode: 'both',
-      verified: true
-    }
-  ];
 
   const parseJSON = (str: string) => {
     try {
@@ -507,10 +183,64 @@ const TeacherSearchPage: React.FC = () => {
     }
   };
 
-  const filteredTeachers = teachers.filter(teacher => 
-    teacher.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    parseJSON(teacher.subjects).some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
+  // Handle review submission
+  const handleSubmitReview = async () => {
+    if (!selectedTeacher || userRating === 0) {
+      alert('Please select a rating');
+      return;
+    }
+    
+    setSubmittingReview(true);
+    try {
+      // TODO: Submit review to backend
+      const token = localStorage.getItem('authToken');
+      if (!token) {
+        alert('Please login to submit a review');
+        setSubmittingReview(false);
+        return;
+      }
+
+      await axios.post(`http://localhost:3010/api/v1/teachers/${selectedTeacher.id}/reviews`, {
+        rating: userRating,
+        review: reviewText
+      }, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+
+      alert('Thank you for your feedback!');
+      setShowReviewForm(false);
+      setUserRating(0);
+      setReviewText('');
+      // Refresh teacher data to show updated rating
+      // fetchTeachers();
+    } catch (error) {
+      console.error('Error submitting review:', error);
+      alert('Failed to submit review. Please try again.');
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
+
+  // Close teacher modal and reset states
+  const closeTeacherModal = () => {
+    setSelectedTeacher(null);
+    setShowReviewForm(false);
+    setUserRating(0);
+    setHoverRating(0);
+    setReviewText('');
+  };
+
+  // Only show verified teachers - this prevents unverified/fake accounts from appearing
+  const filteredTeachers = teachers.filter(teacher => {
+    // First filter: must be verified
+    if (!teacher.verified) return false;
+    
+    // Then apply search filters
+    const matchesSearch = teacher.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      parseJSON(teacher.subjects).some((s: string) => s.toLowerCase().includes(searchQuery.toLowerCase()));
+    
+    return matchesSearch;
+  });
 
   // Filter coaching institutes
   const filteredInstitutes = coachingInstitutes.filter(institute => {
@@ -554,7 +284,7 @@ const TeacherSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
@@ -915,11 +645,24 @@ const TeacherSearchPage: React.FC = () => {
                         onClick={() => setSelectedTeacher(teacher)}
                       >
                         <div className="flex gap-4">
-                          <img
-                            src={teacher.profile_image || `https://ui-avatars.com/api/?name=${encodeURIComponent(teacher.name)}&background=3b82f6&color=fff`}
-                            alt={teacher.name}
-                            className="w-20 h-20 rounded-xl object-cover"
-                          />
+                          <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
+                            {teacher.profile_image ? (
+                              <img
+                                src={resolveImageUrl(teacher.profile_image)!}
+                                alt={teacher.name}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  const target = e.target as HTMLImageElement;
+                                  target.style.display = 'none';
+                                  target.parentElement!.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white font-bold text-xl">${teacher.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
+                                }}
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-white font-bold text-xl">
+                                {teacher.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                              </div>
+                            )}
+                          </div>
                           <div className="flex-1">
                             <div className="flex items-start justify-between">
                               <div>
@@ -930,6 +673,12 @@ const TeacherSearchPage: React.FC = () => {
                                   )}
                                 </h3>
                                 <p className="text-sm text-gray-500">{teacher.qualifications}</p>
+                                {teacher.coaching_name && (
+                                  <p className="text-sm text-primary-600 font-medium flex items-center gap-1 mt-0.5">
+                                    <Building2 className="w-3.5 h-3.5" />
+                                    {teacher.coaching_name}
+                                  </p>
+                                )}
                               </div>
                               <button className="p-2 hover:bg-gray-100 rounded-full transition-colors" title="Add to favorites">
                                 <Heart className="w-5 h-5 text-gray-400 hover:text-red-500" />
@@ -981,6 +730,28 @@ const TeacherSearchPage: React.FC = () => {
                             <IndianRupee className="w-4 h-4" />
                             {teacher.fee_range_min}-{teacher.fee_range_max}/hr
                           </div>
+                        </div>
+
+                        {/* View Details Button */}
+                        <div className="mt-4 flex gap-2">
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/teachers/${teacher.id}`);
+                            }}
+                            className="flex-1 btn-primary flex items-center justify-center gap-2 py-2"
+                          >
+                            <Eye className="w-4 h-4" />
+                            View Details
+                          </button>
+                          <a
+                            href={`tel:${teacher.phone}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="btn-secondary px-4 py-2 flex items-center justify-center"
+                            title="Call teacher"
+                          >
+                            <Phone className="w-4 h-4" />
+                          </a>
                         </div>
                       </motion.div>
                     ))}
@@ -1147,11 +918,24 @@ const TeacherSearchPage: React.FC = () => {
             <div className="p-6">
               <div className="flex items-start justify-between mb-6">
                 <div className="flex gap-4">
-                  <img
-                    src={selectedTeacher.profile_image || `https://ui-avatars.com/api/?name=${encodeURIComponent(selectedTeacher.name)}&background=3b82f6&color=fff`}
-                    alt={selectedTeacher.name}
-                    className="w-24 h-24 rounded-xl object-cover"
-                  />
+                  <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
+                    {selectedTeacher.profile_image ? (
+                      <img
+                        src={resolveImageUrl(selectedTeacher.profile_image)!}
+                        alt={selectedTeacher.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.style.display = 'none';
+                          target.parentElement!.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white font-bold text-2xl">${selectedTeacher.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
+                        }}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white font-bold text-2xl">
+                        {selectedTeacher.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
                   <div>
                     <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
                       {selectedTeacher.name}
@@ -1168,7 +952,7 @@ const TeacherSearchPage: React.FC = () => {
                   </div>
                 </div>
                 <button
-                  onClick={() => setSelectedTeacher(null)}
+                  onClick={closeTeacherModal}
                   className="p-2 hover:bg-gray-100 rounded-full transition-colors"
                   title="Close teacher details"
                 >
@@ -1210,6 +994,97 @@ const TeacherSearchPage: React.FC = () => {
                       </span>
                     ))}
                   </div>
+                </div>
+
+                {/* Rating & Feedback Section */}
+                <div className="border-t pt-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                      <ThumbsUp className="w-5 h-5 text-primary-600" />
+                      Rate & Review
+                    </h3>
+                    <button
+                      onClick={() => setShowReviewForm(!showReviewForm)}
+                      className="text-sm text-primary-600 hover:text-primary-700 font-medium flex items-center gap-1"
+                    >
+                      <MessageCircle className="w-4 h-4" />
+                      {showReviewForm ? 'Cancel' : 'Write Review'}
+                    </button>
+                  </div>
+
+                  {showReviewForm && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="space-y-4"
+                    >
+                      {/* Star Rating */}
+                      <div>
+                        <label className="block text-sm text-gray-600 mb-2">Your Rating</label>
+                        <div className="flex gap-1">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <button
+                              key={star}
+                              onClick={() => setUserRating(star)}
+                              onMouseEnter={() => setHoverRating(star)}
+                              onMouseLeave={() => setHoverRating(0)}
+                              className="p-1 transition-transform hover:scale-110"
+                              title={`Rate ${star} star${star > 1 ? 's' : ''}`}
+                            >
+                              <Star
+                                className={`w-8 h-8 transition-colors ${
+                                  star <= (hoverRating || userRating)
+                                    ? 'text-yellow-500 fill-yellow-500'
+                                    : 'text-gray-300'
+                                }`}
+                              />
+                            </button>
+                          ))}
+                        </div>
+                        {userRating > 0 && (
+                          <p className="text-sm text-gray-500 mt-1">
+                            {userRating === 1 && 'Poor'}
+                            {userRating === 2 && 'Fair'}
+                            {userRating === 3 && 'Good'}
+                            {userRating === 4 && 'Very Good'}
+                            {userRating === 5 && 'Excellent'}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Review Text */}
+                      <div>
+                        <label className="block text-sm text-gray-600 mb-2">Your Review</label>
+                        <textarea
+                          value={reviewText}
+                          onChange={(e) => setReviewText(e.target.value)}
+                          placeholder="Share your experience with this teacher..."
+                          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                          rows={4}
+                        />
+                      </div>
+
+                      {/* Submit Button */}
+                      <button
+                        onClick={handleSubmitReview}
+                        disabled={submittingReview || userRating === 0}
+                        className="w-full btn-primary flex items-center justify-center gap-2 py-3 disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {submittingReview ? (
+                          <>
+                            <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                            Submitting...
+                          </>
+                        ) : (
+                          <>
+                            <Send className="w-5 h-5" />
+                            Submit Review
+                          </>
+                        )}
+                      </button>
+                    </motion.div>
+                  )}
                 </div>
 
                 <div className="flex gap-3 pt-4 border-t">

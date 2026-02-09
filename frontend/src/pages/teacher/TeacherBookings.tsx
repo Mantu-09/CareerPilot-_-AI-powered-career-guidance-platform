@@ -16,119 +16,11 @@ import {
   RefreshCw
 } from 'lucide-react';
 
-// Mock data
-const mockBookings = [
-  {
-    id: '1',
-    studentId: 'STU001',
-    studentName: 'Rahul Kumar',
-    studentAvatar: null,
-    studentPhone: '+91 98765 43210',
-    studentEmail: 'rahul@example.com',
-    subject: 'Mathematics',
-    classType: 'demo',
-    mode: 'online',
-    date: '2025-12-27',
-    time: '10:00 AM',
-    duration: 60,
-    status: 'pending',
-    fee: 0,
-    message: 'I want to learn calculus for JEE preparation.',
-    createdAt: '2025-12-25',
-  },
-  {
-    id: '2',
-    studentId: 'STU002',
-    studentName: 'Priya Sharma',
-    studentAvatar: null,
-    studentPhone: '+91 87654 32109',
-    studentEmail: 'priya@example.com',
-    subject: 'Physics',
-    classType: 'regular',
-    mode: 'online',
-    date: '2025-12-28',
-    time: '11:30 AM',
-    duration: 60,
-    status: 'confirmed',
-    fee: 800,
-    message: 'Need help with mechanics.',
-    createdAt: '2025-12-24',
-  },
-  {
-    id: '3',
-    studentId: 'STU003',
-    studentName: 'Amit Patel',
-    studentAvatar: null,
-    studentPhone: '+91 76543 21098',
-    studentEmail: 'amit@example.com',
-    subject: 'Chemistry',
-    classType: 'regular',
-    mode: 'offline',
-    date: '2025-12-29',
-    time: '04:00 PM',
-    duration: 90,
-    status: 'confirmed',
-    fee: 1200,
-    message: 'Weekly chemistry class.',
-    createdAt: '2025-12-23',
-  },
-  {
-    id: '4',
-    studentId: 'STU004',
-    studentName: 'Neha Gupta',
-    studentAvatar: null,
-    studentPhone: '+91 65432 10987',
-    studentEmail: 'neha@example.com',
-    subject: 'Biology',
-    classType: 'demo',
-    mode: 'online',
-    date: '2025-12-30',
-    time: '05:00 PM',
-    duration: 45,
-    status: 'pending',
-    fee: 0,
-    message: 'Want to check teaching style before enrolling.',
-    createdAt: '2025-12-25',
-  },
-  {
-    id: '5',
-    studentId: 'STU005',
-    studentName: 'Vikram Singh',
-    studentAvatar: null,
-    studentPhone: '+91 54321 09876',
-    studentEmail: 'vikram@example.com',
-    subject: 'Mathematics',
-    classType: 'regular',
-    mode: 'online',
-    date: '2025-12-26',
-    time: '09:00 AM',
-    duration: 60,
-    status: 'completed',
-    fee: 800,
-    message: 'Algebra revision session.',
-    createdAt: '2025-12-22',
-  },
-  {
-    id: '6',
-    studentId: 'STU006',
-    studentName: 'Shruti Reddy',
-    studentAvatar: null,
-    studentPhone: '+91 43210 98765',
-    studentEmail: 'shruti@example.com',
-    subject: 'English',
-    classType: 'demo',
-    mode: 'online',
-    date: '2025-12-25',
-    time: '02:00 PM',
-    duration: 45,
-    status: 'rejected',
-    fee: 0,
-    message: 'Demo class for speaking practice.',
-    createdAt: '2025-12-20',
-  },
-];
+// Empty initial data - will be populated from API
+const initialBookings: any[] = [];
 
 const TeacherBookings: React.FC = () => {
+  const [bookings, setBookings] = useState<any[]>(initialBookings);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
@@ -147,7 +39,7 @@ const TeacherBookings: React.FC = () => {
     }
   };
 
-  const filteredBookings = mockBookings.filter(booking => {
+  const filteredBookings = bookings.filter(booking => {
     const matchesSearch = booking.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           booking.subject.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === 'all' || booking.status === statusFilter;
@@ -155,8 +47,8 @@ const TeacherBookings: React.FC = () => {
     return matchesSearch && matchesStatus && matchesType;
   });
 
-  const pendingCount = mockBookings.filter(b => b.status === 'pending').length;
-  const todayCount = mockBookings.filter(b => b.date === '2025-12-27').length;
+  const pendingCount = bookings.filter(b => b.status === 'pending').length;
+  const todayCount = bookings.filter(b => b.date === new Date().toISOString().split('T')[0]).length;
 
   const handleAction = (booking: any, action: 'accept' | 'reject' | 'reschedule') => {
     setSelectedBooking(booking);
@@ -187,10 +79,10 @@ const TeacherBookings: React.FC = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total Bookings', value: mockBookings.length, color: 'bg-indigo-500' },
-          { label: 'Pending', value: mockBookings.filter(b => b.status === 'pending').length, color: 'bg-yellow-500' },
-          { label: 'Confirmed', value: mockBookings.filter(b => b.status === 'confirmed').length, color: 'bg-green-500' },
-          { label: 'Completed', value: mockBookings.filter(b => b.status === 'completed').length, color: 'bg-blue-500' },
+          { label: 'Total Bookings', value: bookings.length, color: 'bg-indigo-500' },
+          { label: 'Pending', value: bookings.filter(b => b.status === 'pending').length, color: 'bg-yellow-500' },
+          { label: 'Confirmed', value: bookings.filter(b => b.status === 'confirmed').length, color: 'bg-green-500' },
+          { label: 'Completed', value: bookings.filter(b => b.status === 'completed').length, color: 'bg-blue-500' },
         ].map((stat, index) => (
           <div key={index} className="bg-white p-4 rounded-xl border border-gray-100 shadow-sm">
             <div className="flex items-center gap-3">

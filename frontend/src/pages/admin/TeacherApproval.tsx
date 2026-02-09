@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
@@ -22,7 +22,22 @@ import {
   ChevronDown,
   ChevronUp,
   MessageSquare,
-  Download
+  Download,
+  Plus,
+  User,
+  Lock,
+  Globe,
+  BookOpen,
+  Building,
+  IndianRupee,
+  Languages,
+  Copy,
+  Camera,
+  Image,
+  Upload,
+  Edit2,
+  Trash2,
+  RotateCcw
 } from 'lucide-react';
 
 interface TeacherApplication {
@@ -35,6 +50,7 @@ interface TeacherApplication {
   experience: number;
   education: string;
   institution: string;
+  coachingName?: string;
   city: string;
   state: string;
   bio: string;
@@ -58,13 +74,67 @@ interface TeacherApplication {
 const TeacherApproval: React.FC = () => {
   const [applications, setApplications] = useState<TeacherApplication[]>([]);
   const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState<string>('pending');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
   const [selectedApplication, setSelectedApplication] = useState<TeacherApplication | null>(null);
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [reviewAction, setReviewAction] = useState<'approve' | 'reject'>('approve');
   const [reviewNotes, setReviewNotes] = useState('');
   const [expandedRow, setExpandedRow] = useState<string | null>(null);
+
+  // CRUD Modal States
+  const [showViewModal, setShowViewModal] = useState(false);
+  const [showEditModal, setShowEditModal] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [editSubmitting, setEditSubmitting] = useState(false);
+  const [deleteSubmitting, setDeleteSubmitting] = useState(false);
+  const [editForm, setEditForm] = useState<TeacherApplication | null>(null);
+
+  // Add Teacher Modal State
+  const [showAddTeacherModal, setShowAddTeacherModal] = useState(false);
+  const [addTeacherSubmitting, setAddTeacherSubmitting] = useState(false);
+  const [createdTeacherCredentials, setCreatedTeacherCredentials] = useState<{email: string, password: string} | null>(null);
+  const [addTeacherForm, setAddTeacherForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    coachingName: '',
+    specializations: [] as string[],
+    experience: 0,
+    education: '',
+    institution: '',
+    city: '',
+    state: '',
+    bio: '',
+    hourlyRate: 0,
+    rateType: 'hourly' as 'hourly' | 'monthly' | 'yearly' | 'per_class',
+    certifications: [] as string[],
+    languages: ['English', 'Hindi'],
+    availability: ['weekdays', 'weekends'],
+    teachingMode: 'both',
+    profilePhoto: '' as string,
+    coachingPhoto: '' as string
+  });
+  const profilePhotoRef = useRef<HTMLInputElement>(null);
+  const coachingPhotoRef = useRef<HTMLInputElement>(null);
+  const [specializationInput, setSpecializationInput] = useState('');
+  const [certificationInput, setCertificationInput] = useState('');
+
+  const INDIAN_STATES = [
+    'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
+    'Goa', 'Gujarat', 'Haryana', 'Himachal Pradesh', 'Jharkhand',
+    'Karnataka', 'Kerala', 'Madhya Pradesh', 'Maharashtra', 'Manipur',
+    'Meghalaya', 'Mizoram', 'Nagaland', 'Odisha', 'Punjab',
+    'Rajasthan', 'Sikkim', 'Tamil Nadu', 'Telangana', 'Tripura',
+    'Uttar Pradesh', 'Uttarakhand', 'West Bengal', 'Delhi', 'Chandigarh'
+  ];
+
+  const COMMON_SUBJECTS = [
+    'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English',
+    'Hindi', 'Computer Science', 'Economics', 'Accountancy', 'Business Studies',
+    'History', 'Geography', 'Political Science', 'Psychology', 'Sociology'
+  ];
 
   const stats = {
     pending: applications.filter(a => a.status === 'pending').length,
@@ -80,109 +150,56 @@ const TeacherApproval: React.FC = () => {
   const fetchApplications = async () => {
     setLoading(true);
     try {
-      // Mock data
-      await new Promise(resolve => setTimeout(resolve, 500));
-      setApplications([
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
-          id: '1',
-          name: 'Dr. Priya Sharma',
-          email: 'priya.sharma@example.com',
-          phone: '+91-9876543210',
-          specialization: ['Career Counseling', 'Psychology', 'Education Planning'],
-          experience: 8,
-          education: 'Ph.D. in Psychology',
-          institution: 'Delhi University',
-          city: 'New Delhi',
-          state: 'Delhi',
-          bio: 'Experienced career counselor with expertise in helping students choose the right career path based on their interests and aptitudes.',
-          hourlyRate: 1500,
-          certifications: ['NCDA Certified', 'ICF Coach'],
-          languages: ['English', 'Hindi'],
-          availability: ['Mon', 'Wed', 'Fri'],
-          documents: {
-            resume: '/documents/resume1.pdf',
-            idProof: '/documents/id1.pdf',
-            certificates: ['/documents/cert1.pdf']
-          },
-          applicationDate: '2024-12-01',
-          status: 'pending'
-        },
-        {
-          id: '2',
-          name: 'Rajesh Kumar',
-          email: 'rajesh.kumar@example.com',
-          phone: '+91-9876543211',
-          specialization: ['Engineering Guidance', 'JEE Preparation', 'IIT Counseling'],
-          experience: 12,
-          education: 'M.Tech IIT Delhi',
-          institution: 'IIT Delhi',
-          city: 'Mumbai',
-          state: 'Maharashtra',
-          bio: 'IIT alumnus helping students crack JEE and choose the best engineering college.',
-          hourlyRate: 2000,
-          certifications: ['GATE Expert'],
-          languages: ['English', 'Hindi', 'Marathi'],
-          availability: ['Tue', 'Thu', 'Sat'],
-          documents: {
-            resume: '/documents/resume2.pdf',
-            idProof: '/documents/id2.pdf'
-          },
-          applicationDate: '2024-11-28',
-          status: 'under_review',
-          reviewNotes: 'Verifying certifications'
-        },
-        {
-          id: '3',
-          name: 'Dr. Anjali Verma',
-          email: 'anjali.verma@example.com',
-          phone: '+91-9876543212',
-          specialization: ['Medical Counseling', 'NEET Guidance', 'MBBS Admissions'],
-          experience: 15,
-          education: 'MBBS, MD',
-          institution: 'AIIMS Delhi',
-          city: 'Chennai',
-          state: 'Tamil Nadu',
-          bio: 'Senior medical professional guiding aspiring doctors through their journey.',
-          hourlyRate: 2500,
-          certifications: ['MCI Registered'],
-          languages: ['English', 'Hindi', 'Tamil'],
-          availability: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'],
-          documents: {
-            resume: '/documents/resume3.pdf',
-            idProof: '/documents/id3.pdf',
-            certificates: ['/documents/cert3.pdf', '/documents/cert3b.pdf']
-          },
-          applicationDate: '2024-11-25',
-          status: 'approved',
-          reviewedBy: 'Admin',
-          reviewedAt: '2024-11-27'
-        },
-        {
-          id: '4',
-          name: 'Suresh Patel',
-          email: 'suresh.patel@example.com',
-          phone: '+91-9876543213',
-          specialization: ['Business Studies', 'MBA Guidance'],
-          experience: 3,
-          education: 'MBA',
-          institution: 'Local College',
-          city: 'Ahmedabad',
-          state: 'Gujarat',
-          bio: 'MBA graduate offering career guidance.',
-          hourlyRate: 500,
-          certifications: [],
-          languages: ['English', 'Hindi', 'Gujarati'],
-          availability: ['Sat', 'Sun'],
-          documents: {},
-          applicationDate: '2024-11-30',
-          status: 'rejected',
-          reviewNotes: 'Insufficient experience and missing certifications',
-          reviewedBy: 'Admin',
-          reviewedAt: '2024-12-02'
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
         }
-      ]);
+      );
+      
+      if (response.ok) {
+        const data = await response.json();
+        if (data.success && data.data.applications) {
+          // Map API response to match interface
+          const mappedApplications: TeacherApplication[] = data.data.applications.map((app: any) => ({
+            id: app.id,
+            name: app.name,
+            email: app.email,
+            phone: app.phone || '',
+            avatar: app.avatar,
+            specialization: app.specializations || [],
+            experience: app.experience || 0,
+            education: app.education || '',
+            institution: app.institution || '',
+            coachingName: app.coachingName || '',
+            city: app.city || '',
+            state: app.state || '',
+            bio: app.bio || '',
+            hourlyRate: app.hourlyRate || 0,
+            certifications: app.certifications || [],
+            languages: app.languages || [],
+            availability: app.availability || [],
+            documents: app.documents || {},
+            applicationDate: app.createdAt?.split('T')[0] || new Date().toISOString().split('T')[0],
+            status: app.status,
+            reviewNotes: app.reviewNotes,
+            reviewedBy: app.reviewedByName,
+            reviewedAt: app.reviewedAt?.split('T')[0]
+          }));
+          setApplications(mappedApplications);
+        }
+      } else {
+        console.error('Failed to fetch applications:', response.statusText);
+        // Fallback to empty array if API fails
+        setApplications([]);
+      }
     } catch (err) {
       console.error('Failed to fetch applications:', err);
+      setApplications([]);
     } finally {
       setLoading(false);
     }
@@ -191,19 +208,142 @@ const TeacherApproval: React.FC = () => {
   const handleReview = async () => {
     if (!selectedApplication) return;
     
-    // API call to update status
-    console.log('Reviewing application:', selectedApplication.id, reviewAction, reviewNotes);
-    
-    // Update local state
-    setApplications(prev => prev.map(app => 
-      app.id === selectedApplication.id 
-        ? { ...app, status: reviewAction === 'approve' ? 'approved' : 'rejected', reviewNotes }
-        : app
-    ));
+    try {
+      const token = localStorage.getItem('authToken');
+      console.log('Reviewing application:', selectedApplication.id, 'Action:', reviewAction);
+      
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/applications/${selectedApplication.id}/review`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            status: reviewAction === 'approve' ? 'approved' : 'rejected',
+            reviewNotes
+          })
+        }
+      );
+      
+      const data = await response.json();
+      console.log('Review response:', data);
+      
+      if (response.ok && data.success) {
+        // Update local state
+        setApplications(prev => prev.map(app => 
+          app.id === selectedApplication.id 
+            ? { ...app, status: reviewAction === 'approve' ? 'approved' : 'rejected', reviewNotes }
+            : app
+        ));
+        // Refresh applications to get updated data
+        fetchApplications();
+      } else {
+        console.error('Failed to review application:', data.message);
+        alert(`Failed to review application: ${data.message || 'Unknown error'}`);
+      }
+    } catch (err) {
+      console.error('Failed to review application:', err);
+      alert('Failed to review application. Please check if the server is running.');
+    }
     
     setShowReviewModal(false);
     setSelectedApplication(null);
     setReviewNotes('');
+  };
+
+  // Handle Edit Teacher
+  const handleEditTeacher = async () => {
+    if (!selectedApplication || !editForm) return;
+    
+    setEditSubmitting(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/${selectedApplication.id}`,
+        {
+          method: 'PUT',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name: editForm.name,
+            email: editForm.email,
+            phone: editForm.phone,
+            specializations: editForm.specialization,
+            experience: editForm.experience,
+            education: editForm.education,
+            institution: editForm.institution,
+            coachingName: editForm.coachingName,
+            city: editForm.city,
+            state: editForm.state,
+            bio: editForm.bio,
+            hourlyRate: editForm.hourlyRate,
+            languages: editForm.languages,
+            availability: editForm.availability
+          })
+        }
+      );
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        // Update local state
+        setApplications(prev => prev.map(app => 
+          app.id === selectedApplication.id ? { ...app, ...editForm } : app
+        ));
+        setShowEditModal(false);
+        setSelectedApplication(null);
+        setEditForm(null);
+        // Refresh to get updated data
+        fetchApplications();
+      } else {
+        alert(`Failed to update teacher: ${data.message || 'Unknown error'}`);
+      }
+    } catch (err) {
+      console.error('Failed to update teacher:', err);
+      alert('Failed to update teacher. Please try again.');
+    } finally {
+      setEditSubmitting(false);
+    }
+  };
+
+  // Handle Delete Teacher
+  const handleDeleteTeacher = async () => {
+    if (!selectedApplication) return;
+    
+    setDeleteSubmitting(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/${selectedApplication.id}`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          }
+        }
+      );
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        // Remove from local state
+        setApplications(prev => prev.filter(app => app.id !== selectedApplication.id));
+        setShowDeleteModal(false);
+        setSelectedApplication(null);
+      } else {
+        alert(`Failed to delete teacher: ${data.message || 'Unknown error'}`);
+      }
+    } catch (err) {
+      console.error('Failed to delete teacher:', err);
+      alert('Failed to delete teacher. Please try again.');
+    } finally {
+      setDeleteSubmitting(false);
+    }
   };
 
   const getStatusColor = (status: string) => {
@@ -214,6 +354,181 @@ const TeacherApproval: React.FC = () => {
       case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
       default: return 'bg-gray-100 text-gray-700 border-gray-200';
     }
+  };
+
+  // Handle Add Teacher Form Submission
+  const handleAddTeacher = async () => {
+    // Validate required fields
+    if (!addTeacherForm.name.trim()) {
+      alert('Teacher name is required');
+      return;
+    }
+    if (!addTeacherForm.email.trim()) {
+      alert('Email is required');
+      return;
+    }
+    if (!addTeacherForm.phone.trim()) {
+      alert('Phone number is required');
+      return;
+    }
+
+    setAddTeacherSubmitting(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(
+        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/direct-add`,
+        {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ...addTeacherForm,
+            password: addTeacherForm.password || 'Teacher@123'
+          })
+        }
+      );
+      
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        // Show credentials to admin
+        setCreatedTeacherCredentials(data.data.credentials);
+        // Refresh applications list
+        fetchApplications();
+        // Reset form
+        setAddTeacherForm({
+          name: '',
+          email: '',
+          phone: '',
+          password: '',
+          coachingName: '',
+          specializations: [],
+          experience: 0,
+          education: '',
+          institution: '',
+          city: '',
+          state: '',
+          bio: '',
+          hourlyRate: 0,
+          rateType: 'hourly',
+          certifications: [],
+          languages: ['English', 'Hindi'],
+          availability: ['weekdays', 'weekends'],
+          teachingMode: 'both',
+          profilePhoto: '',
+          coachingPhoto: ''
+        });
+        // Clear file inputs
+        if (profilePhotoRef.current) profilePhotoRef.current.value = '';
+        if (coachingPhotoRef.current) coachingPhotoRef.current.value = '';
+      } else {
+        alert(`Failed to add teacher: ${data.message || 'Unknown error'}`);
+      }
+    } catch (err) {
+      console.error('Failed to add teacher:', err);
+      alert('Failed to add teacher. Please check if the server is running.');
+    } finally {
+      setAddTeacherSubmitting(false);
+    }
+  };
+
+  // Add specialization tag
+  const addSpecialization = () => {
+    if (specializationInput.trim() && !addTeacherForm.specializations.includes(specializationInput.trim())) {
+      setAddTeacherForm(prev => ({
+        ...prev,
+        specializations: [...prev.specializations, specializationInput.trim()]
+      }));
+      setSpecializationInput('');
+    }
+  };
+
+  // Remove specialization tag
+  const removeSpecialization = (spec: string) => {
+    setAddTeacherForm(prev => ({
+      ...prev,
+      specializations: prev.specializations.filter(s => s !== spec)
+    }));
+  };
+
+  // Add certification tag
+  const addCertification = () => {
+    if (certificationInput.trim() && !addTeacherForm.certifications.includes(certificationInput.trim())) {
+      setAddTeacherForm(prev => ({
+        ...prev,
+        certifications: [...prev.certifications, certificationInput.trim()]
+      }));
+      setCertificationInput('');
+    }
+  };
+
+  // Remove certification tag
+  const removeCertification = (cert: string) => {
+    setAddTeacherForm(prev => ({
+      ...prev,
+      certifications: prev.certifications.filter(c => c !== cert)
+    }));
+  };
+
+  // Copy credentials to clipboard
+  const copyCredentials = () => {
+    if (createdTeacherCredentials) {
+      const text = `Email: ${createdTeacherCredentials.email}\nPassword: ${createdTeacherCredentials.password}`;
+      navigator.clipboard.writeText(text);
+      alert('Credentials copied to clipboard!');
+    }
+  };
+
+  // Handle profile photo upload
+  const handleProfilePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Profile photo must be less than 5MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAddTeacherForm(prev => ({
+          ...prev,
+          profilePhoto: reader.result as string
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Handle coaching photo upload
+  const handleCoachingPhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) {
+        alert('Coaching photo must be less than 5MB');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setAddTeacherForm(prev => ({
+          ...prev,
+          coachingPhoto: reader.result as string
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove profile photo
+  const removeProfilePhoto = () => {
+    setAddTeacherForm(prev => ({ ...prev, profilePhoto: '' }));
+    if (profilePhotoRef.current) profilePhotoRef.current.value = '';
+  };
+
+  // Remove coaching photo
+  const removeCoachingPhoto = () => {
+    setAddTeacherForm(prev => ({ ...prev, coachingPhoto: '' }));
+    if (coachingPhotoRef.current) coachingPhotoRef.current.value = '';
   };
 
   const filteredApplications = applications.filter(app => {
@@ -227,9 +542,18 @@ const TeacherApproval: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Teacher/Counselor Approval</h1>
-        <p className="text-gray-600">Review and approve counselor applications</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">Teacher/Counselor Approval</h1>
+          <p className="text-gray-600">Review and approve counselor applications</p>
+        </div>
+        <button
+          onClick={() => setShowAddTeacherModal(true)}
+          className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors shadow-md"
+        >
+          <Plus className="w-5 h-5" />
+          <span>Add Teacher Directly</span>
+        </button>
       </div>
 
       {/* Stats Cards */}
@@ -378,6 +702,55 @@ const TeacherApproval: React.FC = () => {
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
                       {application.status.replace('_', ' ')}
                     </span>
+                    
+                    {/* CRUD Action Buttons */}
+                    <div className="flex items-center gap-1 border-l border-gray-200 pl-3 ml-1">
+                      <button
+                        onClick={() => {
+                          setSelectedApplication(application);
+                          setShowViewModal(true);
+                        }}
+                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        title="View Details"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          setSelectedApplication(application);
+                          setEditForm(application);
+                          setShowEditModal(true);
+                        }}
+                        className="p-2 text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                        title="Edit Teacher"
+                      >
+                        <Edit2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => {
+                          setSelectedApplication(application);
+                          setShowDeleteModal(true);
+                        }}
+                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        title="Delete Teacher"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                      {application.status === 'rejected' && (
+                        <button
+                          onClick={() => {
+                            setSelectedApplication(application);
+                            setReviewAction('approve');
+                            setShowReviewModal(true);
+                          }}
+                          className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                          title="Reactivate Teacher"
+                        >
+                          <RotateCcw className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                    
                     {application.status === 'pending' && (
                       <div className="flex items-center gap-2">
                         <button
@@ -510,6 +883,8 @@ const TeacherApproval: React.FC = () => {
                             {application.documents.resume && (
                               <a
                                 href={application.documents.resume}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <FileText className="w-4 h-4" />
@@ -520,6 +895,8 @@ const TeacherApproval: React.FC = () => {
                             {application.documents.idProof && (
                               <a
                                 href={application.documents.idProof}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <FileText className="w-4 h-4" />
@@ -531,6 +908,8 @@ const TeacherApproval: React.FC = () => {
                               <a
                                 key={i}
                                 href={cert}
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <Award className="w-4 h-4" />
@@ -538,6 +917,9 @@ const TeacherApproval: React.FC = () => {
                                 <Download className="w-3 h-3" />
                               </a>
                             ))}
+                            {!application.documents.resume && !application.documents.idProof && (!application.documents.certificates || application.documents.certificates.length === 0) && (
+                              <p className="text-sm text-gray-400 italic">No documents uploaded</p>
+                            )}
                           </div>
                         </div>
 
@@ -635,6 +1017,857 @@ const TeacherApproval: React.FC = () => {
                   }`}
                 >
                   {reviewAction === 'approve' ? 'Approve' : 'Reject'}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* Add Teacher Modal */}
+        {showAddTeacherModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            onClick={() => !createdTeacherCredentials && setShowAddTeacherModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-primary-600 to-primary-700">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-xl font-bold text-white">Add Teacher Directly</h2>
+                    <p className="text-primary-100 text-sm mt-1">
+                      {createdTeacherCredentials 
+                        ? 'Teacher created successfully!' 
+                        : 'Add a teacher without approval process - directly visible in Find Teachers'}
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => {
+                      setShowAddTeacherModal(false);
+                      setCreatedTeacherCredentials(null);
+                    }}
+                    className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Success View - Show Credentials */}
+              {createdTeacherCredentials ? (
+                <div className="p-6">
+                  <div className="text-center mb-6">
+                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Check className="w-8 h-8 text-green-600" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-gray-900">Teacher Added Successfully!</h3>
+                    <p className="text-gray-600 text-sm mt-1">
+                      The teacher is now verified and visible in Find Teachers
+                    </p>
+                  </div>
+
+                  <div className="bg-gray-50 rounded-xl p-4 mb-6">
+                    <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                      <Lock className="w-4 h-4" />
+                      Login Credentials
+                    </h4>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <span className="text-sm text-gray-600">Email:</span>
+                        <span className="font-mono text-sm text-gray-900">{createdTeacherCredentials.email}</span>
+                      </div>
+                      <div className="flex items-center justify-between bg-white p-3 rounded-lg border">
+                        <span className="text-sm text-gray-600">Password:</span>
+                        <span className="font-mono text-sm text-gray-900">{createdTeacherCredentials.password}</span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={copyCredentials}
+                      className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors"
+                    >
+                      <Copy className="w-4 h-4" />
+                      Copy Credentials
+                    </button>
+                  </div>
+
+                  <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
+                    <strong>Important:</strong> Please share these credentials with the teacher securely. 
+                    They should change their password after first login.
+                  </div>
+
+                  <div className="mt-6 flex justify-end gap-3">
+                    <button
+                      onClick={() => {
+                        setCreatedTeacherCredentials(null);
+                      }}
+                      className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
+                    >
+                      Add Another Teacher
+                    </button>
+                    <button
+                      onClick={() => {
+                        setShowAddTeacherModal(false);
+                        setCreatedTeacherCredentials(null);
+                      }}
+                      className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                /* Form View */
+                <div className="overflow-y-auto max-h-[calc(90vh-200px)]">
+                  <div className="p-6 space-y-6">
+                    {/* Basic Information */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <User className="w-4 h-4" />
+                        Basic Information
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.name}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, name: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="Enter full name"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                          <input
+                            type="email"
+                            value={addTeacherForm.email}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, email: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="teacher@email.com"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                          <input
+                            type="tel"
+                            value={addTeacherForm.phone}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, phone: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="10-digit mobile number"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            Password <span className="text-gray-400">(default: Teacher@123)</span>
+                          </label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.password}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, password: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="Teacher@123"
+                          />
+                        </div>
+                        <div className="md:col-span-2">
+                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                            <Building className="w-4 h-4 inline-block mr-1" />
+                            Coaching/Institute Name
+                          </label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.coachingName}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, coachingName: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="e.g., Sharma Coaching Classes, ABC Academy"
+                          />
+                          <p className="text-xs text-gray-400 mt-1">Name of coaching center or institute (helps students find you easily)</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Photo Upload */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <Camera className="w-4 h-4" />
+                        Photos
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Profile Photo */}
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
+                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
+                            {addTeacherForm.profilePhoto ? (
+                              <div className="relative">
+                                <img 
+                                  src={addTeacherForm.profilePhoto} 
+                                  alt="Profile Preview" 
+                                  className="w-32 h-32 mx-auto object-cover rounded-full"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={removeProfilePhoto}
+                                  title="Remove profile photo"
+                                  className="absolute top-0 right-1/3 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div 
+                                onClick={() => profilePhotoRef.current?.click()}
+                                className="cursor-pointer py-4"
+                              >
+                                <Upload className="w-8 h-8 mx-auto text-gray-400 mb-2" />
+                                <p className="text-sm text-gray-500">Click to upload profile photo</p>
+                                <p className="text-xs text-gray-400 mt-1">Max 5MB (JPG, PNG)</p>
+                              </div>
+                            )}
+                            <input
+                              ref={profilePhotoRef}
+                              type="file"
+                              accept="image/*"
+                              onChange={handleProfilePhotoChange}
+                              className="hidden"
+                              aria-label="Upload profile photo"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Coaching/Tuition Photo */}
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Coaching/Tuition Photo</label>
+                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
+                            {addTeacherForm.coachingPhoto ? (
+                              <div className="relative">
+                                <img 
+                                  src={addTeacherForm.coachingPhoto} 
+                                  alt="Coaching Preview" 
+                                  className="w-full h-32 object-cover rounded-lg"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={removeCoachingPhoto}
+                                  title="Remove coaching photo"
+                                  className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ) : (
+                              <div 
+                                onClick={() => coachingPhotoRef.current?.click()}
+                                className="cursor-pointer py-4"
+                              >
+                                <Image className="w-8 h-8 mx-auto text-gray-400 mb-2" />
+                                <p className="text-sm text-gray-500">Click to upload coaching/tuition photo</p>
+                                <p className="text-xs text-gray-400 mt-1">Max 5MB (JPG, PNG)</p>
+                              </div>
+                            )}
+                            <input
+                              ref={coachingPhotoRef}
+                              type="file"
+                              accept="image/*"
+                              onChange={handleCoachingPhotoChange}
+                              className="hidden"
+                              aria-label="Upload coaching or tuition photo"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Location */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <MapPin className="w-4 h-4" />
+                        Location
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.city}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, city: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="Enter city"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                          <select
+                            value={addTeacherForm.state}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, state: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          >
+                            <option value="">Select State</option>
+                            {INDIAN_STATES.map(state => (
+                              <option key={state} value={state}>{state}</option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Professional Details */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <Briefcase className="w-4 h-4" />
+                        Professional Details
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Education/Qualification</label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.education}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, education: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="e.g., M.Sc Mathematics"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Institution</label>
+                          <input
+                            type="text"
+                            value={addTeacherForm.institution}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, institution: e.target.value }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            placeholder="e.g., Delhi University"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Experience (Years)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            max="50"
+                            value={addTeacherForm.experience}
+                            onChange={(e) => setAddTeacherForm(prev => ({ ...prev, experience: parseInt(e.target.value) || 0 }))}
+                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Fee Rate (₹)</label>
+                          <div className="flex gap-2">
+                            <input
+                              type="number"
+                              min="0"
+                              value={addTeacherForm.hourlyRate}
+                              onChange={(e) => setAddTeacherForm(prev => ({ ...prev, hourlyRate: parseInt(e.target.value) || 0 }))}
+                              className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                              placeholder="e.g., 500"
+                            />
+                            <select
+                              value={addTeacherForm.rateType}
+                              onChange={(e) => setAddTeacherForm(prev => ({ ...prev, rateType: e.target.value as 'hourly' | 'monthly' | 'yearly' | 'per_class' }))}
+                              className="px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
+                            >
+                              <option value="hourly">Per Hour</option>
+                              <option value="per_class">Per Class</option>
+                              <option value="monthly">Per Month</option>
+                              <option value="yearly">Per Year</option>
+                            </select>
+                          </div>
+                          <p className="text-xs text-gray-500 mt-1">
+                            {addTeacherForm.rateType === 'hourly' && 'Rate charged per hour of teaching'}
+                            {addTeacherForm.rateType === 'per_class' && 'Rate charged per class/session'}
+                            {addTeacherForm.rateType === 'monthly' && 'Fixed monthly fee for regular classes'}
+                            {addTeacherForm.rateType === 'yearly' && 'Annual fee (can include discounts)'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Subjects/Specializations */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <BookOpen className="w-4 h-4" />
+                        Subjects / Specializations
+                      </h3>
+                      <div className="flex gap-2 mb-3">
+                        <input
+                          type="text"
+                          value={specializationInput}
+                          onChange={(e) => setSpecializationInput(e.target.value)}
+                          onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSpecialization())}
+                          className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          placeholder="Type subject and press Enter"
+                        />
+                        <button
+                          type="button"
+                          onClick={addSpecialization}
+                          className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
+                        >
+                          Add
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap gap-2 mb-3">
+                        {addTeacherForm.specializations.map(spec => (
+                          <span key={spec} className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
+                            {spec}
+                            <button onClick={() => removeSpecialization(spec)} className="hover:text-primary-900">
+                              <X className="w-3 h-3" />
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                      <div className="flex flex-wrap gap-2">
+                        <span className="text-xs text-gray-500 mr-2">Quick add:</span>
+                        {COMMON_SUBJECTS.filter(s => !addTeacherForm.specializations.includes(s)).slice(0, 8).map(subject => (
+                          <button
+                            key={subject}
+                            type="button"
+                            onClick={() => setAddTeacherForm(prev => ({ ...prev, specializations: [...prev.specializations, subject] }))}
+                            className="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded hover:bg-gray-200"
+                          >
+                            + {subject}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Teaching Mode */}
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                        <Globe className="w-4 h-4" />
+                        Teaching Mode
+                      </h3>
+                      <div className="flex gap-4">
+                        {['online', 'offline', 'both'].map(mode => (
+                          <label key={mode} className="flex items-center gap-2 cursor-pointer">
+                            <input
+                              type="radio"
+                              name="teachingMode"
+                              value={mode}
+                              checked={addTeacherForm.teachingMode === mode}
+                              onChange={(e) => setAddTeacherForm(prev => ({ ...prev, teachingMode: e.target.value }))}
+                              className="text-primary-600 focus:ring-primary-500"
+                            />
+                            <span className="text-sm capitalize">{mode === 'both' ? 'Both Online & Offline' : mode}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Bio */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Bio / About</label>
+                      <textarea
+                        value={addTeacherForm.bio}
+                        onChange={(e) => setAddTeacherForm(prev => ({ ...prev, bio: e.target.value }))}
+                        rows={3}
+                        className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                        placeholder="Brief introduction about the teacher..."
+                      />
+                    </div>
+                  </div>
+
+                  {/* Form Actions */}
+                  <div className="p-6 border-t border-gray-200 bg-gray-50 flex justify-end gap-3">
+                    <button
+                      onClick={() => setShowAddTeacherModal(false)}
+                      className="px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleAddTeacher}
+                      disabled={addTeacherSubmitting || !addTeacherForm.name || !addTeacherForm.email || !addTeacherForm.phone}
+                      className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                    >
+                      {addTeacherSubmitting ? (
+                        <>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                          Adding...
+                        </>
+                      ) : (
+                        <>
+                          <Plus className="w-4 h-4" />
+                          Add Teacher
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* View Teacher Details Modal */}
+        {showViewModal && selectedApplication && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            onClick={() => setShowViewModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="p-6 border-b bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                      <span className="text-2xl font-bold">
+                        {selectedApplication.name.split(' ').map(n => n[0]).join('')}
+                      </span>
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-bold">{selectedApplication.name}</h2>
+                      <p className="text-blue-100">{selectedApplication.email}</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setShowViewModal(false)}
+                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                    title="Close"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+              </div>
+              <div className="p-6 overflow-y-auto max-h-[60vh]">
+                <div className="grid grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Phone</h4>
+                    <p className="text-gray-900">{selectedApplication.phone}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Experience</h4>
+                    <p className="text-gray-900">{selectedApplication.experience} years</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Location</h4>
+                    <p className="text-gray-900">{selectedApplication.city}, {selectedApplication.state}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Hourly Rate</h4>
+                    <p className="text-gray-900">₹{selectedApplication.hourlyRate}/hr</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Education</h4>
+                    <p className="text-gray-900">{selectedApplication.education}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Institution</h4>
+                    <p className="text-gray-900">{selectedApplication.institution}</p>
+                  </div>
+                  <div className="col-span-2">
+                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Specializations</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedApplication.specialization.map((spec, i) => (
+                        <span key={i} className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
+                          {spec}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="col-span-2">
+                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Bio</h4>
+                    <p className="text-gray-900">{selectedApplication.bio || 'No bio provided'}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Languages</h4>
+                    <p className="text-gray-900">{selectedApplication.languages.join(', ')}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Availability</h4>
+                    <p className="text-gray-900">{selectedApplication.availability.join(', ')}</p>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Status</h4>
+                    <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(selectedApplication.status)}`}>
+                      {selectedApplication.status.replace('_', ' ')}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Application Date</h4>
+                    <p className="text-gray-900">{selectedApplication.applicationDate}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+                <button
+                  onClick={() => {
+                    setShowViewModal(false);
+                    setEditForm(selectedApplication);
+                    setShowEditModal(true);
+                  }}
+                  className="px-4 py-2 text-amber-600 bg-amber-50 border border-amber-200 rounded-xl hover:bg-amber-100 flex items-center gap-2"
+                >
+                  <Edit2 className="w-4 h-4" />
+                  Edit
+                </button>
+                <button
+                  onClick={() => setShowViewModal(false)}
+                  className="px-4 py-2 text-white bg-primary-600 rounded-xl hover:bg-primary-700"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* Edit Teacher Modal */}
+        {showEditModal && selectedApplication && editForm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            onClick={() => !editSubmitting && setShowEditModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="p-6 border-b bg-gradient-to-r from-amber-500 to-amber-600 text-white">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <Edit2 className="w-6 h-6" />
+                    <div>
+                      <h2 className="text-xl font-bold">Edit Teacher</h2>
+                      <p className="text-amber-100 text-sm">{selectedApplication.name}</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => !editSubmitting && setShowEditModal(false)}
+                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                    title="Close"
+                  >
+                    <X className="w-6 h-6" />
+                  </button>
+                </div>
+              </div>
+              <div className="p-6 overflow-y-auto max-h-[60vh] space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+                    <input
+                      type="text"
+                      value={editForm.name}
+                      onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="Full name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                    <input
+                      type="email"
+                      value={editForm.email}
+                      onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="Email address"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                    <input
+                      type="tel"
+                      value={editForm.phone}
+                      onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="Phone number"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Experience (Years)</label>
+                    <input
+                      type="number"
+                      value={editForm.experience}
+                      onChange={(e) => setEditForm({ ...editForm, experience: parseInt(e.target.value) || 0 })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      min="0"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                    <input
+                      type="text"
+                      value={editForm.city}
+                      onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="City"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                    <input
+                      type="text"
+                      value={editForm.state}
+                      onChange={(e) => setEditForm({ ...editForm, state: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="State"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Education</label>
+                    <input
+                      type="text"
+                      value={editForm.education}
+                      onChange={(e) => setEditForm({ ...editForm, education: e.target.value })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      placeholder="Education qualification"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Hourly Rate (₹)</label>
+                    <input
+                      type="number"
+                      value={editForm.hourlyRate}
+                      onChange={(e) => setEditForm({ ...editForm, hourlyRate: parseInt(e.target.value) || 0 })}
+                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      min="0"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Institution</label>
+                  <input
+                    type="text"
+                    value={editForm.institution}
+                    onChange={(e) => setEditForm({ ...editForm, institution: e.target.value })}
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    placeholder="Institution name"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Coaching/Institute Name</label>
+                  <input
+                    type="text"
+                    value={editForm.coachingName || ''}
+                    onChange={(e) => setEditForm({ ...editForm, coachingName: e.target.value })}
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    placeholder="e.g., ABC Coaching Center"
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+                  <textarea
+                    value={editForm.bio}
+                    onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
+                    rows={3}
+                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                    placeholder="Brief bio..."
+                  />
+                </div>
+              </div>
+              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+                <button
+                  onClick={() => {
+                    setShowEditModal(false);
+                    setEditForm(null);
+                  }}
+                  disabled={editSubmitting}
+                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleEditTeacher}
+                  disabled={editSubmitting || !editForm.name || !editForm.email}
+                  className="px-6 py-2 bg-amber-600 text-white rounded-xl hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                >
+                  {editSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      Saving...
+                    </>
+                  ) : (
+                    <>
+                      <Check className="w-4 h-4" />
+                      Save Changes
+                    </>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+
+        {/* Delete Confirmation Modal */}
+        {showDeleteModal && selectedApplication && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            onClick={() => !deleteSubmitting && setShowDeleteModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-2xl shadow-xl max-w-md w-full"
+              onClick={e => e.stopPropagation()}
+            >
+              <div className="p-6 border-b bg-red-50 border-red-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+                    <Trash2 className="w-6 h-6 text-red-600" />
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-gray-900">Delete Teacher</h2>
+                    <p className="text-sm text-gray-600">This action cannot be undone</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6">
+                <p className="text-gray-700 mb-4">
+                  Are you sure you want to delete <strong>{selectedApplication.name}</strong>?
+                </p>
+                <p className="text-sm text-gray-500">
+                  This will permanently remove the teacher's profile, application, and all associated data from the system.
+                </p>
+              </div>
+              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+                <button
+                  onClick={() => {
+                    setShowDeleteModal(false);
+                    setSelectedApplication(null);
+                  }}
+                  disabled={deleteSubmitting}
+                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleDeleteTeacher}
+                  disabled={deleteSubmitting}
+                  className="px-6 py-2 bg-red-600 text-white rounded-xl hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                >
+                  {deleteSubmitting ? (
+                    <>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <Trash2 className="w-4 h-4" />
+                      Delete Teacher
+                    </>
+                  )}
                 </button>
               </div>
             </motion.div>

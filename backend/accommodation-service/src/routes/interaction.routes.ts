@@ -24,6 +24,8 @@ router.get('/wishlist/:studentId/:propertyId/check', inquiryController.checkWish
 // ============================================
 router.post('/reviews', inquiryController.createReview);
 router.get('/reviews/property/:propertyId', inquiryController.getPropertyReviews);
+router.get('/reviews/user/:studentId', inquiryController.getUserReviews);
+router.delete('/reviews/:id', inquiryController.deleteReview);
 router.post('/reviews/:id/helpful', inquiryController.markReviewHelpful);
 router.post('/reviews/:id/respond', inquiryController.respondToReview);
 

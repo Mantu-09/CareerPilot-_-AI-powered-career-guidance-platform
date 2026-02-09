@@ -24,48 +24,34 @@ const CounselorProfile: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'basic' | 'professional' | 'qualifications' | 'services'>('basic');
 
   const [profile, setProfile] = useState({
-    firstName: 'Dr. Meera',
-    lastName: 'Krishnan',
-    email: 'meera.krishnan@example.com',
-    phone: '+91 98765 43210',
-    city: 'Mumbai',
-    state: 'Maharashtra',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+    city: '',
+    state: '',
     country: 'India',
-    bio: 'Licensed psychologist and career counselor with over 12 years of experience helping individuals navigate career transitions, academic decisions, and personal growth. Specialized in helping students choose the right career path and professionals achieve work-life balance.',
-    headline: 'Licensed Psychologist | Career & Life Coach',
-    languages: ['English', 'Hindi', 'Marathi'],
-    website: 'www.meerakrishnan.com'
+    bio: '',
+    headline: '',
+    languages: [] as string[],
+    website: ''
   });
 
   const [professional, setProfessional] = useState({
-    licenseNumber: 'RCI/PSY/2012/14523',
-    licenseAuthority: 'Rehabilitation Council of India',
-    licenseExpiry: '2025-12-31',
-    experience: '12',
-    specializations: ['Career Counseling', 'Academic Guidance', 'Life Coaching', 'Stress Management'],
-    approaches: ['Cognitive Behavioral Therapy', 'Solution-Focused Therapy', 'Motivational Interviewing'],
-    targetAudience: ['Students', 'Working Professionals', 'Career Changers']
+    licenseNumber: '',
+    licenseAuthority: '',
+    licenseExpiry: '',
+    experience: '',
+    specializations: [] as string[],
+    approaches: [] as string[],
+    targetAudience: [] as string[]
   });
 
-  const qualifications = [
-    { id: 1, degree: 'Ph.D. in Psychology', institution: 'University of Mumbai', year: '2012', verified: true },
-    { id: 2, degree: 'M.Phil. in Clinical Psychology', institution: 'NIMHANS Bangalore', year: '2008', verified: true },
-    { id: 3, degree: 'M.A. in Applied Psychology', institution: 'Tata Institute of Social Sciences', year: '2006', verified: true }
-  ];
+  const [qualifications, setQualifications] = useState<Array<{ id: number; degree: string; institution: string; year: string; verified: boolean }>>([]);
 
-  const certifications = [
-    { id: 1, name: 'Certified Career Counselor', issuer: 'NCDA', year: '2015', verified: true },
-    { id: 2, name: 'Certified Life Coach', issuer: 'ICF', year: '2018', verified: true },
-    { id: 3, name: 'CBT Certification', issuer: 'Beck Institute', year: '2014', verified: true }
-  ];
+  const [certifications, setCertifications] = useState<Array<{ id: number; name: string; issuer: string; year: string; verified: boolean }>>([]);
 
-  const services = [
-    { id: 1, name: 'Career Assessment & Guidance', duration: 60, price: 2000, active: true },
-    { id: 2, name: 'College Selection Counseling', duration: 45, price: 1500, active: true },
-    { id: 3, name: 'Resume & Interview Coaching', duration: 60, price: 2500, active: true },
-    { id: 4, name: 'Life Coaching Session', duration: 60, price: 2000, active: true },
-    { id: 5, name: 'Student Psychometric Testing', duration: 90, price: 3500, active: false }
-  ];
+  const [services, setServices] = useState<Array<{ id: number; name: string; duration: number; price: number; active: boolean }>>([]);
 
   const allSpecializations = [
     'Career Counseling', 'Academic Guidance', 'Life Coaching', 'Mental Health Counseling',

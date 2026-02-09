@@ -16,54 +16,38 @@ import {
   Download
 } from 'lucide-react';
 
-// Mock data
-const mockAnalytics = {
-  totalStudents: 45,
-  studentGrowth: 15.3,
-  totalSessions: 128,
-  sessionGrowth: 8.2,
-  avgRating: 4.8,
-  ratingChange: 0.2,
-  completionRate: 94,
-  responseTime: '2.5 hrs',
-  conversionRate: 68,
-  repeatRate: 82,
+// Empty initial data - will be populated from API
+const initialAnalytics = {
+  totalStudents: 0,
+  studentGrowth: 0,
+  totalSessions: 0,
+  sessionGrowth: 0,
+  avgRating: 0,
+  ratingChange: 0,
+  completionRate: 0,
+  responseTime: '0 hrs',
+  conversionRate: 0,
+  repeatRate: 0,
 };
 
-const mockMonthlyStats = [
-  { month: 'Jul', students: 32, sessions: 85, earnings: 22000 },
-  { month: 'Aug', students: 38, sessions: 96, earnings: 28000 },
-  { month: 'Sep', students: 35, sessions: 92, earnings: 25000 },
-  { month: 'Oct', students: 42, sessions: 110, earnings: 31000 },
-  { month: 'Nov', students: 40, sessions: 105, earnings: 29000 },
-  { month: 'Dec', students: 45, sessions: 128, earnings: 32500 },
-];
+const initialMonthlyStats: any[] = [];
 
-const mockSubjectPerformance = [
-  { subject: 'Mathematics', students: 18, rating: 4.9, sessions: 52 },
-  { subject: 'Physics', students: 12, rating: 4.8, sessions: 35 },
-  { subject: 'Chemistry', students: 10, rating: 4.7, sessions: 28 },
-  { subject: 'Biology', students: 5, rating: 4.6, sessions: 13 },
-];
+const initialSubjectPerformance: any[] = [];
 
-const mockStudentRetention = [
-  { label: '1-3 months', value: 30 },
-  { label: '3-6 months', value: 25 },
-  { label: '6-12 months', value: 28 },
-  { label: '12+ months', value: 17 },
-];
+const initialStudentRetention: any[] = [];
 
-const mockRecentReviews = [
-  { id: '1', student: 'Rahul K.', rating: 5, comment: 'Excellent teaching methodology!', date: '2025-12-25' },
-  { id: '2', student: 'Priya S.', rating: 5, comment: 'Very patient and explains well.', date: '2025-12-24' },
-  { id: '3', student: 'Amit P.', rating: 4, comment: 'Good sessions, helps with doubts.', date: '2025-12-23' },
-];
+const initialRecentReviews: any[] = [];
 
 const TeacherAnalytics: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('month');
   const [selectedMetric, setSelectedMetric] = useState('students');
+  const [analytics, setAnalytics] = useState(initialAnalytics);
+  const [monthlyStats, setMonthlyStats] = useState(initialMonthlyStats);
+  const [subjectPerformance, setSubjectPerformance] = useState(initialSubjectPerformance);
+  const [studentRetention, setStudentRetention] = useState(initialStudentRetention);
+  const [recentReviews, setRecentReviews] = useState(initialRecentReviews);
 
-  const maxValue = Math.max(...mockMonthlyStats.map(d => {
+  const maxValue = Math.max(1, ...monthlyStats.map(d => {
     if (selectedMetric === 'students') return d.students;
     if (selectedMetric === 'sessions') return d.sessions;
     return d.earnings;
@@ -113,13 +97,13 @@ const TeacherAnalytics: React.FC = () => {
               <Users className="w-5 h-5 text-indigo-600" />
             </div>
             <span className={`flex items-center gap-1 text-sm ${
-              mockAnalytics.studentGrowth >= 0 ? 'text-green-600' : 'text-red-600'
+              analytics.studentGrowth >= 0 ? 'text-green-600' : 'text-red-600'
             }`}>
-              {mockAnalytics.studentGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
-              {Math.abs(mockAnalytics.studentGrowth)}%
+              {analytics.studentGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
+              {Math.abs(analytics.studentGrowth)}%
             </span>
           </div>
-          <p className="text-3xl font-bold text-gray-800">{mockAnalytics.totalStudents}</p>
+          <p className="text-3xl font-bold text-gray-800">{analytics.totalStudents}</p>
           <p className="text-gray-500 text-sm mt-1">Total Students</p>
         </div>
 
@@ -129,13 +113,13 @@ const TeacherAnalytics: React.FC = () => {
               <Calendar className="w-5 h-5 text-green-600" />
             </div>
             <span className={`flex items-center gap-1 text-sm ${
-              mockAnalytics.sessionGrowth >= 0 ? 'text-green-600' : 'text-red-600'
+              analytics.sessionGrowth >= 0 ? 'text-green-600' : 'text-red-600'
             }`}>
-              {mockAnalytics.sessionGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
-              {Math.abs(mockAnalytics.sessionGrowth)}%
+              {analytics.sessionGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
+              {Math.abs(analytics.sessionGrowth)}%
             </span>
           </div>
-          <p className="text-3xl font-bold text-gray-800">{mockAnalytics.totalSessions}</p>
+          <p className="text-3xl font-bold text-gray-800">{analytics.totalSessions}</p>
           <p className="text-gray-500 text-sm mt-1">Total Sessions</p>
         </div>
 
@@ -146,10 +130,10 @@ const TeacherAnalytics: React.FC = () => {
             </div>
             <span className="flex items-center gap-1 text-sm text-green-600">
               <ArrowUpRight size={16} />
-              +{mockAnalytics.ratingChange}
+              +{analytics.ratingChange}
             </span>
           </div>
-          <p className="text-3xl font-bold text-gray-800">{mockAnalytics.avgRating}</p>
+          <p className="text-3xl font-bold text-gray-800">{analytics.avgRating}</p>
           <p className="text-gray-500 text-sm mt-1">Avg Rating</p>
         </div>
 
@@ -160,7 +144,7 @@ const TeacherAnalytics: React.FC = () => {
             </div>
             <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Excellent</span>
           </div>
-          <p className="text-3xl font-bold text-gray-800">{mockAnalytics.completionRate}%</p>
+          <p className="text-3xl font-bold text-gray-800">{analytics.completionRate}%</p>
           <p className="text-gray-500 text-sm mt-1">Completion Rate</p>
         </div>
       </div>
@@ -187,7 +171,7 @@ const TeacherAnalytics: React.FC = () => {
           </div>
           
           <div className="h-56 flex items-end justify-between gap-4 px-4">
-            {mockMonthlyStats.map((data, index) => (
+            {monthlyStats.map((data, index) => (
               <div key={index} className="flex-1 flex flex-col items-center gap-2">
                 <div 
                   className="w-full bg-indigo-500 rounded-t-lg transition-all duration-300 hover:bg-indigo-600 relative group"
@@ -216,12 +200,12 @@ const TeacherAnalytics: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-gray-600">Demo Conversion</span>
-                <span className="font-semibold text-gray-800">{mockAnalytics.conversionRate}%</span>
+                <span className="font-semibold text-gray-800">{analytics.conversionRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-indigo-500 rounded-full transition-all duration-500"
-                  style={{ width: `${mockAnalytics.conversionRate}%` }}
+                  style={{ width: `${analytics.conversionRate}%` }}
                 ></div>
               </div>
             </div>
@@ -229,12 +213,12 @@ const TeacherAnalytics: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-gray-600">Repeat Rate</span>
-                <span className="font-semibold text-gray-800">{mockAnalytics.repeatRate}%</span>
+                <span className="font-semibold text-gray-800">{analytics.repeatRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-green-500 rounded-full transition-all duration-500"
-                  style={{ width: `${mockAnalytics.repeatRate}%` }}
+                  style={{ width: `${analytics.repeatRate}%` }}
                 ></div>
               </div>
             </div>
@@ -242,12 +226,12 @@ const TeacherAnalytics: React.FC = () => {
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-gray-600">Completion Rate</span>
-                <span className="font-semibold text-gray-800">{mockAnalytics.completionRate}%</span>
+                <span className="font-semibold text-gray-800">{analytics.completionRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                 <div 
                   className="h-full bg-purple-500 rounded-full transition-all duration-500"
-                  style={{ width: `${mockAnalytics.completionRate}%` }}
+                  style={{ width: `${analytics.completionRate}%` }}
                 ></div>
               </div>
             </div>
@@ -257,7 +241,7 @@ const TeacherAnalytics: React.FC = () => {
                 <Clock className="w-5 h-5 text-gray-400" />
                 <div>
                   <p className="text-sm text-gray-500">Avg Response Time</p>
-                  <p className="font-semibold text-gray-800">{mockAnalytics.responseTime}</p>
+                  <p className="font-semibold text-gray-800">{analytics.responseTime}</p>
                 </div>
               </div>
             </div>
@@ -271,7 +255,7 @@ const TeacherAnalytics: React.FC = () => {
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
           <h3 className="text-lg font-semibold text-gray-800 mb-4">Subject Performance</h3>
           <div className="space-y-4">
-            {mockSubjectPerformance.map((subject, index) => (
+            {subjectPerformance.map((subject, index) => (
               <div key={index} className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center">
                   <BookOpen className="w-6 h-6 text-indigo-600" />
@@ -327,7 +311,7 @@ const TeacherAnalytics: React.FC = () => {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 mt-4">
-            {mockStudentRetention.map((item, index) => (
+            {studentRetention.map((item, index) => (
               <div key={index} className="flex items-center gap-2">
                 <div className={`w-3 h-3 rounded-full ${
                   index === 0 ? 'bg-indigo-500' :
@@ -349,7 +333,7 @@ const TeacherAnalytics: React.FC = () => {
           <button className="text-indigo-600 hover:text-indigo-800 text-sm">View All</button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {mockRecentReviews.map((review) => (
+          {recentReviews.map((review) => (
             <div key={review.id} className="p-4 bg-gray-50 rounded-xl">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-medium text-gray-800">{review.student}</span>

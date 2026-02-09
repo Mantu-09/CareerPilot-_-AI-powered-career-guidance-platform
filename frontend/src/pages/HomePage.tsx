@@ -19,6 +19,7 @@ import {
   Calendar,
   Home
 } from 'lucide-react';
+import AdBanner from '../components/ads/AdBanner';
 
 const HomePage: React.FC = () => {
   const features = [
@@ -80,26 +81,7 @@ const HomePage: React.FC = () => {
     { value: '4.9/5', label: 'User Rating', icon: Star },
   ];
 
-  const testimonials = [
-    {
-      name: 'Priya Sharma',
-      role: 'Engineering Student',
-      image: 'https://randomuser.me/api/portraits/women/44.jpg',
-      quote: 'CareerPilot helped me discover my true passion for data science. The counselors were incredibly supportive!',
-    },
-    {
-      name: 'Rahul Verma',
-      role: 'MBA Aspirant',
-      image: 'https://randomuser.me/api/portraits/men/32.jpg',
-      quote: 'The career assessment gave me clarity about my strengths. I now have a clear roadmap for my future.',
-    },
-    {
-      name: 'Ananya Patel',
-      role: 'Class 12 Student',
-      image: 'https://randomuser.me/api/portraits/women/68.jpg',
-      quote: 'Found the best physics teacher through this platform. My scores improved dramatically!',
-    },
-  ];
+  const testimonials: { name: string; role: string; image: string; quote: string }[] = [];
 
   const benefits = [
     'Personalized career guidance',
@@ -112,8 +94,23 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-hidden">
+      {/* Sticky Top Ad Banner */}
+      <AdBanner variant="sticky" showClose={true} />
+
+      {/* Main Ad Carousel - Top of Page */}
+   <section className="bg-gradient-to-b from-slate-50 to-white pt-4 pb-0 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <AdBanner variant="carousel" autoPlay={true} interval={5000} />
+          
+          {/* Mini Ad Grid */}
+          <div className="mt-4">
+            <AdBanner variant="grid" showClose={false} />
+          </div>
+        </div>
+      </section>
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 pt-20">
+      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
@@ -121,7 +118,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-4000"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <motion.div
@@ -301,6 +298,13 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* Featured Ad Section */}
+      <section className="py-8 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AdBanner variant="featured" showClose={true} />
+        </div>
+      </section>
+
       {/* How It Works Section */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -435,6 +439,9 @@ const HomePage: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Partner Ads Section - Full Width */}
+      <AdBanner variant="full" showClose={true} />
     </div>
   );
 };

@@ -34,8 +34,25 @@ import {
   getApplicationById,
   reviewApplication,
   updateApplicationStatus,
-  getApplicationStats
+  getApplicationStats,
+  createTeacherDirectly,
+  updateTeacher,
+  deleteTeacher
 } from '../controllers/teacher.controller';
+import {
+  getAllCounselorApplications,
+  getCounselorApplicationById,
+  reviewCounselorApplication,
+  updateCounselorApplicationStatus,
+  getCounselorApplicationStats
+} from '../controllers/counselor.controller';
+import {
+  getAllPGOwnerApplications,
+  getPGOwnerApplicationById,
+  reviewPGOwnerApplication,
+  updatePGOwnerApplicationStatus,
+  getPGOwnerApplicationStats
+} from '../controllers/pg-owner.controller';
 import {
   getAllTransactions,
   getTransactionById,
@@ -142,6 +159,32 @@ router.get('/teachers/applications/stats', requirePermission(Permission.VIEW_USE
 router.get('/teachers/applications/:id', requirePermission(Permission.VIEW_USERS), getApplicationById);
 router.post('/teachers/applications/:id/review', requirePermission(Permission.EDIT_USERS), reviewApplication);
 router.put('/teachers/applications/:id/status', requirePermission(Permission.EDIT_USERS), updateApplicationStatus);
+
+/**
+ * Admin: Direct Teacher Creation (bypasses approval workflow)
+ * Teachers created this way are immediately verified and visible in Find Teachers
+ */
+router.post('/teachers/direct-add', requirePermission(Permission.EDIT_USERS), createTeacherDirectly);
+router.put('/teachers/:id', requirePermission(Permission.EDIT_USERS), updateTeacher);
+router.delete('/teachers/:id', requirePermission(Permission.DELETE_USERS), deleteTeacher);
+
+/**
+ * Counselor Application Routes
+ */
+router.get('/counselors/applications', requirePermission(Permission.VIEW_USERS), getAllCounselorApplications);
+router.get('/counselors/applications/stats', requirePermission(Permission.VIEW_USERS), getCounselorApplicationStats);
+router.get('/counselors/applications/:id', requirePermission(Permission.VIEW_USERS), getCounselorApplicationById);
+router.post('/counselors/applications/:id/review', requirePermission(Permission.EDIT_USERS), reviewCounselorApplication);
+router.put('/counselors/applications/:id/status', requirePermission(Permission.EDIT_USERS), updateCounselorApplicationStatus);
+
+/**
+ * PG Owner Application Routes
+ */
+router.get('/pg-owners/applications', requirePermission(Permission.VIEW_USERS), getAllPGOwnerApplications);
+router.get('/pg-owners/applications/stats', requirePermission(Permission.VIEW_USERS), getPGOwnerApplicationStats);
+router.get('/pg-owners/applications/:id', requirePermission(Permission.VIEW_USERS), getPGOwnerApplicationById);
+router.post('/pg-owners/applications/:id/review', requirePermission(Permission.EDIT_USERS), reviewPGOwnerApplication);
+router.put('/pg-owners/applications/:id/status', requirePermission(Permission.EDIT_USERS), updatePGOwnerApplicationStatus);
 
 /**
  * Financial Management Routes

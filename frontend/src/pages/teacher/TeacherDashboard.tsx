@@ -17,86 +17,23 @@ import {
   Target
 } from 'lucide-react';
 
-// Mock data for demonstration
-const mockStats = {
-  todaySessions: 3,
-  pendingBookings: 5,
-  activeStudents: 28,
-  monthEarnings: 24500,
-  weekCompletedSessions: 12,
-  totalClasses: 8,
-  rating: 4.8,
-  totalReviews: 156,
+// Empty initial data - will be populated from API
+const initialStats = {
+  todaySessions: 0,
+  pendingBookings: 0,
+  activeStudents: 0,
+  monthEarnings: 0,
+  weekCompletedSessions: 0,
+  totalClasses: 0,
+  rating: 0,
+  totalReviews: 0,
 };
 
-const mockUpcomingSessions = [
-  {
-    id: 1,
-    studentName: 'Rahul Kumar',
-    subject: 'Mathematics',
-    time: '10:00 AM - 11:00 AM',
-    mode: 'online',
-    status: 'confirmed',
-  },
-  {
-    id: 2,
-    studentName: 'Priya Sharma',
-    subject: 'Physics',
-    time: '11:30 AM - 12:30 PM',
-    mode: 'online',
-    status: 'confirmed',
-  },
-  {
-    id: 3,
-    studentName: 'Amit Singh',
-    subject: 'Chemistry',
-    time: '2:00 PM - 3:00 PM',
-    mode: 'offline',
-    status: 'pending',
-  },
-];
-
-const mockPendingBookings = [
-  {
-    id: 1,
-    studentName: 'Neha Gupta',
-    subject: 'Mathematics',
-    requestedDate: 'Dec 28, 2025',
-    requestedTime: '4:00 PM',
-    type: 'demo',
-  },
-  {
-    id: 2,
-    studentName: 'Vikram Patel',
-    subject: 'Physics',
-    requestedDate: 'Dec 29, 2025',
-    requestedTime: '11:00 AM',
-    type: 'regular',
-  },
-];
-
-const mockRecentReviews = [
-  {
-    id: 1,
-    studentName: 'Rahul Kumar',
-    rating: 5,
-    comment: 'Excellent teaching! Very patient and explains concepts clearly.',
-    date: '2 days ago',
-  },
-  {
-    id: 2,
-    studentName: 'Priya Sharma',
-    rating: 5,
-    comment: 'Great teacher, helped me improve my grades significantly.',
-    date: '5 days ago',
-  },
-];
-
 const TeacherDashboard: React.FC = () => {
-  const [stats, setStats] = useState(mockStats);
-  const [upcomingSessions, setUpcomingSessions] = useState(mockUpcomingSessions);
-  const [pendingBookings, setPendingBookings] = useState(mockPendingBookings);
-  const [recentReviews, setRecentReviews] = useState(mockRecentReviews);
+  const [stats, setStats] = useState(initialStats);
+  const [upcomingSessions, setUpcomingSessions] = useState<any[]>([]);
+  const [pendingBookings, setPendingBookings] = useState<any[]>([]);
+  const [recentReviews, setRecentReviews] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
   const currentHour = new Date().getHours();

@@ -10,7 +10,7 @@ import contactRoutes from './routes/contact.routes';
 dotenv.config();
 
 const app: Application = express();
-const PORT = Number(process.env.CONTACT_SERVICE_PORT) || 3007;
+const PORT = Number(process.env.CONTACT_SERVICE_PORT) || 3005;
 
 // Middleware
 app.use(helmet());

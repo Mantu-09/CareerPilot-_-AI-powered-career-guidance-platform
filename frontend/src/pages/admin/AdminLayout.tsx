@@ -20,7 +20,14 @@ import {
   Calendar,
   IndianRupee,
   Download,
-  Lock
+  Lock,
+  FileQuestion,
+  Home,
+  Bot,
+  BookOpen,
+  Brain,
+  Building2,
+  Briefcase
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -34,11 +41,20 @@ import SystemHealth from './SystemHealth';
 import AdminSettings from './AdminSettings';
 import ContentManagement from './ContentManagement';
 import TeacherApproval from './TeacherApproval';
+import CounselorApproval from './CounselorApproval';
+import PGOwnerApproval from './PGOwnerApproval';
 import SupportTickets from './SupportTickets';
 import BookingManagement from './BookingManagement';
 import FinancialManagement from './FinancialManagement';
 import ReportsExport from './ReportsExport';
 import RolePermissionManager from './RolePermissionManager';
+import PapersManagement from './PapersManagement';
+import AccommodationManagement from './AccommodationManagement';
+import ChatbotManagement from './ChatbotManagement';
+import StudyPlannerManagement from './StudyPlannerManagement';
+import InternshipJobManagement from './InternshipJobManagement';
+import CollegeManagement from './CollegeManagement';
+import CoachingManagement from './CoachingManagement';
 
 // Admin roles that can access the dashboard
 const ADMIN_ROLES = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator', 'admin'];
@@ -50,7 +66,16 @@ const getMenuItems = (role: string) => {
     { path: '/admin/users', icon: Users, label: 'Users', roles: ['super_admin', 'platform_admin', 'support', 'moderator', 'admin'] },
     { path: '/admin/employees', icon: UserCog, label: 'Employees', roles: ['super_admin', 'platform_admin'] },
     { path: '/admin/content', icon: GraduationCap, label: 'Content', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/papers', icon: FileQuestion, label: 'Papers', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/jobs', icon: Briefcase, label: 'Jobs & Internships', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/colleges', icon: GraduationCap, label: 'Colleges', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/coaching', icon: Brain, label: 'Coaching', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/accommodation', icon: Home, label: 'Accommodation', roles: ['super_admin', 'platform_admin', 'support'] },
+    { path: '/admin/chatbot', icon: Bot, label: 'AI Chatbot', roles: ['super_admin', 'platform_admin', 'developer'] },
+    { path: '/admin/study-planner', icon: BookOpen, label: 'Study Planner', roles: ['super_admin', 'platform_admin', 'content_manager'] },
     { path: '/admin/teachers', icon: UserCheck, label: 'Teacher Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
+    { path: '/admin/counselors', icon: Brain, label: 'Counselor Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
+    { path: '/admin/pg-owners', icon: Building2, label: 'PG Owner Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
     { path: '/admin/support', icon: Headphones, label: 'Support Tickets', roles: ['super_admin', 'platform_admin', 'support'] },
     { path: '/admin/bookings', icon: Calendar, label: 'Bookings', roles: ['super_admin', 'platform_admin', 'support'] },
     { path: '/admin/financials', icon: IndianRupee, label: 'Financials', roles: ['super_admin', 'platform_admin'] },
@@ -254,7 +279,16 @@ const AdminLayout: React.FC = () => {
             <Route path="users" element={<UserManagement />} />
             <Route path="employees" element={<EmployeeManagement />} />
             <Route path="content" element={<ContentManagement />} />
+            <Route path="papers" element={<PapersManagement />} />
+            <Route path="jobs" element={<InternshipJobManagement />} />
+            <Route path="colleges" element={<CollegeManagement />} />
+            <Route path="coaching" element={<CoachingManagement />} />
+            <Route path="accommodation" element={<AccommodationManagement />} />
+            <Route path="chatbot" element={<ChatbotManagement />} />
+            <Route path="study-planner" element={<StudyPlannerManagement />} />
             <Route path="teachers" element={<TeacherApproval />} />
+            <Route path="counselors" element={<CounselorApproval />} />
+            <Route path="pg-owners" element={<PGOwnerApproval />} />
             <Route path="support" element={<SupportTickets />} />
             <Route path="bookings" element={<BookingManagement />} />
             <Route path="financials" element={<FinancialManagement />} />

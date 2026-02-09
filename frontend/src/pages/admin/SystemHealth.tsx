@@ -84,33 +84,24 @@ const SystemHealth: React.FC = () => {
         setServices(data.data.services);
         setMetrics(data.data.metrics);
       } else {
-        // Demo data
-        setDemoData();
+        // No data available
+        setEmptyState();
       }
     } catch (err) {
       console.error('Failed to fetch system health:', err);
-      setDemoData();
+      setEmptyState();
     } finally {
       setLoading(false);
     }
   };
 
-  const setDemoData = () => {
-    setServices([
-      { name: 'Auth Service', status: 'healthy', uptime: '15d 4h 32m', responseTime: 45, lastChecked: new Date().toISOString(), port: 3001, version: '1.2.0' },
-      { name: 'Teacher Service', status: 'healthy', uptime: '15d 4h 30m', responseTime: 52, lastChecked: new Date().toISOString(), port: 3003, version: '1.1.2' },
-      { name: 'Chatbot Service', status: 'healthy', uptime: '15d 4h 28m', responseTime: 120, lastChecked: new Date().toISOString(), port: 3006, version: '1.0.5' },
-      { name: 'Assessment Service', status: 'healthy', uptime: '15d 4h 25m', responseTime: 68, lastChecked: new Date().toISOString(), port: 3002, version: '1.3.0' },
-      { name: 'College Service', status: 'degraded', uptime: '5d 12h 10m', responseTime: 350, lastChecked: new Date().toISOString(), port: 3004, version: '1.0.8' },
-      { name: 'Contact Service', status: 'healthy', uptime: '15d 4h 20m', responseTime: 42, lastChecked: new Date().toISOString(), port: 3005, version: '1.0.3' },
-      { name: 'PostgreSQL Database', status: 'healthy', uptime: '30d 8h 15m', responseTime: 12, lastChecked: new Date().toISOString(), port: 5432, version: '15.0' }
-    ]);
-
+  const setEmptyState = () => {
+    setServices([]);
     setMetrics({
-      cpu: { usage: 35, cores: 8 },
-      memory: { used: 6.2, total: 16, percentage: 38.75 },
-      disk: { used: 120, total: 500, percentage: 24 },
-      database: { connections: 25, maxConnections: 100, queryTime: 12 }
+      cpu: { usage: 0, cores: 0 },
+      memory: { used: 0, total: 0, percentage: 0 },
+      disk: { used: 0, total: 0, percentage: 0 },
+      database: { connections: 0, maxConnections: 0, queryTime: 0 }
     });
   };
 

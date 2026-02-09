@@ -1339,7 +1339,7 @@ const AIChatPage: React.FC = () => {
   };
   
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 pt-16">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
       <div className="flex h-[calc(100vh-64px)]">
         {/* Sidebar */}
         <AnimatePresence>

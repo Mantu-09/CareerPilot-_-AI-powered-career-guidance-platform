@@ -10,7 +10,7 @@
  */
 
 import mongoose from 'mongoose';
-import { logger } from '../../../shared/src/utils/logger';
+import { logger } from '../utils/logger';
 
 /**
  * MongoDB connection options

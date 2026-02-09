@@ -111,54 +111,31 @@ const Analytics: React.FC = () => {
           retentionRate: apiData.retentionRate || []
         });
       } else {
-        // Set mock data if API fails
-        setMockData();
+        // Set empty data if API fails
+        setEmptyData();
       }
     } catch (err) {
       console.error('Failed to fetch analytics:', err);
-      // Set mock data for demo
-      setMockData();
+      // Set empty data
+      setEmptyData();
     } finally {
       setLoading(false);
     }
   };
 
-  const setMockData = () => {
+  const setEmptyData = () => {
     setAnalytics({
-        userGrowth: [
-          { period: 'Week 1', students: 120, teachers: 25, parents: 80 },
-          { period: 'Week 2', students: 150, teachers: 30, parents: 95 },
-          { period: 'Week 3', students: 180, teachers: 35, parents: 110 },
-          { period: 'Week 4', students: 220, teachers: 42, parents: 135 }
-        ],
+        userGrowth: [],
         engagementMetrics: {
-          dailyActiveUsers: 450,
-          weeklyActiveUsers: 1850,
-          monthlyActiveUsers: 3200,
-          avgSessionDuration: '12m 45s',
-          bounceRate: 28.5
+          dailyActiveUsers: 0,
+          weeklyActiveUsers: 0,
+          monthlyActiveUsers: 0,
+          avgSessionDuration: '0m',
+          bounceRate: 0
         },
-        roleDistribution: [
-          { role: 'Students', count: 2500, percentage: 65 },
-          { role: 'Teachers', count: 850, percentage: 22 },
-          { role: 'Parents', count: 450, percentage: 12 },
-          { role: 'Admins', count: 25, percentage: 1 }
-        ],
-        topFeatures: [
-          { feature: 'Career Assessment', usage: 2340, trend: 15 },
-          { feature: 'College Search', usage: 1890, trend: 8 },
-          { feature: 'Counselor Chat', usage: 1560, trend: 22 },
-          { feature: 'Study Planner', usage: 1200, trend: -5 },
-          { feature: 'AI Chatbot', usage: 980, trend: 45 }
-        ],
-        retentionRate: [
-          { week: 'Week 1', rate: 100 },
-          { week: 'Week 2', rate: 75 },
-          { week: 'Week 3', rate: 62 },
-          { week: 'Week 4', rate: 55 },
-          { week: 'Week 5', rate: 48 },
-          { week: 'Week 6', rate: 42 }
-        ]
+        roleDistribution: [],
+        topFeatures: [],
+        retentionRate: []
       });
   };
 

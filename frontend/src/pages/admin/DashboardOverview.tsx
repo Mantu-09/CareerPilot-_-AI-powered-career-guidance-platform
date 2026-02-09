@@ -5,7 +5,6 @@ import {
   BookOpen,
   Calendar,
   TrendingUp,
-  TrendingDown,
   Activity,
   Bell,
   Clock,
@@ -188,6 +187,7 @@ const DashboardOverview: React.FC = () => {
   const [lastUpdated, setLastUpdated] = useState<Date>(new Date());
   const [refreshing, setRefreshing] = useState(false);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchDashboardStats();
     const interval = setInterval(fetchDashboardStats, 30000);
@@ -243,11 +243,11 @@ const DashboardOverview: React.FC = () => {
           ]
         });
       } else {
-        setMockData();
+        setEmptyStats();
       }
     } catch (err) {
       console.error('Failed to fetch dashboard stats:', err);
-      setMockData();
+      setEmptyStats();
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -255,51 +255,34 @@ const DashboardOverview: React.FC = () => {
     }
   };
 
-  const setMockData = () => {
+  const setEmptyStats = () => {
     setStats({
       overview: {
-        totalUsers: 3825,
-        activeUsers: 1456,
-        totalAssessments: 8542,
-        totalColleges: 2150,
-        totalTeachers: 342,
-        totalBookings: 1256,
-        revenue: 125000,
-        conversionRate: 3.2
+        totalUsers: 0,
+        activeUsers: 0,
+        totalAssessments: 0,
+        totalColleges: 0,
+        totalTeachers: 0,
+        totalBookings: 0,
+        revenue: 0,
+        conversionRate: 0
       },
       usersByRole: {
-        student: 2500,
-        teacher: 850,
-        parent: 450,
-        admin: 25
+        student: 0,
+        teacher: 0,
+        parent: 0,
+        admin: 0
       },
-      recentActivity: [
-        { id: '1', type: 'user', message: 'New student registered', time: '2 min ago', user: 'John Doe' },
-        { id: '2', type: 'assessment', message: 'Career assessment completed', time: '5 min ago', user: 'Jane Smith' },
-        { id: '3', type: 'booking', message: 'Counseling session booked', time: '12 min ago', user: 'Mike Johnson' },
-        { id: '4', type: 'teacher', message: 'Teacher approved', time: '25 min ago', user: 'Dr. Sarah Wilson' },
-        { id: '5', type: 'payment', message: 'Premium subscription', time: '45 min ago', user: 'Alex Brown' }
-      ],
-      weeklySignups: [45, 52, 38, 65, 72, 58, 83],
+      recentActivity: [],
+      weeklySignups: [0, 0, 0, 0, 0, 0, 0],
       platformHealth: {
-        uptime: 99.9,
-        responseTime: 145,
-        errorRate: 0.12,
-        activeConnections: 234
+        uptime: 0,
+        responseTime: 0,
+        errorRate: 0,
+        activeConnections: 0
       },
-      topColleges: [
-        { name: 'MIT', views: 12500, applications: 450 },
-        { name: 'Stanford', views: 11200, applications: 380 },
-        { name: 'Harvard', views: 10800, applications: 350 },
-        { name: 'IIT Delhi', views: 9500, applications: 520 },
-        { name: 'Oxford', views: 8900, applications: 290 }
-      ],
-      notifications: [
-        { id: '1', type: 'success', message: 'System backup completed successfully', time: '5m ago' },
-        { id: '2', type: 'warning', message: '3 teacher approvals pending', time: '15m ago' },
-        { id: '3', type: 'info', message: 'New feature deployed: AI Chat 2.0', time: '1h ago' },
-        { id: '4', type: 'error', message: 'Payment gateway timeout (resolved)', time: '2h ago' }
-      ]
+      topColleges: [],
+      notifications: []
     });
   };
 

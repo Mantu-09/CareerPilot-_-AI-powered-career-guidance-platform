@@ -111,7 +111,7 @@ PropertyAmenity.init(
   {
     property_id: {
       type: DataTypes.UUID,
-      primaryKey: true,
+      allowNull: false,
       references: {
         model: 'properties',
         key: 'id'
@@ -119,7 +119,7 @@ PropertyAmenity.init(
     },
     amenity_id: {
       type: DataTypes.INTEGER,
-      primaryKey: true,
+      allowNull: false,
       references: {
         model: 'amenities',
         key: 'id'
@@ -138,7 +138,13 @@ PropertyAmenity.init(
     sequelize,
     tableName: 'property_amenities',
     timestamps: false,
-    underscored: true
+    underscored: true,
+    indexes: [
+      {
+        unique: true,
+        fields: ['property_id', 'amenity_id']
+      }
+    ]
   }
 );
 

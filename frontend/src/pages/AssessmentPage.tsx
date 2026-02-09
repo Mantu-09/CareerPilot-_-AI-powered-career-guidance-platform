@@ -98,23 +98,10 @@ const AssessmentPage: React.FC = () => {
     }
   ];
 
-  const testimonials = [
-    {
-      name: 'Rahul Verma',
-      role: 'Engineering Student',
-      image: 'https://randomuser.me/api/portraits/men/22.jpg',
-      text: 'The assessment helped me realize that my true calling was in data science, not traditional software engineering. Now I\'m pursuing my dream career!'
-    },
-    {
-      name: 'Priya Singh',
-      role: 'Class 12 Student',
-      image: 'https://randomuser.me/api/portraits/women/33.jpg',
-      text: 'I was confused between medicine and biotechnology. The personality assessment showed me which field suits my working style better.'
-    }
-  ];
+  const testimonials: { name: string; role: string; image: string; text: string }[] = [];
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-accent-600 via-purple-700 to-violet-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>

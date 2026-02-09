@@ -2,11 +2,35 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 
+// API Base URL for accommodation service
+const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
+// Helper to resolve image URLs - converts relative paths to full backend URLs
+const resolveImageUrl = (url: string | undefined): string => {
+  if (!url) return '';
+  // If already a full URL, return as is
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  // If relative path, prepend backend URL
+  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+};
+
 // Types
+interface Owner {
+  id: string;
+  owner_name: string;
+  phone?: string;
+  is_verified?: boolean;
+  rating?: number;
+  response_rate?: number;
+}
+
 interface Property {
   id: string;
   property_name: string;
-  slug: string;
+  slug?: string;
+  property_slug?: string;
   property_type: 'pg' | 'hostel' | 'flat' | 'room' | 'apartment';
   gender_preference: 'male' | 'female' | 'coed';
   locality: string;
@@ -21,11 +45,14 @@ interface Property {
   food_available: boolean;
   food_type?: string;
   rating?: number;
+  review_count?: number;
   total_reviews?: number;
   views_count: number;
   images: { image_url: string; is_primary: boolean }[];
   amenities: { name: string; display_name: string; icon: string }[];
   highlights?: string[];
+  owner?: Owner;
+  owner_name?: string;
 }
 
 interface SearchFilters {
@@ -106,8 +133,9 @@ const popularCities = [
 const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> = ({ property, viewMode }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const primaryImage = property.images?.find(img => img.is_primary)?.image_url || 
-                       property.images?.[0]?.image_url || 
+  const rawImageUrl = property.images?.find(img => img.is_primary)?.image_url || 
+                       property.images?.[0]?.image_url;
+  const primaryImage = rawImageUrl ? resolveImageUrl(rawImageUrl) : 
                        'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800';
 
   const genderBadge = {
@@ -147,6 +175,12 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
               Featured
             </span>
           )}
+          {/* Photo count indicator */}
+          {property.images && property.images.length > 1 && (
+            <span className="absolute bottom-3 left-3 px-2 py-1 bg-black/70 text-white text-xs font-medium rounded-full flex items-center gap-1">
+              📷 {property.images.length} photos
+            </span>
+          )}
         </div>
 
         <div className="p-5 flex-1 flex flex-col">
@@ -165,22 +199,37 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
                   </span>
                 )}
               </div>
-              <Link to={`/accommodation/${property.slug || property.id}`}>
+              <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
                 <h3 className="text-lg font-semibold text-gray-900 hover:text-indigo-600 transition-colors">
                   {property.property_name}
                 </h3>
               </Link>
+              {/* Owner Name */}
+              {(property.owner?.owner_name || property.owner_name) && (
+                <p className="text-xs text-gray-500 mt-0.5">
+                  by <span className="font-medium text-indigo-600">{property.owner?.owner_name || property.owner_name}</span>
+                  {property.owner?.is_verified && (
+                    <span className="ml-1 text-green-500 inline-flex items-center">
+                      <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                      </svg>
+                    </span>
+                  )}
+                </p>
+              )}
               <p className="text-gray-500 text-sm flex items-center gap-1 mt-1">
                 <MapPinIcon />
                 {property.locality}, {property.city}
               </p>
             </div>
-            {property.rating && (
+            {(property.rating && property.rating > 0) ? (
               <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
-                <StarIcon />
-                <span className="font-semibold text-green-700">{property.rating}</span>
-                <span className="text-gray-500 text-xs">({property.total_reviews})</span>
+                <span className="text-yellow-500"><StarIcon /></span>
+                <span className="font-semibold text-green-700">{property.rating.toFixed(1)}</span>
+                <span className="text-gray-500 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
               </div>
+            ) : (
+              <span className="text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded italic">No reviews yet</span>
             )}
           </div>
 
@@ -240,6 +289,12 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
             Featured
           </span>
         )}
+        {/* Photo count indicator */}
+        {property.images && property.images.length > 1 && (
+          <span className="absolute top-3 left-3 mt-8 px-2 py-1 bg-black/70 text-white text-xs font-medium rounded-full flex items-center gap-1">
+            📷 {property.images.length}
+          </span>
+        )}
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
           <div className="flex items-center gap-2">
             <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
@@ -255,8 +310,8 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
       </div>
 
       <div className="p-4">
-        <div className="flex items-start justify-between mb-2">
-          <Link to={`/accommodation/${property.slug || property.id}`}>
+        <div className="flex items-start justify-between mb-1">
+          <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
             <h3 className="font-semibold text-gray-900 hover:text-indigo-600 transition-colors line-clamp-1">
               {property.property_name}
             </h3>
@@ -268,10 +323,37 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
           )}
         </div>
 
-        <p className="text-gray-500 text-sm flex items-center gap-1 mb-3">
+        {/* Owner Name */}
+        {(property.owner?.owner_name || property.owner_name) && (
+          <p className="text-xs text-gray-500 mb-1">
+            by <span className="font-medium text-indigo-600">{property.owner?.owner_name || property.owner_name}</span>
+            {property.owner?.is_verified && (
+              <span className="ml-1 text-green-500 inline-flex items-center">
+                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+              </span>
+            )}
+          </p>
+        )}
+
+        <p className="text-gray-500 text-sm flex items-center gap-1 mb-2">
           <MapPinIcon />
           {property.locality}, {property.city}
         </p>
+
+        {/* Rating Display */}
+        <div className="flex items-center gap-2 mb-3">
+          {(property.rating && property.rating > 0) ? (
+            <div className="flex items-center gap-1 bg-green-50 px-2 py-0.5 rounded">
+              <span className="text-yellow-500"><StarIcon /></span>
+              <span className="font-semibold text-green-700 text-sm">{property.rating.toFixed(1)}</span>
+              <span className="text-gray-500 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
+            </div>
+          ) : (
+            <span className="text-xs text-gray-400 italic">No reviews yet</span>
+          )}
+        </div>
 
         <div className="flex flex-wrap gap-1 mb-3">
           {property.amenities?.slice(0, 3).map((amenity, idx) => (
@@ -286,21 +368,20 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
           )}
         </div>
 
-        <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-          <div>
+        <div className="pt-3 border-t border-gray-100">
+          <div className="flex items-center justify-between mb-3">
             <p className="text-lg font-bold text-indigo-600">
               ₹{property.min_rent.toLocaleString()}
               <span className="text-sm font-normal text-gray-500">/mo</span>
             </p>
+            <span className="text-xs text-gray-500">{property.available_beds} beds left</span>
           </div>
-          <div className="flex items-center gap-1 text-sm">
-            {property.rating && (
-              <>
-                <span className="text-yellow-500"><StarIcon /></span>
-                <span className="font-medium">{property.rating}</span>
-              </>
-            )}
-          </div>
+          <Link
+            to={`/accommodation/${property.slug || property.id}`}
+            className="w-full block text-center px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors text-sm"
+          >
+            View Details
+          </Link>
         </div>
       </div>
     </motion.div>
@@ -678,7 +759,7 @@ const AccommodationSearchPage: React.FC = () => {
       }
     } catch (error) {
       console.error('Error fetching properties:', error);
-      // Use sample data for demo
+      // Return empty array on error - no demo data
       setProperties([]);
     } finally {
       setLoading(false);
@@ -816,7 +897,7 @@ const AccommodationSearchPage: React.FC = () => {
         </div>
       </section>
 
-      {/* RentMate - Roommate Matching Banner */}
+      {/* Find Roommate - Roommate Matching Banner */}
       <section className="max-w-7xl mx-auto px-4 -mt-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -824,7 +905,7 @@ const AccommodationSearchPage: React.FC = () => {
           transition={{ delay: 0.3 }}
         >
           <Link
-            to="/accommodation/rentmate"
+            to="/roommate/search"
             className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow"
           >
             <div className="flex items-center justify-between p-5 md:p-6">
@@ -834,7 +915,7 @@ const AccommodationSearchPage: React.FC = () => {
                 </div>
                 <div className="text-white">
                   <h3 className="text-xl font-bold flex items-center gap-2">
-                    RentMate 
+                    Find Roommate 
                     <span className="text-xs bg-white/30 px-2 py-0.5 rounded-full font-normal">NEW</span>
                   </h3>
                   <p className="text-white/90 text-sm md:text-base">

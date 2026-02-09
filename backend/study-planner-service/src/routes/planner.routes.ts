@@ -611,7 +611,7 @@ router.get('/stats/:userId', async (req: Request, res: Response) => {
       where: {
         user_id: userId,
         start_time: { [Op.gte]: startDate },
-        duration_seconds: { [Op.ne]: null },
+        duration_seconds: { [Op.gt]: 0 },
       },
     });
 

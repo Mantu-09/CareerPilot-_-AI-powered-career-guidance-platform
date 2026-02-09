@@ -1,6 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { GoogleMap, useJsApiLoader, Marker, InfoWindow } from '@react-google-maps/api';
+import { useAuth } from '../../context/AuthContext';
+
+// Google Maps API Key - Replace with your actual key
+const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY || '';
+const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
+// Helper to resolve image URLs - converts relative paths to full backend URLs
+const resolveImageUrl = (url: string | undefined): string => {
+  if (!url) return '';
+  // If already a full URL, return as is
+  if (url.startsWith('http://') || url.startsWith('https://')) {
+    return url;
+  }
+  // If relative path, prepend backend URL
+  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+};
 
 // Types
 interface PropertyDetails {
@@ -75,7 +92,34 @@ interface PropertyDetails {
     response_rate?: number;
     is_verified: boolean;
     bio?: string;
+    phone?: string;
   };
+}
+
+// Review interface
+interface Review {
+  id: string;
+  student_id: string;
+  user_name: string;
+  user_avatar?: string;
+  rating: number;
+  overall_rating: number;
+  review_text?: string;
+  comment: string;
+  created_at: string;
+  helpful_count: number;
+  categories: {
+    cleanliness: number;
+    location: number;
+    value: number;
+    amenities: number;
+    food?: number;
+  };
+  cleanliness_rating?: number;
+  location_rating?: number;
+  value_rating?: number;
+  amenities_rating?: number;
+  food_rating?: number;
 }
 
 // Icons
@@ -176,11 +220,11 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
     <>
       <div className="grid grid-cols-4 gap-3 h-[400px]">
         <div className="col-span-2 row-span-2 relative rounded-xl overflow-hidden cursor-pointer" onClick={() => setShowLightbox(true)}>
-          <img src={images[0]?.image_url} alt="Main" className="w-full h-full object-cover" />
+          <img src={resolveImageUrl(images[0]?.image_url)} alt="Main" className="w-full h-full object-cover" />
         </div>
         {images.slice(1, 5).map((img, idx) => (
           <div key={img.id} className="relative rounded-xl overflow-hidden cursor-pointer" onClick={() => { setCurrentIndex(idx + 1); setShowLightbox(true); }}>
-            <img src={img.image_url} alt={`Property view ${idx + 2}`} className="w-full h-full object-cover" />
+            <img src={resolveImageUrl(img.image_url)} alt={`Property view ${idx + 2}`} className="w-full h-full object-cover" />
             {idx === 3 && images.length > 5 && (
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center text-white font-semibold">
                 +{images.length - 5} more
@@ -214,7 +258,7 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
               key={currentIndex}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              src={images[currentIndex]?.image_url}
+              src={resolveImageUrl(images[currentIndex]?.image_url)}
               alt=""
               className="max-h-[80vh] max-w-[80vw] object-contain"
               onClick={(e) => e.stopPropagation()}
@@ -406,20 +450,239 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
 // Main Component
 const PropertyDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
   const [property, setProperty] = useState<PropertyDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'rooms' | 'amenities' | 'location' | 'reviews'>('overview');
+  const [showMapInfoWindow, setShowMapInfoWindow] = useState(false);
+  const [shareSuccess, setShareSuccess] = useState(false);
+  
+  // Google Maps loader
+  const { isLoaded: isMapLoaded } = useJsApiLoader({
+    id: 'google-map-script',
+    googleMapsApiKey: GOOGLE_MAPS_API_KEY
+  });
+  
+  // Review states
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
+  const [newReview, setNewReview] = useState({
+    rating: 0,
+    comment: '',
+    cleanliness: 0,
+    location: 0,
+    value: 0,
+    amenities: 0,
+    food: 0
+  });
+
+  // Share property handler
+  const handleShareProperty = async () => {
+    const shareUrl = window.location.href;
+    const shareTitle = property?.property_name || 'Check out this PG';
+    const shareText = `Check out ${shareTitle} on CarrierPilot - ${property?.locality}, ${property?.city}`;
+
+    // Try Web Share API first (works on mobile and some desktop browsers)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: shareUrl,
+        });
+        return;
+      } catch (err) {
+        // User cancelled or share failed, fall back to clipboard
+        if ((err as Error).name !== 'AbortError') {
+          console.log('Share failed, copying to clipboard');
+        }
+      }
+    }
+
+    // Fallback: Copy to clipboard
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setShareSuccess(true);
+      setTimeout(() => setShareSuccess(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy:', err);
+      // Final fallback: prompt user
+      prompt('Copy this link:', shareUrl);
+    }
+  };
+  
+  // Map callback
+  const onMapLoad = useCallback((map: google.maps.Map) => {
+    // Map loaded
+  }, []);
+
+  // Fetch reviews from API
+  const fetchReviews = useCallback(async () => {
+    if (!id) return;
+    setReviewsLoading(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/property/${id}`);
+      const data = await response.json();
+      if (data.success) {
+        // Map API response to Review interface
+        const mappedReviews: Review[] = data.data.reviews.map((r: any) => ({
+          id: r.id,
+          student_id: r.student_id,
+          user_name: r.review_title || 'Anonymous',
+          rating: r.overall_rating,
+          overall_rating: r.overall_rating,
+          comment: r.review_text || '',
+          review_text: r.review_text,
+          created_at: r.created_at,
+          helpful_count: r.helpful_count || 0,
+          categories: {
+            cleanliness: r.cleanliness_rating || 0,
+            location: r.location_rating || 0,
+            value: r.value_rating || 0,
+            amenities: r.amenities_rating || 0,
+            food: r.food_rating || 0
+          },
+          cleanliness_rating: r.cleanliness_rating,
+          location_rating: r.location_rating,
+          value_rating: r.value_rating,
+          amenities_rating: r.amenities_rating,
+          food_rating: r.food_rating
+        }));
+        setReviews(mappedReviews);
+      }
+    } catch (error) {
+      console.error('Error fetching reviews:', error);
+    } finally {
+      setReviewsLoading(false);
+    }
+  }, [id]);
+
+  // Submit review
+  const handleSubmitReview = async () => {
+    if (!isAuthenticated || !user) {
+      // Redirect to login
+      navigate('/login', { state: { from: `/accommodation/property/${id}` } });
+      return;
+    }
+
+    if (newReview.rating === 0 || !newReview.comment.trim()) {
+      return;
+    }
+
+    setReviewSubmitting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          property_id: id,
+          student_id: user.id,
+          overall_rating: newReview.rating,
+          cleanliness_rating: newReview.cleanliness || undefined,
+          location_rating: newReview.location || undefined,
+          value_rating: newReview.value || undefined,
+          amenities_rating: newReview.amenities || undefined,
+          food_rating: newReview.food || undefined,
+          review_title: user.firstName ? `${user.firstName} ${user.lastName || ''}`.trim() : 'Anonymous',
+          review_text: newReview.comment
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        // Refresh reviews
+        await fetchReviews();
+        setShowReviewForm(false);
+        setNewReview({ rating: 0, comment: '', cleanliness: 0, location: 0, value: 0, amenities: 0, food: 0 });
+      } else {
+        alert(data.message || 'Failed to submit review');
+      }
+    } catch (error) {
+      console.error('Error submitting review:', error);
+      alert('Failed to submit review. Please try again.');
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
+
+  // Delete review
+  const handleDeleteReview = async (reviewId: string) => {
+    if (!isAuthenticated || !user) return;
+
+    if (!window.confirm('Are you sure you want to delete this review?')) return;
+
+    setDeletingReviewId(reviewId);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/${reviewId}`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          student_id: user.id
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        // Remove from local state
+        setReviews(reviews.filter(r => r.id !== reviewId));
+      } else {
+        alert(data.message || 'Failed to delete review');
+      }
+    } catch (error) {
+      console.error('Error deleting review:', error);
+      alert('Failed to delete review. Please try again.');
+    } finally {
+      setDeletingReviewId(null);
+    }
+  };
+
+  // Handle write review click - check authentication
+  const handleWriteReviewClick = () => {
+    if (!isAuthenticated) {
+      // Redirect to login with return URL
+      navigate('/login', { state: { from: `/accommodation/property/${id}` } });
+      return;
+    }
+    setShowReviewForm(!showReviewForm);
+  };
 
   useEffect(() => {
     const fetchProperty = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`http://localhost:3009/api/v1/accommodation/properties/${id}`);
+        const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${id}`);
         const data = await response.json();
         if (data.success) {
-          setProperty(data.data.property);
+          const prop = data.data.property;
+          // Parse JSON string fields
+          const parseJsonField = (field: any) => {
+            if (!field) return null;
+            if (typeof field === 'string') {
+              try {
+                return JSON.parse(field);
+              } catch {
+                return null;
+              }
+            }
+            return field;
+          };
+          
+          setProperty({
+            ...prop,
+            highlights: parseJsonField(prop.highlights) || [],
+            nearby_colleges: parseJsonField(prop.nearby_colleges) || [],
+            meals_provided: parseJsonField(prop.meals_provided) || null
+          });
         }
       } catch (error) {
         console.error('Error fetching property:', error);
@@ -430,8 +693,9 @@ const PropertyDetailPage: React.FC = () => {
 
     if (id) {
       fetchProperty();
+      fetchReviews();
     }
-  }, [id]);
+  }, [id, fetchReviews]);
 
   if (loading) {
     return (
@@ -557,9 +821,26 @@ const PropertyDetailPage: React.FC = () => {
             >
               <HeartIcon filled={isWishlisted} />
             </button>
-            <button aria-label="Share property" className="p-3 bg-white rounded-full border border-gray-300 text-gray-600 hover:bg-gray-50">
-              <ShareIcon />
-            </button>
+            <div className="relative">
+              <button 
+                onClick={handleShareProperty}
+                aria-label="Share property" 
+                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
+              >
+                {shareSuccess ? (
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                ) : (
+                  <ShareIcon />
+                )}
+              </button>
+              {shareSuccess && (
+                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs text-green-600 whitespace-nowrap bg-green-50 px-2 py-1 rounded">
+                  Link copied!
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
@@ -764,16 +1045,124 @@ const PropertyDetailPage: React.FC = () => {
                 >
                   <div>
                     <h3 className="font-semibold text-gray-900 mb-4">Location</h3>
-                    <div className="bg-gray-200 rounded-xl h-64 flex items-center justify-center mb-4">
-                      <p className="text-gray-500">Map will be displayed here</p>
+                    
+                    {/* Google Map */}
+                    <div className="rounded-xl overflow-hidden mb-4 border border-gray-200">
+                      {isMapLoaded && (property.latitude && property.longitude) ? (
+                        <GoogleMap
+                          mapContainerStyle={{ width: '100%', height: '350px' }}
+                          center={{ lat: property.latitude, lng: property.longitude }}
+                          zoom={15}
+                          onLoad={onMapLoad}
+                          options={{
+                            streetViewControl: true,
+                            mapTypeControl: true,
+                            fullscreenControl: true,
+                            zoomControl: true,
+                          }}
+                        >
+                          <Marker
+                            position={{ lat: property.latitude, lng: property.longitude }}
+                            onClick={() => setShowMapInfoWindow(true)}
+                            icon={{
+                              url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
+                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="50" viewBox="0 0 40 50">
+                                  <path fill="#4F46E5" d="M20 0C8.954 0 0 8.954 0 20c0 14.142 18.054 28.638 18.805 29.23a2 2 0 002.39 0C21.946 48.638 40 34.142 40 20 40 8.954 31.046 0 20 0z"/>
+                                  <circle fill="white" cx="20" cy="18" r="8"/>
+                                  <text x="20" y="22" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#4F46E5">🏠</text>
+                                </svg>
+                              `),
+                              scaledSize: new google.maps.Size(40, 50),
+                              anchor: new google.maps.Point(20, 50),
+                            }}
+                          />
+                          {showMapInfoWindow && (
+                            <InfoWindow
+                              position={{ lat: property.latitude, lng: property.longitude }}
+                              onCloseClick={() => setShowMapInfoWindow(false)}
+                            >
+                              <div className="p-2 max-w-xs">
+                                <h4 className="font-semibold text-gray-900 mb-1">{property.property_name}</h4>
+                                <p className="text-sm text-gray-600 mb-2">
+                                  {property.locality}, {property.city}
+                                </p>
+                                <p className="text-indigo-600 font-semibold">₹{property.min_rent.toLocaleString()}/month</p>
+                                <a
+                                  href={`https://www.google.com/maps/dir/?api=1&destination=${property.latitude},${property.longitude}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 mt-2 text-sm text-blue-600 hover:text-blue-800"
+                                >
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                  </svg>
+                                  Get Directions
+                                </a>
+                              </div>
+                            </InfoWindow>
+                          )}
+                        </GoogleMap>
+                      ) : (
+                        <div className="h-[350px] bg-gray-100 flex flex-col items-center justify-center">
+                          {!GOOGLE_MAPS_API_KEY ? (
+                            <>
+                              <svg className="w-12 h-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                              </svg>
+                              <p className="text-gray-500 mb-2">Map requires API key</p>
+                              <p className="text-gray-400 text-sm">Configure REACT_APP_GOOGLE_MAPS_API_KEY</p>
+                            </>
+                          ) : (
+                            <>
+                              <svg className="w-12 h-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                              </svg>
+                              <p className="text-gray-500 mb-2">Exact location not available</p>
+                              <p className="text-gray-400 text-sm">Coordinates will be added soon</p>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </div>
-                    <p className="text-gray-600">
-                      {property.address_line1}
-                      {property.address_line2 && `, ${property.address_line2}`}
-                      {property.landmark && ` (Near ${property.landmark})`}
-                      <br />
-                      {property.locality}, {property.city}, {property.state} - {property.pincode}
-                    </p>
+                    
+                    {/* Address Details */}
+                    <div className="bg-gray-50 rounded-xl p-4 mb-4">
+                      <div className="flex items-start gap-3">
+                        <div className="p-2 bg-indigo-100 rounded-lg">
+                          <svg className="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                          </svg>
+                        </div>
+                        <div className="flex-1">
+                          <p className="text-gray-800 font-medium">
+                            {property.address_line1}
+                            {property.address_line2 && `, ${property.address_line2}`}
+                          </p>
+                          {property.landmark && (
+                            <p className="text-gray-600 text-sm">Near {property.landmark}</p>
+                          )}
+                          <p className="text-gray-600">
+                            {property.locality}, {property.city}, {property.state} - {property.pincode}
+                          </p>
+                        </div>
+                        {property.latitude && property.longitude && (
+                          <a
+                            href={`https://www.google.com/maps/dir/?api=1&destination=${property.latitude},${property.longitude}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                            </svg>
+                            Get Directions
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </div>
 
                   {/* Nearby */}
@@ -816,11 +1205,266 @@ const PropertyDetailPage: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="text-center py-8"
+                  className="space-y-6"
                 >
-                  <div className="text-6xl mb-4">📝</div>
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No Reviews Yet</h3>
-                  <p className="text-gray-500">Be the first to review this property after staying here!</p>
+                  {/* Review Summary */}
+                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="text-xl font-semibold text-gray-900">Reviews & Ratings</h3>
+                        <p className="text-gray-600">
+                          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} • Share your experience to help other students
+                        </p>
+                      </div>
+                      <button
+                        onClick={handleWriteReviewClick}
+                        className="px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2"
+                      >
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+                        </svg>
+                        {isAuthenticated ? 'Write a Review' : 'Login to Review'}
+                      </button>
+                    </div>
+                    
+                    {/* Rating Overview */}
+                    <div className="flex items-center gap-8">
+                      <div className="text-center">
+                        <div className="text-5xl font-bold text-indigo-600">{property.rating || 0}</div>
+                        <div className="flex items-center justify-center gap-1 my-2">
+                          {[1, 2, 3, 4, 5].map((star) => (
+                            <svg
+                              key={star}
+                              className={`w-5 h-5 ${star <= (property.rating || 0) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
+                              viewBox="0 0 20 20"
+                            >
+                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                          ))}
+                        </div>
+                        <p className="text-gray-500 text-sm">{property.total_reviews || 0} reviews</p>
+                      </div>
+                      <div className="flex-1 space-y-2">
+                        {[
+                          { label: 'Cleanliness', value: 4.5 },
+                          { label: 'Location', value: 4.8 },
+                          { label: 'Value for Money', value: 4.2 },
+                          { label: 'Amenities', value: 4.0 },
+                        ].map((item) => (
+                          <div key={item.label} className="flex items-center gap-3">
+                            <span className="text-sm text-gray-600 w-28">{item.label}</span>
+                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-indigo-500 rounded-full"
+                                style={{ width: `${(item.value / 5) * 100}%` }}
+                              />
+                            </div>
+                            <span className="text-sm font-medium text-gray-700 w-8">{item.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Review Form */}
+                  <AnimatePresence>
+                    {showReviewForm && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        className="bg-white rounded-xl border border-gray-200 p-6 overflow-hidden"
+                      >
+                        <h4 className="text-lg font-semibold text-gray-900 mb-4">Write Your Review</h4>
+                        
+                        {/* Overall Rating */}
+                        <div className="mb-6">
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Overall Rating *</label>
+                          <div className="flex items-center gap-2">
+                            {[1, 2, 3, 4, 5].map((star) => (
+                              <button
+                                key={star}
+                                type="button"
+                                onClick={() => setNewReview({ ...newReview, rating: star })}
+                                className="p-1 transition-transform hover:scale-110"
+                              >
+                                <svg
+                                  className={`w-8 h-8 ${star <= newReview.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300 hover:text-yellow-300'}`}
+                                  viewBox="0 0 20 20"
+                                >
+                                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                              </button>
+                            ))}
+                            <span className="ml-2 text-gray-600">
+                              {newReview.rating === 0 && 'Select rating'}
+                              {newReview.rating === 1 && 'Poor'}
+                              {newReview.rating === 2 && 'Fair'}
+                              {newReview.rating === 3 && 'Good'}
+                              {newReview.rating === 4 && 'Very Good'}
+                              {newReview.rating === 5 && 'Excellent'}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Category Ratings */}
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                          {[
+                            { key: 'cleanliness', label: 'Cleanliness', icon: '🧹' },
+                            { key: 'location', label: 'Location', icon: '📍' },
+                            { key: 'value', label: 'Value', icon: '💰' },
+                            { key: 'amenities', label: 'Amenities', icon: '🛋️' },
+                          ].map((category) => (
+                            <div key={category.key} className="text-center">
+                              <span className="text-2xl">{category.icon}</span>
+                              <p className="text-sm text-gray-600 mb-1">{category.label}</p>
+                              <div className="flex justify-center gap-0.5">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                  <button
+                                    key={star}
+                                    type="button"
+                                    onClick={() => setNewReview({ ...newReview, [category.key]: star })}
+                                    className="p-0.5"
+                                  >
+                                    <svg
+                                      className={`w-4 h-4 ${star <= (newReview[category.key as keyof typeof newReview] as number) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`}
+                                      viewBox="0 0 20 20"
+                                    >
+                                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                    </svg>
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Comment */}
+                        <div className="mb-6">
+                          <label className="block text-sm font-medium text-gray-700 mb-2">Your Experience *</label>
+                          <textarea
+                            value={newReview.comment}
+                            onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
+                            placeholder="Share your experience about the property, rooms, staff, food quality, and neighborhood..."
+                            rows={4}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+                          />
+                          <p className="text-xs text-gray-500 mt-1">{newReview.comment.length}/500 characters</p>
+                        </div>
+
+                        {/* Submit Buttons */}
+                        <div className="flex items-center justify-end gap-3">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowReviewForm(false);
+                              setNewReview({ rating: 0, comment: '', cleanliness: 0, location: 0, value: 0, amenities: 0, food: 0 });
+                            }}
+                            className="px-4 py-2 text-gray-600 hover:text-gray-800"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            disabled={newReview.rating === 0 || !newReview.comment.trim() || reviewSubmitting}
+                            onClick={handleSubmitReview}
+                            className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                          >
+                            {reviewSubmitting ? (
+                              <>
+                                <svg className="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
+                                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                </svg>
+                                Submitting...
+                              </>
+                            ) : 'Submit Review'}
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Reviews Loading */}
+                  {reviewsLoading && (
+                    <div className="flex justify-center py-8">
+                      <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                    </div>
+                  )}
+
+                  {/* Reviews List */}
+                  {!reviewsLoading && reviews.length > 0 ? (
+                    <div className="space-y-4">
+                      {reviews.map((review) => (
+                        <div key={review.id} className="bg-white rounded-xl border border-gray-200 p-5">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex items-center gap-3">
+                              <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
+                                <span className="text-indigo-600 font-semibold">{review.user_name[0]?.toUpperCase() || 'A'}</span>
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-gray-900">{review.user_name}</h4>
+                                <p className="text-sm text-gray-500">
+                                  {new Date(review.created_at).toLocaleDateString('en-IN', { 
+                                    day: 'numeric', month: 'short', year: 'numeric' 
+                                  })}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
+                                <svg className="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20">
+                                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                </svg>
+                                <span className="font-semibold text-green-700">{review.overall_rating || review.rating}</span>
+                              </div>
+                              {/* Delete button - only show for review owner */}
+                              {isAuthenticated && user && review.student_id === user.id && (
+                                <button
+                                  onClick={() => handleDeleteReview(review.id)}
+                                  disabled={deletingReviewId === review.id}
+                                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
+                                  title="Delete your review"
+                                >
+                                  {deletingReviewId === review.id ? (
+                                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                    </svg>
+                                  ) : (
+                                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                  )}
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                          <p className="text-gray-700 mb-3">{review.review_text || review.comment}</p>
+                          <div className="flex items-center gap-4 text-sm">
+                            <button className="flex items-center gap-1 text-gray-500 hover:text-indigo-600">
+                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
+                              </svg>
+                              Helpful ({review.helpful_count})
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : !reviewsLoading ? (
+                    <div className="text-center py-8 bg-gray-50 rounded-xl">
+                      <div className="text-6xl mb-4">📝</div>
+                      <h3 className="text-xl font-semibold text-gray-900 mb-2">No Reviews Yet</h3>
+                      <p className="text-gray-500 mb-4">Be the first to share your experience!</p>
+                      <button
+                        onClick={handleWriteReviewClick}
+                        className="px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700"
+                      >
+                        {isAuthenticated ? 'Write a Review' : 'Login to Review'}
+                      </button>
+                    </div>
+                  ) : null}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -864,20 +1508,24 @@ const PropertyDetailPage: React.FC = () => {
                 </button>
 
                 <div className="flex gap-3">
+                  {property.owner?.phone && (
                   <a
-                    href={`tel:+91${property.owner?.id ? '9876543210' : ''}`}
+                    href={`tel:${property.owner.phone}`}
                     className="flex-1 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center gap-2"
                   >
                     <PhoneIcon /> Call
                   </a>
+                  )}
+                  {property.owner?.phone && (
                   <a
-                    href={`https://wa.me/91${'9876543210'}`}
+                    href={`https://wa.me/${property.owner.phone.replace(/[^0-9]/g, '')}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 py-3 bg-[#25D366] text-white font-semibold rounded-lg hover:bg-[#1fb855] transition-colors flex items-center justify-center gap-2"
                   >
                     <WhatsAppIcon /> WhatsApp
                   </a>
+                  )}
                 </div>
               </div>
 
