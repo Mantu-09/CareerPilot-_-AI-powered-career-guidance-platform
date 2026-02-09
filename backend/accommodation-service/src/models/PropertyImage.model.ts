@@ -59,11 +59,11 @@ PropertyImage.init(
       }
     },
     image_url: {
-      type: DataTypes.STRING(500),
+      type: DataTypes.TEXT,
       allowNull: false
     },
     thumbnail_url: {
-      type: DataTypes.STRING(500),
+      type: DataTypes.TEXT,
       allowNull: true
     },
     image_type: {

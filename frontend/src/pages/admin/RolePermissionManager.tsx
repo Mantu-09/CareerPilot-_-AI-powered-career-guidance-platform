@@ -73,90 +73,16 @@ const RolePermissionManager: React.FC = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      setRoles([
-        {
-          id: '1',
-          name: 'Super Admin',
-          description: 'Full access to all system features and settings',
-          permissions: ['*'],
-          userCount: 2,
-          isSystem: true,
-          createdAt: '2024-01-01'
-        },
-        {
-          id: '2',
-          name: 'Platform Admin',
-          description: 'Manage users, content, and platform operations',
-          permissions: ['users.view', 'users.create', 'users.edit', 'content.*', 'counselors.*', 'bookings.*', 'reports.view'],
-          userCount: 5,
-          isSystem: true,
-          createdAt: '2024-01-01'
-        },
-        {
-          id: '3',
-          name: 'Content Manager',
-          description: 'Manage colleges, careers, and educational content',
-          permissions: ['content.view', 'content.create', 'content.edit', 'content.delete'],
-          userCount: 8,
-          isSystem: false,
-          createdAt: '2024-02-15'
-        },
-        {
-          id: '4',
-          name: 'Support Agent',
-          description: 'Handle customer support tickets and queries',
-          permissions: ['support.view', 'support.create', 'support.edit', 'users.view'],
-          userCount: 12,
-          isSystem: false,
-          createdAt: '2024-03-01'
-        },
-        {
-          id: '5',
-          name: 'Finance Manager',
-          description: 'Manage payments, refunds, and financial reports',
-          permissions: ['finance.*', 'reports.view', 'reports.export'],
-          userCount: 3,
-          isSystem: false,
-          createdAt: '2024-03-15'
-        },
-        {
-          id: '6',
-          name: 'Moderator',
-          description: 'Review and moderate user-generated content',
-          permissions: ['content.view', 'content.edit', 'users.view'],
-          userCount: 6,
-          isSystem: false,
-          createdAt: '2024-04-01'
-        }
-      ]);
-
-      setPermissions([
-        { id: 'users.view', name: 'View Users', description: 'View user list and details', module: 'users', actions: ['view'] },
-        { id: 'users.create', name: 'Create Users', description: 'Create new user accounts', module: 'users', actions: ['create'] },
-        { id: 'users.edit', name: 'Edit Users', description: 'Edit user information', module: 'users', actions: ['edit'] },
-        { id: 'users.delete', name: 'Delete Users', description: 'Delete user accounts', module: 'users', actions: ['delete'] },
-        { id: 'content.view', name: 'View Content', description: 'View colleges, careers, FAQs', module: 'content', actions: ['view'] },
-        { id: 'content.create', name: 'Create Content', description: 'Add new content', module: 'content', actions: ['create'] },
-        { id: 'content.edit', name: 'Edit Content', description: 'Modify existing content', module: 'content', actions: ['edit'] },
-        { id: 'content.delete', name: 'Delete Content', description: 'Remove content', module: 'content', actions: ['delete'] },
-        { id: 'counselors.view', name: 'View Counselors', description: 'View counselor profiles', module: 'counselors', actions: ['view'] },
-        { id: 'counselors.approve', name: 'Approve Counselors', description: 'Approve counselor applications', module: 'counselors', actions: ['manage'] },
-        { id: 'counselors.edit', name: 'Edit Counselors', description: 'Edit counselor profiles', module: 'counselors', actions: ['edit'] },
-        { id: 'bookings.view', name: 'View Bookings', description: 'View session bookings', module: 'bookings', actions: ['view'] },
-        { id: 'bookings.manage', name: 'Manage Bookings', description: 'Manage and modify bookings', module: 'bookings', actions: ['manage'] },
-        { id: 'finance.view', name: 'View Finance', description: 'View financial data', module: 'finance', actions: ['view'] },
-        { id: 'finance.manage', name: 'Manage Finance', description: 'Process payments and refunds', module: 'finance', actions: ['manage'] },
-        { id: 'reports.view', name: 'View Reports', description: 'View analytics and reports', module: 'reports', actions: ['view'] },
-        { id: 'reports.export', name: 'Export Reports', description: 'Export data and reports', module: 'reports', actions: ['export'] },
-        { id: 'support.view', name: 'View Tickets', description: 'View support tickets', module: 'support', actions: ['view'] },
-        { id: 'support.manage', name: 'Manage Tickets', description: 'Reply and resolve tickets', module: 'support', actions: ['manage'] },
-        { id: 'settings.view', name: 'View Settings', description: 'View system settings', module: 'settings', actions: ['view'] },
-        { id: 'settings.manage', name: 'Manage Settings', description: 'Modify system settings', module: 'settings', actions: ['manage'] }
-      ]);
+      // TODO: Replace with real API call
+      // const response = await fetch(`${API_BASE_URL}/api/admin/roles`);
+      // const data = await response.json();
+      // if (data.success) { setRoles(data.roles); setPermissions(data.permissions); }
+      setRoles([]);
+      setPermissions([]);
     } catch (err) {
       console.error('Failed to fetch data:', err);
+      setRoles([]);
+      setPermissions([]);
     } finally {
       setLoading(false);
     }

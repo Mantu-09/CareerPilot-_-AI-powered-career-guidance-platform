@@ -583,3 +583,128 @@ export const respondToReview = async (req: Request, res: Response) => {
     });
   }
 };
+
+/**
+ * Delete review (only by review owner)
+ */
+export const deleteReview = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { student_id } = req.body;
+
+    if (!student_id) {
+      return res.status(400).json({
+        success: false,
+        message: 'Student ID is required'
+      });
+    }
+
+    const review = await PropertyReview.findByPk(id);
+    if (!review) {
+      return res.status(404).json({
+        success: false,
+        message: 'Review not found'
+      });
+    }
+
+    // Check if the student is the owner of the review
+    if (review.student_id !== student_id) {
+      return res.status(403).json({
+        success: false,
+        message: 'You are not authorized to delete this review'
+      });
+    }
+
+    // Store property_id before deletion for updating counts
+    const propertyId = review.property_id;
+
+    // Delete the review
+    await review.destroy();
+
+    // Update property review stats
+    const property = await Property.findByPk(propertyId, {
+      include: [{ model: PropertyOwner, as: 'owner' }]
+    });
+
+    if (property) {
+      const owner = (property as any).owner;
+      if (owner) {
+        await owner.decrement('total_reviews');
+        
+        // Recalculate owner rating
+        const avgRating = await PropertyReview.findOne({
+          where: { 
+            property_id: { [Op.in]: await Property.findAll({ 
+              where: { owner_id: owner.id },
+              attributes: ['id']
+            }).then(props => props.map(p => p.id)) }
+          },
+          attributes: [
+            [Property.sequelize!.fn('AVG', Property.sequelize!.col('overall_rating')), 'avg']
+          ],
+          raw: true
+        }) as any;
+
+        if (avgRating?.avg) {
+          await owner.update({ rating: parseFloat(avgRating.avg).toFixed(1) });
+        } else {
+          await owner.update({ rating: 0 });
+        }
+      }
+    }
+
+    res.json({
+      success: true,
+      message: 'Review deleted successfully'
+    });
+  } catch (error) {
+    console.error('Error deleting review:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to delete review'
+    });
+  }
+};
+
+/**
+ * Get user's reviews
+ */
+export const getUserReviews = async (req: Request, res: Response) => {
+  try {
+    const { studentId } = req.params;
+    const { page = 1, limit = 10 } = req.query;
+
+    const { count, rows: reviews } = await PropertyReview.findAndCountAll({
+      where: { student_id: studentId },
+      include: [
+        {
+          model: Property,
+          as: 'property',
+          attributes: ['id', 'property_name', 'property_slug', 'city', 'locality']
+        }
+      ],
+      order: [['created_at', 'DESC']],
+      limit: Number(limit),
+      offset: (Number(page) - 1) * Number(limit)
+    });
+
+    res.json({
+      success: true,
+      data: {
+        reviews,
+        pagination: {
+          total: count,
+          page: Number(page),
+          limit: Number(limit),
+          totalPages: Math.ceil(count / Number(limit))
+        }
+      }
+    });
+  } catch (error) {
+    console.error('Error fetching user reviews:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch reviews'
+    });
+  }
+};

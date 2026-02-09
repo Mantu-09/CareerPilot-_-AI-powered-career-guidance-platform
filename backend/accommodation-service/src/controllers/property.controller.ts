@@ -373,7 +373,10 @@ export const createProperty = async (req: Request, res: Response) => {
       meals_provided: meals_provided ? JSON.stringify(meals_provided) : undefined,
       food_charges: food_charges || 0,
       food_optional: food_optional !== false,
-      status: 'draft'
+      // Default to 'active' so properties are immediately visible
+      // Admin can later change status if needed
+      status: 'active',
+      is_verified: false
     });
 
     // Add amenities if provided

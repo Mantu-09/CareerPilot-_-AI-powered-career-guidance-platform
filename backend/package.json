@@ -12,15 +12,17 @@
     "format": "prettier --write \"**/*.{js,ts,json,md}\""
   },
   "workspaces": [
-    "api-gateway",
+    "shared",
     "auth-service",
     "assessment-service",
-    "recommendation-service",
     "college-service",
-    "application-service",
-    "notification-service",
     "accommodation-service",
-    "shared"
+    "chatbot-service",
+    "contact-service",
+    "counselor-service",
+    "papers-service",
+    "teacher-service",
+    "study-planner-service"
   ],
   "keywords": [
     "career-guidance",

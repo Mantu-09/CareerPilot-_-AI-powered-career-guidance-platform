@@ -19,7 +19,10 @@ import {
   Bell,
   Heart,
   Shield,
-  ChevronDown
+  ChevronDown,
+  CheckCircle,
+  AlertCircle,
+  ArrowRight
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -36,6 +39,7 @@ import CounselorMessages from './CounselorMessages';
 import CounselorReviews from './CounselorReviews';
 import CounselorProfile from './CounselorProfile';
 import CounselorSettings from './CounselorSettings';
+import CounselorOnboarding from './CounselorOnboarding';
 
 // Counselor roles that can access the portal
 const COUNSELOR_ROLES = ['counselor', 'counselor_pending', 'counselor_verified', 'career_counselor', 'college_counselor', 'mental_health_counselor'];
@@ -64,13 +68,8 @@ const CounselorLayout: React.FC = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
 
-  // Mock notifications
-  const [notifications] = useState([
-    { id: 1, type: 'appointment', message: 'New appointment request from Rahul Kumar', time: '5 min ago', read: false },
-    { id: 2, type: 'payment', message: 'Payment of ₹2,000 received', time: '1 hour ago', read: false },
-    { id: 3, type: 'review', message: 'New 5-star review from Priya Sharma', time: '2 hours ago', read: true },
-    { id: 4, type: 'reminder', message: 'Session with Amit in 30 minutes', time: '30 min ago', read: false },
-  ]);
+  // Notifications - will be populated from API
+  const [notifications] = useState<any[]>([]);
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -87,6 +86,45 @@ const CounselorLayout: React.FC = () => {
       case 'reminder': return '⏰';
       default: return '🔔';
     }
+  };
+
+  // Check if on onboarding page - render without the portal layout
+  const isOnboardingPage = location.pathname === '/counselor/onboarding';
+  
+  if (isOnboardingPage) {
+    return <CounselorOnboarding />;
+  }
+
+  // Check if counselor is verified
+  const isCounselorVerified = user?.counselorVerified || user?.counselorApplicationStatus === 'approved';
+  const isPendingVerification = user?.counselorApplicationStatus === 'pending' || user?.status === 'pending_verification';
+  const hasNotApplied = !isCounselorVerified && !isPendingVerification;
+
+  const getVerificationBadge = () => {
+    if (isCounselorVerified) {
+      return (
+        <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+          <CheckCircle size={12} />
+          Verified
+        </span>
+      );
+    }
+    
+    if (isPendingVerification) {
+      return (
+        <span className="flex items-center gap-1 text-xs text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
+          <AlertCircle size={12} />
+          Pending Verification
+        </span>
+      );
+    }
+    
+    return (
+      <span className="flex items-center gap-1 text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
+        <AlertCircle size={12} />
+        Not Verified
+      </span>
+    );
   };
 
   return (
@@ -129,10 +167,7 @@ const CounselorLayout: React.FC = () => {
                 <p className="font-medium text-gray-800 truncate">
                   {user?.firstName || 'Counselor'} {user?.lastName || 'User'}
                 </p>
-                <div className="flex items-center space-x-1">
-                  <Shield className="w-3 h-3 text-teal-500" />
-                  <span className="text-xs text-teal-600">Verified Counselor</span>
-                </div>
+                {getVerificationBadge()}
               </div>
             </div>
           </div>
@@ -166,6 +201,41 @@ const CounselorLayout: React.FC = () => {
             })}
           </ul>
         </nav>
+
+        {/* Apply for Verification - Show if not verified and not pending */}
+        {hasNotApplied && sidebarOpen && (
+          <div className="px-4 py-3 border-t border-gray-200">
+            <NavLink
+              to="/counselor/onboarding"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-400 to-cyan-500 text-white rounded-lg font-medium hover:from-teal-500 hover:to-cyan-600 transition-all shadow-lg"
+            >
+              <ClipboardList size={18} />
+              Apply for Verification
+            </NavLink>
+          </div>
+        )}
+
+        {/* Pending verification banner */}
+        {isPendingVerification && !isCounselorVerified && sidebarOpen && (
+          <div className="px-4 py-3 border-t border-gray-200">
+            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
+              <div className="flex items-center gap-2 text-yellow-700 mb-1">
+                <AlertCircle size={16} />
+                <span className="font-medium text-sm">Verification Pending</span>
+              </div>
+              <p className="text-xs text-yellow-600">
+                Your application is under review. We'll notify you once verified.
+              </p>
+              <button
+                onClick={() => navigate('/counselor/onboarding')}
+                className="mt-2 text-xs text-yellow-700 hover:text-yellow-800 flex items-center gap-1"
+              >
+                View Application <ArrowRight size={12} />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Sidebar Toggle & Logout */}
         <div className="p-3 border-t">
@@ -325,6 +395,7 @@ const CounselorLayout: React.FC = () => {
             <Route path="/reviews" element={<CounselorReviews />} />
             <Route path="/profile" element={<CounselorProfile />} />
             <Route path="/settings" element={<CounselorSettings />} />
+            <Route path="/onboarding" element={<CounselorOnboarding />} />
           </Routes>
         </main>
       </div>

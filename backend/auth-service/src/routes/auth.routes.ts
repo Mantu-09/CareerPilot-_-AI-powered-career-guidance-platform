@@ -1,16 +1,26 @@
 import { Router } from 'express';
+import multer from 'multer';
 import {
   register,
   login,
   refreshToken,
   getProfile,
   logout,
+  submitTeacherApplication,
+  submitCounselorApplication,
+  submitPGOwnerApplication,
 } from '../controllers/auth.controller';
 import { authenticate } from '../middleware/auth.middleware';
 import { validateRequest } from '../middleware/validation.middleware';
 import { registerSchema, loginSchema } from '../validators/auth.validators';
 
 const router = Router();
+
+// Configure multer for multipart/form-data parsing
+const upload = multer({ 
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 10 * 1024 * 1024 } // 10MB limit
+});
 
 /**
  * @route   POST /api/v1/auth/register
@@ -46,5 +56,26 @@ router.get('/profile', authenticate, getProfile);
  * @access  Private
  */
 router.post('/logout', authenticate, logout);
+
+/**
+ * @route   POST /api/v1/auth/teacher-application
+ * @desc    Submit teacher application for verification
+ * @access  Private (Teacher role only)
+ */
+router.post('/teacher-application', authenticate, upload.any(), submitTeacherApplication);
+
+/**
+ * @route   POST /api/v1/auth/counselor-application
+ * @desc    Submit counselor application for verification
+ * @access  Private (Counselor role only)
+ */
+router.post('/counselor-application', authenticate, upload.any(), submitCounselorApplication);
+
+/**
+ * @route   POST /api/v1/auth/pg-owner-application
+ * @desc    Submit PG owner application for verification
+ * @access  Private (PG Owner role only)
+ */
+router.post('/pg-owner-application', authenticate, upload.any(), submitPGOwnerApplication);
 
 export default router;

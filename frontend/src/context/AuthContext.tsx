@@ -10,6 +10,12 @@ interface User {
   status: string;
   emailVerified: boolean;
   phoneVerified: boolean;
+  teacherVerified?: boolean;
+  teacherApplicationStatus?: 'pending' | 'approved' | 'rejected' | null;
+  counselorVerified?: boolean;
+  counselorApplicationStatus?: 'pending' | 'approved' | 'rejected' | null;
+  pgOwnerVerified?: boolean;
+  pgOwnerApplicationStatus?: 'pending' | 'approved' | 'rejected' | null;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -31,6 +37,7 @@ interface RegisterData {
   email: string;
   password: string;
   phone?: string;
+  role?: string;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);

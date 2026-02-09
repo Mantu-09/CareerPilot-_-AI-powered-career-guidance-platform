@@ -17,7 +17,7 @@
 import { Request, Response, NextFunction } from 'express';
 import AssessmentAttempt, { AssessmentType, AssessmentStatus } from '../models/AssessmentAttempt.model';
 import AssessmentResult from '../models/AssessmentResult.model';
-import { logger } from '../../../shared/src/utils/logger';
+import { logger } from '../utils/logger';
 
 // Import question data
 import { bigFiveQuestions, bigFiveInterpretation, calculateBigFiveScore, interpretBigFiveScore } from '../data/bigFiveQuestions';
@@ -55,7 +55,7 @@ export const getAssessmentQuestions = async (
       case AssessmentType.BIG_FIVE:
         questions = bigFiveQuestions.map(q => ({
           id: q.id,
-          question: q.question,
+          question: q.text,
           trait: q.trait
           // Don't send 'reverse' flag to frontend
         }));
@@ -263,7 +263,12 @@ export const saveProgress = async (
     // Update responses
     if (responses && typeof responses === 'object') {
       Object.entries(responses).forEach(([questionId, answer]) => {
-        attempt.addResponse(questionId, answer as number);
+        // Use direct Map manipulation instead of instance method
+        (attempt.responses as Map<string, number>).set(questionId, answer as number);
+        attempt.answeredQuestions = attempt.responses.size;
+        if (attempt.status === 'started') {
+          attempt.status = AssessmentStatus.IN_PROGRESS;
+        }
       });
     }
     
@@ -335,7 +340,9 @@ export const submitAssessment = async (
     // Update final responses
     if (responses && typeof responses === 'object') {
       Object.entries(responses).forEach(([questionId, answer]) => {
-        attempt.addResponse(questionId, answer as number);
+        // Use direct Map manipulation instead of instance method
+        (attempt.responses as Map<string, number>).set(questionId, answer as number);
+        attempt.answeredQuestions = attempt.responses.size;
       });
     }
     
@@ -365,7 +372,10 @@ export const submitAssessment = async (
     }
     
     // Mark attempt as completed
-    attempt.markCompleted(rawScores);
+    attempt.status = AssessmentStatus.COMPLETED;
+    attempt.completedAt = new Date();
+    attempt.rawScores = rawScores;
+    attempt.isScored = true;
     await attempt.save();
     
     // Update or create assessment result
@@ -426,7 +436,8 @@ export const getResults = async (
     }
     
     // Record access
-    result.recordAccess();
+    result.accessCount = (result.accessCount || 0) + 1;
+    result.lastAccessedAt = new Date();
     await result.save();
     
     res.status(200).json({

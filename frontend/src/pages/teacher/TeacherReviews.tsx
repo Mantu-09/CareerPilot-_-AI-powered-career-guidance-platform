@@ -15,95 +15,26 @@ import {
   Award
 } from 'lucide-react';
 
-// Mock data
-const mockReviewStats = {
-  averageRating: 4.8,
-  totalReviews: 156,
+// Empty initial data - will be populated from API
+const initialReviewStats = {
+  averageRating: 0,
+  totalReviews: 0,
   ratingDistribution: {
-    5: 120,
-    4: 28,
-    3: 5,
-    2: 2,
-    1: 1,
+    5: 0,
+    4: 0,
+    3: 0,
+    2: 0,
+    1: 0,
   },
-  responseRate: 92,
-  recommendRate: 98,
+  responseRate: 0,
+  recommendRate: 0,
 };
 
-const mockReviews = [
-  {
-    id: '1',
-    studentName: 'Rahul Kumar',
-    studentAvatar: null,
-    rating: 5,
-    date: '2025-12-25',
-    subject: 'Mathematics',
-    comment: 'Excellent teacher! Dr. Sharma explains complex concepts in a very simple way. His teaching methodology is very effective and he makes sure that every student understands the topic thoroughly.',
-    helpful: 12,
-    replied: true,
-    replyText: 'Thank you so much Rahul! It was a pleasure teaching you. Keep up the great work!',
-    replyDate: '2025-12-25',
-    verified: true,
-  },
-  {
-    id: '2',
-    studentName: 'Priya Sharma',
-    studentAvatar: null,
-    rating: 5,
-    date: '2025-12-24',
-    subject: 'Physics',
-    comment: 'Very patient and understanding teacher. He takes extra time to clear doubts and provides excellent study materials. Highly recommended for JEE preparation.',
-    helpful: 8,
-    replied: false,
-    replyText: null,
-    replyDate: null,
-    verified: true,
-  },
-  {
-    id: '3',
-    studentName: 'Amit Patel',
-    studentAvatar: null,
-    rating: 4,
-    date: '2025-12-23',
-    subject: 'Chemistry',
-    comment: 'Good teaching skills. Sometimes the pace is a bit fast but overall very helpful sessions. The assignments are very well designed.',
-    helpful: 5,
-    replied: true,
-    replyText: 'Thank you Amit for the feedback! I\'ll try to adjust the pace in our future sessions.',
-    replyDate: '2025-12-23',
-    verified: true,
-  },
-  {
-    id: '4',
-    studentName: 'Neha Gupta',
-    studentAvatar: null,
-    rating: 5,
-    date: '2025-12-20',
-    subject: 'Mathematics',
-    comment: 'Amazing experience! After struggling with calculus for months, I finally understood it properly. The demo class was so good that I immediately enrolled for regular classes.',
-    helpful: 15,
-    replied: false,
-    replyText: null,
-    replyDate: null,
-    verified: true,
-  },
-  {
-    id: '5',
-    studentName: 'Vikram Singh',
-    studentAvatar: null,
-    rating: 4,
-    date: '2025-12-18',
-    subject: 'Physics',
-    comment: 'Great teacher with in-depth knowledge. Explains the derivations very well. Would have given 5 stars if the session timing was more flexible.',
-    helpful: 3,
-    replied: true,
-    replyText: 'Thank you Vikram! I\'ve now updated my availability to include evening slots. Hope this helps!',
-    replyDate: '2025-12-19',
-    verified: false,
-  },
-];
+const initialReviews: any[] = [];
 
 const TeacherReviews: React.FC = () => {
+  const [reviewStats, setReviewStats] = useState(initialReviewStats);
+  const [reviews, setReviews] = useState<any[]>(initialReviews);
   const [filterRating, setFilterRating] = useState('all');
   const [sortBy, setSortBy] = useState('recent');
   const [searchQuery, setSearchQuery] = useState('');
@@ -123,7 +54,7 @@ const TeacherReviews: React.FC = () => {
     setReplyText('');
   };
 
-  const filteredReviews = mockReviews.filter(review => {
+  const filteredReviews = reviews.filter(review => {
     const matchesRating = filterRating === 'all' || review.rating === parseInt(filterRating);
     const matchesSearch = review.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           review.comment.toLowerCase().includes(searchQuery.toLowerCase());
@@ -155,12 +86,12 @@ const TeacherReviews: React.FC = () => {
         {/* Overall Rating Card */}
         <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-6 rounded-2xl text-white">
           <div className="flex items-center gap-4">
-            <div className="text-5xl font-bold">{mockReviewStats.averageRating}</div>
+            <div className="text-5xl font-bold">{reviewStats.averageRating}</div>
             <div>
               <div className="flex gap-1 mb-1">
-                {renderStars(Math.round(mockReviewStats.averageRating), 20)}
+                {renderStars(Math.round(reviewStats.averageRating), 20)}
               </div>
-              <p className="text-indigo-100">{mockReviewStats.totalReviews} reviews</p>
+              <p className="text-indigo-100">{reviewStats.totalReviews} reviews</p>
             </div>
           </div>
           <div className="mt-4 flex items-center gap-2">
@@ -174,8 +105,8 @@ const TeacherReviews: React.FC = () => {
           <h3 className="font-semibold text-gray-800 mb-4">Rating Distribution</h3>
           <div className="space-y-2">
             {[5, 4, 3, 2, 1].map((rating) => {
-              const count = mockReviewStats.ratingDistribution[rating as keyof typeof mockReviewStats.ratingDistribution];
-              const percentage = (count / mockReviewStats.totalReviews) * 100;
+              const count = reviewStats.ratingDistribution[rating as keyof typeof reviewStats.ratingDistribution];
+              const percentage = reviewStats.totalReviews > 0 ? (count / reviewStats.totalReviews) * 100 : 0;
               return (
                 <div key={rating} className="flex items-center gap-2">
                   <span className="text-sm text-gray-600 w-8">{rating} ★</span>
@@ -201,14 +132,14 @@ const TeacherReviews: React.FC = () => {
                 <MessageSquare className="w-5 h-5 text-indigo-500" />
                 <span className="text-gray-600">Response Rate</span>
               </div>
-              <span className="font-semibold text-gray-800">{mockReviewStats.responseRate}%</span>
+              <span className="font-semibold text-gray-800">{reviewStats.responseRate}%</span>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ThumbsUp className="w-5 h-5 text-green-500" />
                 <span className="text-gray-600">Would Recommend</span>
               </div>
-              <span className="font-semibold text-gray-800">{mockReviewStats.recommendRate}%</span>
+              <span className="font-semibold text-gray-800">{reviewStats.recommendRate}%</span>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">

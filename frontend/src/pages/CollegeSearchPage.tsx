@@ -792,7 +792,7 @@ const CollegeSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>

@@ -15,7 +15,10 @@ import {
   GraduationCap,
   BookOpen,
   Award,
-  Clock
+  Clock,
+  ClipboardCheck,
+  ArrowRight,
+  Sparkles
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -102,7 +105,7 @@ const ProfilePage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-20 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
@@ -113,7 +116,7 @@ const ProfilePage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20 pb-12">
+    <div className="min-h-screen bg-gray-50 pb-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <motion.div
@@ -140,6 +143,75 @@ const ProfilePage: React.FC = () => {
               <AlertCircle className="w-5 h-5" />
             )}
             <span>{message.text}</span>
+          </motion.div>
+        )}
+
+        {/* Teacher Verification Banner - Show for teachers who haven't applied yet */}
+        {user.role === 'teacher' && !user.teacherVerified && user.teacherApplicationStatus !== 'pending' && user.teacherApplicationStatus !== 'approved' && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl p-6 text-white shadow-xl overflow-hidden relative"
+          >
+            {/* Background decoration */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"></div>
+            
+            <div className="relative flex flex-col md:flex-row items-start md:items-center gap-4">
+              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0">
+                <ClipboardCheck className="w-8 h-8" />
+              </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <Sparkles className="w-5 h-5 text-yellow-300" />
+                  <span className="text-yellow-300 text-sm font-semibold">Action Required</span>
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold">Complete Your Teacher Verification</h3>
+                <p className="text-white/90 mt-2 max-w-xl">
+                  Get verified to appear in our "Find Teachers" section. Students are waiting to connect with qualified teachers like you!
+                </p>
+                <div className="flex flex-wrap gap-4 mt-3 text-sm text-white/80">
+                  <span className="flex items-center gap-1"><CheckCircle size={14} /> Get discovered by students</span>
+                  <span className="flex items-center gap-1"><CheckCircle size={14} /> Verified badge</span>
+                  <span className="flex items-center gap-1"><CheckCircle size={14} /> Start earning</span>
+                </div>
+              </div>
+              <button 
+                onClick={() => navigate('/teacher/onboarding')}
+                className="w-full md:w-auto px-6 py-4 bg-white text-indigo-600 rounded-xl font-bold hover:bg-gray-100 transition-all flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transform hover:scale-105"
+              >
+                <ClipboardCheck size={20} />
+                Apply Now
+                <ArrowRight size={20} />
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Teacher Verification Pending Banner */}
+        {user.role === 'teacher' && (user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification') && !user.teacherVerified && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl p-5 text-white shadow-lg"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Clock className="w-6 h-6" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-lg font-bold">Verification In Progress</h3>
+                <p className="text-white/90 text-sm mt-1">
+                  Your application is being reviewed. This usually takes 2-3 business days.
+                </p>
+              </div>
+              <button 
+                onClick={() => navigate('/teacher/onboarding')}
+                className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm"
+              >
+                View Status
+              </button>
+            </div>
           </motion.div>
         )}
 
@@ -197,7 +269,21 @@ const ProfilePage: React.FC = () => {
 
                 <div className="flex items-center gap-3 text-gray-600">
                   <Shield className="w-5 h-5 text-gray-400" />
-                  <span className="text-sm capitalize">{user.status?.replace('_', ' ')}</span>
+                  {/* Show verification status for teachers */}
+                  {user.role === 'teacher' ? (
+                    user.teacherVerified || user.teacherApplicationStatus === 'approved' ? (
+                      <span className="text-sm text-green-600 flex items-center gap-1">
+                        <CheckCircle className="w-4 h-4" />
+                        Verified Teacher
+                      </span>
+                    ) : user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification' ? (
+                      <span className="text-sm text-yellow-600">Pending Verification</span>
+                    ) : (
+                      <span className="text-sm text-red-500">Not Verified</span>
+                    )
+                  ) : (
+                    <span className="text-sm capitalize">{user.status?.replace('_', ' ')}</span>
+                  )}
                 </div>
               </div>
             </div>

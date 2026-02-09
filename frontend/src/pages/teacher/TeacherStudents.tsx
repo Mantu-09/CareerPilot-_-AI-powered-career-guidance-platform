@@ -18,84 +18,11 @@ import {
   X
 } from 'lucide-react';
 
-// Mock students data
-const mockStudents = [
-  {
-    id: '1',
-    name: 'Rahul Kumar',
-    email: 'rahul@example.com',
-    phone: '+91 98765 43210',
-    class: 'Mathematics - JEE Advanced',
-    grade: '11th',
-    enrollmentDate: '2025-10-15',
-    status: 'active',
-    sessionsAttended: 24,
-    sessionsMissed: 2,
-    progress: 78,
-    lastAttendance: '2025-12-25',
-    paymentStatus: 'paid',
-    avatar: null,
-    parentName: 'Mr. Kumar',
-    parentPhone: '+91 98765 43211',
-  },
-  {
-    id: '2',
-    name: 'Priya Sharma',
-    email: 'priya@example.com',
-    phone: '+91 98765 43220',
-    class: 'Physics - NEET',
-    grade: '12th',
-    enrollmentDate: '2025-09-01',
-    status: 'active',
-    sessionsAttended: 36,
-    sessionsMissed: 1,
-    progress: 85,
-    lastAttendance: '2025-12-26',
-    paymentStatus: 'paid',
-    avatar: null,
-    parentName: 'Mrs. Sharma',
-    parentPhone: '+91 98765 43221',
-  },
-  {
-    id: '3',
-    name: 'Amit Singh',
-    email: 'amit@example.com',
-    phone: '+91 98765 43230',
-    class: 'Chemistry - JEE Main',
-    grade: '11th',
-    enrollmentDate: '2025-11-01',
-    status: 'active',
-    sessionsAttended: 16,
-    sessionsMissed: 4,
-    progress: 62,
-    lastAttendance: '2025-12-24',
-    paymentStatus: 'pending',
-    avatar: null,
-    parentName: 'Mr. Singh',
-    parentPhone: '+91 98765 43231',
-  },
-  {
-    id: '4',
-    name: 'Neha Gupta',
-    email: 'neha@example.com',
-    phone: '+91 98765 43240',
-    class: 'Mathematics - Board',
-    grade: '10th',
-    enrollmentDate: '2025-08-15',
-    status: 'paused',
-    sessionsAttended: 28,
-    sessionsMissed: 3,
-    progress: 70,
-    lastAttendance: '2025-12-20',
-    paymentStatus: 'overdue',
-    avatar: null,
-    parentName: 'Mr. Gupta',
-    parentPhone: '+91 98765 43241',
-  },
-];
+// Empty initial data - will be populated from API
+const initialStudents: any[] = [];
 
 const TeacherStudents: React.FC = () => {
-  const [students, setStudents] = useState(mockStudents);
+  const [students, setStudents] = useState<any[]>(initialStudents);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);

@@ -11,7 +11,7 @@ import { sequelize } from './config/database';
 dotenv.config();
 
 const app: Application = express();
-const PORT = Number(process.env.TEACHER_SERVICE_PORT) || 3003;
+const PORT = Number(process.env.TEACHER_SERVICE_PORT) || 3010;
 
 // Middleware
 app.use(helmet());

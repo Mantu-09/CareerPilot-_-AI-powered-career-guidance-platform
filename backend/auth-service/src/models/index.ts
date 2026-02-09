@@ -12,8 +12,15 @@ import AuditLog from './AuditLog.model';
 import SupportTicket, { TicketMessage } from './SupportTicket.model';
 import Booking, { BookingFeedback } from './Booking.model';
 import TeacherApplication from './TeacherApplication.model';
+import CounselorApplication from './CounselorApplication.model';
+import PGOwnerApplication from './PGOwnerApplication.model';
+import RoommateProfile from './RoommateProfile.model';
+import RoommateMatch from './RoommateMatch.model';
 import Transaction, { Payout } from './Transaction.model';
 import { Announcement, FAQ, Career } from './Content.model';
+import { Job, JobApplication } from './Job.model';
+import { College, CollegeCourse, CollegeReview, SavedCollege } from './College.model';
+import { Coaching, CoachingCourse, CoachingReview, SavedCoaching } from './Coaching.model';
 
 // Define Associations
 User.hasOne(UserProfile, {
@@ -50,6 +57,42 @@ Employee.belongsTo(User, {
   as: 'user',
 });
 
+// Roommate Profile - User Association
+User.hasOne(RoommateProfile, {
+  foreignKey: 'userId',
+  as: 'roommateProfile',
+  onDelete: 'CASCADE',
+});
+
+RoommateProfile.belongsTo(User, {
+  foreignKey: 'userId',
+  as: 'user',
+});
+
+// Roommate Matches
+RoommateProfile.hasMany(RoommateMatch, {
+  foreignKey: 'profileId1',
+  as: 'matchesSent',
+});
+
+RoommateProfile.hasMany(RoommateMatch, {
+  foreignKey: 'profileId2',
+  as: 'matchesReceived',
+});
+
+RoommateMatch.belongsTo(RoommateProfile, {
+  foreignKey: 'profileId1',
+  as: 'profile1',
+});
+
+RoommateMatch.belongsTo(RoommateProfile, {
+  foreignKey: 'profileId2',
+  as: 'profile2',
+});
+
+// College associations are defined in College.model.ts
+// Coaching associations are defined in Coaching.model.ts
+
 export {
   User,
   UserProfile,
@@ -61,11 +104,25 @@ export {
   Booking,
   BookingFeedback,
   TeacherApplication,
+  CounselorApplication,
   Transaction,
   Payout,
   Announcement,
   FAQ,
   Career,
+  PGOwnerApplication,
+  RoommateProfile,
+  RoommateMatch,
+  Job,
+  JobApplication,
+  College,
+  CollegeCourse,
+  CollegeReview,
+  SavedCollege,
+  Coaching,
+  CoachingCourse,
+  CoachingReview,
+  SavedCoaching,
 };
 
 export default {
@@ -79,9 +136,18 @@ export default {
   Booking,
   BookingFeedback,
   TeacherApplication,
+  CounselorApplication,
+  PGOwnerApplication,
+  RoommateProfile,
+  RoommateMatch,
   Transaction,
   Payout,
   Announcement,
   FAQ,
   Career,
+  Job,
+  JobApplication,
+  
+  
+  
 };

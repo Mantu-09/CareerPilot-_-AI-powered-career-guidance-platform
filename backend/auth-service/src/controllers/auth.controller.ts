@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt, { SignOptions } from 'jsonwebtoken';
 import User from '../models/User.model';
+import UserProfile from '../models/UserProfile.model';
+import { TeacherApplication, CounselorApplication, PGOwnerApplication } from '../models';
 import { UserRole, UserStatus } from '../types';
 import { logger } from '../utils/logger';
 
@@ -35,7 +37,7 @@ const generateRefreshToken = (userId: string): string => {
  */
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { email, password, phone, role: requestedRole } = req.body;
+    const { email, password, phone, role: requestedRole, firstName, lastName } = req.body;
 
     // SECURITY: Block any attempt to register as admin role
     const adminRoles = [
@@ -47,8 +49,8 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
       UserRole.MODERATOR
     ];
 
-    // Only allow student, parent, counselor, mentor roles via public registration (non-admin roles)
-    const allowedPublicRoles = [UserRole.STUDENT, UserRole.PARENT, UserRole.COUNSELOR, UserRole.MENTOR];
+    // Only allow student, parent, counselor, mentor, teacher, pg_owner roles via public registration (non-admin roles)
+    const allowedPublicRoles = [UserRole.STUDENT, UserRole.PARENT, UserRole.COUNSELOR, UserRole.MENTOR, UserRole.TEACHER, UserRole.PG_OWNER];
     
     // Default to STUDENT if no role provided or if admin role attempted
     let role = UserRole.STUDENT;
@@ -72,16 +74,29 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
       });
     }
 
+    // Normalize phone - treat empty string as null
+    const normalizedPhone = phone && phone.trim() !== '' ? phone.trim() : null;
+
     // Create new user with safe role
     const user = await User.create({
       email,
       password,
-      phone,
+      phone: normalizedPhone,
       role,
       status: UserStatus.PENDING_VERIFICATION,
       emailVerified: false,
       phoneVerified: false,
     });
+
+    // Create user profile with firstName and lastName if provided
+    if (firstName || lastName) {
+      await UserProfile.create({
+        userId: user.id,
+        firstName: firstName || '',
+        lastName: lastName || '',
+        country: 'India', // Default country
+      });
+    }
 
     // Generate tokens
     const token = generateToken(user.id, user.role, user.email);
@@ -98,8 +113,33 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
         refreshToken,
       },
     });
-  } catch (error) {
-    logger.error('Registration error:', error);
+  } catch (error: any) {
+    logger.error('Registration error:', error.message || error);
+    logger.error('Error details:', JSON.stringify(error.errors || [], null, 2));
+    
+    // Handle unique constraint errors (duplicate email or phone)
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      const field = error.errors?.[0]?.path || 'field';
+      const message = field === 'phone' 
+        ? 'This phone number is already registered' 
+        : field === 'email' 
+          ? 'This email is already registered'
+          : 'This value is already in use';
+      return res.status(400).json({
+        success: false,
+        message,
+      });
+    }
+    
+    // Handle validation errors
+    if (error.name === 'SequelizeValidationError') {
+      const messages = error.errors?.map((e: any) => e.message).join(', ') || 'Validation failed';
+      return res.status(400).json({
+        success: false,
+        message: messages,
+      });
+    }
+    
     next(error);
   }
 };
@@ -141,6 +181,9 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
     user.lastLoginAt = new Date();
     await user.save();
 
+    // Get user profile if exists
+    const userProfile = await UserProfile.findOne({ where: { userId: user.id } });
+
     // Generate tokens
     const token = generateToken(user.id, user.role, user.email);
     const refreshToken = generateRefreshToken(user.id);
@@ -151,7 +194,11 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
       success: true,
       message: 'Login successful',
       data: {
-        user: user.toJSON(),
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile?.firstName || '',
+          lastName: userProfile?.lastName || '',
+        },
         token,
         refreshToken,
       },
@@ -226,9 +273,73 @@ export const getProfile = async (req: Request, res: Response, next: NextFunction
       });
     }
 
+    // Get user profile if exists
+    const userProfile = await UserProfile.findOne({ where: { userId } });
+
+    // Get teacher application status if user is a teacher
+    let teacherVerified = false;
+    let teacherApplicationStatus: string | null = null;
+    
+    if (user.role === 'teacher') {
+      const teacherApplication = await TeacherApplication.findOne({ 
+        where: { userId },
+        order: [['createdAt', 'DESC']]
+      });
+      
+      if (teacherApplication) {
+        teacherApplicationStatus = teacherApplication.status;
+        teacherVerified = teacherApplication.status === 'approved';
+      }
+    }
+
+    // Get counselor application status if user is a counselor
+    let counselorVerified = false;
+    let counselorApplicationStatus: string | null = null;
+    
+    if (user.role === 'counselor') {
+      const counselorApplication = await CounselorApplication.findOne({ 
+        where: { userId },
+        order: [['createdAt', 'DESC']]
+      });
+      
+      if (counselorApplication) {
+        counselorApplicationStatus = counselorApplication.status;
+        counselorVerified = counselorApplication.status === 'approved';
+      }
+    }
+
+    // Get PG owner application status if user is a pg_owner
+    let pgOwnerVerified = false;
+    let pgOwnerApplicationStatus: string | null = null;
+    
+    if (user.role === 'pg_owner') {
+      const pgOwnerApplication = await PGOwnerApplication.findOne({ 
+        where: { userId },
+        order: [['createdAt', 'DESC']]
+      });
+      
+      if (pgOwnerApplication) {
+        pgOwnerApplicationStatus = pgOwnerApplication.status;
+        pgOwnerVerified = pgOwnerApplication.status === 'approved';
+      }
+    }
+
     res.json({
       success: true,
-      data: user.toJSON(),
+      data: {
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile?.firstName || '',
+          lastName: userProfile?.lastName || '',
+          profile: userProfile?.toJSON() || null,
+          teacherVerified,
+          teacherApplicationStatus,
+          counselorVerified,
+          counselorApplicationStatus,
+          pgOwnerVerified,
+          pgOwnerApplicationStatus,
+        },
+      },
     });
   } catch (error) {
     logger.error('Get profile error:', error);
@@ -246,4 +357,495 @@ export const logout = async (req: Request, res: Response) => {
     success: true,
     message: 'Logged out successfully',
   });
+};
+
+/**
+ * Submit Teacher Application for Verification
+ */
+export const submitTeacherApplication = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = (req as any).user.userId;
+    
+    const {
+      firstName,
+      lastName,
+      phone,
+      city,
+      state,
+      qualifications,
+      institution,
+      experience,
+      subjects,
+      grades,
+      teachingMode,
+      availability,
+      hourlyRate,
+      bio
+    } = req.body;
+
+    // Find user
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found',
+      });
+    }
+
+    // Check if user is a teacher role
+    if (user.role !== UserRole.TEACHER && user.role !== 'teacher_pending') {
+      return res.status(403).json({
+        success: false,
+        message: 'Only teachers can submit applications',
+      });
+    }
+
+    // Check if application already exists
+    const existingApplication = await TeacherApplication.findOne({ where: { userId } });
+    if (existingApplication) {
+      // Update existing application
+      await existingApplication.update({
+        name: `${firstName} ${lastName}`,
+        phone: phone || user.phone,
+        specializations: subjects ? (Array.isArray(subjects) ? subjects : JSON.parse(subjects)) : [],
+        experience: parseInt(experience) || 0,
+        education: qualifications || '',
+        institution: institution || '',
+        city: city || '',
+        state: state || '',
+        bio: bio || '',
+        hourlyRate: parseFloat(hourlyRate) || 0,
+        availability: teachingMode ? (Array.isArray(teachingMode) ? teachingMode : JSON.parse(teachingMode)) : [],
+        status: 'pending',
+      });
+
+      return res.json({
+        success: true,
+        message: 'Teacher application updated successfully. Our team will review and verify your profile within 2-3 business days.',
+        data: {
+          applicationStatus: 'pending',
+          applicationId: existingApplication.id,
+        },
+      });
+    }
+
+    // Generate unique application number
+    const count = await TeacherApplication.count();
+    const applicationNumber = `APP-T-${String(count + 1).padStart(5, '0')}`;
+
+    // Parse array fields
+    const parsedSubjects = subjects ? (Array.isArray(subjects) ? subjects : JSON.parse(subjects)) : [];
+    const parsedGrades = grades ? (Array.isArray(grades) ? grades : JSON.parse(grades)) : [];
+    const parsedTeachingMode = teachingMode ? (Array.isArray(teachingMode) ? teachingMode : JSON.parse(teachingMode)) : [];
+
+    // Create teacher application record
+    const application = await TeacherApplication.create({
+      applicationNumber,
+      userId,
+      name: `${firstName} ${lastName}`,
+      email: user.email,
+      phone: phone || user.phone || '',
+      specializations: parsedSubjects,
+      experience: parseInt(experience) || 0,
+      education: qualifications || '',
+      institution: institution || '',
+      city: city || '',
+      state: state || '',
+      bio: bio || '',
+      hourlyRate: parseFloat(hourlyRate) || 0,
+      certifications: parsedGrades,
+      languages: ['English', 'Hindi'],
+      availability: parsedTeachingMode,
+      documents: {},
+      status: 'pending',
+    });
+
+    // Update or create user profile
+    let userProfile = await UserProfile.findOne({ where: { userId } });
+    
+    if (userProfile) {
+      await userProfile.update({
+        firstName: firstName || userProfile.firstName,
+        lastName: lastName || userProfile.lastName,
+        city: city || userProfile.city,
+        state: state || userProfile.state,
+      });
+    } else {
+      userProfile = await UserProfile.create({
+        userId,
+        firstName: firstName || '',
+        lastName: lastName || '',
+        city,
+        state,
+        country: 'India',
+      });
+    }
+
+    // Update user status to pending verification
+    await user.update({
+      status: UserStatus.PENDING_VERIFICATION,
+      phone: phone || user.phone,
+    });
+
+    // Log the application
+    logger.info(`Teacher application submitted: ${user.email}, Application ID: ${application.id}`);
+
+    res.json({
+      success: true,
+      message: 'Teacher application submitted successfully. Our team will review and verify your profile within 2-3 business days.',
+      data: {
+        applicationStatus: 'pending',
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile.firstName,
+          lastName: userProfile.lastName,
+          teacherApplicationStatus: 'pending',
+        },
+      },
+    });
+  } catch (error) {
+    logger.error('Teacher application error:', error);
+    next(error);
+  }
+};
+
+/**
+ * Submit Counselor Application for Verification
+ */
+export const submitCounselorApplication = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = (req as any).user.userId;
+    
+    const {
+      firstName,
+      lastName,
+      phone,
+      city,
+      state,
+      qualifications,
+      institution,
+      experience,
+      specializations,
+      counselingTypes,
+      sessionModes,
+      availability,
+      hourlyRate,
+      bio,
+      licenseNumber
+    } = req.body;
+
+    // Find user
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found',
+      });
+    }
+
+    // Check if user is a counselor role
+    if (user.role !== UserRole.COUNSELOR && user.role !== 'counselor_pending') {
+      return res.status(403).json({
+        success: false,
+        message: 'Only counselors can submit applications',
+      });
+    }
+
+    // Check if application already exists
+    const existingApplication = await CounselorApplication.findOne({ where: { userId } });
+    if (existingApplication) {
+      // Update existing application
+      await existingApplication.update({
+        name: `${firstName} ${lastName}`,
+        phone: phone || user.phone,
+        specializations: specializations ? (Array.isArray(specializations) ? specializations : JSON.parse(specializations)) : [],
+        counselingTypes: counselingTypes ? (Array.isArray(counselingTypes) ? counselingTypes : JSON.parse(counselingTypes)) : [],
+        experience: parseInt(experience) || 0,
+        education: qualifications || '',
+        institution: institution || '',
+        city: city || '',
+        state: state || '',
+        bio: bio || '',
+        hourlyRate: parseFloat(hourlyRate) || 0,
+        sessionModes: sessionModes ? (Array.isArray(sessionModes) ? sessionModes : JSON.parse(sessionModes)) : [],
+        licenseNumber: licenseNumber || '',
+        status: 'pending',
+      });
+
+      return res.json({
+        success: true,
+        message: 'Counselor application updated successfully. Our team will review and verify your profile within 2-3 business days.',
+        data: {
+          applicationStatus: 'pending',
+          applicationId: existingApplication.id,
+        },
+      });
+    }
+
+    // Generate unique application number
+    const count = await CounselorApplication.count();
+    const applicationNumber = `APP-C-${String(count + 1).padStart(5, '0')}`;
+
+    // Parse array fields
+    const parsedSpecializations = specializations ? (Array.isArray(specializations) ? specializations : JSON.parse(specializations)) : [];
+    const parsedCounselingTypes = counselingTypes ? (Array.isArray(counselingTypes) ? counselingTypes : JSON.parse(counselingTypes)) : [];
+    const parsedSessionModes = sessionModes ? (Array.isArray(sessionModes) ? sessionModes : JSON.parse(sessionModes)) : [];
+
+    // Create counselor application record
+    const application = await CounselorApplication.create({
+      applicationNumber,
+      userId,
+      name: `${firstName} ${lastName}`,
+      email: user.email,
+      phone: phone || user.phone || '',
+      specializations: parsedSpecializations,
+      counselingTypes: parsedCounselingTypes,
+      experience: parseInt(experience) || 0,
+      education: qualifications || '',
+      institution: institution || '',
+      city: city || '',
+      state: state || '',
+      bio: bio || '',
+      hourlyRate: parseFloat(hourlyRate) || 0,
+      certifications: [],
+      languages: ['English', 'Hindi'],
+      availability: parsedSessionModes,
+      sessionModes: parsedSessionModes,
+      documents: {},
+      licenseNumber: licenseNumber || '',
+      status: 'pending',
+    });
+
+    // Update or create user profile
+    let userProfile = await UserProfile.findOne({ where: { userId } });
+    
+    if (userProfile) {
+      await userProfile.update({
+        firstName: firstName || userProfile.firstName,
+        lastName: lastName || userProfile.lastName,
+        city: city || userProfile.city,
+        state: state || userProfile.state,
+      });
+    } else {
+      userProfile = await UserProfile.create({
+        userId,
+        firstName: firstName || '',
+        lastName: lastName || '',
+        city,
+        state,
+        country: 'India',
+      });
+    }
+
+    // Update user status to pending verification
+    await user.update({
+      status: UserStatus.PENDING_VERIFICATION,
+      phone: phone || user.phone,
+    });
+
+    // Log the application
+    logger.info(`Counselor application submitted: ${user.email}, Application ID: ${application.id}`);
+
+    res.json({
+      success: true,
+      message: 'Counselor application submitted successfully. Our team will review and verify your profile within 2-3 business days.',
+      data: {
+        applicationStatus: 'pending',
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile.firstName,
+          lastName: userProfile.lastName,
+          counselorApplicationStatus: 'pending',
+        },
+      },
+    });
+  } catch (error) {
+    logger.error('Counselor application error:', error);
+    next(error);
+  }
+};
+
+/**
+ * Submit PG Owner Application for Verification
+ */
+export const submitPGOwnerApplication = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = (req as any).user.userId;
+    
+    const {
+      firstName,
+      lastName,
+      phone,
+      pgName,
+      pgType,
+      propertyType,
+      address,
+      city,
+      state,
+      pincode,
+      landmark,
+      ownerAadhar,
+      ownerPan,
+      experience,
+      totalBeds,
+      amenities,
+      foodIncluded,
+      mealTypes,
+      roomTypes,
+      priceRangeMin,
+      priceRangeMax,
+      bio,
+      rules,
+      nearbyPlaces
+    } = req.body;
+
+    // Find user
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found',
+      });
+    }
+
+    // Check if user is a pg_owner role
+    if (user.role !== UserRole.PG_OWNER) {
+      return res.status(403).json({
+        success: false,
+        message: 'Only PG owners can submit applications',
+      });
+    }
+
+    // Check if application already exists
+    const existingApplication = await PGOwnerApplication.findOne({ where: { userId } });
+    if (existingApplication) {
+      // Update existing application
+      await existingApplication.update({
+        name: `${firstName} ${lastName}`,
+        phone: phone || user.phone,
+        pgName,
+        pgType,
+        propertyType,
+        address,
+        city,
+        state,
+        pincode,
+        landmark,
+        ownerAadhar,
+        ownerPan,
+        experience: parseInt(experience) || 0,
+        totalBeds: parseInt(totalBeds) || 0,
+        amenities: amenities ? (Array.isArray(amenities) ? amenities : JSON.parse(amenities)) : [],
+        foodIncluded: foodIncluded === true || foodIncluded === 'true',
+        mealTypes: mealTypes ? (Array.isArray(mealTypes) ? mealTypes : JSON.parse(mealTypes)) : [],
+        roomTypes: roomTypes ? (Array.isArray(roomTypes) ? roomTypes : JSON.parse(roomTypes)) : [],
+        priceRangeMin: parseFloat(priceRangeMin) || 0,
+        priceRangeMax: parseFloat(priceRangeMax) || 0,
+        bio: bio || '',
+        rules: rules ? (Array.isArray(rules) ? rules : JSON.parse(rules)) : [],
+        nearbyPlaces: nearbyPlaces ? (Array.isArray(nearbyPlaces) ? nearbyPlaces : JSON.parse(nearbyPlaces)) : [],
+        status: 'pending',
+      });
+
+      return res.json({
+        success: true,
+        message: 'PG Owner application updated successfully. Our team will review and verify your property within 2-3 business days.',
+        data: {
+          applicationStatus: 'pending',
+          applicationId: existingApplication.id,
+        },
+      });
+    }
+
+    // Parse array fields
+    const parsedAmenities = amenities ? (Array.isArray(amenities) ? amenities : JSON.parse(amenities)) : [];
+    const parsedMealTypes = mealTypes ? (Array.isArray(mealTypes) ? mealTypes : JSON.parse(mealTypes)) : [];
+    const parsedRoomTypes = roomTypes ? (Array.isArray(roomTypes) ? roomTypes : JSON.parse(roomTypes)) : [];
+    const parsedRules = rules ? (Array.isArray(rules) ? rules : JSON.parse(rules)) : [];
+    const parsedNearbyPlaces = nearbyPlaces ? (Array.isArray(nearbyPlaces) ? nearbyPlaces : JSON.parse(nearbyPlaces)) : [];
+
+    // Create PG owner application record
+    const application = await PGOwnerApplication.create({
+      userId,
+      name: `${firstName} ${lastName}`,
+      email: user.email,
+      phone: phone || user.phone || '',
+      pgName,
+      pgType,
+      propertyType,
+      address,
+      city,
+      state,
+      pincode,
+      landmark,
+      ownerAadhar,
+      ownerPan,
+      experience: parseInt(experience) || 0,
+      totalBeds: parseInt(totalBeds) || 0,
+      amenities: parsedAmenities,
+      foodIncluded: foodIncluded === true || foodIncluded === 'true',
+      mealTypes: parsedMealTypes,
+      roomTypes: parsedRoomTypes,
+      priceRangeMin: parseFloat(priceRangeMin) || 0,
+      priceRangeMax: parseFloat(priceRangeMax) || 0,
+      bio: bio || '',
+      rules: parsedRules,
+      nearbyPlaces: parsedNearbyPlaces,
+      documents: {},
+      status: 'pending',
+    });
+
+    // Update or create user profile
+    let userProfile = await UserProfile.findOne({ where: { userId } });
+    
+    if (userProfile) {
+      await userProfile.update({
+        firstName: firstName || userProfile.firstName,
+        lastName: lastName || userProfile.lastName,
+        city: city || userProfile.city,
+        state: state || userProfile.state,
+      });
+    } else {
+      userProfile = await UserProfile.create({
+        userId,
+        firstName: firstName || '',
+        lastName: lastName || '',
+        city,
+        state,
+        country: 'India',
+      });
+    }
+
+    // Update user status to pending verification
+    await user.update({
+      status: UserStatus.PENDING_VERIFICATION,
+      phone: phone || user.phone,
+    });
+
+    // Log the application
+    logger.info(`PG Owner application submitted: ${user.email}, Application ID: ${application.id}`);
+
+    res.json({
+      success: true,
+      message: 'PG Owner application submitted successfully. Our team will review and verify your property within 2-3 business days.',
+      data: {
+        applicationStatus: 'pending',
+        applicationId: application.id,
+        applicationNumber: application.applicationNumber,
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile.firstName,
+          lastName: userProfile.lastName,
+          pgOwnerApplicationStatus: 'pending',
+        },
+      },
+    });
+  } catch (error) {
+    logger.error('PG Owner application error:', error);
+    next(error);
+  }
 };

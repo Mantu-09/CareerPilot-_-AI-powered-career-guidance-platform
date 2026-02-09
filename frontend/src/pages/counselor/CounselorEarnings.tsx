@@ -37,86 +37,17 @@ const CounselorEarnings: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock data
-    setEarnings([
-      {
-        id: '1',
-        type: 'session',
-        description: 'Career Guidance Session - 60 mins',
-        clientName: 'Rahul Sharma',
-        grossAmount: 1500,
-        platformFee: 225,
-        netAmount: 1275,
-        status: 'completed',
-        createdAt: '2024-01-20T10:00:00',
-        paidAt: '2024-01-20T10:00:00'
-      },
-      {
-        id: '2',
-        type: 'session',
-        description: 'Initial Consultation - 60 mins',
-        clientName: 'Priya Patel',
-        grossAmount: 2000,
-        platformFee: 300,
-        netAmount: 1700,
-        status: 'completed',
-        createdAt: '2024-01-19T14:00:00',
-        paidAt: '2024-01-19T14:00:00'
-      },
-      {
-        id: '3',
-        type: 'assessment',
-        description: 'Career Assessment Review',
-        clientName: 'Amit Kumar',
-        grossAmount: 2500,
-        platformFee: 375,
-        netAmount: 2125,
-        status: 'processing',
-        createdAt: '2024-01-18T11:00:00'
-      },
-      {
-        id: '4',
-        type: 'session',
-        description: 'Follow-up Session - 45 mins',
-        clientName: 'Sneha Reddy',
-        grossAmount: 1000,
-        platformFee: 150,
-        netAmount: 850,
-        status: 'pending',
-        createdAt: '2024-01-17T16:00:00'
-      },
-      {
-        id: '5',
-        type: 'bonus',
-        description: 'Monthly Performance Bonus',
-        grossAmount: 5000,
-        platformFee: 0,
-        netAmount: 5000,
-        status: 'completed',
-        createdAt: '2024-01-15T00:00:00',
-        paidAt: '2024-01-15T00:00:00'
-      },
-      {
-        id: '6',
-        type: 'refund',
-        description: 'Session Cancellation Refund',
-        clientName: 'Vikram Singh',
-        grossAmount: -1500,
-        platformFee: 0,
-        netAmount: -1500,
-        status: 'completed',
-        createdAt: '2024-01-14T09:00:00'
-      }
-    ]);
+    // Empty state - data will come from API
+    setEarnings([]);
     setLoading(false);
   }, []);
 
   const stats = {
-    totalEarnings: 125000,
-    thisMonth: 28500,
-    pending: 3975,
-    sessions: 42,
-    growth: 12.5
+    totalEarnings: 0,
+    thisMonth: 0,
+    pending: 0,
+    sessions: 0,
+    growth: 0
   };
 
   const getStatusColor = (status: string) => {

@@ -7,14 +7,12 @@ import {
   Star,
   Filter,
   Brain,
-  Clock,
   IndianRupee,
   Heart as HeartIcon,
   Video,
   Users,
   X,
   Phone,
-  Mail,
   CheckCircle,
   Briefcase,
   Award,
@@ -75,6 +73,7 @@ const CounselorSearchPage: React.FC = () => {
     { value: 'both', label: 'Both' }
   ];
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchCounselors();
   }, [selectedCity, selectedSpecialization, selectedMode]);
@@ -83,112 +82,44 @@ const CounselorSearchPage: React.FC = () => {
     setLoading(true);
     try {
       const params = new URLSearchParams();
-      params.append('type', 'counselor');
-      if (selectedCity) params.append('city', selectedCity);
+      if (selectedCity) params.append('location', selectedCity);
       if (selectedSpecialization) params.append('specialization', selectedSpecialization);
-      if (selectedMode) params.append('session_mode', selectedMode);
+      if (selectedMode) params.append('sessionType', selectedMode);
 
-      const response = await axios.get(`http://localhost:3003/api/v1/teachers?${params.toString()}`);
-      setCounselors(response.data.data.teachers || []);
+      const response = await axios.get(`http://localhost:3006/api/v1/counselors/search?${params.toString()}`);
+      
+      // Map counselor-service response to expected format
+      const counselorData = response.data.data || [];
+      const mappedCounselors = counselorData.map((c: any) => ({
+        id: c.id,
+        name: `${c.firstName || ''} ${c.lastName || ''}`.trim() || 'Counselor',
+        email: c.email || '',
+        phone: c.phone || '',
+        city: c.location || '',
+        state: '',
+        specializations: JSON.stringify(c.specializations || []),
+        qualifications: c.qualifications || '',
+        experience_years: c.experience || 0,
+        rating: c.rating || 0,
+        total_reviews: c.totalReviews || 0,
+        bio: c.bio || '',
+        profile_image: c.avatar || '',
+        availability: JSON.stringify(c.availability || {}),
+        fee_range_min: c.hourlyRate || 0,
+        fee_range_max: c.hourlyRate || 0,
+        session_mode: Array.isArray(c.sessionTypes) ? (c.sessionTypes.includes('online') && c.sessionTypes.includes('offline') ? 'both' : c.sessionTypes[0]) : 'both',
+        verified: true,
+      }));
+      
+      setCounselors(mappedCounselors);
     } catch (error) {
       console.error('Error fetching counselors:', error);
-      // Set demo data if API fails
-      setCounselors(demoCounselors);
+      // Return empty array if API fails - no demo data
+      setCounselors([]);
     } finally {
       setLoading(false);
     }
   };
-
-  const demoCounselors: Counselor[] = [
-    {
-      id: '1',
-      name: 'Dr. Meera Krishnan',
-      email: 'meera@example.com',
-      phone: '+91 98765 11111',
-      city: 'Bangalore',
-      state: 'Karnataka',
-      specializations: JSON.stringify(['Career Counseling', 'Psychometric Assessment', 'Study Abroad']),
-      qualifications: 'PhD Psychology, Certified Career Counselor (NCDA)',
-      experience_years: 12,
-      rating: 4.9,
-      total_reviews: 312,
-      bio: 'Helping students discover their true potential and make informed career decisions. Specialized in scientific career assessment and global education planning.',
-      profile_image: 'https://randomuser.me/api/portraits/women/44.jpg',
-      availability: JSON.stringify({ days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], time: '10AM-6PM' }),
-      fee_range_min: 1500,
-      fee_range_max: 3000,
-      session_mode: 'both',
-      verified: true,
-      counseling_approach: 'Holistic, Student-centered',
-      certifications: JSON.stringify(['NCDA Certified', 'Global Career Counselor'])
-    },
-    {
-      id: '2',
-      name: 'Mr. Vikram Singh',
-      email: 'vikram@example.com',
-      phone: '+91 98765 22222',
-      city: 'Delhi',
-      state: 'Delhi',
-      specializations: JSON.stringify(['Competitive Exams', 'College Admissions', 'Interview Preparation']),
-      qualifications: 'MBA, IIM Ahmedabad | Career Coaching Certification',
-      experience_years: 8,
-      rating: 4.8,
-      total_reviews: 245,
-      bio: 'Former corporate professional turned career counselor. Expert in helping students crack competitive exams and secure admissions in top institutions.',
-      profile_image: 'https://randomuser.me/api/portraits/men/32.jpg',
-      availability: JSON.stringify({ days: ['Mon', 'Wed', 'Fri', 'Sat'], time: '4PM-9PM' }),
-      fee_range_min: 1200,
-      fee_range_max: 2500,
-      session_mode: 'online',
-      verified: true,
-      counseling_approach: 'Strategic, Goal-oriented',
-      certifications: JSON.stringify(['ICF Certified Coach', 'Career Development Practitioner'])
-    },
-    {
-      id: '3',
-      name: 'Ms. Ananya Rao',
-      email: 'ananya@example.com',
-      phone: '+91 98765 33333',
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      specializations: JSON.stringify(['Academic Guidance', 'Skill Development', 'Career Counseling']),
-      qualifications: 'MSc Applied Psychology, PG Diploma in Counseling',
-      experience_years: 6,
-      rating: 4.7,
-      total_reviews: 178,
-      bio: 'Passionate about empowering young minds to make confident career choices. Combines psychological insights with practical career planning.',
-      profile_image: 'https://randomuser.me/api/portraits/women/68.jpg',
-      availability: JSON.stringify({ days: ['Tue', 'Thu', 'Sat', 'Sun'], time: '11AM-7PM' }),
-      fee_range_min: 800,
-      fee_range_max: 1800,
-      session_mode: 'both',
-      verified: true,
-      counseling_approach: 'Empathetic, Exploratory',
-      certifications: JSON.stringify(['RCI Licensed Psychologist', 'Career Counseling Certificate'])
-    },
-    {
-      id: '4',
-      name: 'Dr. Sanjay Mehta',
-      email: 'sanjay@example.com',
-      phone: '+91 98765 44444',
-      city: 'Pune',
-      state: 'Maharashtra',
-      specializations: JSON.stringify(['Study Abroad', 'College Admissions', 'Competitive Exams']),
-      qualifications: 'PhD Education, Former Admission Director',
-      experience_years: 15,
-      rating: 4.9,
-      total_reviews: 423,
-      bio: 'With 15 years of experience in education sector, I help students navigate the complex world of admissions and find their perfect career path.',
-      profile_image: 'https://randomuser.me/api/portraits/men/52.jpg',
-      availability: JSON.stringify({ days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], time: '9AM-5PM' }),
-      fee_range_min: 2000,
-      fee_range_max: 4000,
-      session_mode: 'both',
-      verified: true,
-      counseling_approach: 'Research-based, Personalized',
-      certifications: JSON.stringify(['Fulbright Scholar', 'IECA Member'])
-    }
-  ];
 
   const parseJSON = (str: string) => {
     try {
@@ -211,7 +142,7 @@ const CounselorSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section - Teal Theme */}
       <section className="bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>

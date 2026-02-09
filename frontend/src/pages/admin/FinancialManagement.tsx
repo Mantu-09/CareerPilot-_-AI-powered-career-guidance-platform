@@ -3,22 +3,14 @@ import { motion } from 'framer-motion';
 import {
   DollarSign,
   TrendingUp,
-  TrendingDown,
-  CreditCard,
-  Calendar,
   Download,
-  Filter,
   Search,
   Eye,
-  CheckCircle,
-  XCircle,
-  Clock,
   RefreshCw,
   ArrowUpRight,
   ArrowDownRight,
   Wallet,
   Users,
-  FileText,
   IndianRupee
 } from 'lucide-react';
 
@@ -75,111 +67,16 @@ const FinancialManagement: React.FC = () => {
   const fetchData = async () => {
     setLoading(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      setTransactions([
-        {
-          id: '1',
-          transactionId: 'TXN-001234',
-          type: 'subscription',
-          amount: 1999,
-          currency: 'INR',
-          status: 'completed',
-          user: { id: 'u1', name: 'Rahul Kumar', email: 'rahul@example.com' },
-          description: 'Premium Plan - Monthly',
-          paymentMethod: 'UPI',
-          createdAt: '2024-12-01 10:30 AM'
-        },
-        {
-          id: '2',
-          transactionId: 'TXN-001235',
-          type: 'session_booking',
-          amount: 1500,
-          currency: 'INR',
-          status: 'completed',
-          user: { id: 'u2', name: 'Priya Singh', email: 'priya@example.com' },
-          description: 'Counseling Session - Dr. Sharma',
-          paymentMethod: 'Credit Card',
-          createdAt: '2024-12-01 09:15 AM'
-        },
-        {
-          id: '3',
-          transactionId: 'TXN-001236',
-          type: 'subscription',
-          amount: 4999,
-          currency: 'INR',
-          status: 'pending',
-          user: { id: 'u3', name: 'Amit Verma', email: 'amit@example.com' },
-          description: 'Premium Plan - Quarterly',
-          paymentMethod: 'Debit Card',
-          createdAt: '2024-12-01 08:45 AM'
-        },
-        {
-          id: '4',
-          transactionId: 'TXN-001237',
-          type: 'refund',
-          amount: 1999,
-          currency: 'INR',
-          status: 'completed',
-          user: { id: 'u4', name: 'Sneha Patel', email: 'sneha@example.com' },
-          description: 'Subscription Cancellation Refund',
-          paymentMethod: 'Original Method',
-          createdAt: '2024-11-30 05:00 PM'
-        },
-        {
-          id: '5',
-          transactionId: 'TXN-001238',
-          type: 'payout',
-          amount: 15000,
-          currency: 'INR',
-          status: 'completed',
-          user: { id: 'c1', name: 'Dr. Priya Sharma', email: 'priya.sharma@example.com' },
-          description: 'Counselor Payout - November',
-          paymentMethod: 'Bank Transfer',
-          createdAt: '2024-11-30 02:00 PM'
-        }
-      ]);
-
-      setSubscriptions([
-        {
-          id: '1',
-          name: 'Basic Plan',
-          price: 499,
-          duration: 'Monthly',
-          activeSubscribers: 234,
-          revenue: 116766,
-          status: 'active'
-        },
-        {
-          id: '2',
-          name: 'Premium Plan',
-          price: 1999,
-          duration: 'Monthly',
-          activeSubscribers: 156,
-          revenue: 311844,
-          status: 'active'
-        },
-        {
-          id: '3',
-          name: 'Premium Plus',
-          price: 4999,
-          duration: 'Quarterly',
-          activeSubscribers: 45,
-          revenue: 224955,
-          status: 'active'
-        },
-        {
-          id: '4',
-          name: 'Annual Premium',
-          price: 14999,
-          duration: 'Yearly',
-          activeSubscribers: 21,
-          revenue: 314979,
-          status: 'active'
-        }
-      ]);
+      // TODO: Replace with real API call
+      // const response = await fetch(`${API_BASE_URL}/api/admin/financial/transactions`);
+      // const data = await response.json();
+      // if (data.success) { setTransactions(data.transactions); setSubscriptions(data.subscriptions); }
+      setTransactions([]);
+      setSubscriptions([]);
     } catch (err) {
       console.error('Failed to fetch data:', err);
+      setTransactions([]);
+      setSubscriptions([]);
     } finally {
       setLoading(false);
     }

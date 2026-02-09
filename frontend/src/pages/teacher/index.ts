@@ -1,5 +1,6 @@
 // Teacher Portal Pages
 export { default as TeacherLayout } from './TeacherLayout';
+export { default as TeacherOnboarding } from './TeacherOnboarding';
 export { default as TeacherDashboard } from './TeacherDashboard';
 export { default as TeacherStudents } from './TeacherStudents';
 export { default as TeacherClasses } from './TeacherClasses';

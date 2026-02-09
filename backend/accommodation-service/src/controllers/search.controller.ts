@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
-import { Op } from 'sequelize';
-import { Property, PropertyOwner, PropertyImage, Amenity, Room } from '../models';
+import { Op, fn, col } from 'sequelize';
+import { Property, PropertyOwner, PropertyImage, Amenity, Room, PropertyReview } from '../models';
 
 /**
  * Advanced search with multiple filters and geo-location
@@ -239,10 +239,47 @@ export const searchProperties = async (req: Request, res: Response) => {
         });
     }
 
+    // Calculate ratings for all properties
+    const propertyIds = propertiesWithDistance.map(p => p.id);
+    const reviewStats = await PropertyReview.findAll({
+      where: { 
+        property_id: { [Op.in]: propertyIds },
+        is_approved: true
+      },
+      attributes: [
+        'property_id',
+        [fn('AVG', col('overall_rating')), 'avg_rating'],
+        [fn('COUNT', col('id')), 'review_count']
+      ],
+      group: ['property_id'],
+      raw: true
+    });
+
+    // Map ratings to properties
+    const ratingMap = new Map<string, { rating: number; review_count: number }>();
+    reviewStats.forEach((stat: any) => {
+      ratingMap.set(stat.property_id, {
+        rating: Number(stat.avg_rating) || 0,
+        review_count: Number(stat.review_count) || 0
+      });
+    });
+
+    // Add ratings to properties
+    let propertiesWithRatings = propertiesWithDistance.map(p => ({
+      ...p,
+      rating: ratingMap.get(p.id)?.rating || 0,
+      review_count: ratingMap.get(p.id)?.review_count || 0
+    }));
+
+    // Sort by rating if requested
+    if (sort_by === 'rating') {
+      propertiesWithRatings.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+    }
+
     res.json({
       success: true,
       data: {
-        properties: propertiesWithDistance,
+        properties: propertiesWithRatings,
         pagination: {
           total: count,
           page: Number(page),

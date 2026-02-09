@@ -9,6 +9,7 @@ interface TeacherAttributes {
   city: string;
   state: string;
   pincode?: string;
+  coaching_name?: string;
   subjects: string; // JSON array as string
   grades: string; // JSON array as string (e.g., ["6-8", "9-10", "11-12"])
   qualifications: string;
@@ -17,6 +18,7 @@ interface TeacherAttributes {
   total_reviews?: number;
   bio?: string;
   profile_image?: string;
+  cover_image?: string;
   availability: string; // JSON object as string
   fee_range_min?: number;
   fee_range_max?: number;
@@ -27,7 +29,7 @@ interface TeacherAttributes {
   updated_at?: Date;
 }
 
-interface TeacherCreationAttributes extends Optional<TeacherAttributes, 'id' | 'pincode' | 'rating' | 'total_reviews' | 'bio' | 'profile_image' | 'fee_range_min' | 'fee_range_max' | 'type'> {}
+interface TeacherCreationAttributes extends Optional<TeacherAttributes, 'id' | 'pincode' | 'coaching_name' | 'rating' | 'total_reviews' | 'bio' | 'profile_image' | 'cover_image' | 'fee_range_min' | 'fee_range_max' | 'type'> {}
 
 class Teacher extends Model<TeacherAttributes, TeacherCreationAttributes> implements TeacherAttributes {
   public id!: string;
@@ -37,6 +39,7 @@ class Teacher extends Model<TeacherAttributes, TeacherCreationAttributes> implem
   public city!: string;
   public state!: string;
   public pincode?: string;
+  public coaching_name?: string;
   public subjects!: string;
   public grades!: string;
   public qualifications!: string;
@@ -45,6 +48,7 @@ class Teacher extends Model<TeacherAttributes, TeacherCreationAttributes> implem
   public total_reviews?: number;
   public bio?: string;
   public profile_image?: string;
+  public cover_image?: string;
   public availability!: string;
   public fee_range_min?: number;
   public fee_range_max?: number;
@@ -91,6 +95,10 @@ Teacher.init(
       type: DataTypes.STRING,
       allowNull: true,
     },
+    coaching_name: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
     subjects: {
       type: DataTypes.TEXT,
       allowNull: false,
@@ -125,6 +133,10 @@ Teacher.init(
       allowNull: true,
     },
     profile_image: {
+      type: DataTypes.STRING,
+      allowNull: true,
+    },
+    cover_image: {
       type: DataTypes.STRING,
       allowNull: true,
     },

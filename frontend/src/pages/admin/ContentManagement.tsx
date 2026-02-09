@@ -8,21 +8,12 @@ import {
   Eye,
   GraduationCap,
   Briefcase,
-  FileText,
   HelpCircle,
   Megaphone,
-  ChevronRight,
   X,
   Save,
-  Image,
   MapPin,
-  Globe,
-  Phone,
-  Mail,
   Star,
-  Building,
-  BookOpen,
-  Users,
   Filter,
   Download,
   Upload
@@ -107,115 +98,33 @@ const ContentManagement: React.FC = () => {
     setLoading(true);
     try {
       const token = localStorage.getItem('authToken');
-      // For demo, using mock data
-      await new Promise(resolve => setTimeout(resolve, 500));
       
-      // Mock data
-      setColleges([
-        {
-          id: '1',
-          name: 'Indian Institute of Technology Delhi',
-          type: 'government',
-          category: 'engineering',
-          city: 'New Delhi',
-          state: 'Delhi',
-          ranking: 1,
-          rating: 4.8,
-          established: 1961,
-          website: 'https://iitd.ac.in',
-          phone: '+91-11-26591999',
-          email: 'info@iitd.ac.in',
-          description: 'Premier engineering institution in India',
-          courses: ['B.Tech', 'M.Tech', 'PhD'],
-          facilities: ['Library', 'Labs', 'Sports Complex', 'Hostels'],
-          accreditation: ['NAAC A++', 'NBA'],
-          status: 'active',
-          createdAt: '2024-01-15'
-        },
-        {
-          id: '2',
-          name: 'All India Institute of Medical Sciences',
-          type: 'government',
-          category: 'medical',
-          city: 'New Delhi',
-          state: 'Delhi',
-          ranking: 1,
-          rating: 4.9,
-          established: 1956,
-          website: 'https://aiims.edu',
-          courses: ['MBBS', 'MD', 'MS', 'PhD'],
-          facilities: ['Hospital', 'Research Labs', 'Library'],
-          accreditation: ['MCI', 'NAAC A++'],
-          status: 'active',
-          createdAt: '2024-01-10'
+      // Try to fetch from real APIs
+      try {
+        const collegesRes = await fetch('http://localhost:3004/api/v1/colleges', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (collegesRes.ok) {
+          const collegesData = await collegesRes.json();
+          setColleges(collegesData.data || []);
+        } else {
+          setColleges([]);
         }
-      ]);
+      } catch {
+        setColleges([]);
+      }
 
-      setCareers([
-        {
-          id: '1',
-          title: 'Software Engineer',
-          category: 'Technology',
-          description: 'Design, develop, and maintain software applications',
-          skills: ['Programming', 'Problem Solving', 'System Design'],
-          education: ['B.Tech CS/IT', 'BCA', 'MCA'],
-          salaryRange: { min: 600000, max: 3000000 },
-          growthRate: 22,
-          demandLevel: 'high',
-          relatedCareers: ['Data Scientist', 'DevOps Engineer'],
-          status: 'active',
-          createdAt: '2024-01-01'
-        },
-        {
-          id: '2',
-          title: 'Data Scientist',
-          category: 'Technology',
-          description: 'Analyze complex data to help companies make decisions',
-          skills: ['Machine Learning', 'Statistics', 'Python', 'SQL'],
-          education: ['B.Tech', 'M.Tech', 'MS Data Science'],
-          salaryRange: { min: 800000, max: 4000000 },
-          growthRate: 35,
-          demandLevel: 'high',
-          relatedCareers: ['ML Engineer', 'Business Analyst'],
-          status: 'active',
-          createdAt: '2024-01-02'
-        }
-      ]);
-
-      setFaqs([
-        {
-          id: '1',
-          question: 'How do I take the career assessment?',
-          answer: 'Navigate to the Assessment section from the main menu and follow the instructions to complete your personalized career assessment.',
-          category: 'Assessment',
-          order: 1,
-          status: 'active'
-        },
-        {
-          id: '2',
-          question: 'How can I book a counselor session?',
-          answer: 'Go to the Counselors page, browse available counselors, and click on Book Session to schedule an appointment.',
-          category: 'Counseling',
-          order: 2,
-          status: 'active'
-        }
-      ]);
-
-      setAnnouncements([
-        {
-          id: '1',
-          title: 'New Assessment Features Released',
-          content: 'We have updated our career assessment with new personality insights.',
-          type: 'info',
-          targetAudience: ['students', 'parents'],
-          startDate: '2024-12-01',
-          endDate: '2024-12-31',
-          status: 'active'
-        }
-      ]);
+      // No real API available yet - show empty
+      setCareers([]);
+      setFaqs([]);
+      setAnnouncements([]);
 
     } catch (err) {
       console.error('Failed to fetch content:', err);
+      setColleges([]);
+      setCareers([]);
+      setFaqs([]);
+      setAnnouncements([]);
     } finally {
       setLoading(false);
     }

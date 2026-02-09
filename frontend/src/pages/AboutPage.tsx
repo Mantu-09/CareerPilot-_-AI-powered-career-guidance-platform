@@ -17,32 +17,8 @@ import {
 } from 'lucide-react';
 
 const AboutPage: React.FC = () => {
-  const team = [
-    {
-      name: 'Dr. Anil Sharma',
-      role: 'Founder & CEO',
-      image: 'https://randomuser.me/api/portraits/men/75.jpg',
-      bio: 'Former IIT professor with 20+ years in education technology'
-    },
-    {
-      name: 'Ms. Priya Kapoor',
-      role: 'Head of Counseling',
-      image: 'https://randomuser.me/api/portraits/women/65.jpg',
-      bio: 'Certified career counselor with expertise in psychometric testing'
-    },
-    {
-      name: 'Mr. Rajesh Menon',
-      role: 'CTO',
-      image: 'https://randomuser.me/api/portraits/men/45.jpg',
-      bio: 'Tech leader with experience at top EdTech companies'
-    },
-    {
-      name: 'Dr. Sunita Rao',
-      role: 'Head of Research',
-      image: 'https://randomuser.me/api/portraits/women/55.jpg',
-      bio: 'PhD in Educational Psychology from Stanford University'
-    }
-  ];
+  // Team data should come from API or CMS
+  const team: { name: string; role: string; image: string; bio: string }[] = [];
 
   const values = [
     {
@@ -77,7 +53,7 @@ const AboutPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20">
+    <div className="min-h-screen bg-gray-50">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>

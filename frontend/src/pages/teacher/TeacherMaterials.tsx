@@ -23,88 +23,16 @@ import {
   FolderPlus
 } from 'lucide-react';
 
-// Mock data
-const mockFolders = [
-  { id: '1', name: 'Mathematics', itemCount: 24, color: 'bg-blue-500' },
-  { id: '2', name: 'Physics', itemCount: 18, color: 'bg-green-500' },
-  { id: '3', name: 'Chemistry', itemCount: 12, color: 'bg-purple-500' },
-  { id: '4', name: 'JEE Prep', itemCount: 45, color: 'bg-orange-500' },
-];
+// Empty initial data - will be populated from API
+const initialFolders: any[] = [];
 
-const mockMaterials = [
-  {
-    id: '1',
-    name: 'Calculus - Complete Notes',
-    type: 'pdf',
-    size: '2.4 MB',
-    folder: 'Mathematics',
-    uploadDate: '2025-12-25',
-    downloads: 45,
-    views: 128,
-    shared: true,
-  },
-  {
-    id: '2',
-    name: 'Integration Techniques Video',
-    type: 'video',
-    size: '156 MB',
-    folder: 'Mathematics',
-    uploadDate: '2025-12-24',
-    downloads: 32,
-    views: 89,
-    shared: true,
-  },
-  {
-    id: '3',
-    name: 'Physics Formulas Sheet',
-    type: 'pdf',
-    size: '856 KB',
-    folder: 'Physics',
-    uploadDate: '2025-12-23',
-    downloads: 67,
-    views: 201,
-    shared: true,
-  },
-  {
-    id: '4',
-    name: 'Thermodynamics Diagrams',
-    type: 'image',
-    size: '4.2 MB',
-    folder: 'Physics',
-    uploadDate: '2025-12-22',
-    downloads: 28,
-    views: 76,
-    shared: false,
-  },
-  {
-    id: '5',
-    name: 'Organic Chemistry Reactions',
-    type: 'pdf',
-    size: '3.1 MB',
-    folder: 'Chemistry',
-    uploadDate: '2025-12-20',
-    downloads: 53,
-    views: 142,
-    shared: true,
-  },
-  {
-    id: '6',
-    name: 'JEE Previous Year Papers',
-    type: 'pdf',
-    size: '12.8 MB',
-    folder: 'JEE Prep',
-    uploadDate: '2025-12-18',
-    downloads: 89,
-    views: 312,
-    shared: true,
-  },
-];
+const initialMaterials: any[] = [];
 
-const mockStats = {
-  totalMaterials: 156,
-  totalDownloads: 2340,
-  totalViews: 8760,
-  storageUsed: '2.4 GB',
+const initialStats = {
+  totalMaterials: 0,
+  totalDownloads: 0,
+  totalViews: 0,
+  storageUsed: '0 GB',
   storageTotal: '5 GB',
 };
 
@@ -114,6 +42,9 @@ const TeacherMaterials: React.FC = () => {
   const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [showCreateFolderModal, setShowCreateFolderModal] = useState(false);
+  const [folders, setFolders] = useState(initialFolders);
+  const [materials, setMaterials] = useState(initialMaterials);
+  const [stats, setStats] = useState(initialStats);
 
   const getFileIcon = (type: string) => {
     switch (type) {
@@ -125,13 +56,15 @@ const TeacherMaterials: React.FC = () => {
     }
   };
 
-  const filteredMaterials = mockMaterials.filter(material => {
+  const filteredMaterials = materials.filter(material => {
     const matchesSearch = material.name.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesFolder = !selectedFolder || material.folder === selectedFolder;
     return matchesSearch && matchesFolder;
   });
 
-  const storagePercentage = (parseFloat(mockStats.storageUsed) / parseFloat(mockStats.storageTotal)) * 100;
+  const storagePercentage = stats.storageTotal && parseFloat(stats.storageTotal) > 0 
+    ? (parseFloat(stats.storageUsed) / parseFloat(stats.storageTotal)) * 100 
+    : 0;
 
   return (
     <div className="space-y-6">
@@ -167,7 +100,7 @@ const TeacherMaterials: React.FC = () => {
               <FileText className="w-5 h-5 text-indigo-600" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-800">{mockStats.totalMaterials}</p>
+              <p className="text-2xl font-bold text-gray-800">{stats.totalMaterials}</p>
               <p className="text-sm text-gray-500">Total Materials</p>
             </div>
           </div>
@@ -178,7 +111,7 @@ const TeacherMaterials: React.FC = () => {
               <Download className="w-5 h-5 text-green-600" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-800">{mockStats.totalDownloads}</p>
+              <p className="text-2xl font-bold text-gray-800">{stats.totalDownloads}</p>
               <p className="text-sm text-gray-500">Downloads</p>
             </div>
           </div>
@@ -189,7 +122,7 @@ const TeacherMaterials: React.FC = () => {
               <Eye className="w-5 h-5 text-purple-600" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-800">{mockStats.totalViews}</p>
+              <p className="text-2xl font-bold text-gray-800">{stats.totalViews}</p>
               <p className="text-sm text-gray-500">Views</p>
             </div>
           </div>
@@ -198,7 +131,7 @@ const TeacherMaterials: React.FC = () => {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
               <p className="text-sm text-gray-500">Storage</p>
-              <p className="text-sm font-medium text-gray-800">{mockStats.storageUsed} / {mockStats.storageTotal}</p>
+              <p className="text-sm font-medium text-gray-800">{stats.storageUsed} / {stats.storageTotal}</p>
             </div>
             <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
               <div 
@@ -224,7 +157,7 @@ const TeacherMaterials: React.FC = () => {
           )}
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {mockFolders.map((folder) => (
+          {folders.map((folder) => (
             <button
               key={folder.id}
               onClick={() => setSelectedFolder(folder.name)}
@@ -404,7 +337,7 @@ const TeacherMaterials: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-2">Folder</label>
                 <select className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white">
                   <option value="">Select folder</option>
-                  {mockFolders.map((folder) => (
+                  {folders.map((folder) => (
                     <option key={folder.id} value={folder.name}>{folder.name}</option>
                   ))}
                 </select>

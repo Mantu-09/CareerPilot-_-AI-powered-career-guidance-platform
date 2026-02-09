@@ -19,97 +19,30 @@ import {
   BanknoteIcon as Bank
 } from 'lucide-react';
 
-// Mock data
-const mockEarningsData = {
-  totalEarnings: 145000,
-  monthlyEarnings: 32500,
-  pendingPayouts: 8500,
-  lastPayout: 24000,
-  lastPayoutDate: '2025-12-20',
-  growth: 12.5,
+// Empty initial data - will be populated from API
+const initialEarningsData = {
+  totalEarnings: 0,
+  monthlyEarnings: 0,
+  pendingPayouts: 0,
+  lastPayout: 0,
+  lastPayoutDate: '',
+  growth: 0,
 };
 
-const mockTransactions = [
-  {
-    id: 'TXN001',
-    type: 'credit',
-    description: 'Session with Rahul Kumar - Mathematics',
-    amount: 800,
-    date: '2025-12-26',
-    status: 'completed',
-  },
-  {
-    id: 'TXN002',
-    type: 'credit',
-    description: 'Session with Priya Sharma - Physics',
-    amount: 800,
-    date: '2025-12-25',
-    status: 'completed',
-  },
-  {
-    id: 'TXN003',
-    type: 'debit',
-    description: 'Platform fee - December Week 3',
-    amount: 1600,
-    date: '2025-12-24',
-    status: 'completed',
-  },
-  {
-    id: 'TXN004',
-    type: 'credit',
-    description: 'Group class - Advanced Mathematics',
-    amount: 3200,
-    date: '2025-12-23',
-    status: 'completed',
-  },
-  {
-    id: 'TXN005',
-    type: 'payout',
-    description: 'Payout to Bank Account',
-    amount: 24000,
-    date: '2025-12-20',
-    status: 'completed',
-  },
-  {
-    id: 'TXN006',
-    type: 'credit',
-    description: 'Session with Amit Patel - Chemistry',
-    amount: 1200,
-    date: '2025-12-19',
-    status: 'pending',
-  },
-];
+const initialTransactions: any[] = [];
 
-const mockMonthlyData = [
-  { month: 'Jul', earnings: 22000 },
-  { month: 'Aug', earnings: 28000 },
-  { month: 'Sep', earnings: 25000 },
-  { month: 'Oct', earnings: 31000 },
-  { month: 'Nov', earnings: 29000 },
-  { month: 'Dec', earnings: 32500 },
-];
+const initialMonthlyData: any[] = [];
 
-const mockPaymentMethods = [
-  {
-    id: '1',
-    type: 'bank',
-    name: 'HDFC Bank',
-    details: 'XXXX XXXX XXXX 4532',
-    primary: true,
-  },
-  {
-    id: '2',
-    type: 'upi',
-    name: 'UPI',
-    details: 'teacher@paytm',
-    primary: false,
-  },
-];
+const initialPaymentMethods: any[] = [];
 
 const TeacherEarnings: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('month');
   const [showPayoutModal, setShowPayoutModal] = useState(false);
   const [showAddPaymentModal, setShowAddPaymentModal] = useState(false);
+  const [earningsData, setEarningsData] = useState(initialEarningsData);
+  const [transactions, setTransactions] = useState(initialTransactions);
+  const [monthlyData, setMonthlyData] = useState(initialMonthlyData);
+  const [paymentMethods, setPaymentMethods] = useState(initialPaymentMethods);
 
   const getTransactionIcon = (type: string) => {
     switch (type) {
@@ -129,7 +62,7 @@ const TeacherEarnings: React.FC = () => {
     }
   };
 
-  const maxEarning = Math.max(...mockMonthlyData.map(d => d.earnings));
+  const maxEarning = Math.max(1, ...monthlyData.map(d => d.earnings));
 
   return (
     <div className="space-y-6">
@@ -163,7 +96,7 @@ const TeacherEarnings: React.FC = () => {
               <DollarSign className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-bold">₹{mockEarningsData.totalEarnings.toLocaleString()}</p>
+          <p className="text-3xl font-bold">₹{earningsData.totalEarnings.toLocaleString()}</p>
           <p className="text-indigo-100 text-sm mt-2">All time earnings</p>
         </div>
 
@@ -174,9 +107,9 @@ const TeacherEarnings: React.FC = () => {
               <TrendingUp className="w-5 h-5 text-green-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{mockEarningsData.monthlyEarnings.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800">₹{earningsData.monthlyEarnings.toLocaleString()}</p>
           <div className="flex items-center gap-1 text-sm mt-2">
-            <span className="text-green-600">+{mockEarningsData.growth}%</span>
+            <span className="text-green-600">+{earningsData.growth}%</span>
             <span className="text-gray-500">vs last month</span>
           </div>
         </div>
@@ -188,7 +121,7 @@ const TeacherEarnings: React.FC = () => {
               <Clock className="w-5 h-5 text-yellow-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{mockEarningsData.pendingPayouts.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800">₹{earningsData.pendingPayouts.toLocaleString()}</p>
           <p className="text-gray-500 text-sm mt-2">Available for withdrawal</p>
         </div>
 
@@ -199,9 +132,9 @@ const TeacherEarnings: React.FC = () => {
               <CreditCard className="w-5 h-5 text-indigo-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{mockEarningsData.lastPayout.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800">₹{earningsData.lastPayout.toLocaleString()}</p>
           <p className="text-gray-500 text-sm mt-2">
-            {new Date(mockEarningsData.lastPayoutDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+            {new Date(earningsData.lastPayoutDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </p>
         </div>
       </div>
@@ -228,7 +161,7 @@ const TeacherEarnings: React.FC = () => {
           
           {/* Simple Bar Chart */}
           <div className="h-64 flex items-end justify-between gap-2 px-4">
-            {mockMonthlyData.map((data, index) => (
+            {monthlyData.map((data, index) => (
               <div key={index} className="flex-1 flex flex-col items-center gap-2">
                 <div 
                   className="w-full bg-indigo-500 rounded-t-lg transition-all duration-300 hover:bg-indigo-600"
@@ -256,7 +189,7 @@ const TeacherEarnings: React.FC = () => {
           </div>
           
           <div className="space-y-3">
-            {mockPaymentMethods.map((method) => (
+            {paymentMethods.map((method) => (
               <div 
                 key={method.id} 
                 className={`p-4 rounded-xl border-2 ${
@@ -303,7 +236,7 @@ const TeacherEarnings: React.FC = () => {
           </button>
         </div>
         <div className="divide-y divide-gray-100">
-          {mockTransactions.map((transaction) => (
+          {transactions.map((transaction) => (
             <div key={transaction.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
               <div className="flex items-center gap-4">
                 <div className={`p-2 rounded-lg ${
@@ -350,7 +283,7 @@ const TeacherEarnings: React.FC = () => {
             <div className="p-6 border-b border-gray-100">
               <h2 className="text-xl font-semibold text-gray-800">Request Payout</h2>
               <p className="text-gray-500 text-sm mt-1">
-                Available balance: ₹{mockEarningsData.pendingPayouts.toLocaleString()}
+                Available balance: ₹{earningsData.pendingPayouts.toLocaleString()}
               </p>
             </div>
             <div className="p-6 space-y-4">
@@ -372,7 +305,7 @@ const TeacherEarnings: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
                 <div className="space-y-2">
-                  {mockPaymentMethods.map((method) => (
+                  {paymentMethods.map((method) => (
                     <label key={method.id} className="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50">
                       <input
                         type="radio"

@@ -20,96 +20,11 @@ import {
   ChevronRight
 } from 'lucide-react';
 
-// Mock classes data
-const mockClasses = [
-  {
-    id: '1',
-    title: 'Mathematics - JEE Advanced',
-    description: 'Complete JEE Advanced Mathematics preparation covering all topics including Calculus, Algebra, and Coordinate Geometry.',
-    subject: 'Mathematics',
-    grade: '11th-12th',
-    classType: 'group',
-    mode: 'online',
-    maxStudents: 10,
-    currentEnrollment: 8,
-    pricePerSession: 500,
-    pricePerMonth: 8000,
-    duration: 90,
-    schedule: { days: ['Monday', 'Wednesday', 'Friday'], time: '6:00 PM - 7:30 PM' },
-    status: 'active',
-    isPublished: true,
-    rating: 4.9,
-    totalReviews: 45,
-    totalSessions: 48,
-    sessionsCompleted: 32,
-  },
-  {
-    id: '2',
-    title: 'Physics - NEET Preparation',
-    description: 'Comprehensive NEET Physics course with focus on concepts, numericals, and previous year questions.',
-    subject: 'Physics',
-    grade: '12th',
-    classType: 'group',
-    mode: 'online',
-    maxStudents: 15,
-    currentEnrollment: 12,
-    pricePerSession: 450,
-    pricePerMonth: 7500,
-    duration: 90,
-    schedule: { days: ['Tuesday', 'Thursday', 'Saturday'], time: '5:00 PM - 6:30 PM' },
-    status: 'active',
-    isPublished: true,
-    rating: 4.8,
-    totalReviews: 38,
-    totalSessions: 36,
-    sessionsCompleted: 24,
-  },
-  {
-    id: '3',
-    title: 'Chemistry - Organic',
-    description: 'Master Organic Chemistry with detailed reaction mechanisms and problem-solving techniques.',
-    subject: 'Chemistry',
-    grade: '11th-12th',
-    classType: 'individual',
-    mode: 'hybrid',
-    maxStudents: 1,
-    currentEnrollment: 1,
-    pricePerSession: 800,
-    pricePerMonth: null,
-    duration: 60,
-    schedule: { days: ['Flexible'], time: 'As per student' },
-    status: 'active',
-    isPublished: true,
-    rating: 5.0,
-    totalReviews: 12,
-    totalSessions: 24,
-    sessionsCompleted: 18,
-  },
-  {
-    id: '4',
-    title: 'Board Exam Crash Course',
-    description: 'Intensive revision course for Class 10 Board Exams covering all subjects.',
-    subject: 'All Subjects',
-    grade: '10th',
-    classType: 'batch',
-    mode: 'offline',
-    maxStudents: 20,
-    currentEnrollment: 5,
-    pricePerSession: 300,
-    pricePerMonth: 5000,
-    duration: 120,
-    schedule: { days: ['Monday to Saturday'], time: '4:00 PM - 6:00 PM' },
-    status: 'draft',
-    isPublished: false,
-    rating: 0,
-    totalReviews: 0,
-    totalSessions: 30,
-    sessionsCompleted: 0,
-  },
-];
+// Empty initial data - will be populated from API
+const initialClasses: any[] = [];
 
 const TeacherClasses: React.FC = () => {
-  const [classes, setClasses] = useState(mockClasses);
+  const [classes, setClasses] = useState(initialClasses);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [showCreateModal, setShowCreateModal] = useState(false);
