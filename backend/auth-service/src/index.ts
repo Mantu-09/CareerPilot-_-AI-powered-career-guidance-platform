@@ -3,10 +3,15 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
+import path from 'path';
 import { logger, morganStream } from './utils/logger';
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
 import adminRoutes from './routes/admin.routes';
+import roommateRoutes from './routes/roommate.routes';
+import jobRoutes from './routes/job.routes';
+import collegeRoutes from './routes/college.routes';
+import coachingRoutes from './routes/coaching.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize } from './config/database';
 
@@ -26,9 +31,12 @@ app.use(cors({
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
 }));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(morgan('combined', { stream: morganStream }));
+
+// Serve uploaded files
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Health check
 app.get('/health', (req: Request, res: Response) => {
@@ -43,6 +51,10 @@ app.get('/health', (req: Request, res: Response) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/roommate', roommateRoutes);
+app.use('/api/v1/jobs', jobRoutes);
+app.use('/api/v1/colleges', collegeRoutes);
+app.use('/api/v1/coaching', coachingRoutes);
 
 // Error handling
 app.use(errorHandler);

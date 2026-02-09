@@ -56,64 +56,19 @@ const CounselorDashboard: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock data for demonstration
+    // Empty state - data will come from API
     setStats({
-      totalClients: 48,
-      activeClients: 32,
-      weekAppointments: 18,
-      pendingAppointments: 5,
-      totalEarnings: 125000,
-      unreadMessages: 7,
-      rating: 4.8,
-      totalReviews: 89
+      totalClients: 0,
+      activeClients: 0,
+      weekAppointments: 0,
+      pendingAppointments: 0,
+      totalEarnings: 0,
+      unreadMessages: 0,
+      rating: 0,
+      totalReviews: 0
     });
 
-    setTodayAppointments([
-      {
-        id: '1',
-        title: 'Career Guidance Session',
-        clientName: 'Rahul Sharma',
-        scheduledDate: new Date().toISOString(),
-        startTime: '09:00',
-        endTime: '10:00',
-        sessionType: 'video',
-        status: 'confirmed',
-        type: 'regular'
-      },
-      {
-        id: '2',
-        title: 'Initial Consultation',
-        clientName: 'Priya Patel',
-        scheduledDate: new Date().toISOString(),
-        startTime: '11:00',
-        endTime: '12:00',
-        sessionType: 'video',
-        status: 'scheduled',
-        type: 'initial_consultation'
-      },
-      {
-        id: '3',
-        title: 'Follow-up Session',
-        clientName: 'Amit Kumar',
-        scheduledDate: new Date().toISOString(),
-        startTime: '14:00',
-        endTime: '15:00',
-        sessionType: 'audio',
-        status: 'confirmed',
-        type: 'follow_up'
-      },
-      {
-        id: '4',
-        title: 'College Application Review',
-        clientName: 'Sneha Reddy',
-        scheduledDate: new Date().toISOString(),
-        startTime: '16:00',
-        endTime: '17:00',
-        sessionType: 'chat',
-        status: 'scheduled',
-        type: 'assessment'
-      }
-    ]);
+    setTodayAppointments([]);
 
     setLoading(false);
   }, []);

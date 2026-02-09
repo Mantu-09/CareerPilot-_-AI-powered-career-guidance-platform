@@ -5,8 +5,9 @@ import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
 import TeacherSearchPage from './pages/TeacherSearchPage';
+import TeacherDetailPage from './pages/TeacherDetailPage';
 import CounselorSearchPage from './pages/CounselorSearchPage';
-import CollegeSearchPage from './pages/CollegeSearchPage';
+import CollegesPage from './pages/CollegesPage';
 import StudyPlannerPage from './pages/StudyPlannerPage';
 import AssessmentPage from './pages/AssessmentPage';
 import AboutPage from './pages/AboutPage';
@@ -16,9 +17,21 @@ import RegisterPage from './pages/RegisterPage';
 import AIChatPage from './pages/AIChatPage';
 import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
+import PapersPage from './pages/PapersPage';
 
 // Accommodation Module
-import { AccommodationSearchPage, PropertyDetailPage, RentMatePage, RentMateProfilePage, RentMateSettingsPage } from './pages/accommodation';
+import { AccommodationSearchPage, PropertyDetailPage } from './pages/accommodation';
+
+// Roommate Matching (New Separate Feature)
+import RoommateOnboarding from './pages/RoommateOnboarding';
+import RoommateSearch from './pages/RoommateSearch';
+import RoommateMatches from './pages/RoommateMatches';
+
+// Jobs and Internships
+import JobsPage from './pages/JobsPage';
+
+// Coaching Institutes
+import CoachingPage from './pages/CoachingPage';
 
 // PG Owner Portal
 import { PGOwnerLayout } from './pages/pg-owner';
@@ -32,23 +45,36 @@ import { TeacherLayout } from './pages/teacher';
 // Counselor Portal Layout (includes its own internal routing)
 import { CounselorLayout } from './pages/counselor';
 
-// Layout component that conditionally shows footer
+// Layout component that conditionally shows sidebar and footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   const hideFooterRoutes = ['/ai-chat'];
-  const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || 
-                           location.pathname.startsWith('/admin') ||
-                           location.pathname.startsWith('/teacher') ||
-                           location.pathname.startsWith('/counselor') ||
-                           location.pathname.startsWith('/pg-owner');
-  const shouldHideNavbar = location.pathname.startsWith('/admin') ||
-                           location.pathname.startsWith('/teacher') ||
-                           location.pathname.startsWith('/counselor') ||
-                           location.pathname.startsWith('/pg-owner');
+  
+  // Check for portal routes (need exact patterns to avoid matching /teachers, /counselors)
+  const isPortalRoute = location.pathname.startsWith('/admin') ||
+                        location.pathname === '/teacher' ||
+                        location.pathname.startsWith('/teacher/') ||
+                        location.pathname === '/counselor' ||
+                        location.pathname.startsWith('/counselor/') ||
+                        location.pathname.startsWith('/pg-owner');
+  
+  const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute;
 
+  // For portal layouts (admin, teacher, etc.), render without navbar wrapper
+  if (isPortalRoute) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <main className="flex-1">
+          {children}
+        </main>
+      </div>
+    );
+  }
+
+  // For main app, use the horizontal navbar layout
   return (
     <div className="min-h-screen flex flex-col">
-      {!shouldHideNavbar && <Navbar />}
+      <Navbar />
       <main className="flex-1">
         {children}
       </main>
@@ -65,8 +91,10 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
+            <Route path="/teachers/:id" element={<TeacherDetailPage />} />
             <Route path="/counselors" element={<CounselorSearchPage />} />
-            <Route path="/colleges" element={<CollegeSearchPage />} />
+            <Route path="/colleges" element={<CollegesPage />} />
+            <Route path="/universities" element={<CollegesPage />} />
             <Route path="/study-planner" element={<StudyPlannerPage />} />
             <Route path="/assessment" element={<AssessmentPage />} />
             <Route path="/ai-chat" element={<AIChatPage />} />
@@ -77,6 +105,10 @@ function App() {
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />
             
+            {/* Previous Year Papers Routes */}
+            <Route path="/papers" element={<PapersPage />} />
+            <Route path="/papers/:slug" element={<PapersPage />} />
+            
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />
             <Route path="/accommodation/:id" element={<PropertyDetailPage />} />
@@ -84,12 +116,19 @@ function App() {
             <Route path="/pg/:id" element={<PropertyDetailPage />} />
             <Route path="/hostels" element={<AccommodationSearchPage />} />
             
-            {/* RentMate - Roommate Matching Routes */}
-            <Route path="/accommodation/rentmate" element={<RentMatePage />} />
-            <Route path="/accommodation/rentmate/profile" element={<RentMateProfilePage />} />
-            <Route path="/accommodation/rentmate/profile/create" element={<RentMateProfilePage />} />
-            <Route path="/accommodation/rentmate/profile/edit" element={<RentMateProfilePage />} />
-            <Route path="/accommodation/rentmate/settings" element={<RentMateSettingsPage />} />
+            {/* Find Roommate - Secure Matching System */}
+            <Route path="/roommate/onboarding" element={<RoommateOnboarding />} />
+            <Route path="/roommate/search" element={<RoommateSearch />} />
+            <Route path="/roommate/matches" element={<RoommateMatches />} />
+            
+            {/* Jobs and Internships */}
+            <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/internships" element={<JobsPage />} />
+            <Route path="/careers" element={<JobsPage />} />
+            
+            {/* Coaching Institutes */}
+            <Route path="/coaching" element={<CoachingPage />} />
+            <Route path="/coaching-institutes" element={<CoachingPage />} />
             
             {/* Admin Routes - AdminLayout handles its own internal routing */}
             <Route path="/admin/*" element={<AdminLayout />} />

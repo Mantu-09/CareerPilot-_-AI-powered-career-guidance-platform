@@ -407,7 +407,7 @@ router.get('/filters/options', async (req: Request, res: Response) => {
       }),
       College.findAll({
         attributes: ['state'],
-        where: { state: { [Op.ne]: null } },
+        where: { state: { [Op.not]: null } } as any,
         group: ['state'],
         raw: true,
       }),

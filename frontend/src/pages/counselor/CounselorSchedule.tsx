@@ -42,19 +42,9 @@ const CounselorSchedule: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock data
-    setSchedule([
-      { id: '1', dayOfWeek: 1, startTime: '09:00', endTime: '17:00', sessionTypes: ['video', 'audio', 'chat'], isAvailable: true, maxAppointments: 8 },
-      { id: '2', dayOfWeek: 2, startTime: '09:00', endTime: '17:00', sessionTypes: ['video', 'audio', 'chat'], isAvailable: true, maxAppointments: 8 },
-      { id: '3', dayOfWeek: 3, startTime: '10:00', endTime: '18:00', sessionTypes: ['video', 'audio'], isAvailable: true, maxAppointments: 7 },
-      { id: '4', dayOfWeek: 4, startTime: '09:00', endTime: '17:00', sessionTypes: ['video', 'audio', 'chat'], isAvailable: true, maxAppointments: 8 },
-      { id: '5', dayOfWeek: 5, startTime: '09:00', endTime: '15:00', sessionTypes: ['video'], isAvailable: true, maxAppointments: 5 },
-      { id: '6', dayOfWeek: 6, startTime: '10:00', endTime: '14:00', sessionTypes: ['video', 'audio'], isAvailable: true, maxAppointments: 4 },
-    ]);
-    setBlockedSlots([
-      { id: '1', date: '2024-01-25', startTime: '09:00', endTime: '12:00', reason: 'Personal appointment' },
-      { id: '2', date: '2024-01-30', startTime: '14:00', endTime: '17:00', reason: 'Training workshop' },
-    ]);
+    // Empty state - data will come from API
+    setSchedule([]);
+    setBlockedSlots([]);
     setLoading(false);
   }, []);
 

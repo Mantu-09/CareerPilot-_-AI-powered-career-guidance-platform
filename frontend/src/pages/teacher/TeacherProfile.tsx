@@ -21,57 +21,98 @@ import {
   Globe
 } from 'lucide-react';
 
-// Mock data
-const mockProfile = {
-  id: 'TCH001',
-  name: 'Dr. Ankit Sharma',
-  email: 'ankit.sharma@example.com',
-  phone: '+91 98765 43210',
+// Types
+interface Subject {
+  name: string;
+  level: string;
+  experience: string;
+}
+
+interface Education {
+  degree: string;
+  institution: string;
+  year: string;
+}
+
+interface Certification {
+  name: string;
+  issuer: string;
+  year: string;
+}
+
+interface Experience {
+  role: string;
+  organization: string;
+  duration: string;
+}
+
+interface Profile {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  avatar: string | null;
+  coverPhoto: string | null;
+  headline: string;
+  bio: string;
+  location: string;
+  languages: string[];
+  dateOfBirth: string;
+  gender: string;
+  website: string;
+  linkedin: string;
+  subjects: Subject[];
+  education: Education[];
+  certifications: Certification[];
+  experience: Experience[];
+  teachingModes: string[];
+  hourlyRate: number;
+  rating: number;
+  totalReviews: number;
+  totalStudents: number;
+  totalSessions: number;
+  availability: Record<string, string[]>;
+  verificationStatus: string;
+  joinedAt: string;
+}
+
+// Empty initial data - will be populated from API
+const initialProfile: Profile = {
+  id: '',
+  name: '',
+  email: '',
+  phone: '',
   avatar: null,
   coverPhoto: null,
-  headline: 'Mathematics & Physics Expert | IIT Delhi | 8+ Years Experience',
-  bio: 'Passionate educator with 8+ years of experience teaching Mathematics and Physics to students preparing for JEE, NEET, and board exams. My teaching philosophy focuses on building strong conceptual foundations and developing problem-solving skills.',
-  location: 'New Delhi, India',
-  languages: ['English', 'Hindi'],
-  dateOfBirth: '1990-05-15',
-  gender: 'Male',
-  website: 'www.ankitsharma.com',
-  linkedin: 'linkedin.com/in/ankitsharma',
-  subjects: [
-    { name: 'Mathematics', level: 'Expert', experience: '8 years' },
-    { name: 'Physics', level: 'Advanced', experience: '6 years' },
-    { name: 'Chemistry', level: 'Intermediate', experience: '3 years' },
-  ],
-  education: [
-    { degree: 'Ph.D. in Mathematics', institution: 'IIT Delhi', year: '2018' },
-    { degree: 'M.Sc. in Mathematics', institution: 'Delhi University', year: '2014' },
-    { degree: 'B.Sc. in Mathematics', institution: 'Delhi University', year: '2012' },
-  ],
-  certifications: [
-    { name: 'Advanced Teaching Certification', issuer: 'NCERT', year: '2020' },
-    { name: 'Online Teaching Specialist', issuer: 'Coursera', year: '2021' },
-  ],
-  experience: [
-    { role: 'Senior Mathematics Faculty', organization: 'ABC Coaching Institute', duration: '2018-Present' },
-    { role: 'Assistant Professor', organization: 'XYZ College', duration: '2015-2018' },
-  ],
-  teachingModes: ['online', 'offline'],
-  hourlyRate: 800,
-  rating: 4.8,
-  totalReviews: 156,
-  totalStudents: 45,
-  totalSessions: 128,
+  headline: '',
+  bio: '',
+  location: '',
+  languages: [],
+  dateOfBirth: '',
+  gender: '',
+  website: '',
+  linkedin: '',
+  subjects: [],
+  education: [],
+  certifications: [],
+  experience: [],
+  teachingModes: [],
+  hourlyRate: 0,
+  rating: 0,
+  totalReviews: 0,
+  totalStudents: 0,
+  totalSessions: 0,
   availability: {
-    Monday: ['09:00-12:00', '16:00-20:00'],
-    Tuesday: ['09:00-12:00', '16:00-20:00'],
-    Wednesday: ['09:00-12:00', '16:00-20:00'],
-    Thursday: ['09:00-12:00', '16:00-20:00'],
-    Friday: ['09:00-12:00', '16:00-20:00'],
-    Saturday: ['10:00-14:00'],
+    Monday: [],
+    Tuesday: [],
+    Wednesday: [],
+    Thursday: [],
+    Friday: [],
+    Saturday: [],
     Sunday: [],
   },
-  verificationStatus: 'verified',
-  joinedAt: '2023-06-15',
+  verificationStatus: 'pending',
+  joinedAt: '',
 };
 
 const TeacherProfile: React.FC = () => {
@@ -79,6 +120,7 @@ const TeacherProfile: React.FC = () => {
   const [activeTab, setActiveTab] = useState('about');
   const [showAddModal, setShowAddModal] = useState(false);
   const [addModalType, setAddModalType] = useState<'education' | 'certification' | 'experience' | 'subject' | null>(null);
+  const [profile, setProfile] = useState(initialProfile);
 
   const handleAddClick = (type: 'education' | 'certification' | 'experience' | 'subject') => {
     setAddModalType(type);
@@ -112,14 +154,14 @@ const TeacherProfile: React.FC = () => {
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-2xl font-bold text-gray-800">{mockProfile.name}</h1>
-                    {mockProfile.verificationStatus === 'verified' && (
+                    <h1 className="text-2xl font-bold text-gray-800">{profile.name}</h1>
+                    {profile.verificationStatus === 'verified' && (
                       <span className="p-1 bg-green-100 rounded-full">
                         <Check className="w-4 h-4 text-green-600" />
                       </span>
                     )}
                   </div>
-                  <p className="text-gray-500 mt-1">{mockProfile.headline}</p>
+                  <p className="text-gray-500 mt-1">{profile.headline}</p>
                 </div>
                 <button 
                   onClick={() => setIsEditing(!isEditing)}
@@ -136,20 +178,20 @@ const TeacherProfile: React.FC = () => {
           <div className="flex flex-wrap gap-4 mt-6 pt-6 border-t border-gray-100">
             <div className="flex items-center gap-2">
               <Star className="w-5 h-5 text-yellow-500 fill-current" />
-              <span className="font-semibold text-gray-800">{mockProfile.rating}</span>
-              <span className="text-gray-500">({mockProfile.totalReviews} reviews)</span>
+              <span className="font-semibold text-gray-800">{profile.rating}</span>
+              <span className="text-gray-500">({profile.totalReviews} reviews)</span>
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <User className="w-5 h-5 text-gray-400" />
-              <span>{mockProfile.totalStudents} students</span>
+              <span>{profile.totalStudents} students</span>
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <Calendar className="w-5 h-5 text-gray-400" />
-              <span>{mockProfile.totalSessions} sessions</span>
+              <span>{profile.totalSessions} sessions</span>
             </div>
             <div className="flex items-center gap-2 text-gray-600">
               <MapPin className="w-5 h-5 text-gray-400" />
-              <span>{mockProfile.location}</span>
+              <span>{profile.location}</span>
             </div>
           </div>
         </div>
@@ -180,7 +222,7 @@ const TeacherProfile: React.FC = () => {
               {/* Bio */}
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 mb-3">About Me</h3>
-                <p className="text-gray-600 leading-relaxed">{mockProfile.bio}</p>
+                <p className="text-gray-600 leading-relaxed">{profile.bio}</p>
               </div>
 
               {/* Contact Info */}
@@ -191,28 +233,28 @@ const TeacherProfile: React.FC = () => {
                     <Mail className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Email</p>
-                      <p className="font-medium text-gray-800">{mockProfile.email}</p>
+                      <p className="font-medium text-gray-800">{profile.email}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
                     <Phone className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Phone</p>
-                      <p className="font-medium text-gray-800">{mockProfile.phone}</p>
+                      <p className="font-medium text-gray-800">{profile.phone}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
                     <Globe className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Website</p>
-                      <p className="font-medium text-gray-800">{mockProfile.website}</p>
+                      <p className="font-medium text-gray-800">{profile.website}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
                     <Linkedin className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">LinkedIn</p>
-                      <p className="font-medium text-gray-800">{mockProfile.linkedin}</p>
+                      <p className="font-medium text-gray-800">{profile.linkedin}</p>
                     </div>
                   </div>
                 </div>
@@ -227,7 +269,7 @@ const TeacherProfile: React.FC = () => {
                       <Clock className="w-5 h-5" />
                       <span className="font-medium">Hourly Rate</span>
                     </div>
-                    <p className="text-2xl font-bold text-gray-800">₹{mockProfile.hourlyRate}/hr</p>
+                    <p className="text-2xl font-bold text-gray-800">₹{profile.hourlyRate}/hr</p>
                   </div>
                   <div className="p-4 bg-green-50 rounded-xl">
                     <div className="flex items-center gap-2 text-green-600 mb-2">
@@ -235,7 +277,7 @@ const TeacherProfile: React.FC = () => {
                       <span className="font-medium">Teaching Modes</span>
                     </div>
                     <div className="flex gap-2">
-                      {mockProfile.teachingModes.map((mode) => (
+                      {profile.teachingModes.map((mode) => (
                         <span key={mode} className="px-3 py-1 bg-white rounded-full text-sm capitalize text-gray-700">
                           {mode}
                         </span>
@@ -248,7 +290,7 @@ const TeacherProfile: React.FC = () => {
                       <span className="font-medium">Languages</span>
                     </div>
                     <div className="flex gap-2">
-                      {mockProfile.languages.map((lang) => (
+                      {profile.languages.map((lang) => (
                         <span key={lang} className="px-3 py-1 bg-white rounded-full text-sm text-gray-700">
                           {lang}
                         </span>
@@ -274,7 +316,7 @@ const TeacherProfile: React.FC = () => {
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {mockProfile.subjects.map((subject, index) => (
+                {profile.subjects.map((subject, index) => (
                   <div key={index} className="p-4 border border-gray-200 rounded-xl hover:border-indigo-200 hover:bg-indigo-50/30 transition-colors">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="p-2 bg-indigo-100 rounded-lg">
@@ -314,7 +356,7 @@ const TeacherProfile: React.FC = () => {
                   </button>
                 </div>
                 <div className="space-y-4">
-                  {mockProfile.education.map((edu, index) => (
+                  {profile.education.map((edu, index) => (
                     <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
                       <div className="p-3 bg-indigo-100 rounded-lg">
                         <GraduationCap className="w-6 h-6 text-indigo-600" />
@@ -345,7 +387,7 @@ const TeacherProfile: React.FC = () => {
                   </button>
                 </div>
                 <div className="space-y-4">
-                  {mockProfile.certifications.map((cert, index) => (
+                  {profile.certifications.map((cert, index) => (
                     <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
                       <div className="p-3 bg-yellow-100 rounded-lg">
                         <Award className="w-6 h-6 text-yellow-600" />
@@ -379,7 +421,7 @@ const TeacherProfile: React.FC = () => {
                 </button>
               </div>
               <div className="space-y-4">
-                {mockProfile.experience.map((exp, index) => (
+                {profile.experience.map((exp, index) => (
                   <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
                     <div className="p-3 bg-green-100 rounded-lg">
                       <BookOpen className="w-6 h-6 text-green-600" />

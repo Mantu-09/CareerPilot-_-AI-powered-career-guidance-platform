@@ -21,7 +21,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { connectDatabase, getDatabaseStatus } from './config/database';
-import { logger } from '../../shared/src/utils/logger';
+import { logger } from './utils/logger';
 import assessmentRoutes from './routes/assessment.routes';
 
 // Load environment variables
@@ -29,7 +29,7 @@ dotenv.config();
 
 // Create Express app
 const app: Application = express();
-const PORT = process.env.ASSESSMENT_SERVICE_PORT || 3002;
+const PORT = process.env.ASSESSMENT_SERVICE_PORT || 3003;
 
 /**
  * Middleware Configuration

@@ -15,6 +15,9 @@ interface UserAttributes {
   status: UserStatus;
   emailVerified: boolean;
   phoneVerified: boolean;
+  teacherVerified?: boolean;
+  counselorVerified?: boolean;
+  pgOwnerVerified?: boolean;
   lastLoginAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;
@@ -34,6 +37,9 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public status!: UserStatus;
   public emailVerified!: boolean;
   public phoneVerified!: boolean;
+  public teacherVerified?: boolean;
+  public counselorVerified?: boolean;
+  public pgOwnerVerified?: boolean;
   public lastLoginAt?: Date;
 
   public readonly createdAt!: Date;
@@ -111,6 +117,21 @@ User.init(
     phoneVerified: {
       type: DataTypes.BOOLEAN,
       allowNull: false,
+      defaultValue: false,
+    },
+    teacherVerified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: true,
+      defaultValue: false,
+    },
+    counselorVerified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: true,
+      defaultValue: false,
+    },
+    pgOwnerVerified: {
+      type: DataTypes.BOOLEAN,
+      allowNull: true,
       defaultValue: false,
     },
     lastLoginAt: {

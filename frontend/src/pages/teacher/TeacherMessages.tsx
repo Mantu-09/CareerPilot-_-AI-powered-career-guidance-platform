@@ -22,120 +22,16 @@ import {
   ChevronLeft
 } from 'lucide-react';
 
-// Mock data
-const mockConversations = [
-  {
-    id: '1',
-    studentName: 'Rahul Kumar',
-    studentAvatar: null,
-    lastMessage: 'Thank you for the session, sir! It was very helpful.',
-    lastMessageTime: '10:30 AM',
-    unreadCount: 2,
-    online: true,
-    pinned: true,
-    subject: 'Mathematics',
-  },
-  {
-    id: '2',
-    studentName: 'Priya Sharma',
-    studentAvatar: null,
-    lastMessage: 'Can we reschedule tomorrow\'s class?',
-    lastMessageTime: '9:15 AM',
-    unreadCount: 1,
-    online: true,
-    pinned: false,
-    subject: 'Physics',
-  },
-  {
-    id: '3',
-    studentName: 'Amit Patel',
-    studentAvatar: null,
-    lastMessage: 'I have completed the assignment.',
-    lastMessageTime: 'Yesterday',
-    unreadCount: 0,
-    online: false,
-    pinned: false,
-    subject: 'Chemistry',
-  },
-  {
-    id: '4',
-    studentName: 'Neha Gupta',
-    studentAvatar: null,
-    lastMessage: 'Looking forward to the demo class!',
-    lastMessageTime: 'Yesterday',
-    unreadCount: 0,
-    online: false,
-    pinned: false,
-    subject: 'Biology',
-  },
-  {
-    id: '5',
-    studentName: 'Vikram Singh',
-    studentAvatar: null,
-    lastMessage: 'When is the next test?',
-    lastMessageTime: 'Dec 24',
-    unreadCount: 0,
-    online: false,
-    pinned: false,
-    subject: 'Mathematics',
-  },
-];
+// Empty initial data - will be populated from API
+const initialConversations: any[] = [];
 
-const mockMessages = [
-  {
-    id: '1',
-    senderId: 'student',
-    text: 'Good morning sir! I had a doubt about yesterday\'s topic.',
-    timestamp: '9:00 AM',
-    status: 'read',
-  },
-  {
-    id: '2',
-    senderId: 'teacher',
-    text: 'Good morning Rahul! Sure, what\'s your doubt?',
-    timestamp: '9:05 AM',
-    status: 'read',
-  },
-  {
-    id: '3',
-    senderId: 'student',
-    text: 'In the integration problem, why do we use substitution method instead of by parts?',
-    timestamp: '9:07 AM',
-    status: 'read',
-  },
-  {
-    id: '4',
-    senderId: 'teacher',
-    text: 'Great question! We use substitution when we can identify a function and its derivative in the integrand. For example, in ∫2x·e^(x²)dx, we can see that 2x is the derivative of x². This makes substitution the simpler approach.',
-    timestamp: '9:15 AM',
-    status: 'read',
-  },
-  {
-    id: '5',
-    senderId: 'student',
-    text: 'Oh I see! So we look for patterns first?',
-    timestamp: '9:18 AM',
-    status: 'read',
-  },
-  {
-    id: '6',
-    senderId: 'teacher',
-    text: 'Exactly! Pattern recognition is key. Always scan the integral first to identify potential substitutions before trying more complex methods.',
-    timestamp: '9:20 AM',
-    status: 'read',
-  },
-  {
-    id: '7',
-    senderId: 'student',
-    text: 'Thank you for the session, sir! It was very helpful.',
-    timestamp: '10:30 AM',
-    status: 'delivered',
-  },
-];
+const initialMessages: any[] = [];
 
 const TeacherMessages: React.FC = () => {
+  const [conversations, setConversations] = useState<any[]>(initialConversations);
+  const [messages, setMessages] = useState<any[]>(initialMessages);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedConversation, setSelectedConversation] = useState<any>(mockConversations[0]);
+  const [selectedConversation, setSelectedConversation] = useState<any>(null);
   const [messageText, setMessageText] = useState('');
   const [showMobileChat, setShowMobileChat] = useState(false);
   const [showContextMenu, setShowContextMenu] = useState<string | null>(null);
@@ -156,7 +52,7 @@ const TeacherMessages: React.FC = () => {
     setShowMobileChat(true);
   };
 
-  const filteredConversations = mockConversations.filter(conv =>
+  const filteredConversations = conversations.filter(conv =>
     conv.studentName.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -298,7 +194,7 @@ const TeacherMessages: React.FC = () => {
 
               {/* Messages */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
-                {mockMessages.map((message) => (
+                {messages.length > 0 ? messages.map((message) => (
                   <div
                     key={message.id}
                     className={`flex ${message.senderId === 'teacher' ? 'justify-end' : 'justify-start'}`}
@@ -325,7 +221,11 @@ const TeacherMessages: React.FC = () => {
                       </div>
                     </div>
                   </div>
-                ))}
+                )) : (
+                  <div className="text-center py-8 text-gray-500">
+                    <p>No messages yet</p>
+                  </div>
+                )}
                 <div ref={messagesEndRef} />
               </div>
 

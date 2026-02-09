@@ -91,32 +91,21 @@ const AuditLogs: React.FC = () => {
         setLogs(data.data.logs);
         setTotalPages(data.data.pagination.totalPages);
       } else {
-        // Demo data if API fails
-        setLogs(generateDemoLogs());
-        setTotalPages(5);
+        // No data available
+        setLogs(generateEmptyLogs());
+        setTotalPages(0);
       }
     } catch (err) {
       console.error('Failed to fetch audit logs:', err);
-      setLogs(generateDemoLogs());
-      setTotalPages(5);
+      setLogs(generateEmptyLogs());
+      setTotalPages(0);
     } finally {
       setLoading(false);
     }
   };
 
-  const generateDemoLogs = (): AuditLogEntry[] => {
-    const actions = ['user_login', 'user_created', 'employee_created', 'settings_changed', 'content_updated', 'user_updated'];
-    return Array.from({ length: 20 }, (_, i) => ({
-      id: `log-${i + 1}`,
-      userId: `user-${Math.floor(Math.random() * 100)}`,
-      userEmail: `admin${Math.floor(Math.random() * 10)}@carrierpilot.com`,
-      action: actions[Math.floor(Math.random() * actions.length)],
-      resource: ['user', 'employee', 'settings', 'content'][Math.floor(Math.random() * 4)],
-      resourceId: `res-${Math.floor(Math.random() * 1000)}`,
-      description: `${actions[i % actions.length].replace(/_/g, ' ')} action performed`,
-      ipAddress: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`,
-      createdAt: new Date(Date.now() - Math.random() * 7 * 24 * 60 * 60 * 1000).toISOString()
-    }));
+  const generateEmptyLogs = (): AuditLogEntry[] => {
+    return [];
   };
 
   const handleFilter = () => {

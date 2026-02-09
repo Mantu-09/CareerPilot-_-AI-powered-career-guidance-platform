@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
-import { Routes, Route, Link, useLocation } from 'react-router-dom';
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import PGOwnerOnboarding from './PGOwnerOnboarding';
 
 // Icons
 const DashboardIcon = () => (
@@ -246,16 +247,23 @@ const OwnerProperties: React.FC = () => {
 
 // Inquiries Page
 const OwnerInquiries: React.FC = () => {
-  const inquiries = [
-    { id: 1, name: 'Rohit Kumar', phone: '9876543210', property: 'Green Valley PG', message: 'Looking for a single room with attached bathroom', date: '2 hours ago', status: 'new' },
-    { id: 2, name: 'Priya Singh', phone: '9876543211', property: 'Green Valley PG', message: 'Need a double sharing room for 2 months', date: '5 hours ago', status: 'replied' },
-    { id: 3, name: 'Amit Sharma', phone: '9876543212', property: 'Sunshine Hostel', message: 'Is food included in the rent?', date: '1 day ago', status: 'new' },
-  ];
+  const [inquiries, setInquiries] = useState<any[]>([]);
+  
+  useEffect(() => {
+    // TODO: Fetch inquiries from API
+    // fetchInquiries();
+    setInquiries([]);
+  }, []);
 
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Inquiries</h1>
 
+      {inquiries.length === 0 ? (
+        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+          <p className="text-gray-500">No inquiries yet. Your property inquiries will appear here.</p>
+        </div>
+      ) : (
       <div className="space-y-4">
         {inquiries.map((inquiry) => (
           <div key={inquiry.id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
@@ -288,17 +296,19 @@ const OwnerInquiries: React.FC = () => {
           </div>
         ))}
       </div>
+      )}
     </div>
   );
 };
 
 // Bookings Page
 const OwnerBookings: React.FC = () => {
-  const bookings = [
-    { id: 'BK001', tenant: 'Rahul Verma', property: 'Green Valley PG', room: 'Room 101', moveIn: '2024-02-01', rent: 10000, status: 'active' },
-    { id: 'BK002', tenant: 'Sneha Patel', property: 'Green Valley PG', room: 'Room 102', moveIn: '2024-01-15', rent: 12000, status: 'active' },
-    { id: 'BK003', tenant: 'Vikram Singh', property: 'Sunshine Hostel', room: 'Room 205', moveIn: '2024-01-01', rent: 8000, status: 'active' },
-  ];
+  const [bookings, setBookings] = useState<any[]>([]);
+  
+  useEffect(() => {
+    // TODO: Fetch bookings from API
+    setBookings([]);
+  }, []);
 
   return (
     <div className="p-6">
@@ -343,6 +353,8 @@ const OwnerBookings: React.FC = () => {
 
 // Settings Page
 const OwnerSettings: React.FC = () => {
+  const { user } = useAuth();
+  
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 mb-6">Settings</h1>
@@ -353,19 +365,19 @@ const OwnerSettings: React.FC = () => {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Owner Name</label>
-              <input type="text" defaultValue="Rajesh Kumar" placeholder="Enter your name" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
+              <input type="text" defaultValue={user?.firstName ? `${user.firstName} ${user.lastName || ''}` : ''} placeholder="Enter your name" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
-              <input type="tel" defaultValue="9876543210" placeholder="10-digit mobile number" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
+              <input type="tel" defaultValue={user?.phone || ''} placeholder="10-digit mobile number" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-              <input type="email" defaultValue="rajesh@example.com" placeholder="your@email.com" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
+              <input type="email" defaultValue={user?.email || ''} placeholder="your@email.com" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
-              <textarea rows={3} defaultValue="Running quality PGs in Delhi NCR for 10+ years." placeholder="Tell us about yourself" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
+              <textarea rows={3} defaultValue={''} placeholder="Tell us about yourself" className="w-full px-4 py-2 border border-gray-300 rounded-lg" />
             </div>
             <button className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700">
               Save Changes
@@ -391,7 +403,7 @@ const OwnerSettings: React.FC = () => {
 // Sidebar Navigation
 const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const location = useLocation();
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
 
   const navItems = [
     { name: 'Dashboard', path: '/pg-owner', icon: DashboardIcon },
@@ -459,11 +471,11 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold">
-              R
+              {user?.firstName?.charAt(0)?.toUpperCase() || 'U'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-medium text-gray-900 truncate">Rajesh Kumar</p>
-              <p className="text-sm text-gray-500 truncate">rajesh@example.com</p>
+              <p className="font-medium text-gray-900 truncate">{user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
+              <p className="text-sm text-gray-500 truncate">{user?.email || ''}</p>
             </div>
           </div>
           <button
@@ -481,6 +493,77 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
 // Main Layout
 const PGOwnerLayout: React.FC = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const { user } = useAuth();
+  const location = useLocation();
+
+  // Check if user is verified
+  const isVerified = user?.pgOwnerVerified === true;
+  const applicationStatus = user?.pgOwnerApplicationStatus;
+  const isOnboardingPage = location.pathname === '/pg-owner/onboarding';
+
+  // If not verified and not on onboarding page, show pending state or redirect to onboarding
+  if (!isVerified && !isOnboardingPage) {
+    // If application is pending, show pending message
+    if (applicationStatus === 'pending') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Application Under Review</h2>
+            <p className="text-gray-600 mb-6">
+              Your PG owner application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
+            </p>
+            <Link
+              to="/"
+              className="inline-block px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl font-medium hover:from-orange-600 hover:to-amber-700 transition-all"
+            >
+              Return to Home
+            </Link>
+          </div>
+        </div>
+      );
+    }
+
+    // If application was rejected
+    if (applicationStatus === 'rejected') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">Application Not Approved</h2>
+            <p className="text-gray-600 mb-6">
+              Unfortunately, your PG owner application was not approved. Please contact our support team for more information.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link
+                to="/"
+                className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-all"
+              >
+                Return to Home
+              </Link>
+              <Link
+                to="/pg-owner/onboarding"
+                className="px-6 py-3 bg-gradient-to-r from-orange-500 to-amber-600 text-white rounded-xl font-medium hover:from-orange-600 hover:to-amber-700 transition-all"
+              >
+                Apply Again
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // No application submitted yet, redirect to onboarding
+    return <Navigate to="/pg-owner/onboarding" replace />;
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
@@ -516,6 +599,7 @@ const PGOwnerLayout: React.FC = () => {
             <Route path="/bookings" element={<OwnerBookings />} />
             <Route path="/reviews" element={<OwnerBookings />} />
             <Route path="/settings" element={<OwnerSettings />} />
+            <Route path="/onboarding" element={<PGOwnerOnboarding />} />
           </Routes>
         </main>
       </div>

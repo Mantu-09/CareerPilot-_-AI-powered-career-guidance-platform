@@ -13,65 +13,26 @@ import {
   Copy
 } from 'lucide-react';
 
-// Mock data
-const mockEvents = [
-  {
-    id: '1',
-    title: 'Mathematics - Rahul',
-    studentName: 'Rahul Kumar',
-    subject: 'Mathematics',
-    date: '2025-12-27',
-    startTime: '10:00',
-    endTime: '11:00',
-    mode: 'online',
-    status: 'confirmed',
-    type: 'regular',
-  },
-  {
-    id: '2',
-    title: 'Physics - Priya',
-    studentName: 'Priya Sharma',
-    subject: 'Physics',
-    date: '2025-12-27',
-    startTime: '11:30',
-    endTime: '12:30',
-    mode: 'online',
-    status: 'confirmed',
-    type: 'regular',
-  },
-  {
-    id: '3',
-    title: 'Chemistry Demo - Neha',
-    studentName: 'Neha Gupta',
-    subject: 'Chemistry',
-    date: '2025-12-28',
-    startTime: '16:00',
-    endTime: '17:00',
-    mode: 'online',
-    status: 'pending',
-    type: 'demo',
-  },
-  {
-    id: '4',
-    title: 'Mathematics Group',
-    studentName: 'Group (8)',
-    subject: 'Mathematics',
-    date: '2025-12-29',
-    startTime: '18:00',
-    endTime: '19:30',
-    mode: 'online',
-    status: 'confirmed',
-    type: 'group',
-  },
-];
+// Types
+interface TimeSlot {
+  start: string;
+  end: string;
+}
 
-const mockAvailability = {
-  Monday: [{ start: '09:00', end: '12:00' }, { start: '16:00', end: '20:00' }],
-  Tuesday: [{ start: '09:00', end: '12:00' }, { start: '16:00', end: '20:00' }],
-  Wednesday: [{ start: '09:00', end: '12:00' }, { start: '16:00', end: '20:00' }],
-  Thursday: [{ start: '09:00', end: '12:00' }, { start: '16:00', end: '20:00' }],
-  Friday: [{ start: '09:00', end: '12:00' }, { start: '16:00', end: '20:00' }],
-  Saturday: [{ start: '10:00', end: '14:00' }],
+interface Availability {
+  [key: string]: TimeSlot[];
+}
+
+// Empty initial data - will be populated from API
+const initialEvents: any[] = [];
+
+const initialAvailability: Availability = {
+  Monday: [],
+  Tuesday: [],
+  Wednesday: [],
+  Thursday: [],
+  Friday: [],
+  Saturday: [],
   Sunday: [],
 };
 
@@ -80,7 +41,8 @@ const TeacherSchedule: React.FC = () => {
   const [viewMode, setViewMode] = useState<'week' | 'month'>('week');
   const [showAvailabilityModal, setShowAvailabilityModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
-  const [availability, setAvailability] = useState(mockAvailability);
+  const [events, setEvents] = useState<any[]>(initialEvents);
+  const [availability, setAvailability] = useState<Availability>(initialAvailability);
 
   const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const timeSlots = Array.from({ length: 14 }, (_, i) => `${(i + 8).toString().padStart(2, '0')}:00`);
@@ -110,7 +72,7 @@ const TeacherSchedule: React.FC = () => {
 
   const getEventsForDate = (date: Date) => {
     const dateStr = formatDate(date);
-    return mockEvents.filter(event => event.date === dateStr);
+    return events.filter(event => event.date === dateStr);
   };
 
   const getEventColor = (type: string, status: string) => {
@@ -291,7 +253,7 @@ const TeacherSchedule: React.FC = () => {
       <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
         <h3 className="text-lg font-semibold text-gray-800 mb-4">Upcoming Sessions</h3>
         <div className="space-y-3">
-          {mockEvents.slice(0, 4).map((event) => (
+          {events.length > 0 ? events.slice(0, 4).map((event) => (
             <div key={event.id} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
               <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
@@ -316,7 +278,11 @@ const TeacherSchedule: React.FC = () => {
                 {event.status}
               </span>
             </div>
-          ))}
+          )) : (
+            <div className="text-center py-8 text-gray-500">
+              <p>No upcoming sessions</p>
+            </div>
+          )}
         </div>
       </div>
 

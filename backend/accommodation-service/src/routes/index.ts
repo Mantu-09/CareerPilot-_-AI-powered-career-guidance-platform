@@ -5,6 +5,7 @@ import ownerRoutes from './owner.routes';
 import bookingRoutes from './booking.routes';
 import interactionRoutes from './interaction.routes';
 import roommateRoutes from './roommate.routes';
+import adminRoutes from './admin.routes';
 import { Amenity } from '../models';
 
 const router = Router();
@@ -16,6 +17,7 @@ router.use('/owners', ownerRoutes);
 router.use('/bookings', bookingRoutes);
 router.use('/', interactionRoutes); // Inquiries, wishlist, reviews
 router.use('/roommates', roommateRoutes); // RentMate - Roommate Matching
+router.use('/admin', adminRoutes); // Admin routes for managing properties and owners
 
 // Amenities route
 router.get('/amenities', async (req, res) => {

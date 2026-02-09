@@ -7,7 +7,9 @@ export enum UserRole {
   COUNSELOR = 'counselor',
   ADMIN = 'admin',
   SCHOOL_ADMIN = 'school_admin',
-  MENTOR = 'mentor'
+  MENTOR = 'mentor',
+  PG_OWNER = 'pg_owner',
+  TEACHER = 'teacher'
 }
 
 /**

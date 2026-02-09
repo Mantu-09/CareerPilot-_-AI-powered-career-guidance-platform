@@ -1,0 +1,1077 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Search, Filter, MapPin, Star, Heart, ChevronDown, ChevronUp,
+  Building2, BookOpen, Users, Award, Phone, Mail, Globe, Clock,
+  CheckCircle, Video, Wifi, Home, X, ChevronLeft, ChevronRight,
+  TrendingUp, Target, GraduationCap, Shield, Bookmark, ExternalLink
+} from 'lucide-react';
+
+const API_BASE = 'http://localhost:3001/api/v1/coaching';
+
+// Types
+interface Coaching {
+  id: string;
+  name: string;
+  slug: string;
+  shortName?: string;
+  tagline?: string;
+  type: string;
+  category: string;
+  city: string;
+  state: string;
+  address?: string;
+  phone?: string;
+  email?: string;
+  website?: string;
+  logo?: string;
+  coverImage?: string;
+  description?: string;
+  shortDescription?: string;
+  establishedYear?: number;
+  primaryExam?: string;
+  examsCovered?: string[];
+  courseMode: string;
+  hasOnlineClasses: boolean;
+  hasOfflineClasses: boolean;
+  hasHybridMode: boolean;
+  totalFaculty?: number;
+  totalCenters?: number;
+  hasLibrary: boolean;
+  hasStudyRoom: boolean;
+  hasHostel: boolean;
+  hasAC: boolean;
+  hasWifi: boolean;
+  feeRange?: string;
+  averageFees?: number;
+  scholarshipAvailable: boolean;
+  totalSelections?: number;
+  successRate?: number;
+  overallRating: number;
+  totalReviews: number;
+  nationalRank?: number;
+  hasStudyMaterial: boolean;
+  hasTestSeries: boolean;
+  hasVideoLectures: boolean;
+  hasLiveClasses: boolean;
+  hasMobileApp: boolean;
+  isFeatured: boolean;
+  isVerified: boolean;
+  isPremium: boolean;
+  courses?: CoachingCourse[];
+  reviews?: CoachingReview[];
+}
+
+interface CoachingCourse {
+  id: string;
+  coachingId: string;
+  name: string;
+  examType: string;
+  duration: string;
+  durationMonths: number;
+  mode: string;
+  batchType: string;
+  fees: number;
+  discountedFees?: number;
+  enrollmentOpen: boolean;
+  seatsAvailable?: number;
+  isPopular: boolean;
+}
+
+interface CoachingReview {
+  id: string;
+  overallRating: number;
+  title?: string;
+  review: string;
+  userName?: string;
+  courseEnrolled?: string;
+  yearEnrolled?: number;
+  createdAt: string;
+}
+
+interface FilterOptions {
+  cities: string[];
+  states: string[];
+  examTypes: string[];
+  types: { value: string; label: string }[];
+  categories: { value: string; label: string }[];
+  courseModes: { value: string; label: string }[];
+}
+
+// Helper Components
+const Badge: React.FC<{ children: React.ReactNode; variant?: 'default' | 'success' | 'warning' | 'info' | 'premium' }> = 
+  ({ children, variant = 'default' }) => {
+  const colors = {
+    default: 'bg-gray-100 text-gray-700',
+    success: 'bg-green-100 text-green-700',
+    warning: 'bg-yellow-100 text-yellow-700',
+    info: 'bg-blue-100 text-blue-700',
+    premium: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
+  };
+  return (
+    <span className={`px-2 py-1 text-xs font-medium rounded-full ${colors[variant]}`}>
+      {children}
+    </span>
+  );
+};
+
+const RatingStars: React.FC<{ rating: number; size?: 'sm' | 'md' }> = ({ rating, size = 'md' }) => {
+  const iconSize = size === 'sm' ? 'w-3 h-3' : 'w-4 h-4';
+  return (
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map((star) => (
+        <Star
+          key={star}
+          className={`${iconSize} ${star <= rating ? 'text-yellow-500 fill-yellow-500' : 'text-gray-300'}`}
+        />
+      ))}
+    </div>
+  );
+};
+
+// Main Component
+const CoachingPage: React.FC = () => {
+  const [institutes, setInstitutes] = useState<Coaching[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [total, setTotal] = useState(0);
+
+  // Filters
+  const [search, setSearch] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedType, setSelectedType] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
+  const [selectedState, setSelectedState] = useState('');
+  const [selectedCourseMode, setSelectedCourseMode] = useState('');
+  const [hasOnline, setHasOnline] = useState(false);
+  const [hasHostel, setHasHostel] = useState(false);
+  const [hasScholarship, setHasScholarship] = useState(false);
+  const [minRating, setMinRating] = useState('');
+  const [sortBy, setSortBy] = useState('overallRating');
+  const [sortOrder, setSortOrder] = useState('DESC');
+
+  // Filter Options
+  const [filterOptions, setFilterOptions] = useState<FilterOptions | null>(null);
+
+  // Selected Institute for Detail View
+  const [selectedInstitute, setSelectedInstitute] = useState<Coaching | null>(null);
+  const [showDetailModal, setShowDetailModal] = useState(false);
+
+  // Saved/Wishlist
+  const [savedInstitutes, setSavedInstitutes] = useState<Set<string>>(new Set());
+
+  // Featured Institutes
+  const [featuredInstitutes, setFeaturedInstitutes] = useState<Coaching[]>([]);
+
+  const getToken = () => localStorage.getItem('authToken');
+
+  // Fetch Filter Options
+  useEffect(() => {
+    const fetchFilters = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/filters`);
+        const data = await response.json();
+        if (data.success) {
+          setFilterOptions(data.data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch filter options');
+      }
+    };
+    fetchFilters();
+  }, []);
+
+  // Fetch Featured Institutes
+  useEffect(() => {
+    const fetchFeatured = async () => {
+      try {
+        const response = await fetch(`${API_BASE}/featured?limit=4`);
+        const data = await response.json();
+        if (data.success) {
+          setFeaturedInstitutes(data.data);
+        }
+      } catch (err) {
+        console.error('Failed to fetch featured institutes');
+      }
+    };
+    fetchFeatured();
+  }, []);
+
+  // Fetch Saved Institutes
+  useEffect(() => {
+    const fetchSaved = async () => {
+      const token = getToken();
+      if (!token) return;
+
+      try {
+        const response = await fetch(`${API_BASE}/saved`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await response.json();
+        if (data.success) {
+          const savedIds = new Set(data.data.map((item: any) => item.coachingId));
+          setSavedInstitutes(savedIds as Set<string>);
+        }
+      } catch (err) {
+        console.error('Failed to fetch saved institutes');
+      }
+    };
+    fetchSaved();
+  }, []);
+
+  // Fetch Institutes
+  const fetchInstitutes = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams({
+        page: page.toString(),
+        limit: '12',
+        sortBy,
+        sortOrder,
+        ...(search && { search }),
+        ...(selectedType && { type: selectedType }),
+        ...(selectedCategory && { category: selectedCategory }),
+        ...(selectedCity && { city: selectedCity }),
+        ...(selectedState && { state: selectedState }),
+        ...(selectedCourseMode && { courseMode: selectedCourseMode }),
+        ...(hasOnline && { hasOnlineClasses: 'true' }),
+        ...(hasHostel && { hasHostel: 'true' }),
+        ...(hasScholarship && { hasScholarship: 'true' }),
+        ...(minRating && { minRating }),
+      });
+
+      const response = await fetch(`${API_BASE}/public?${params}`);
+      const data = await response.json();
+
+      if (data.success) {
+        setInstitutes(data.data.institutes);
+        setTotalPages(data.data.pagination.totalPages);
+        setTotal(data.data.pagination.total);
+      }
+    } catch (err) {
+      console.error('Failed to fetch institutes');
+    } finally {
+      setLoading(false);
+    }
+  }, [page, search, selectedType, selectedCategory, selectedCity, selectedState, 
+      selectedCourseMode, hasOnline, hasHostel, hasScholarship, minRating, sortBy, sortOrder]);
+
+  useEffect(() => {
+    fetchInstitutes();
+  }, [fetchInstitutes]);
+
+  // Fetch Institute Details
+  const fetchInstituteDetails = async (slug: string) => {
+    try {
+      const response = await fetch(`${API_BASE}/public/${slug}`);
+      const data = await response.json();
+      if (data.success) {
+        setSelectedInstitute(data.data);
+        setShowDetailModal(true);
+      }
+    } catch (err) {
+      console.error('Failed to fetch institute details');
+    }
+  };
+
+  // Toggle Save
+  const handleToggleSave = async (coachingId: string) => {
+    const token = getToken();
+    if (!token) {
+      alert('Please login to save coaching institutes');
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_BASE}/${coachingId}/save`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      const data = await response.json();
+
+      if (data.success) {
+        setSavedInstitutes(prev => {
+          const newSet = new Set(prev);
+          if (data.saved) {
+            newSet.add(coachingId);
+          } else {
+            newSet.delete(coachingId);
+          }
+          return newSet;
+        });
+      }
+    } catch (err) {
+      console.error('Failed to toggle save');
+    }
+  };
+
+  // Clear Filters
+  const clearFilters = () => {
+    setSearch('');
+    setSelectedType('');
+    setSelectedCategory('');
+    setSelectedCity('');
+    setSelectedState('');
+    setSelectedCourseMode('');
+    setHasOnline(false);
+    setHasHostel(false);
+    setHasScholarship(false);
+    setMinRating('');
+    setPage(1);
+  };
+
+  // Active Filters Count
+  const activeFiltersCount = [
+    selectedType, selectedCategory, selectedCity, selectedState,
+    selectedCourseMode, hasOnline, hasHostel, hasScholarship, minRating
+  ].filter(Boolean).length;
+
+  // Institute Card
+  const InstituteCard: React.FC<{ institute: Coaching }> = ({ institute }) => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
+      className="bg-white rounded-2xl shadow-sm border hover:shadow-lg transition-all duration-300 overflow-hidden group"
+    >
+      {/* Cover Image */}
+      <div className="relative h-40 bg-gradient-to-br from-purple-500 to-indigo-600">
+        {institute.coverImage ? (
+          <img src={institute.coverImage} alt={institute.name} className="w-full h-full object-cover" />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Building2 className="w-16 h-16 text-white/30" />
+          </div>
+        )}
+        
+        {/* Badges */}
+        <div className="absolute top-3 left-3 flex gap-2">
+          {institute.isPremium && <Badge variant="premium">Premium</Badge>}
+          {institute.isFeatured && <Badge variant="warning">Featured</Badge>}
+          {institute.isVerified && (
+            <span className="p-1 bg-blue-500 rounded-full">
+              <Shield className="w-3 h-3 text-white" />
+            </span>
+          )}
+        </div>
+
+        {/* Save Button */}
+        <button
+          onClick={(e) => { e.stopPropagation(); handleToggleSave(institute.id); }}
+          className={`absolute top-3 right-3 p-2 rounded-full transition-colors ${
+            savedInstitutes.has(institute.id)
+              ? 'bg-red-500 text-white'
+              : 'bg-white/90 text-gray-600 hover:bg-white'
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${savedInstitutes.has(institute.id) ? 'fill-current' : ''}`} />
+        </button>
+
+        {/* Logo */}
+        {institute.logo && (
+          <div className="absolute -bottom-6 left-4 w-14 h-14 bg-white rounded-xl shadow-lg border-2 border-white overflow-hidden">
+            <img src={institute.logo} alt="" className="w-full h-full object-cover" />
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="p-5 pt-8">
+        <div className="flex items-start justify-between gap-2 mb-2">
+          <h3 className="font-bold text-gray-900 line-clamp-1 group-hover:text-purple-600 transition-colors">
+            {institute.shortName || institute.name}
+          </h3>
+          {institute.nationalRank && (
+            <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
+              #{institute.nationalRank}
+            </span>
+          )}
+        </div>
+
+        {institute.tagline && (
+          <p className="text-sm text-gray-500 mb-3 line-clamp-1">{institute.tagline}</p>
+        )}
+
+        <div className="flex items-center gap-2 text-sm text-gray-600 mb-3">
+          <MapPin className="w-4 h-4 text-gray-400" />
+          <span>{institute.city}, {institute.state}</span>
+        </div>
+
+        {/* Exams Covered */}
+        {institute.examsCovered && institute.examsCovered.length > 0 && (
+          <div className="flex flex-wrap gap-1 mb-3">
+            {institute.examsCovered.slice(0, 3).map((exam) => (
+              <span key={exam} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded">
+                {exam}
+              </span>
+            ))}
+            {institute.examsCovered.length > 3 && (
+              <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded">
+                +{institute.examsCovered.length - 3}
+              </span>
+            )}
+          </div>
+        )}
+
+        {/* Stats */}
+        <div className="grid grid-cols-2 gap-3 mb-4 py-3 border-y">
+          <div className="text-center">
+            <p className="text-lg font-bold text-gray-900">{institute.totalSelections?.toLocaleString() || '-'}</p>
+            <p className="text-xs text-gray-500">Selections</p>
+          </div>
+          <div className="text-center">
+            <p className="text-lg font-bold text-gray-900">{institute.successRate ? `${institute.successRate}%` : '-'}</p>
+            <p className="text-xs text-gray-500">Success Rate</p>
+          </div>
+        </div>
+
+        {/* Rating & Fee */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <RatingStars rating={Number(institute.overallRating)} />
+            <span className="text-sm font-medium">{Number(institute.overallRating).toFixed(1)}</span>
+            <span className="text-xs text-gray-500">({institute.totalReviews})</span>
+          </div>
+        </div>
+
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs text-gray-500">Fee Range</p>
+            <p className="text-sm font-semibold text-gray-900">{institute.feeRange || 'Contact for fees'}</p>
+          </div>
+          <button
+            onClick={() => fetchInstituteDetails(institute.slug)}
+            className="px-4 py-2 bg-purple-600 text-white text-sm font-medium rounded-lg hover:bg-purple-700 transition-colors"
+          >
+            View Details
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  );
+
+  // Featured Section
+  const FeaturedSection = () => (
+    <div className="mb-12">
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900">Featured Coaching Institutes</h2>
+          <p className="text-gray-500">Top-rated and recommended institutes</p>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {featuredInstitutes.map((institute) => (
+          <InstituteCard key={institute.id} institute={institute} />
+        ))}
+      </div>
+    </div>
+  );
+
+  // Detail Modal
+  const DetailModal = () => {
+    if (!selectedInstitute) return null;
+
+    return (
+      <AnimatePresence>
+        {showDetailModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+            onClick={() => setShowDetailModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden"
+              onClick={e => e.stopPropagation()}
+            >
+              {/* Header */}
+              <div className="relative h-48 bg-gradient-to-br from-purple-600 to-indigo-700">
+                {selectedInstitute.coverImage && (
+                  <img 
+                    src={selectedInstitute.coverImage} 
+                    alt={selectedInstitute.name} 
+                    className="w-full h-full object-cover opacity-50" 
+                  />
+                )}
+                <button
+                  onClick={() => setShowDetailModal(false)}
+                  className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+                <div className="absolute bottom-4 left-6">
+                  <div className="flex items-center gap-4">
+                    {selectedInstitute.logo ? (
+                      <img 
+                        src={selectedInstitute.logo} 
+                        alt="" 
+                        className="w-20 h-20 rounded-xl bg-white shadow-lg object-cover" 
+                      />
+                    ) : (
+                      <div className="w-20 h-20 rounded-xl bg-white shadow-lg flex items-center justify-center">
+                        <Building2 className="w-10 h-10 text-purple-600" />
+                      </div>
+                    )}
+                    <div className="text-white">
+                      <h2 className="text-2xl font-bold">{selectedInstitute.name}</h2>
+                      <p className="opacity-80">{selectedInstitute.tagline}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Content */}
+              <div className="p-6 overflow-y-auto max-h-[calc(90vh-192px)]">
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                  <div className="bg-purple-50 rounded-xl p-4 text-center">
+                    <Award className="w-8 h-8 text-purple-600 mx-auto mb-2" />
+                    <p className="text-2xl font-bold text-gray-900">
+                      {selectedInstitute.totalSelections?.toLocaleString() || '-'}
+                    </p>
+                    <p className="text-sm text-gray-500">Total Selections</p>
+                  </div>
+                  <div className="bg-green-50 rounded-xl p-4 text-center">
+                    <TrendingUp className="w-8 h-8 text-green-600 mx-auto mb-2" />
+                    <p className="text-2xl font-bold text-gray-900">
+                      {selectedInstitute.successRate ? `${selectedInstitute.successRate}%` : '-'}
+                    </p>
+                    <p className="text-sm text-gray-500">Success Rate</p>
+                  </div>
+                  <div className="bg-yellow-50 rounded-xl p-4 text-center">
+                    <Star className="w-8 h-8 text-yellow-600 mx-auto mb-2" />
+                    <p className="text-2xl font-bold text-gray-900">
+                      {Number(selectedInstitute.overallRating).toFixed(1)}
+                    </p>
+                    <p className="text-sm text-gray-500">{selectedInstitute.totalReviews} Reviews</p>
+                  </div>
+                  <div className="bg-blue-50 rounded-xl p-4 text-center">
+                    <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                    <p className="text-2xl font-bold text-gray-900">
+                      {selectedInstitute.totalFaculty || '-'}
+                    </p>
+                    <p className="text-sm text-gray-500">Faculty Members</p>
+                  </div>
+                </div>
+
+                {/* Description */}
+                {selectedInstitute.description && (
+                  <div className="mb-8">
+                    <h3 className="text-lg font-bold mb-3">About</h3>
+                    <p className="text-gray-600">{selectedInstitute.description}</p>
+                  </div>
+                )}
+
+                {/* Contact & Location */}
+                <div className="grid md:grid-cols-2 gap-8 mb-8">
+                  <div>
+                    <h3 className="text-lg font-bold mb-3">Contact Information</h3>
+                    <div className="space-y-3">
+                      {selectedInstitute.address && (
+                        <div className="flex items-start gap-3">
+                          <MapPin className="w-5 h-5 text-gray-400 mt-0.5" />
+                          <span className="text-gray-600">{selectedInstitute.address}</span>
+                        </div>
+                      )}
+                      {selectedInstitute.phone && (
+                        <div className="flex items-center gap-3">
+                          <Phone className="w-5 h-5 text-gray-400" />
+                          <a href={`tel:${selectedInstitute.phone}`} className="text-purple-600 hover:underline">
+                            {selectedInstitute.phone}
+                          </a>
+                        </div>
+                      )}
+                      {selectedInstitute.email && (
+                        <div className="flex items-center gap-3">
+                          <Mail className="w-5 h-5 text-gray-400" />
+                          <a href={`mailto:${selectedInstitute.email}`} className="text-purple-600 hover:underline">
+                            {selectedInstitute.email}
+                          </a>
+                        </div>
+                      )}
+                      {selectedInstitute.website && (
+                        <div className="flex items-center gap-3">
+                          <Globe className="w-5 h-5 text-gray-400" />
+                          <a href={selectedInstitute.website} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline flex items-center gap-1">
+                            Visit Website <ExternalLink className="w-3 h-3" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="text-lg font-bold mb-3">Facilities</h3>
+                    <div className="grid grid-cols-2 gap-2">
+                      {selectedInstitute.hasLibrary && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Library
+                        </div>
+                      )}
+                      {selectedInstitute.hasStudyRoom && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Study Room
+                        </div>
+                      )}
+                      {selectedInstitute.hasHostel && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Hostel
+                        </div>
+                      )}
+                      {selectedInstitute.hasAC && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> AC Classes
+                        </div>
+                      )}
+                      {selectedInstitute.hasWifi && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> WiFi
+                        </div>
+                      )}
+                      {selectedInstitute.hasOnlineClasses && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Online Classes
+                        </div>
+                      )}
+                      {selectedInstitute.hasVideoLectures && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Video Lectures
+                        </div>
+                      )}
+                      {selectedInstitute.hasTestSeries && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Test Series
+                        </div>
+                      )}
+                      {selectedInstitute.hasMobileApp && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Mobile App
+                        </div>
+                      )}
+                      {selectedInstitute.scholarshipAvailable && (
+                        <div className="flex items-center gap-2 text-sm text-gray-600">
+                          <CheckCircle className="w-4 h-4 text-green-500" /> Scholarship
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Courses */}
+                {selectedInstitute.courses && selectedInstitute.courses.length > 0 && (
+                  <div className="mb-8">
+                    <h3 className="text-lg font-bold mb-3">Courses Offered</h3>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      {selectedInstitute.courses.map((course) => (
+                        <div key={course.id} className="bg-gray-50 rounded-xl p-4">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h4 className="font-semibold text-gray-900">{course.name}</h4>
+                              <p className="text-sm text-gray-500">{course.examType} • {course.duration}</p>
+                            </div>
+                            {course.isPopular && <Badge variant="warning">Popular</Badge>}
+                          </div>
+                          <div className="flex items-center justify-between mt-3">
+                            <div>
+                              <span className="text-lg font-bold text-gray-900">₹{course.fees.toLocaleString()}</span>
+                              {course.discountedFees && (
+                                <span className="ml-2 text-sm text-green-600">
+                                  ₹{course.discountedFees.toLocaleString()}
+                                </span>
+                              )}
+                            </div>
+                            {course.enrollmentOpen ? (
+                              <Badge variant="success">Enrollment Open</Badge>
+                            ) : (
+                              <Badge variant="default">Closed</Badge>
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Reviews */}
+                {selectedInstitute.reviews && selectedInstitute.reviews.length > 0 && (
+                  <div>
+                    <h3 className="text-lg font-bold mb-3">Recent Reviews</h3>
+                    <div className="space-y-4">
+                      {selectedInstitute.reviews.map((review) => (
+                        <div key={review.id} className="bg-gray-50 rounded-xl p-4">
+                          <div className="flex items-center gap-3 mb-2">
+                            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold">
+                              {review.userName?.[0] || 'U'}
+                            </div>
+                            <div>
+                              <p className="font-medium">{review.userName || 'Student'}</p>
+                              <div className="flex items-center gap-2">
+                                <RatingStars rating={Number(review.overallRating)} size="sm" />
+                                {review.courseEnrolled && (
+                                  <span className="text-xs text-gray-500">• {review.courseEnrolled}</span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                          {review.title && <h5 className="font-medium mb-1">{review.title}</h5>}
+                          <p className="text-gray-600 text-sm">{review.review}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Actions */}
+                <div className="flex gap-4 mt-8 pt-6 border-t">
+                  <button
+                    onClick={() => handleToggleSave(selectedInstitute.id)}
+                    className={`flex-1 py-3 rounded-xl font-medium flex items-center justify-center gap-2 transition-colors ${
+                      savedInstitutes.has(selectedInstitute.id)
+                        ? 'bg-red-500 text-white'
+                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                    }`}
+                  >
+                    <Heart className={`w-5 h-5 ${savedInstitutes.has(selectedInstitute.id) ? 'fill-current' : ''}`} />
+                    {savedInstitutes.has(selectedInstitute.id) ? 'Saved' : 'Save'}
+                  </button>
+                  {selectedInstitute.website && (
+                    <a
+                      href={selectedInstitute.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 py-3 bg-purple-600 text-white rounded-xl font-medium flex items-center justify-center gap-2 hover:bg-purple-700 transition-colors"
+                    >
+                      Visit Website <ExternalLink className="w-4 h-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-br from-purple-600 via-indigo-600 to-blue-700 text-white">
+        <div className="max-w-7xl mx-auto px-6 py-16">
+          <div className="text-center max-w-3xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
+              Find Your Perfect <span className="text-yellow-300">Coaching Institute</span>
+            </h1>
+            <p className="text-xl text-white/80 mb-8">
+              Discover top coaching institutes across India for JEE, NEET, UPSC, CAT & more
+            </p>
+
+            {/* Search Bar */}
+            <div className="relative max-w-2xl mx-auto">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search coaching institutes by name, city, or exam..."
+                value={search}
+                onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+                className="w-full pl-12 pr-4 py-4 rounded-2xl text-gray-900 placeholder-gray-500 focus:ring-4 focus:ring-white/30 shadow-xl"
+              />
+            </div>
+
+            {/* Quick Stats */}
+            <div className="flex justify-center gap-12 mt-12">
+              <div>
+                <p className="text-3xl font-bold">{total}+</p>
+                <p className="text-white/70">Coaching Institutes</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold">50+</p>
+                <p className="text-white/70">Cities</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold">20+</p>
+                <p className="text-white/70">Exam Categories</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-7xl mx-auto px-6 py-12">
+        {/* Featured Section */}
+        {featuredInstitutes.length > 0 && <FeaturedSection />}
+
+        {/* All Institutes Section */}
+        <div className="mb-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 className="text-2xl font-bold text-gray-900">All Coaching Institutes</h2>
+              <p className="text-gray-500">{total} institutes found</p>
+            </div>
+
+            <div className="flex items-center gap-4">
+              {/* Sort */}
+              <select
+                value={`${sortBy}-${sortOrder}`}
+                onChange={(e) => {
+                  const [by, order] = e.target.value.split('-');
+                  setSortBy(by);
+                  setSortOrder(order);
+                  setPage(1);
+                }}
+                className="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+              >
+                <option value="overallRating-DESC">Highest Rated</option>
+                <option value="totalReviews-DESC">Most Reviewed</option>
+                <option value="averageFees-ASC">Lowest Fees</option>
+                <option value="averageFees-DESC">Highest Fees</option>
+                <option value="nationalRank-ASC">Top Ranked</option>
+                <option value="createdAt-DESC">Recently Added</option>
+              </select>
+
+              {/* Filter Toggle */}
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className={`flex items-center gap-2 px-4 py-2 border rounded-lg transition-colors ${
+                  showFilters || activeFiltersCount > 0
+                    ? 'bg-purple-50 border-purple-300 text-purple-700'
+                    : 'hover:bg-gray-50'
+                }`}
+              >
+                <Filter className="w-5 h-5" />
+                Filters
+                {activeFiltersCount > 0 && (
+                  <span className="px-2 py-0.5 bg-purple-600 text-white text-xs rounded-full">
+                    {activeFiltersCount}
+                  </span>
+                )}
+                {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Filters Panel */}
+          <AnimatePresence>
+            {showFilters && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Exam Type</label>
+                      <select
+                        value={selectedType}
+                        onChange={(e) => { setSelectedType(e.target.value); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">All Types</option>
+                        {filterOptions?.types.map(type => (
+                          <option key={type.value} value={type.value}>{type.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                      <select
+                        value={selectedCategory}
+                        onChange={(e) => { setSelectedCategory(e.target.value); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">All Categories</option>
+                        {filterOptions?.categories.map(cat => (
+                          <option key={cat.value} value={cat.value}>{cat.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                      <select
+                        value={selectedState}
+                        onChange={(e) => { setSelectedState(e.target.value); setSelectedCity(''); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">All States</option>
+                        {filterOptions?.states.map(state => (
+                          <option key={state} value={state}>{state}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                      <select
+                        value={selectedCity}
+                        onChange={(e) => { setSelectedCity(e.target.value); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">All Cities</option>
+                        {filterOptions?.cities.map(city => (
+                          <option key={city} value={city}>{city}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Course Mode</label>
+                      <select
+                        value={selectedCourseMode}
+                        onChange={(e) => { setSelectedCourseMode(e.target.value); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">All Modes</option>
+                        {filterOptions?.courseModes.map(mode => (
+                          <option key={mode.value} value={mode.value}>{mode.label}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Min Rating</label>
+                      <select
+                        value={minRating}
+                        onChange={(e) => { setMinRating(e.target.value); setPage(1); }}
+                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="">Any Rating</option>
+                        <option value="4.5">4.5+</option>
+                        <option value="4">4+</option>
+                        <option value="3.5">3.5+</option>
+                        <option value="3">3+</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Checkboxes */}
+                  <div className="flex flex-wrap gap-6 mt-4 pt-4 border-t">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={hasOnline}
+                        onChange={(e) => { setHasOnline(e.target.checked); setPage(1); }}
+                        className="w-4 h-4 text-purple-600 rounded"
+                      />
+                      <span className="text-sm text-gray-700">Online Classes</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={hasHostel}
+                        onChange={(e) => { setHasHostel(e.target.checked); setPage(1); }}
+                        className="w-4 h-4 text-purple-600 rounded"
+                      />
+                      <span className="text-sm text-gray-700">Hostel Available</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={hasScholarship}
+                        onChange={(e) => { setHasScholarship(e.target.checked); setPage(1); }}
+                        className="w-4 h-4 text-purple-600 rounded"
+                      />
+                      <span className="text-sm text-gray-700">Scholarship Available</span>
+                    </label>
+
+                    {activeFiltersCount > 0 && (
+                      <button
+                        onClick={clearFilters}
+                        className="ml-auto text-sm text-purple-600 hover:underline"
+                      >
+                        Clear all filters
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Loading State */}
+          {loading ? (
+            <div className="flex items-center justify-center py-20">
+              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
+            </div>
+          ) : institutes.length === 0 ? (
+            <div className="text-center py-20">
+              <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-xl font-semibold text-gray-700 mb-2">No coaching institutes found</h3>
+              <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
+              <button
+                onClick={clearFilters}
+                className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Clear Filters
+              </button>
+            </div>
+          ) : (
+            <>
+              {/* Institutes Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {institutes.map((institute) => (
+                  <InstituteCard key={institute.id} institute={institute} />
+                ))}
+              </div>
+
+              {/* Pagination */}
+              <div className="flex items-center justify-center gap-4 mt-12">
+                <button
+                  onClick={() => setPage(p => Math.max(1, p - 1))}
+                  disabled={page === 1}
+                  className="p-2 hover:bg-gray-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <div className="flex items-center gap-2">
+                  {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                    let pageNum: number;
+                    if (totalPages <= 5) {
+                      pageNum = i + 1;
+                    } else if (page <= 3) {
+                      pageNum = i + 1;
+                    } else if (page >= totalPages - 2) {
+                      pageNum = totalPages - 4 + i;
+                    } else {
+                      pageNum = page - 2 + i;
+                    }
+                    return (
+                      <button
+                        key={pageNum}
+                        onClick={() => setPage(pageNum)}
+                        className={`w-10 h-10 rounded-lg font-medium transition-colors ${
+                          page === pageNum
+                            ? 'bg-purple-600 text-white'
+                            : 'hover:bg-gray-100 text-gray-600'
+                        }`}
+                      >
+                        {pageNum}
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                  disabled={page === totalPages}
+                  className="p-2 hover:bg-gray-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Detail Modal */}
+      <DetailModal />
+    </div>
+  );
+};
+
+export default CoachingPage;

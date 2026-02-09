@@ -55,14 +55,15 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
       await sequelize.authenticate();
       console.log('✅ Accommodation Service: Database connected successfully');
       
-      // Sync models
-      await sequelize.sync({ alter: process.env.NODE_ENV === 'development' });
+      // Sync models - use force: false to avoid dropping tables
+      await sequelize.sync({ force: false });
       console.log('📊 Accommodation Service: Models synchronized');
       
       return;
-    } catch (error) {
+    } catch (error: any) {
       retries++;
       console.error(`❌ Accommodation Service: Database connection failed (attempt ${retries}/${maxRetries})`);
+      console.error(`   Error: ${error.message}`);
       
       if (retries === maxRetries) {
         throw new Error(`Failed to connect to database after ${maxRetries} attempts`);

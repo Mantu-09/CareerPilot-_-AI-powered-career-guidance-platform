@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -21,7 +21,9 @@ import {
   CheckCircle,
   AlertCircle,
   Video,
-  User
+  User,
+  ClipboardCheck,
+  ArrowRight
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -38,6 +40,7 @@ import TeacherSettings from './TeacherSettings';
 import TeacherMessages from './TeacherMessages';
 import TeacherReviews from './TeacherReviews';
 import TeacherMaterials from './TeacherMaterials';
+import TeacherOnboarding from './TeacherOnboarding';
 
 // Teacher roles that can access the portal
 const TEACHER_ROLES = ['teacher', 'teacher_pending', 'counselor'];
@@ -65,14 +68,48 @@ const TeacherLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
-  // Mock notifications
-  const [notifications] = useState([
-    { id: 1, type: 'booking', message: 'New booking request from Rahul Kumar', time: '5 min ago', read: false },
-    { id: 2, type: 'payment', message: 'Payment of ₹1,500 received', time: '1 hour ago', read: false },
-    { id: 3, type: 'review', message: 'New 5-star review from Priya Sharma', time: '2 hours ago', read: true },
-    { id: 4, type: 'reminder', message: 'Session with Amit in 30 minutes', time: '30 min ago', read: false },
-  ]);
+  // Handle navigation from dropdown
+  const handleDropdownNavigation = (path: string) => {
+    setDropdownOpen(false);
+    navigate(path);
+  };
+
+  // Handle logout from dropdown
+  const handleDropdownLogout = () => {
+    setDropdownOpen(false);
+    logout();
+    navigate('/login');
+  };
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    
+    if (dropdownOpen) {
+      // Use setTimeout to allow click events to fire first
+      const timer = setTimeout(() => {
+        document.addEventListener('click', handleClickOutside);
+      }, 100);
+      
+      return () => {
+        clearTimeout(timer);
+        document.removeEventListener('click', handleClickOutside);
+      };
+    }
+    
+    return () => {
+      document.removeEventListener('click', handleClickOutside);
+    };
+  }, [dropdownOpen]);
+
+  // Notifications - will be populated from API
+  const [notifications] = useState<any[]>([]);
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
@@ -93,13 +130,27 @@ const TeacherLayout: React.FC = () => {
     return null;
   }
 
+  // Check if on onboarding page - render without the portal layout
+  const isOnboardingPage = location.pathname === '/teacher/onboarding';
+  
+  if (isOnboardingPage) {
+    return <TeacherOnboarding />;
+  }
+
   const handleLogout = () => {
+    setDropdownOpen(false);
     logout();
-    navigate('/login');
+    setTimeout(() => {
+      navigate('/login');
+    }, 100);
   };
 
-  const getVerificationBadge = (status: string) => {
-    if (status === 'approved' || user.role === 'teacher') {
+  const getVerificationBadge = () => {
+    // Only show Verified when admin has actually approved
+    const isVerified = user.teacherVerified === true || user.teacherApplicationStatus === 'approved';
+    const isPending = user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification';
+    
+    if (isVerified) {
       return (
         <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
           <CheckCircle size={12} />
@@ -107,13 +158,29 @@ const TeacherLayout: React.FC = () => {
         </span>
       );
     }
+    
+    if (isPending) {
+      return (
+        <span className="flex items-center gap-1 text-xs text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
+          <AlertCircle size={12} />
+          Pending Verification
+        </span>
+      );
+    }
+    
+    // Not applied yet
     return (
-      <span className="flex items-center gap-1 text-xs text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
+      <span className="flex items-center gap-1 text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
         <AlertCircle size={12} />
-        Pending Verification
+        Not Verified
       </span>
     );
   };
+
+  // Check if teacher is verified
+  const isTeacherVerified = user.teacherVerified || user.teacherApplicationStatus === 'approved';
+  const isPendingVerification = user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification';
+  const hasNotApplied = !isTeacherVerified && !isPendingVerification;
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
@@ -187,6 +254,20 @@ const TeacherLayout: React.FC = () => {
           ))}
         </nav>
 
+        {/* Apply for Verification - Show if not verified and not pending */}
+        {hasNotApplied && sidebarOpen && (
+          <div className="px-4 py-3 border-t border-indigo-700/50">
+            <NavLink
+              to="/teacher/onboarding"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg font-medium hover:from-yellow-500 hover:to-orange-600 transition-all shadow-lg"
+            >
+              <ClipboardCheck size={18} />
+              Apply for Verification
+            </NavLink>
+          </div>
+        )}
+
         {/* Quick Actions */}
         {sidebarOpen && (
           <div className="px-4 py-3 border-t border-indigo-700/50">
@@ -210,7 +291,7 @@ const TeacherLayout: React.FC = () => {
                 <p className="text-sm font-medium truncate text-white">
                   {user.firstName || user.email}
                 </p>
-                {getVerificationBadge('approved')}
+                {getVerificationBadge()}
               </div>
             )}
           </div>
@@ -296,10 +377,11 @@ const TeacherLayout: React.FC = () => {
               </div>
 
               {/* User Dropdown */}
-              <div className="relative">
+              <div className="relative" ref={dropdownRef}>
                 <button
+                  type="button"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
                 >
                   <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white">
                     {user.firstName?.charAt(0) || user.email.charAt(0).toUpperCase()}
@@ -308,44 +390,44 @@ const TeacherLayout: React.FC = () => {
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-50">
+                  <div 
+                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-[100]"
+                  >
                     <div className="px-4 py-3 border-b border-gray-100">
                       <p className="font-medium text-gray-800">
                         {user.firstName ? `${user.firstName} ${user.lastName || ''}` : user.email}
                       </p>
                       <p className="text-sm text-gray-500 truncate">{user.email}</p>
-                      {getVerificationBadge('approved')}
+                      {getVerificationBadge()}
                     </div>
                     <button
-                      onClick={() => {
-                        navigate('/teacher/profile');
-                        setDropdownOpen(false);
-                      }}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                      type="button"
+                      onClick={() => handleDropdownNavigation('/teacher/profile')}
+                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
                     >
                       <User size={16} />
                       My Profile
                     </button>
                     <button
-                      onClick={() => {
-                        navigate('/teacher/settings');
-                        setDropdownOpen(false);
-                      }}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2"
+                      type="button"
+                      onClick={() => handleDropdownNavigation('/teacher/settings')}
+                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
                     >
                       <Settings size={16} />
                       Settings
                     </button>
                     <div className="border-t border-gray-100 my-1"></div>
                     <button
-                      onClick={() => navigate('/')}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50"
+                      type="button"
+                      onClick={() => handleDropdownNavigation('/')}
+                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
                     >
                       Back to Platform
                     </button>
                     <button
-                      onClick={handleLogout}
-                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                      type="button"
+                      onClick={handleDropdownLogout}
+                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer"
                     >
                       <LogOut size={16} />
                       Logout
@@ -359,8 +441,68 @@ const TeacherLayout: React.FC = () => {
 
         {/* Page Content */}
         <main className="p-4 lg:p-6">
+          {/* Pending Verification Banner */}
+          {isPendingVerification && !isTeacherVerified && (
+            <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4 flex items-start gap-3">
+              <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
+              <div className="flex-1">
+                <h3 className="font-semibold text-yellow-800">Verification Pending</h3>
+                <p className="text-sm text-yellow-700 mt-1">
+                  Your teacher application is under review. Your profile will be visible to students only after verification is complete.
+                  This usually takes 2-3 business days.
+                </p>
+                <button 
+                  onClick={() => navigate('/teacher/onboarding')}
+                  className="mt-2 text-sm font-medium text-yellow-800 hover:text-yellow-900 underline"
+                >
+                  Update your application →
+                </button>
+              </div>
+            </div>
+          )}
+          
+          {/* Not Applied Banner - Prominent CTA for unverified teachers */}
+          {hasNotApplied && (
+            <div className="mb-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-xl p-6 text-white shadow-lg">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
+                  <ClipboardCheck className="w-6 h-6" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold">Complete Your Teacher Application</h3>
+                  <p className="text-white/90 mt-2">
+                    You're just a few steps away from getting verified! Complete your application to:
+                  </p>
+                  <ul className="mt-2 space-y-1 text-white/80 text-sm">
+                    <li className="flex items-center gap-2">
+                      <CheckCircle size={14} />
+                      Appear in the "Find Teachers" section for students to discover you
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle size={14} />
+                      Get a verified badge on your profile
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <CheckCircle size={14} />
+                      Start accepting bookings and earning
+                    </li>
+                  </ul>
+                  <button 
+                    onClick={() => navigate('/teacher/onboarding')}
+                    className="mt-4 px-6 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2 shadow-md"
+                  >
+                    <ClipboardCheck size={18} />
+                    Complete Application Now
+                    <ArrowRight size={18} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          
           <Routes>
             <Route path="/" element={<TeacherDashboard />} />
+            <Route path="/onboarding" element={<TeacherOnboarding />} />
             <Route path="/students" element={<TeacherStudents />} />
             <Route path="/classes" element={<TeacherClasses />} />
             <Route path="/schedule" element={<TeacherSchedule />} />

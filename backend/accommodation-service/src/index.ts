@@ -3,8 +3,10 @@ import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
+import path from 'path';
 import { connectDatabase } from './config/database';
 import routes from './routes';
+import uploadRoutes from './routes/upload.routes';
 import { config } from './config/config';
 
 // Load environment variables
@@ -14,14 +16,19 @@ const app: Application = express();
 const PORT = config.port;
 
 // Middleware
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" }
+}));
 app.use(cors({
   origin: config.corsOrigin,
   credentials: true
 }));
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '50mb' }));
+app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(morgan('combined'));
+
+// Serve uploaded images statically
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Health check
 app.get('/health', (req: Request, res: Response) => {
@@ -32,6 +39,9 @@ app.get('/health', (req: Request, res: Response) => {
     timestamp: new Date().toISOString()
   });
 });
+
+// Upload routes (for local image storage)
+app.use('/api/v1/accommodation/upload', uploadRoutes);
 
 // API Routes
 app.use('/api/v1/accommodation', routes);

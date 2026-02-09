@@ -210,7 +210,8 @@ AssessmentAttemptSchema.index({ userId: 1, createdAt: -1 });
  * Pre-save middleware to update progress percentage
  */
 AssessmentAttemptSchema.pre('save', function(next) {
-  const attempt = this as IAssessmentAttempt;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const attempt = this as any;
   
   // Update progress percentage
   if (attempt.totalQuestions > 0) {
@@ -318,7 +319,8 @@ AssessmentAttemptSchema.statics.hasCompletedAllAssessments = async function(
  * Virtual property to get completion status
  */
 AssessmentAttemptSchema.virtual('isComplete').get(function() {
-  const attempt = this as IAssessmentAttempt;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const attempt = this as any;
   return attempt.status === AssessmentStatus.COMPLETED;
 });
 
@@ -326,7 +328,8 @@ AssessmentAttemptSchema.virtual('isComplete').get(function() {
  * Virtual property to get time spent in minutes
  */
 AssessmentAttemptSchema.virtual('timeSpentMinutes').get(function() {
-  const attempt = this as IAssessmentAttempt;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const attempt = this as any;
   return Math.round(attempt.timeSpentSeconds / 60);
 });
 

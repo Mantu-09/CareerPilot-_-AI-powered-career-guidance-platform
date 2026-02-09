@@ -8,6 +8,8 @@ export enum UserRole {
   ADMIN = 'admin',
   SCHOOL_ADMIN = 'school_admin',
   MENTOR = 'mentor',
+  // Property/Accommodation Roles
+  PG_OWNER = 'pg_owner',             // PG/Hostel property owner
   // Teacher Portal Roles
   TEACHER = 'teacher',               // Verified teacher with full portal access
   TEACHER_PENDING = 'teacher_pending', // Teacher awaiting verification

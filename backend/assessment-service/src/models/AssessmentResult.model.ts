@@ -382,7 +382,8 @@ AssessmentResultSchema.index({ isPublic: 1, generatedAt: -1 });
  * Pre-save middleware to calculate completion percentage
  */
 AssessmentResultSchema.pre('save', function(next: any) {
-  const result = this as IAssessmentResult;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const result = this as any;
   
   let completedAssessments = 0;
   
@@ -395,7 +396,7 @@ AssessmentResultSchema.pre('save', function(next: any) {
   // Calculate overall match score from top 3 careers
   if (result.careerRecommendations && result.careerRecommendations.length > 0) {
     const top3 = result.careerRecommendations.slice(0, 3);
-    const avgScore = top3.reduce((sum, career) => sum + career.matchPercentage, 0) / top3.length;
+    const avgScore = top3.reduce((sum: number, career: any) => sum + career.matchPercentage, 0) / top3.length;
     result.overallMatchScore = Math.round(avgScore);
     
     // Set top career
@@ -451,7 +452,8 @@ AssessmentResultSchema.statics.hasCompleteResults = async function(
  * Virtual property to check if result is complete
  */
 AssessmentResultSchema.virtual('isComplete').get(function() {
-  const result = this as IAssessmentResult;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const result = this as any;
   return result.completionPercentage === 100;
 });
 

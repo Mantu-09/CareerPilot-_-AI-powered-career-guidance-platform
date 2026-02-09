@@ -9,9 +9,15 @@ import {
   ArrowRight,
   User,
   Phone,
-  GraduationCap,
   CheckCircle,
-  Sparkles
+  Sparkles,
+  ChevronDown,
+  Users,
+  GraduationCap,
+  BookOpen,
+  Compass,
+  Handshake,
+  Home
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -34,13 +40,14 @@ const RegisterPage: React.FC = () => {
     agreeTerms: false
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [registrationComplete, setRegistrationComplete] = useState(false);
 
-  // Redirect if already authenticated
+  // Redirect if already authenticated (but not if we just completed registration)
   useEffect(() => {
-    if (isAuthenticated) {
+    if (isAuthenticated && !registrationComplete) {
       navigate('/');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, navigate, registrationComplete]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -106,12 +113,25 @@ const RegisterPage: React.FC = () => {
         lastName: formData.lastName,
         email: formData.email,
         password: formData.password,
-        phone: formData.phone
+        phone: formData.phone,
+        role: formData.role
       });
       
       if (result.success) {
-        // Registration successful - redirect to home (auto-logged in) or login
-        navigate('/');
+        // Mark registration as complete to prevent auto-redirect
+        setRegistrationComplete(true);
+        
+        // Registration successful - redirect based on role
+        if (formData.role === 'teacher') {
+          // Redirect teachers to onboarding form for verification
+          navigate('/teacher/onboarding');
+        } else if (formData.role === 'counselor') {
+          navigate('/counselor/onboarding');
+        } else if (formData.role === 'pg_owner') {
+          navigate('/pg-owner');
+        } else {
+          navigate('/');
+        }
       } else {
         setErrors({ submit: result.error || 'Registration failed. Please try again.' });
       }
@@ -148,10 +168,42 @@ const RegisterPage: React.FC = () => {
   };
 
   const roles = [
-    { value: 'student', label: 'Student' },
-    { value: 'parent', label: 'Parent' },
-    { value: 'teacher', label: 'Teacher/Educator' },
-    { value: 'counselor', label: 'Career Counselor' }
+    { 
+      value: 'student', 
+      label: 'Student', 
+      icon: '🎓',
+      description: 'Access study materials, papers, assessments & career guidance'
+    },
+    { 
+      value: 'parent', 
+      label: 'Parent/Guardian', 
+      icon: '👨‍👩‍👧',
+      description: 'Track your child\'s progress and get counseling support'
+    },
+    { 
+      value: 'teacher', 
+      label: 'Teacher/Educator', 
+      icon: '👩‍🏫',
+      description: 'Offer classes, manage students & earn from teaching'
+    },
+    { 
+      value: 'counselor', 
+      label: 'Career Counselor', 
+      icon: '🧭',
+      description: 'Provide career guidance and counseling sessions'
+    },
+    { 
+      value: 'mentor', 
+      label: 'Mentor', 
+      icon: '🤝',
+      description: 'Guide students with your industry experience'
+    },
+    { 
+      value: 'pg_owner', 
+      label: 'PG/Hostel Owner', 
+      icon: '🏠',
+      description: 'List your PG, hostel or rental properties for students'
+    }
   ];
 
   const grades = [
@@ -160,7 +212,7 @@ const RegisterPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-20 pb-12">
+    <div className="min-h-screen bg-gray-50 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Form */}
@@ -378,28 +430,54 @@ const RegisterPage: React.FC = () => {
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         I am a
                       </label>
-                      <div className="grid grid-cols-2 gap-3">
-                        {roles.map((role) => (
-                          <label
-                            key={role.value}
-                            className={`flex items-center justify-center gap-2 px-4 py-3 border rounded-xl cursor-pointer transition-all ${
-                              formData.role === role.value
-                                ? 'border-primary-500 bg-primary-50 text-primary-700'
-                                : 'border-gray-200 hover:border-gray-300'
-                            }`}
-                          >
-                            <input
-                              type="radio"
-                              name="role"
-                              value={role.value}
-                              checked={formData.role === role.value}
-                              onChange={handleChange}
-                              className="sr-only"
-                            />
-                            <span className="text-sm font-medium">{role.label}</span>
-                          </label>
-                        ))}
+                      <div className="relative">
+                        <select
+                          name="role"
+                          value={formData.role}
+                          onChange={handleChange}
+                          className={`w-full px-4 py-3.5 pl-12 pr-10 border-2 rounded-xl bg-white appearance-none cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
+                            formData.role 
+                              ? 'border-primary-400 text-gray-900' 
+                              : 'border-gray-200 text-gray-500'
+                          } ${errors.role ? 'border-red-500' : ''}`}
+                        >
+                          <option value="" disabled>Select your role</option>
+                          {roles.map((role) => (
+                            <option key={role.value} value={role.value}>
+                              {role.icon} {role.label}
+                            </option>
+                          ))}
+                        </select>
+                        <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
+                          {formData.role ? (
+                            <span className="text-xl">
+                              {roles.find(r => r.value === formData.role)?.icon}
+                            </span>
+                          ) : (
+                            <Users className="w-5 h-5 text-gray-400" />
+                          )}
+                        </div>
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
                       </div>
+                      {formData.role && (
+                        <motion.div
+                          initial={{ opacity: 0, y: -5 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="mt-2 p-3 bg-primary-50 border border-primary-200 rounded-lg"
+                        >
+                          <div className="flex items-start gap-2">
+                            <span className="text-lg">{roles.find(r => r.value === formData.role)?.icon}</span>
+                            <div>
+                              <p className="text-sm font-medium text-primary-700">
+                                {roles.find(r => r.value === formData.role)?.label}
+                              </p>
+                              <p className="text-xs text-primary-600">
+                                {roles.find(r => r.value === formData.role)?.description}
+                              </p>
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
                       {errors.role && (
                         <p className="text-red-500 text-sm mt-1">{errors.role}</p>
                       )}
@@ -533,13 +611,13 @@ const RegisterPage: React.FC = () => {
                 <div className="mt-10 pt-10 border-t border-white/20">
                   <div className="flex items-center gap-4">
                     <div className="flex -space-x-3">
-                      {[1, 2, 3, 4].map((i) => (
-                        <img
+                      {['R', 'P', 'A', 'S'].map((initial, i) => (
+                        <div
                           key={i}
-                          src={`https://randomuser.me/api/portraits/${i % 2 === 0 ? 'women' : 'men'}/${20 + i}.jpg`}
-                          alt={`User ${i}`}
-                          className="w-10 h-10 rounded-full border-2 border-white"
-                        />
+                          className="w-10 h-10 rounded-full border-2 border-white bg-gradient-to-br from-primary-400 to-accent-500 flex items-center justify-center text-white font-bold text-sm"
+                        >
+                          {initial}
+                        </div>
                       ))}
                     </div>
                     <div>

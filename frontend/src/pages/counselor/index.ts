@@ -12,3 +12,4 @@ export { default as CounselorMessages } from './CounselorMessages';
 export { default as CounselorReviews } from './CounselorReviews';
 export { default as CounselorResources } from './CounselorResources';
 export { default as CounselorSessions } from './CounselorSessions';
+export { default as CounselorOnboarding } from './CounselorOnboarding';

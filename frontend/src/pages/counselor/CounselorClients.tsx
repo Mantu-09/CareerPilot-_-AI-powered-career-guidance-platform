@@ -46,86 +46,8 @@ const CounselorClients: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Mock data
-    setClients([
-      {
-        id: '1',
-        firstName: 'Rahul',
-        lastName: 'Sharma',
-        email: 'rahul.sharma@email.com',
-        phone: '+91 98765 43210',
-        status: 'active',
-        priority: 'high',
-        goals: ['Career transition', 'Interview preparation'],
-        concerns: ['Job uncertainty', 'Skill gaps'],
-        totalSessions: 12,
-        completedSessions: 8,
-        lastSessionDate: '2024-01-18',
-        nextSessionDate: '2024-01-22',
-        startDate: '2023-10-15'
-      },
-      {
-        id: '2',
-        firstName: 'Priya',
-        lastName: 'Patel',
-        email: 'priya.patel@email.com',
-        phone: '+91 87654 32109',
-        status: 'active',
-        priority: 'medium',
-        goals: ['College selection', 'Application guidance'],
-        concerns: ['Choosing right major', 'Financial planning'],
-        totalSessions: 6,
-        completedSessions: 4,
-        lastSessionDate: '2024-01-17',
-        nextSessionDate: '2024-01-24',
-        startDate: '2023-12-01'
-      },
-      {
-        id: '3',
-        firstName: 'Amit',
-        lastName: 'Kumar',
-        email: 'amit.kumar@email.com',
-        phone: '+91 76543 21098',
-        status: 'active',
-        priority: 'urgent',
-        goals: ['Stress management', 'Work-life balance'],
-        concerns: ['Burnout', 'Anxiety'],
-        totalSessions: 15,
-        completedSessions: 12,
-        lastSessionDate: '2024-01-19',
-        nextSessionDate: '2024-01-21',
-        startDate: '2023-08-20'
-      },
-      {
-        id: '4',
-        firstName: 'Sneha',
-        lastName: 'Reddy',
-        email: 'sneha.reddy@email.com',
-        status: 'on-hold',
-        priority: 'low',
-        goals: ['Career exploration'],
-        concerns: ['Unclear career path'],
-        totalSessions: 3,
-        completedSessions: 3,
-        lastSessionDate: '2024-01-05',
-        startDate: '2023-11-10'
-      },
-      {
-        id: '5',
-        firstName: 'Vikram',
-        lastName: 'Singh',
-        email: 'vikram.singh@email.com',
-        phone: '+91 65432 10987',
-        status: 'completed',
-        priority: 'medium',
-        goals: ['Resume building', 'Job search strategy'],
-        concerns: ['Career change'],
-        totalSessions: 10,
-        completedSessions: 10,
-        lastSessionDate: '2024-01-10',
-        startDate: '2023-09-05'
-      }
-    ]);
+    // Empty state - data will come from API
+    setClients([]);
     setLoading(false);
   }, []);
 

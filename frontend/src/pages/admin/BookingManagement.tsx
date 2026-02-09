@@ -4,20 +4,13 @@ import {
   Calendar,
   Clock,
   Search,
-  Filter,
   Eye,
   CheckCircle,
-  XCircle,
-  AlertCircle,
   User,
   Video,
   Phone,
   MapPin,
-  MessageSquare,
   RefreshCw,
-  ChevronLeft,
-  ChevronRight,
-  MoreVertical,
   Star,
   IndianRupee
 } from 'lucide-react';
@@ -80,133 +73,14 @@ const BookingManagement: React.FC = () => {
   const fetchBookings = async () => {
     setLoading(true);
     try {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      
-      setBookings([
-        {
-          id: '1',
-          bookingId: 'BK-001234',
-          student: {
-            id: 's1',
-            name: 'Rahul Kumar',
-            email: 'rahul@example.com',
-            phone: '+91-9876543210'
-          },
-          counselor: {
-            id: 'c1',
-            name: 'Dr. Priya Sharma',
-            specialization: 'Career Counseling',
-            rating: 4.9
-          },
-          sessionType: 'video',
-          date: '2024-12-02',
-          time: '10:00 AM',
-          duration: 60,
-          amount: 1500,
-          status: 'upcoming',
-          createdAt: '2024-11-28'
-        },
-        {
-          id: '2',
-          bookingId: 'BK-001235',
-          student: {
-            id: 's2',
-            name: 'Priya Singh',
-            email: 'priya@example.com',
-            phone: '+91-9876543211'
-          },
-          counselor: {
-            id: 'c2',
-            name: 'Rajesh Kumar',
-            specialization: 'Engineering Guidance',
-            rating: 4.8
-          },
-          sessionType: 'audio',
-          date: '2024-12-01',
-          time: '02:00 PM',
-          duration: 45,
-          amount: 1000,
-          status: 'completed',
-          feedback: {
-            rating: 5,
-            comment: 'Excellent session! Very helpful guidance.'
-          },
-          createdAt: '2024-11-25'
-        },
-        {
-          id: '3',
-          bookingId: 'BK-001236',
-          student: {
-            id: 's3',
-            name: 'Amit Verma',
-            email: 'amit@example.com',
-            phone: '+91-9876543212'
-          },
-          counselor: {
-            id: 'c3',
-            name: 'Dr. Anjali Verma',
-            specialization: 'Medical Counseling',
-            rating: 4.9
-          },
-          sessionType: 'video',
-          date: '2024-12-03',
-          time: '11:00 AM',
-          duration: 60,
-          amount: 2000,
-          status: 'upcoming',
-          createdAt: '2024-11-30'
-        },
-        {
-          id: '4',
-          bookingId: 'BK-001237',
-          student: {
-            id: 's4',
-            name: 'Sneha Patel',
-            email: 'sneha@example.com',
-            phone: '+91-9876543213'
-          },
-          counselor: {
-            id: 'c1',
-            name: 'Dr. Priya Sharma',
-            specialization: 'Career Counseling',
-            rating: 4.9
-          },
-          sessionType: 'in_person',
-          date: '2024-11-30',
-          time: '03:00 PM',
-          duration: 60,
-          amount: 2000,
-          status: 'cancelled',
-          notes: 'Student requested cancellation due to schedule conflict',
-          createdAt: '2024-11-20'
-        },
-        {
-          id: '5',
-          bookingId: 'BK-001238',
-          student: {
-            id: 's5',
-            name: 'Vikram Singh',
-            email: 'vikram@example.com',
-            phone: '+91-9876543214'
-          },
-          counselor: {
-            id: 'c2',
-            name: 'Rajesh Kumar',
-            specialization: 'Engineering Guidance',
-            rating: 4.8
-          },
-          sessionType: 'video',
-          date: '2024-11-29',
-          time: '04:00 PM',
-          duration: 45,
-          amount: 1000,
-          status: 'no_show',
-          notes: 'Student did not join the session',
-          createdAt: '2024-11-22'
-        }
-      ]);
+      // TODO: Replace with real API call
+      // const response = await fetch(`${API_BASE_URL}/api/admin/bookings`);
+      // const data = await response.json();
+      // if (data.success) setBookings(data.data);
+      setBookings([]);
     } catch (err) {
       console.error('Failed to fetch bookings:', err);
+      setBookings([]);
     } finally {
       setLoading(false);
     }
