@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
+import { EmptyState } from '../../components/common';
 
 // API Base URL for accommodation service
 const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
@@ -1077,32 +1078,51 @@ const AccommodationSearchPage: React.FC = () => {
                 </div>
               </>
             ) : (
-              <div className="text-center py-16">
-                <div className="text-6xl mb-4">🏠</div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">No properties found</h3>
-                <p className="text-gray-500 mb-6">Try adjusting your filters or search in a different location</p>
-                <button
-                  onClick={() => {
-                    setFilters({
-                      city: '',
-                      locality: '',
-                      propertyType: 'all',
-                      gender: 'all',
-                      minRent: 0,
-                      maxRent: 0,
-                      roomType: 'all',
-                      amenities: [],
-                      foodAvailable: null,
-                      isVerified: null,
-                      sortBy: 'relevance'
-                    });
-                    setSearchQuery('');
-                  }}
-                  className="px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
-                >
-                  Clear Filters
-                </button>
-              </div>
+              // Check if any filters are applied
+              (() => {
+                const hasFilters = filters.city || filters.locality || 
+                  filters.propertyType !== 'all' || filters.gender !== 'all' ||
+                  filters.minRent > 0 || filters.maxRent > 0 ||
+                  filters.roomType !== 'all' || filters.amenities.length > 0 ||
+                  filters.foodAvailable !== null || filters.isVerified ||
+                  searchQuery;
+                
+                const clearAllFilters = () => {
+                  setFilters({
+                    city: '',
+                    locality: '',
+                    propertyType: 'all',
+                    gender: 'all',
+                    minRent: 0,
+                    maxRent: 0,
+                    roomType: 'all',
+                    amenities: [],
+                    foodAvailable: null,
+                    isVerified: null,
+                    sortBy: 'relevance'
+                  });
+                  setSearchQuery('');
+                };
+
+                return hasFilters ? (
+                  <EmptyState
+                    type="no-results"
+                    title="No Properties Found"
+                    description="We couldn't find PGs matching your criteria. Try adjusting your filters or search in a different city."
+                    onClearFilters={clearAllFilters}
+                    onRefresh={fetchProperties}
+                  />
+                ) : (
+                  <EmptyState
+                    type="coming-soon"
+                    title="PG Listings Coming Soon!"
+                    description="We're onboarding verified PG owners and properties across India. Register your PG or check back soon!"
+                    featureName="FindPG - Accommodation Finder"
+                    launchInfo="Properties are being verified for quality and safety"
+                    onRefresh={fetchProperties}
+                  />
+                );
+              })()
             )}
           </div>
         </div>
