@@ -51,6 +51,23 @@ A complete marketplace for home tutors where:
 
 ---
 
+### 🏘️ FindPG - PG & Hostel Finder
+Comprehensive accommodation discovery platform for students:
+- **Search** PGs, hostels, flats across India with filters (city, gender, budget, amenities)
+- **Owner Portal** for PG owners to list and manage properties
+- **Booking System** with inquiry management and visit scheduling
+- **Reviews & Ratings** for properties across 7 categories
+- Complete documentation: [docs/ACCOMMODATION_FEATURE.md](docs/ACCOMMODATION_FEATURE.md)
+
+### 🤝 RentMate - Roommate Finder
+Swipe-based matching system to find compatible roommates:
+- **Profile Creation** with lifestyle preferences (sleep schedule, food, smoking/drinking)
+- **Swipe Matching** - Like, Pass, or Super-like potential roommates
+- **Compatibility Scoring** based on preferences and location
+- **Chat System** to connect with matched roommates
+
+---
+
 ## 📋 Table of Contents
 
 - [Features](#-features)
@@ -76,7 +93,8 @@ A complete marketplace for home tutors where:
 | 🎓 **College Recommendations** | Data-driven college and course suggestions |
 | 👨‍🏫 **Teacher/Tutor Finder** | Find qualified teachers in your area |
 | 🏠 **Home Tuition Finder** | Find verified home tutors, register as tutor to earn |
-| 🏘️ **Accommodation Service** | Student housing and roommate matching |
+| 🏘️ **FindPG - Accommodation** | Find PGs, hostels with verified listings & owner portal |
+| 🤝 **RentMate - Roommate Finder** | Swipe-based matching to find compatible roommates |
 | 📚 **Study Planner** | Personalized study schedules and tracking |
 | 👥 **Counselor Connect** | Connect with professional career counselors |
 
@@ -339,6 +357,39 @@ CareerPilot/
 | GET | `/api/v1/home-tutors/admin/pending` | Admin: Pending applications |
 | PUT | `/api/v1/home-tutors/admin/:id/verify` | Admin: Approve/reject tutor |
 | GET | `/api/v1/home-tutors/admin/stats` | Admin: Get statistics |
+
+### RentMate - Roommate Finder Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/roommate/check` | Check if user has roommate profile |
+| GET | `/api/v1/roommate/search` | Search for potential roommates |
+| GET | `/api/v1/roommate/profile/:id` | Get roommate profile by ID |
+| POST | `/api/v1/roommate/profile` | Create roommate profile |
+| GET | `/api/v1/roommate/my-profile` | Get own roommate profile |
+| PUT | `/api/v1/roommate/my-profile` | Update roommate profile |
+| DELETE | `/api/v1/roommate/my-profile` | Deactivate roommate profile |
+| GET | `/api/v1/roommate/stats` | Get roommate dashboard stats |
+| POST | `/api/v1/roommate/swipe` | Like/Pass/Super-like action |
+| GET | `/api/v1/roommate/matches` | Get matched roommates |
+
+### FindPG - Accommodation Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/accommodation/properties` | List properties with pagination |
+| GET | `/api/v1/accommodation/properties/:id` | Get property details |
+| GET | `/api/v1/accommodation/search` | Advanced search with filters |
+| GET | `/api/v1/accommodation/search/suggestions` | Autocomplete suggestions |
+| GET | `/api/v1/accommodation/search/near-college` | Search near a college |
+| POST | `/api/v1/accommodation/owners/register` | Register as PG owner |
+| GET | `/api/v1/accommodation/owners/dashboard` | Owner dashboard stats |
+| POST | `/api/v1/accommodation/bookings` | Create booking |
+| POST | `/api/v1/accommodation/inquiries` | Send property inquiry |
+| POST | `/api/v1/accommodation/wishlist/:id` | Add to wishlist |
+| GET | `/api/v1/accommodation/wishlist` | Get wishlist |
+
+> 📖 For complete FindPG documentation, see [docs/ACCOMMODATION_FEATURE.md](docs/ACCOMMODATION_FEATURE.md)
 
 > 📖 For complete API documentation, see the [docs/](docs/) folder.
 
