@@ -18,6 +18,39 @@
 
 ---
 
+## 🆕 Recent Updates
+
+### February 2026
+
+#### 🏠 Home Tuition Finder (NEW)
+A complete marketplace for home tutors where:
+- **Students/Professionals** can register as tutors through a 6-step onboarding wizard
+- **Parents** can search and filter verified tutors by city, subject, class, board, and price
+- **Admins** can approve/reject tutor applications with detailed verification workflow
+
+**Key Features:**
+- Multi-step registration: Personal Info → Tutor Type → Location → Qualifications → Fees & Availability → Profile
+- Advanced search with filters (subject, class, board, tutor type, gender, price range)
+- Contact request system for parents to reach tutors
+- Admin dashboard with pending approvals, statistics, and verification tools
+
+**New Files:**
+- `backend/auth-service/src/controllers/home-tutor.controller.ts`
+- `backend/auth-service/src/routes/home-tutor.routes.ts`
+- `backend/auth-service/src/models/HomeTutor.model.ts`
+- `backend/database/home-tutor-migration.sql`
+- `frontend/src/pages/HomeTutorOnboarding.tsx`
+- `frontend/src/pages/HomeTutorSearchPage.tsx`
+- `frontend/src/pages/admin/HomeTutorApproval.tsx`
+
+#### Other Updates
+- Navbar modernization with Snowflake-style design
+- Teacher profile image display with fallback initials
+- Fixed TypeScript errors across multiple components
+- All 10 backend services running on ports 3001-3010
+
+---
+
 ## 📋 Table of Contents
 
 - [Features](#-features)
@@ -42,7 +75,8 @@
 | 📊 **Psychometric Assessments** | Comprehensive personality and aptitude tests |
 | 🎓 **College Recommendations** | Data-driven college and course suggestions |
 | 👨‍🏫 **Teacher/Tutor Finder** | Find qualified teachers in your area |
-| 🏠 **Accommodation Service** | Student housing and roommate matching |
+| 🏠 **Home Tuition Finder** | Find verified home tutors, register as tutor to earn |
+| 🏘️ **Accommodation Service** | Student housing and roommate matching |
 | 📚 **Study Planner** | Personalized study schedules and tracking |
 | 👥 **Counselor Connect** | Connect with professional career counselors |
 
@@ -290,6 +324,21 @@ CareerPilot/
 | POST | `/api/chat` | Send message to AI |
 | GET | `/api/chat/history` | Get chat history |
 | WS | `/socket.io` | Real-time chat |
+
+### Home Tutor Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/v1/home-tutors/search` | Search verified tutors (public) |
+| GET | `/api/v1/home-tutors/profile/:id` | Get tutor profile (public) |
+| POST | `/api/v1/home-tutors/register` | Register as home tutor |
+| GET | `/api/v1/home-tutors/my-profile` | Get own tutor profile |
+| PUT | `/api/v1/home-tutors/my-profile` | Update tutor profile |
+| POST | `/api/v1/home-tutors/contact` | Send contact request |
+| GET | `/api/v1/home-tutors/admin/all` | Admin: List all tutors |
+| GET | `/api/v1/home-tutors/admin/pending` | Admin: Pending applications |
+| PUT | `/api/v1/home-tutors/admin/:id/verify` | Admin: Approve/reject tutor |
+| GET | `/api/v1/home-tutors/admin/stats` | Admin: Get statistics |
 
 > 📖 For complete API documentation, see the [docs/](docs/) folder.
 

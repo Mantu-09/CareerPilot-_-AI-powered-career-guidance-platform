@@ -1,0 +1,1073 @@
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useAuth } from '../context/AuthContext';
+import {
+  Search,
+  MapPin,
+  Star,
+  Filter,
+  Clock,
+  IndianRupee,
+  GraduationCap,
+  X,
+  CheckCircle,
+  Send,
+  Eye,
+  MessageCircle,
+  SlidersHorizontal
+} from 'lucide-react';
+
+const AUTH_BASE_URL = 'http://localhost:3001';
+
+interface HomeTutor {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  gender: string;
+  profile_image?: string;
+  tutor_type: string;
+  current_occupation?: string;
+  institution_name?: string;
+  city: string;
+  state: string;
+  area: string;
+  pincode: string;
+  service_radius_km: number;
+  subjects: string[];
+  classes: string[];
+  boards: string[];
+  languages: string[];
+  experience_years: number;
+  highest_qualification: string;
+  specializations: string[];
+  hourly_rate: number;
+  monthly_rate?: number;
+  is_negotiable: boolean;
+  demo_class_free: boolean;
+  available_days: string[];
+  available_time_slots: { morning?: boolean; afternoon?: boolean; evening?: boolean };
+  bio: string;
+  teaching_methodology?: string;
+  why_choose_me?: string;
+  rating: number;
+  total_reviews: number;
+  profile_views: number;
+  verification_status: string;
+}
+
+const tutorTypeLabels: Record<string, string> = {
+  student: 'College Student',
+  professional: 'Professional Tutor',
+  retired: 'Retired Teacher',
+  homemaker: 'Homemaker',
+  working: 'Working Professional'
+};
+
+const resolveImageUrl = (imagePath: string | null | undefined): string | null => {
+  if (!imagePath) return null;
+  if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+    return imagePath;
+  }
+  return `${AUTH_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+};
+
+const HomeTutorSearchPage: React.FC = () => {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  
+  const [tutors, setTutors] = useState<HomeTutor[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCity, setSelectedCity] = useState('');
+  const [selectedSubject, setSelectedSubject] = useState('');
+  const [selectedClass, setSelectedClass] = useState('');
+  const [selectedBoard, setSelectedBoard] = useState('');
+  const [selectedTutorType, setSelectedTutorType] = useState('');
+  const [selectedGender, setSelectedGender] = useState('');
+  const [minRate, setMinRate] = useState('');
+  const [maxRate, setMaxRate] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
+  const [selectedTutor, setSelectedTutor] = useState<HomeTutor | null>(null);
+  const [showContactModal, setShowContactModal] = useState(false);
+  
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: 12,
+    total: 0,
+    totalPages: 0
+  });
+
+  const subjects = [
+    'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Hindi',
+    'Computer Science', 'Economics', 'Accountancy', 'Business Studies',
+    'History', 'Geography', 'Political Science', 'Social Science'
+  ];
+
+  const classes = [
+    'Nursery', 'LKG', 'UKG', 'Class 1-5', 'Class 6-8', 'Class 9-10',
+    'Class 11-12', 'College Level', 'Competitive Exams'
+  ];
+
+  const boards = ['CBSE', 'ICSE', 'State Board', 'IB', 'IGCSE'];
+
+  const cities = [
+    'Delhi', 'Mumbai', 'Bangalore', 'Pune', 'Hyderabad', 'Chennai',
+    'Kolkata', 'Gurgaon', 'Noida', 'Patna', 'Jaipur', 'Lucknow'
+  ];
+
+  const fetchTutors = async () => {
+    setLoading(true);
+    try {
+      const params = new URLSearchParams();
+      params.append('page', pagination.page.toString());
+      params.append('limit', pagination.limit.toString());
+      
+      if (searchQuery) params.append('search', searchQuery);
+      if (selectedCity) params.append('city', selectedCity);
+      if (selectedSubject) params.append('subject', selectedSubject);
+      if (selectedClass) params.append('class_level', selectedClass);
+      if (selectedBoard) params.append('board', selectedBoard);
+      if (selectedTutorType) params.append('tutor_type', selectedTutorType);
+      if (selectedGender) params.append('gender', selectedGender);
+      if (minRate) params.append('min_rate', minRate);
+      if (maxRate) params.append('max_rate', maxRate);
+
+      const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/search?${params}`);
+      const data = await response.json();
+
+      if (data.success) {
+        setTutors(data.data.tutors);
+        setPagination(prev => ({
+          ...prev,
+          total: data.data.pagination.total,
+          totalPages: data.data.pagination.totalPages
+        }));
+      }
+    } catch (error) {
+      console.error('Error fetching tutors:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTutors();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pagination.page, selectedCity, selectedSubject, selectedClass, selectedBoard, selectedTutorType, selectedGender, minRate, maxRate]);
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    setPagination(prev => ({ ...prev, page: 1 }));
+    fetchTutors();
+  };
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCity('');
+    setSelectedSubject('');
+    setSelectedClass('');
+    setSelectedBoard('');
+    setSelectedTutorType('');
+    setSelectedGender('');
+    setMinRate('');
+    setMaxRate('');
+    setPagination(prev => ({ ...prev, page: 1 }));
+  };
+
+  const TutorCard: React.FC<{ tutor: HomeTutor }> = ({ tutor }) => {
+    const imageUrl = resolveImageUrl(tutor.profile_image);
+    
+    const getInitials = (name: string) => {
+      const parts = name.split(' ');
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+      return name.substring(0, 2).toUpperCase();
+    };
+    
+    const getGradientColor = (name: string) => {
+      const colors = [
+        'from-blue-500 to-indigo-600',
+        'from-purple-500 to-pink-600',
+        'from-green-500 to-teal-600',
+        'from-orange-500 to-red-600',
+        'from-cyan-500 to-blue-600'
+      ];
+      const index = name.charCodeAt(0) % colors.length;
+      return colors[index];
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden group"
+      >
+        {/* Header with gradient */}
+        <div className="h-24 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
+          {tutor.demo_class_free && (
+            <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
+              Free Demo
+            </div>
+          )}
+        </div>
+
+        {/* Profile Image */}
+        <div className="relative flex justify-center -mt-12">
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt={tutor.full_name}
+              className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg"
+            />
+          ) : (
+            <div className={`w-24 h-24 rounded-full border-4 border-white shadow-lg bg-gradient-to-br ${getGradientColor(tutor.full_name)} flex items-center justify-center`}>
+              <span className="text-2xl font-bold text-white">{getInitials(tutor.full_name)}</span>
+            </div>
+          )}
+          {tutor.verification_status === 'approved' && (
+            <div className="absolute bottom-0 right-1/2 transform translate-x-12 translate-y-1 bg-blue-500 rounded-full p-1">
+              <CheckCircle className="w-4 h-4 text-white" />
+            </div>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-5 pt-3">
+          <div className="text-center mb-4">
+            <h3 className="text-lg font-bold text-gray-800">{tutor.full_name}</h3>
+            <p className="text-sm text-indigo-600 font-medium">{tutorTypeLabels[tutor.tutor_type] || tutor.tutor_type}</p>
+            <div className="flex items-center justify-center gap-1 mt-1">
+              <MapPin className="w-3 h-3 text-gray-400" />
+              <span className="text-sm text-gray-500">{tutor.area}, {tutor.city}</span>
+            </div>
+          </div>
+
+          {/* Rating */}
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-full">
+              <Star className="w-4 h-4 text-yellow-500 fill-current" />
+              <span className="font-semibold text-gray-800">{tutor.rating.toFixed(1)}</span>
+            </div>
+            <span className="text-sm text-gray-500">({tutor.total_reviews} reviews)</span>
+          </div>
+
+          {/* Subjects */}
+          <div className="mb-4">
+            <div className="flex flex-wrap gap-1 justify-center">
+              {tutor.subjects.slice(0, 3).map((subject, idx) => (
+                <span key={idx} className="bg-gray-100 text-gray-700 text-xs px-2 py-1 rounded-full">
+                  {subject}
+                </span>
+              ))}
+              {tutor.subjects.length > 3 && (
+                <span className="bg-gray-100 text-gray-500 text-xs px-2 py-1 rounded-full">
+                  +{tutor.subjects.length - 3}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Classes */}
+          <div className="flex items-center justify-center gap-4 text-sm text-gray-600 mb-4">
+            <div className="flex items-center gap-1">
+              <GraduationCap className="w-4 h-4" />
+              <span>{tutor.classes.length} Classes</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Clock className="w-4 h-4" />
+              <span>{tutor.experience_years}y exp</span>
+            </div>
+          </div>
+
+          {/* Price */}
+          <div className="text-center mb-4">
+            <div className="flex items-center justify-center gap-1">
+              <IndianRupee className="w-5 h-5 text-green-600" />
+              <span className="text-2xl font-bold text-green-600">{tutor.hourly_rate}</span>
+              <span className="text-gray-500">/hour</span>
+            </div>
+            {tutor.is_negotiable && (
+              <span className="text-xs text-gray-400">Negotiable</span>
+            )}
+          </div>
+
+          {/* Actions */}
+          <div className="flex gap-2">
+            <button
+              onClick={() => setSelectedTutor(tutor)}
+              className="flex-1 py-2 bg-gray-100 text-gray-700 rounded-lg font-medium hover:bg-gray-200 transition flex items-center justify-center gap-1"
+            >
+              <Eye className="w-4 h-4" />
+              View
+            </button>
+            <button
+              onClick={() => {
+                setSelectedTutor(tutor);
+                setShowContactModal(true);
+              }}
+              className="flex-1 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition flex items-center justify-center gap-1"
+            >
+              <Send className="w-4 h-4" />
+              Contact
+            </button>
+          </div>
+        </div>
+      </motion.div>
+    );
+  };
+
+  // Contact Modal
+  const ContactModal: React.FC = () => {
+    const [formData, setFormData] = useState({
+      parent_name: user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '',
+      parent_phone: '',
+      parent_email: user?.email || '',
+      student_name: '',
+      student_class: '',
+      student_board: '',
+      subjects_needed: [] as string[],
+      preferred_days: [] as string[],
+      preferred_time: '',
+      location: '',
+      message: ''
+    });
+    const [submitting, setSubmitting] = useState(false);
+    const [success, setSuccess] = useState(false);
+    const [error, setError] = useState('');
+
+    const handleSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!user) {
+        navigate('/login', { state: { message: 'Please login to contact tutors' } });
+        return;
+      }
+
+      setSubmitting(true);
+      setError('');
+
+      try {
+        const token = localStorage.getItem('authToken');
+        const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/contact`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            tutor_id: selectedTutor?.id,
+            ...formData
+          })
+        });
+
+        const data = await response.json();
+        if (data.success) {
+          setSuccess(true);
+          setTimeout(() => {
+            setShowContactModal(false);
+            setSuccess(false);
+          }, 2000);
+        } else {
+          setError(data.message || 'Failed to send request');
+        }
+      } catch (err) {
+        setError('Failed to send contact request');
+      } finally {
+        setSubmitting(false);
+      }
+    };
+
+    if (!selectedTutor) return null;
+
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+        onClick={() => setShowContactModal(false)}
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+          onClick={e => e.stopPropagation()}
+        >
+          <div className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-xl font-bold text-gray-800">Contact {selectedTutor.full_name}</h3>
+              <button
+                onClick={() => setShowContactModal(false)}
+                className="p-2 hover:bg-gray-100 rounded-full"
+                title="Close contact form"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {success ? (
+              <div className="text-center py-8">
+                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="w-8 h-8 text-green-600" />
+                </div>
+                <h4 className="text-lg font-semibold text-gray-800">Request Sent!</h4>
+                <p className="text-gray-500">The tutor will contact you soon.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {error && (
+                  <div className="p-3 bg-red-50 text-red-700 rounded-lg text-sm">{error}</div>
+                )}
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Your Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.parent_name}
+                      onChange={e => setFormData(prev => ({ ...prev, parent_name: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      placeholder="Enter your name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Your Phone *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.parent_phone}
+                      onChange={e => setFormData(prev => ({ ...prev, parent_phone: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      placeholder="Enter phone number"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Your Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={formData.parent_email}
+                    onChange={e => setFormData(prev => ({ ...prev, parent_email: e.target.value }))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    placeholder="Enter email address"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Student Name *</label>
+                    <input
+                      type="text"
+                      required
+                      value={formData.student_name}
+                      onChange={e => setFormData(prev => ({ ...prev, student_name: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      placeholder="Enter student name"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Student Class *</label>
+                    <select
+                      required
+                      value={formData.student_class}
+                      onChange={e => setFormData(prev => ({ ...prev, student_class: e.target.value }))}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      title="Select student class"
+                    >
+                      <option value="">Select Class</option>
+                      {classes.map(c => <option key={c} value={c}>{c}</option>)}
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Board *</label>
+                  <select
+                    required
+                    value={formData.student_board}
+                    onChange={e => setFormData(prev => ({ ...prev, student_board: e.target.value }))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Select board"
+                  >
+                    <option value="">Select Board</option>
+                    {boards.map(b => <option key={b} value={b}>{b}</option>)}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Subjects Needed *</label>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedTutor.subjects.map(subject => (
+                      <button
+                        key={subject}
+                        type="button"
+                        onClick={() => setFormData(prev => ({
+                          ...prev,
+                          subjects_needed: prev.subjects_needed.includes(subject)
+                            ? prev.subjects_needed.filter(s => s !== subject)
+                            : [...prev.subjects_needed, subject]
+                        }))}
+                        className={`px-3 py-1 rounded-full text-sm ${
+                          formData.subjects_needed.includes(subject)
+                            ? 'bg-indigo-600 text-white'
+                            : 'bg-gray-100 text-gray-700'
+                        }`}
+                      >
+                        {subject}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Preferred Time *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Morning 9-11 AM"
+                    value={formData.preferred_time}
+                    onChange={e => setFormData(prev => ({ ...prev, preferred_time: e.target.value }))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Your Location *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Area, City"
+                    value={formData.location}
+                    onChange={e => setFormData(prev => ({ ...prev, location: e.target.value }))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Message (Optional)</label>
+                  <textarea
+                    value={formData.message}
+                    onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    rows={3}
+                    placeholder="Any specific requirements..."
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition disabled:opacity-50 flex items-center justify-center gap-2"
+                >
+                  {submitting ? (
+                    <>
+                      <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-5 h-5" />
+                      Send Request
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        </motion.div>
+      </motion.div>
+    );
+  };
+
+  // Tutor Detail Modal
+  const TutorDetailModal: React.FC = () => {
+    if (!selectedTutor || showContactModal) return null;
+    
+    const imageUrl = resolveImageUrl(selectedTutor.profile_image);
+    
+    const getInitials = (name: string) => {
+      const parts = name.split(' ');
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+      return name.substring(0, 2).toUpperCase();
+    };
+    
+    const getGradientColor = (name: string) => {
+      const colors = [
+        'from-blue-500 to-indigo-600',
+        'from-purple-500 to-pink-600',
+        'from-green-500 to-teal-600',
+        'from-orange-500 to-red-600',
+        'from-cyan-500 to-blue-600'
+      ];
+      const index = name.charCodeAt(0) % colors.length;
+      return colors[index];
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4"
+        onClick={() => setSelectedTutor(null)}
+      >
+        <motion.div
+          initial={{ scale: 0.9, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.9, opacity: 0 }}
+          className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          onClick={e => e.stopPropagation()}
+        >
+          {/* Header */}
+          <div className="h-32 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
+            <button
+              onClick={() => setSelectedTutor(null)}
+              className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 rounded-full text-white"
+              title="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Profile */}
+          <div className="px-6 pb-6">
+            <div className="flex flex-col md:flex-row md:items-end gap-4 -mt-16">
+              {imageUrl ? (
+                <img
+                  src={imageUrl}
+                  alt={selectedTutor.full_name}
+                  className="w-32 h-32 rounded-2xl object-cover border-4 border-white shadow-lg"
+                />
+              ) : (
+                <div className={`w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-gradient-to-br ${getGradientColor(selectedTutor.full_name)} flex items-center justify-center`}>
+                  <span className="text-4xl font-bold text-white">{getInitials(selectedTutor.full_name)}</span>
+                </div>
+              )}
+              <div className="flex-1 pb-2">
+                <div className="flex items-center gap-2">
+                  <h2 className="text-2xl font-bold text-gray-800">{selectedTutor.full_name}</h2>
+                  {selectedTutor.verification_status === 'approved' && (
+                    <div className="bg-blue-500 rounded-full p-1">
+                      <CheckCircle className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                </div>
+                <p className="text-indigo-600 font-medium">{tutorTypeLabels[selectedTutor.tutor_type]}</p>
+                <div className="flex items-center gap-1 text-gray-500">
+                  <MapPin className="w-4 h-4" />
+                  <span>{selectedTutor.area}, {selectedTutor.city}</span>
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="flex items-center gap-1 justify-end">
+                  <Star className="w-5 h-5 text-yellow-500 fill-current" />
+                  <span className="text-xl font-bold">{selectedTutor.rating.toFixed(1)}</span>
+                </div>
+                <p className="text-sm text-gray-500">{selectedTutor.total_reviews} reviews</p>
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-4 gap-4 mt-6 p-4 bg-gray-50 rounded-xl">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-indigo-600">{selectedTutor.experience_years}</div>
+                <div className="text-xs text-gray-500">Years Exp</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-600">₹{selectedTutor.hourly_rate}</div>
+                <div className="text-xs text-gray-500">Per Hour</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-purple-600">{selectedTutor.subjects.length}</div>
+                <div className="text-xs text-gray-500">Subjects</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-orange-600">{selectedTutor.profile_views}</div>
+                <div className="text-xs text-gray-500">Views</div>
+              </div>
+            </div>
+
+            {/* Bio */}
+            <div className="mt-6">
+              <h3 className="font-semibold text-gray-800 mb-2">About</h3>
+              <p className="text-gray-600">{selectedTutor.bio}</p>
+            </div>
+
+            {/* Teaching Methodology */}
+            {selectedTutor.teaching_methodology && (
+              <div className="mt-4">
+                <h3 className="font-semibold text-gray-800 mb-2">Teaching Methodology</h3>
+                <p className="text-gray-600">{selectedTutor.teaching_methodology}</p>
+              </div>
+            )}
+
+            {/* Subjects */}
+            <div className="mt-6">
+              <h3 className="font-semibold text-gray-800 mb-2">Subjects</h3>
+              <div className="flex flex-wrap gap-2">
+                {selectedTutor.subjects.map((subject, idx) => (
+                  <span key={idx} className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">
+                    {subject}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Classes */}
+            <div className="mt-4">
+              <h3 className="font-semibold text-gray-800 mb-2">Classes</h3>
+              <div className="flex flex-wrap gap-2">
+                {selectedTutor.classes.map((cls, idx) => (
+                  <span key={idx} className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
+                    {cls}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Boards */}
+            <div className="mt-4">
+              <h3 className="font-semibold text-gray-800 mb-2">Boards</h3>
+              <div className="flex flex-wrap gap-2">
+                {selectedTutor.boards.map((board, idx) => (
+                  <span key={idx} className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">
+                    {board}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Availability */}
+            <div className="mt-6">
+              <h3 className="font-semibold text-gray-800 mb-2">Availability</h3>
+              <div className="flex flex-wrap gap-2">
+                {selectedTutor.available_days.map((day, idx) => (
+                  <span key={idx} className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm capitalize">
+                    {day}
+                  </span>
+                ))}
+              </div>
+              <div className="flex gap-2 mt-2">
+                {selectedTutor.available_time_slots.morning && (
+                  <span className="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs">Morning</span>
+                )}
+                {selectedTutor.available_time_slots.afternoon && (
+                  <span className="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">Afternoon</span>
+                )}
+                {selectedTutor.available_time_slots.evening && (
+                  <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">Evening</span>
+                )}
+              </div>
+            </div>
+
+            {/* Features */}
+            <div className="mt-6 flex flex-wrap gap-3">
+              {selectedTutor.demo_class_free && (
+                <div className="flex items-center gap-1 text-green-600 text-sm">
+                  <CheckCircle className="w-4 h-4" />
+                  Free Demo Class
+                </div>
+              )}
+              {selectedTutor.is_negotiable && (
+                <div className="flex items-center gap-1 text-blue-600 text-sm">
+                  <CheckCircle className="w-4 h-4" />
+                  Fees Negotiable
+                </div>
+              )}
+              <div className="flex items-center gap-1 text-purple-600 text-sm">
+                <MapPin className="w-4 h-4" />
+                {selectedTutor.service_radius_km} km radius
+              </div>
+            </div>
+
+            {/* CTA */}
+            <div className="mt-6 flex gap-3">
+              <button
+                onClick={() => setShowContactModal(true)}
+                className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition flex items-center justify-center gap-2"
+              >
+                <MessageCircle className="w-5 h-5" />
+                Contact Now
+              </button>
+              <button
+                onClick={() => setSelectedTutor(null)}
+                className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Hero Section */}
+      <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white py-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold mb-3">Find Home Tutors Near You</h1>
+            <p className="text-lg text-white/90">Verified tutors for quality home education</p>
+          </div>
+
+          {/* Search Bar */}
+          <form onSubmit={handleSearch} className="max-w-3xl mx-auto">
+            <div className="flex flex-col md:flex-row gap-3 bg-white/10 backdrop-blur-sm rounded-2xl p-2">
+              <div className="flex-1 flex items-center bg-white rounded-xl px-4">
+                <Search className="w-5 h-5 text-gray-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search by subject, name, or location..."
+                  className="w-full py-3 px-3 text-gray-800 focus:outline-none"
+                />
+              </div>
+              <select
+                value={selectedCity}
+                onChange={e => setSelectedCity(e.target.value)}
+                className="px-4 py-3 bg-white text-gray-800 rounded-xl focus:outline-none"
+                title="Select city"
+              >
+                <option value="">All Cities</option>
+                {cities.map(city => <option key={city} value={city}>{city}</option>)}
+              </select>
+              <button
+                type="submit"
+                className="px-8 py-3 bg-white text-indigo-600 rounded-xl font-semibold hover:bg-gray-100 transition"
+              >
+                Search
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-8">
+        <div className="flex flex-col lg:flex-row gap-8">
+          {/* Filters Sidebar */}
+          <div className={`lg:w-64 ${showFilters ? 'block' : 'hidden lg:block'}`}>
+            <div className="bg-white rounded-2xl shadow-lg p-6 sticky top-4">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-gray-800 flex items-center gap-2">
+                  <SlidersHorizontal className="w-5 h-5" />
+                  Filters
+                </h3>
+                <button
+                  onClick={clearFilters}
+                  className="text-sm text-indigo-600 hover:underline"
+                >
+                  Clear All
+                </button>
+              </div>
+
+              <div className="space-y-4">
+                {/* Subject Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                  <select
+                    value={selectedSubject}
+                    onChange={e => setSelectedSubject(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Filter by subject"
+                  >
+                    <option value="">All Subjects</option>
+                    {subjects.map(s => <option key={s} value={s}>{s}</option>)}
+                  </select>
+                </div>
+
+                {/* Class Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Class</label>
+                  <select
+                    value={selectedClass}
+                    onChange={e => setSelectedClass(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Filter by class"
+                  >
+                    <option value="">All Classes</option>
+                    {classes.map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                </div>
+
+                {/* Board Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Board</label>
+                  <select
+                    value={selectedBoard}
+                    onChange={e => setSelectedBoard(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Filter by board"
+                  >
+                    <option value="">All Boards</option>
+                    {boards.map(b => <option key={b} value={b}>{b}</option>)}
+                  </select>
+                </div>
+
+                {/* Tutor Type Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Tutor Type</label>
+                  <select
+                    value={selectedTutorType}
+                    onChange={e => setSelectedTutorType(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Filter by tutor type"
+                  >
+                    <option value="">All Types</option>
+                    <option value="student">College Student</option>
+                    <option value="professional">Professional</option>
+                    <option value="retired">Retired Teacher</option>
+                    <option value="homemaker">Homemaker</option>
+                    <option value="working">Working Professional</option>
+                  </select>
+                </div>
+
+                {/* Gender Filter */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                  <select
+                    value={selectedGender}
+                    onChange={e => setSelectedGender(e.target.value)}
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    title="Filter by gender"
+                  >
+                    <option value="">Any</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                  </select>
+                </div>
+
+                {/* Price Range */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">Price Range (₹/hr)</label>
+                  <div className="flex gap-2">
+                    <input
+                      type="number"
+                      placeholder="Min"
+                      value={minRate}
+                      onChange={e => setMinRate(e.target.value)}
+                      className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    />
+                    <input
+                      type="number"
+                      placeholder="Max"
+                      value={maxRate}
+                      onChange={e => setMaxRate(e.target.value)}
+                      className="w-1/2 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Become a Tutor CTA */}
+              <div className="mt-6 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
+                <h4 className="font-semibold text-gray-800 mb-2">Want to Teach?</h4>
+                <p className="text-sm text-gray-600 mb-3">Register as a home tutor and start earning.</p>
+                <button
+                  onClick={() => navigate('/home-tutors/register')}
+                  className="w-full py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition"
+                >
+                  Become a Tutor
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Main Content */}
+          <div className="flex-1">
+            {/* Mobile Filter Toggle */}
+            <div className="lg:hidden mb-4">
+              <button
+                onClick={() => setShowFilters(!showFilters)}
+                className="w-full py-3 bg-white rounded-xl shadow flex items-center justify-center gap-2 text-gray-700"
+              >
+                <Filter className="w-5 h-5" />
+                {showFilters ? 'Hide Filters' : 'Show Filters'}
+              </button>
+            </div>
+
+            {/* Results Header */}
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-bold text-gray-800">
+                  {loading ? 'Searching...' : `${pagination.total} Tutors Found`}
+                </h2>
+                <p className="text-gray-500 text-sm">Verified home tutors in your area</p>
+              </div>
+            </div>
+
+            {/* Tutors Grid */}
+            {loading ? (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[...Array(6)].map((_, i) => (
+                  <div key={i} className="bg-white rounded-2xl shadow-lg p-6 animate-pulse">
+                    <div className="h-24 bg-gray-200 rounded-xl mb-4"></div>
+                    <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto mb-2"></div>
+                    <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
+                  </div>
+                ))}
+              </div>
+            ) : tutors.length === 0 ? (
+              <div className="text-center py-16 bg-white rounded-2xl shadow-lg">
+                <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Search className="w-10 h-10 text-gray-400" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">No Tutors Found</h3>
+                <p className="text-gray-500 mb-4">Try adjusting your filters or search query</p>
+                <button
+                  onClick={clearFilters}
+                  className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
+                >
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {tutors.map(tutor => (
+                  <TutorCard key={tutor.id} tutor={tutor} />
+                ))}
+              </div>
+            )}
+
+            {/* Pagination */}
+            {pagination.totalPages > 1 && (
+              <div className="flex justify-center mt-8 gap-2">
+                {Array.from({ length: pagination.totalPages }).map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setPagination(prev => ({ ...prev, page: i + 1 }))}
+                    className={`w-10 h-10 rounded-lg font-medium transition ${
+                      pagination.page === i + 1
+                        ? 'bg-indigo-600 text-white'
+                        : 'bg-white text-gray-700 hover:bg-gray-100'
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Modals */}
+      <AnimatePresence>
+        {selectedTutor && !showContactModal && <TutorDetailModal />}
+        {showContactModal && <ContactModal />}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default HomeTutorSearchPage;

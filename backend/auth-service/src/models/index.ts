@@ -21,6 +21,8 @@ import { Announcement, FAQ, Career } from './Content.model';
 import { Job, JobApplication } from './Job.model';
 import { College, CollegeCourse, CollegeReview, SavedCollege } from './College.model';
 import { Coaching, CoachingCourse, CoachingReview, SavedCoaching } from './Coaching.model';
+import HomeTutor from './HomeTutor.model';
+import TutorContactRequest from './TutorContactRequest.model';
 
 // Define Associations
 User.hasOne(UserProfile, {
@@ -93,6 +95,39 @@ RoommateMatch.belongsTo(RoommateProfile, {
 // College associations are defined in College.model.ts
 // Coaching associations are defined in Coaching.model.ts
 
+// HomeTutor - User Association
+User.hasOne(HomeTutor, {
+  foreignKey: 'user_id',
+  as: 'homeTutorProfile',
+  onDelete: 'CASCADE',
+});
+
+HomeTutor.belongsTo(User, {
+  foreignKey: 'user_id',
+  as: 'user',
+});
+
+// TutorContactRequest associations
+HomeTutor.hasMany(TutorContactRequest, {
+  foreignKey: 'tutor_id',
+  as: 'contactRequests',
+});
+
+TutorContactRequest.belongsTo(HomeTutor, {
+  foreignKey: 'tutor_id',
+  as: 'tutor',
+});
+
+User.hasMany(TutorContactRequest, {
+  foreignKey: 'parent_user_id',
+  as: 'tutorContactRequests',
+});
+
+TutorContactRequest.belongsTo(User, {
+  foreignKey: 'parent_user_id',
+  as: 'parent',
+});
+
 export {
   User,
   UserProfile,
@@ -123,6 +158,8 @@ export {
   CoachingCourse,
   CoachingReview,
   SavedCoaching,
+  HomeTutor,
+  TutorContactRequest,
 };
 
 export default {

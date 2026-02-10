@@ -21,3 +21,4 @@ export { default as ChatbotManagement } from './ChatbotManagement';
 export { default as StudyPlannerManagement } from './StudyPlannerManagement';
 export { default as InternshipJobManagement } from './InternshipJobManagement';
 export { default as CollegeManagement } from './CollegeManagement';
+export { default as HomeTutorApproval } from './HomeTutorApproval';

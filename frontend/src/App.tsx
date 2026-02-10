@@ -33,6 +33,10 @@ import JobsPage from './pages/JobsPage';
 // Coaching Institutes
 import CoachingPage from './pages/CoachingPage';
 
+// Home Tutors
+import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
+import HomeTutorOnboarding from './pages/HomeTutorOnboarding';
+
 // PG Owner Portal
 import { PGOwnerLayout } from './pages/pg-owner';
 
@@ -129,6 +133,11 @@ function App() {
             {/* Coaching Institutes */}
             <Route path="/coaching" element={<CoachingPage />} />
             <Route path="/coaching-institutes" element={<CoachingPage />} />
+            
+            {/* Home Tutors */}
+            <Route path="/home-tutors" element={<HomeTutorSearchPage />} />
+            <Route path="/home-tutors/register" element={<HomeTutorOnboarding />} />
+            <Route path="/home-tuition" element={<HomeTutorSearchPage />} />
             
             {/* Admin Routes - AdminLayout handles its own internal routing */}
             <Route path="/admin/*" element={<AdminLayout />} />
