@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
+import { EmptyState } from '../components/common';
 import {
   Search,
   MapPin,
@@ -1018,19 +1019,26 @@ const HomeTutorSearchPage: React.FC = () => {
                 ))}
               </div>
             ) : tutors.length === 0 ? (
-              <div className="text-center py-16 bg-white rounded-2xl shadow-lg">
-                <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Search className="w-10 h-10 text-gray-400" />
-                </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">No Tutors Found</h3>
-                <p className="text-gray-500 mb-4">Try adjusting your filters or search query</p>
-                <button
-                  onClick={clearFilters}
-                  className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition"
-                >
-                  Clear Filters
-                </button>
-              </div>
+              // Check if any filters are applied
+              (searchQuery || selectedCity || selectedSubject || selectedClass || selectedBoard || selectedTutorType || selectedGender || minRate || maxRate) ? (
+                <EmptyState
+                  type="no-results"
+                  title="No Tutors Found"
+                  description="We couldn't find tutors matching your criteria. Try adjusting your filters or search in a different location."
+                  icon={<Search className="w-10 h-10 text-gray-400" />}
+                  onClearFilters={clearFilters}
+                  onRefresh={fetchTutors}
+                />
+              ) : (
+                <EmptyState
+                  type="coming-soon"
+                  title="Home Tutors Coming Soon!"
+                  description="We're onboarding verified home tutors in your city. Be the first to register as a tutor or check back soon!"
+                  featureName="Home Tuition Finder"
+                  launchInfo="Tutors are being verified and will be available shortly"
+                  onRefresh={fetchTutors}
+                />
+              )
             ) : (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {tutors.map(tutor => (

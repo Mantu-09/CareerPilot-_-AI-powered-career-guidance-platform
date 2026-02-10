@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import axios from 'axios';
+import { EmptyState } from '../components/common';
 import {
   Search,
   MapPin,
@@ -628,11 +629,31 @@ const TeacherSearchPage: React.FC = () => {
                     <div className="loader"></div>
                   </div>
                 ) : filteredTeachers.length === 0 ? (
-                  <div className="text-center py-20">
-                    <GraduationCap className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                    <h3 className="text-xl font-semibold text-gray-700 mb-2">No teachers found</h3>
-                    <p className="text-gray-500">Try adjusting your search or filters</p>
-                  </div>
+                  // Check if any filters are applied
+                  (searchQuery || selectedCity || selectedSubject || selectedMode) ? (
+                    <EmptyState
+                      type="no-results"
+                      title="No Teachers Found"
+                      description="We couldn't find teachers matching your criteria. Try adjusting your filters or search differently."
+                      icon={<GraduationCap className="w-10 h-10 text-gray-400" />}
+                      onClearFilters={clearFilters}
+                    />
+                  ) : teachers.length === 0 ? (
+                    <EmptyState
+                      type="coming-soon"
+                      title="Teachers Coming Soon!"
+                      description="We're onboarding verified teachers and tutors in your city. Register as a teacher or check back soon!"
+                      featureName="Teacher Finder"
+                      launchInfo="Teachers are being verified and will be available shortly"
+                    />
+                  ) : (
+                    <EmptyState
+                      type="no-results"
+                      title="No Verified Teachers Yet"
+                      description="All teachers shown are verified. New applications are being processed."
+                      icon={<GraduationCap className="w-10 h-10 text-gray-400" />}
+                    />
+                  )
                 ) : (
                   <div className="grid md:grid-cols-2 gap-6">
                     {filteredTeachers.map((teacher, index) => (
@@ -773,11 +794,24 @@ const TeacherSearchPage: React.FC = () => {
                 </button>
 
                 {filteredInstitutes.length === 0 ? (
-                  <div className="text-center py-20">
-                    <Building2 className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                    <h3 className="text-xl font-semibold text-gray-700 mb-2">No institutes found</h3>
-                    <p className="text-gray-500">Try adjusting your search or filters</p>
-                  </div>
+                  // Check if any filters are applied
+                  (coachingSearchQuery || selectedCoachingCity || selectedSpecialization || selectedCoachingType) ? (
+                    <EmptyState
+                      type="no-results"
+                      title="No Coaching Institutes Found"
+                      description="We couldn't find institutes matching your criteria. Try adjusting your filters."
+                      icon={<Building2 className="w-10 h-10 text-gray-400" />}
+                      onClearFilters={clearCoachingFilters}
+                    />
+                  ) : (
+                    <EmptyState
+                      type="coming-soon"
+                      title="Coaching Institutes Coming Soon!"
+                      description="We're partnering with top coaching institutes across India. Check back soon for verified listings!"
+                      featureName="Coaching Finder"
+                      launchInfo="We're verifying coaching institutes for quality assurance"
+                    />
+                  )
                 ) : (
                   <div className="grid gap-6">
                     {filteredInstitutes.map((institute, index) => (
