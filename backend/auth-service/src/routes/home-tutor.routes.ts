@@ -1,0 +1,79 @@
+/**
+ * Home Tutor Routes
+ * 
+ * API endpoints for home tuition feature
+ */
+
+import { Router } from 'express';
+import { authenticate, authorize } from '../middleware/auth.middleware';
+import { UserRole } from '../types';
+import {
+  registerAsTutor,
+  getMyTutorProfile,
+  updateTutorProfile,
+  searchTutors,
+  getTutorById,
+  requestContact,
+  getMyContactRequests,
+  updateContactRequestStatus,
+  adminGetAllTutors,
+  adminGetPendingTutors,
+  adminVerifyTutor,
+  adminGetTutorStats
+} from '../controllers/home-tutor.controller';
+
+const router = Router();
+
+// =====================================================
+// PUBLIC ROUTES - Browse Tutors
+// =====================================================
+
+// Search verified home tutors (public)
+router.get('/search', searchTutors);
+
+// Get tutor profile by ID (public - only approved tutors)
+router.get('/profile/:id', getTutorById);
+
+// =====================================================
+// AUTHENTICATED USER ROUTES
+// =====================================================
+
+// Register as a home tutor
+router.post('/register', authenticate, registerAsTutor);
+
+// Get my tutor profile
+router.get('/my-profile', authenticate, getMyTutorProfile);
+
+// Update my tutor profile
+router.put('/my-profile', authenticate, updateTutorProfile);
+
+// Contact request to a tutor
+router.post('/contact', authenticate, requestContact);
+
+// =====================================================
+// TUTOR-SPECIFIC ROUTES (for registered tutors)
+// =====================================================
+
+// Get contact requests received (for tutors)
+router.get('/contact-requests', authenticate, getMyContactRequests);
+
+// Respond to contact request
+router.put('/contact-requests/:requestId', authenticate, updateContactRequestStatus);
+
+// =====================================================
+// ADMIN ROUTES
+// =====================================================
+
+// Get all tutors (admin)
+router.get('/admin/all', authenticate, authorize(UserRole.ADMIN, UserRole.SUPER_ADMIN), adminGetAllTutors);
+
+// Get pending tutors for verification
+router.get('/admin/pending', authenticate, authorize(UserRole.ADMIN, UserRole.SUPER_ADMIN), adminGetPendingTutors);
+
+// Get tutor statistics
+router.get('/admin/stats', authenticate, authorize(UserRole.ADMIN, UserRole.SUPER_ADMIN), adminGetTutorStats);
+
+// Verify/Approve/Reject tutor
+router.put('/admin/:id/verify', authenticate, authorize(UserRole.ADMIN, UserRole.SUPER_ADMIN), adminVerifyTutor);
+
+export default router;
