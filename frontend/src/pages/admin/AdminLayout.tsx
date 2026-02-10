@@ -55,6 +55,7 @@ import StudyPlannerManagement from './StudyPlannerManagement';
 import InternshipJobManagement from './InternshipJobManagement';
 import CollegeManagement from './CollegeManagement';
 import CoachingManagement from './CoachingManagement';
+import HomeTutorApproval from './HomeTutorApproval';
 
 // Admin roles that can access the dashboard
 const ADMIN_ROLES = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator', 'admin'];
@@ -76,6 +77,7 @@ const getMenuItems = (role: string) => {
     { path: '/admin/teachers', icon: UserCheck, label: 'Teacher Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
     { path: '/admin/counselors', icon: Brain, label: 'Counselor Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
     { path: '/admin/pg-owners', icon: Building2, label: 'PG Owner Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
+    { path: '/admin/home-tutors', icon: Home, label: 'Home Tutor Approval', roles: ['super_admin', 'platform_admin', 'content_manager', 'moderator'] },
     { path: '/admin/support', icon: Headphones, label: 'Support Tickets', roles: ['super_admin', 'platform_admin', 'support'] },
     { path: '/admin/bookings', icon: Calendar, label: 'Bookings', roles: ['super_admin', 'platform_admin', 'support'] },
     { path: '/admin/financials', icon: IndianRupee, label: 'Financials', roles: ['super_admin', 'platform_admin'] },
@@ -289,6 +291,7 @@ const AdminLayout: React.FC = () => {
             <Route path="teachers" element={<TeacherApproval />} />
             <Route path="counselors" element={<CounselorApproval />} />
             <Route path="pg-owners" element={<PGOwnerApproval />} />
+            <Route path="home-tutors" element={<HomeTutorApproval />} />
             <Route path="support" element={<SupportTickets />} />
             <Route path="bookings" element={<BookingManagement />} />
             <Route path="financials" element={<FinancialManagement />} />
