@@ -130,7 +130,8 @@ const RegisterPage: React.FC = () => {
         } else if (formData.role === 'pg_owner') {
           navigate('/pg-owner');
         } else {
-          navigate('/');
+          // For students, redirect to profile completion for personalized AI guidance
+          navigate('/profile/complete');
         }
       } else {
         setErrors({ submit: result.error || 'Registration failed. Please try again.' });

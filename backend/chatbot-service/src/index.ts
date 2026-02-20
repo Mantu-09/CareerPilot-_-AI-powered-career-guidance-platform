@@ -6,11 +6,107 @@ import helmet from 'helmet';
 import dotenv from 'dotenv';
 import { CareerPilotChatbot } from './services/chatbotService';
 import { getSuggestedPrompts, getPromptById, fillPromptTemplate } from './data/promptTemplates';
-import { ChatContext } from './types';
+import { ChatContext, StudentProfile } from './types';
 import rateLimit from 'express-rate-limit';
+import axios from 'axios';
 
 // Load environment variables
 dotenv.config();
+
+const app = express();
+const httpServer = createServer(app);
+
+// Auth service URL for fetching student profiles
+const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
+
+/**
+ * Fetch student profile from auth service for RAG context
+ */
+async function fetchStudentProfile(userId: string, authToken?: string): Promise<StudentProfile | undefined> {
+  try {
+    if (!authToken) {
+      console.log('No auth token provided, skipping profile fetch');
+      return undefined;
+    }
+
+    const response = await axios.get(`${AUTH_SERVICE_URL}/api/v1/profile/ai-context`, {
+      headers: {
+        'Authorization': `Bearer ${authToken}`,
+        'Content-Type': 'application/json'
+      },
+      timeout: 5000
+    });
+
+    if (response.data.success && response.data.data) {
+      const profileData = response.data.data;
+      
+      // Map the profile data to StudentProfile interface
+      const studentProfile: StudentProfile = {
+        id: userId,
+        name: profileData.fullName || profileData.firstName || 'Student',
+        email: profileData.email || '',
+        phone: profileData.phone,
+        currentClass: mapEducationLevel(profileData.educationLevel),
+        academicPercentage: profileData.percentage12th || profileData.percentageGraduation,
+        strongSubjects: profileData.strongSubjects || [],
+        favoriteSubjects: profileData.strongSubjects || [],
+        careerGoals: profileData.careerGoals,
+        interests: profileData.hobbiesInterests || [],
+        personalityTraits: profileData.personalityType ? [profileData.personalityType] : [],
+        assessmentCompleted: profileData.assessmentHistory?.length > 0,
+        hollandCode: profileData.hollandCode,
+        bigFiveScores: profileData.bigFiveScores,
+        aptitudeScores: profileData.aptitudeScores,
+        city: profileData.city || '',
+        state: profileData.state || '',
+        pincode: profileData.pincode,
+        category: profileData.category,
+        budgetRange: profileData.budgetForEducation,
+        financialCategory: mapFinancialCategory(profileData.budgetForEducation),
+        recentSearches: [],
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      };
+
+      console.log(`✅ Fetched student profile for RAG context: ${studentProfile.name}`);
+      return studentProfile;
+    }
+
+    return undefined;
+  } catch (error) {
+    if (axios.isAxiosError(error)) {
+      console.error('Error fetching student profile:', error.message);
+    } else {
+      console.error('Error fetching student profile:', error);
+    }
+    return undefined;
+  }
+}
+
+/**
+ * Map education level string to the expected format
+ */
+function mapEducationLevel(level?: string): '10' | '11' | '12' | 'graduation' | 'postgraduation' {
+  if (!level) return '10';
+  const levelLower = level.toLowerCase();
+  if (levelLower.includes('10')) return '10';
+  if (levelLower.includes('11')) return '11';
+  if (levelLower.includes('12')) return '12';
+  if (levelLower.includes('grad') || levelLower.includes('ug')) return 'graduation';
+  if (levelLower.includes('post') || levelLower.includes('pg') || levelLower.includes('master')) return 'postgraduation';
+  return '10';
+}
+
+/**
+ * Map budget to financial category
+ */
+function mapFinancialCategory(budget?: string): 'low' | 'medium' | 'high' {
+  if (!budget) return 'medium';
+  const budgetLower = budget.toLowerCase();
+  if (budgetLower.includes('less') || budgetLower.includes('low') || budgetLower.includes('<')) return 'low';
+  if (budgetLower.includes('high') || budgetLower.includes('>10') || budgetLower.includes('unlimited')) return 'high';
+  return 'medium';
+}
 
 const app = express();
 const httpServer = createServer(app);
@@ -85,6 +181,7 @@ app.get('/api/v1/chat/suggested-prompts', async (req: Request, res: Response) =>
 app.post('/api/v1/chat/message', chatRateLimiter, async (req: Request, res: Response) => {
   try {
     const { message, userId, sessionId, userType } = req.body;
+    const authToken = req.headers.authorization?.replace('Bearer ', '');
     
     if (!message || !userId || !sessionId) {
       return res.status(400).json({
@@ -93,8 +190,8 @@ app.post('/api/v1/chat/message', chatRateLimiter, async (req: Request, res: Resp
       });
     }
     
-    // TODO: Fetch student profile from database
-    const studentProfile = undefined;
+    // Fetch student profile for personalized RAG context
+    const studentProfile = await fetchStudentProfile(userId, authToken);
     
     const context: ChatContext = {
       userId,
@@ -132,12 +229,13 @@ io.on('connection', (socket) => {
     userId: string;
     sessionId: string;
     userType: 'student' | 'parent';
+    authToken?: string;
   }) => {
     try {
       console.log(`📨 Received message from ${data.userId}: ${data.message.substring(0, 50)}...`);
       
-      // TODO: Fetch student profile from database
-      const studentProfile = undefined;
+      // Fetch student profile for personalized RAG context
+      const studentProfile = await fetchStudentProfile(data.userId, data.authToken);
       
       // Build chat context
       const context: ChatContext = {
@@ -185,6 +283,7 @@ io.on('connection', (socket) => {
     promptId: string;
     userId: string;
     sessionId: string;
+    authToken?: string;
   }) => {
     try {
       const prompt = getPromptById(data.promptId);
@@ -197,10 +296,17 @@ io.on('connection', (socket) => {
         return;
       }
       
-      // TODO: Fetch user data to fill template
+      // Fetch student profile to fill template with personalized data
+      const studentProfile = await fetchStudentProfile(data.userId, data.authToken);
+      
       const userData = {
-        student_class: '10',
-        interests: 'Science, Technology',
+        student_class: studentProfile?.currentClass || '10',
+        interests: studentProfile?.interests?.join(', ') || 'Science, Technology',
+        career_goals: studentProfile?.careerGoals || '',
+        strong_subjects: studentProfile?.strongSubjects?.join(', ') || '',
+        name: studentProfile?.name || 'Student',
+        city: studentProfile?.city || '',
+        state: studentProfile?.state || '',
         // Add more fields as needed
       };
       

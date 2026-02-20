@@ -55,9 +55,11 @@ interface Property {
   owner_email?: string;
   address_line1?: string;
   min_rent?: number;
+  max_rent?: number;
   total_beds?: number;
   total_reviews?: number;
   gender_preference?: string;
+  room_types?: string;
 }
 
 interface Booking {
@@ -138,6 +140,16 @@ const initialPropertyForm = {
   availableBeds: 1,
   totalRooms: 1,
   availableRooms: 1,
+  // Room type breakdown
+  roomTypes: {
+    single: { total: 0, available: 0, rent: 0 },
+    doubleShare: { total: 0, available: 0, rent: 0 },
+    tripleShare: { total: 0, available: 0, rent: 0 },
+    fourShare: { total: 0, available: 0, rent: 0 },
+    dormitory: { total: 0, available: 0, rent: 0, bedsPerRoom: 6 }
+  },
+  // Nearby colleges/universities with distance
+  nearbyColleges: [] as { name: string; distance: number; unit: 'km' | 'm' }[],
   amenities: [] as string[],
   foodAvailable: false,
   foodType: 'veg' as 'veg' | 'non_veg' | 'both',
@@ -208,11 +220,19 @@ const AccommodationManagement: React.FC = () => {
   const [editImages, setEditImages] = useState<PropertyImage[]>([]);
   const [editSubmitting, setEditSubmitting] = useState(false);
   const [editAmenities, setEditAmenities] = useState<string[]>([]);
-  const [editTab, setEditTab] = useState<'images' | 'amenities' | 'rooms'>('images');
+  const [editTab, setEditTab] = useState<'images' | 'amenities' | 'rooms' | 'room_types'>('images');
+  const [editRoomTypes, setEditRoomTypes] = useState({
+    single: { total: 0, available: 0, rent: 0 },
+    doubleShare: { total: 0, available: 0, rent: 0 },
+    tripleShare: { total: 0, available: 0, rent: 0 },
+    fourShare: { total: 0, available: 0, rent: 0 },
+    dormitory: { total: 0, available: 0, rent: 0, bedsPerRoom: 6 }
+  });
   const [newRoom, setNewRoom] = useState({
     room_name: '',
-    room_type: 'single' as 'single' | 'double' | 'triple' | 'dormitory',
-    total_beds: 1,
+    room_type: 'single' as 'single' | 'double' | 'triple' | 'four' | 'dormitory',
+    total_beds: 0,
+    available_beds: 0,
     rent_per_bed: 0,
     is_attached_bathroom: false,
     is_ac: false,
@@ -467,10 +487,22 @@ const AccommodationManagement: React.FC = () => {
     setEditImages([]);
     setEditAmenities(property.amenities || []);
     setEditTab('images');
+    // Initialize room types from property data
+    const existingRoomTypes = property.room_types 
+      ? (typeof property.room_types === 'string' ? JSON.parse(property.room_types) : property.room_types)
+      : {};
+    setEditRoomTypes({
+      single: existingRoomTypes.single || { total: 0, available: 0, rent: 0 },
+      doubleShare: existingRoomTypes.doubleShare || { total: 0, available: 0, rent: 0 },
+      tripleShare: existingRoomTypes.tripleShare || { total: 0, available: 0, rent: 0 },
+      fourShare: existingRoomTypes.fourShare || { total: 0, available: 0, rent: 0 },
+      dormitory: existingRoomTypes.dormitory || { total: 0, available: 0, rent: 0, bedsPerRoom: 6 }
+    });
     setNewRoom({
       room_name: '',
       room_type: 'single',
-      total_beds: 1,
+      total_beds: 0,
+      available_beds: 0,
       rent_per_bed: property.rent || property.min_rent || 0,
       is_attached_bathroom: false,
       is_ac: false,
@@ -538,7 +570,8 @@ const AccommodationManagement: React.FC = () => {
         setNewRoom({
           room_name: '',
           room_type: 'single',
-          total_beds: 1,
+          total_beds: 0,
+          available_beds: 0,
           rent_per_bed: editingProperty.rent || editingProperty.min_rent || 0,
           is_attached_bathroom: false,
           is_ac: false,
@@ -550,6 +583,82 @@ const AccommodationManagement: React.FC = () => {
       }
     } catch (error: any) {
       alert('Failed to add room: ' + error.message);
+    } finally {
+      setEditSubmitting(false);
+    }
+  };
+
+  // Save room types for existing property
+  const handleSaveRoomTypes = async () => {
+    if (!editingProperty) return;
+
+    // Calculate totals
+    const totalRooms = (editRoomTypes.single.total || 0) + 
+                       (editRoomTypes.doubleShare.total || 0) + 
+                       (editRoomTypes.tripleShare.total || 0) + 
+                       (editRoomTypes.fourShare.total || 0) + 
+                       (editRoomTypes.dormitory.total || 0);
+    
+    const availableRooms = (editRoomTypes.single.available || 0) + 
+                           (editRoomTypes.doubleShare.available || 0) + 
+                           (editRoomTypes.tripleShare.available || 0) + 
+                           (editRoomTypes.fourShare.available || 0) + 
+                           (editRoomTypes.dormitory.available || 0);
+    
+    const totalBeds = (editRoomTypes.single.total || 0) * 1 + 
+                      (editRoomTypes.doubleShare.total || 0) * 2 + 
+                      (editRoomTypes.tripleShare.total || 0) * 3 + 
+                      (editRoomTypes.fourShare.total || 0) * 4 + 
+                      (editRoomTypes.dormitory.total || 0) * (editRoomTypes.dormitory.bedsPerRoom || 6);
+    
+    const availableBeds = (editRoomTypes.single.available || 0) * 1 + 
+                          (editRoomTypes.doubleShare.available || 0) * 2 + 
+                          (editRoomTypes.tripleShare.available || 0) * 3 + 
+                          (editRoomTypes.fourShare.available || 0) * 4 + 
+                          (editRoomTypes.dormitory.available || 0) * (editRoomTypes.dormitory.bedsPerRoom || 6);
+
+    // Calculate min/max rent
+    const rents = [
+      editRoomTypes.single.rent,
+      editRoomTypes.doubleShare.rent,
+      editRoomTypes.tripleShare.rent,
+      editRoomTypes.fourShare.rent,
+      editRoomTypes.dormitory.rent
+    ].filter(r => r > 0);
+    
+    const minRent = rents.length > 0 ? Math.min(...rents) : editingProperty.min_rent || 0;
+    const maxRent = rents.length > 0 ? Math.max(...rents) : editingProperty.max_rent || minRent;
+
+    setEditSubmitting(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const response = await fetch(`${API_BASE_URL}/admin/properties/${editingProperty.id}`, {
+        method: 'PUT',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          room_types: editRoomTypes,
+          total_rooms: totalRooms,
+          available_rooms: availableRooms,
+          total_beds: totalBeds,
+          available_beds: availableBeds,
+          min_rent: minRent,
+          max_rent: maxRent
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        alert('Room types updated successfully!');
+        fetchProperties();
+      } else {
+        throw new Error(data.message || 'Failed to update room types');
+      }
+    } catch (error: any) {
+      console.error('Error updating room types:', error);
+      alert('Failed to update room types: ' + error.message);
     } finally {
       setEditSubmitting(false);
     }
@@ -774,11 +883,52 @@ const AccommodationManagement: React.FC = () => {
 
   // Submit new property (admin-added, auto-verified)
   const handleSubmitProperty = async () => {
+    // Calculate totals from roomTypes
+    const totalRooms = (propertyForm.roomTypes?.single?.total || 0) + 
+                       (propertyForm.roomTypes?.doubleShare?.total || 0) + 
+                       (propertyForm.roomTypes?.tripleShare?.total || 0) + 
+                       (propertyForm.roomTypes?.fourShare?.total || 0) + 
+                       (propertyForm.roomTypes?.dormitory?.total || 0);
+    
+    const availableRooms = (propertyForm.roomTypes?.single?.available || 0) + 
+                           (propertyForm.roomTypes?.doubleShare?.available || 0) + 
+                           (propertyForm.roomTypes?.tripleShare?.available || 0) + 
+                           (propertyForm.roomTypes?.fourShare?.available || 0) + 
+                           (propertyForm.roomTypes?.dormitory?.available || 0);
+    
+    const totalBeds = (propertyForm.roomTypes?.single?.total || 0) * 1 + 
+                      (propertyForm.roomTypes?.doubleShare?.total || 0) * 2 + 
+                      (propertyForm.roomTypes?.tripleShare?.total || 0) * 3 + 
+                      (propertyForm.roomTypes?.fourShare?.total || 0) * 4 + 
+                      (propertyForm.roomTypes?.dormitory?.total || 0) * (propertyForm.roomTypes?.dormitory?.bedsPerRoom || 6);
+    
+    const availableBeds = (propertyForm.roomTypes?.single?.available || 0) * 1 + 
+                          (propertyForm.roomTypes?.doubleShare?.available || 0) * 2 + 
+                          (propertyForm.roomTypes?.tripleShare?.available || 0) * 3 + 
+                          (propertyForm.roomTypes?.fourShare?.available || 0) * 4 + 
+                          (propertyForm.roomTypes?.dormitory?.available || 0) * (propertyForm.roomTypes?.dormitory?.bedsPerRoom || 6);
+
+    // Calculate min and max rent from roomTypes
+    const rents = [
+      propertyForm.roomTypes?.single?.rent,
+      propertyForm.roomTypes?.doubleShare?.rent,
+      propertyForm.roomTypes?.tripleShare?.rent,
+      propertyForm.roomTypes?.fourShare?.rent,
+      propertyForm.roomTypes?.dormitory?.rent
+    ].filter(r => r && r > 0) as number[];
+    
+    const minRent = rents.length > 0 ? Math.min(...rents) : (propertyForm.rent || 0);
+    const maxRent = rents.length > 0 ? Math.max(...rents) : (propertyForm.rent || minRent);
+
     // Validation
     if (!propertyForm.title || !propertyForm.city || !propertyForm.state || 
-        !propertyForm.address || !propertyForm.rent || !propertyForm.ownerName || 
-        !propertyForm.ownerPhone) {
-      alert('Please fill in all required fields');
+        !propertyForm.ownerName || !propertyForm.ownerPhone) {
+      alert('Please fill in all required fields (Property Name, City, State, Owner Name, Owner Phone)');
+      return;
+    }
+
+    if (minRent <= 0 && propertyForm.rent <= 0) {
+      alert('Please enter rent for at least one room type');
       return;
     }
 
@@ -790,6 +940,7 @@ const AccommodationManagement: React.FC = () => {
       let uploadedImages: { url: string; type: string; caption: string }[] = [];
       
       if (propertyForm.images.length > 0) {
+        console.log('Uploading images:', propertyForm.images.length);
         const imagesToUpload = propertyForm.images.map(img => ({
           url: img.preview, // base64 data
           type: img.type,
@@ -806,6 +957,7 @@ const AccommodationManagement: React.FC = () => {
         });
 
         const uploadData = await uploadResponse.json();
+        console.log('Upload response:', uploadData);
         
         if (uploadData.success && uploadData.data?.images) {
           // Convert local paths to full URLs
@@ -815,7 +967,12 @@ const AccommodationManagement: React.FC = () => {
             type: img.type,
             caption: img.caption
           }));
+          console.log('Processed uploaded images:', uploadedImages);
+        } else {
+          console.error('Image upload failed:', uploadData);
         }
+      } else {
+        console.log('No images to upload');
       }
       
       // Create property with uploaded image URLs
@@ -836,15 +993,17 @@ const AccommodationManagement: React.FC = () => {
           city: propertyForm.city,
           state: propertyForm.state,
           pincode: propertyForm.pincode,
-          min_rent: propertyForm.rent,
-          max_rent: propertyForm.rent,
+          min_rent: minRent || propertyForm.rent,
+          max_rent: maxRent || propertyForm.rent,
           security_deposit: propertyForm.deposit,
           maintenance_charges: propertyForm.maintenanceCharges,
           electricity_charges: propertyForm.electricityIncluded ? 'included' : 'extra',
-          total_beds: propertyForm.totalBeds,
-          available_beds: propertyForm.availableBeds,
-          total_rooms: propertyForm.totalRooms,
-          available_rooms: propertyForm.availableRooms,
+          total_beds: totalBeds || propertyForm.totalBeds,
+          available_beds: availableBeds || propertyForm.availableBeds,
+          total_rooms: totalRooms || propertyForm.totalRooms,
+          available_rooms: availableRooms || propertyForm.availableRooms,
+          room_types: propertyForm.roomTypes,
+          nearby_colleges: propertyForm.nearbyColleges,
           food_available: propertyForm.foodAvailable,
           food_type: propertyForm.foodType,
           food_charges: propertyForm.foodCharges,
@@ -1774,45 +1933,543 @@ const AccommodationManagement: React.FC = () => {
                     </div>
 
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-800 mb-4">Capacity</h3>
-                      <div className="grid grid-cols-4 gap-4">
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
-                          <input
-                            type="number"
-                            value={propertyForm.totalRooms || ''}
-                            onChange={(e) => handleFormChange('totalRooms', Number(e.target.value))}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                          />
+                      <h3 className="text-lg font-semibold text-gray-800 mb-4">Room Types & Capacity</h3>
+                      <p className="text-sm text-gray-500 mb-4">Specify how many rooms of each type are available. This helps students find exactly what they need.</p>
+                      
+                      {/* Room Type Cards */}
+                      <div className="space-y-4">
+                        {/* Single Room */}
+                        <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-2xl">🛏️</span>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">Single Room</h4>
+                              <p className="text-xs text-gray-500">1 bed per room - Private occupancy</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Total Rooms</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.single?.total || 0}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: {
+                                      ...prev.roomTypes,
+                                      single: { ...prev.roomTypes.single, total: val, available: Math.min(prev.roomTypes.single.available, val) }
+                                    }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Available</label>
+                              <input
+                                type="number"
+                                min="0"
+                                max={propertyForm.roomTypes?.single?.total || 0}
+                                value={propertyForm.roomTypes?.single?.available || 0}
+                                onChange={(e) => {
+                                  const val = Math.min(Number(e.target.value), propertyForm.roomTypes?.single?.total || 0);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, single: { ...prev.roomTypes.single, available: val } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Rent ₹/month</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.single?.rent || ''}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, single: { ...prev.roomTypes.single, rent: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="8000"
+                              />
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Available Rooms</label>
-                          <input
-                            type="number"
-                            value={propertyForm.availableRooms || ''}
-                            onChange={(e) => handleFormChange('availableRooms', Number(e.target.value))}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                          />
+
+                        {/* Double Sharing */}
+                        <div className="bg-green-50 rounded-xl p-4 border border-green-100">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-2xl">🛏️🛏️</span>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">Double Sharing</h4>
+                              <p className="text-xs text-gray-500">2 beds per room - Share with 1 roommate</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Total Rooms</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.doubleShare?.total || 0}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: {
+                                      ...prev.roomTypes,
+                                      doubleShare: { ...prev.roomTypes.doubleShare, total: val, available: Math.min(prev.roomTypes.doubleShare.available, val) }
+                                    }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Available</label>
+                              <input
+                                type="number"
+                                min="0"
+                                max={propertyForm.roomTypes?.doubleShare?.total || 0}
+                                value={propertyForm.roomTypes?.doubleShare?.available || 0}
+                                onChange={(e) => {
+                                  const val = Math.min(Number(e.target.value), propertyForm.roomTypes?.doubleShare?.total || 0);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, doubleShare: { ...prev.roomTypes.doubleShare, available: val } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Rent ₹/bed/month</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.doubleShare?.rent || ''}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, doubleShare: { ...prev.roomTypes.doubleShare, rent: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="5000"
+                              />
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Beds</label>
-                          <input
-                            type="number"
-                            value={propertyForm.totalBeds || ''}
-                            onChange={(e) => handleFormChange('totalBeds', Number(e.target.value))}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                          />
+
+                        {/* Triple Sharing */}
+                        <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-100">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-2xl">👥</span>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">Triple Sharing</h4>
+                              <p className="text-xs text-gray-500">3 beds per room - Share with 2 roommates</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Total Rooms</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.tripleShare?.total || 0}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: {
+                                      ...prev.roomTypes,
+                                      tripleShare: { ...prev.roomTypes.tripleShare, total: val, available: Math.min(prev.roomTypes.tripleShare.available, val) }
+                                    }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Available</label>
+                              <input
+                                type="number"
+                                min="0"
+                                max={propertyForm.roomTypes?.tripleShare?.total || 0}
+                                value={propertyForm.roomTypes?.tripleShare?.available || 0}
+                                onChange={(e) => {
+                                  const val = Math.min(Number(e.target.value), propertyForm.roomTypes?.tripleShare?.total || 0);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, tripleShare: { ...prev.roomTypes.tripleShare, available: val } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Rent ₹/bed/month</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.tripleShare?.rent || ''}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, tripleShare: { ...prev.roomTypes.tripleShare, rent: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="4000"
+                              />
+                            </div>
+                          </div>
                         </div>
-                        <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Available Beds</label>
-                          <input
-                            type="number"
-                            value={propertyForm.availableBeds || ''}
-                            onChange={(e) => handleFormChange('availableBeds', Number(e.target.value))}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg"
-                          />
+
+                        {/* Four Sharing */}
+                        <div className="bg-purple-50 rounded-xl p-4 border border-purple-100">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-2xl">👨‍👩‍👦‍👦</span>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">Four Sharing</h4>
+                              <p className="text-xs text-gray-500">4 beds per room - Share with 3 roommates</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-3 gap-3">
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Total Rooms</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.fourShare?.total || 0}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: {
+                                      ...prev.roomTypes,
+                                      fourShare: { ...prev.roomTypes.fourShare, total: val, available: Math.min(prev.roomTypes.fourShare.available, val) }
+                                    }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Available</label>
+                              <input
+                                type="number"
+                                min="0"
+                                max={propertyForm.roomTypes?.fourShare?.total || 0}
+                                value={propertyForm.roomTypes?.fourShare?.available || 0}
+                                onChange={(e) => {
+                                  const val = Math.min(Number(e.target.value), propertyForm.roomTypes?.fourShare?.total || 0);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, fourShare: { ...prev.roomTypes.fourShare, available: val } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Rent ₹/bed/month</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.fourShare?.rent || ''}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, fourShare: { ...prev.roomTypes.fourShare, rent: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="3500"
+                              />
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Dormitory */}
+                        <div className="bg-orange-50 rounded-xl p-4 border border-orange-100">
+                          <div className="flex items-center gap-3 mb-3">
+                            <span className="text-2xl">🏢</span>
+                            <div>
+                              <h4 className="font-semibold text-gray-900">Dormitory</h4>
+                              <p className="text-xs text-gray-500">6+ beds per room - Budget-friendly option</p>
+                            </div>
+                          </div>
+                          <div className="grid grid-cols-4 gap-3">
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Total Rooms</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.dormitory?.total || 0}
+                                onChange={(e) => {
+                                  const val = Number(e.target.value);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: {
+                                      ...prev.roomTypes,
+                                      dormitory: { ...prev.roomTypes.dormitory, total: val, available: Math.min(prev.roomTypes.dormitory.available, val) }
+                                    }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Available</label>
+                              <input
+                                type="number"
+                                min="0"
+                                max={propertyForm.roomTypes?.dormitory?.total || 0}
+                                value={propertyForm.roomTypes?.dormitory?.available || 0}
+                                onChange={(e) => {
+                                  const val = Math.min(Number(e.target.value), propertyForm.roomTypes?.dormitory?.total || 0);
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, dormitory: { ...prev.roomTypes.dormitory, available: val } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="0"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Beds/Room</label>
+                              <input
+                                type="number"
+                                min="5"
+                                value={propertyForm.roomTypes?.dormitory?.bedsPerRoom || 6}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, dormitory: { ...prev.roomTypes.dormitory, bedsPerRoom: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="6"
+                              />
+                            </div>
+                            <div>
+                              <label className="block text-xs font-medium text-gray-600 mb-1">Rent ₹/bed/month</label>
+                              <input
+                                type="number"
+                                min="0"
+                                value={propertyForm.roomTypes?.dormitory?.rent || ''}
+                                onChange={(e) => {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    roomTypes: { ...prev.roomTypes, dormitory: { ...prev.roomTypes.dormitory, rent: Number(e.target.value) } }
+                                  }));
+                                }}
+                                className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                placeholder="2500"
+                              />
+                            </div>
+                          </div>
                         </div>
                       </div>
+
+                      {/* Summary Card */}
+                      <div className="mt-6 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-4 text-white">
+                        <h4 className="font-semibold mb-3">Capacity Summary</h4>
+                        <div className="grid grid-cols-4 gap-4 text-center">
+                          <div className="bg-white/20 rounded-lg p-3">
+                            <p className="text-2xl font-bold">
+                              {(propertyForm.roomTypes?.single?.total || 0) + 
+                               (propertyForm.roomTypes?.doubleShare?.total || 0) + 
+                               (propertyForm.roomTypes?.tripleShare?.total || 0) + 
+                               (propertyForm.roomTypes?.fourShare?.total || 0) + 
+                               (propertyForm.roomTypes?.dormitory?.total || 0)}
+                            </p>
+                            <p className="text-xs text-white/80">Total Rooms</p>
+                          </div>
+                          <div className="bg-white/20 rounded-lg p-3">
+                            <p className="text-2xl font-bold">
+                              {(propertyForm.roomTypes?.single?.available || 0) + 
+                               (propertyForm.roomTypes?.doubleShare?.available || 0) + 
+                               (propertyForm.roomTypes?.tripleShare?.available || 0) + 
+                               (propertyForm.roomTypes?.fourShare?.available || 0) + 
+                               (propertyForm.roomTypes?.dormitory?.available || 0)}
+                            </p>
+                            <p className="text-xs text-white/80">Available Rooms</p>
+                          </div>
+                          <div className="bg-white/20 rounded-lg p-3">
+                            <p className="text-2xl font-bold">
+                              {(propertyForm.roomTypes?.single?.total || 0) * 1 + 
+                               (propertyForm.roomTypes?.doubleShare?.total || 0) * 2 + 
+                               (propertyForm.roomTypes?.tripleShare?.total || 0) * 3 + 
+                               (propertyForm.roomTypes?.fourShare?.total || 0) * 4 + 
+                               (propertyForm.roomTypes?.dormitory?.total || 0) * (propertyForm.roomTypes?.dormitory?.bedsPerRoom || 6)}
+                            </p>
+                            <p className="text-xs text-white/80">Total Beds</p>
+                          </div>
+                          <div className="bg-white/20 rounded-lg p-3">
+                            <p className="text-2xl font-bold">
+                              ₹{Math.min(
+                                ...[
+                                  propertyForm.roomTypes?.single?.rent,
+                                  propertyForm.roomTypes?.doubleShare?.rent,
+                                  propertyForm.roomTypes?.tripleShare?.rent,
+                                  propertyForm.roomTypes?.fourShare?.rent,
+                                  propertyForm.roomTypes?.dormitory?.rent
+                                ].filter(r => r && r > 0) as number[]
+                              ) || 0}
+                            </p>
+                            <p className="text-xs text-white/80">Starting From</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Nearby Colleges/Universities */}
+                    <div>
+                      <h3 className="text-lg font-semibold text-gray-800 mb-2">Nearby Universities & Colleges</h3>
+                      <p className="text-sm text-gray-500 mb-4">Add colleges/universities near this property so students can easily find accommodation near their institution.</p>
+                      
+                      {/* Existing nearby colleges */}
+                      <div className="space-y-3 mb-4">
+                        {propertyForm.nearbyColleges?.map((college, index) => (
+                          <div key={index} className="flex items-center gap-3 bg-gray-50 p-3 rounded-lg">
+                            <span className="text-xl">🎓</span>
+                            <div className="flex-1">
+                              <p className="font-medium text-gray-900">{college.name}</p>
+                              <p className="text-sm text-gray-500">{college.distance} {college.unit} away</p>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setPropertyForm(prev => ({
+                                  ...prev,
+                                  nearbyColleges: prev.nearbyColleges.filter((_, i) => i !== index)
+                                }));
+                              }}
+                              className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition"
+                              title="Remove college"
+                            >
+                              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                              </svg>
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Add new college */}
+                      <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
+                        <h4 className="font-medium text-gray-800 mb-3">Add Nearby College/University</h4>
+                        <div className="grid grid-cols-12 gap-3">
+                          <div className="col-span-6">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">College/University Name</label>
+                            <input
+                              type="text"
+                              id="newCollegeName"
+                              placeholder="e.g., IIT Delhi, Delhi University"
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                            />
+                          </div>
+                          <div className="col-span-3">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">Distance</label>
+                            <input
+                              type="number"
+                              id="newCollegeDistance"
+                              min="0"
+                              step="0.1"
+                              placeholder="e.g., 2.5"
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                            />
+                          </div>
+                          <div className="col-span-2">
+                            <label className="block text-xs font-medium text-gray-600 mb-1">Unit</label>
+                            <select
+                              id="newCollegeUnit"
+                              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                              title="Distance unit"
+                            >
+                              <option value="km">km</option>
+                              <option value="m">meters</option>
+                            </select>
+                          </div>
+                          <div className="col-span-1 flex items-end">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nameInput = document.getElementById('newCollegeName') as HTMLInputElement;
+                                const distanceInput = document.getElementById('newCollegeDistance') as HTMLInputElement;
+                                const unitSelect = document.getElementById('newCollegeUnit') as HTMLSelectElement;
+                                
+                                const name = nameInput?.value?.trim();
+                                const distance = parseFloat(distanceInput?.value);
+                                const unit = unitSelect?.value as 'km' | 'm';
+                                
+                                if (name && distance > 0) {
+                                  setPropertyForm(prev => ({
+                                    ...prev,
+                                    nearbyColleges: [...(prev.nearbyColleges || []), { name, distance, unit }]
+                                  }));
+                                  // Clear inputs
+                                  nameInput.value = '';
+                                  distanceInput.value = '';
+                                }
+                              }}
+                              className="w-full px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-sm font-medium"
+                              title="Add college"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                        
+                        {/* Quick Add Popular Colleges */}
+                        <div className="mt-4">
+                          <p className="text-xs text-gray-500 mb-2">Quick add popular institutions:</p>
+                          <div className="flex flex-wrap gap-2">
+                            {['IIT', 'NIT', 'AIIMS', 'DU', 'JNU', 'BHU', 'IIM', 'Delhi University', 'State University'].map((name) => (
+                              <button
+                                key={name}
+                                type="button"
+                                onClick={() => {
+                                  const nameInput = document.getElementById('newCollegeName') as HTMLInputElement;
+                                  if (nameInput) nameInput.value = name;
+                                }}
+                                className="px-2 py-1 text-xs bg-white border border-gray-200 rounded-full hover:bg-blue-100 hover:border-blue-300 transition"
+                              >
+                                {name}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Added colleges count */}
+                      {(propertyForm.nearbyColleges?.length || 0) > 0 && (
+                        <div className="mt-3 flex items-center gap-2 text-sm text-green-600">
+                          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          {propertyForm.nearbyColleges.length} college(s) added
+                        </div>
+                      )}
                     </div>
 
                     <div>
@@ -2225,6 +2882,12 @@ const AccommodationManagement: React.FC = () => {
                   📷 Images
                 </button>
                 <button
+                  onClick={() => setEditTab('room_types')}
+                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'room_types' ? 'text-green-600 border-b-2 border-green-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}
+                >
+                  🏠 Room Types
+                </button>
+                <button
                   onClick={() => setEditTab('amenities')}
                   className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'amenities' ? 'text-green-600 border-b-2 border-green-600 bg-white' : 'text-gray-500 hover:text-gray-700'}`}
                 >
@@ -2319,6 +2982,235 @@ const AccommodationManagement: React.FC = () => {
                   </div>
                 )}
 
+                {/* Room Types Tab */}
+                {editTab === 'room_types' && (
+                  <div className="space-y-6">
+                    <div className="bg-indigo-50 border border-indigo-200 rounded-lg p-4">
+                      <p className="text-indigo-800 text-sm">
+                        <strong>Configure room types and availability.</strong> Set the number of rooms, available rooms, and rent for each sharing type.
+                      </p>
+                    </div>
+
+                    {/* Single Room */}
+                    <div className="bg-blue-50 rounded-xl p-4 border border-blue-200">
+                      <h4 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
+                        🛏️ Single Room (1 person per room)
+                      </h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.single.total}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, single: { ...prev.single, total: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Available</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.single.available}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, single: { ...prev.single, available: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Rent (₹/month)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.single.rent}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, single: { ...prev.single, rent: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Double Sharing */}
+                    <div className="bg-green-50 rounded-xl p-4 border border-green-200">
+                      <h4 className="font-semibold text-green-800 mb-3 flex items-center gap-2">
+                        👥 Double Sharing (2 persons per room)
+                      </h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.doubleShare.total}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, doubleShare: { ...prev.doubleShare, total: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Available</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.doubleShare.available}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, doubleShare: { ...prev.doubleShare, available: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Rent (₹/bed/month)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.doubleShare.rent}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, doubleShare: { ...prev.doubleShare, rent: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Triple Sharing */}
+                    <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-200">
+                      <h4 className="font-semibold text-yellow-800 mb-3 flex items-center gap-2">
+                        👨‍👩‍👦 Triple Sharing (3 persons per room)
+                      </h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.tripleShare.total}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, tripleShare: { ...prev.tripleShare, total: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Available</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.tripleShare.available}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, tripleShare: { ...prev.tripleShare, available: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Rent (₹/bed/month)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.tripleShare.rent}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, tripleShare: { ...prev.tripleShare, rent: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Four Sharing */}
+                    <div className="bg-purple-50 rounded-xl p-4 border border-purple-200">
+                      <h4 className="font-semibold text-purple-800 mb-3 flex items-center gap-2">
+                        👨‍👩‍👦‍👦 Four Sharing (4 persons per room)
+                      </h4>
+                      <div className="grid grid-cols-3 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.fourShare.total}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, fourShare: { ...prev.fourShare, total: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Available</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.fourShare.available}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, fourShare: { ...prev.fourShare, available: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Rent (₹/bed/month)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.fourShare.rent}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, fourShare: { ...prev.fourShare, rent: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Dormitory */}
+                    <div className="bg-orange-50 rounded-xl p-4 border border-orange-200">
+                      <h4 className="font-semibold text-orange-800 mb-3 flex items-center gap-2">
+                        🏢 Dormitory (6+ persons per room)
+                      </h4>
+                      <div className="grid grid-cols-4 gap-4">
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.dormitory.total}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, dormitory: { ...prev.dormitory, total: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Available</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.dormitory.available}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, dormitory: { ...prev.dormitory, available: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Beds/Room</label>
+                          <input
+                            type="number"
+                            min="1"
+                            value={editRoomTypes.dormitory.bedsPerRoom || 6}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, dormitory: { ...prev.dormitory, bedsPerRoom: parseInt(e.target.value) || 6 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-sm font-medium text-gray-700 mb-1">Rent (₹/bed)</label>
+                          <input
+                            type="number"
+                            min="0"
+                            value={editRoomTypes.dormitory.rent}
+                            onChange={(e) => setEditRoomTypes(prev => ({ ...prev, dormitory: { ...prev.dormitory, rent: parseInt(e.target.value) || 0 } }))}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Save Button */}
+                    <button
+                      onClick={handleSaveRoomTypes}
+                      disabled={editSubmitting}
+                      className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+                    >
+                      {editSubmitting ? (
+                        <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Saving...</>
+                      ) : (
+                        <>💾 Save Room Types</>
+                      )}
+                    </button>
+                  </div>
+                )}
+
                 {/* Amenities Tab */}
                 {editTab === 'amenities' && (
                   <div className="space-y-6">
@@ -2375,16 +3267,6 @@ const AccommodationManagement: React.FC = () => {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Room Name</label>
-                        <input
-                          type="text"
-                          value={newRoom.room_name}
-                          onChange={(e) => setNewRoom(prev => ({ ...prev, room_name: e.target.value }))}
-                          placeholder="e.g., Room 101, Deluxe Room"
-                          className="w-full border rounded-lg px-3 py-2"
-                        />
-                      </div>
-                      <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Room Type</label>
                         <select
                           value={newRoom.room_type}
@@ -2394,26 +3276,40 @@ const AccommodationManagement: React.FC = () => {
                           <option value="single">Single Sharing</option>
                           <option value="double">Double Sharing</option>
                           <option value="triple">Triple Sharing</option>
+                          <option value="four">Four Sharing</option>
                           <option value="dormitory">Dormitory</option>
                         </select>
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Total Beds</label>
-                        <input
-                          type="number"
-                          min={1}
-                          value={newRoom.total_beds}
-                          onChange={(e) => setNewRoom(prev => ({ ...prev, total_beds: parseInt(e.target.value) || 1 }))}
-                          className="w-full border rounded-lg px-3 py-2"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Rent per Bed (₹)</label>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Rent per Month (₹)</label>
                         <input
                           type="number"
                           min={0}
                           value={newRoom.rent_per_bed}
                           onChange={(e) => setNewRoom(prev => ({ ...prev, rent_per_bed: parseInt(e.target.value) || 0 }))}
+                          placeholder="Monthly rent for this room type"
+                          className="w-full border rounded-lg px-3 py-2"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Total Rooms</label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={newRoom.total_beds}
+                          onChange={(e) => setNewRoom(prev => ({ ...prev, total_beds: parseInt(e.target.value) || 0 }))}
+                          placeholder="Total rooms of this type"
+                          className="w-full border rounded-lg px-3 py-2"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">Available Rooms</label>
+                        <input
+                          type="number"
+                          min={0}
+                          value={newRoom.available_beds || 0}
+                          onChange={(e) => setNewRoom(prev => ({ ...prev, available_beds: parseInt(e.target.value) || 0 }))}
+                          placeholder="Currently available"
                           className="w-full border rounded-lg px-3 py-2"
                         />
                       </div>

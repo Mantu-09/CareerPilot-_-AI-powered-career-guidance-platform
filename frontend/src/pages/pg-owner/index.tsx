@@ -3,6 +3,7 @@ import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import PGOwnerOnboarding from './PGOwnerOnboarding';
+import PropertyEditPage from './PropertyEditPage';
 
 // Icons
 const DashboardIcon = () => (
@@ -595,6 +596,7 @@ const PGOwnerLayout: React.FC = () => {
           <Routes>
             <Route path="/" element={<OwnerDashboard />} />
             <Route path="/properties" element={<OwnerProperties />} />
+            <Route path="/properties/:propertyId/edit" element={<PropertyEditPage />} />
             <Route path="/inquiries" element={<OwnerInquiries />} />
             <Route path="/bookings" element={<OwnerBookings />} />
             <Route path="/reviews" element={<OwnerBookings />} />

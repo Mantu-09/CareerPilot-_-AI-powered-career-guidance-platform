@@ -126,11 +126,14 @@ const CollegesPage: React.FC = () => {
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/public?${params}`);
       const data = await response.json();
       if (data.success) {
-        setColleges(data.data.colleges);
-        setTotalPages(data.data.pagination?.totalPages || 1);
+        setColleges(data.data?.colleges || []);
+        setTotalPages(data.data?.pagination?.totalPages || 1);
+      } else {
+        setColleges([]);
       }
     } catch (error) {
       console.error('Error fetching colleges:', error);
+      setColleges([]);
     } finally {
       setLoading(false);
     }
@@ -141,10 +144,13 @@ const CollegesPage: React.FC = () => {
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/featured`);
       const data = await response.json();
       if (data.success) {
-        setFeaturedColleges(data.data.colleges);
+        setFeaturedColleges(data.data?.colleges || []);
+      } else {
+        setFeaturedColleges([]);
       }
     } catch (error) {
       console.error('Error fetching featured colleges:', error);
+      setFeaturedColleges([]);
     }
   };
 
@@ -152,8 +158,12 @@ const CollegesPage: React.FC = () => {
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/filters`);
       const data = await response.json();
-      if (data.success) {
-        setFilterOptions(data.data);
+      if (data.success && data.data) {
+        setFilterOptions({
+          types: data.data.types || [],
+          categories: data.data.categories || [],
+          states: data.data.states || []
+        });
       }
     } catch (error) {
       console.error('Error fetching filter options:', error);
@@ -169,7 +179,8 @@ const CollegesPage: React.FC = () => {
       });
       const data = await response.json();
       if (data.success) {
-        setSavedColleges(data.data.savedColleges.map((s: { collegeId: string }) => s.collegeId));
+        const savedList = data.data?.savedColleges || [];
+        setSavedColleges(savedList.map((s: { collegeId: string }) => s.collegeId));
       }
     } catch (error) {
       console.error('Error fetching saved colleges:', error);
@@ -313,7 +324,7 @@ const CollegesPage: React.FC = () => {
                       className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800">All Types</option>
-                      {filterOptions.types.map(type => (
+                      {(filterOptions.types || []).map(type => (
                         <option key={type} value={type} className="text-gray-800">{type.toUpperCase()}</option>
                       ))}
                     </select>
@@ -323,7 +334,7 @@ const CollegesPage: React.FC = () => {
                       className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800">All Categories</option>
-                      {filterOptions.categories.map(cat => (
+                      {(filterOptions.categories || []).map(cat => (
                         <option key={cat} value={cat} className="text-gray-800">{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
                       ))}
                     </select>
@@ -333,7 +344,7 @@ const CollegesPage: React.FC = () => {
                       className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800">All States</option>
-                      {filterOptions.states.map(state => (
+                      {(filterOptions.states || []).map(state => (
                         <option key={state} value={state} className="text-gray-800">{state}</option>
                       ))}
                     </select>
@@ -366,14 +377,14 @@ const CollegesPage: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Featured Colleges */}
-        {featuredColleges.length > 0 && !search && !selectedType && !selectedCategory && !selectedState && (
+        {(featuredColleges?.length || 0) > 0 && !search && !selectedType && !selectedCategory && !selectedState && (
           <section className="mb-12">
             <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
               <Star className="h-6 w-6 text-yellow-500" />
               Featured Colleges
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {featuredColleges.slice(0, 3).map(college => (
+              {(featuredColleges || []).slice(0, 3).map(college => (
                 <motion.div
                   key={college.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -450,7 +461,7 @@ const CollegesPage: React.FC = () => {
                 : 'All Colleges'}
             </h2>
             <p className="text-gray-500">
-              {colleges.length} colleges found
+              {(colleges?.length || 0)} colleges found
             </p>
           </div>
 
@@ -458,7 +469,7 @@ const CollegesPage: React.FC = () => {
             <div className="flex items-center justify-center py-12">
               <RefreshCw className="h-8 w-8 animate-spin text-blue-600" />
             </div>
-          ) : colleges.length === 0 ? (
+          ) : (colleges?.length || 0) === 0 ? (
             <div className="text-center py-12 bg-white rounded-xl">
               <GraduationCap className="h-16 w-16 text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-700 mb-2">No Colleges Found</h3>
@@ -473,7 +484,7 @@ const CollegesPage: React.FC = () => {
           ) : (
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {colleges.map((college, index) => (
+                {(colleges || []).map((college, index) => (
                   <motion.div
                     key={college.id}
                     initial={{ opacity: 0, y: 20 }}

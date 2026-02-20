@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config();
 
 const isProduction = process.env.NODE_ENV === 'production';
-const useSQLite = process.env.USE_SQLITE === 'true';
+const useSQLite = process.env.USE_SQLITE === 'true'; // Set USE_SQLITE=true in .env to use SQLite
 
 const postgresConfig: Options = {
   dialect: 'postgres',
@@ -13,7 +13,7 @@ const postgresConfig: Options = {
   port: Number(process.env.DB_PORT) || 5432,
   database: process.env.DB_NAME || 'carrierpilot',
   username: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
+  password: process.env.DB_PASSWORD || 'mantu3503',
   logging: isProduction ? false : console.log,
   pool: {
     max: 20,
@@ -55,9 +55,20 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
       await sequelize.authenticate();
       console.log('✅ Accommodation Service: Database connected successfully');
       
-      // Sync models - use force: false to avoid dropping tables
+      // Sync models 
       await sequelize.sync({ force: false });
       console.log('📊 Accommodation Service: Models synchronized');
+      
+      // Manually add room_types column if it doesn't exist
+      try {
+        await sequelize.query(`ALTER TABLE properties ADD COLUMN room_types TEXT;`);
+        console.log('📊 Added room_types column');
+      } catch (e: any) {
+        // Column might already exist
+        if (!e.message.includes('duplicate column') && !e.message.includes('already exists')) {
+          console.log('ℹ️ room_types column may already exist');
+        }
+      }
       
       return;
     } catch (error: any) {

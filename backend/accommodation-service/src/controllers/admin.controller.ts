@@ -31,6 +31,7 @@ export const createAdminProperty = async (req: Request, res: Response) => {
       metro_distance_km,
       nearby_bus_stand,
       nearby_railway,
+      room_types,
       min_rent,
       max_rent,
       security_deposit,
@@ -121,6 +122,7 @@ export const createAdminProperty = async (req: Request, res: Response) => {
       longitude,
       google_maps_link,
       nearby_colleges: nearby_colleges ? JSON.stringify(nearby_colleges) : undefined,
+      room_types: room_types ? JSON.stringify(room_types) : undefined,
       nearby_metro,
       metro_distance_km,
       nearby_bus_stand,
@@ -166,9 +168,11 @@ export const createAdminProperty = async (req: Request, res: Response) => {
     }
 
     // Add images if provided
+    console.log('Images received for property creation:', images);
     if (images && Array.isArray(images) && images.length > 0) {
+      console.log(`Creating ${images.length} property images...`);
       for (let i = 0; i < images.length; i++) {
-        await PropertyImage.create({
+        const imageData = {
           property_id: property.id,
           image_url: images[i].url || images[i],
           thumbnail_url: images[i].thumbnail || images[i].url || images[i],
@@ -176,8 +180,13 @@ export const createAdminProperty = async (req: Request, res: Response) => {
           caption: images[i].caption || `Property image ${i + 1}`,
           is_primary: i === 0,
           display_order: i + 1
-        });
+        };
+        console.log(`Creating image ${i + 1}:`, imageData.image_url);
+        await PropertyImage.create(imageData);
       }
+      console.log('All images created successfully');
+    } else {
+      console.log('No images provided for property');
     }
 
     // Fetch complete property with associations
@@ -415,6 +424,58 @@ export const deleteProperty = async (req: Request, res: Response) => {
       success: false,
       message: 'Failed to delete property',
       error: error instanceof Error ? error.message : 'Unknown error'
+    });
+  }
+};
+
+/**
+ * Update property details (room_types, totals, etc.)
+ */
+export const updateProperty = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const updateData = req.body;
+
+    const property = await Property.findByPk(id);
+    if (!property) {
+      return res.status(404).json({
+        success: false,
+        message: 'Property not found'
+      });
+    }
+
+    // Handle room_types JSON
+    if (updateData.room_types && typeof updateData.room_types === 'object') {
+      updateData.room_types = JSON.stringify(updateData.room_types);
+    }
+
+    // Handle nearby_colleges JSON
+    if (updateData.nearby_colleges && Array.isArray(updateData.nearby_colleges)) {
+      updateData.nearby_colleges = JSON.stringify(updateData.nearby_colleges);
+    }
+
+    await property.update(updateData);
+
+    // Fetch updated property with associations
+    const updatedProperty = await Property.findByPk(id, {
+      include: [
+        { model: PropertyOwner, as: 'owner', attributes: ['id', 'owner_name', 'phone', 'email', 'is_verified'] },
+        { model: PropertyImage, as: 'images', order: [['display_order', 'ASC']] },
+        { model: Amenity, as: 'amenities', through: { attributes: [] } }
+      ]
+    });
+
+    res.json({
+      success: true,
+      message: 'Property updated successfully',
+      data: updatedProperty
+    });
+  } catch (error: any) {
+    console.error('Error updating property:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to update property',
+      error: error?.message || 'Unknown error'
     });
   }
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
@@ -16,6 +17,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AIChatPage from './pages/AIChatPage';
 import ProfilePage from './pages/ProfilePage';
+import ProfileCompletionPage from './pages/ProfileCompletionPage';
 import SettingsPage from './pages/SettingsPage';
 import PapersPage from './pages/PapersPage';
 
@@ -67,7 +69,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // For portal layouts (admin, teacher, etc.), render without navbar wrapper
   if (isPortalRoute) {
     return (
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
         <main className="flex-1">
           {children}
         </main>
@@ -77,7 +79,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
   // For main app, use the horizontal navbar layout
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
         {children}
@@ -89,8 +91,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
 function App() {
   return (
-    <AuthProvider>
-      <Router>
+    <ThemeProvider>
+      <AuthProvider>
+        <Router>
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -107,6 +110,7 @@ function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile/complete" element={<ProfileCompletionPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             
             {/* Previous Year Papers Routes */}
@@ -151,9 +155,10 @@ function App() {
             {/* PG Owner Portal Routes */}
             <Route path="/pg-owner/*" element={<PGOwnerLayout />} />
           </Routes>
-        </Layout>
-      </Router>
-    </AuthProvider>
+          </Layout>
+        </Router>
+      </AuthProvider>
+    </ThemeProvider>
   );
 }
 

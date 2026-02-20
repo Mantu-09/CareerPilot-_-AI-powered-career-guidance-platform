@@ -6,6 +6,7 @@ const router = Router();
 // Admin property management
 router.post('/properties', adminController.createAdminProperty);
 router.get('/properties', adminController.getAdminProperties);
+router.put('/properties/:id', adminController.updateProperty);
 router.put('/properties/:id/verify', adminController.verifyProperty);
 router.put('/properties/:id/toggle-status', adminController.togglePropertyStatus);
 router.put('/properties/activate-all-draft', adminController.activateAllDraftProperties);

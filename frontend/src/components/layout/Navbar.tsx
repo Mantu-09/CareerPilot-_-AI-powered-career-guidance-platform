@@ -5,10 +5,12 @@ import {
   GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare,
   Heart, ArrowRight, Phone, Rocket, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
-  FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers
+  FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
+  Sun, Moon
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { useTheme } from '../../context/ThemeContext';
 
 const isAdminRole = (role: string) => {
   const adminRoles = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'];
@@ -120,6 +122,7 @@ const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
+  const { theme, toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -175,7 +178,7 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Main Navbar */}
-        <nav className="w-full bg-white">
+        <nav className="w-full bg-white dark:bg-gray-900 transition-colors duration-300">
           {/* Blue accent line at bottom */}
           <div className="relative">
             <div className="max-w-[1800px] mx-auto px-6 sm:px-8 xl:px-12">
@@ -188,7 +191,7 @@ const Navbar: React.FC = () => {
                       <Rocket className="w-5 h-5 text-white" />
                     </div>
                     <span className="text-xl font-bold tracking-tight">
-                      <span className="text-slate-900">Career</span>
+                      <span className="text-slate-900 dark:text-white">Career</span>
                       <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Pilot</span>
                     </span>
                   </Link>
@@ -197,7 +200,7 @@ const Navbar: React.FC = () => {
                   <div className="hidden lg:flex items-center">
                 {/* Services Dropdown */}
                 <div className="relative" onMouseEnter={() => handleMenuEnter('services')} onMouseLeave={handleMenuLeave}>
-                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'services' ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'services' ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                     Services
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMenu === 'services' ? 'rotate-180' : ''}`} />
                   </button>
@@ -205,7 +208,7 @@ const Navbar: React.FC = () => {
 
                 {/* Resources Dropdown */}
                 <div className="relative" onMouseEnter={() => handleMenuEnter('resources')} onMouseLeave={handleMenuLeave}>
-                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'resources' ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'resources' ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                     Resources
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMenu === 'resources' ? 'rotate-180' : ''}`} />
                   </button>
@@ -213,28 +216,28 @@ const Navbar: React.FC = () => {
 
                 {/* Colleges Dropdown */}
                 <div className="relative" onMouseEnter={() => handleMenuEnter('colleges')} onMouseLeave={handleMenuLeave}>
-                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'colleges' ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                  <button className={`flex items-center gap-1 px-4 py-2 text-[15px] font-medium transition-colors ${activeMenu === 'colleges' ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                     Colleges
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${activeMenu === 'colleges' ? 'rotate-180' : ''}`} />
                   </button>
                 </div>
 
                 {/* Direct Links */}
-                <Link to="/teachers" className={`px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/teachers') ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                <Link to="/teachers" className={`px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/teachers') ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                   Teachers
                 </Link>
 
-                <Link to="/jobs" className={`flex items-center gap-1.5 px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/jobs') ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                <Link to="/jobs" className={`flex items-center gap-1.5 px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/jobs') ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                   Jobs
                   <span className="px-1.5 py-0.5 text-[9px] font-bold bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-full">NEW</span>
                 </Link>
 
-                <Link to="/about" className={`px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/about') ? 'text-slate-900' : 'text-slate-600 hover:text-slate-900'}`}>
+                <Link to="/about" className={`px-4 py-2 text-[15px] font-medium transition-colors ${isActive('/about') ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                   About
                 </Link>
 
                 {/* Highlighted Featured Links - PG & Roommate */}
-                <div className="flex items-center gap-2 ml-2 pl-3 border-l border-slate-200">
+                <div className="flex items-center gap-2 ml-2 pl-3 border-l border-slate-200 dark:border-slate-700">
                   <Link to="/accommodation" className={`flex items-center gap-1.5 px-3 py-1.5 text-[13px] font-semibold rounded-full transition-all duration-200 ${isActive('/accommodation') ? 'bg-orange-500 text-white' : 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:shadow-lg hover:shadow-orange-500/30 hover:scale-105'}`}>
                     <Home className="w-3.5 h-3.5" />
                     Find PG
@@ -251,15 +254,29 @@ const Navbar: React.FC = () => {
 
               {/* Right Side Actions */}
               <div className="hidden lg:flex items-center gap-3">
+                {/* Theme Toggle Button */}
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                  title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                >
+                  {isDark ? (
+                    <Sun className="w-5 h-5 text-yellow-500" />
+                  ) : (
+                    <Moon className="w-5 h-5 text-slate-600" />
+                  )}
+                </button>
+
                 {/* Sign In - plain text like Snowflake */}
                 {!isAuthenticated && (
-                  <Link to="/login" className="text-[15px] font-medium text-slate-600 hover:text-slate-900 transition-colors">
+                  <Link to="/login" className="text-[15px] font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
                     Sign in
                   </Link>
                 )}
 
                 {/* Contact - outlined button like Snowflake's "CONTACT SALES" with cyan border */}
-                <Link to="/contact" className="px-5 py-2 text-[13px] font-semibold text-cyan-600 border-2 border-cyan-500 rounded-full hover:bg-cyan-50 transition-colors uppercase tracking-wide">
+                <Link to="/contact" className="px-5 py-2 text-[13px] font-semibold text-cyan-600 dark:text-cyan-400 border-2 border-cyan-500 dark:border-cyan-400 rounded-full hover:bg-cyan-50 dark:hover:bg-cyan-900/30 transition-colors uppercase tracking-wide">
                   Contact
                 </Link>
 
@@ -271,41 +288,41 @@ const Navbar: React.FC = () => {
 
                 {isAuthenticated && user && (
                   <div className="relative" onMouseEnter={() => setShowUserMenu(true)} onMouseLeave={() => setShowUserMenu(false)}>
-                    <button className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 transition-all duration-200">
+                    <button className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-all duration-200">
                       <div className="relative">
                         <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
                           {user.firstName ? user.firstName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
                         </div>
-                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                        <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-gray-900 rounded-full"></span>
                       </div>
                       <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
                     </button>
                     
                     <AnimatePresence>
                       {showUserMenu && (
-                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }} className="absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden">
+                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }} className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-slate-100 dark:border-gray-700 overflow-hidden">
                           <div className="px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600">
                             <p className="font-semibold text-white">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
                             <p className="text-sm text-white/70 truncate">{user.email}</p>
                           </div>
                           <div className="p-2">
                             {isAdminRole(user.role) && (
-                              <Link to="/admin" className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors mb-1">
+                              <Link to="/admin" className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 rounded-lg transition-colors mb-1">
                                 <Shield className="w-4 h-4" />
                                 <span className="font-medium text-sm">Admin Dashboard</span>
                               </Link>
                             )}
-                            <Link to="/profile" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                            <Link to="/profile" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <User className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">My Profile</span>
                             </Link>
-                            <Link to="/settings" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">
+                            <Link to="/settings" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <Settings className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">Settings</span>
                             </Link>
                           </div>
-                          <div className="border-t border-slate-100 p-2">
-                            <button onClick={() => { logout(); navigate('/'); setShowUserMenu(false); }} className="flex items-center gap-3 px-3 py-2.5 text-rose-600 hover:bg-rose-50 rounded-lg transition-colors w-full">
+                          <div className="border-t border-slate-100 dark:border-gray-700 p-2">
+                            <button onClick={() => { logout(); navigate('/'); setShowUserMenu(false); }} className="flex items-center gap-3 px-3 py-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg transition-colors w-full">
                               <LogOut className="w-4 h-4" />
                               <span className="text-sm font-medium">Sign Out</span>
                             </button>
@@ -327,11 +344,23 @@ const Navbar: React.FC = () => {
 
               {/* Mobile Menu Button */}
               <div className="flex items-center gap-2 lg:hidden">
+                {/* Theme Toggle - Mobile */}
+                <button
+                  onClick={toggleTheme}
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                  aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                >
+                  {isDark ? (
+                    <Sun className="w-5 h-5 text-yellow-500" />
+                  ) : (
+                    <Moon className="w-5 h-5 text-slate-600" />
+                  )}
+                </button>
                 <Link to="/ai-chat" className="p-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg shadow-lg">
                   <Bot className="w-5 h-5" />
                 </Link>
-                <button onClick={() => setIsOpen(!isOpen)} className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors" aria-label={isOpen ? 'Close menu' : 'Open menu'}>
-                  {isOpen ? <X className="w-6 h-6 text-slate-700" /> : <Menu className="w-6 h-6 text-slate-700" />}
+                <button onClick={() => setIsOpen(!isOpen)} className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label={isOpen ? 'Close menu' : 'Open menu'}>
+                  {isOpen ? <X className="w-6 h-6 text-slate-700 dark:text-slate-200" /> : <Menu className="w-6 h-6 text-slate-700 dark:text-slate-200" />}
                 </button>
               </div>
             </div>
@@ -342,40 +371,40 @@ const Navbar: React.FC = () => {
           {/* Mega Menu Dropdowns */}
           <AnimatePresence>
             {activeMenu && (
-              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="absolute left-0 right-0 bg-white border-t border-slate-100 shadow-xl shadow-slate-900/10" onMouseEnter={() => handleMenuEnter(activeMenu)} onMouseLeave={handleMenuLeave}>
+              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="absolute left-0 right-0 bg-white dark:bg-gray-900 border-t border-slate-100 dark:border-gray-800 shadow-xl shadow-slate-900/10 dark:shadow-gray-900/50" onMouseEnter={() => handleMenuEnter(activeMenu)} onMouseLeave={handleMenuLeave}>
                 <div className="max-w-[1800px] mx-auto px-6 xl:px-10 py-8">
                   <div className="grid grid-cols-12 gap-8">
                     {activeMenu === 'services' && menuConfig.services.sections[0] && (
-                      <div className="col-span-3 border-r border-slate-100 pr-8">
-                        <h3 className="text-xs font-semibold text-slate-400 tracking-wider mb-4">{menuConfig.services.sections[0].title}</h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mb-4">{menuConfig.services.sections[0].description}</p>
-                        <Link to={menuConfig.services.sections[0].link || '/'} className="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors">{menuConfig.services.sections[0].linkText}</Link>
-                        <div className="mt-6 p-4 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl border border-indigo-100">
+                      <div className="col-span-3 border-r border-slate-100 dark:border-gray-700 pr-8">
+                        <h3 className="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-wider mb-4">{menuConfig.services.sections[0].title}</h3>
+                        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">{menuConfig.services.sections[0].description}</p>
+                        <Link to={menuConfig.services.sections[0].link || '/'} className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors">{menuConfig.services.sections[0].linkText}</Link>
+                        <div className="mt-6 p-4 bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 rounded-xl border border-indigo-100 dark:border-indigo-800">
                           <div className="flex items-center gap-2 mb-2">
                             <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                            <span className="text-xs font-semibold text-slate-700">4.9 Rating</span>
+                            <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">4.9 Rating</span>
                           </div>
-                          <p className="text-xs text-slate-600">Trusted by 50,000+ students across India</p>
+                          <p className="text-xs text-slate-600 dark:text-slate-400">Trusted by 50,000+ students across India</p>
                         </div>
                       </div>
                     )}
                     {menuConfig[activeMenu as keyof typeof menuConfig]?.sections.slice(activeMenu === 'services' ? 1 : 0).map((section, idx) => (
                       <div key={idx} className={activeMenu === 'services' ? 'col-span-4' : 'col-span-4'}>
-                        <h3 className="text-xs font-semibold text-slate-400 tracking-wider mb-4">{section.title}</h3>
+                        <h3 className="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-wider mb-4">{section.title}</h3>
                         <div className="space-y-1">
                           {section.items?.map((item, itemIdx) => (
-                            <Link key={itemIdx} to={item.to} className="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 transition-colors group">
-                              <div className="w-9 h-9 bg-slate-100 group-hover:bg-indigo-100 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors">
-                                <item.icon className="w-4 h-4 text-slate-500 group-hover:text-indigo-600 transition-colors" />
+                            <Link key={itemIdx} to={item.to} className="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors group">
+                              <div className="w-9 h-9 bg-slate-100 dark:bg-gray-800 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/50 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors">
+                                <item.icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
                               </div>
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-sm font-medium text-slate-800 group-hover:text-indigo-600 transition-colors">{item.label}</span>
+                                  <span className="text-sm font-medium text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{item.label}</span>
                                   {item.badge && (
-                                    <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-full ${item.badge === 'NEW' ? 'bg-emerald-100 text-emerald-700' : item.badge === 'HOT' ? 'bg-orange-100 text-orange-700' : item.badge === 'AI' ? 'bg-purple-100 text-purple-700' : 'bg-slate-100 text-slate-600'}`}>{item.badge}</span>
+                                    <span className={`px-1.5 py-0.5 text-[9px] font-bold rounded-full ${item.badge === 'NEW' ? 'bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400' : item.badge === 'HOT' ? 'bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-400' : item.badge === 'AI' ? 'bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>{item.badge}</span>
                                   )}
                                 </div>
-                                <p className="text-xs text-slate-500 mt-0.5">{item.description}</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.description}</p>
                               </div>
                             </Link>
                           ))}
@@ -383,15 +412,15 @@ const Navbar: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  <div className="mt-8 pt-6 border-t border-slate-100">
+                  <div className="mt-8 pt-6 border-t border-slate-100 dark:border-gray-700">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
-                        <span className="text-sm text-slate-500">Need personalized help?</span>
+                        <span className="text-sm text-slate-500 dark:text-slate-400">Need personalized help?</span>
                         <Link to="/ai-chat" className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg text-sm font-medium hover:shadow-lg transition-all">
                           <Bot className="w-4 h-4" />Chat with AI Guide
                         </Link>
                       </div>
-                      <Link to="/contact" className="text-sm text-slate-600 hover:text-slate-900 transition-colors">Contact Support →</Link>
+                      <Link to="/contact" className="text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">Contact Support →</Link>
                     </div>
                   </div>
                 </div>
@@ -402,13 +431,13 @@ const Navbar: React.FC = () => {
           {/* Mobile Menu */}
           <AnimatePresence>
             {isOpen && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="lg:hidden border-t border-slate-100 bg-white overflow-hidden">
+              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="lg:hidden border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="max-h-[80vh] overflow-y-auto">
                   <div className="p-4 space-y-2">
                     {/* Services Section */}
-                    <div className="border border-slate-100 rounded-xl overflow-hidden">
-                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'services' ? null : 'services')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 transition-colors">
-                        <span className="font-medium text-slate-800">Services</span>
+                    <div className="border border-slate-100 dark:border-gray-700 rounded-xl overflow-hidden">
+                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'services' ? null : 'services')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition-colors">
+                        <span className="font-medium text-slate-800 dark:text-slate-200">Services</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'services' ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence>
@@ -416,7 +445,7 @@ const Navbar: React.FC = () => {
                           <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.services.sections.slice(1).flatMap(s => s.items || []).map((item, idx) => (
-                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 text-indigo-700' : 'bg-white hover:bg-slate-50 text-slate-700'}`}>
+                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
                                   <item.icon className="w-4 h-4 text-slate-400" />
                                   <span className="text-sm font-medium">{item.label}</span>
                                   {item.badge && <span className={`px-1 py-0.5 text-[8px] font-bold rounded ${item.badge === 'NEW' ? 'bg-emerald-500 text-white' : item.badge === 'HOT' ? 'bg-orange-500 text-white' : 'bg-purple-500 text-white'}`}>{item.badge}</span>}
@@ -429,9 +458,9 @@ const Navbar: React.FC = () => {
                     </div>
 
                     {/* Resources Section */}
-                    <div className="border border-slate-100 rounded-xl overflow-hidden">
-                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'resources' ? null : 'resources')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 transition-colors">
-                        <span className="font-medium text-slate-800">Resources</span>
+                    <div className="border border-slate-100 dark:border-gray-700 rounded-xl overflow-hidden">
+                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'resources' ? null : 'resources')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition-colors">
+                        <span className="font-medium text-slate-800 dark:text-slate-200">Resources</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'resources' ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence>
@@ -439,7 +468,7 @@ const Navbar: React.FC = () => {
                           <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.resources.sections.flatMap(s => s.items).map((item, idx) => (
-                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 text-indigo-700' : 'bg-white hover:bg-slate-50 text-slate-700'}`}>
+                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
                                   <item.icon className="w-4 h-4 text-slate-400" />
                                   <span className="text-sm font-medium">{item.label}</span>
                                 </Link>
@@ -451,9 +480,9 @@ const Navbar: React.FC = () => {
                     </div>
 
                     {/* Colleges Section */}
-                    <div className="border border-slate-100 rounded-xl overflow-hidden">
-                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'colleges' ? null : 'colleges')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 hover:bg-slate-100 transition-colors">
-                        <span className="font-medium text-slate-800">Colleges</span>
+                    <div className="border border-slate-100 dark:border-gray-700 rounded-xl overflow-hidden">
+                      <button onClick={() => setMobileSubmenu(mobileSubmenu === 'colleges' ? null : 'colleges')} className="w-full flex items-center justify-between px-4 py-3 bg-slate-50 dark:bg-gray-800 hover:bg-slate-100 dark:hover:bg-gray-700 transition-colors">
+                        <span className="font-medium text-slate-800 dark:text-slate-200">Colleges</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'colleges' ? 'rotate-180' : ''}`} />
                       </button>
                       <AnimatePresence>
@@ -461,7 +490,7 @@ const Navbar: React.FC = () => {
                           <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.colleges.sections.flatMap(s => s.items).map((item, idx) => (
-                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 text-indigo-700' : 'bg-white hover:bg-slate-50 text-slate-700'}`}>
+                                <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
                                   <item.icon className="w-4 h-4 text-slate-400" />
                                   <span className="text-sm font-medium">{item.label}</span>
                                 </Link>
@@ -474,20 +503,20 @@ const Navbar: React.FC = () => {
 
                     {/* Quick Links */}
                     <div className="grid grid-cols-3 gap-2 pt-2">
-                      <Link to="/teachers" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors ${isActive('/teachers') ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-50 text-slate-700'}`}>
+                      <Link to="/teachers" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors ${isActive('/teachers') ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-slate-50 dark:bg-gray-800 text-slate-700 dark:text-slate-200'}`}>
                         <Users className="w-5 h-5" /><span className="text-xs font-medium">Teachers</span>
                       </Link>
-                      <Link to="/jobs" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors relative ${isActive('/jobs') ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-50 text-slate-700'}`}>
+                      <Link to="/jobs" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors relative ${isActive('/jobs') ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-slate-50 dark:bg-gray-800 text-slate-700 dark:text-slate-200'}`}>
                         <Briefcase className="w-5 h-5" /><span className="text-xs font-medium">Jobs</span><span className="absolute top-1 right-1 w-2 h-2 bg-emerald-500 rounded-full"></span>
                       </Link>
-                      <Link to="/about" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors ${isActive('/about') ? 'bg-indigo-50 text-indigo-700' : 'bg-slate-50 text-slate-700'}`}>
+                      <Link to="/about" onClick={closeMobileMenu} className={`flex flex-col items-center gap-1.5 p-3 rounded-xl transition-colors ${isActive('/about') ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-slate-50 dark:bg-gray-800 text-slate-700 dark:text-slate-200'}`}>
                         <Building2 className="w-5 h-5" /><span className="text-xs font-medium">About</span>
                       </Link>
                     </div>
 
                     {/* Featured: PG & Roommate - Highlighted */}
-                    <div className="pt-4 border-t border-slate-100 mt-3">
-                      <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3 px-1">🔥 Popular Features</p>
+                    <div className="pt-4 border-t border-slate-100 dark:border-gray-700 mt-3">
+                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3 px-1">🔥 Popular Features</p>
                       <div className="grid grid-cols-2 gap-3">
                         <Link 
                           to="/accommodation" 
@@ -512,23 +541,23 @@ const Navbar: React.FC = () => {
                   </div>
 
                   {/* Mobile User Section */}
-                  <div className="p-4 border-t border-slate-100 bg-slate-50">
+                  <div className="p-4 border-t border-slate-100 dark:border-gray-700 bg-slate-50 dark:bg-gray-800">
                     {isAuthenticated && user ? (
                       <>
                         <div className="flex items-center gap-3 mb-4">
                           <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold shadow-md">{user.firstName ? user.firstName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}</div>
-                          <div className="flex-1 min-w-0"><p className="font-semibold text-slate-800">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p><p className="text-sm text-slate-500 truncate">{user.email}</p></div>
+                          <div className="flex-1 min-w-0"><p className="font-semibold text-slate-800 dark:text-slate-200">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p><p className="text-sm text-slate-500 dark:text-slate-400 truncate">{user.email}</p></div>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           {isAdminRole(user.role) && <Link to="/admin" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-xl font-medium text-sm"><Shield className="w-4 h-4" />Admin Dashboard</Link>}
-                          <Link to="/profile" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium text-sm"><User className="w-4 h-4" />Profile</Link>
-                          <button onClick={() => { logout(); navigate('/'); closeMobileMenu(); }} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-50 text-rose-600 rounded-xl font-medium text-sm"><LogOut className="w-4 h-4" />Sign Out</button>
+                          <Link to="/profile" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-xl text-slate-700 dark:text-slate-200 font-medium text-sm"><User className="w-4 h-4" />Profile</Link>
+                          <button onClick={() => { logout(); navigate('/'); closeMobileMenu(); }} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-xl font-medium text-sm"><LogOut className="w-4 h-4" />Sign Out</button>
                         </div>
                       </>
                     ) : (
                       <div className="grid grid-cols-2 gap-3">
-                        <Link to="/login" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-3 bg-white border border-slate-200 rounded-xl text-slate-700 font-medium text-sm"><LogIn className="w-4 h-4" />Sign In</Link>
-                        <Link to="/register" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-900 text-white rounded-xl font-medium text-sm">Start Free<ArrowRight className="w-4 h-4" /></Link>
+                        <Link to="/login" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-3 bg-white dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-xl text-slate-700 dark:text-slate-200 font-medium text-sm"><LogIn className="w-4 h-4" />Sign In</Link>
+                        <Link to="/register" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-3 bg-slate-900 dark:bg-indigo-600 text-white rounded-xl font-medium text-sm">Start Free<ArrowRight className="w-4 h-4" /></Link>
                       </div>
                     )}
                   </div>

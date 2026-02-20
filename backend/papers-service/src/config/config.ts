@@ -13,7 +13,7 @@ export const config = {
     port: parseInt(process.env.DB_PORT || '5432', 10),
     name: process.env.DB_NAME || 'carrierpilot',
     user: process.env.DB_USER || 'postgres',
-    password: process.env.DB_PASSWORD || '',
+    password: process.env.DB_PASSWORD || 'mantu3503',
     useSQLite: process.env.USE_SQLITE === 'true',
   },
   
