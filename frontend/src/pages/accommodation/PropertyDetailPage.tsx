@@ -37,7 +37,7 @@ interface PropertyDetails {
   pincode: string;
   latitude?: number;
   longitude?: number;
-  nearby_colleges?: { name: string; distance_km: number }[];
+  nearby_colleges?: { name: string; distance_km: number; distance?: number; unit?: string }[];
   nearby_metro?: string;
   metro_distance_km?: number;
   nearby_railway?: string;
@@ -54,6 +54,13 @@ interface PropertyDetails {
   total_beds: number;
   available_beds: number;
   total_floors: number;
+  room_types?: {
+    single?: { total: number; available: number; rent: number };
+    doubleShare?: { total: number; available: number; rent: number };
+    tripleShare?: { total: number; available: number; rent: number };
+    fourShare?: { total: number; available: number; rent: number };
+    dormitory?: { total: number; available: number; rent: number; bedsPerRoom?: number };
+  };
   gate_closing_time?: string;
   visitor_allowed: boolean;
   visitor_timing?: string;
@@ -681,7 +688,8 @@ const PropertyDetailPage: React.FC = () => {
             ...prop,
             highlights: parseJsonField(prop.highlights) || [],
             nearby_colleges: parseJsonField(prop.nearby_colleges) || [],
-            meals_provided: parseJsonField(prop.meals_provided) || null
+            meals_provided: parseJsonField(prop.meals_provided) || null,
+            room_types: parseJsonField(prop.room_types) || null
           });
         }
       } catch (error) {
@@ -984,34 +992,392 @@ const PropertyDetailPage: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className="space-y-4"
+                  className="space-y-6"
                 >
-                  <h3 className="font-semibold text-gray-900 mb-4">Available Rooms</h3>
+                  {/* Room Types Summary */}
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-semibold text-gray-900">Available Room Types</h3>
+                    <div className="flex items-center gap-2 text-sm">
+                      <span className="w-3 h-3 rounded-full bg-green-500"></span>
+                      <span className="text-gray-600">Available</span>
+                      <span className="mx-2 text-gray-300">|</span>
+                      <span className="text-indigo-600 font-medium">{property.available_beds} beds available</span>
+                    </div>
+                  </div>
+
                   {property.rooms && property.rooms.length > 0 ? (
-                    property.rooms.map((room) => (
-                      <div key={room.id} className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-md transition-shadow">
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h4 className="font-semibold text-gray-900">{room.room_name || roomTypeLabel[room.room_type]}</h4>
-                            <p className="text-gray-500 text-sm">Floor {room.floor_number} • {room.total_beds} beds</p>
-                            <div className="flex gap-2 mt-2">
-                              {room.is_attached_bathroom && <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded-full">Attached Bath</span>}
-                              {room.is_ac && <span className="px-2 py-1 bg-cyan-100 text-cyan-700 text-xs rounded-full">AC</span>}
-                              {room.is_furnished && <span className="px-2 py-1 bg-purple-100 text-purple-700 text-xs rounded-full">Furnished</span>}
+                    <>
+                      {/* Group rooms by type */}
+                      {(() => {
+                        const roomsByType: Record<string, typeof property.rooms> = {};
+                        property.rooms.forEach(room => {
+                          if (!roomsByType[room.room_type]) {
+                            roomsByType[room.room_type] = [];
+                          }
+                          roomsByType[room.room_type].push(room);
+                        });
+
+                        const typeOrder = ['single', 'sharing_2', 'sharing_3', 'sharing_4', 'dormitory'];
+                        const sortedTypes = typeOrder.filter(type => roomsByType[type]);
+
+                        return sortedTypes.map(roomType => {
+                          const rooms = roomsByType[roomType];
+                          // Calculate beds per room based on room type
+                          const bedsPerRoom = roomType === 'single' ? 1 
+                            : roomType === 'sharing_2' ? 2 
+                            : roomType === 'sharing_3' ? 3 
+                            : roomType === 'sharing_4' ? 4 
+                            : 6; // dormitory default
+                          const totalBeds = rooms.length * bedsPerRoom;
+                          const availableBeds = rooms.reduce((sum, r) => sum + Math.min(r.available_beds, bedsPerRoom), 0);
+                          const minRent = Math.min(...rooms.map(r => r.rent_per_bed));
+                          const maxRent = Math.max(...rooms.map(r => r.rent_per_bed));
+                          const hasAC = rooms.some(r => r.is_ac);
+                          const hasAttachedBath = rooms.some(r => r.is_attached_bathroom);
+                          const isFurnished = rooms.some(r => r.is_furnished);
+
+                          return (
+                            <div key={roomType} className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                              {/* Room Type Header */}
+                              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6">
+                                <div className="flex items-start justify-between">
+                                  <div className="flex items-center gap-4">
+                                    <div className="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center">
+                                      <span className="text-3xl">
+                                        {roomType === 'single' ? '🛏️' : 
+                                         roomType === 'sharing_2' ? '🛏️🛏️' :
+                                         roomType === 'sharing_3' ? '👥' :
+                                         roomType === 'sharing_4' ? '👨‍👩‍👦‍👦' : '🏢'}
+                                      </span>
+                                    </div>
+                                    <div>
+                                      <h4 className="text-xl font-bold text-gray-900">{roomTypeLabel[roomType]}</h4>
+                                      <p className="text-gray-500">{rooms.length} room(s) • {totalBeds} beds total</p>
+                                    </div>
+                                  </div>
+                                  <div className="text-right">
+                                    <p className="text-sm text-gray-500">Starting from</p>
+                                    <p className="text-2xl font-bold text-indigo-600">
+                                      ₹{minRent.toLocaleString()}
+                                      {maxRent > minRent && <span className="text-sm font-normal text-gray-500"> - ₹{maxRent.toLocaleString()}</span>}
+                                    </p>
+                                    <p className="text-sm text-gray-500">per month</p>
+                                  </div>
+                                </div>
+
+                                {/* Availability Badge */}
+                                <div className="mt-4 flex items-center gap-3">
+                                  <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                    availableBeds > 0 
+                                      ? 'bg-green-100 text-green-700 border border-green-200' 
+                                      : 'bg-red-100 text-red-700 border border-red-200'
+                                  }`}>
+                                    {availableBeds > 0 ? `✅ ${availableBeds} bed(s) available` : '❌ No vacancy'}
+                                  </span>
+                                  {availableBeds > 1 && (
+                                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
+                                      👥 Good for groups!
+                                    </span>
+                                  )}
+                                </div>
+
+                                {/* Features */}
+                                <div className="flex flex-wrap gap-2 mt-4">
+                                  {hasAttachedBath && (
+                                    <span className="px-3 py-1 bg-white text-gray-700 rounded-lg text-sm shadow-sm">
+                                      🚽 Attached Bathroom
+                                    </span>
+                                  )}
+                                  {hasAC && (
+                                    <span className="px-3 py-1 bg-white text-gray-700 rounded-lg text-sm shadow-sm">
+                                      ❄️ AC Available
+                                    </span>
+                                  )}
+                                  {isFurnished && (
+                                    <span className="px-3 py-1 bg-white text-gray-700 rounded-lg text-sm shadow-sm">
+                                      🛋️ Furnished
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Individual Rooms List */}
+                              <div className="p-4">
+                                <p className="text-sm font-medium text-gray-700 mb-3">Room Details:</p>
+                                <div className="grid gap-3">
+                                  {rooms.map((room, idx) => (
+                                    <div 
+                                      key={room.id} 
+                                      className={`flex items-center justify-between p-4 rounded-xl border ${
+                                        room.available_beds > 0 
+                                          ? 'bg-green-50 border-green-200' 
+                                          : 'bg-gray-50 border-gray-200 opacity-60'
+                                      }`}
+                                    >
+                                      <div className="flex items-center gap-3">
+                                        <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold ${
+                                          room.available_beds > 0 ? 'bg-green-500' : 'bg-gray-400'
+                                        }`}>
+                                          {idx + 1}
+                                        </div>
+                                        <div>
+                                          <p className="font-medium text-gray-900">
+                                            {room.room_name || `Room ${idx + 1}`}
+                                          </p>
+                                          <p className="text-sm text-gray-500">
+                                            Floor {room.floor_number} • {bedsPerRoom} beds
+                                            {room.is_ac && ' • AC'}
+                                            {room.is_attached_bathroom && ' • Attached Bath'}
+                                          </p>
+                                        </div>
+                                      </div>
+                                      <div className="text-right">
+                                        <p className="font-bold text-gray-900">₹{room.rent_per_bed.toLocaleString()}/month</p>
+                                        <p className={`text-sm font-medium ${
+                                          room.available_beds > 0 ? 'text-green-600' : 'text-red-500'
+                                        }`}>
+                                          {room.available_beds > 0 
+                                            ? `${Math.min(room.available_beds, bedsPerRoom)}/${bedsPerRoom} available` 
+                                            : 'Full'}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
                             </div>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-2xl font-bold text-indigo-600">₹{room.rent_per_bed.toLocaleString()}</p>
-                            <p className="text-gray-500 text-sm">/bed/month</p>
-                            <p className={`text-sm mt-1 ${room.available_beds > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                              {room.available_beds > 0 ? `${room.available_beds} bed(s) available` : 'No vacancy'}
+                          );
+                        });
+                      })()}
+
+                      {/* Group Planning CTA */}
+                      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="text-xl font-bold mb-1">Planning with Friends?</h4>
+                            <p className="text-indigo-100">
+                              Book multiple beds together and save! Contact the owner to discuss group discounts.
                             </p>
                           </div>
+                          <button
+                            onClick={() => setShowInquiryModal(true)}
+                            className="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
+                          >
+                            Inquire for Group
+                          </button>
                         </div>
                       </div>
-                    ))
+                    </>
+                  ) : property.room_types && Object.values(property.room_types).some(rt => rt && rt.total > 0) ? (
+                    <>
+                      {/* Display room_types from admin-added properties */}
+                      <div className="space-y-4">
+                        {/* Single Sharing */}
+                        {property.room_types.single && property.room_types.single.total > 0 && (
+                          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                            <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6">
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-14 h-14 bg-blue-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
+                                    🛏️
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xl font-bold text-gray-900">Single Room</h4>
+                                    <p className="text-gray-500">{property.room_types.single.total} room(s) • Private occupancy</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm text-gray-500">Rent</p>
+                                  <p className="text-2xl font-bold text-blue-600">₹{property.room_types.single.rent?.toLocaleString() || 0}</p>
+                                  <p className="text-sm text-gray-500">per month</p>
+                                </div>
+                              </div>
+                              <div className="mt-4">
+                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                  property.room_types.single.available > 0 
+                                    ? 'bg-green-100 text-green-700 border border-green-200' 
+                                    : 'bg-red-100 text-red-700 border border-red-200'
+                                }`}>
+                                  {property.room_types.single.available > 0 
+                                    ? `✅ ${property.room_types.single.available} room(s) available` 
+                                    : '❌ No vacancy'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Double Sharing */}
+                        {property.room_types.doubleShare && property.room_types.doubleShare.total > 0 && (
+                          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                            <div className="bg-gradient-to-r from-green-50 to-green-100 p-6">
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-14 h-14 bg-green-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
+                                    👥
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xl font-bold text-gray-900">Double Sharing</h4>
+                                    <p className="text-gray-500">{property.room_types.doubleShare.total} room(s) • 2 beds per room</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm text-gray-500">Rent per month</p>
+                                  <p className="text-2xl font-bold text-green-600">₹{property.room_types.doubleShare.rent?.toLocaleString() || 0}</p>
+                                  <p className="text-sm text-gray-500">per month</p>
+                                </div>
+                              </div>
+                              <div className="mt-4">
+                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                  property.room_types.doubleShare.available > 0 
+                                    ? 'bg-green-100 text-green-700 border border-green-200' 
+                                    : 'bg-red-100 text-red-700 border border-red-200'
+                                }`}>
+                                  {property.room_types.doubleShare.available > 0 
+                                    ? `✅ ${property.room_types.doubleShare.available} room(s) available (${property.room_types.doubleShare.available * 2} beds)` 
+                                    : '❌ No vacancy'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Triple Sharing */}
+                        {property.room_types.tripleShare && property.room_types.tripleShare.total > 0 && (
+                          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                            <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6">
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-14 h-14 bg-yellow-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
+                                    👨‍👩‍👦
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xl font-bold text-gray-900">Triple Sharing</h4>
+                                    <p className="text-gray-500">{property.room_types.tripleShare.total} room(s) • 3 beds per room</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm text-gray-500">Rent per month</p>
+                                  <p className="text-2xl font-bold text-yellow-600">₹{property.room_types.tripleShare.rent?.toLocaleString() || 0}</p>
+                                  <p className="text-sm text-gray-500">per month</p>
+                                </div>
+                              </div>
+                              <div className="mt-4">
+                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                  property.room_types.tripleShare.available > 0 
+                                    ? 'bg-green-100 text-green-700 border border-green-200' 
+                                    : 'bg-red-100 text-red-700 border border-red-200'
+                                }`}>
+                                  {property.room_types.tripleShare.available > 0 
+                                    ? `✅ ${property.room_types.tripleShare.available} room(s) available (${property.room_types.tripleShare.available * 3} beds)` 
+                                    : '❌ No vacancy'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Four Sharing */}
+                        {property.room_types.fourShare && property.room_types.fourShare.total > 0 && (
+                          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                            <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6">
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-14 h-14 bg-purple-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
+                                    👨‍👩‍👦‍👦
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xl font-bold text-gray-900">Four Sharing</h4>
+                                    <p className="text-gray-500">{property.room_types.fourShare.total} room(s) • 4 beds per room</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm text-gray-500">Rent per month</p>
+                                  <p className="text-2xl font-bold text-purple-600">₹{property.room_types.fourShare.rent?.toLocaleString() || 0}</p>
+                                  <p className="text-sm text-gray-500">per month</p>
+                                </div>
+                              </div>
+                              <div className="mt-4">
+                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                  property.room_types.fourShare.available > 0 
+                                    ? 'bg-green-100 text-green-700 border border-green-200' 
+                                    : 'bg-red-100 text-red-700 border border-red-200'
+                                }`}>
+                                  {property.room_types.fourShare.available > 0 
+                                    ? `✅ ${property.room_types.fourShare.available} room(s) available (${property.room_types.fourShare.available * 4} beds)` 
+                                    : '❌ No vacancy'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+
+                        {/* Dormitory */}
+                        {property.room_types.dormitory && property.room_types.dormitory.total > 0 && (
+                          <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden hover:shadow-lg transition-shadow">
+                            <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-6">
+                              <div className="flex items-start justify-between">
+                                <div className="flex items-center gap-4">
+                                  <div className="w-14 h-14 bg-orange-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
+                                    🏢
+                                  </div>
+                                  <div>
+                                    <h4 className="text-xl font-bold text-gray-900">Dormitory</h4>
+                                    <p className="text-gray-500">{property.room_types.dormitory.total} room(s) • {property.room_types.dormitory.bedsPerRoom || 6}+ beds per room</p>
+                                  </div>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-sm text-gray-500">Rent per month</p>
+                                  <p className="text-2xl font-bold text-orange-600">₹{property.room_types.dormitory.rent?.toLocaleString() || 0}</p>
+                                  <p className="text-sm text-gray-500">per month</p>
+                                </div>
+                              </div>
+                              <div className="mt-4">
+                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
+                                  property.room_types.dormitory.available > 0 
+                                    ? 'bg-green-100 text-green-700 border border-green-200' 
+                                    : 'bg-red-100 text-red-700 border border-red-200'
+                                }`}>
+                                  {property.room_types.dormitory.available > 0 
+                                    ? `✅ ${property.room_types.dormitory.available} room(s) available` 
+                                    : '❌ No vacancy'}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Group Planning CTA */}
+                      <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white mt-6">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="text-xl font-bold mb-1">Planning with Friends?</h4>
+                            <p className="text-indigo-100">
+                              Book multiple beds together and save! Contact the owner to discuss group discounts.
+                            </p>
+                          </div>
+                          <button
+                            onClick={() => setShowInquiryModal(true)}
+                            className="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
+                          >
+                            Inquire for Group
+                          </button>
+                        </div>
+                      </div>
+                    </>
                   ) : (
-                    <p className="text-gray-500 text-center py-8">Room details not available. Please contact owner for more information.</p>
+                    <div className="text-center py-12 bg-gray-50 rounded-xl">
+                      <span className="text-5xl mb-4 block">🏠</span>
+                      <h4 className="text-lg font-semibold text-gray-700 mb-2">Room Details Coming Soon</h4>
+                      <p className="text-gray-500 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
+                      <button
+                        onClick={() => setShowInquiryModal(true)}
+                        className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"
+                      >
+                        Contact Owner
+                      </button>
+                    </div>
                   )}
                 </motion.div>
               )}

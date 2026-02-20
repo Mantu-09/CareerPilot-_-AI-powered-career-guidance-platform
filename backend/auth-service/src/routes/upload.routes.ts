@@ -1,0 +1,371 @@
+import { Router, Request, Response } from 'express';
+import multer from 'multer';
+import {
+  uploadImage,
+  uploadBase64Image,
+  deleteImage,
+  getSignedUploadParams,
+  getOptimizedUrl,
+  getThumbnailUrl,
+  UPLOAD_FOLDERS,
+  UploadFolder,
+  CloudinaryUploadResult
+} from '../utils/cloudinary';
+import { authenticate } from '../middleware/auth.middleware';
+
+const router = Router();
+
+// Configure multer for memory storage (we'll stream to Cloudinary)
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 10 * 1024 * 1024, // 10MB max
+    files: 5 // Max 5 files at once
+  },
+  fileFilter: (req, file, cb) => {
+    // Allow only images
+    const allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    if (allowedMimes.includes(file.mimetype)) {
+      cb(null, true);
+    } else {
+      cb(new Error('Invalid file type. Only JPEG, PNG, GIF, and WebP are allowed.'));
+    }
+  }
+});
+
+/**
+ * @route POST /api/v1/upload/image
+ * @desc Upload a single image
+ * @access Private
+ */
+router.post('/image', authenticate, upload.single('image'), async (req: Request, res: Response) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        error: 'No image file provided'
+      });
+    }
+
+    const folder = (req.body.folder as UploadFolder) || UPLOAD_FOLDERS.MISC;
+    const publicId = req.body.publicId;
+
+    // Validate folder
+    const validFolders = Object.values(UPLOAD_FOLDERS);
+    if (!validFolders.includes(folder)) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid upload folder'
+      });
+    }
+
+    const result = await uploadImage(req.file.buffer, {
+      folder,
+      publicId,
+      maxFileSize: 10 * 1024 * 1024
+    });
+
+    if (!result.success) {
+      return res.status(400).json({
+        success: false,
+        error: result.error
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        url: result.secureUrl,
+        publicId: result.publicId,
+        width: result.width,
+        height: result.height,
+        format: result.format,
+        size: result.bytes,
+        thumbnail: result.publicId ? getThumbnailUrl(result.publicId) : null
+      }
+    });
+  } catch (error) {
+    console.error('Image upload error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to upload image'
+    });
+  }
+});
+
+/**
+ * @route POST /api/v1/upload/profile-image
+ * @desc Upload user profile image
+ * @access Private
+ */
+router.post('/profile-image', authenticate, upload.single('image'), async (req: Request, res: Response) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
+        success: false,
+        error: 'No image file provided'
+      });
+    }
+
+    const userId = (req as any).user?.id;
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        error: 'User not authenticated'
+      });
+    }
+
+    const result = await uploadImage(req.file.buffer, {
+      folder: UPLOAD_FOLDERS.PROFILE_IMAGES,
+      publicId: `user_${userId}`, // Use user ID for consistent naming
+      transformation: [
+        { width: 400, height: 400, crop: 'fill', gravity: 'face' },
+        { quality: 'auto:good' },
+        { fetch_format: 'auto' }
+      ],
+      maxFileSize: 5 * 1024 * 1024 // 5MB for profile images
+    });
+
+    if (!result.success) {
+      return res.status(400).json({
+        success: false,
+        error: result.error
+      });
+    }
+
+    // TODO: Update user profile with new image URL in database
+    // await UserProfile.update({ profileImage: result.secureUrl }, { where: { userId } });
+
+    res.json({
+      success: true,
+      data: {
+        url: result.secureUrl,
+        publicId: result.publicId,
+        thumbnail: result.publicId ? getThumbnailUrl(result.publicId, 100) : null
+      }
+    });
+  } catch (error) {
+    console.error('Profile image upload error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to upload profile image'
+    });
+  }
+});
+
+/**
+ * @route POST /api/v1/upload/base64
+ * @desc Upload image from base64 string
+ * @access Private
+ */
+router.post('/base64', authenticate, async (req: Request, res: Response) => {
+  try {
+    const { image, folder, publicId } = req.body;
+
+    if (!image) {
+      return res.status(400).json({
+        success: false,
+        error: 'No base64 image data provided'
+      });
+    }
+
+    const uploadFolder = (folder as UploadFolder) || UPLOAD_FOLDERS.MISC;
+
+    const result = await uploadBase64Image(image, {
+      folder: uploadFolder,
+      publicId,
+      maxFileSize: 10 * 1024 * 1024
+    });
+
+    if (!result.success) {
+      return res.status(400).json({
+        success: false,
+        error: result.error
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        url: result.secureUrl,
+        publicId: result.publicId,
+        width: result.width,
+        height: result.height
+      }
+    });
+  } catch (error) {
+    console.error('Base64 upload error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to upload image'
+    });
+  }
+});
+
+/**
+ * @route POST /api/v1/upload/multiple
+ * @desc Upload multiple images (max 5)
+ * @access Private
+ */
+router.post('/multiple', authenticate, upload.array('images', 5), async (req: Request, res: Response) => {
+  try {
+    const files = req.files as Express.Multer.File[];
+    
+    if (!files || files.length === 0) {
+      return res.status(400).json({
+        success: false,
+        error: 'No images provided'
+      });
+    }
+
+    const folder = (req.body.folder as UploadFolder) || UPLOAD_FOLDERS.MISC;
+
+    const uploadPromises = files.map((file, index) =>
+      uploadImage(file.buffer, {
+        folder,
+        publicId: req.body.publicIdPrefix ? `${req.body.publicIdPrefix}_${index}` : undefined
+      })
+    );
+
+    const results = await Promise.all(uploadPromises);
+
+    const successful = results.filter((r: CloudinaryUploadResult) => r.success);
+    const failed = results.filter((r: CloudinaryUploadResult) => !r.success);
+
+    res.json({
+      success: true,
+      data: {
+        uploaded: successful.map((r: CloudinaryUploadResult) => ({
+          url: r.secureUrl,
+          publicId: r.publicId,
+          thumbnail: r.publicId ? getThumbnailUrl(r.publicId) : null
+        })),
+        failed: failed.length,
+        total: files.length
+      }
+    });
+  } catch (error) {
+    console.error('Multiple upload error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to upload images'
+    });
+  }
+});
+
+/**
+ * @route DELETE /api/v1/upload/image/:publicId
+ * @desc Delete an image
+ * @access Private
+ */
+router.delete('/image/:publicId(*)', authenticate, async (req: Request, res: Response) => {
+  try {
+    const { publicId } = req.params;
+
+    if (!publicId) {
+      return res.status(400).json({
+        success: false,
+        error: 'No public ID provided'
+      });
+    }
+
+    const result = await deleteImage(publicId);
+
+    if (!result.success) {
+      return res.status(400).json({
+        success: false,
+        error: result.error
+      });
+    }
+
+    res.json({
+      success: true,
+      message: 'Image deleted successfully'
+    });
+  } catch (error) {
+    console.error('Image delete error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to delete image'
+    });
+  }
+});
+
+/**
+ * @route GET /api/v1/upload/signed-params
+ * @desc Get signed upload parameters for direct frontend upload
+ * @access Private
+ */
+router.get('/signed-params', authenticate, (req: Request, res: Response) => {
+  try {
+    const folder = (req.query.folder as UploadFolder) || UPLOAD_FOLDERS.MISC;
+    const publicId = req.query.publicId as string | undefined;
+
+    const params = getSignedUploadParams(folder, publicId);
+
+    res.json({
+      success: true,
+      data: params
+    });
+  } catch (error) {
+    console.error('Signed params error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to generate upload parameters'
+    });
+  }
+});
+
+/**
+ * @route GET /api/v1/upload/folders
+ * @desc Get available upload folders
+ * @access Private
+ */
+router.get('/folders', authenticate, (req: Request, res: Response) => {
+  res.json({
+    success: true,
+    data: UPLOAD_FOLDERS
+  });
+});
+
+/**
+ * @route POST /api/v1/upload/optimize-url
+ * @desc Get optimized URL for existing image
+ * @access Public
+ */
+router.post('/optimize-url', (req: Request, res: Response) => {
+  try {
+    const { publicId, width, height, crop, quality, format } = req.body;
+
+    if (!publicId) {
+      return res.status(400).json({
+        success: false,
+        error: 'No public ID provided'
+      });
+    }
+
+    const optimizedUrl = getOptimizedUrl(publicId, {
+      width,
+      height,
+      crop,
+      quality,
+      format
+    });
+
+    res.json({
+      success: true,
+      data: {
+        url: optimizedUrl,
+        thumbnail: getThumbnailUrl(publicId)
+      }
+    });
+  } catch (error) {
+    console.error('Optimize URL error:', error);
+    res.status(500).json({
+      success: false,
+      error: 'Failed to generate optimized URL'
+    });
+  }
+});
+
+export default router;

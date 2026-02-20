@@ -5,6 +5,7 @@ import ownerRoutes from './owner.routes';
 import bookingRoutes from './booking.routes';
 import interactionRoutes from './interaction.routes';
 import roommateRoutes from './roommate.routes';
+import roomRoutes from './room.routes';
 import adminRoutes from './admin.routes';
 import { Amenity } from '../models';
 
@@ -12,6 +13,7 @@ const router = Router();
 
 // Mount routes
 router.use('/properties', propertyRoutes);
+router.use('/rooms', roomRoutes);
 router.use('/search', searchRoutes);
 router.use('/owners', ownerRoutes);
 router.use('/bookings', bookingRoutes);
