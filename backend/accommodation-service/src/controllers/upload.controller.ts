@@ -17,6 +17,7 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 export const uploadPropertyImages = async (req: Request, res: Response) => {
   try {
     const { images } = req.body;
+    console.log('Upload images request received, count:', images?.length || 0);
 
     if (!images || !Array.isArray(images) || images.length === 0) {
       return res.status(400).json({
@@ -45,23 +46,30 @@ export const uploadPropertyImages = async (req: Request, res: Response) => {
 
           // Save file
           fs.writeFileSync(filepath, data, 'base64');
+          console.log('Saved image:', filename);
 
           uploadedImages.push({
             url: `/uploads/properties/${filename}`,
             type: imageType,
             caption: caption
           });
+        } else {
+          console.log('Invalid base64 format for image');
         }
       } else if (typeof base64Data === 'string' && base64Data.startsWith('http')) {
         // It's already a URL, keep it as is
+        console.log('Image already URL:', base64Data.substring(0, 50));
         uploadedImages.push({
           url: base64Data,
           type: imageType,
           caption: caption
         });
+      } else {
+        console.log('Unknown image format, type:', typeof base64Data);
       }
     }
 
+    console.log('Successfully processed images:', uploadedImages.length);
     res.json({
       success: true,
       message: `${uploadedImages.length} image(s) uploaded successfully`,

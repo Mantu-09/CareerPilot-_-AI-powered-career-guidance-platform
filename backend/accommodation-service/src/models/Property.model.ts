@@ -33,6 +33,9 @@ export interface PropertyAttributes {
   // Nearby Places
   nearby_colleges?: string;
   nearby_metro?: string;
+  
+  // Room Types (JSON string)
+  room_types?: string;
   metro_distance_km?: number;
   nearby_bus_stand?: string;
   bus_distance_km?: number;
@@ -135,6 +138,7 @@ class Property extends Model<PropertyAttributes, PropertyCreationAttributes>
   public nearby_colleges?: string;
   public nearby_metro?: string;
   public metro_distance_km?: number;
+  public room_types?: string;
   public nearby_bus_stand?: string;
   public bus_distance_km?: number;
   public nearby_railway?: string;
@@ -205,6 +209,21 @@ class Property extends Model<PropertyAttributes, PropertyCreationAttributes>
       return JSON.parse(this.nearby_colleges);
     } catch {
       return [];
+    }
+  }
+
+  public getRoomTypes(): {
+    single?: { total: number; available: number; rent: number };
+    doubleShare?: { total: number; available: number; rent: number };
+    tripleShare?: { total: number; available: number; rent: number };
+    fourShare?: { total: number; available: number; rent: number };
+    dormitory?: { total: number; available: number; rent: number; bedsPerRoom: number };
+  } {
+    if (!this.room_types) return {};
+    try {
+      return JSON.parse(this.room_types);
+    } catch {
+      return {};
     }
   }
 
@@ -325,6 +344,11 @@ Property.init(
     nearby_colleges: {
       type: DataTypes.TEXT,
       allowNull: true
+    },
+    room_types: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+      comment: 'JSON object with single, doubleShare, tripleShare, fourShare, dormitory room types'
     },
     nearby_metro: {
       type: DataTypes.STRING(200),

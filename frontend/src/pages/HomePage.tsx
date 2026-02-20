@@ -17,11 +17,18 @@ import {
   HeartHandshake,
   Building2,
   Calendar,
-  Home
+  Home,
+  Linkedin,
+  Twitter,
+  Mail
 } from 'lucide-react';
 import AdBanner from '../components/ads/AdBanner';
+import { useAuth } from '../context/AuthContext';
+import ProfileCompletionPrompt from '../components/profile/ProfileCompletionPrompt';
 
 const HomePage: React.FC = () => {
+  const { isAuthenticated, user } = useAuth();
+  
   const features = [
     {
       icon: GraduationCap,
@@ -96,6 +103,11 @@ const HomePage: React.FC = () => {
     <div className="overflow-hidden">
       {/* Sticky Top Ad Banner */}
       <AdBanner variant="sticky" showClose={true} />
+
+      {/* Profile Completion Prompt for logged-in users with incomplete profiles */}
+      {isAuthenticated && user?.role === 'student' && (
+        <ProfileCompletionPrompt variant="banner" />
+      )}
 
       {/* Main Ad Carousel - Top of Page */}
    <section className="bg-gradient-to-b from-slate-50 to-white pt-4 pb-0 px-4 sm:px-6 lg:px-8">
@@ -436,6 +448,120 @@ const HomePage: React.FC = () => {
                 Learn More
               </Link>
             </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Founder Section */}
+      <section className="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
+        {/* Background Pattern */}
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"></div>
+        </div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Meet The Founder</h2>
+              <p className="text-xl text-white/70">The vision behind CareerPilot</p>
+            </motion.div>
+          </div>
+
+          <div className="flex justify-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="group perspective-1000"
+            >
+              {/* Flip Card Container */}
+              <div className="relative w-80 h-[420px] transition-transform duration-700 transform-style-preserve-3d group-hover:rotate-y-180">
+                {/* Front Side - Photo */}
+                <div className="absolute inset-0 backface-hidden">
+                  <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
+                    <img
+                      src="/images/founder.jpg"
+                      alt="Founder & CEO"
+                      className="w-full h-full object-cover"
+                    />
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                    {/* Name Badge */}
+                    <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                      <p className="text-sm font-medium text-purple-300 mb-1">Founder & CEO</p>
+                      <h3 className="text-2xl font-bold">Mantu Kumar</h3>
+                      <p className="text-white/70 text-sm mt-1">Hover to know more →</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Back Side - Details */}
+                <div className="absolute inset-0 backface-hidden rotate-y-180">
+                  <div className="w-full h-full rounded-3xl bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500 p-8 shadow-2xl border-4 border-white/10 flex flex-col justify-center">
+                    {/* Profile Icon */}
+                    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                      <GraduationCap className="w-10 h-10 text-white" />
+                    </div>
+                    
+                    {/* Name & Title */}
+                    <h3 className="text-2xl font-bold text-white text-center mb-1">Mantu Kumar</h3>
+                    <p className="text-purple-200 text-center text-sm mb-6">Founder & Ceo</p>
+                    
+                    {/* Details */}
+                    <div className="space-y-3 text-white/90 text-sm">
+                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                        <GraduationCap className="w-5 h-5 text-purple-300" />
+                        <span>B.Tech CSE (3 Year Student)</span>
+                      </div>
+                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                        <Award className="w-5 h-5 text-purple-300" />
+                        <span>Lovely Professional University</span>
+                      </div>
+                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                        <Target className="w-5 h-5 text-purple-300" />
+                        <span>5+ Years in EdTech</span>
+                      </div>
+                    </div>
+                    
+                    {/* Social Links */}
+                    <div className="flex justify-center gap-4 mt-6">
+                      <a href="www.linkedin.com/in/mantu-kumar2004" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                        <Linkedin className="w-5 h-5 text-white" />
+                      </a>
+                      <a href="#" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                        <Twitter className="w-5 h-5 text-white" />
+                      </a>
+                      <a href="#" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                        <Mail className="w-5 h-5 text-white" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Vision Quote */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="mt-16 text-center max-w-3xl mx-auto"
+          >
+            <blockquote className="text-xl md:text-2xl text-white/80 italic leading-relaxed">
+              "Every student deserves personalized guidance to unlock their true potential. 
+              CareerPilot is my vision to democratize career counseling and make quality 
+              education accessible to all."
+            </blockquote>
+            <p className="mt-4 text-purple-300 font-medium">Mantu Kumar Founder, CareerPilot</p>
           </motion.div>
         </div>
       </section>

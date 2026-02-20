@@ -13,6 +13,8 @@ import jobRoutes from './routes/job.routes';
 import collegeRoutes from './routes/college.routes';
 import coachingRoutes from './routes/coaching.routes';
 import homeTutorRoutes from './routes/home-tutor.routes';
+import profileRoutes from './routes/profile.routes';
+import uploadRoutes from './routes/upload.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize } from './config/database';
 
@@ -57,6 +59,8 @@ app.use('/api/v1/jobs', jobRoutes);
 app.use('/api/v1/colleges', collegeRoutes);
 app.use('/api/v1/coaching', coachingRoutes);
 app.use('/api/v1/home-tutors', homeTutorRoutes);
+app.use('/api/v1/profile', profileRoutes);
+app.use('/api/v1/upload', uploadRoutes);
 
 // Error handling
 app.use(errorHandler);
