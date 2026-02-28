@@ -1,0 +1,504 @@
+import { Request, Response } from 'express';
+import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
+import { generateResponse, generateStreamingResponse } from '../services/gemini';
+import { buildFullPrompt } from '../config/systemPrompt';
+import { EmbeddingSyncService } from '../services/embeddingSync';
+import { query } from '../config/database';
+import axios from 'axios';
+import { config } from '../config';
+import { v4 as uuidv4 } from 'uuid';
+
+const embeddingSync = new EmbeddingSyncService();
+
+// ============================================================
+// 1. PLATFORM-WIDE AI SEARCH (Grok-like)
+// ============================================================
+
+/**
+ * POST /api/v1/ai/search
+ * The main "Grok-like" search endpoint
+ * Searches across ALL platform content using semantic search
+ * Returns relevant results with direct links
+ */
+export async function aiSearch(req: Request, res: Response) {
+  const startTime = Date.now();
+
+  try {
+    const {
+      query: searchQuery,
+      entityTypes,
+      filters,
+      limit = 10,
+      includeAIResponse = true,
+    } = req.body;
+
+    if (!searchQuery || typeof searchQuery !== 'string') {
+      return res.status(400).json({ success: false, message: 'Query is required' });
+    }
+
+    // Step 1: Semantic search across platform
+    const searchOptions: SearchOptions = {
+      entityTypes: entityTypes || undefined,
+      metadataFilters: filters || undefined,
+      limit: Math.min(limit, config.search.maxLimit),
+    };
+
+    const results = await semanticSearch(searchQuery, searchOptions);
+
+    // Step 2: Generate AI response using search results as context
+    let aiResponse: string | undefined;
+    if (includeAIResponse && results.length > 0) {
+      const ragContext = results
+        .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary}`)
+        .join('\n\n');
+
+      const searchSources = results.map(r => ({
+        entityType: r.entityType,
+        title: r.title,
+        urlPath: r.urlPath,
+        similarity: r.similarity,
+      }));
+
+      // Fetch user profile if authenticated
+      let profileData: string | undefined;
+      const userId = (req as any).userId;
+      if (userId) {
+        profileData = await fetchUserProfile(userId, req.headers.authorization);
+      }
+
+      const fullPrompt = buildFullPrompt({
+        ragContext,
+        studentProfile: profileData,
+        searchSources,
+      });
+
+      aiResponse = await generateResponse(fullPrompt, searchQuery);
+    }
+
+    // Step 3: Log search
+    const responseTime = Date.now() - startTime;
+    await logSearch(
+      (req as any).userId || null,
+      searchQuery,
+      entityTypes || [],
+      results,
+      responseTime
+    );
+
+    res.json({
+      success: true,
+      data: {
+        query: searchQuery,
+        aiResponse,
+        results: results.map(r => ({
+          type: r.entityType,
+          id: r.entityId,
+          title: r.title,
+          summary: r.summary,
+          url: r.urlPath,
+          metadata: r.metadata,
+          relevance: Math.round(r.similarity * 100),
+        })),
+        totalResults: results.length,
+        responseTimeMs: responseTime,
+      },
+    });
+  } catch (error: any) {
+    console.error('AI search error:', error);
+    res.status(500).json({
+      success: false,
+      message: config.isProduction ? 'Search failed' : error.message,
+    });
+  }
+}
+
+// ============================================================
+// 2. AI CHAT (RAG-powered conversational AI)
+// ============================================================
+
+/**
+ * POST /api/v1/ai/chat
+ * Conversational AI with RAG context and chat history
+ */
+export async function aiChat(req: Request, res: Response) {
+  try {
+    const {
+      message,
+      sessionId,
+      conversationHistory = [],
+    } = req.body;
+
+    if (!message || typeof message !== 'string') {
+      return res.status(400).json({ success: false, message: 'Message is required' });
+    }
+
+    const userId = (req as any).userId;
+    const currentSessionId = sessionId || uuidv4();
+
+    // Step 1: Semantic search for relevant context
+    const results = await semanticSearch(message, { limit: 8 });
+
+    const ragContext = results
+      .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
+      .join('\n\n');
+
+    const searchSources = results.map(r => ({
+      entityType: r.entityType,
+      title: r.title,
+      urlPath: r.urlPath,
+      similarity: r.similarity,
+    }));
+
+    // Step 2: Fetch user profile for personalization
+    let profileData: string | undefined;
+    if (userId) {
+      profileData = await fetchUserProfile(userId, req.headers.authorization);
+    }
+
+    // Step 3: Format conversation history
+    const historyText = conversationHistory.length > 0
+      ? conversationHistory
+          .slice(-10)
+          .map((m: any) => `${m.role === 'user' ? 'Student' : 'AI CareerPilot'}: ${m.content}`)
+          .join('\n\n')
+      : undefined;
+
+    // Step 4: Build prompt and generate response
+    const fullPrompt = buildFullPrompt({
+      ragContext,
+      studentProfile: profileData,
+      conversationHistory: historyText,
+      searchSources,
+    });
+
+    const aiResponse = await generateResponse(fullPrompt, message, undefined, conversationHistory);
+
+    // Step 5: Store chat session
+    if (userId) {
+      await storeChatSession(userId, currentSessionId, message, aiResponse, searchSources);
+    }
+
+    res.json({
+      success: true,
+      data: {
+        sessionId: currentSessionId,
+        response: aiResponse,
+        sources: searchSources.slice(0, 5).map(s => ({
+          type: s.entityType,
+          title: s.title,
+          url: s.urlPath,
+          relevance: Math.round(s.similarity * 100),
+        })),
+      },
+    });
+  } catch (error: any) {
+    console.error('AI chat error:', error);
+    res.status(500).json({
+      success: false,
+      message: config.isProduction ? 'Chat failed' : error.message,
+    });
+  }
+}
+
+/**
+ * POST /api/v1/ai/chat/stream
+ * Streaming chat response via Server-Sent Events
+ */
+export async function aiChatStream(req: Request, res: Response) {
+  try {
+    const { message, sessionId, conversationHistory = [] } = req.body;
+
+    if (!message) {
+      return res.status(400).json({ success: false, message: 'Message is required' });
+    }
+
+    // Set SSE headers
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache');
+    res.setHeader('Connection', 'keep-alive');
+
+    const userId = (req as any).userId;
+    const currentSessionId = sessionId || uuidv4();
+
+    // Semantic search
+    const results = await semanticSearch(message, { limit: 8 });
+    const ragContext = results
+      .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary} (Link: ${r.urlPath})`)
+      .join('\n\n');
+    const searchSources = results.map(r => ({
+      entityType: r.entityType,
+      title: r.title,
+      urlPath: r.urlPath,
+      similarity: r.similarity,
+    }));
+
+    // Send sources first
+    res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);
+
+    // Fetch profile
+    let profileData: string | undefined;
+    if (userId) {
+      profileData = await fetchUserProfile(userId, req.headers.authorization);
+    }
+
+    const historyText = conversationHistory.length > 0
+      ? conversationHistory.slice(-10).map((m: any) => `${m.role === 'user' ? 'Student' : 'AI'}: ${m.content}`).join('\n\n')
+      : undefined;
+
+    const fullPrompt = buildFullPrompt({
+      ragContext,
+      studentProfile: profileData,
+      conversationHistory: historyText,
+      searchSources,
+    });
+
+    // Stream the response
+    const fullText = await generateStreamingResponse(
+      fullPrompt,
+      message,
+      undefined,
+      (chunk) => {
+        res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+      },
+      conversationHistory
+    );
+
+    // Store session
+    if (userId) {
+      await storeChatSession(userId, currentSessionId, message, fullText, searchSources);
+    }
+
+    res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
+    res.end();
+  } catch (error: any) {
+    console.error('AI stream error:', error);
+    res.write(`data: ${JSON.stringify({ type: 'error', message: 'Stream failed' })}\n\n`);
+    res.end();
+  }
+}
+
+// ============================================================
+// 3. SIMILAR CONTENT
+// ============================================================
+
+/**
+ * GET /api/v1/ai/similar/:entityType/:entityId
+ * Find similar entities (e.g., "More colleges like IIT Delhi")
+ */
+export async function getSimilar(req: Request, res: Response) {
+  try {
+    const { entityType, entityId } = req.params;
+    const limit = parseInt(req.query.limit as string) || 5;
+
+    const results = await findSimilar(entityType, entityId, limit);
+
+    res.json({
+      success: true,
+      data: results.map(r => ({
+        type: r.entityType,
+        id: r.entityId,
+        title: r.title,
+        summary: r.summary,
+        url: r.urlPath,
+        metadata: r.metadata,
+        similarity: Math.round(r.similarity * 100),
+      })),
+    });
+  } catch (error: any) {
+    console.error('Similar search error:', error);
+    res.status(500).json({ success: false, message: 'Failed to find similar items' });
+  }
+}
+
+// ============================================================
+// 4. EMBEDDING MANAGEMENT
+// ============================================================
+
+/**
+ * POST /api/v1/ai/admin/sync
+ * Trigger embedding sync (admin only)
+ */
+export async function triggerSync(req: Request, res: Response) {
+  try {
+    const { force = false } = req.body;
+
+    // Run async so we don't timeout
+    const syncPromise = force
+      ? embeddingSync.fullSync()
+      : embeddingSync.incrementalSync();
+
+    // Don't await - return immediately
+    syncPromise
+      .then(result => console.log('Sync completed:', result))
+      .catch(err => console.error('Sync failed:', err));
+
+    res.json({
+      success: true,
+      message: 'Embedding sync started. Check logs for progress.',
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}
+
+/**
+ * GET /api/v1/ai/admin/sync-status
+ */
+export async function getSyncStatus(req: Request, res: Response) {
+  try {
+    const status = await embeddingSync.getSyncStatus();
+    const totalEmbeddings = await query('SELECT COUNT(*) as count FROM content_embeddings');
+
+    res.json({
+      success: true,
+      data: {
+        totalEmbeddings: parseInt(totalEmbeddings.rows[0]?.count || '0'),
+        entities: status,
+      },
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}
+
+/**
+ * GET /api/v1/ai/chat/history
+ * Get user's chat sessions
+ */
+export async function getChatHistory(req: Request, res: Response) {
+  try {
+    const userId = (req as any).userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+
+    const result = await query(
+      `SELECT id, title, total_messages, last_intent, created_at, updated_at
+       FROM ai_chat_sessions
+       WHERE user_id = $1 AND expires_at > NOW()
+       ORDER BY updated_at DESC
+       LIMIT 50`,
+      [userId]
+    );
+
+    res.json({ success: true, data: result.rows });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}
+
+/**
+ * GET /api/v1/ai/chat/session/:sessionId
+ * Get a specific chat session's messages
+ */
+export async function getChatSession(req: Request, res: Response) {
+  try {
+    const userId = (req as any).userId;
+    const { sessionId } = req.params;
+
+    const result = await query(
+      'SELECT * FROM ai_chat_sessions WHERE id = $1 AND user_id = $2',
+      [sessionId, userId]
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Session not found' });
+    }
+
+    res.json({ success: true, data: result.rows[0] });
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+}
+
+// ============================================================
+// HELPER FUNCTIONS
+// ============================================================
+
+async function fetchUserProfile(userId: string, authHeader?: string): Promise<string | undefined> {
+  try {
+    if (!authHeader) return undefined;
+
+    const response = await axios.get(`${config.services.auth}/api/v1/profile/ai-context`, {
+      headers: { Authorization: authHeader },
+      timeout: 5000,
+    });
+
+    if (response.data.success && response.data.data) {
+      const p = response.data.data;
+      return `
+Name: ${p.fullName || p.firstName || 'Student'}
+Education: ${p.educationLevel || 'Not specified'}
+Location: ${p.city || ''}, ${p.state || ''}
+Strong Subjects: ${p.strongSubjects?.join(', ') || 'Not specified'}
+Career Goals: ${p.careerGoals || 'Exploring'}
+Interests: ${p.hobbiesInterests?.join(', ') || 'Not specified'}
+Holland Code: ${p.hollandCode || 'Not assessed'}
+Budget Range: ${p.budgetRange || 'Not specified'}
+Category: ${p.category || 'General'}
+Assessment Completed: ${p.assessmentHistory?.length > 0 ? 'Yes' : 'No'}
+      `.trim();
+    }
+  } catch {
+    // Don't fail the request if profile fetch fails
+  }
+  return undefined;
+}
+
+async function storeChatSession(
+  userId: string,
+  sessionId: string,
+  userMessage: string,
+  aiResponse: string,
+  sources: Array<{ entityType: string; title: string; urlPath: string; similarity: number }>
+): Promise<void> {
+  try {
+    // Check if session exists
+    const existing = await query(
+      'SELECT id, messages, total_messages FROM ai_chat_sessions WHERE id = $1 AND user_id = $2',
+      [sessionId, userId]
+    );
+
+    const newMessages = [
+      { role: 'user', content: userMessage, timestamp: new Date().toISOString() },
+      { role: 'assistant', content: aiResponse, timestamp: new Date().toISOString() },
+    ];
+
+    if (existing.rows.length > 0) {
+      // Append to existing session
+      const existingMessages = existing.rows[0].messages || [];
+      const allMessages = [...existingMessages, ...newMessages];
+
+      await query(
+        `UPDATE ai_chat_sessions 
+         SET messages = $1, total_messages = $2, 
+             rag_sources = $3, updated_at = NOW()
+         WHERE id = $4`,
+        [
+          JSON.stringify(allMessages),
+          allMessages.length,
+          JSON.stringify(sources),
+          sessionId,
+        ]
+      );
+    } else {
+      // Create new session
+      const title = userMessage.substring(0, 100);
+      await query(
+        `INSERT INTO ai_chat_sessions 
+          (id, user_id, title, messages, total_messages, rag_sources)
+         VALUES ($1, $2, $3, $4, $5, $6)`,
+        [
+          sessionId,
+          userId,
+          title,
+          JSON.stringify(newMessages),
+          2,
+          JSON.stringify(sources),
+        ]
+      );
+    }
+  } catch (error) {
+    console.error('Error storing chat session:', error);
+  }
+}

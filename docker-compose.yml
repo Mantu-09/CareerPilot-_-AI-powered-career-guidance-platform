@@ -5,9 +5,9 @@
 version: '3.8'
 
 services:
-  # ─── PostgreSQL Database ─────────────────────────────────────────────
+  # ─── PostgreSQL Database (with pgvector for AI) ──────────────────────
   postgres:
-    image: postgres:16-alpine
+    image: pgvector/pgvector:pg16
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_NAME:-carrierpilot}
@@ -17,7 +17,8 @@ services:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+      - ./backend/database/ai-vector-migration.sql:/docker-entrypoint-initdb.d/99-ai-vector.sql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
       interval: 10s
@@ -309,6 +310,39 @@ services:
         limits:
           memory: 256M
 
+  # ─── AI Service (Gemini + pgvector RAG) ────────────────────────────
+  ai-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/ai-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      AI_SERVICE_PORT: 3013
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?GEMINI_API_KEY is required for AI service}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      AUTH_SERVICE_URL: http://auth-service:3001
+    ports:
+      - "3013:3013"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      auth-service:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
   # ─── Frontend (Nginx) ─────────────────────────────────────────────
   frontend:
     build:
@@ -316,6 +350,7 @@ services:
       dockerfile: Dockerfile.frontend
       args:
         REACT_APP_API_URL: ${REACT_APP_API_URL}
+        REACT_APP_AI_API_URL: ${REACT_APP_AI_API_URL:-http://ai-service:3013/api/v1/ai}
         REACT_APP_MAPBOX_ACCESS_TOKEN: ${REACT_APP_MAPBOX_ACCESS_TOKEN:-}
         REACT_APP_FIREBASE_API_KEY: ${REACT_APP_FIREBASE_API_KEY:-}
         REACT_APP_FIREBASE_AUTH_DOMAIN: ${REACT_APP_FIREBASE_AUTH_DOMAIN:-}
