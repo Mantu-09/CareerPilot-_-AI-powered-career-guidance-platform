@@ -11,6 +11,7 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import AISearchBar from '../ai/AISearchBar';
 
 const isAdminRole = (role: string) => {
   const adminRoles = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'];
@@ -250,6 +251,11 @@ const Navbar: React.FC = () => {
                   </Link>
                 </div>
                 </div>
+              </div>
+
+              {/* AI Search Bar - Desktop */}
+              <div className="hidden xl:block flex-shrink-0 w-64 2xl:w-80">
+                <AISearchBar compact placeholder="AI Search (Ctrl+K)" />
               </div>
 
               {/* Right Side Actions */}
