@@ -23,6 +23,7 @@ import { College, CollegeCourse, CollegeReview, SavedCollege } from './College.m
 import { Coaching, CoachingCourse, CoachingReview, SavedCoaching } from './Coaching.model';
 import HomeTutor from './HomeTutor.model';
 import TutorContactRequest from './TutorContactRequest.model';
+import TutorReview from './TutorReview.model';
 
 // Define Associations
 User.hasOne(UserProfile, {
@@ -128,6 +129,27 @@ TutorContactRequest.belongsTo(User, {
   as: 'parent',
 });
 
+// TutorReview associations
+HomeTutor.hasMany(TutorReview, {
+  foreignKey: 'tutor_id',
+  as: 'reviews',
+});
+
+TutorReview.belongsTo(HomeTutor, {
+  foreignKey: 'tutor_id',
+  as: 'tutor',
+});
+
+User.hasMany(TutorReview, {
+  foreignKey: 'user_id',
+  as: 'tutorReviews',
+});
+
+TutorReview.belongsTo(User, {
+  foreignKey: 'user_id',
+  as: 'reviewer',
+});
+
 export {
   User,
   UserProfile,
@@ -160,6 +182,7 @@ export {
   SavedCoaching,
   HomeTutor,
   TutorContactRequest,
+  TutorReview,
 };
 
 export default {

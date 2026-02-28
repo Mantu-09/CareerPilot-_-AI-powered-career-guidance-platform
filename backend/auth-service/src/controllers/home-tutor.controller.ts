@@ -11,7 +11,9 @@ import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
 import HomeTutor, { VerificationStatus, TutorType, Gender } from '../models/HomeTutor.model';
 import TutorContactRequest, { ContactRequestStatus } from '../models/TutorContactRequest.model';
+import TutorReview from '../models/TutorReview.model';
 import User from '../models/User.model';
+import UserProfile from '../models/UserProfile.model';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { logger } from '../utils/logger';
 
@@ -137,49 +139,56 @@ export const registerAsTutor = async (req: AuthRequest, res: Response) => {
       addressProofUrl = saveBase64Image(address_proof_image, 'addr-proof') || undefined;
     }
 
+    // Sanitize integer fields - convert empty strings to proper defaults
+    const safeInt = (val: any, defaultVal: number | undefined = undefined): number | undefined => {
+      if (val === '' || val === null || val === undefined) return defaultVal;
+      const parsed = Number(val);
+      return isNaN(parsed) ? defaultVal : parsed;
+    };
+
     // Create tutor profile
     const tutor = await HomeTutor.create({
       user_id: userId,
       full_name,
       email,
       phone,
-      alternate_phone,
+      alternate_phone: alternate_phone || undefined,
       gender,
       date_of_birth: date_of_birth ? new Date(date_of_birth) : undefined,
       profile_image: profileImageUrl,
       tutor_type,
-      current_occupation,
-      institution_name,
+      current_occupation: current_occupation || undefined,
+      institution_name: institution_name || undefined,
       city,
       state,
       area,
       pincode,
-      full_address,
-      service_radius_km,
+      full_address: full_address || undefined,
+      service_radius_km: safeInt(service_radius_km, 5),
       subjects: JSON.stringify(subjects),
       classes: JSON.stringify(classes),
       boards: JSON.stringify(boards),
       languages: JSON.stringify(languages),
-      experience_years: experience_years || 0,
+      experience_years: safeInt(experience_years, 0) as number,
       highest_qualification,
-      qualification_details,
+      qualification_details: qualification_details || undefined,
       specializations: specializations ? JSON.stringify(specializations) : undefined,
-      achievements,
-      id_proof_type,
-      id_proof_number,
+      achievements: achievements || undefined,
+      id_proof_type: id_proof_type || undefined,
+      id_proof_number: id_proof_number || undefined,
       id_proof_image: idProofUrl,
       education_proof_image: educationProofUrl,
       address_proof_image: addressProofUrl,
-      hourly_rate,
-      monthly_rate,
+      hourly_rate: safeInt(hourly_rate, 300) as number,
+      monthly_rate: safeInt(monthly_rate, undefined),
       is_negotiable,
       demo_class_free,
       available_days: JSON.stringify(available_days || []),
       available_time_slots: JSON.stringify(available_time_slots || {}),
-      max_students,
+      max_students: safeInt(max_students, 10),
       bio,
-      teaching_methodology,
-      why_choose_me,
+      teaching_methodology: teaching_methodology || undefined,
+      why_choose_me: why_choose_me || undefined,
       verification_status: VerificationStatus.PENDING,
       is_active: true,
       is_available: false // Not available until approved
@@ -196,11 +205,11 @@ export const registerAsTutor = async (req: AuthRequest, res: Response) => {
       }
     });
 
-  } catch (error) {
-    logger.error('Error registering home tutor:', error);
+  } catch (error: any) {
+    logger.error('Error registering home tutor:', error?.message || error);
     res.status(500).json({
       success: false,
-      message: 'Failed to register as home tutor'
+      message: error?.message || 'Failed to register as home tutor'
     });
   }
 };
@@ -912,5 +921,284 @@ export const adminGetTutorStats = async (req: AuthRequest, res: Response) => {
       success: false,
       message: 'Failed to fetch statistics'
     });
+  }
+};
+
+/**
+ * Get Pre-Fill Data from Student Profile
+ * Maps student profile fields to the tutor registration form
+ */
+export const getPreFillData = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.user?.userId;
+
+    if (!userId) {
+      return res.status(401).json({
+        success: false,
+        message: 'Authentication required'
+      });
+    }
+
+    // Get user basic info
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found' });
+    }
+
+    // Get user profile (student data)
+    const profile = await UserProfile.findOne({ where: { userId } });
+
+    // Build pre-fill data by mapping student profile fields to tutor form fields
+    const preFillData: Record<string, any> = {
+      email: user.email || '',
+      phone: user.phone || '',
+    };
+
+    if (profile) {
+      // Name from profile
+      const fullName = `${profile.firstName || ''} ${profile.lastName || ''}`.trim();
+      if (fullName) preFillData.full_name = fullName;
+      // Personal info
+      if (profile.dateOfBirth) {
+        const dob = new Date(profile.dateOfBirth);
+        preFillData.date_of_birth = dob.toISOString().split('T')[0];
+      }
+      if (profile.gender) preFillData.gender = profile.gender;
+      if (profile.avatarUrl) preFillData.profile_image_url = profile.avatarUrl;
+
+      // Location
+      if (profile.city) preFillData.city = profile.city;
+      if (profile.state) preFillData.state = profile.state;
+      if (profile.pincode) preFillData.pincode = profile.pincode;
+
+      // Education mapping
+      if (profile.educationLevel) {
+        const educationMap: Record<string, string> = {
+          '10th': 'High School',
+          '11th': '12th Pass',
+          '12th': '12th Pass',
+          'graduation': 'Graduate',
+          'postgraduation': 'Post Graduate'
+        };
+        preFillData.highest_qualification = educationMap[profile.educationLevel] || '';
+      }
+      if (profile.board) {
+        preFillData.boards = [profile.board];
+      }
+      if (profile.schoolCollege) {
+        preFillData.institution_name = profile.schoolCollege;
+      }
+
+      // Subjects from student's strong subjects
+      if (profile.strongSubjects) {
+        try {
+          const subjects = JSON.parse(profile.strongSubjects);
+          if (Array.isArray(subjects) && subjects.length > 0) {
+            preFillData.subjects = subjects;
+          }
+        } catch (e) { /* ignore parse errors */ }
+      }
+
+      // Languages
+      if (profile.languagesKnown) {
+        try {
+          const langs = JSON.parse(profile.languagesKnown);
+          if (Array.isArray(langs)) {
+            // Handle both string[] and {language, proficiency}[] formats
+            preFillData.languages = langs.map((l: any) =>
+              typeof l === 'string' ? l : l.language || ''
+            ).filter(Boolean);
+          }
+        } catch (e) { /* ignore parse errors */ }
+      }
+
+      // Current class → tutor_type hint
+      if (profile.educationLevel === 'graduation' || profile.educationLevel === 'postgraduation') {
+        preFillData.tutor_type = 'student';
+        preFillData.current_occupation = 'College Student';
+      }
+    }
+
+    logger.info(`Pre-fill data fetched for user ${userId}`);
+
+    res.json({
+      success: true,
+      data: preFillData
+    });
+
+  } catch (error: any) {
+    logger.error('Error fetching pre-fill data:', error?.message || error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch pre-fill data'
+    });
+  }
+};
+
+// =====================================================
+// REVIEW ENDPOINTS
+// =====================================================
+
+/**
+ * Submit or update a review for a tutor
+ * POST /api/v1/home-tutors/:tutorId/reviews
+ */
+export const submitReview = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+
+    const { tutorId } = req.params;
+    const { rating, review_text } = req.body;
+
+    if (!rating || rating < 1 || rating > 5) {
+      return res.status(400).json({ success: false, message: 'Rating must be between 1 and 5' });
+    }
+
+    // Ensure tutor exists and is approved
+    const tutor = await HomeTutor.findByPk(tutorId);
+    if (!tutor) {
+      return res.status(404).json({ success: false, message: 'Tutor not found' });
+    }
+    if (tutor.verification_status !== VerificationStatus.APPROVED) {
+      return res.status(400).json({ success: false, message: 'Cannot review an unapproved tutor' });
+    }
+
+    // Prevent self-review
+    if (tutor.user_id === userId) {
+      return res.status(400).json({ success: false, message: 'You cannot review yourself' });
+    }
+
+    // Upsert: update if already reviewed, else create
+    const existing = await TutorReview.findOne({
+      where: { tutor_id: tutorId, user_id: userId }
+    });
+
+    let review;
+    if (existing) {
+      existing.rating = rating;
+      existing.review_text = review_text || existing.review_text;
+      await existing.save();
+      review = existing;
+    } else {
+      review = await TutorReview.create({
+        tutor_id: tutorId,
+        user_id: userId,
+        rating,
+        review_text: review_text || null,
+      });
+    }
+
+    // The DB trigger auto-updates home_tutors.rating & total_reviews
+    // But we also refresh it manually for immediate response
+    await tutor.reload();
+
+    logger.info(`Review submitted by user ${userId} for tutor ${tutorId}: ${rating} stars`);
+
+    res.status(existing ? 200 : 201).json({
+      success: true,
+      message: existing ? 'Review updated successfully' : 'Review submitted successfully',
+      data: {
+        review,
+        tutor_rating: tutor.rating,
+        tutor_total_reviews: tutor.total_reviews,
+      }
+    });
+
+  } catch (error: any) {
+    logger.error('Error submitting review:', error?.message || error);
+    if (error?.name === 'SequelizeUniqueConstraintError') {
+      return res.status(400).json({ success: false, message: 'You have already reviewed this tutor' });
+    }
+    res.status(500).json({ success: false, message: 'Failed to submit review' });
+  }
+};
+
+/**
+ * Get reviews for a tutor (public)
+ * GET /api/v1/home-tutors/:tutorId/reviews
+ */
+export const getTutorReviews = async (req: Request, res: Response) => {
+  try {
+    const { tutorId } = req.params;
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 10;
+    const offset = (page - 1) * limit;
+
+    const { count, rows: reviews } = await TutorReview.findAndCountAll({
+      where: { tutor_id: tutorId },
+      include: [
+        {
+          model: User,
+          as: 'reviewer',
+          attributes: ['id', 'name', 'email'],
+        }
+      ],
+      order: [['created_at', 'DESC']],
+      limit,
+      offset,
+    });
+
+    res.json({
+      success: true,
+      data: {
+        reviews,
+        pagination: {
+          total: count,
+          page,
+          limit,
+          totalPages: Math.ceil(count / limit),
+        }
+      }
+    });
+
+  } catch (error: any) {
+    logger.error('Error fetching tutor reviews:', error?.message || error);
+    res.status(500).json({ success: false, message: 'Failed to fetch reviews' });
+  }
+};
+
+/**
+ * Delete own review
+ * DELETE /api/v1/home-tutors/:tutorId/reviews
+ */
+export const deleteReview = async (req: AuthRequest, res: Response) => {
+  try {
+    const userId = req.user?.userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Unauthorized' });
+    }
+
+    const { tutorId } = req.params;
+
+    const review = await TutorReview.findOne({
+      where: { tutor_id: tutorId, user_id: userId }
+    });
+
+    if (!review) {
+      return res.status(404).json({ success: false, message: 'Review not found' });
+    }
+
+    await review.destroy();
+
+    // Reload tutor to get updated rating
+    const tutor = await HomeTutor.findByPk(tutorId);
+
+    logger.info(`Review deleted by user ${userId} for tutor ${tutorId}`);
+
+    res.json({
+      success: true,
+      message: 'Review deleted successfully',
+      data: {
+        tutor_rating: tutor?.rating || 0,
+        tutor_total_reviews: tutor?.total_reviews || 0,
+      }
+    });
+
+  } catch (error: any) {
+    logger.error('Error deleting review:', error?.message || error);
+    res.status(500).json({ success: false, message: 'Failed to delete review' });
   }
 };

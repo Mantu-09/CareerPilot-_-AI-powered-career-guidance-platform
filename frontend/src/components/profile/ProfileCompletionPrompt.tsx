@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import {
   Sparkles, X, User, ChevronRight, AlertTriangle, CheckCircle2
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
@@ -30,13 +31,19 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
   showOnlyIfIncomplete = true
 }) => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [status, setStatus] = useState<ProfileStatus | null>(null);
   const [loading, setLoading] = useState(true);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    // Only fetch for students — non-students don't need profile completion for career guidance
+    if (user?.role && user.role !== 'student') {
+      setLoading(false);
+      return;
+    }
     fetchProfileStatus();
-  }, []);
+  }, [user]);
 
   const fetchProfileStatus = async () => {
     try {
@@ -76,6 +83,9 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
   const handleCompleteProfile = () => {
     navigate('/profile/complete');
   };
+
+  // Don't show for non-students (they don't need education/career profile completion)
+  if (!user || user.role !== 'student') return null;
 
   // Don't show if loading, dismissed, or profile is complete (if showOnlyIfIncomplete)
   if (loading || dismissed) return null;

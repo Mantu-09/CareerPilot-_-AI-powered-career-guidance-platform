@@ -1,17 +1,25 @@
 import { v2 as cloudinary } from 'cloudinary';
 import { Readable } from 'stream';
 
-// Configure Cloudinary - SECURELY LOADED FROM ENVIRONMENT VARIABLES
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-  secure: true // Always use HTTPS
-});
+// Lazy Cloudinary configuration - called before first use
+// (dotenv.config() runs after imports, so env vars aren't available at import time)
+let cloudinaryConfigured = false;
+function ensureCloudinaryConfigured() {
+  if (!cloudinaryConfigured) {
+    cloudinary.config({
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+      secure: true
+    });
+    cloudinaryConfigured = true;
+  }
+}
 
 // Upload folder structure for organization
 export const UPLOAD_FOLDERS = {
   PROFILE_IMAGES: 'careerpilot/profiles',
+  COVER_IMAGES: 'careerpilot/covers',
   TEACHER_IMAGES: 'careerpilot/teachers',
   COUNSELOR_IMAGES: 'careerpilot/counselors',
   COLLEGE_IMAGES: 'careerpilot/colleges',
@@ -69,6 +77,7 @@ export async function uploadImage(
   buffer: Buffer,
   options: UploadOptions
 ): Promise<CloudinaryUploadResult> {
+  ensureCloudinaryConfigured();
   try {
     // Validate file
     const validation = validateFile(buffer, options);
@@ -164,6 +173,7 @@ export async function uploadBase64Image(
  * Delete image from Cloudinary
  */
 export async function deleteImage(publicId: string): Promise<{ success: boolean; error?: string }> {
+  ensureCloudinaryConfigured();
   try {
     const result = await cloudinary.uploader.destroy(publicId);
     
@@ -194,6 +204,7 @@ export function getOptimizedUrl(
     format?: 'auto' | 'webp' | 'jpg' | 'png';
   } = {}
 ): string {
+  ensureCloudinaryConfigured();
   const transformation: any[] = [];
 
   if (options.width || options.height) {
@@ -239,6 +250,7 @@ export function getSignedUploadParams(
   folder: string;
   publicId?: string;
 } {
+  ensureCloudinaryConfigured();
   const timestamp = Math.round(new Date().getTime() / 1000);
   
   const params: Record<string, any> = {

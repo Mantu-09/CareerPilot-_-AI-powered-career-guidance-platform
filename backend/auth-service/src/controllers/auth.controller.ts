@@ -5,12 +5,13 @@ import UserProfile from '../models/UserProfile.model';
 import { TeacherApplication, CounselorApplication, PGOwnerApplication } from '../models';
 import { UserRole, UserStatus } from '../types';
 import { logger } from '../utils/logger';
+import { verifyFirebaseToken, isFirebaseConfigured } from '../config/firebase-admin';
 
 /**
  * Generate JWT Token
  */
 const generateToken = (userId: string, role: UserRole, email: string): string => {
-  const options: SignOptions = { expiresIn: '1h' };
+  const options: SignOptions = { expiresIn: '7d' };
   return jwt.sign(
     { userId, role, email },
     process.env.JWT_SECRET || 'your_jwt_secret',
@@ -22,7 +23,7 @@ const generateToken = (userId: string, role: UserRole, email: string): string =>
  * Generate Refresh Token
  */
 const generateRefreshToken = (userId: string): string => {
-  const options: SignOptions = { expiresIn: '7d' };
+  const options: SignOptions = { expiresIn: '30d' };
   return jwt.sign(
     { userId },
     process.env.JWT_REFRESH_SECRET || 'your_refresh_secret',
@@ -360,6 +361,133 @@ export const logout = async (req: Request, res: Response) => {
 };
 
 /**
+ * Google Sign-In / Sign-Up
+ * ─────────────────────────
+ * Accepts a Firebase ID token from the Google Sign-In popup.
+ * Verifies the token with Firebase Admin SDK, then:
+ *   - If user exists (by email) → log them in
+ *   - If new user → create account + profile → log them in
+ * Returns our own JWT (not Firebase token) so the rest of the app works unchanged.
+ */
+export const googleSignIn = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { idToken } = req.body;
+
+    if (!idToken) {
+      return res.status(400).json({ success: false, message: 'Firebase ID token is required' });
+    }
+
+    if (!isFirebaseConfigured()) {
+      return res.status(503).json({
+        success: false,
+        message: 'Google Sign-In is not available. Firebase is not configured on the server.',
+      });
+    }
+
+    // Verify the Firebase ID token
+    const decoded = await verifyFirebaseToken(idToken);
+    if (!decoded) {
+      return res.status(401).json({ success: false, message: 'Invalid or expired Google sign-in token' });
+    }
+
+    const email = decoded.email;
+    if (!email) {
+      return res.status(400).json({ success: false, message: 'No email found in Google account' });
+    }
+
+    // Extract user info from Firebase token
+    const firebaseName = decoded.name || '';
+    const firebasePicture = decoded.picture || '';
+    const nameParts = firebaseName.split(' ');
+    const firstName = nameParts[0] || '';
+    const lastName = nameParts.slice(1).join(' ') || '';
+    const phoneFromGoogle = decoded.phone_number || undefined;
+
+    let user = await User.findOne({ where: { email } });
+    let isNewUser = false;
+
+    if (user) {
+      // ── Existing user: check account status ──
+      if (user.status === UserStatus.SUSPENDED) {
+        return res.status(403).json({
+          success: false,
+          message: 'Account has been suspended. Please contact support.',
+        });
+      }
+
+      // Mark email as verified (they logged in with Google — email is confirmed)
+      if (!user.emailVerified) {
+        await user.update({ emailVerified: true });
+      }
+
+      // Update last login
+      user.lastLoginAt = new Date();
+      await user.save();
+    } else {
+      // ── New user: auto-register ──
+      isNewUser = true;
+
+      // Generate a strong random password (user won't need it — they login via Google)
+      const crypto = require('crypto');
+      const randomPassword = crypto.randomBytes(32).toString('hex');
+
+      user = await User.create({
+        email,
+        password: randomPassword,
+        phone: phoneFromGoogle,
+        role: UserRole.STUDENT, // Default role for Google sign-ups
+        status: UserStatus.PENDING_VERIFICATION,
+        emailVerified: true, // Google already verified the email
+        phoneVerified: false,
+      });
+
+      // Create profile with Google info
+      await UserProfile.create({
+        userId: user.id,
+        firstName,
+        lastName,
+        country: 'India',
+        avatarUrl: firebasePicture || undefined,
+      });
+
+      logger.info(`New user registered via Google: ${email}`);
+    }
+
+    // Get user profile
+    const userProfile = await UserProfile.findOne({ where: { userId: user.id } });
+
+    // If existing user profile has no avatar but Google has one, update it
+    if (userProfile && !userProfile.avatarUrl && firebasePicture) {
+      await userProfile.update({ avatarUrl: firebasePicture });
+    }
+
+    // Generate our JWT tokens
+    const token = generateToken(user.id, user.role as UserRole, user.email);
+    const refreshTokenStr = generateRefreshToken(user.id);
+
+    logger.info(`User signed in via Google: ${email} (${isNewUser ? 'new' : 'existing'})`);
+
+    res.json({
+      success: true,
+      message: isNewUser ? 'Account created successfully with Google!' : 'Signed in with Google!',
+      data: {
+        user: {
+          ...user.toJSON(),
+          firstName: userProfile?.firstName || firstName,
+          lastName: userProfile?.lastName || lastName,
+        },
+        token,
+        refreshToken: refreshTokenStr,
+        isNewUser,
+      },
+    });
+  } catch (error: any) {
+    logger.error('Google sign-in error:', error);
+    next(error);
+  }
+};
+
+/**
  * Submit Teacher Application for Verification
  */
 export const submitTeacherApplication = async (req: Request, res: Response, next: NextFunction) => {
@@ -372,6 +500,7 @@ export const submitTeacherApplication = async (req: Request, res: Response, next
       phone,
       city,
       state,
+      coachingName,
       qualifications,
       institution,
       experience,
@@ -445,6 +574,7 @@ export const submitTeacherApplication = async (req: Request, res: Response, next
       name: `${firstName} ${lastName}`,
       email: user.email,
       phone: phone || user.phone || '',
+      coachingName: coachingName || '',
       specializations: parsedSubjects,
       experience: parseInt(experience) || 0,
       education: qualifications || '',

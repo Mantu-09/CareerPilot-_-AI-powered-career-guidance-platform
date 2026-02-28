@@ -199,19 +199,26 @@ const DashboardOverview: React.FC = () => {
       setRefreshing(true);
       const token = localStorage.getItem('authToken');
       
-      const response = await fetch(`${API_BASE_URL}/api/v1/admin/stats`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/admin/dashboard`, {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
         }
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(`Unexpected response type: ${contentType || 'unknown'}`);
+      }
+
       const data = await response.json();
-      if (data.success && data.data) {
+      if (response.ok && data.success && data.data) {
+        const overview = data.data.overview || {};
+        const usersByRole = data.data.usersByRole || {};
         setStats({
           overview: {
-            totalUsers: data.data.totalUsers || 0,
-            activeUsers: data.data.activeUsers || 0,
+            totalUsers: overview.totalUsers || 0,
+            activeUsers: overview.activeUsers || 0,
             totalAssessments: data.data.totalAssessments || 0,
             totalColleges: data.data.totalColleges || 0,
             totalTeachers: data.data.totalTeachers || 0,
@@ -219,7 +226,12 @@ const DashboardOverview: React.FC = () => {
             revenue: 125000,
             conversionRate: 3.2
           },
-          usersByRole: data.data.usersByRole || { student: 0, teacher: 0, parent: 0, admin: 0 },
+          usersByRole: {
+            student: usersByRole.students || 0,
+            teacher: usersByRole.teachers || 0,
+            parent: usersByRole.parents || 0,
+            admin: usersByRole.admins || 0,
+          },
           recentActivity: data.data.recentActivity || [],
           weeklySignups: [45, 52, 38, 65, 72, 58, 83],
           platformHealth: {

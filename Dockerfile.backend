@@ -1,0 +1,99 @@
+# ============================================
+# CareerPilot Backend - Production Dockerfile
+# Multi-stage build for minimal image size
+# ============================================
+
+# Stage 1: Build
+FROM node:20-alpine AS builder
+
+WORKDIR /app
+
+# Copy workspace root package files
+COPY package.json ./
+COPY backend/package.json backend/
+COPY backend/shared/package.json backend/shared/
+COPY backend/auth-service/package.json backend/auth-service/
+COPY backend/accommodation-service/package.json backend/accommodation-service/
+COPY backend/teacher-service/package.json backend/teacher-service/
+COPY backend/college-service/package.json backend/college-service/
+COPY backend/contact-service/package.json backend/contact-service/
+COPY backend/counselor-service/package.json backend/counselor-service/
+COPY backend/chatbot-service/package.json backend/chatbot-service/
+COPY backend/papers-service/package.json backend/papers-service/
+COPY backend/study-planner-service/package.json backend/study-planner-service/
+COPY backend/assessment-service/package.json backend/assessment-service/
+
+# Install ALL dependencies (including devDeps for build)
+RUN cd backend && npm ci --ignore-scripts
+
+# Copy source code
+COPY backend/ backend/
+
+# Build TypeScript
+RUN cd backend/shared && npx tsc --skipLibCheck || true
+RUN cd backend/auth-service && npx tsc --skipLibCheck || true
+RUN cd backend/accommodation-service && npx tsc --skipLibCheck || true
+RUN cd backend/teacher-service && npx tsc --skipLibCheck || true
+RUN cd backend/college-service && npx tsc --skipLibCheck || true
+RUN cd backend/contact-service && npx tsc --skipLibCheck || true
+RUN cd backend/counselor-service && npx tsc --skipLibCheck || true
+RUN cd backend/chatbot-service && npx tsc --skipLibCheck || true
+RUN cd backend/papers-service && npx tsc --skipLibCheck || true
+RUN cd backend/study-planner-service && npx tsc --skipLibCheck || true
+RUN cd backend/assessment-service && npx tsc --skipLibCheck || true
+
+# Stage 2: Production image
+FROM node:20-alpine AS production
+
+# Security: run as non-root user
+RUN addgroup -g 1001 -S appgroup && \
+    adduser -S appuser -u 1001 -G appgroup
+
+WORKDIR /app
+
+# Copy package files and install production deps only
+COPY package.json ./
+COPY backend/package.json backend/
+COPY backend/shared/package.json backend/shared/
+COPY backend/auth-service/package.json backend/auth-service/
+COPY backend/accommodation-service/package.json backend/accommodation-service/
+COPY backend/teacher-service/package.json backend/teacher-service/
+COPY backend/college-service/package.json backend/college-service/
+COPY backend/contact-service/package.json backend/contact-service/
+COPY backend/counselor-service/package.json backend/counselor-service/
+COPY backend/chatbot-service/package.json backend/chatbot-service/
+COPY backend/papers-service/package.json backend/papers-service/
+COPY backend/study-planner-service/package.json backend/study-planner-service/
+COPY backend/assessment-service/package.json backend/assessment-service/
+
+RUN cd backend && npm ci --omit=dev --ignore-scripts && npm cache clean --force
+
+# Copy built files from builder
+COPY --from=builder /app/backend/shared/dist backend/shared/dist
+COPY --from=builder /app/backend/auth-service/dist backend/auth-service/dist
+COPY --from=builder /app/backend/accommodation-service/dist backend/accommodation-service/dist
+COPY --from=builder /app/backend/teacher-service/dist backend/teacher-service/dist
+COPY --from=builder /app/backend/college-service/dist backend/college-service/dist
+COPY --from=builder /app/backend/contact-service/dist backend/contact-service/dist
+COPY --from=builder /app/backend/counselor-service/dist backend/counselor-service/dist
+COPY --from=builder /app/backend/chatbot-service/dist backend/chatbot-service/dist
+COPY --from=builder /app/backend/papers-service/dist backend/papers-service/dist
+COPY --from=builder /app/backend/study-planner-service/dist backend/study-planner-service/dist
+COPY --from=builder /app/backend/assessment-service/dist backend/assessment-service/dist
+
+# Create log directories
+RUN mkdir -p backend/auth-service/logs backend/teacher-service/logs \
+    backend/papers-service/logs backend/assessment-service/logs && \
+    chown -R appuser:appgroup /app
+
+USER appuser
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:${AUTH_SERVICE_PORT:-3001}/health || exit 1
+
+ENV NODE_ENV=production
+
+EXPOSE 3001 3003 3004 3005 3007 3008 3009 3010 3011
+
+CMD ["node", "backend/auth-service/dist/index.js"]

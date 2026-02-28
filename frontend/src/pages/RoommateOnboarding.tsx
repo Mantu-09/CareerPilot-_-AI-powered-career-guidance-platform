@@ -220,13 +220,74 @@ const RoommateOnboarding: React.FC = () => {
 
     try {
       const token = localStorage.getItem('authToken');
+
+      const occupationMap: Record<string, string> = {
+        entrepreneur: 'business_owner',
+      };
+
+      const foodPreferenceMap: Record<string, string> = {
+        jain: 'vegetarian',
+      };
+
+      const cookingFrequencyMap: Record<string, string> = {
+        cook_daily: 'daily',
+        occasionally: 'few_times_week',
+        order_out: 'rarely',
+        never: 'never',
+      };
+
+      const smokingMap: Record<string, string> = {
+        non_smoker: 'never',
+        occasional: 'sometimes',
+        smoker: 'regularly',
+        no_preference: 'outside_only',
+      };
+
+      const drinkingMap: Record<string, string> = {
+        non_drinker: 'never',
+        social_drinker: 'socially',
+        regular: 'regularly',
+        no_preference: 'socially',
+      };
+
+      const privacyMap: Record<string, string> = {
+        moderate: 'matches_only',
+        private: 'hidden',
+      };
+
+      // Map frontend form fields to backend API expected fields
+      const profilePayload = {
+        displayName: `${formData.firstName} ${formData.lastName}`.trim(),
+        age: formData.age,
+        gender: formData.gender,
+        occupation: occupationMap[formData.occupation] || formData.occupation,
+        preferredCity: formData.preferredCity,
+        preferredLocality: formData.preferredArea,
+        preferredCities: [formData.currentCity, formData.preferredCity].filter(Boolean),
+        preferredLocalities: formData.preferredArea ? [formData.preferredArea] : [],
+        budgetMin: formData.budgetMin || 1,
+        budgetMax: formData.budgetMax,
+        moveInDate: formData.moveInDate || undefined,
+        sleepSchedule: formData.sleepSchedule || 'flexible',
+        foodPreference: foodPreferenceMap[formData.foodPreference] || formData.foodPreference || 'no_preference',
+        cookingFrequency: cookingFrequencyMap[formData.cookingHabits] || 'few_times_week',
+        smoking: smokingMap[formData.smokingPreference] || 'never',
+        drinking: drinkingMap[formData.drinkingPreference] || 'socially',
+        petFriendly: formData.petFriendly === 'yes' || formData.petFriendly === 'negotiable',
+        personalityType: formData.personalityType || 'ambivert',
+        cleanlinessLevel: Math.min(5, Math.max(1, Number(formData.cleanliness) || 3)),
+        socialLevel: Math.min(5, Math.max(1, Number(formData.socialLevel) || 3)),
+        bio: formData.bio,
+        privacyLevel: privacyMap[formData.privacyLevel] || formData.privacyLevel || 'public',
+      };
+
       const response = await fetch('http://localhost:3001/api/v1/roommate/profile', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(profilePayload),
       });
 
       const data = await response.json();
@@ -752,7 +813,7 @@ const RoommateOnboarding: React.FC = () => {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Cleanliness Level: {formData.cleanliness}/10
+                      Cleanliness Level: {formData.cleanliness}/5
                     </label>
                     <input
                       type="range"
@@ -760,7 +821,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.cleanliness}
                       onChange={handleInputChange}
                       min="1"
-                      max="10"
+                      max="5"
                       className="w-full"
                     />
                     <div className="flex justify-between text-xs text-gray-500 mt-1">
@@ -771,7 +832,7 @@ const RoommateOnboarding: React.FC = () => {
 
                   <div>
                     <label className="block text-sm font-medium text-gray-700 mb-2">
-                      Social Level: {formData.socialLevel}/10
+                      Social Level: {formData.socialLevel}/5
                     </label>
                     <input
                       type="range"
@@ -779,7 +840,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.socialLevel}
                       onChange={handleInputChange}
                       min="1"
-                      max="10"
+                      max="5"
                       className="w-full"
                     />
                     <div className="flex justify-between text-xs text-gray-500 mt-1">

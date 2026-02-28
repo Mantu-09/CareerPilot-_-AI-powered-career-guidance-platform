@@ -1,49 +1,52 @@
 import express, { Application, Request, Response } from 'express';
-import cors from 'cors';
 import helmet from 'helmet';
+import cors from 'cors';
+import compression from 'compression';
+import rateLimit from 'express-rate-limit';
+import hpp from 'hpp';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { connectDatabase } from './config/database';
 import collegeRoutes from './routes/college.routes';
 
-// Load environment variables
 dotenv.config();
 
 const app: Application = express();
 const PORT = Number(process.env.COLLEGE_SERVICE_PORT) || 3004;
+const isProduction = process.env.NODE_ENV === 'production';
 
-// Middleware
-app.use(helmet());
-app.use(cors({
-  origin: process.env.CORS_ORIGIN?.split(',') || '*',
-  credentials: true
-}));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(morgan('combined'));
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(helmet({ hsts: { maxAge: 31536000, includeSubDomains: true, preload: true }, frameguard: { action: 'deny' }, contentSecurityPolicy: isProduction ? undefined : false }));
+app.use(cors({ origin: isProduction ? (process.env.CORS_ORIGIN?.split(',').map(o => o.trim()) || []) : true, credentials: true, maxAge: 86400 }));
+app.use(compression({ level: 6, threshold: 1024 }));
+app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 150, standardHeaders: true, legacyHeaders: false, skip: (req) => req.path === '/health' }));
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: false, limit: '2mb' }));
+app.use(hpp());
+app.use(morgan(isProduction ? 'combined' : 'dev'));
 
-// Health check
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ 
-    status: 'healthy', 
-    service: 'college-service',
-    timestamp: new Date().toISOString()
-  });
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({ status: 'healthy', service: 'college-service', timestamp: new Date().toISOString(), uptime: process.uptime() });
 });
 
-// Routes
 app.use('/api/v1/colleges', collegeRoutes);
 
-// Start server
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ success: false, message: 'Route not found' });
+});
+
 const startServer = async () => {
   try {
     await connectDatabase();
-    
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 College Service running on port ${PORT}`);
-      console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
-      console.log(`🌐 Health check: http://localhost:${PORT}/health`);
+    const server = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 College Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
     });
+    const shutdown = (signal: string) => { console.log(`${signal} received`); server.close(() => process.exit(0)); setTimeout(() => process.exit(1), 10000); };
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
+    process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });
   } catch (error) {
     console.error('❌ Failed to start College Service:', error);
     process.exit(1);

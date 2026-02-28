@@ -217,7 +217,11 @@ const HomeTutorApproval: React.FC = () => {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            verification_status: reviewAction,
+            action: reviewAction === 'approved' ? 'approve' 
+                 : reviewAction === 'rejected' ? 'reject'
+                 : reviewAction === 'under_review' ? 'review'
+                 : reviewAction === 'suspended' ? 'suspend'
+                 : reviewAction,
             admin_notes: reviewNotes,
             rejection_reason: reviewAction === 'rejected' ? reviewNotes : undefined
           })
@@ -888,7 +892,7 @@ const HomeTutorApproval: React.FC = () => {
                     </div>
                     <div className="text-center p-3 bg-gray-50 rounded-lg">
                       <p className="text-2xl font-bold text-yellow-600 flex items-center justify-center gap-1">
-                        <Star className="w-5 h-5 fill-current" /> {selectedTutor.rating.toFixed(1)}
+                        <Star className="w-5 h-5 fill-current" /> {Number(selectedTutor.rating || 0).toFixed(1)}
                       </p>
                       <p className="text-sm text-gray-500">{selectedTutor.total_reviews} Reviews</p>
                     </div>

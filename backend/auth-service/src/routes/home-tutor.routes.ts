@@ -11,6 +11,7 @@ import {
   registerAsTutor,
   getMyTutorProfile,
   updateTutorProfile,
+  getPreFillData,
   searchTutors,
   getTutorById,
   requestContact,
@@ -19,7 +20,10 @@ import {
   adminGetAllTutors,
   adminGetPendingTutors,
   adminVerifyTutor,
-  adminGetTutorStats
+  adminGetTutorStats,
+  submitReview,
+  getTutorReviews,
+  deleteReview,
 } from '../controllers/home-tutor.controller';
 
 const router = Router();
@@ -41,6 +45,9 @@ router.get('/profile/:id', getTutorById);
 // Register as a home tutor
 router.post('/register', authenticate, registerAsTutor);
 
+// Get pre-fill data from student profile for tutor registration
+router.get('/pre-fill', authenticate, getPreFillData);
+
 // Get my tutor profile
 router.get('/my-profile', authenticate, getMyTutorProfile);
 
@@ -49,6 +56,19 @@ router.put('/my-profile', authenticate, updateTutorProfile);
 
 // Contact request to a tutor
 router.post('/contact', authenticate, requestContact);
+
+// =====================================================
+// REVIEW ROUTES
+// =====================================================
+
+// Get reviews for a tutor (public)
+router.get('/:tutorId/reviews', getTutorReviews);
+
+// Submit or update a review (authenticated)
+router.post('/:tutorId/reviews', authenticate, submitReview);
+
+// Delete own review (authenticated)
+router.delete('/:tutorId/reviews', authenticate, deleteReview);
 
 // =====================================================
 // TUTOR-SPECIFIC ROUTES (for registered tutors)

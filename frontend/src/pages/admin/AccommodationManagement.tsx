@@ -381,14 +381,16 @@ const AccommodationManagement: React.FC = () => {
       });
       const data = await response.json();
       if (data.success && data.data) {
+        // Backend returns nested: data.stats.properties.total, data.stats.owners.total, etc.
+        const stats = data.data.stats || data.data;
         setStats({
-          totalProperties: data.data.totalProperties || 0,
-          activeListings: data.data.activeListings || 0,
-          pendingApprovals: data.data.pendingApprovals || 0,
-          totalBookings: data.data.totalBookings || 0,
+          totalProperties: stats.properties?.total ?? data.data.totalProperties ?? 0,
+          activeListings: stats.properties?.active ?? data.data.activeListings ?? 0,
+          pendingApprovals: stats.properties?.pending ?? data.data.pendingApprovals ?? 0,
+          totalBookings: stats.bookings?.total ?? data.data.totalBookings ?? 0,
           totalRevenue: data.data.totalRevenue || 0,
           occupancyRate: data.data.occupancyRate || 0,
-          ownerApplications: data.data.ownerApplications || 0
+          ownerApplications: stats.owners?.total ?? data.data.ownerApplications ?? 0
         });
       } else {
         setStats({

@@ -4,6 +4,8 @@ export { default as TeacherOnboarding } from './TeacherOnboarding';
 export { default as TeacherDashboard } from './TeacherDashboard';
 export { default as TeacherStudents } from './TeacherStudents';
 export { default as TeacherClasses } from './TeacherClasses';
+export { default as TeacherBatches } from './TeacherBatches';
+export { default as TeacherPromotions } from './TeacherPromotions';
 export { default as TeacherSchedule } from './TeacherSchedule';
 export { default as TeacherBookings } from './TeacherBookings';
 export { default as TeacherEarnings } from './TeacherEarnings';
