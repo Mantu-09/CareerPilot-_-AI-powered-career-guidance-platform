@@ -152,11 +152,25 @@ const chatRateLimiter = rateLimit({
 // Initialize chatbot service
 const chatbot = new CareerPilotChatbot();
 
+// AI Service URL for proxying
+const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:3013';
+
 // Health check endpoint
-app.get('/health', (req: Request, res: Response) => {
+app.get('/health', async (req: Request, res: Response) => {
+  let aiServiceStatus = 'unknown';
+  try {
+    const aiHealth = await axios.get(`${AI_SERVICE_URL}/health`, { timeout: 3000 });
+    aiServiceStatus = aiHealth.data?.status || 'ok';
+  } catch {
+    aiServiceStatus = 'unreachable';
+  }
+  
   res.json({
     status: 'ok',
     service: 'careerpilot-chatbot',
+    mode: 'proxy-to-ai-service',
+    aiService: { url: AI_SERVICE_URL, status: aiServiceStatus },
+    deprecation: 'This service now proxies to ai-service (port 3013). Use ai-service directly for new integrations.',
     timestamp: new Date().toISOString(),
   });
 });
