@@ -192,6 +192,7 @@ CounselorReview.init(
     sequelize,
     tableName: 'counselor_reviews',
     modelName: 'CounselorReview',
+    underscored: true,
   }
 );
 

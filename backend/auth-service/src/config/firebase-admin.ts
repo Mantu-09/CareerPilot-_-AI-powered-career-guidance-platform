@@ -1,0 +1,127 @@
+/**
+ * Firebase Admin SDK Configuration
+ * ─────────────────────────────────
+ * Used for server-side token verification, user management, and security.
+ *
+ * Setup options (pick ONE):
+ *
+ *   Option A — Service Account JSON file (recommended for dev):
+ *     1. Firebase Console → Project Settings → Service Accounts → Generate New Private Key
+ *     2. Save the file as  backend/auth-service/firebase-service-account.json
+ *     3. Set  FIREBASE_SERVICE_ACCOUNT_PATH=./firebase-service-account.json  in .env
+ *     4. Add the JSON file to .gitignore (already done)
+ *
+ *   Option B — Environment variable with base64-encoded JSON (recommended for production):
+ *     1. Base64 encode the service-account JSON:
+ *        PowerShell:  [Convert]::ToBase64String([IO.File]::ReadAllBytes("path/to/key.json"))
+ *        Linux/Mac:   base64 < path/to/key.json
+ *     2. Set  FIREBASE_SERVICE_ACCOUNT_BASE64=<base64string>  in .env
+ *
+ *   Option C — Application Default Credentials (GCP hosted only):
+ *     When running on GCE/Cloud Run/Cloud Functions, ADC is auto-discovered.
+ *     Just set  FIREBASE_PROJECT_ID  env var.
+ */
+
+import * as admin from 'firebase-admin';
+import { logger } from '../utils/logger';
+import path from 'path';
+import fs from 'fs';
+
+let firebaseApp: admin.app.App | null = null;
+
+export const initializeFirebaseAdmin = (): admin.app.App => {
+  if (firebaseApp) return firebaseApp;
+
+  try {
+    // Option A: Service account JSON file
+    const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+    if (serviceAccountPath) {
+      const resolvedPath = path.resolve(__dirname, '../../', serviceAccountPath);
+      if (fs.existsSync(resolvedPath)) {
+        const serviceAccount = JSON.parse(fs.readFileSync(resolvedPath, 'utf-8'));
+        firebaseApp = admin.initializeApp({
+          credential: admin.credential.cert(serviceAccount),
+          projectId: serviceAccount.project_id,
+        });
+        logger.info('🔥 Firebase Admin initialized with service account file');
+        return firebaseApp;
+      } else {
+        logger.warn(`⚠️ Firebase service account file not found at: ${resolvedPath}`);
+      }
+    }
+
+    // Option B: Base64-encoded service account
+    const base64ServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
+    if (base64ServiceAccount) {
+      const decoded = Buffer.from(base64ServiceAccount, 'base64').toString('utf-8');
+      const serviceAccount = JSON.parse(decoded);
+      firebaseApp = admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount),
+        projectId: serviceAccount.project_id,
+      });
+      logger.info('🔥 Firebase Admin initialized with base64 service account');
+      return firebaseApp;
+    }
+
+    // Option C: Application Default Credentials (GCP)
+    const projectId = process.env.FIREBASE_PROJECT_ID;
+    if (projectId) {
+      firebaseApp = admin.initializeApp({
+        credential: admin.credential.applicationDefault(),
+        projectId,
+      });
+      logger.info('🔥 Firebase Admin initialized with Application Default Credentials');
+      return firebaseApp;
+    }
+
+    // Fallback: Initialize without credentials (limited functionality)
+    logger.warn(
+      '⚠️ Firebase Admin SDK not configured — phone/email OTP verification via Firebase will be disabled.\n' +
+      '   Set FIREBASE_SERVICE_ACCOUNT_PATH or FIREBASE_SERVICE_ACCOUNT_BASE64 in your .env file.\n' +
+      '   The app will fall back to the built-in OTP system.'
+    );
+    // Return a dummy — callers must check isFirebaseConfigured()
+    return null as any;
+
+  } catch (error: any) {
+    logger.error(`❌ Firebase Admin initialization failed: ${error.message}`);
+    return null as any;
+  }
+};
+
+/**
+ * Check if Firebase Admin is properly configured and ready
+ */
+export const isFirebaseConfigured = (): boolean => {
+  return firebaseApp !== null;
+};
+
+/**
+ * Get the Firebase Admin Auth instance
+ */
+export const getFirebaseAuth = (): admin.auth.Auth | null => {
+  if (!firebaseApp) return null;
+  return admin.auth(firebaseApp);
+};
+
+/**
+ * Verify a Firebase ID token (from frontend)
+ * Returns the decoded token with uid, email, phone_number, etc.
+ */
+export const verifyFirebaseToken = async (idToken: string): Promise<admin.auth.DecodedIdToken | null> => {
+  const authInstance = getFirebaseAuth();
+  if (!authInstance) return null;
+
+  try {
+    const decodedToken = await authInstance.verifyIdToken(idToken, true); // checkRevoked = true
+    return decodedToken;
+  } catch (error: any) {
+    logger.warn(`Firebase token verification failed: ${error.message}`);
+    return null;
+  }
+};
+
+// Initialize on import
+initializeFirebaseAdmin();
+
+export default { initializeFirebaseAdmin, isFirebaseConfigured, getFirebaseAuth, verifyFirebaseToken };

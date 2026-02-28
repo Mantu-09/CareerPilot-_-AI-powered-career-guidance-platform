@@ -255,6 +255,7 @@ CounselorProfile.init(
     sequelize,
     tableName: 'counselor_profiles',
     modelName: 'CounselorProfile',
+    underscored: true,
   }
 );
 

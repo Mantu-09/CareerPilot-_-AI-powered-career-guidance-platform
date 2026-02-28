@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { authenticate } from '../middleware/auth.middleware';
 import UserProfile from '../models/UserProfile.model';
 import { logger } from '../utils/logger';
+import { sequelize } from '../config/database';
+import { QueryTypes } from 'sequelize';
 
 const router = Router();
 
@@ -84,6 +86,22 @@ router.post('/', authenticate, async (req, res) => {
     if (profileData.bigFiveScores && typeof profileData.bigFiveScores === 'object') {
       profileData.bigFiveScores = JSON.stringify(profileData.bigFiveScores);
     }
+
+    // Sanitize numeric fields — empty strings crash PostgreSQL
+    const numericFields = ['percentage10th', 'percentage12th', 'graduationCgpa', 'graduationYear', 'postgraduationCgpa', 'profileCompletionPercentage', 'onboardingStep'];
+    numericFields.forEach(f => {
+      if (profileData[f] === '' || profileData[f] === 'NaN' || (typeof profileData[f] === 'string' && profileData[f].trim() === '')) {
+        profileData[f] = null;
+      }
+    });
+
+    // Sanitize date fields — "Invalid date" or empty strings crash PostgreSQL
+    const dateFields = ['dateOfBirth', 'lastProfileUpdate'];
+    dateFields.forEach(f => {
+      if (profileData[f] === '' || profileData[f] === 'Invalid date' || profileData[f] === 'Invalid Date') {
+        profileData[f] = null;
+      }
+    });
     
     let profile = await UserProfile.findOne({ where: { userId } });
     
@@ -156,6 +174,22 @@ router.patch('/', authenticate, async (req, res) => {
     if (updates.bigFiveScores && typeof updates.bigFiveScores === 'object') {
       updates.bigFiveScores = JSON.stringify(updates.bigFiveScores);
     }
+
+    // Sanitize numeric fields — empty strings crash PostgreSQL
+    const numericFields = ['percentage10th', 'percentage12th', 'graduationCgpa', 'graduationYear', 'postgraduationCgpa', 'profileCompletionPercentage', 'onboardingStep'];
+    numericFields.forEach(f => {
+      if (updates[f] === '' || updates[f] === 'NaN' || (typeof updates[f] === 'string' && updates[f].trim() === '')) {
+        updates[f] = null;
+      }
+    });
+
+    // Sanitize date fields — "Invalid date" or empty strings crash PostgreSQL
+    const dateFields = ['dateOfBirth', 'lastProfileUpdate'];
+    dateFields.forEach(f => {
+      if (updates[f] === '' || updates[f] === 'Invalid date' || updates[f] === 'Invalid Date') {
+        updates[f] = null;
+      }
+    });
     
     await profile.update(updates);
     
@@ -268,6 +302,25 @@ router.post('/onboarding/:step', authenticate, async (req, res) => {
 router.get('/completion-status', authenticate, async (req, res) => {
   try {
     const userId = (req as any).user.userId;
+    const userRole = (req as any).user.role;
+    
+    // Non-students don't need education/career profile completion
+    // They have their own onboarding flows (teacher, counselor, pg_owner)
+    if (userRole !== 'student') {
+      return res.json({
+        success: true,
+        data: {
+          hasProfile: true,
+          completionPercentage: 100,
+          onboardingCompleted: true,
+          currentStep: 0,
+          profileCompleted: true,
+          missingFields: [],
+          canAccessAIGuidance: true,
+          message: 'Profile completion is designed for students seeking career guidance.'
+        }
+      });
+    }
     
     const profile = await UserProfile.findOne({ where: { userId } });
     
@@ -418,6 +471,51 @@ router.post('/assessment-result', authenticate, async (req, res) => {
       success: false,
       message: error.message || 'Failed to save assessment result'
     });
+  }
+});
+
+/**
+ * @route   PATCH /api/v1/profile/teacher-photos
+ * @desc    Update teacher's profile_image and cover_image in teachers table
+ *          so photos are visible in Find Teachers / public teacher pages
+ * @access  Private (teacher role)
+ */
+router.patch('/teacher-photos', authenticate, async (req, res) => {
+  try {
+    const userId = (req as any).user.userId;
+    const { profileImage, coverImage } = req.body;
+
+    if (!profileImage && !coverImage) {
+      return res.status(400).json({ success: false, message: 'No image URLs provided' });
+    }
+
+    // Build dynamic SET clause
+    const setClauses: string[] = [];
+    const replacements: any = { userId };
+
+    if (profileImage) {
+      setClauses.push('profile_image = :profileImage');
+      replacements.profileImage = profileImage;
+    }
+    if (coverImage) {
+      setClauses.push('cover_image = :coverImage');
+      replacements.coverImage = coverImage;
+    }
+    setClauses.push('updated_at = NOW()');
+
+    const [, rowCount] = await sequelize.query(
+      `UPDATE teachers SET ${setClauses.join(', ')} WHERE id = :userId`,
+      { replacements, type: QueryTypes.UPDATE }
+    );
+
+    if (rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Teacher record not found' });
+    }
+
+    res.json({ success: true, message: 'Teacher photos updated' });
+  } catch (error: any) {
+    logger.error('Error updating teacher photos:', error);
+    res.status(500).json({ success: false, message: error.message || 'Failed to update teacher photos' });
   }
 });
 

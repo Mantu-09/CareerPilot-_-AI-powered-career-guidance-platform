@@ -1,0 +1,345 @@
+# ============================================
+# CareerPilot - Docker Compose (Production)
+# ============================================
+
+version: '3.8'
+
+services:
+  # ─── PostgreSQL Database ─────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-carrierpilot}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ─── Auth Service (Main Backend) ─────────────────────────────────────
+  auth-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      AUTH_SERVICE_PORT: 3001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:?CORS_ORIGIN is required}
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+    ports:
+      - "3001:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # ─── Teacher Service ───────────────────────────────────────────────
+  teacher-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/teacher-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TEACHER_SERVICE_PORT: 3010
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3010:3010"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── College Service ───────────────────────────────────────────────
+  college-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/college-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      COLLEGE_SERVICE_PORT: 3004
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3004:3004"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Contact Service ───────────────────────────────────────────────
+  contact-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/contact-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      CONTACT_SERVICE_PORT: 3005
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3005:3005"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Study Planner Service ─────────────────────────────────────────
+  study-planner-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/study-planner-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      STUDY_PLANNER_SERVICE_PORT: 3007
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3007:3007"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Counselor Service ─────────────────────────────────────────────
+  counselor-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/counselor-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      COUNSELOR_SERVICE_PORT: 3008
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3008:3008"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Accommodation Service ─────────────────────────────────────────
+  accommodation-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/accommodation-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ACCOMMODATION_SERVICE_PORT: 3009
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3009:3009"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Papers Service ────────────────────────────────────────────────
+  papers-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/papers-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PAPERS_SERVICE_PORT: 3012
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3012:3012"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Chatbot Service ───────────────────────────────────────────────
+  chatbot-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/chatbot-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      CHATBOT_SERVICE_PORT: 3011
+      AUTH_SERVICE_URL: http://auth-service:3001
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "3011:3011"
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Assessment Service ────────────────────────────────────────────
+  assessment-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/assessment-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      ASSESSMENT_SERVICE_PORT: 3003
+      MONGODB_URI: ${MONGODB_URI:?MONGODB_URI is required}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+    ports:
+      - "3003:3003"
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  # ─── Frontend (Nginx) ─────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL}
+        REACT_APP_MAPBOX_ACCESS_TOKEN: ${REACT_APP_MAPBOX_ACCESS_TOKEN:-}
+        REACT_APP_FIREBASE_API_KEY: ${REACT_APP_FIREBASE_API_KEY:-}
+        REACT_APP_FIREBASE_AUTH_DOMAIN: ${REACT_APP_FIREBASE_AUTH_DOMAIN:-}
+        REACT_APP_FIREBASE_PROJECT_ID: ${REACT_APP_FIREBASE_PROJECT_ID:-}
+        REACT_APP_FIREBASE_STORAGE_BUCKET: ${REACT_APP_FIREBASE_STORAGE_BUCKET:-}
+        REACT_APP_FIREBASE_MESSAGING_SENDER_ID: ${REACT_APP_FIREBASE_MESSAGING_SENDER_ID:-}
+        REACT_APP_FIREBASE_APP_ID: ${REACT_APP_FIREBASE_APP_ID:-}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  backend_net:
+    driver: bridge

@@ -7,7 +7,7 @@ dotenv.config();
 const isProduction = process.env.NODE_ENV === 'production';
 const isTest = process.env.NODE_ENV === 'test';
 
-// PostgreSQL connection configuration
+// PostgreSQL connection configuration - production hardened
 const postgresConfig: Options = {
   dialect: 'postgres',
   host: process.env.DB_HOST || 'localhost',
@@ -17,22 +17,29 @@ const postgresConfig: Options = {
   password: process.env.DB_PASSWORD || 'postgres',
   logging: isProduction ? false : console.log,
   pool: {
-    max: 20,
-    min: 5,
-    acquire: 60000,
-    idle: 10000
+    max: isProduction ? 20 : 5,     // Scale pool for production
+    min: isProduction ? 5 : 1,
+    acquire: 30000,                   // Reduced from 60s
+    idle: 10000,
+    evict: 1000,                      // Check idle connections every 1s
   },
   define: {
     timestamps: true,
-    underscored: true, // Use snake_case for column names
+    underscored: true,
     freezeTableName: true
   },
   dialectOptions: isProduction ? {
     ssl: {
       require: true,
-      rejectUnauthorized: false // For cloud PostgreSQL (Azure, AWS, etc.)
-    }
-  } : {}
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false', // Secure by default
+    },
+    statement_timeout: 30000,        // Kill queries running > 30s
+    idle_in_transaction_session_timeout: 60000,
+  } : {},
+  retry: {
+    max: 3,                           // Auto-retry failed queries
+  },
+  benchmark: !isProduction,           // Log query times in dev
 };
 
 // SQLite configuration for local development (optional fallback)

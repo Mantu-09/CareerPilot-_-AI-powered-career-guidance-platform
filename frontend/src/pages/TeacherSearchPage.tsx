@@ -31,7 +31,9 @@ import {
   ThumbsUp
 } from 'lucide-react';
 
-const AUTH_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010/api/v1/teachers';
+const COACHING_API_URL = process.env.REACT_APP_COACHING_API_URL || 'http://localhost:3010/api/v1/coaching';
+const AUTH_BASE_URL = (process.env.REACT_APP_AUTH_API_URL || 'http://localhost:3001/api/v1/auth').replace('/api/v1/auth', '') || 'http://localhost:3001';
 
 // Helper function to resolve image URLs
 const resolveImageUrl = (imagePath: string | null | undefined): string | null => {
@@ -60,6 +62,7 @@ interface Teacher {
   total_reviews: number;
   bio: string;
   profile_image: string;
+  cover_image?: string;
   availability: string;
   fee_range_min: number;
   fee_range_max: number;
@@ -70,26 +73,49 @@ interface Teacher {
 interface CoachingInstitute {
   id: string;
   name: string;
+  slug: string;
   city: string;
   state: string;
   address: string;
   phone: string;
   email: string;
   website?: string;
-  type: 'coaching' | 'tuition' | 'academy';
-  specialization: string[];
-  courses: string[];
-  rating: number;
-  totalReviews: number;
-  established: number;
-  image: string;
+  type: string;
+  category: string;
+  exams_covered: string[];
+  courses_offered: string[];
+  overall_rating: number;
+  total_reviews: number;
+  established_year: number;
+  cover_image: string;
+  logo: string;
   description: string;
-  facilities: string[];
-  feeRange: { min: number; max: number };
-  batchSize: string;
-  successRate?: number;
-  topRankers?: number;
-  verified: boolean;
+  short_description: string;
+  highlights: string[];
+  course_mode: string;
+  has_online_classes: boolean;
+  has_offline_classes: boolean;
+  has_hybrid_mode: boolean;
+  min_fees: number;
+  max_fees: number;
+  fee_range: string;
+  batch_types: string[];
+  batch_sizes: any;
+  total_faculty: number;
+  total_centers: number;
+  success_rate?: number;
+  total_selections?: number;
+  top_rankers?: any[];
+  top_100_count?: number;
+  is_verified: boolean;
+  is_featured: boolean;
+  has_study_material: boolean;
+  has_test_series: boolean;
+  has_doubt_clearing: boolean;
+  has_hostel: boolean;
+  has_library: boolean;
+  has_wifi: boolean;
+  has_ac: boolean;
 }
 
 const TeacherSearchPage: React.FC = () => {
@@ -115,6 +141,26 @@ const TeacherSearchPage: React.FC = () => {
   const [reviewText, setReviewText] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
 
+  // Liked teachers state with localStorage persistence
+  const [likedTeachers, setLikedTeachers] = useState<Set<string>>(() => {
+    const saved = localStorage.getItem('likedTeachers');
+    return saved ? new Set(JSON.parse(saved)) : new Set();
+  });
+
+  const toggleTeacherLike = (e: React.MouseEvent, teacherId: string) => {
+    e.stopPropagation();
+    setLikedTeachers(prev => {
+      const next = new Set(prev);
+      if (next.has(teacherId)) {
+        next.delete(teacherId);
+      } else {
+        next.add(teacherId);
+      }
+      localStorage.setItem('likedTeachers', JSON.stringify(Array.from(next)));
+      return next;
+    });
+  };
+
   // Coaching institute states
   const [coachingSearchQuery, setCoachingSearchQuery] = useState('');
   const [selectedCoachingCity, setSelectedCoachingCity] = useState('');
@@ -136,9 +182,14 @@ const TeacherSearchPage: React.FC = () => {
 
   const coachingTypes = [
     { value: '', label: 'All Types' },
-    { value: 'coaching', label: 'Coaching Center' },
-    { value: 'tuition', label: 'Tuition Center' },
-    { value: 'academy', label: 'Academy' }
+    { value: 'iit_jee', label: 'IIT-JEE' },
+    { value: 'neet', label: 'NEET' },
+    { value: 'upsc', label: 'UPSC' },
+    { value: 'cat', label: 'CAT' },
+    { value: 'gate', label: 'GATE' },
+    { value: 'bank', label: 'Banking' },
+    { value: 'ssc', label: 'SSC' },
+    { value: 'multi_exam', label: 'Multi Exam' },
   ];
 
   const modes = [
@@ -148,13 +199,25 @@ const TeacherSearchPage: React.FC = () => {
     { value: 'both', label: 'Both' }
   ];
 
-  // Coaching Institutes - should come from API/database
-  const coachingInstitutes: CoachingInstitute[] = [];
+  // Coaching Institutes - fetched from API
+  const [coachingInstitutes, setCoachingInstitutes] = useState<CoachingInstitute[]>([]);
+  const [coachingLoading, setCoachingLoading] = useState(false);
+
+  // Track which teachers have published promotions/success stories
+  const [teacherPromotions, setTeacherPromotions] = useState<Record<string, { promotions: number; successStories: number }>>({});
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchTeachers();
   }, [selectedCity, selectedSubject, selectedMode]);
+
+  // Fetch coaching institutes when tab changes or filters change
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (activeTab === 'coaching') {
+      fetchCoachingInstitutes();
+    }
+  }, [activeTab, selectedCoachingCity, selectedCoachingType]);
 
   const fetchTeachers = async () => {
     setLoading(true);
@@ -165,14 +228,57 @@ const TeacherSearchPage: React.FC = () => {
       if (selectedSubject) params.append('subject', selectedSubject);
       if (selectedMode) params.append('teaching_mode', selectedMode);
 
-      const response = await axios.get(`http://localhost:3010/api/v1/teachers/search?${params.toString()}`);
-      setTeachers(response.data.data.teachers || []);
+      const response = await axios.get(`${API_BASE_URL}/search?${params.toString()}`);
+      const fetchedTeachers = response.data.data.teachers || [];
+      setTeachers(fetchedTeachers);
+
+      // Fetch promotion counts for each teacher (fire & forget)
+      fetchedTeachers.forEach((t: Teacher) => {
+        axios.get(`${API_BASE_URL}/${t.id}/promotions`).then(res => {
+          if (res.data.success) {
+            const d = res.data.data;
+            setTeacherPromotions(prev => ({
+              ...prev,
+              [t.id]: {
+                promotions: d.promotions?.length || 0,
+                successStories: d.successStories?.length || 0,
+              },
+            }));
+          }
+        }).catch(() => {});
+      });
     } catch (error) {
       console.error('Error fetching teachers:', error);
       // No data available
       setTeachers([]);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchCoachingInstitutes = async () => {
+    setCoachingLoading(true);
+    try {
+      const params = new URLSearchParams();
+      if (selectedCoachingCity) params.append('city', selectedCoachingCity);
+      if (selectedCoachingType) params.append('type', selectedCoachingType);
+      if (coachingSearchQuery) params.append('search', coachingSearchQuery);
+
+      const response = await axios.get(`${COACHING_API_URL}/search?${params.toString()}`);
+      const institutes = (response.data.data.institutes || []).map((inst: any) => ({
+        ...inst,
+        exams_covered: Array.isArray(inst.exams_covered) ? inst.exams_covered : [],
+        courses_offered: Array.isArray(inst.courses_offered) ? inst.courses_offered : [],
+        highlights: Array.isArray(inst.highlights) ? inst.highlights : [],
+        batch_types: Array.isArray(inst.batch_types) ? inst.batch_types : [],
+        top_rankers: Array.isArray(inst.top_rankers) ? inst.top_rankers : [],
+      }));
+      setCoachingInstitutes(institutes);
+    } catch (error) {
+      console.error('Error fetching coaching institutes:', error);
+      setCoachingInstitutes([]);
+    } finally {
+      setCoachingLoading(false);
     }
   };
 
@@ -201,7 +307,7 @@ const TeacherSearchPage: React.FC = () => {
         return;
       }
 
-      await axios.post(`http://localhost:3010/api/v1/teachers/${selectedTeacher.id}/reviews`, {
+      await axios.post(`${API_BASE_URL}/${selectedTeacher.id}/reviews`, {
         rating: userRating,
         review: reviewText
       }, {
@@ -243,16 +349,17 @@ const TeacherSearchPage: React.FC = () => {
     return matchesSearch;
   });
 
-  // Filter coaching institutes
+  // Filter coaching institutes (client-side text search on top of API filters)
   const filteredInstitutes = coachingInstitutes.filter(institute => {
     const matchesSearch = !coachingSearchQuery ||
       institute.name.toLowerCase().includes(coachingSearchQuery.toLowerCase()) ||
       institute.city.toLowerCase().includes(coachingSearchQuery.toLowerCase()) ||
-      institute.specialization.some(s => s.toLowerCase().includes(coachingSearchQuery.toLowerCase()));
+      (institute.exams_covered || []).some((s: string) => s.toLowerCase().includes(coachingSearchQuery.toLowerCase()));
     
-    const matchesCity = !selectedCoachingCity || institute.city === selectedCoachingCity;
+    const matchesCity = !selectedCoachingCity || institute.city.toLowerCase() === selectedCoachingCity.toLowerCase();
     const matchesSpecialization = !selectedSpecialization || 
-      institute.specialization.includes(selectedSpecialization);
+      (institute.exams_covered || []).some((s: string) => s.toLowerCase().includes(selectedSpecialization.toLowerCase())) ||
+      institute.category?.toLowerCase().includes(selectedSpecialization.toLowerCase());
     const matchesType = !selectedCoachingType || institute.type === selectedCoachingType;
 
     return matchesSearch && matchesCity && matchesSpecialization && matchesType;
@@ -662,11 +769,37 @@ const TeacherSearchPage: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: index * 0.1 }}
-                        className="card-hover"
+                        className="card-hover overflow-hidden !p-0 cursor-pointer"
                         onClick={() => setSelectedTeacher(teacher)}
                       >
-                        <div className="flex gap-4">
-                          <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
+                        {/* Cover Photo Banner */}
+                        <div className="relative h-28 w-full">
+                          {teacher.cover_image ? (
+                            <img
+                              src={resolveImageUrl(teacher.cover_image)!}
+                              alt={`${teacher.name}'s cover`}
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                const target = e.target as HTMLImageElement;
+                                target.style.display = 'none';
+                                target.parentElement!.classList.add('bg-gradient-to-r', 'from-primary-600', 'via-blue-600', 'to-purple-600');
+                              }}
+                            />
+                          ) : (
+                            <div className="w-full h-full bg-gradient-to-r from-primary-600 via-blue-600 to-purple-600" />
+                          )}
+                          <button 
+                            onClick={(e) => toggleTeacherLike(e, teacher.id)}
+                            className={`absolute top-2 right-2 p-2 rounded-full backdrop-blur-sm transition-colors ${likedTeachers.has(teacher.id) ? 'bg-red-500/80 text-white' : 'bg-white/30 text-white hover:bg-white/50'}`}
+                            title={likedTeachers.has(teacher.id) ? 'Remove from favorites' : 'Add to favorites'}
+                          >
+                            <Heart className={`w-4 h-4 ${likedTeachers.has(teacher.id) ? 'fill-current' : ''}`} />
+                          </button>
+                        </div>
+
+                        <div className="px-4 pb-4">
+                        <div className="flex gap-4 -mt-8">
+                          <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-2 border-white shadow-lg relative z-10">
                             {teacher.profile_image ? (
                               <img
                                 src={resolveImageUrl(teacher.profile_image)!}
@@ -684,7 +817,7 @@ const TeacherSearchPage: React.FC = () => {
                               </div>
                             )}
                           </div>
-                          <div className="flex-1">
+                          <div className="flex-1 pt-8">
                             <div className="flex items-start justify-between">
                               <div>
                                 <h3 className="font-semibold text-gray-800 flex items-center gap-2">
@@ -694,16 +827,11 @@ const TeacherSearchPage: React.FC = () => {
                                   )}
                                 </h3>
                                 <p className="text-sm text-gray-500">{teacher.qualifications}</p>
-                                {teacher.coaching_name && (
-                                  <p className="text-sm text-primary-600 font-medium flex items-center gap-1 mt-0.5">
-                                    <Building2 className="w-3.5 h-3.5" />
-                                    {teacher.coaching_name}
-                                  </p>
-                                )}
+                                <p className="text-sm text-primary-600 font-medium flex items-center gap-1 mt-0.5">
+                                  <Building2 className="w-3.5 h-3.5" />
+                                  {teacher.coaching_name || `${teacher.name}'s Tuition Center`}
+                                </p>
                               </div>
-                              <button className="p-2 hover:bg-gray-100 rounded-full transition-colors" title="Add to favorites">
-                                <Heart className="w-5 h-5 text-gray-400 hover:text-red-500" />
-                              </button>
                             </div>
                             
                             <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
@@ -729,6 +857,22 @@ const TeacherSearchPage: React.FC = () => {
                             </span>
                           ))}
                         </div>
+
+                        {/* Promotion / Success Story badge */}
+                        {teacherPromotions[teacher.id] && (teacherPromotions[teacher.id].promotions > 0 || teacherPromotions[teacher.id].successStories > 0) && (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {teacherPromotions[teacher.id].successStories > 0 && (
+                              <span className="inline-flex items-center gap-1 px-3 py-1 bg-amber-50 text-amber-700 text-xs font-semibold rounded-full border border-amber-200">
+                                <Award className="w-3 h-3" /> Success Stories
+                              </span>
+                            )}
+                            {teacherPromotions[teacher.id].promotions > 0 && (
+                              <span className="inline-flex items-center gap-1 px-3 py-1 bg-blue-50 text-blue-700 text-xs font-semibold rounded-full border border-blue-200">
+                                <TrendingUp className="w-3 h-3" /> Offers Available
+                              </span>
+                            )}
+                          </div>
+                        )}
 
                         <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
                           <div className="flex items-center gap-4 text-sm text-gray-600">
@@ -774,6 +918,7 @@ const TeacherSearchPage: React.FC = () => {
                             <Phone className="w-4 h-4" />
                           </a>
                         </div>
+                        </div>
                       </motion.div>
                     ))}
                   </div>
@@ -793,7 +938,11 @@ const TeacherSearchPage: React.FC = () => {
                   {showFilters ? 'Hide Filters' : 'Show Filters'}
                 </button>
 
-                {filteredInstitutes.length === 0 ? (
+                {coachingLoading ? (
+                  <div className="flex items-center justify-center py-20">
+                    <div className="loader"></div>
+                  </div>
+                ) : filteredInstitutes.length === 0 ? (
                   // Check if any filters are applied
                   (coachingSearchQuery || selectedCoachingCity || selectedSpecialization || selectedCoachingType) ? (
                     <EmptyState
@@ -824,22 +973,26 @@ const TeacherSearchPage: React.FC = () => {
                         onClick={() => setSelectedInstitute(institute)}
                       >
                         <div className="flex flex-col md:flex-row">
-                          {/* Image */}
-                          <div className="md:w-64 h-48 md:h-auto relative">
-                            <img
-                              src={institute.image}
-                              alt={institute.name}
-                              className="w-full h-full object-cover"
-                            />
+                          {/* Image / Logo */}
+                          <div className="md:w-64 h-48 md:h-auto relative bg-gradient-to-br from-blue-500 to-indigo-600">
+                            {institute.cover_image || institute.logo ? (
+                              <img
+                                src={institute.cover_image || institute.logo}
+                                alt={institute.name}
+                                className="w-full h-full object-cover"
+                                onError={(e) => {
+                                  const target = e.target as HTMLImageElement;
+                                  target.style.display = 'none';
+                                }}
+                              />
+                            ) : (
+                              <div className="w-full h-full flex items-center justify-center text-white">
+                                <Building2 className="w-16 h-16 opacity-50" />
+                              </div>
+                            )}
                             <div className="absolute top-3 left-3">
-                              <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
-                                institute.type === 'coaching'
-                                  ? 'bg-blue-100 text-blue-700'
-                                  : institute.type === 'tuition'
-                                  ? 'bg-green-100 text-green-700'
-                                  : 'bg-purple-100 text-purple-700'
-                              }`}>
-                                {institute.type}
+                              <span className="px-3 py-1 rounded-full text-xs font-medium capitalize bg-blue-100 text-blue-700">
+                                {institute.type?.replace(/_/g, ' ')}
                               </span>
                             </div>
                             <button
@@ -859,14 +1012,19 @@ const TeacherSearchPage: React.FC = () => {
                             <div className="flex items-start justify-between mb-3">
                               <div>
                                 <div className="flex items-center gap-2 mb-1">
-                                  {institute.verified && (
+                                  {institute.is_verified && (
                                     <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-medium rounded flex items-center gap-1">
                                       <CheckCircle className="w-3 h-3" /> Verified
                                     </span>
                                   )}
-                                  {institute.successRate && (
+                                  {institute.success_rate && (
                                     <span className="px-2 py-0.5 bg-yellow-100 text-yellow-700 text-xs font-medium rounded">
-                                      {institute.successRate}% Success Rate
+                                      {institute.success_rate}% Success Rate
+                                    </span>
+                                  )}
+                                  {institute.is_featured && (
+                                    <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-medium rounded">
+                                      Featured
                                     </span>
                                   )}
                                 </div>
@@ -879,37 +1037,54 @@ const TeacherSearchPage: React.FC = () => {
                               <div className="text-right">
                                 <div className="flex items-center gap-1 text-yellow-500">
                                   <Star className="w-5 h-5 fill-yellow-500" />
-                                  <span className="font-bold text-gray-800">{institute.rating}</span>
+                                  <span className="font-bold text-gray-800">{institute.overall_rating || 0}</span>
                                 </div>
-                                <p className="text-xs text-gray-500">{institute.totalReviews.toLocaleString()} reviews</p>
+                                <p className="text-xs text-gray-500">{(institute.total_reviews || 0).toLocaleString()} reviews</p>
                               </div>
                             </div>
 
-                            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{institute.description}</p>
+                            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{institute.short_description || institute.description}</p>
 
-                            {/* Specializations */}
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {institute.specialization.map(spec => (
-                                <span key={spec} className="px-2 py-1 bg-primary-50 text-primary-700 text-xs rounded-full">
-                                  {spec}
-                                </span>
-                              ))}
-                            </div>
+                            {/* Exams Covered */}
+                            {institute.exams_covered && institute.exams_covered.length > 0 && (
+                              <div className="flex flex-wrap gap-2 mb-4">
+                                {institute.exams_covered.slice(0, 5).map((exam: string) => (
+                                  <span key={exam} className="px-2 py-1 bg-primary-50 text-primary-700 text-xs rounded-full">
+                                    {exam}
+                                  </span>
+                                ))}
+                                {institute.exams_covered.length > 5 && (
+                                  <span className="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">
+                                    +{institute.exams_covered.length - 5} more
+                                  </span>
+                                )}
+                              </div>
+                            )}
 
                             {/* Quick Info */}
                             <div className="flex flex-wrap gap-4 text-sm mb-4">
-                              <div className="flex items-center gap-1 text-gray-600">
-                                <Calendar className="w-4 h-4" />
-                                Est. {institute.established}
-                              </div>
-                              <div className="flex items-center gap-1 text-gray-600">
-                                <Users className="w-4 h-4" />
-                                {institute.batchSize}
-                              </div>
-                              {institute.topRankers && (
+                              {institute.established_year && (
+                                <div className="flex items-center gap-1 text-gray-600">
+                                  <Calendar className="w-4 h-4" />
+                                  Est. {institute.established_year}
+                                </div>
+                              )}
+                              {institute.total_faculty && (
+                                <div className="flex items-center gap-1 text-gray-600">
+                                  <Users className="w-4 h-4" />
+                                  {institute.total_faculty} Faculty
+                                </div>
+                              )}
+                              {institute.total_centers && (
+                                <div className="flex items-center gap-1 text-gray-600">
+                                  <Building2 className="w-4 h-4" />
+                                  {institute.total_centers} Centers
+                                </div>
+                              )}
+                              {institute.total_selections && (
                                 <div className="flex items-center gap-1 text-gray-600">
                                   <Award className="w-4 h-4" />
-                                  {institute.topRankers}+ Top Rankers
+                                  {institute.total_selections?.toLocaleString()}+ Selections
                                 </div>
                               )}
                             </div>
@@ -917,17 +1092,20 @@ const TeacherSearchPage: React.FC = () => {
                             {/* Footer */}
                             <div className="flex items-center justify-between pt-4 border-t">
                               <div>
-                                <p className="text-xs text-gray-500">Fee Range (per course)</p>
+                                <p className="text-xs text-gray-500">Fee Range</p>
                                 <p className="font-bold text-primary-600">
-                                  {formatFee(institute.feeRange.min, institute.feeRange.max)}
+                                  {institute.fee_range || formatFee(institute.min_fees || 0, institute.max_fees || 0)}
                                 </p>
                               </div>
-                              <button 
-                                onClick={() => setSelectedInstitute(institute)}
-                                className="btn-primary text-sm py-2 px-4"
-                              >
-                                View Details
-                              </button>
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs text-gray-500 capitalize">{institute.course_mode || 'Offline'}</span>
+                                <button 
+                                  onClick={() => setSelectedInstitute(institute)}
+                                  className="btn-primary text-sm py-2 px-4"
+                                >
+                                  View Details
+                                </button>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -949,10 +1127,34 @@ const TeacherSearchPage: React.FC = () => {
             animate={{ opacity: 1, scale: 1 }}
             className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
           >
-            <div className="p-6">
-              <div className="flex items-start justify-between mb-6">
-                <div className="flex gap-4">
-                  <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
+            {/* Cover Photo Banner in Modal */}
+            <div className="relative h-36 w-full">
+              {selectedTeacher.cover_image ? (
+                <img
+                  src={resolveImageUrl(selectedTeacher.cover_image)!}
+                  alt={`${selectedTeacher.name}'s cover`}
+                  className="w-full h-full object-cover"
+                  onError={(e) => {
+                    const target = e.target as HTMLImageElement;
+                    target.style.display = 'none';
+                    target.parentElement!.classList.add('bg-gradient-to-r', 'from-primary-600', 'via-blue-600', 'to-purple-600');
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-r from-primary-600 via-blue-600 to-purple-600" />
+              )}
+              <button
+                onClick={closeTeacherModal}
+                className="absolute top-3 right-3 p-2 bg-white/30 backdrop-blur-sm hover:bg-white/50 rounded-full transition-colors"
+                title="Close teacher details"
+              >
+                <X className="w-5 h-5 text-white" />
+              </button>
+            </div>
+
+            <div className="px-6 pb-6">
+              <div className="flex items-start gap-4 -mt-12 mb-6">
+                <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-3 border-white shadow-lg relative z-10">
                     {selectedTeacher.profile_image ? (
                       <img
                         src={resolveImageUrl(selectedTeacher.profile_image)!}
@@ -970,7 +1172,7 @@ const TeacherSearchPage: React.FC = () => {
                       </div>
                     )}
                   </div>
-                  <div>
+                  <div className="pt-12">
                     <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
                       {selectedTeacher.name}
                       {selectedTeacher.verified && (
@@ -984,14 +1186,6 @@ const TeacherSearchPage: React.FC = () => {
                       <span className="text-gray-500">({selectedTeacher.total_reviews} reviews)</span>
                     </div>
                   </div>
-                </div>
-                <button
-                  onClick={closeTeacherModal}
-                  className="p-2 hover:bg-gray-100 rounded-full transition-colors"
-                  title="Close teacher details"
-                >
-                  <X className="w-6 h-6" />
-                </button>
               </div>
 
               <div className="space-y-6">
@@ -1153,24 +1347,26 @@ const TeacherSearchPage: React.FC = () => {
           >
             {/* Header Image */}
             <div className="relative h-48 bg-gradient-to-r from-primary-600 to-blue-600">
-              <img
-                src={selectedInstitute.image}
-                alt={selectedInstitute.name}
-                className="w-full h-full object-cover opacity-30"
-              />
+              {(selectedInstitute.cover_image || selectedInstitute.logo) ? (
+                <img
+                  src={selectedInstitute.cover_image || selectedInstitute.logo}
+                  alt={selectedInstitute.name}
+                  className="w-full h-full object-cover opacity-30"
+                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                />
+              ) : null}
               <div className="absolute inset-0 flex items-end p-6">
                 <div className="text-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium capitalize ${
-                      selectedInstitute.type === 'coaching'
-                        ? 'bg-blue-500'
-                        : selectedInstitute.type === 'tuition'
-                        ? 'bg-green-500'
-                        : 'bg-purple-500'
-                    }`}>
-                      {selectedInstitute.type}
+                    <span className="px-3 py-1 rounded-full text-xs font-medium capitalize bg-blue-500">
+                      {selectedInstitute.type?.replace(/_/g, ' ')}
                     </span>
-                    {selectedInstitute.verified && (
+                    {selectedInstitute.category && (
+                      <span className="px-3 py-1 rounded-full text-xs font-medium capitalize bg-indigo-500">
+                        {selectedInstitute.category?.replace(/_/g, ' ')}
+                      </span>
+                    )}
+                    {selectedInstitute.is_verified && (
                       <span className="flex items-center gap-1 px-2 py-1 bg-green-500 text-white text-xs font-medium rounded-full">
                         <CheckCircle className="w-3 h-3" /> Verified
                       </span>
@@ -1201,37 +1397,39 @@ const TeacherSearchPage: React.FC = () => {
 
             <div className="p-6 space-y-6">
               {/* Stats Row */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center p-4 bg-gray-50 rounded-xl">
                   <div className="flex items-center justify-center gap-1 text-yellow-500 mb-1">
                     <Star className="w-5 h-5 fill-yellow-500" />
-                    <span className="text-xl font-bold text-gray-800">{selectedInstitute.rating}</span>
+                    <span className="text-xl font-bold text-gray-800">{selectedInstitute.overall_rating || 0}</span>
                   </div>
-                  <p className="text-xs text-gray-500">{selectedInstitute.totalReviews.toLocaleString()} reviews</p>
+                  <p className="text-xs text-gray-500">{(selectedInstitute.total_reviews || 0).toLocaleString()} reviews</p>
                 </div>
-                <div className="text-center p-4 bg-gray-50 rounded-xl">
-                  <div className="flex items-center justify-center gap-1 text-primary-600 mb-1">
-                    <Calendar className="w-5 h-5" />
-                    <span className="text-xl font-bold text-gray-800">{new Date().getFullYear() - selectedInstitute.established}</span>
+                {selectedInstitute.established_year && (
+                  <div className="text-center p-4 bg-gray-50 rounded-xl">
+                    <div className="flex items-center justify-center gap-1 text-primary-600 mb-1">
+                      <Calendar className="w-5 h-5" />
+                      <span className="text-xl font-bold text-gray-800">{new Date().getFullYear() - selectedInstitute.established_year}</span>
+                    </div>
+                    <p className="text-xs text-gray-500">Years Old</p>
                   </div>
-                  <p className="text-xs text-gray-500">Years Old</p>
-                </div>
-                {selectedInstitute.successRate && (
+                )}
+                {selectedInstitute.success_rate && (
                   <div className="text-center p-4 bg-gray-50 rounded-xl">
                     <div className="flex items-center justify-center gap-1 text-green-600 mb-1">
                       <TrendingUp className="w-5 h-5" />
-                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.successRate}%</span>
+                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.success_rate}%</span>
                     </div>
                     <p className="text-xs text-gray-500">Success Rate</p>
                   </div>
                 )}
-                {selectedInstitute.topRankers && (
+                {selectedInstitute.total_selections && (
                   <div className="text-center p-4 bg-gray-50 rounded-xl">
                     <div className="flex items-center justify-center gap-1 text-purple-600 mb-1">
                       <Award className="w-5 h-5" />
-                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.topRankers}+</span>
+                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.total_selections.toLocaleString()}+</span>
                     </div>
-                    <p className="text-xs text-gray-500">Top Rankers</p>
+                    <p className="text-xs text-gray-500">Total Selections</p>
                   </div>
                 )}
               </div>
@@ -1242,75 +1440,127 @@ const TeacherSearchPage: React.FC = () => {
                 <p className="text-gray-600">{selectedInstitute.description}</p>
               </div>
 
-              {/* Specializations */}
-              <div>
-                <h3 className="font-semibold text-gray-800 mb-2">Specializations</h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedInstitute.specialization.map(spec => (
-                    <span key={spec} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm">
-                      {spec}
-                    </span>
-                  ))}
+              {/* Exams Covered */}
+              {selectedInstitute.exams_covered && selectedInstitute.exams_covered.length > 0 && (
+                <div>
+                  <h3 className="font-semibold text-gray-800 mb-2">Exams Covered</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedInstitute.exams_covered.map((exam: string) => (
+                      <span key={exam} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm">
+                        {exam}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Courses Offered */}
-              <div>
-                <h3 className="font-semibold text-gray-800 mb-2">Courses Offered</h3>
-                <div className="flex flex-wrap gap-2">
-                  {selectedInstitute.courses.map(course => (
-                    <span key={course} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
-                      {course}
-                    </span>
-                  ))}
+              {selectedInstitute.courses_offered && selectedInstitute.courses_offered.length > 0 && (
+                <div>
+                  <h3 className="font-semibold text-gray-800 mb-2">Courses Offered</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedInstitute.courses_offered.map((course: string) => (
+                      <span key={course} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
+                        {course}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               {/* Facilities */}
               <div>
                 <h3 className="font-semibold text-gray-800 mb-2">Facilities</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
-                  {selectedInstitute.facilities.map(facility => (
-                    <div key={facility} className="flex items-center gap-2 text-gray-600">
+                  {selectedInstitute.has_study_material && (
+                    <div className="flex items-center gap-2 text-gray-600">
                       <CheckCircle className="w-4 h-4 text-green-500" />
-                      <span className="text-sm">{facility}</span>
+                      <span className="text-sm">Study Material</span>
                     </div>
-                  ))}
+                  )}
+                  {selectedInstitute.has_test_series && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Test Series</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_doubt_clearing && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Doubt Clearing</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_library && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Library</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_hostel && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Hostel</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_wifi && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Wi-Fi</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_ac && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">AC Classrooms</span>
+                    </div>
+                  )}
+                  {selectedInstitute.has_online_classes && (
+                    <div className="flex items-center gap-2 text-gray-600">
+                      <CheckCircle className="w-4 h-4 text-green-500" />
+                      <span className="text-sm">Online Classes</span>
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Fee & Batch Info */}
+              {/* Fee & Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-gray-50 rounded-xl p-4">
                   <h4 className="text-sm text-gray-500 mb-1">Fee Range</h4>
                   <p className="text-xl font-bold text-primary-600">
-                    {formatFee(selectedInstitute.feeRange.min, selectedInstitute.feeRange.max)}
+                    {selectedInstitute.fee_range || formatFee(selectedInstitute.min_fees || 0, selectedInstitute.max_fees || 0)}
                   </p>
                   <p className="text-xs text-gray-400">Per course/year</p>
                 </div>
                 <div className="bg-gray-50 rounded-xl p-4">
-                  <h4 className="text-sm text-gray-500 mb-1">Batch Size</h4>
-                  <p className="text-lg font-semibold text-gray-800">{selectedInstitute.batchSize}</p>
-                  <p className="text-xs text-gray-400">Students per batch</p>
+                  <h4 className="text-sm text-gray-500 mb-1">Mode</h4>
+                  <p className="text-lg font-semibold text-gray-800 capitalize">{selectedInstitute.course_mode || 'Offline'}</p>
+                  <p className="text-xs text-gray-400">
+                    {selectedInstitute.total_faculty ? `${selectedInstitute.total_faculty} Faculty Members` : 'Teaching mode'}
+                  </p>
                 </div>
               </div>
 
               {/* Contact Actions */}
               <div className="flex gap-3 pt-4 border-t">
-                <a
-                  href={`tel:${selectedInstitute.phone}`}
-                  className="flex-1 btn-primary flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-5 h-5" />
-                  Call Now
-                </a>
-                <a
-                  href={`mailto:${selectedInstitute.email}`}
-                  className="flex-1 btn-secondary flex items-center justify-center gap-2"
-                >
-                  <Mail className="w-5 h-5" />
-                  Email
-                </a>
+                {selectedInstitute.phone && (
+                  <a
+                    href={`tel:${selectedInstitute.phone}`}
+                    className="flex-1 btn-primary flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-5 h-5" />
+                    Call Now
+                  </a>
+                )}
+                {selectedInstitute.email && (
+                  <a
+                    href={`mailto:${selectedInstitute.email}`}
+                    className="flex-1 btn-secondary flex items-center justify-center gap-2"
+                  >
+                    <Mail className="w-5 h-5" />
+                    Email
+                  </a>
+                )}
                 {selectedInstitute.website && (
                   <a
                     href={selectedInstitute.website}

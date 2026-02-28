@@ -1,38 +1,60 @@
-# Dependencies
+# ============================================
+# CareerPilot - Comprehensive .gitignore
+# Production-Ready (Last Updated: 2026-02-28)
+# ============================================
+
+# ─── Dependencies ──────────────────────────────────────────────────────────────
 node_modules/
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
+.pnp
+.pnp.js
+.yarn/
 
-# Environment Variables - CRITICAL: Never commit these!
+# ─── Environment Variables - NEVER COMMIT! ────────────────────────────────────
 .env
 .env.local
 .env.*.local
 .env.development
 .env.production
 .env.staging
+.env.test
 *.env
 !.env.example
+!backend/.env.example
+!backend/**/.env.example
+!frontend/.env.example
 
-# Secrets and Keys
+# ─── Secrets, Keys & Credentials ──────────────────────────────────────────────
 *.pem
 *.key
 *.cert
 *.crt
+*.p12
+*.pfx
+*.jks
 credentials.json
 service-account*.json
+*firebase*service*account*.json
+firebase-service-account.json
 *_secret*
 *_password*
 secrets/
+*.keystore
+google-services.json
+GoogleService-Info.plist
 
-# Build Output
+# ─── Build Output ─────────────────────────────────────────────────────────────
 dist/
 build/
 .next/
 out/
 *.tsbuildinfo
+*.js.map
+*.d.ts.map
 
-# Logs
+# ─── Logs ──────────────────────────────────────────────────────────────────────
 logs/
 *.log
 npm-debug.log*
@@ -41,13 +63,21 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# OS Files
+# ─── OS Files ─────────────────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 desktop.ini
+$RECYCLE.BIN/
 
-# IDE
+# ─── IDE / Editor ─────────────────────────────────────────────────────────────
 .vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
@@ -55,24 +85,45 @@ desktop.ini
 .project
 .classpath
 .settings/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
 
-# Testing
+# ─── Testing & Coverage ───────────────────────────────────────────────────────
 coverage/
 *.lcov
 .nyc_output
+jest-results/
+test-results/
+playwright-report/
 
-# Database
+# ─── Database ─────────────────────────────────────────────────────────────────
 *.sqlite
+*.sqlite3
 *.db
+*.sql.gz
+*.dump
 
-# Cache
+# ─── Cache ─────────────────────────────────────────────────────────────────────
 .cache/
 .parcel-cache/
 .npm/
 .eslintcache
 .stylelintcache
+.turbo/
+.vercel/
+.netlify/
 
-# Python
+# ─── Docker ────────────────────────────────────────────────────────────────────
+docker-compose.override.yml
+.docker/
+
+# ─── Uploads (user-generated content) ─────────────────────────────────────────
+backend/*/uploads/*
+!backend/*/uploads/.gitkeep
+frontend/public/uploads/
+
+# ─── Python ────────────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -82,29 +133,42 @@ venv/
 ENV/
 .venv
 
-# Jupyter
+# ─── Jupyter ───────────────────────────────────────────────────────────────────
 .ipynb_checkpoints
 
-# Temporary Files
+# ─── Temporary Files ──────────────────────────────────────────────────────────
 *.tmp
 *.temp
 .temp/
+tmp/
 
-# Production
+# ─── Compressed / Archives ────────────────────────────────────────────────────
 *.tgz
 *.gz
+*.zip
+*.tar
+*.rar
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
+# ─── Debug ─────────────────────────────────────────────────────────────────────
+*.cpuprofile
+*.heapprofile
+*.heapsnapshot
 
-# PWA
+# ─── PWA ───────────────────────────────────────────────────────────────────────
 sw.js
 workbox-*.js
-# Backup files
+
+# ─── Backup files ─────────────────────────────────────────────────────────────
 *.bak
 *.backup
 *.orig
+*.old
 
-# Keep log directories but ignore log files
+# ─── Misc ──────────────────────────────────────────────────────────────────────
+.env.vault
+.flattened-pom.xml
+test-upload.json
+
+# ─── Keep directories but ignore contents ─────────────────────────────────────
 !logs/.gitkeep
+!backend/*/uploads/.gitkeep

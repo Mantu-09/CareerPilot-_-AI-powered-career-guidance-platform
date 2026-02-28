@@ -28,6 +28,7 @@ interface TeacherFormData {
   phone: string;
   city: string;
   state: string;
+  coachingName: string;
   profileImage: File | null;
   
   // Professional Information
@@ -66,6 +67,7 @@ const TeacherOnboarding: React.FC = () => {
     phone: user?.phone || '',
     city: '',
     state: '',
+    coachingName: '',
     profileImage: null,
     qualifications: '',
     institution: '',
@@ -443,6 +445,23 @@ const TeacherOnboarding: React.FC = () => {
                   </select>
                   {errors.state && <p className="text-red-500 text-sm mt-1">{errors.state}</p>}
                 </div>
+              </div>
+
+              {/* Coaching/Tuition Name */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Coaching / Tuition Name</label>
+                <div className="relative">
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">🏫</span>
+                  <input
+                    type="text"
+                    name="coachingName"
+                    value={formData.coachingName}
+                    onChange={handleInputChange}
+                    className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    placeholder="e.g. Kumar's Coaching Center (optional)"
+                  />
+                </div>
+                <p className="text-xs text-gray-500 mt-1">Leave blank if you teach independently</p>
               </div>
 
               <div>

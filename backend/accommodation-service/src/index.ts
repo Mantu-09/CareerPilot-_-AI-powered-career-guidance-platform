@@ -1,91 +1,105 @@
 import express, { Application, Request, Response } from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import path from 'path';
+import compression from 'compression';
+import helmet from 'helmet';
+import cors from 'cors';
+import rateLimit from 'express-rate-limit';
+import hpp from 'hpp';
 import { connectDatabase } from './config/database';
 import routes from './routes';
 import uploadRoutes from './routes/upload.routes';
 import { config } from './config/config';
 
-// Load environment variables
 dotenv.config();
 
 const app: Application = express();
 const PORT = config.port;
+const isProduction = config.nodeEnv === 'production';
 
-// Middleware
+// ─── Production Security ──────────────────────────────────────────────────────
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
 app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
+  crossOriginResourcePolicy: { policy: 'cross-origin' },
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  frameguard: { action: 'deny' },
+  contentSecurityPolicy: isProduction ? undefined : false,
 }));
-app.use(cors({
-  origin: config.corsOrigin,
-  credentials: true
-}));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
-app.use(morgan('combined'));
 
-// Serve uploaded images statically
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+app.use(cors({
+  origin: isProduction
+    ? (config.corsOrigin || '').split(',').map((o: string) => o.trim())
+    : true,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  maxAge: 86400,
+}));
+
+app.use(compression({ level: 6, threshold: 1024 }));
+app.use(rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 150,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.path === '/health',
+}));
+
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ extended: false, limit: '5mb' }));
+app.use(hpp());
+app.use(morgan(isProduction ? 'combined' : 'dev'));
+
+// Static files with caching
+app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
+  maxAge: '7d', etag: true, lastModified: true,
+}));
 
 // Health check
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ 
-    status: 'healthy', 
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'healthy',
     service: 'accommodation-service',
-    version: '1.0.0',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
   });
 });
 
-// Upload routes (for local image storage)
 app.use('/api/v1/accommodation/upload', uploadRoutes);
-
-// API Routes
 app.use('/api/v1/accommodation', routes);
 
-// Error handling middleware
-app.use((err: any, req: Request, res: Response, next: any) => {
-  console.error('Error:', err);
+// Error handling
+app.use((err: any, _req: Request, res: Response, _next: any) => {
+  console.error('Error:', err.message);
   res.status(err.status || 500).json({
     success: false,
-    message: err.message || 'Internal server error',
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack })
+    message: isProduction ? 'Internal server error' : err.message,
   });
 });
 
-// 404 handler
-app.use((req: Request, res: Response) => {
-  res.status(404).json({
-    success: false,
-    message: 'Route not found'
-  });
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ success: false, message: 'Route not found' });
 });
 
-// Start server
 const startServer = async () => {
   try {
     await connectDatabase();
-    
-    app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🏠 Accommodation Service running on port ${PORT}`);
-      console.log(`📝 Environment: ${config.nodeEnv}`);
-      console.log(`🌐 Health check: http://localhost:${PORT}/health`);
-      console.log(`📍 API Base: http://localhost:${PORT}/api/v1/accommodation`);
-      console.log('');
-      console.log('Available endpoints:');
-      console.log('  GET  /api/v1/accommodation/properties');
-      console.log('  GET  /api/v1/accommodation/properties/featured');
-      console.log('  GET  /api/v1/accommodation/properties/popular-cities');
-      console.log('  GET  /api/v1/accommodation/search');
-      console.log('  GET  /api/v1/accommodation/search/suggestions');
-      console.log('  GET  /api/v1/accommodation/amenities');
-      console.log('  POST /api/v1/accommodation/owners/register');
-      console.log('  POST /api/v1/accommodation/bookings');
-      console.log('  POST /api/v1/accommodation/inquiries');
+    const server = app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🏠 Accommodation Service running on port ${PORT} [${config.nodeEnv}]`);
     });
+
+    // Graceful shutdown
+    const shutdown = (signal: string) => {
+      console.log(`${signal} received. Shutting down gracefully...`);
+      server.close(() => process.exit(0));
+      setTimeout(() => process.exit(1), 10000);
+    };
+    process.on('SIGTERM', () => shutdown('SIGTERM'));
+    process.on('SIGINT', () => shutdown('SIGINT'));
+    process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
+    process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });
   } catch (error) {
     console.error('❌ Failed to start Accommodation Service:', error);
     process.exit(1);

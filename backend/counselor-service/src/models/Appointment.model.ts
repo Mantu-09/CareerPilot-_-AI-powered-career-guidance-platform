@@ -323,6 +323,7 @@ Appointment.init(
     sequelize,
     tableName: 'appointments',
     modelName: 'Appointment',
+    underscored: true,
   }
 );
 
