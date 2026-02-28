@@ -38,6 +38,7 @@ import CoachingPage from './pages/CoachingPage';
 // Home Tutors
 import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
 import HomeTutorOnboarding from './pages/HomeTutorOnboarding';
+import HomeTutorProfilePage from './pages/HomeTutorProfilePage';
 
 // PG Owner Portal
 import { PGOwnerLayout } from './pages/pg-owner';
@@ -50,6 +51,9 @@ import { TeacherLayout } from './pages/teacher';
 
 // Counselor Portal Layout (includes its own internal routing)
 import { CounselorLayout } from './pages/counselor';
+
+// Route protection
+import ProtectedRoute from './components/ProtectedRoute';
 
 // Layout component that conditionally shows sidebar and footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -102,16 +106,16 @@ function App() {
             <Route path="/counselors" element={<CounselorSearchPage />} />
             <Route path="/colleges" element={<CollegesPage />} />
             <Route path="/universities" element={<CollegesPage />} />
-            <Route path="/study-planner" element={<StudyPlannerPage />} />
-            <Route path="/assessment" element={<AssessmentPage />} />
-            <Route path="/ai-chat" element={<AIChatPage />} />
+            <Route path="/study-planner" element={<ProtectedRoute><StudyPlannerPage /></ProtectedRoute>} />
+            <Route path="/assessment" element={<ProtectedRoute><AssessmentPage /></ProtectedRoute>} />
+            <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
-            <Route path="/profile/complete" element={<ProfileCompletionPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+            <Route path="/profile/complete" element={<ProtectedRoute><ProfileCompletionPage /></ProtectedRoute>} />
+            <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
             
             {/* Previous Year Papers Routes */}
             <Route path="/papers" element={<PapersPage />} />
@@ -125,9 +129,9 @@ function App() {
             <Route path="/hostels" element={<AccommodationSearchPage />} />
             
             {/* Find Roommate - Secure Matching System */}
-            <Route path="/roommate/onboarding" element={<RoommateOnboarding />} />
-            <Route path="/roommate/search" element={<RoommateSearch />} />
-            <Route path="/roommate/matches" element={<RoommateMatches />} />
+            <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
+            <Route path="/roommate/search" element={<ProtectedRoute><RoommateSearch /></ProtectedRoute>} />
+            <Route path="/roommate/matches" element={<ProtectedRoute><RoommateMatches /></ProtectedRoute>} />
             
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
@@ -140,20 +144,37 @@ function App() {
             
             {/* Home Tutors */}
             <Route path="/home-tutors" element={<HomeTutorSearchPage />} />
-            <Route path="/home-tutors/register" element={<HomeTutorOnboarding />} />
+            <Route path="/home-tutors/register" element={<ProtectedRoute><HomeTutorOnboarding /></ProtectedRoute>} />
+            <Route path="/home-tutors/my-profile" element={<ProtectedRoute><HomeTutorProfilePage /></ProtectedRoute>} />
             <Route path="/home-tuition" element={<HomeTutorSearchPage />} />
             
             {/* Admin Routes - AdminLayout handles its own internal routing */}
-            <Route path="/admin/*" element={<AdminLayout />} />
+            <Route path="/admin/*" element={
+              <ProtectedRoute allowedRoles={['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator']}>
+                <AdminLayout />
+              </ProtectedRoute>
+            } />
             
             {/* Teacher Portal Routes - TeacherLayout handles its own internal routing */}
-            <Route path="/teacher/*" element={<TeacherLayout />} />
+            <Route path="/teacher/*" element={
+              <ProtectedRoute allowedRoles={['teacher', 'teacher_pending', 'super_admin', 'platform_admin', 'developer']}>
+                <TeacherLayout />
+              </ProtectedRoute>
+            } />
             
             {/* Counselor Portal Routes - CounselorLayout handles its own internal routing */}
-            <Route path="/counselor/*" element={<CounselorLayout />} />
+            <Route path="/counselor/*" element={
+              <ProtectedRoute allowedRoles={['counselor', 'super_admin', 'platform_admin', 'developer']}>
+                <CounselorLayout />
+              </ProtectedRoute>
+            } />
             
             {/* PG Owner Portal Routes */}
-            <Route path="/pg-owner/*" element={<PGOwnerLayout />} />
+            <Route path="/pg-owner/*" element={
+              <ProtectedRoute allowedRoles={['pg_owner', 'super_admin', 'platform_admin', 'developer']}>
+                <PGOwnerLayout />
+              </ProtectedRoute>
+            } />
           </Routes>
           </Layout>
         </Router>

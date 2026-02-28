@@ -227,11 +227,27 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
           stepData.currentClass = formData.currentClass;
           stepData.board = formData.board;
           stepData.schoolCollege = formData.schoolCollege;
-          stepData.stream = formData.stream;
-          stepData.percentage10th = formData.percentage10th ? parseFloat(formData.percentage10th) : null;
-          stepData.percentage12th = formData.percentage12th ? parseFloat(formData.percentage12th) : null;
-          stepData.graduationCgpa = formData.graduationCgpa ? parseFloat(formData.graduationCgpa) : null;
-          stepData.graduationField = formData.graduationField;
+          // Stream: only relevant for 11th and above
+          stepData.stream = formData.educationLevel !== '10th' ? formData.stream : '';
+          // 10th %: only if 11th or above (student has completed 10th)
+          if (['11th', '12th', 'graduation', 'postgraduation'].includes(formData.educationLevel)) {
+            stepData.percentage10th = formData.percentage10th ? parseFloat(formData.percentage10th) : null;
+          } else {
+            stepData.percentage10th = null;
+          }
+          // 12th %: only if graduation or above (student has completed 12th)
+          if (['graduation', 'postgraduation'].includes(formData.educationLevel)) {
+            stepData.percentage12th = formData.percentage12th ? parseFloat(formData.percentage12th) : null;
+          } else {
+            stepData.percentage12th = null;
+          }
+          // Grad CGPA: only if postgraduation (student has completed graduation)
+          if (formData.educationLevel === 'postgraduation') {
+            stepData.graduationCgpa = formData.graduationCgpa ? parseFloat(formData.graduationCgpa) : null;
+          } else {
+            stepData.graduationCgpa = null;
+          }
+          stepData.graduationField = (formData.educationLevel === 'graduation' || formData.educationLevel === 'postgraduation') ? formData.graduationField : '';
           break;
         case 3:
           stepData.strongSubjects = formData.strongSubjects;
@@ -276,7 +292,13 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
         body: JSON.stringify(stepData)
       });
       
-      const data = await response.json();
+      const text = await response.text();
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        throw new Error('Server returned an invalid response. Please make sure the backend is running.');
+      }
       
       if (!data.success) {
         throw new Error(data.message || 'Failed to save');
@@ -436,7 +458,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               </select>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className={`grid ${formData.educationLevel === '10th' ? 'grid-cols-1' : 'grid-cols-2'} gap-4`}>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Board/University
@@ -455,24 +477,27 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   <option value="Other">Other</option>
                 </select>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Stream
-                </label>
-                <select
-                  value={formData.stream}
-                  onChange={(e) => updateField('stream', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                >
-                  <option value="">Select stream</option>
-                  <option value="Science (PCM)">Science (PCM)</option>
-                  <option value="Science (PCB)">Science (PCB)</option>
-                  <option value="Science (PCMB)">Science (PCMB)</option>
-                  <option value="Commerce">Commerce</option>
-                  <option value="Arts/Humanities">Arts/Humanities</option>
-                  <option value="Not Applicable">Not Applicable</option>
-                </select>
-              </div>
+              {/* Stream: only show for 11th and above (10th students haven't chosen a stream yet) */}
+              {formData.educationLevel && formData.educationLevel !== '10th' && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    Stream
+                  </label>
+                  <select
+                    value={formData.stream}
+                    onChange={(e) => updateField('stream', e.target.value)}
+                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  >
+                    <option value="">Select stream</option>
+                    <option value="Science (PCM)">Science (PCM)</option>
+                    <option value="Science (PCB)">Science (PCB)</option>
+                    <option value="Science (PCMB)">Science (PCMB)</option>
+                    <option value="Commerce">Commerce</option>
+                    <option value="Arts/Humanities">Arts/Humanities</option>
+                    <option value="Not Applicable">Not Applicable</option>
+                  </select>
+                </div>
+              )}
             </div>
             
             <div>
@@ -488,51 +513,76 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               />
             </div>
             
-            <div className="grid grid-cols-3 gap-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  10th %
-                </label>
-                <input
-                  type="number"
-                  value={formData.percentage10th}
-                  onChange={(e) => updateField('percentage10th', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                  placeholder="0-100"
-                  min="0"
-                  max="100"
-                />
+            {/* Marks/CGPA fields: show only what's relevant based on education level
+                - 10th: No marks (still studying, hasn't completed 10th yet)
+                - 11th: 10th % only (completed 10th)
+                - 12th: 10th % only (completed 10th, still studying 12th)
+                - graduation: 10th % + 12th % (completed both)
+                - postgraduation: 10th % + 12th % + Grad CGPA (completed all)
+            */}
+            {formData.educationLevel && formData.educationLevel !== '10th' && (
+              <div className={`grid ${
+                formData.educationLevel === 'postgraduation' ? 'grid-cols-3' :
+                ['graduation'].includes(formData.educationLevel) ? 'grid-cols-2' :
+                'grid-cols-1'
+              } gap-4`}>
+                {/* 10th % — shown for 11th, 12th, graduation, postgraduation */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                    10th Percentage
+                  </label>
+                  <input
+                    type="number"
+                    value={formData.percentage10th}
+                    onChange={(e) => updateField('percentage10th', e.target.value)}
+                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    placeholder="0-100"
+                    min="0"
+                    max="100"
+                  />
+                </div>
+                {/* 12th % — shown for graduation, postgraduation */}
+                {(formData.educationLevel === 'graduation' || formData.educationLevel === 'postgraduation') && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      12th Percentage
+                    </label>
+                    <input
+                      type="number"
+                      value={formData.percentage12th}
+                      onChange={(e) => updateField('percentage12th', e.target.value)}
+                      className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                      placeholder="0-100"
+                      min="0"
+                      max="100"
+                    />
+                  </div>
+                )}
+                {/* Grad CGPA — shown for postgraduation only */}
+                {formData.educationLevel === 'postgraduation' && (
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      Graduation CGPA
+                    </label>
+                    <input
+                      type="number"
+                      value={formData.graduationCgpa}
+                      onChange={(e) => updateField('graduationCgpa', e.target.value)}
+                      className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                      placeholder="0-10"
+                      min="0"
+                      max="10"
+                      step="0.1"
+                    />
+                  </div>
+                )}
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  12th %
-                </label>
-                <input
-                  type="number"
-                  value={formData.percentage12th}
-                  onChange={(e) => updateField('percentage12th', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                  placeholder="0-100"
-                  min="0"
-                  max="100"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                  Grad CGPA
-                </label>
-                <input
-                  type="number"
-                  value={formData.graduationCgpa}
-                  onChange={(e) => updateField('graduationCgpa', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
-                  placeholder="0-10"
-                  min="0"
-                  max="10"
-                  step="0.1"
-                />
-              </div>
-            </div>
+            )}
+            {formData.educationLevel === '10th' && (
+              <p className="text-sm text-gray-500 dark:text-gray-400 italic bg-blue-50 dark:bg-blue-900/20 px-4 py-3 rounded-lg">
+                📝 Since you're currently in 10th standard, marks fields will appear once you complete your exams and update your education level.
+              </p>
+            )}
             
             {(formData.educationLevel === 'graduation' || formData.educationLevel === 'postgraduation') && (
               <div>

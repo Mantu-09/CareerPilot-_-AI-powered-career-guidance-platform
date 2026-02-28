@@ -1,10 +1,14 @@
-import express, { Application, Request, Response, NextFunction } from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
+import express, { Application, Request, Response } from 'express';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import path from 'path';
 import { logger, morganStream } from './utils/logger';
+import {
+  applySecurityMiddleware,
+  authRateLimiter,
+  uploadRateLimiter,
+  setupGracefulShutdown,
+} from '@careerpilot/shared';
 import authRoutes from './routes/auth.routes';
 import userRoutes from './routes/user.routes';
 import adminRoutes from './routes/admin.routes';
@@ -15,43 +19,62 @@ import coachingRoutes from './routes/coaching.routes';
 import homeTutorRoutes from './routes/home-tutor.routes';
 import profileRoutes from './routes/profile.routes';
 import uploadRoutes from './routes/upload.routes';
+import verificationRoutes from './routes/verification.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize } from './config/database';
 
-// Load environment variables
 dotenv.config();
+
+// ─── Validate critical env vars in production ─────────────────────────────────
+if (process.env.NODE_ENV === 'production') {
+  const required = ['JWT_SECRET', 'DB_PASSWORD', 'CORS_ORIGIN'];
+  const missing = required.filter(k => !process.env[k]);
+  if (missing.length) {
+    console.error(`❌ FATAL: Missing required env vars: ${missing.join(', ')}`);
+    process.exit(1);
+  }
+  if (process.env.JWT_SECRET && process.env.JWT_SECRET.length < 32) {
+    console.error('❌ FATAL: JWT_SECRET must be at least 32 characters in production');
+    process.exit(1);
+  }
+}
 
 const app: Application = express();
 const PORT = Number(process.env.AUTH_SERVICE_PORT) || 3001;
 
-// Middleware
-app.use(helmet({
-  crossOriginResourcePolicy: { policy: "cross-origin" }
-}));
-app.use(cors({
-  origin: true, // Allow all origins in development
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
-}));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
-app.use(morgan('combined', { stream: morganStream }));
+// ─── Production Security Middleware ───────────────────────────────────────────
+applySecurityMiddleware(app, {
+  bodyLimit: '5mb',         // Reduced from 50mb
+  rateMax: 200,             // Auth service handles more varied requests
+  rateWindowMinutes: 15,
+});
 
-// Serve uploaded files
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+// Request logging (combined format in prod, dev format in dev)
+app.use(morgan(
+  process.env.NODE_ENV === 'production' ? 'combined' : 'dev',
+  { stream: morganStream }
+));
 
-// Health check
-app.get('/health', (req: Request, res: Response) => {
-  res.json({ 
-    status: 'healthy', 
+// Serve uploaded files with cache headers
+app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
+  maxAge: '7d',
+  etag: true,
+  lastModified: true,
+  immutable: true,
+}));
+
+// Health check (excluded from rate limiting)
+app.get('/health', (_req: Request, res: Response) => {
+  res.json({
+    status: 'healthy',
     service: 'auth-service',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
   });
 });
 
-// Routes
-app.use('/api/v1/auth', authRoutes);
+// ─── Routes with targeted rate limiting ───────────────────────────────────────
+app.use('/api/v1/auth', authRateLimiter(), authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/roommate', roommateRoutes);
@@ -60,48 +83,39 @@ app.use('/api/v1/colleges', collegeRoutes);
 app.use('/api/v1/coaching', coachingRoutes);
 app.use('/api/v1/home-tutors', homeTutorRoutes);
 app.use('/api/v1/profile', profileRoutes);
-app.use('/api/v1/upload', uploadRoutes);
+app.use('/api/v1/upload', uploadRateLimiter(), uploadRoutes);
+app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
+
+// 404 handler
+app.use((_req: Request, res: Response) => {
+  res.status(404).json({ success: false, message: 'Route not found' });
+});
 
 // Error handling
 app.use(errorHandler);
 
-// Database connection and server start
+// ─── Start Server ─────────────────────────────────────────────────────────────
 (async () => {
   try {
-    // Test database connection
     await sequelize.authenticate();
-    logger.info('✅ PostgreSQL database connected successfully');
+    logger.info('✅ PostgreSQL database connected');
 
-    // Sync database models (create tables if they don't exist)
-    await sequelize.sync();
-    logger.info('✅ Database tables ready');
+    // In production, never auto-alter tables — use migrations
+    if (process.env.NODE_ENV === 'production') {
+      logger.info('📊 Production mode: skipping auto-sync (use migrations)');
+    } else {
+      await sequelize.sync();
+      logger.info('✅ Database tables synced (dev mode)');
+    }
 
-    // Start server with callback
-    app.listen(PORT, '0.0.0.0', () => {
+    const server = app.listen(PORT, '0.0.0.0', () => {
       logger.info(`🚀 Auth Service running on port ${PORT}`);
       logger.info(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
-      logger.info(`🌐 Health check: http://localhost:${PORT}/health`);
     });
-    
+
+    setupGracefulShutdown(server, 'auth-service');
   } catch (error) {
     logger.error('❌ Failed to start server:', error);
-    console.error('Full error details:', error);
     process.exit(1);
   }
 })();
-
-// Prevent unhandled rejections from crashing the server
-process.on('unhandledRejection', (reason, promise) => {
-  logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
-  console.error('Unhandled Rejection:', reason);
-});
-
-process.on('uncaughtException', (error) => {
-  logger.error('Uncaught Exception:', error);
-  console.error('🔴 UNCAUGHT EXCEPTION:', error);
-  console.error('Stack:', error.stack);
-  // Don't exit - let's see what the error is first
-  // process.exit(1);
-});
-
-// export default app;

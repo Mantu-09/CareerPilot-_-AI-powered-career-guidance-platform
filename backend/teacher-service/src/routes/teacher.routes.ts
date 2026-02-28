@@ -5,6 +5,7 @@ import {
   createTeacher,
   getCities,
 } from '../controllers/teacher.controller';
+import { getPublicPromotions } from '../controllers/promotion.controller';
 
 const router = Router();
 
@@ -12,6 +13,7 @@ const router = Router();
 router.get('/search', searchTeachers);
 router.get('/cities', getCities);
 router.get('/:id', getTeacherById);
+router.get('/:id/promotions', getPublicPromotions);
 router.post('/', createTeacher);
 
 export default router;

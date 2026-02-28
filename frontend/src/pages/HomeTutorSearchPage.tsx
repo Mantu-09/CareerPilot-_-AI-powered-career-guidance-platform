@@ -16,13 +16,18 @@ import {
   Send,
   Eye,
   MessageCircle,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Loader2,
+  Trash2,
+  Edit3,
+  ThumbsUp,
 } from 'lucide-react';
 
 const AUTH_BASE_URL = 'http://localhost:3001';
 
 interface HomeTutor {
   id: string;
+  user_id: string;
   full_name: string;
   email: string;
   phone: string;
@@ -92,6 +97,16 @@ const HomeTutorSearchPage: React.FC = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [selectedTutor, setSelectedTutor] = useState<HomeTutor | null>(null);
   const [showContactModal, setShowContactModal] = useState(false);
+
+  // Review state
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewHover, setReviewHover] = useState(0);
+  const [reviewText, setReviewText] = useState('');
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewMessage, setReviewMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [myExistingReview, setMyExistingReview] = useState<any>(null);
   
   const [pagination, setPagination] = useState({
     page: 1,
@@ -177,6 +192,120 @@ const HomeTutorSearchPage: React.FC = () => {
     setPagination(prev => ({ ...prev, page: 1 }));
   };
 
+  // Fetch reviews for selected tutor
+  const fetchReviews = async (tutorId: string) => {
+    setReviewsLoading(true);
+    try {
+      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${tutorId}/reviews?limit=50`);
+      const data = await res.json();
+      if (data.success) {
+        setReviews(data.data.reviews);
+        // Check if current user has already reviewed
+        if (user) {
+          const mine = data.data.reviews.find((r: any) => r.user_id === (user as any).id || r.user_id === (user as any).userId);
+          if (mine) {
+            setMyExistingReview(mine);
+            setReviewRating(mine.rating);
+            setReviewText(mine.review_text || '');
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Failed to fetch reviews:', err);
+    } finally {
+      setReviewsLoading(false);
+    }
+  };
+
+  // When a tutor is selected, fetch their reviews
+  useEffect(() => {
+    if (selectedTutor) {
+      setReviews([]);
+      setReviewRating(0);
+      setReviewHover(0);
+      setReviewText('');
+      setReviewMessage(null);
+      setMyExistingReview(null);
+      fetchReviews(selectedTutor.id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedTutor?.id]);
+
+  const handleSubmitReview = async () => {
+    if (!selectedTutor || reviewRating === 0) return;
+    setSubmittingReview(true);
+    setReviewMessage(null);
+    try {
+      const token = localStorage.getItem('authToken');
+      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({ rating: reviewRating, review_text: reviewText }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setReviewMessage({ type: 'success', text: data.message });
+        // Update tutor rating in local state
+        setSelectedTutor(prev => prev ? {
+          ...prev,
+          rating: data.data.tutor_rating,
+          total_reviews: data.data.tutor_total_reviews,
+        } : null);
+        // Refresh reviews list
+        fetchReviews(selectedTutor.id);
+        // Also update the tutor in the list
+        setTutors(prev => prev.map(t => t.id === selectedTutor.id ? {
+          ...t,
+          rating: data.data.tutor_rating,
+          total_reviews: data.data.tutor_total_reviews,
+        } : t));
+      } else {
+        setReviewMessage({ type: 'error', text: data.message || 'Failed to submit review' });
+      }
+    } catch (err) {
+      setReviewMessage({ type: 'error', text: 'Network error. Please try again.' });
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
+
+  const handleDeleteReview = async () => {
+    if (!selectedTutor) return;
+    setSubmittingReview(true);
+    try {
+      const token = localStorage.getItem('authToken');
+      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (data.success) {
+        setReviewMessage({ type: 'success', text: 'Review deleted' });
+        setMyExistingReview(null);
+        setReviewRating(0);
+        setReviewText('');
+        setSelectedTutor(prev => prev ? {
+          ...prev,
+          rating: data.data.tutor_rating,
+          total_reviews: data.data.tutor_total_reviews,
+        } : null);
+        fetchReviews(selectedTutor.id);
+        setTutors(prev => prev.map(t => t.id === selectedTutor.id ? {
+          ...t,
+          rating: data.data.tutor_rating,
+          total_reviews: data.data.tutor_total_reviews,
+        } : t));
+      }
+    } catch (err) {
+      setReviewMessage({ type: 'error', text: 'Failed to delete review' });
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
+
   const TutorCard: React.FC<{ tutor: HomeTutor }> = ({ tutor }) => {
     const imageUrl = resolveImageUrl(tutor.profile_image);
     
@@ -250,7 +379,7 @@ const HomeTutorSearchPage: React.FC = () => {
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-full">
               <Star className="w-4 h-4 text-yellow-500 fill-current" />
-              <span className="font-semibold text-gray-800">{tutor.rating.toFixed(1)}</span>
+              <span className="font-semibold text-gray-800">{Number(tutor.rating || 0).toFixed(1)}</span>
             </div>
             <span className="text-sm text-gray-500">({tutor.total_reviews} reviews)</span>
           </div>
@@ -627,52 +756,59 @@ const HomeTutorSearchPage: React.FC = () => {
           className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
           onClick={e => e.stopPropagation()}
         >
-          {/* Header */}
-          <div className="h-32 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
+          {/* Cover Photo (LinkedIn-style) */}
+          <div className="h-48 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative rounded-t-2xl">
             <button
               onClick={() => setSelectedTutor(null)}
-              className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 rounded-full text-white"
+              className="absolute top-4 right-4 p-2 bg-black/30 hover:bg-black/50 rounded-full text-white transition-colors z-10"
               title="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
-          {/* Profile */}
-          <div className="px-6 pb-6">
-            <div className="flex flex-col md:flex-row md:items-end gap-4 -mt-16">
+          {/* Profile Section (LinkedIn-style) */}
+          <div className="px-6 pb-6 relative">
+            {/* Profile Photo - overlapping the cover */}
+            <div className="absolute -top-16 left-6">
               {imageUrl ? (
                 <img
                   src={imageUrl}
                   alt={selectedTutor.full_name}
-                  className="w-32 h-32 rounded-2xl object-cover border-4 border-white shadow-lg"
+                  className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl ring-2 ring-gray-100"
                 />
               ) : (
-                <div className={`w-32 h-32 rounded-2xl border-4 border-white shadow-lg bg-gradient-to-br ${getGradientColor(selectedTutor.full_name)} flex items-center justify-center`}>
+                <div className={`w-32 h-32 rounded-full border-4 border-white shadow-xl ring-2 ring-gray-100 bg-gradient-to-br ${getGradientColor(selectedTutor.full_name)} flex items-center justify-center`}>
                   <span className="text-4xl font-bold text-white">{getInitials(selectedTutor.full_name)}</span>
                 </div>
               )}
-              <div className="flex-1 pb-2">
-                <div className="flex items-center gap-2">
-                  <h2 className="text-2xl font-bold text-gray-800">{selectedTutor.full_name}</h2>
-                  {selectedTutor.verification_status === 'approved' && (
-                    <div className="bg-blue-500 rounded-full p-1">
-                      <CheckCircle className="w-4 h-4 text-white" />
-                    </div>
-                  )}
-                </div>
-                <p className="text-indigo-600 font-medium">{tutorTypeLabels[selectedTutor.tutor_type]}</p>
-                <div className="flex items-center gap-1 text-gray-500">
-                  <MapPin className="w-4 h-4" />
-                  <span>{selectedTutor.area}, {selectedTutor.city}</span>
-                </div>
-              </div>
+            </div>
+
+            {/* Rating - positioned top right, beside the avatar */}
+            <div className="flex justify-end pt-3">
               <div className="text-right">
                 <div className="flex items-center gap-1 justify-end">
                   <Star className="w-5 h-5 text-yellow-500 fill-current" />
-                  <span className="text-xl font-bold">{selectedTutor.rating.toFixed(1)}</span>
+                  <span className="text-xl font-bold text-gray-800">{Number(selectedTutor.rating || 0).toFixed(1)}</span>
                 </div>
                 <p className="text-sm text-gray-500">{selectedTutor.total_reviews} reviews</p>
+              </div>
+            </div>
+
+            {/* Name & Info - below avatar with proper spacing */}
+            <div className="mt-8">
+              <div className="flex items-center gap-2">
+                <h2 className="text-2xl font-bold text-gray-900">{selectedTutor.full_name}</h2>
+                {selectedTutor.verification_status === 'approved' && (
+                  <div className="bg-blue-500 rounded-full p-1" title="Verified">
+                    <CheckCircle className="w-4 h-4 text-white" />
+                  </div>
+                )}
+              </div>
+              <p className="text-indigo-600 font-semibold text-base mt-0.5">{tutorTypeLabels[selectedTutor.tutor_type]}</p>
+              <div className="flex items-center gap-1 text-gray-500 mt-1">
+                <MapPin className="w-4 h-4" />
+                <span className="text-sm">{selectedTutor.area}, {selectedTutor.city}</span>
               </div>
             </div>
 
@@ -787,6 +923,140 @@ const HomeTutorSearchPage: React.FC = () => {
                 <MapPin className="w-4 h-4" />
                 {selectedTutor.service_radius_km} km radius
               </div>
+            </div>
+
+            {/* ===== Reviews & Ratings Section ===== */}
+            <div className="mt-8 border-t border-gray-100 pt-6">
+              <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                <Star className="w-5 h-5 text-yellow-500" />
+                Reviews & Ratings
+                <span className="text-sm font-normal text-gray-500">({selectedTutor.total_reviews})</span>
+              </h3>
+
+              {/* Write a Review (authenticated users only, not self) */}
+              {user && (user as any).id !== selectedTutor.user_id && (user as any).userId !== selectedTutor.user_id ? (
+                <div className="bg-gray-50 rounded-xl p-4 mb-5">
+                  <p className="text-sm font-medium text-gray-700 mb-2">
+                    {myExistingReview ? 'Update your review' : 'Rate this tutor'}
+                  </p>
+                  {/* Star picker */}
+                  <div className="flex items-center gap-1 mb-3">
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <button
+                        key={star}
+                        type="button"
+                        onClick={() => setReviewRating(star)}
+                        onMouseEnter={() => setReviewHover(star)}
+                        onMouseLeave={() => setReviewHover(0)}
+                        className="p-0.5 transition-transform hover:scale-110"
+                        title={`${star} star${star > 1 ? 's' : ''}`}
+                      >
+                        <Star
+                          className={`w-7 h-7 transition-colors ${
+                            star <= (reviewHover || reviewRating)
+                              ? 'text-yellow-400 fill-yellow-400'
+                              : 'text-gray-300'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                    {reviewRating > 0 && (
+                      <span className="ml-2 text-sm text-gray-600 font-medium">
+                        {['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][reviewRating]}
+                      </span>
+                    )}
+                  </div>
+                  {/* Review text */}
+                  <textarea
+                    value={reviewText}
+                    onChange={e => setReviewText(e.target.value)}
+                    placeholder="Share your experience with this tutor (optional)..."
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+                    rows={3}
+                  />
+                  {/* Review message */}
+                  {reviewMessage && (
+                    <p className={`text-sm mt-2 ${reviewMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                      {reviewMessage.text}
+                    </p>
+                  )}
+                  {/* Actions */}
+                  <div className="flex items-center gap-2 mt-3">
+                    <button
+                      onClick={handleSubmitReview}
+                      disabled={submittingReview || reviewRating === 0}
+                      className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50 flex items-center gap-2"
+                    >
+                      {submittingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                      {myExistingReview ? 'Update Review' : 'Submit Review'}
+                    </button>
+                    {myExistingReview && (
+                      <button
+                        onClick={handleDeleteReview}
+                        disabled={submittingReview}
+                        className="px-4 py-2 bg-red-50 text-red-600 text-sm rounded-lg font-medium hover:bg-red-100 transition disabled:opacity-50 flex items-center gap-2"
+                      >
+                        <Trash2 className="w-4 h-4" /> Delete
+                      </button>
+                    )}
+                  </div>
+                </div>
+              ) : !user ? (
+                <div className="bg-gray-50 rounded-xl p-4 mb-5 text-center">
+                  <p className="text-sm text-gray-600">
+                    <button
+                      onClick={() => navigate('/login')}
+                      className="text-indigo-600 font-medium hover:underline"
+                    >
+                      Sign in
+                    </button>{' '}
+                    to leave a review for this tutor.
+                  </p>
+                </div>
+              ) : null}
+
+              {/* Reviews List */}
+              {reviewsLoading ? (
+                <div className="flex items-center justify-center py-6">
+                  <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
+                </div>
+              ) : reviews.length === 0 ? (
+                <div className="text-center py-6">
+                  <Star className="w-10 h-10 text-gray-200 mx-auto mb-2" />
+                  <p className="text-sm text-gray-500">No reviews yet. Be the first to review!</p>
+                </div>
+              ) : (
+                <div className="space-y-4 max-h-64 overflow-y-auto pr-1">
+                  {reviews.map((review: any) => (
+                    <div key={review.id} className="border border-gray-100 rounded-xl p-4">
+                      <div className="flex items-start justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-sm font-bold">
+                            {(review.reviewer?.name || 'U').charAt(0).toUpperCase()}
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold text-gray-800">{review.reviewer?.name || 'Anonymous'}</p>
+                            <div className="flex items-center gap-1">
+                              {[1, 2, 3, 4, 5].map(s => (
+                                <Star
+                                  key={s}
+                                  className={`w-3.5 h-3.5 ${s <= review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}`}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="text-xs text-gray-400">
+                          {new Date(review.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </span>
+                      </div>
+                      {review.review_text && (
+                        <p className="text-sm text-gray-600 mt-2 leading-relaxed">{review.review_text}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             {/* CTA */}
@@ -975,7 +1245,13 @@ const HomeTutorSearchPage: React.FC = () => {
                 <h4 className="font-semibold text-gray-800 mb-2">Want to Teach?</h4>
                 <p className="text-sm text-gray-600 mb-3">Register as a home tutor and start earning.</p>
                 <button
-                  onClick={() => navigate('/home-tutors/register')}
+                  onClick={() => {
+                    if (user) {
+                      navigate('/home-tutors/register');
+                    } else {
+                      navigate('/register?redirectTo=' + encodeURIComponent('/home-tutors/register'));
+                    }
+                  }}
                   className="w-full py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition"
                 >
                   Become a Tutor

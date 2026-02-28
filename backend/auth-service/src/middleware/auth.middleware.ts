@@ -30,10 +30,16 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
 
     const token = authHeader.substring(7);
 
-    // Verify token
+    // Verify token — NEVER use a hardcoded fallback in production
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      console.error('❌ FATAL: JWT_SECRET environment variable is not set');
+      return res.status(500).json({ success: false, message: 'Server configuration error' });
+    }
+
     const decoded = jwt.verify(
       token,
-      process.env.JWT_SECRET || 'your_jwt_secret'
+      jwtSecret
     ) as { userId: string; role: UserRole; email: string };
 
     // Attach user to request

@@ -64,10 +64,17 @@ export const createAdminProperty = async (req: Request, res: Response) => {
     } = req.body;
 
     // Validate required fields
-    if (!property_name || !property_type || !city || !state || !min_rent) {
+    if (!property_name || !property_type || !city || !state) {
       return res.status(400).json({
         success: false,
-        message: 'Property name, type, city, state, and minimum rent are required'
+        message: 'Property name, type, city, and state are required'
+      });
+    }
+
+    if (min_rent === undefined || min_rent === null) {
+      return res.status(400).json({
+        success: false,
+        message: 'Minimum rent is required'
       });
     }
 
@@ -78,23 +85,42 @@ export const createAdminProperty = async (req: Request, res: Response) => {
       });
     }
 
-    // Create a property owner record for the contact details (without user_id)
-    // This owner is auto-verified since admin is adding it
-    // Generate unique placeholder email if not provided (using phone + timestamp for uniqueness)
-    const uniqueId = uuidv4().substring(0, 8);
-    const ownerEmail = owner_email || `${owner_phone}_${uniqueId}@placeholder.carrierpilot.com`;
+    // Create or reuse a property owner record for the contact details
+    // Try to find existing owner by email or phone first to avoid duplicate constraint errors
+    let owner;
+    const ownerEmail = owner_email || null;
     
-    const owner = await PropertyOwner.create({
-      owner_name,
-      phone: owner_phone,
-      whatsapp_number: owner_whatsapp || owner_phone,
-      email: ownerEmail,
-      is_verified: true,
-      verification_status: 'verified',
-      verified_at: new Date(),
-      total_properties: 1,
-      response_rate: 100
-    });
+    if (ownerEmail) {
+      owner = await PropertyOwner.findOne({ where: { email: ownerEmail } });
+    }
+    if (!owner) {
+      owner = await PropertyOwner.findOne({ where: { phone: owner_phone } });
+    }
+    
+    if (owner) {
+      // Update existing owner's info
+      await owner.update({
+        owner_name,
+        whatsapp_number: owner_whatsapp || owner_phone,
+        total_properties: (owner.total_properties || 0) + 1
+      });
+    } else {
+      // Generate unique placeholder email if not provided
+      const uniqueId = uuidv4().substring(0, 8);
+      const placeholderEmail = ownerEmail || `${owner_phone}_${uniqueId}@placeholder.carrierpilot.com`;
+      
+      owner = await PropertyOwner.create({
+        owner_name,
+        phone: owner_phone,
+        whatsapp_number: owner_whatsapp || owner_phone,
+        email: placeholderEmail,
+        is_verified: true,
+        verification_status: 'verified',
+        verified_at: new Date(),
+        total_properties: 1,
+        response_rate: 100
+      });
+    }
 
     // Generate slug for property
     const baseSlug = property_name

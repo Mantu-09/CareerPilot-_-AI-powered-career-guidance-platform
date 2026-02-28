@@ -15,6 +15,10 @@ interface UserAttributes {
   status: UserStatus;
   emailVerified: boolean;
   phoneVerified: boolean;
+  emailOtp?: string;
+  emailOtpExpiry?: Date;
+  phoneOtp?: string;
+  phoneOtpExpiry?: Date;
   teacherVerified?: boolean;
   counselorVerified?: boolean;
   pgOwnerVerified?: boolean;
@@ -37,6 +41,10 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public status!: UserStatus;
   public emailVerified!: boolean;
   public phoneVerified!: boolean;
+  public emailOtp?: string;
+  public emailOtpExpiry?: Date;
+  public phoneOtp?: string;
+  public phoneOtpExpiry?: Date;
   public teacherVerified?: boolean;
   public counselorVerified?: boolean;
   public pgOwnerVerified?: boolean;
@@ -68,6 +76,10 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public toJSON(): Partial<UserAttributes> {
     const values = { ...this.get() } as any;
     delete values.password;
+    delete values.emailOtp;
+    delete values.emailOtpExpiry;
+    delete values.phoneOtp;
+    delete values.phoneOtpExpiry;
     return values;
   }
 }
@@ -118,6 +130,22 @@ User.init(
       type: DataTypes.BOOLEAN,
       allowNull: false,
       defaultValue: false,
+    },
+    emailOtp: {
+      type: DataTypes.STRING(6),
+      allowNull: true,
+    },
+    emailOtpExpiry: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+    phoneOtp: {
+      type: DataTypes.STRING(6),
+      allowNull: true,
+    },
+    phoneOtpExpiry: {
+      type: DataTypes.DATE,
+      allowNull: true,
     },
     teacherVerified: {
       type: DataTypes.BOOLEAN,

@@ -3,6 +3,7 @@ import { createServer } from 'http';
 import { Server as SocketServer } from 'socket.io';
 import cors from 'cors';
 import helmet from 'helmet';
+import compression from 'compression';
 import dotenv from 'dotenv';
 import { CareerPilotChatbot } from './services/chatbotService';
 import { getSuggestedPrompts, getPromptById, fillPromptTemplate } from './data/promptTemplates';
@@ -10,11 +11,12 @@ import { ChatContext, StudentProfile } from './types';
 import rateLimit from 'express-rate-limit';
 import axios from 'axios';
 
-// Load environment variables
 dotenv.config();
 
-const app = express();
-const httpServer = createServer(app);
+const isProduction = process.env.NODE_ENV === 'production';
+const ALLOWED_ORIGINS = isProduction
+  ? (process.env.CORS_ORIGIN?.split(',').map(o => o.trim()) || [])
+  : ['http://localhost:3000', 'http://localhost:5173'];
 
 // Auth service URL for fetching student profiles
 const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
@@ -111,28 +113,40 @@ function mapFinancialCategory(budget?: string): 'low' | 'medium' | 'high' {
 const app = express();
 const httpServer = createServer(app);
 
-// Socket.io setup with CORS
+// Socket.io setup with strict CORS
 const io = new SocketServer(httpServer, {
   cors: {
-    origin: '*', // Allow all origins for development
+    origin: isProduction ? ALLOWED_ORIGINS : true,
     methods: ['GET', 'POST'],
     credentials: true,
   },
+  pingTimeout: 60000,
+  pingInterval: 25000,
 });
 
-// Middleware
-app.use(helmet());
-app.use(cors({
-  origin: '*', // Allow all origins for development
-  credentials: true,
+// ─── Production Security ──────────────────────────────────────────────────────
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(helmet({
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  frameguard: { action: 'deny' },
+  contentSecurityPolicy: isProduction ? undefined : false,
 }));
-app.use(express.json());
+app.use(cors({
+  origin: isProduction ? ALLOWED_ORIGINS : true,
+  credentials: true,
+  maxAge: 86400,
+}));
+app.use(compression({ level: 6, threshold: 1024 }));
+app.use(express.json({ limit: '1mb' }));
 
-// Rate limiting
 const chatRateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 50, // 50 requests per window
-  message: 'Too many chat requests. Please try again later.',
+  windowMs: 15 * 60 * 1000,
+  max: 50,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many chat requests. Please try again later.' },
+  skip: (req) => req.path === '/health',
 });
 
 // Initialize chatbot service
@@ -333,22 +347,20 @@ io.on('connection', (socket) => {
 });
 
 // Start server
-const PORT = Number(process.env.PORT) || 3006;
+const PORT = Number(process.env.CHATBOT_SERVICE_PORT || process.env.PORT) || 3011;
 
 httpServer.listen(PORT, '0.0.0.0', () => {
-  console.log('🚀 CareerPilot Chatbot Service Started!');
-  console.log(`📍 Port: ${PORT}`);
-  console.log(`🌐 HTTP API: http://localhost:${PORT}`);
-  console.log(`⚡ WebSocket: ws://localhost:${PORT}`);
-  console.log(`🔧 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🎯 Frontend CORS: ${process.env.FRONTEND_URL || 'http://localhost:3001'}`);
+  console.log(`🚀 Chatbot Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
 });
 
 // Graceful shutdown
-process.on('SIGTERM', () => {
-  console.log('SIGTERM received, closing server...');
-  httpServer.close(() => {
-    console.log('Server closed');
-    process.exit(0);
-  });
-});
+const shutdown = (signal: string) => {
+  console.log(`${signal} received. Shutting down...`);
+  io.close();
+  httpServer.close(() => process.exit(0));
+  setTimeout(() => process.exit(1), 10000);
+};
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
+process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });

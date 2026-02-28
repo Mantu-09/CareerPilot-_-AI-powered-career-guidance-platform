@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -23,7 +23,8 @@ import {
   Video,
   User,
   ClipboardCheck,
-  ArrowRight
+  ArrowRight,
+  Layers
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -41,6 +42,8 @@ import TeacherMessages from './TeacherMessages';
 import TeacherReviews from './TeacherReviews';
 import TeacherMaterials from './TeacherMaterials';
 import TeacherOnboarding from './TeacherOnboarding';
+import TeacherBatches from './TeacherBatches';
+import TeacherPromotions from './TeacherPromotions';
 
 // Teacher roles that can access the portal
 const TEACHER_ROLES = ['teacher', 'teacher_pending', 'counselor'];
@@ -51,6 +54,8 @@ const menuItems = [
   { path: '/teacher/schedule', icon: Clock, label: 'Schedule' },
   { path: '/teacher/students', icon: Users, label: 'Students' },
   { path: '/teacher/classes', icon: BookOpen, label: 'Classes' },
+  { path: '/teacher/batches', icon: Layers, label: 'Batches' },
+  { path: '/teacher/promotions', icon: Star, label: 'Promotions' },
   { path: '/teacher/earnings', icon: IndianRupee, label: 'Earnings' },
   { path: '/teacher/analytics', icon: BarChart3, label: 'Analytics' },
   { path: '/teacher/materials', icon: FileText, label: 'Materials' },
@@ -68,7 +73,22 @@ const TeacherLayout: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const notificationsRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    function onDocClick(e: MouseEvent) {
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+      if (notificationsRef.current && !notificationsRef.current.contains(e.target as Node)) {
+        setNotificationsOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', onDocClick);
+    return () => document.removeEventListener('mousedown', onDocClick);
+  }, []);
 
   // Handle navigation from dropdown
   const handleDropdownNavigation = (path: string) => {
@@ -82,31 +102,6 @@ const TeacherLayout: React.FC = () => {
     logout();
     navigate('/login');
   };
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    
-    if (dropdownOpen) {
-      // Use setTimeout to allow click events to fire first
-      const timer = setTimeout(() => {
-        document.addEventListener('click', handleClickOutside);
-      }, 100);
-      
-      return () => {
-        clearTimeout(timer);
-        document.removeEventListener('click', handleClickOutside);
-      };
-    }
-    
-    return () => {
-      document.removeEventListener('click', handleClickOutside);
-    };
-  }, [dropdownOpen]);
 
   // Notifications - will be populated from API
   const [notifications] = useState<any[]>([]);
@@ -328,7 +323,7 @@ const TeacherLayout: React.FC = () => {
               </div>
 
               {/* Notifications */}
-              <div className="relative">
+              <div className="relative" ref={notificationsRef}>
                 <button
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
                   className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors"
@@ -377,10 +372,10 @@ const TeacherLayout: React.FC = () => {
               </div>
 
               {/* User Dropdown */}
-              <div className="relative" ref={dropdownRef}>
+              <div className="relative" ref={userMenuRef}>
                 <button
                   type="button"
-                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                  onClick={() => setDropdownOpen(prev => !prev)}
                   className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
                 >
                   <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white">
@@ -391,7 +386,7 @@ const TeacherLayout: React.FC = () => {
 
                 {dropdownOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-[100]"
+                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-[200]"
                   >
                     <div className="px-4 py-3 border-b border-gray-100">
                       <p className="font-medium text-gray-800">
@@ -401,33 +396,29 @@ const TeacherLayout: React.FC = () => {
                       {getVerificationBadge()}
                     </div>
                     <button
-                      type="button"
-                      onClick={() => handleDropdownNavigation('/teacher/profile')}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
+                      onClick={() => { setDropdownOpen(false); navigate('/teacher/profile'); }}
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 items-center gap-2 cursor-pointer"
                     >
                       <User size={16} />
                       My Profile
                     </button>
                     <button
-                      type="button"
-                      onClick={() => handleDropdownNavigation('/teacher/settings')}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2 cursor-pointer"
+                      onClick={() => { setDropdownOpen(false); navigate('/teacher/settings'); }}
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 items-center gap-2 cursor-pointer"
                     >
                       <Settings size={16} />
                       Settings
                     </button>
                     <div className="border-t border-gray-100 my-1"></div>
                     <button
-                      type="button"
-                      onClick={() => handleDropdownNavigation('/')}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+                      onClick={() => { setDropdownOpen(false); navigate('/'); }}
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
                     >
                       Back to Platform
                     </button>
                     <button
-                      type="button"
-                      onClick={handleDropdownLogout}
-                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 cursor-pointer"
+                      onClick={() => { setDropdownOpen(false); logout(); navigate('/login'); }}
+                      className="flex w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 items-center gap-2 cursor-pointer"
                     >
                       <LogOut size={16} />
                       Logout
@@ -505,6 +496,8 @@ const TeacherLayout: React.FC = () => {
             <Route path="/onboarding" element={<TeacherOnboarding />} />
             <Route path="/students" element={<TeacherStudents />} />
             <Route path="/classes" element={<TeacherClasses />} />
+            <Route path="/batches" element={<TeacherBatches />} />
+            <Route path="/promotions" element={<TeacherPromotions />} />
             <Route path="/schedule" element={<TeacherSchedule />} />
             <Route path="/bookings" element={<TeacherBookings />} />
             <Route path="/earnings" element={<TeacherEarnings />} />
@@ -526,16 +519,7 @@ const TeacherLayout: React.FC = () => {
         />
       )}
 
-      {/* Click outside to close dropdowns */}
-      {(dropdownOpen || notificationsOpen) && (
-        <div
-          className="fixed inset-0 z-40"
-          onClick={() => {
-            setDropdownOpen(false);
-            setNotificationsOpen(false);
-          }}
-        />
-      )}
+
     </div>
   );
 };

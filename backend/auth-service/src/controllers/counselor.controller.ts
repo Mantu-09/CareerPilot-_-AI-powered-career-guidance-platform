@@ -142,6 +142,45 @@ export const reviewCounselorApplication = async (req: Request, res: Response) =>
         
         // Create or update counselor record in counselor_profiles table (for Find Counselors feature)
         try {
+          // Ensure the counselor_profiles table exists (in case counselor-service hasn't started yet)
+          await sequelize.query(`
+            CREATE TABLE IF NOT EXISTS counselor_profiles (
+              id UUID PRIMARY KEY,
+              user_id UUID,
+              first_name VARCHAR(255) DEFAULT '',
+              last_name VARCHAR(255) DEFAULT '',
+              email VARCHAR(255) UNIQUE,
+              phone VARCHAR(50) DEFAULT '',
+              title VARCHAR(255) DEFAULT '',
+              bio TEXT DEFAULT '',
+              specializations JSONB DEFAULT '[]',
+              qualifications JSONB DEFAULT '[]',
+              certifications JSONB DEFAULT '[]',
+              experience INTEGER DEFAULT 0,
+              languages JSONB DEFAULT '["English"]',
+              hourly_rate DECIMAL(10,2) DEFAULT 0,
+              session_types JSONB DEFAULT '[]',
+              availability JSONB DEFAULT '{}',
+              location VARCHAR(255) DEFAULT '',
+              timezone VARCHAR(100) DEFAULT 'Asia/Kolkata',
+              is_online BOOLEAN DEFAULT false,
+              is_verified BOOLEAN DEFAULT false,
+              verification_status VARCHAR(50) DEFAULT 'pending',
+              rating DECIMAL(3,2) DEFAULT 0,
+              total_reviews INTEGER DEFAULT 0,
+              total_clients INTEGER DEFAULT 0,
+              total_sessions INTEGER DEFAULT 0,
+              total_earnings DECIMAL(10,2) DEFAULT 0,
+              response_time INTEGER DEFAULT 0,
+              accepting_new_clients BOOLEAN DEFAULT true,
+              max_active_clients INTEGER DEFAULT 20,
+              current_active_clients INTEGER DEFAULT 0,
+              last_active TIMESTAMP WITH TIME ZONE,
+              created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+              updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+            )
+          `);
+
           // Check if counselor already exists in counselor_profiles table
           const [existingCounselor] = await sequelize.query(
             `SELECT id FROM counselor_profiles WHERE email = :email`,

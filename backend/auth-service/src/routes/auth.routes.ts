@@ -6,6 +6,7 @@ import {
   refreshToken,
   getProfile,
   logout,
+  googleSignIn,
   submitTeacherApplication,
   submitCounselorApplication,
   submitPGOwnerApplication,
@@ -42,6 +43,13 @@ router.post('/login', validateRequest(loginSchema), login);
  * @access  Public
  */
 router.post('/refresh-token', refreshToken);
+
+/**
+ * @route   POST /api/v1/auth/google
+ * @desc    Sign in or register with Google (Firebase ID token)
+ * @access  Public
+ */
+router.post('/google', googleSignIn);
 
 /**
  * @route   GET /api/v1/auth/profile

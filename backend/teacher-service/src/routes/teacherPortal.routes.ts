@@ -38,6 +38,27 @@ import {
   rescheduleBooking,
   getBookingStats,
 } from '../controllers/booking.controller';
+import {
+  getBatches,
+  getBatchById,
+  createBatch,
+  updateBatch,
+  deleteBatch,
+  getBatchStudents,
+  addBatchStudent,
+  updateBatchStudent,
+  deleteBatchStudent,
+  recordFeePayment,
+  getBatchStats,
+} from '../controllers/batch.controller';
+import {
+  getPromotions,
+  getPromotionById,
+  createPromotion,
+  updatePromotion,
+  deletePromotion,
+  togglePublish,
+} from '../controllers/promotion.controller';
 
 const router = Router();
 
@@ -79,5 +100,28 @@ router.post('/:teacherId/bookings/:bookingId/cancel', cancelBooking);
 router.post('/:teacherId/bookings/:bookingId/complete', completeSession);
 router.patch('/:teacherId/bookings/:bookingId/notes', updateBookingNotes);
 router.patch('/:teacherId/bookings/:bookingId/reschedule', rescheduleBooking);
+
+// ==================== Batch Routes ====================
+router.get('/:teacherId/batches/stats', getBatchStats);
+router.get('/:teacherId/batches', getBatches);
+router.get('/:teacherId/batches/:batchId', getBatchById);
+router.post('/:teacherId/batches', createBatch);
+router.put('/:teacherId/batches/:batchId', updateBatch);
+router.delete('/:teacherId/batches/:batchId', deleteBatch);
+
+// Batch Student Routes
+router.get('/:teacherId/batches/:batchId/students', getBatchStudents);
+router.post('/:teacherId/batches/:batchId/students', addBatchStudent);
+router.put('/:teacherId/batches/:batchId/students/:studentId', updateBatchStudent);
+router.delete('/:teacherId/batches/:batchId/students/:studentId', deleteBatchStudent);
+router.patch('/:teacherId/batches/:batchId/students/:studentId/fee', recordFeePayment);
+
+// ==================== Promotion Routes ====================
+router.get('/:teacherId/promotions', getPromotions);
+router.get('/:teacherId/promotions/:promotionId', getPromotionById);
+router.post('/:teacherId/promotions', createPromotion);
+router.put('/:teacherId/promotions/:promotionId', updatePromotion);
+router.delete('/:teacherId/promotions/:promotionId', deletePromotion);
+router.patch('/:teacherId/promotions/:promotionId/publish', togglePublish);
 
 export default router;

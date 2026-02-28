@@ -83,6 +83,7 @@ const HomeTutorOnboarding: React.FC = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
   const [checkingProfile, setCheckingProfile] = useState(true);
+  const [preFilledFields, setPreFilledFields] = useState<Set<string>>(new Set());
   
   const totalSteps = 6;
 
@@ -187,7 +188,7 @@ const HomeTutorOnboarding: React.FC = () => {
   useEffect(() => {
     const checkProfile = async () => {
       if (!user) {
-        navigate('/login', { state: { message: 'Please login to register as a home tutor' } });
+        navigate('/register?redirectTo=' + encodeURIComponent('/home-tutors/register'));
         return;
       }
 
@@ -216,16 +217,55 @@ const HomeTutorOnboarding: React.FC = () => {
     checkProfile();
   }, [user, navigate]);
 
-  // Auto-fill user data
+  // Fetch pre-fill data from student profile
   useEffect(() => {
-    if (user) {
-      setFormData(prev => ({
-        ...prev,
-        full_name: `${user.firstName || ''} ${user.lastName || ''}`.trim() || '',
-        email: user.email || '',
-        phone: user.phone || ''
-      }));
-    }
+    const fetchPreFillData = async () => {
+      if (!user) return;
+
+      try {
+        const token = localStorage.getItem('authToken');
+        const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/pre-fill`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          if (result.success && result.data) {
+            const data = result.data;
+            const filled = new Set<string>();
+
+            setFormData(prev => {
+              const updated = { ...prev };
+
+              if (data.full_name) { updated.full_name = data.full_name; filled.add('full_name'); }
+              if (data.email) { updated.email = data.email; filled.add('email'); }
+              if (data.phone) { updated.phone = data.phone; filled.add('phone'); }
+              if (data.gender) { updated.gender = data.gender; filled.add('gender'); }
+              if (data.date_of_birth) { updated.date_of_birth = data.date_of_birth; filled.add('date_of_birth'); }
+              if (data.city) { updated.city = data.city; filled.add('city'); }
+              if (data.state) { updated.state = data.state; filled.add('state'); }
+              if (data.pincode) { updated.pincode = data.pincode; filled.add('pincode'); }
+              if (data.highest_qualification) { updated.highest_qualification = data.highest_qualification; filled.add('highest_qualification'); }
+              if (data.institution_name) { updated.institution_name = data.institution_name; filled.add('institution_name'); }
+              if (data.tutor_type) { updated.tutor_type = data.tutor_type; filled.add('tutor_type'); }
+              if (data.current_occupation) { updated.current_occupation = data.current_occupation; filled.add('current_occupation'); }
+              if (data.subjects && data.subjects.length > 0) { updated.subjects = data.subjects; filled.add('subjects'); }
+              if (data.boards && data.boards.length > 0) { updated.boards = data.boards; filled.add('boards'); }
+              if (data.languages && data.languages.length > 0) { updated.languages = data.languages; filled.add('languages'); }
+
+              return updated;
+            });
+
+            setPreFilledFields(filled);
+          }
+        }
+      } catch (err) {
+        // Pre-fill is optional, continue without it
+        console.log('Pre-fill data not available');
+      }
+    };
+
+    fetchPreFillData();
   }, [user]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -448,6 +488,20 @@ const HomeTutorOnboarding: React.FC = () => {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/* Pre-filled Banner */}
+        {preFilledFields.size > 0 && currentStep === 1 && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3"
+          >
+            <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+            <p className="text-green-700 text-sm">
+              <span className="font-semibold">{preFilledFields.size} fields</span> have been pre-filled from your student profile. You can edit them if needed.
+            </p>
+          </motion.div>
+        )}
 
         {/* Step Content */}
         <motion.div

@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
+import { signInWithGoogle, handleGoogleRedirectResult } from '../services/googleAuth';
 
 interface User {
   id: string;
@@ -27,6 +28,7 @@ interface AuthContextType {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   register: (data: RegisterData) => Promise<{ success: boolean; error?: string }>;
+  googleLogin: () => Promise<{ success: boolean; error?: string; isNewUser?: boolean }>;
   logout: () => void;
   updateUser: (user: User) => void;
 }
@@ -48,10 +50,105 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const refreshTimerRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Check for existing session on mount
+  /**
+   * Force logout & redirect to login page.
+   * Called when token is invalid/expired and refresh also fails.
+   */
+  const forceLogout = useCallback((message?: string) => {
+    setUser(null);
+    setToken(null);
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('authUser');
+    localStorage.removeItem('refreshToken');
+    if (refreshTimerRef.current) {
+      clearInterval(refreshTimerRef.current);
+      refreshTimerRef.current = null;
+    }
+    // Only redirect if not already on login/register page
+    const path = window.location.pathname;
+    if (!path.includes('/login') && !path.includes('/register')) {
+      if (message) {
+        sessionStorage.setItem('authMessage', message);
+      }
+      window.location.href = '/login';
+    }
+  }, []);
+
+  /**
+   * Try to refresh the access token using the stored refresh token.
+   * Returns the new token string on success, or null on failure.
+   */
+  const tryRefreshToken = useCallback(async (): Promise<string | null> => {
+    const storedRefreshToken = localStorage.getItem('refreshToken');
+    if (!storedRefreshToken) return null;
+
+    try {
+      const refreshRes = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken: storedRefreshToken }),
+      });
+      const refreshData = await refreshRes.json();
+      if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
+        const newToken = refreshData.data.token;
+        setToken(newToken);
+        localStorage.setItem('authToken', newToken);
+        if (refreshData.data.refreshToken) {
+          localStorage.setItem('refreshToken', refreshData.data.refreshToken);
+        }
+        return newToken;
+      }
+    } catch (err) {
+      console.error('Token refresh failed:', err);
+    }
+    return null;
+  }, []);
+
+  /**
+   * Schedule periodic token refresh.
+   * Access token is 7 days; we refresh every 6 days to keep it alive.
+   */
+  const scheduleTokenRefresh = useCallback(() => {
+    if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
+    // Refresh every 6 days (in ms)
+    const SIX_DAYS = 6 * 24 * 60 * 60 * 1000;
+    refreshTimerRef.current = setInterval(async () => {
+      const newToken = await tryRefreshToken();
+      if (!newToken) {
+        forceLogout('Your session has expired. Please log in again.');
+      }
+    }, SIX_DAYS);
+  }, [tryRefreshToken, forceLogout]);
+
+  // Check for existing session on mount + handle Google redirect result
   useEffect(() => {
-    const checkStoredAuth = async () => {
+    const initAuth = async () => {
+      // 1. Check if we're returning from a Google redirect sign-in
+      try {
+        const redirectResult = await handleGoogleRedirectResult();
+        if (redirectResult?.success && redirectResult.data) {
+          const { token: authToken, user: userData, refreshToken: rToken } = redirectResult.data;
+          setToken(authToken);
+          setUser(userData);
+          localStorage.setItem('authToken', authToken);
+          localStorage.setItem('authUser', JSON.stringify(userData));
+          if (rToken) localStorage.setItem('refreshToken', rToken);
+
+          // Store isNewUser flag so pages can redirect accordingly
+          if (redirectResult.data.isNewUser) {
+            sessionStorage.setItem('google_new_user', 'true');
+          }
+          scheduleTokenRefresh();
+          setIsLoading(false);
+          return;
+        }
+      } catch (err) {
+        console.error('Google redirect handling failed:', err);
+      }
+
+      // 2. Fall back to checking stored auth
       const storedToken = localStorage.getItem('authToken');
       const storedUser = localStorage.getItem('authUser');
       
@@ -73,12 +170,29 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
               setUser(data.data.user);
               localStorage.setItem('authUser', JSON.stringify(data.data.user));
             }
+            scheduleTokenRefresh();
           } else {
-            // Token invalid, clear storage
-            setUser(null);
-            setToken(null);
-            localStorage.removeItem('authToken');
-            localStorage.removeItem('authUser');
+            // Token invalid/expired — try to refresh
+            const newToken = await tryRefreshToken();
+            if (newToken) {
+              // Re-verify with new token
+              try {
+                const reVerify = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
+                  headers: { 'Authorization': `Bearer ${newToken}`, 'Content-Type': 'application/json' },
+                });
+                if (reVerify.ok) {
+                  const reData = await reVerify.json();
+                  if (reData.success && reData.data?.user) {
+                    setUser(reData.data.user);
+                    localStorage.setItem('authUser', JSON.stringify(reData.data.user));
+                  }
+                }
+              } catch {}
+              scheduleTokenRefresh();
+            } else {
+              // Both tokens expired — force logout
+              forceLogout('Your session has expired. Please log in again.');
+            }
           }
         } catch (error) {
           console.error('Token verification failed:', error);
@@ -87,7 +201,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setIsLoading(false);
     };
     
-    checkStoredAuth();
+    initAuth();
+
+    return () => {
+      if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
@@ -103,55 +222,103 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const data = await response.json();
 
       if (response.ok && data.success) {
-        const { token: authToken, user: userData } = data.data;
+        const { token: authToken, user: userData, refreshToken: rToken } = data.data;
         
         setToken(authToken);
         setUser(userData);
         
         localStorage.setItem('authToken', authToken);
         localStorage.setItem('authUser', JSON.stringify(userData));
+        if (rToken) localStorage.setItem('refreshToken', rToken);
+        scheduleTokenRefresh();
         
         return { success: true };
       } else {
         return { success: false, error: data.message || 'Login failed' };
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Login error:', error);
-      return { success: false, error: 'Network error. Please check your connection.' };
+      if (error?.message?.includes('Failed to fetch') || error?.message?.includes('NetworkError') || error?.name === 'TypeError') {
+        return { success: false, error: 'Cannot reach the server. Please make sure the backend is running on port 3001.' };
+      }
+      return { success: false, error: 'Network error. Please try again.' };
     }
   };
 
-  const register = async (registerData: RegisterData): Promise<{ success: boolean; error?: string }> => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/auth/register`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(registerData)
-      });
+  const register = async (registerData: RegisterData, retries = 2): Promise<{ success: boolean; error?: string }> => {
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/v1/auth/register`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(registerData)
+        });
 
-      const data = await response.json();
+        const data = await response.json();
 
-      if (response.ok && data.success) {
-        // Auto-login after registration if token is provided
-        if (data.data?.token) {
-          const { token: authToken, user: userData } = data.data;
+        if (response.ok && data.success) {
+          // Auto-login after registration if token is provided
+          if (data.data?.token) {
+            const { token: authToken, user: userData, refreshToken: rToken } = data.data;
+            
+            setToken(authToken);
+            setUser(userData);
+            
+            localStorage.setItem('authToken', authToken);
+            localStorage.setItem('authUser', JSON.stringify(userData));
+            if (rToken) localStorage.setItem('refreshToken', rToken);
+          }
+          scheduleTokenRefresh();
           
-          setToken(authToken);
-          setUser(userData);
-          
-          localStorage.setItem('authToken', authToken);
-          localStorage.setItem('authUser', JSON.stringify(userData));
+          return { success: true };
+        } else {
+          return { success: false, error: data.message || 'Registration failed' };
         }
-        
-        return { success: true };
-      } else {
-        return { success: false, error: data.message || 'Registration failed' };
+      } catch (error: any) {
+        console.error(`Registration error (attempt ${attempt + 1}/${retries + 1}):`, error);
+        if (attempt < retries) {
+          // Wait before retrying
+          await new Promise(resolve => setTimeout(resolve, 1000));
+          continue;
+        }
+        if (error?.message?.includes('Failed to fetch') || error?.message?.includes('NetworkError') || error?.name === 'TypeError') {
+          return { success: false, error: 'Cannot reach the server. Please make sure the backend is running on port 3001.' };
+        }
+        return { success: false, error: 'Network error. Please try again.' };
       }
-    } catch (error) {
-      console.error('Registration error:', error);
-      return { success: false, error: 'Network error. Please check your connection.' };
+    }
+    return { success: false, error: 'Registration failed after multiple attempts.' };
+  };
+
+  const googleLogin = async (): Promise<{ success: boolean; error?: string; isNewUser?: boolean }> => {
+    try {
+      const result = await signInWithGoogle();
+
+      // If redirecting, the page will navigate away — no result yet
+      if (result.redirecting) {
+        return { success: false, error: 'Redirecting to Google...' };
+      }
+
+      if (result.success && result.data) {
+        const { token: authToken, user: userData, isNewUser, refreshToken: rToken } = result.data;
+
+        setToken(authToken);
+        setUser(userData);
+
+        localStorage.setItem('authToken', authToken);
+        localStorage.setItem('authUser', JSON.stringify(userData));
+        if (rToken) localStorage.setItem('refreshToken', rToken);
+
+        scheduleTokenRefresh();
+        return { success: true, isNewUser };
+      }
+
+      return { success: false, error: result.error || 'Google sign-in failed' };
+    } catch (error: any) {
+      console.error('Google login error:', error);
+      return { success: false, error: error.message || 'Google sign-in failed' };
     }
   };
 
@@ -160,6 +327,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setToken(null);
     localStorage.removeItem('authToken');
     localStorage.removeItem('authUser');
+    localStorage.removeItem('refreshToken');
+    if (refreshTimerRef.current) {
+      clearInterval(refreshTimerRef.current);
+      refreshTimerRef.current = null;
+    }
   };
 
   const updateUser = (updatedUser: User) => {
@@ -176,6 +348,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         isLoading,
         login,
         register,
+        googleLogin,
         logout,
         updateUser
       }}

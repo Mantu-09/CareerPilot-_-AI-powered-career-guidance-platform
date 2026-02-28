@@ -11,6 +11,9 @@ import Booking from './Booking.model';
 import TeacherProfile from './TeacherProfile.model';
 import Class from './Class.model';
 import StudentEnrollment from './StudentEnrollment.model';
+import Batch from './Batch.model';
+import BatchStudent from './BatchStudent.model';
+import Promotion from './Promotion.model';
 
 // Define Associations
 
@@ -72,6 +75,48 @@ Teacher.hasMany(StudentEnrollment, {
 // Reviews are polymorphic - they can belong to Teacher, CoachingInstitute, or College
 // So we don't define direct associations here, but use scopes
 
+// Batch associations
+Batch.belongsTo(Teacher, {
+  foreignKey: 'teacherId',
+  as: 'teacher',
+});
+
+Teacher.hasMany(Batch, {
+  foreignKey: 'teacherId',
+  as: 'batches',
+});
+
+BatchStudent.belongsTo(Batch, {
+  foreignKey: 'batchId',
+  as: 'batch',
+});
+
+Batch.hasMany(BatchStudent, {
+  foreignKey: 'batchId',
+  as: 'students',
+});
+
+BatchStudent.belongsTo(Teacher, {
+  foreignKey: 'teacherId',
+  as: 'teacher',
+});
+
+Teacher.hasMany(BatchStudent, {
+  foreignKey: 'teacherId',
+  as: 'batchStudents',
+});
+
+// Promotion associations
+Promotion.belongsTo(Teacher, {
+  foreignKey: 'teacherId',
+  as: 'teacher',
+});
+
+Teacher.hasMany(Promotion, {
+  foreignKey: 'teacherId',
+  as: 'promotions',
+});
+
 export {
   Teacher,
   CoachingInstitute,
@@ -80,6 +125,9 @@ export {
   TeacherProfile,
   Class,
   StudentEnrollment,
+  Batch,
+  BatchStudent,
+  Promotion,
 };
 
 export default {
@@ -90,4 +138,7 @@ export default {
   TeacherProfile,
   Class,
   StudentEnrollment,
+  Batch,
+  BatchStudent,
+  Promotion,
 };

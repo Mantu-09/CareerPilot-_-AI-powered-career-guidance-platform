@@ -31,6 +31,7 @@ interface UserProfileAttributes {
   dateOfBirth?: Date;
   gender?: 'male' | 'female' | 'other';
   avatarUrl?: string;
+  coverPhotoUrl?: string;
   city?: string;
   state?: string;
   country: string;
@@ -128,6 +129,7 @@ class UserProfile extends Model<UserProfileAttributes, UserProfileCreationAttrib
   public dateOfBirth?: Date;
   public gender?: 'male' | 'female' | 'other';
   public avatarUrl?: string;
+  public coverPhotoUrl?: string;
   public city?: string;
   public state?: string;
   public country!: string;
@@ -350,6 +352,11 @@ UserProfile.init(
       type: DataTypes.STRING(500),
       allowNull: true,
       field: 'avatar_url',
+    },
+    coverPhotoUrl: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'cover_photo_url',
     },
     city: {
       type: DataTypes.STRING(100),

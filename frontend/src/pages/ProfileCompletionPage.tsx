@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import StudentProfileOnboarding from '../components/profile/StudentProfileOnboarding';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
@@ -17,9 +18,17 @@ interface ProfileStatus {
 
 const ProfileCompletionPage: React.FC = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [loading, setLoading] = useState(true);
   const [status, setStatus] = useState<ProfileStatus | null>(null);
   const [completed, setCompleted] = useState(false);
+
+  // Only students need education/career profile completion — redirect others to their profile
+  useEffect(() => {
+    if (user && user.role !== 'student') {
+      navigate('/profile', { replace: true });
+    }
+  }, [user, navigate]);
 
   const fetchProfileStatus = useCallback(async () => {
     try {
@@ -35,7 +44,14 @@ const ProfileCompletionPage: React.FC = () => {
           'Authorization': `Bearer ${token}`
         }
       });
-      const statusData = await statusResponse.json();
+      const statusText = await statusResponse.text();
+      let statusData;
+      try {
+        statusData = JSON.parse(statusText);
+      } catch {
+        console.error('Profile completion-status returned non-JSON:', statusText.substring(0, 100));
+        statusData = { success: false };
+      }
 
       // Fetch existing profile data
       const profileResponse = await fetch(`${API_BASE_URL}/api/v1/profile`, {
@@ -43,7 +59,14 @@ const ProfileCompletionPage: React.FC = () => {
           'Authorization': `Bearer ${token}`
         }
       });
-      const profileData = await profileResponse.json();
+      const profileText = await profileResponse.text();
+      let profileData;
+      try {
+        profileData = JSON.parse(profileText);
+      } catch {
+        console.error('Profile endpoint returned non-JSON:', profileText.substring(0, 100));
+        profileData = { success: false };
+      }
 
       if (statusData.success) {
         setStatus({

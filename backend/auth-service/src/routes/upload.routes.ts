@@ -12,6 +12,7 @@ import {
   CloudinaryUploadResult
 } from '../utils/cloudinary';
 import { authenticate } from '../middleware/auth.middleware';
+import UserProfile from '../models/UserProfile.model';
 
 const router = Router();
 
@@ -107,7 +108,7 @@ router.post('/profile-image', authenticate, upload.single('image'), async (req: 
       });
     }
 
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     if (!userId) {
       return res.status(401).json({
         success: false,
@@ -117,13 +118,13 @@ router.post('/profile-image', authenticate, upload.single('image'), async (req: 
 
     const result = await uploadImage(req.file.buffer, {
       folder: UPLOAD_FOLDERS.PROFILE_IMAGES,
-      publicId: `user_${userId}`, // Use user ID for consistent naming
+      publicId: `user_${userId}`,
       transformation: [
         { width: 400, height: 400, crop: 'fill', gravity: 'face' },
         { quality: 'auto:good' },
         { fetch_format: 'auto' }
       ],
-      maxFileSize: 5 * 1024 * 1024 // 5MB for profile images
+      maxFileSize: 5 * 1024 * 1024
     });
 
     if (!result.success) {
@@ -133,8 +134,15 @@ router.post('/profile-image', authenticate, upload.single('image'), async (req: 
       });
     }
 
-    // TODO: Update user profile with new image URL in database
-    // await UserProfile.update({ profileImage: result.secureUrl }, { where: { userId } });
+    // Save url to user profile in database
+    try {
+      await UserProfile.update(
+        { avatarUrl: result.secureUrl },
+        { where: { userId } }
+      );
+    } catch (dbErr) {
+      console.warn('Could not update avatarUrl in DB (profile may not exist yet):', dbErr);
+    }
 
     res.json({
       success: true,

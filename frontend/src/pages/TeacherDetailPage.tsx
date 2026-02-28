@@ -1,11 +1,11 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 
-const API_BASE_URL = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010';
-const AUTH_BASE_URL = process.env.REACT_APP_AUTH_API_URL || 'http://localhost:3001';
+const API_BASE_URL = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010/api/v1/teachers';
+const AUTH_BASE_URL = (process.env.REACT_APP_AUTH_API_URL || 'http://localhost:3001/api/v1/auth').replace('/api/v1/auth', '');
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
@@ -335,11 +335,22 @@ const TeacherDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isFavorite, setIsFavorite] = useState(false);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<'overview' | 'qualifications' | 'schedule' | 'location' | 'reviews'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'qualifications' | 'schedule' | 'location' | 'reviews' | 'promotions'>('overview');
   const [shareSuccess, setShareSuccess] = useState(false);
   
   // Similar teachers
   const [similarTeachers, setSimilarTeachers] = useState<TeacherDetails[]>([]);
+
+  // Promotions state
+  const [promotionData, setPromotionData] = useState<{ promotions: any[]; successStories: any[]; years: number[] }>({ promotions: [], successStories: [], years: [] });
+  const [promotionLoading, setPromotionLoading] = useState(false);
+  const [selectedYear, setSelectedYear] = useState<number | null>(null);
+  const [expandedPromo, setExpandedPromo] = useState<string | null>(null);
+
+  // Carousel / Announcement bar state
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [showAnnouncementBar, setShowAnnouncementBar] = useState(true);
+  const carouselTimer = useRef<NodeJS.Timeout | null>(null);
   
   // Review states
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -391,7 +402,7 @@ const TeacherDetailPage: React.FC = () => {
     if (!id) return;
     setReviewsLoading(true);
     try {
-      const response = await axios.get(`${API_BASE_URL}/api/v1/teachers/${id}/reviews`);
+      const response = await axios.get(`${API_BASE_URL}/${id}/reviews`);
       if (response.data.success) {
         setReviews(response.data.data.reviews || []);
       }
@@ -417,7 +428,7 @@ const TeacherDetailPage: React.FC = () => {
 
     setReviewSubmitting(true);
     try {
-      await axios.post(`${API_BASE_URL}/api/v1/teachers/${id}/reviews`, {
+      await axios.post(`${API_BASE_URL}/${id}/reviews`, {
         student_id: user.id,
         rating: newReview.rating,
         review_text: newReview.comment,
@@ -453,7 +464,7 @@ const TeacherDetailPage: React.FC = () => {
   const fetchSimilarTeachers = useCallback(async (teacherData: TeacherDetails) => {
     try {
       const subjects = parseJSON(teacherData.subjects);
-      const response = await axios.get(`${API_BASE_URL}/api/v1/teachers/search`, {
+      const response = await axios.get(`${API_BASE_URL}/search`, {
         params: {
           city: teacherData.city,
           subject: subjects[0],
@@ -472,7 +483,7 @@ const TeacherDetailPage: React.FC = () => {
     const fetchTeacher = async () => {
       setLoading(true);
       try {
-        const response = await axios.get(`${API_BASE_URL}/api/v1/teachers/${id}`);
+        const response = await axios.get(`${API_BASE_URL}/${id}`);
         if (response.data.success) {
           setTeacher(response.data.data);
           fetchSimilarTeachers(response.data.data);
@@ -487,8 +498,40 @@ const TeacherDetailPage: React.FC = () => {
     if (id) {
       fetchTeacher();
       fetchReviews();
+
+      // Fetch promotions
+      setPromotionLoading(true);
+      axios.get(`${API_BASE_URL}/${id}/promotions`).then(res => {
+        if (res.data.success) {
+          setPromotionData(res.data.data);
+          if (res.data.data.years?.length > 0) setSelectedYear(res.data.data.years[0]);
+        }
+      }).catch(() => {}).finally(() => setPromotionLoading(false));
     }
   }, [id, fetchReviews, fetchSimilarTeachers]);
+
+  // Auto-slide carousel for promotions
+  const allPromoSlides = [...promotionData.promotions, ...promotionData.successStories];
+  useEffect(() => {
+    if (allPromoSlides.length <= 1) return;
+    carouselTimer.current = setInterval(() => {
+      setCarouselIndex(prev => (prev + 1) % allPromoSlides.length);
+    }, 5000);
+    return () => { if (carouselTimer.current) clearInterval(carouselTimer.current); };
+  }, [allPromoSlides.length]);
+
+  const carouselPrev = () => setCarouselIndex(prev => (prev - 1 + allPromoSlides.length) % allPromoSlides.length);
+  const carouselNext = () => setCarouselIndex(prev => (prev + 1) % allPromoSlides.length);
+
+  // Gradient colors for ad cards
+  const adCardGradients = [
+    'from-violet-500 to-purple-600',
+    'from-emerald-500 to-green-600',
+    'from-rose-500 to-red-600',
+    'from-blue-500 to-indigo-600',
+    'from-amber-500 to-orange-600',
+    'from-cyan-500 to-teal-600',
+  ];
 
   if (loading) {
     return (
@@ -545,6 +588,39 @@ const TeacherDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* ═══════ Top Announcement Bar (like the screenshot) ═══════ */}
+      {showAnnouncementBar && promotionData.promotions.length > 0 && (
+        <div className="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 text-white">
+          <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                ⚡ NEW
+              </span>
+              <span className="text-sm font-medium">
+                🎉 {promotionData.promotions[0].title}
+                {promotionData.promotions[0].highlights && (
+                  <span className="hidden sm:inline"> — {promotionData.promotions[0].highlights}</span>
+                )}
+              </span>
+            </div>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setActiveTab('promotions')}
+                className="bg-white text-purple-700 text-xs font-bold px-4 py-1.5 rounded-full hover:bg-purple-50 transition-colors whitespace-nowrap"
+              >
+                View Offers
+              </button>
+              <button
+                onClick={() => setShowAnnouncementBar(false)}
+                className="text-white/70 hover:text-white transition-colors"
+                aria-label="Dismiss announcement"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       {/* Breadcrumb */}
       <div className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 py-3">
@@ -574,8 +650,6 @@ const TeacherDetailPage: React.FC = () => {
             ) : (
               <div className="w-full h-full bg-gradient-to-r from-primary-600 via-blue-600 to-purple-600" />
             )}
-            {/* Overlay for better text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           </div>
           
           <div className="px-6 pb-6">
@@ -612,20 +686,18 @@ const TeacherDetailPage: React.FC = () => {
               </div>
 
               {/* Basic Info */}
-              <div className="flex-1 pt-2 md:pt-6">
+              <div className="flex-1 pt-24 md:pt-28">
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
                   <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <h1 className="text-3xl font-bold text-gray-900">{teacher.name}</h1>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{teacher.name}</h1>
                       {teacher.verified && <VerifiedIcon />}
                     </div>
-                    <p className="text-gray-600 mb-1">{teacher.qualifications}</p>
-                    {teacher.coaching_name && (
-                      <p className="text-primary-600 font-medium flex items-center gap-2 mb-2">
-                        <span className="text-lg">🏫</span>
-                        {teacher.coaching_name}
-                      </p>
-                    )}
+                    <p className="text-gray-600 text-sm mb-1">{teacher.qualifications}</p>
+                    <p className="text-primary-600 font-medium flex items-center gap-2 mb-2">
+                      <span className="text-lg">🏫</span>
+                      {teacher.coaching_name || `${teacher.name}'s Tuition Center`}
+                    </p>
                     <p className="text-gray-500 flex items-center gap-2 mb-3">
                       <MapPinIcon />
                       {teacher.city}, {teacher.state}
@@ -690,7 +762,7 @@ const TeacherDetailPage: React.FC = () => {
           <div className="lg:col-span-2 space-y-8">
             {/* Tabs */}
             <div className="flex gap-4 border-b border-gray-200 overflow-x-auto bg-white rounded-t-xl px-4">
-              {(['overview', 'qualifications', 'schedule', 'location', 'reviews'] as const).map((tab) => (
+              {(['overview', 'qualifications', 'schedule', 'location', 'reviews', 'promotions'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -700,7 +772,7 @@ const TeacherDetailPage: React.FC = () => {
                       : 'text-gray-500 border-transparent hover:text-gray-700'
                   }`}
                 >
-                  {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                  {tab === 'promotions' ? '🏆 Success Stories' : tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
               ))}
             </div>
@@ -715,6 +787,184 @@ const TeacherDetailPage: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="space-y-6"
                 >
+                  {/* ═══════ Hero Carousel Banner (like the screenshot) ═══════ */}
+                  {allPromoSlides.length > 0 && (
+                    <div className="rounded-2xl overflow-hidden shadow-lg relative">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={carouselIndex}
+                          initial={{ opacity: 0, x: 60 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -60 }}
+                          transition={{ duration: 0.4 }}
+                          className="relative"
+                        >
+                          {(() => {
+                            const slide = allPromoSlides[carouselIndex];
+                            const isSuccessStory = slide?.type === 'success_story';
+                            return (
+                              <div className={`relative min-h-[220px] md:min-h-[260px] flex items-center ${
+                                slide?.bannerImage ? '' : 'bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-500'
+                              }`}>
+                                {/* Background image */}
+                                {slide?.bannerImage && (
+                                  <>
+                                    <img
+                                      src={resolveImageUrl(slide.bannerImage)}
+                                      alt={slide.title}
+                                      className="absolute inset-0 w-full h-full object-cover"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent" />
+                                  </>
+                                )}
+
+                                <div className="relative z-10 flex items-center justify-between w-full px-6 md:px-10 py-8">
+                                  <div className="flex-1 max-w-lg">
+                                    {/* Badges */}
+                                    <div className="flex items-center gap-2 mb-3">
+                                      <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-white/30 flex items-center gap-1">
+                                        ✨ {isSuccessStory ? 'SUCCESS STORY' : 'SPONSORED'}
+                                      </span>
+                                      <span className="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
+                                        ⚡ TRENDING
+                                      </span>
+                                    </div>
+
+                                    {/* Title */}
+                                    <h3 className="text-2xl md:text-3xl font-black text-white mb-2 leading-tight">
+                                      {slide?.title}
+                                    </h3>
+
+                                    {/* Highlights / Description */}
+                                    <p className="text-white/80 text-sm md:text-base mb-3 line-clamp-2">
+                                      {slide?.highlights || slide?.description || ''}
+                                    </p>
+
+                                    {/* Rating */}
+                                    {teacher.rating > 0 && (
+                                      <div className="flex items-center gap-1 mb-4">
+                                        <StarIcon filled />
+                                        <span className="text-yellow-400 font-bold">{teacher.rating.toFixed(1)}</span>
+                                      </div>
+                                    )}
+
+                                    {/* CTA Button */}
+                                    <button
+                                      onClick={() => setActiveTab('promotions')}
+                                      className="bg-white text-gray-900 font-bold px-6 py-3 rounded-full hover:bg-gray-100 transition-all shadow-lg flex items-center gap-2 text-sm"
+                                    >
+                                      {isSuccessStory ? 'View Results' : 'Enroll Now'} →
+                                    </button>
+                                  </div>
+
+                                  {/* Right side image thumbnail */}
+                                  {slide?.bannerImage && (
+                                    <div className="hidden md:block w-52 h-40 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/20 flex-shrink-0">
+                                      <img
+                                        src={resolveImageUrl(slide.bannerImage)}
+                                        alt=""
+                                        className="w-full h-full object-cover"
+                                      />
+                                    </div>
+                                  )}
+                                </div>
+
+                                {/* Close / Dismiss button */}
+                                <button
+                                  onClick={() => setActiveTab('promotions')}
+                                  className="absolute top-4 right-4 bg-black/40 text-white/70 hover:text-white p-2 rounded-full backdrop-blur-sm transition-colors z-20"
+                                  aria-label="View full details"
+                                >
+                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+                                </button>
+                              </div>
+                            );
+                          })()}
+                        </motion.div>
+                      </AnimatePresence>
+
+                      {/* Carousel Navigation Arrows */}
+                      {allPromoSlides.length > 1 && (
+                        <>
+                          <button
+                            onClick={carouselPrev}
+                            className="absolute left-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2.5 rounded-full backdrop-blur-sm transition-all z-20"
+                            aria-label="Previous slide"
+                          >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
+                          </button>
+                          <button
+                            onClick={carouselNext}
+                            className="absolute right-3 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/60 text-white p-2.5 rounded-full backdrop-blur-sm transition-all z-20"
+                            aria-label="Next slide"
+                          >
+                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
+                          </button>
+                        </>
+                      )}
+
+                      {/* Dots */}
+                      {allPromoSlides.length > 1 && (
+                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+                          {allPromoSlides.map((_: any, i: number) => (
+                            <button
+                              key={i}
+                              onClick={() => setCarouselIndex(i)}
+                              className={`transition-all rounded-full ${
+                                i === carouselIndex ? 'w-6 h-2.5 bg-white' : 'w-2.5 h-2.5 bg-white/50 hover:bg-white/70'
+                              }`}
+                              aria-label={`Go to slide ${i + 1}`}
+                            />
+                          ))}
+                        </div>
+                      )}
+
+                      {/* "TR" brand badge */}
+                      <div className="absolute bottom-4 right-4 bg-gray-800/70 text-white text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-sm z-20">
+                        CP
+                      </div>
+                    </div>
+                  )}
+
+                  {/* ═══════ Ad-Style Colored Cards (like the screenshot's bottom row) ═══════ */}
+                  {allPromoSlides.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      {allPromoSlides.slice(0, 4).map((item: any, idx: number) => {
+                        const gradientClass = adCardGradients[idx % adCardGradients.length];
+                        const isStory = item.type === 'success_story';
+                        return (
+                          <button
+                            key={item.id}
+                            onClick={() => { setExpandedPromo(item.id); setActiveTab('promotions'); }}
+                            className={`bg-gradient-to-br ${gradientClass} rounded-2xl p-5 text-left text-white transition-transform hover:scale-[1.03] hover:shadow-xl relative overflow-hidden group`}
+                          >
+                            {/* "Ad" badge */}
+                            <span className="absolute top-3 left-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
+                              {isStory ? '🏆' : 'Ad'}
+                            </span>
+
+                            <div className="mt-5">
+                              <h4 className="font-bold text-base leading-tight line-clamp-2 mb-1">
+                                {item.title}
+                              </h4>
+                              <p className="text-white/70 text-xs line-clamp-1 mb-3">
+                                {item.highlights || item.description || `Year ${item.year}`}
+                              </p>
+                              <span className="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
+                                {isStory ? 'View Results' : 'Explore'} →
+                              </span>
+                            </div>
+
+                            {/* Subtle label at bottom */}
+                            <p className="text-white/40 text-[10px] mt-2">
+                              {teacher.coaching_name || teacher.name}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+
                   {/* About */}
                   <div className="bg-white rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 mb-3 flex items-center gap-2">
@@ -1292,6 +1542,152 @@ const TeacherDetailPage: React.FC = () => {
                       <h4 className="font-medium text-gray-900 mb-2">No reviews yet</h4>
                       <p className="text-gray-500">Be the first to review this teacher!</p>
                     </div>
+                  )}
+                </motion.div>
+              )}
+
+              {activeTab === 'promotions' && (
+                <motion.div
+                  key="promotions"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="space-y-6"
+                >
+                  {promotionLoading ? (
+                    <div className="flex items-center justify-center py-12">
+                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600" />
+                    </div>
+                  ) : (promotionData.promotions.length === 0 && promotionData.successStories.length === 0) ? (
+                    <div className="bg-white rounded-xl p-8 text-center">
+                      <div className="text-4xl mb-3">🏆</div>
+                      <h4 className="font-medium text-gray-900 mb-2">No promotions or success stories yet</h4>
+                      <p className="text-gray-500">This teacher hasn't published any success stories.</p>
+                    </div>
+                  ) : (
+                    <>
+                      {/* Promotional Banners */}
+                      {promotionData.promotions.length > 0 && (
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                            📢 Promotions & Offers
+                          </h3>
+                          <div className="space-y-4">
+                            {promotionData.promotions.map((promo: any) => (
+                              <div key={promo.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                                {promo.bannerImage && (
+                                  <div className="h-48 w-full overflow-hidden">
+                                    <img src={resolveImageUrl(promo.bannerImage)} alt={promo.title} className="w-full h-full object-cover" />
+                                  </div>
+                                )}
+                                <div className="p-5">
+                                  <div className="flex items-center gap-2 mb-2">
+                                    <span className="px-2.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">📢 Promotion</span>
+                                    <span className="text-sm text-gray-400">{promo.year}</span>
+                                  </div>
+                                  <h4 className="font-bold text-gray-900 text-lg">{promo.title}</h4>
+                                  {promo.highlights && <p className="text-gray-600 mt-1">{promo.highlights}</p>}
+                                  {expandedPromo === promo.id ? (
+                                    <div className="mt-3">
+                                      <p className="text-gray-600 whitespace-pre-wrap">{promo.description}</p>
+                                      <button onClick={() => setExpandedPromo(null)} className="text-indigo-600 text-sm font-medium mt-2 hover:underline">
+                                        Show less
+                                      </button>
+                                    </div>
+                                  ) : promo.description && (
+                                    <button onClick={() => setExpandedPromo(promo.id)} className="text-indigo-600 text-sm font-medium mt-2 hover:underline">
+                                      View Details →
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Success Stories */}
+                      {promotionData.successStories.length > 0 && (
+                        <div>
+                          <h3 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                            🏆 Success Stories
+                          </h3>
+
+                          {/* Year Filter */}
+                          {promotionData.years.length > 1 && (
+                            <div className="flex gap-2 mb-4">
+                              {promotionData.years.map((yr: number) => (
+                                <button
+                                  key={yr}
+                                  onClick={() => setSelectedYear(yr)}
+                                  className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                                    selectedYear === yr
+                                      ? 'bg-amber-500 text-white'
+                                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                                  }`}
+                                >
+                                  {yr}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+
+                          <div className="space-y-4">
+                            {promotionData.successStories
+                              .filter((s: any) => !selectedYear || s.year === selectedYear)
+                              .map((story: any) => (
+                                <div key={story.id} className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                                  {story.bannerImage && (
+                                    <div className="h-48 w-full overflow-hidden">
+                                      <img src={resolveImageUrl(story.bannerImage)} alt={story.title} className="w-full h-full object-cover" />
+                                    </div>
+                                  )}
+                                  <div className="p-5">
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <span className="px-2.5 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">🏆 Success Story</span>
+                                      <span className="text-sm text-gray-400">{story.year}</span>
+                                    </div>
+                                    <h4 className="font-bold text-gray-900 text-lg">{story.title}</h4>
+                                    {story.highlights && (
+                                      <p className="text-amber-700 font-medium mt-1 bg-amber-50 inline-block px-3 py-1 rounded-full text-sm">{story.highlights}</p>
+                                    )}
+
+                                    {expandedPromo === story.id ? (
+                                      <div className="mt-4">
+                                        {story.description && <p className="text-gray-600 whitespace-pre-wrap mb-4">{story.description}</p>}
+
+                                        {/* Student Results Grid */}
+                                        {story.studentResults && story.studentResults.length > 0 && (
+                                          <div>
+                                            <h5 className="font-semibold text-gray-700 mb-3">Student Results</h5>
+                                            <div className="grid gap-3 sm:grid-cols-2">
+                                              {story.studentResults.map((sr: any, idx: number) => (
+                                                <div key={idx} className="bg-gradient-to-r from-indigo-50 to-purple-50 border border-indigo-100 rounded-lg p-4">
+                                                  <div className="font-semibold text-gray-900">{sr.name}</div>
+                                                  {sr.exam && <div className="text-sm text-indigo-600 font-medium">{sr.exam}</div>}
+                                                  {sr.marks && <div className="text-sm text-gray-600">Score: <span className="font-bold text-green-700">{sr.marks}</span></div>}
+                                                  {sr.achievement && <div className="text-sm text-amber-700 mt-1">🏅 {sr.achievement}</div>}
+                                                </div>
+                                              ))}
+                                            </div>
+                                          </div>
+                                        )}
+                                        <button onClick={() => setExpandedPromo(null)} className="text-indigo-600 text-sm font-medium mt-3 hover:underline">
+                                          Show less
+                                        </button>
+                                      </div>
+                                    ) : (
+                                      <button onClick={() => setExpandedPromo(story.id)} className="text-indigo-600 text-sm font-medium mt-3 hover:underline flex items-center gap-1">
+                                        View Details →
+                                      </button>
+                                    )}
+                                  </div>
+                                </div>
+                              ))}
+                          </div>
+                        </div>
+                      )}
+                    </>
                   )}
                 </motion.div>
               )}

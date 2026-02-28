@@ -1,12 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { GoogleMap, useJsApiLoader, Marker, InfoWindow } from '@react-google-maps/api';
+// Google Maps embedded via iframe - no JS API needed
+import { useAuthGuard } from '../../components/ProtectedRoute';
 import { useAuth } from '../../context/AuthContext';
 
 // Google Maps API Key - Replace with your actual key
-const GOOGLE_MAPS_API_KEY = process.env.REACT_APP_GOOGLE_MAPS_API_KEY || '';
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
+const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009/api/v1/accommodation';
+// Backend root URL for serving static files like uploaded images
+const BACKEND_URL = API_BASE_URL.replace('/api/v1/accommodation', '') || 'http://localhost:3009';
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
@@ -15,8 +18,8 @@ const resolveImageUrl = (url: string | undefined): string => {
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  // If relative path, prepend backend URL
-  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+  // If relative path, prepend backend URL (not the API URL)
+  return `${BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
 // Types
@@ -459,19 +462,13 @@ const PropertyDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
+  const { requireAuth } = useAuthGuard();
   const [property, setProperty] = useState<PropertyDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [showInquiryModal, setShowInquiryModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'overview' | 'rooms' | 'amenities' | 'location' | 'reviews'>('overview');
-  const [showMapInfoWindow, setShowMapInfoWindow] = useState(false);
   const [shareSuccess, setShareSuccess] = useState(false);
-  
-  // Google Maps loader
-  const { isLoaded: isMapLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: GOOGLE_MAPS_API_KEY
-  });
   
   // Review states
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -524,17 +521,12 @@ const PropertyDetailPage: React.FC = () => {
     }
   };
   
-  // Map callback
-  const onMapLoad = useCallback((map: google.maps.Map) => {
-    // Map loaded
-  }, []);
-
   // Fetch reviews from API
   const fetchReviews = useCallback(async () => {
     if (!id) return;
     setReviewsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/property/${id}`);
+      const response = await fetch(`${API_BASE_URL}/reviews/property/${id}`);
       const data = await response.json();
       if (data.success) {
         // Map API response to Review interface
@@ -584,7 +576,7 @@ const PropertyDetailPage: React.FC = () => {
 
     setReviewSubmitting(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews`, {
+      const response = await fetch(`${API_BASE_URL}/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -628,7 +620,7 @@ const PropertyDetailPage: React.FC = () => {
 
     setDeletingReviewId(reviewId);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/${reviewId}`, {
+      const response = await fetch(`${API_BASE_URL}/reviews/${reviewId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json'
@@ -656,8 +648,8 @@ const PropertyDetailPage: React.FC = () => {
   // Handle write review click - check authentication
   const handleWriteReviewClick = () => {
     if (!isAuthenticated) {
-      // Redirect to login with return URL
-      navigate('/login', { state: { from: `/accommodation/property/${id}` } });
+      const redirectTo = `/accommodation/${id}`;
+      window.location.href = `/login?redirectTo=${encodeURIComponent(redirectTo)}`;
       return;
     }
     setShowReviewForm(!showReviewForm);
@@ -667,7 +659,7 @@ const PropertyDetailPage: React.FC = () => {
     const fetchProperty = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${id}`);
+        const response = await fetch(`${API_BASE_URL}/properties/${id}`);
         const data = await response.json();
         if (data.success) {
           const prop = data.data.property;
@@ -823,7 +815,7 @@ const PropertyDetailPage: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <button
-              onClick={() => setIsWishlisted(!isWishlisted)}
+              onClick={() => requireAuth(() => setIsWishlisted(!isWishlisted))}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
               className={`p-3 rounded-full border ${isWishlisted ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'}`}
             >
@@ -1160,7 +1152,7 @@ const PropertyDetailPage: React.FC = () => {
                             </p>
                           </div>
                           <button
-                            onClick={() => setShowInquiryModal(true)}
+                            onClick={() => requireAuth(() => setShowInquiryModal(true))}
                             className="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
                           >
                             Inquire for Group
@@ -1358,7 +1350,7 @@ const PropertyDetailPage: React.FC = () => {
                             </p>
                           </div>
                           <button
-                            onClick={() => setShowInquiryModal(true)}
+                            onClick={() => requireAuth(() => setShowInquiryModal(true))}
                             className="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
                           >
                             Inquire for Group
@@ -1372,7 +1364,7 @@ const PropertyDetailPage: React.FC = () => {
                       <h4 className="text-lg font-semibold text-gray-700 mb-2">Room Details Coming Soon</h4>
                       <p className="text-gray-500 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
                       <button
-                        onClick={() => setShowInquiryModal(true)}
+                        onClick={() => requireAuth(() => setShowInquiryModal(true))}
                         className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"
                       >
                         Contact Owner
@@ -1414,83 +1406,24 @@ const PropertyDetailPage: React.FC = () => {
                     
                     {/* Google Map */}
                     <div className="rounded-xl overflow-hidden mb-4 border border-gray-200">
-                      {isMapLoaded && (property.latitude && property.longitude) ? (
-                        <GoogleMap
-                          mapContainerStyle={{ width: '100%', height: '350px' }}
-                          center={{ lat: property.latitude, lng: property.longitude }}
-                          zoom={15}
-                          onLoad={onMapLoad}
-                          options={{
-                            streetViewControl: true,
-                            mapTypeControl: true,
-                            fullscreenControl: true,
-                            zoomControl: true,
-                          }}
-                        >
-                          <Marker
-                            position={{ lat: property.latitude, lng: property.longitude }}
-                            onClick={() => setShowMapInfoWindow(true)}
-                            icon={{
-                              url: 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`
-                                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="50" viewBox="0 0 40 50">
-                                  <path fill="#4F46E5" d="M20 0C8.954 0 0 8.954 0 20c0 14.142 18.054 28.638 18.805 29.23a2 2 0 002.39 0C21.946 48.638 40 34.142 40 20 40 8.954 31.046 0 20 0z"/>
-                                  <circle fill="white" cx="20" cy="18" r="8"/>
-                                  <text x="20" y="22" font-size="12" font-family="Arial" font-weight="bold" text-anchor="middle" fill="#4F46E5">🏠</text>
-                                </svg>
-                              `),
-                              scaledSize: new google.maps.Size(40, 50),
-                              anchor: new google.maps.Point(20, 50),
-                            }}
-                          />
-                          {showMapInfoWindow && (
-                            <InfoWindow
-                              position={{ lat: property.latitude, lng: property.longitude }}
-                              onCloseClick={() => setShowMapInfoWindow(false)}
-                            >
-                              <div className="p-2 max-w-xs">
-                                <h4 className="font-semibold text-gray-900 mb-1">{property.property_name}</h4>
-                                <p className="text-sm text-gray-600 mb-2">
-                                  {property.locality}, {property.city}
-                                </p>
-                                <p className="text-indigo-600 font-semibold">₹{property.min_rent.toLocaleString()}/month</p>
-                                <a
-                                  href={`https://www.google.com/maps/dir/?api=1&destination=${property.latitude},${property.longitude}`}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 mt-2 text-sm text-blue-600 hover:text-blue-800"
-                                >
-                                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                  </svg>
-                                  Get Directions
-                                </a>
-                              </div>
-                            </InfoWindow>
-                          )}
-                        </GoogleMap>
-                      ) : (
-                        <div className="h-[350px] bg-gray-100 flex flex-col items-center justify-center">
-                          {!GOOGLE_MAPS_API_KEY ? (
-                            <>
-                              <svg className="w-12 h-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                              </svg>
-                              <p className="text-gray-500 mb-2">Map requires API key</p>
-                              <p className="text-gray-400 text-sm">Configure REACT_APP_GOOGLE_MAPS_API_KEY</p>
-                            </>
-                          ) : (
-                            <>
-                              <svg className="w-12 h-12 text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                              </svg>
-                              <p className="text-gray-500 mb-2">Exact location not available</p>
-                              <p className="text-gray-400 text-sm">Coordinates will be added soon</p>
-                            </>
-                          )}
-                        </div>
-                      )}
+                      <div className="h-[400px] bg-gray-100 relative overflow-hidden">
+                        <iframe
+                          title="Property Location Map"
+                          width="100%"
+                          height="100%"
+                          style={{ border: 0 }}
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          src={
+                            property.latitude && property.longitude
+                              ? `https://maps.google.com/maps?q=${property.latitude},${property.longitude}&z=15&ie=UTF8&iwloc=&output=embed`
+                              : `https://maps.google.com/maps?q=${encodeURIComponent(
+                                  `${property.property_name} ${property.address_line1} ${property.locality} ${property.city} ${property.state} ${property.pincode}`
+                                )}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+                          }
+                          allowFullScreen
+                        />
+                      </div>
                     </div>
                     
                     {/* Address Details */}
@@ -1514,7 +1447,7 @@ const PropertyDetailPage: React.FC = () => {
                             {property.locality}, {property.city}, {property.state} - {property.pincode}
                           </p>
                         </div>
-                        {property.latitude && property.longitude && (
+                        {property.latitude && property.longitude ? (
                           <a
                             href={`https://www.google.com/maps/dir/?api=1&destination=${property.latitude},${property.longitude}`}
                             target="_blank"
@@ -1525,6 +1458,21 @@ const PropertyDetailPage: React.FC = () => {
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
                             </svg>
                             Get Directions
+                          </a>
+                        ) : (
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                              `${property.address_line1} ${property.locality} ${property.city} ${property.state} ${property.pincode}`
+                            )}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            View on Map
                           </a>
                         )}
                       </div>
@@ -1556,7 +1504,9 @@ const PropertyDetailPage: React.FC = () => {
                         {property.nearby_colleges.map((college, idx) => (
                           <div key={idx} className="flex items-center justify-between p-3 bg-white rounded-lg border border-gray-200">
                             <span className="text-gray-700">🎓 {college.name}</span>
-                            <span className="text-indigo-600 font-medium">{college.distance_km} km</span>
+                            <span className="text-indigo-600 font-medium">
+                              {college.distance_km || college.distance || '?'} {college.unit || 'km'}
+                            </span>
                           </div>
                         ))}
                       </div>
@@ -1867,10 +1817,10 @@ const PropertyDetailPage: React.FC = () => {
                 </div>
 
                 <button
-                  onClick={() => setShowInquiryModal(true)}
+                  onClick={() => requireAuth(() => setShowInquiryModal(true))}
                   className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors mb-3"
                 >
-                  Send Inquiry
+                  {isAuthenticated ? 'Send Inquiry' : 'Login to Send Inquiry'}
                 </button>
 
                 <div className="flex gap-3">
