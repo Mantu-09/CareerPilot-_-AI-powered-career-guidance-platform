@@ -266,7 +266,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
   }
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-lg shadow-lg overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-lg shadow-lg dark:shadow-gray-900/30 overflow-hidden">
       {/* Header */}
       <div className="p-4 border-b dark:border-gray-700">
         <div className="flex items-center justify-between mb-3">
@@ -288,7 +288,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
           <div className="relative">
             <div className="flex gap-2">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -320,7 +320,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
 
             {/* Search results dropdown */}
             {showResults && searchResults.length > 0 && (
-              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border dark:border-gray-700 z-50 max-h-60 overflow-y-auto">
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 z-50 max-h-60 overflow-y-auto">
                 {searchResults.map((result) => (
                   <button
                     key={result.id}
@@ -353,7 +353,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
         
         {/* Crosshair for center */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10">
-          <div className="w-8 h-8 text-gray-400 opacity-30">
+          <div className="w-8 h-8 text-gray-400 dark:text-gray-500 opacity-30">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="12" y1="2" x2="12" y2="22" />
               <line x1="2" y1="12" x2="22" y2="12" />

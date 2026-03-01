@@ -189,7 +189,7 @@ const CounselorApproval: React.FC = () => {
       case 'under_review': return 'bg-blue-100 text-blue-700 border-blue-200';
       case 'approved': return 'bg-green-100 text-green-700 border-green-200';
       case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
-      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
 
@@ -205,7 +205,7 @@ const CounselorApproval: React.FC = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
           <Brain className="w-7 h-7 text-teal-600" />
           Counselor Approval
         </h1>
@@ -217,11 +217,11 @@ const CounselorApproval: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Pending Review</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Pending Review</p>
               <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
             </div>
             <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
@@ -234,11 +234,11 @@ const CounselorApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Under Review</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Under Review</p>
               <p className="text-2xl font-bold text-blue-600">{stats.underReview}</p>
             </div>
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
@@ -251,11 +251,11 @@ const CounselorApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Approved</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Approved</p>
               <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
@@ -268,11 +268,11 @@ const CounselorApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Rejected</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Rejected</p>
               <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
             </div>
             <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
@@ -283,16 +283,16 @@ const CounselorApproval: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
             <input
               type="text"
               placeholder="Search by name, email, or specialization..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
             />
           </div>
           <div className="flex gap-2 flex-wrap">
@@ -303,7 +303,7 @@ const CounselorApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-teal-600 text-white'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -314,7 +314,7 @@ const CounselorApproval: React.FC = () => {
       </div>
 
       {/* Applications List */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-teal-600"></div>
@@ -322,12 +322,12 @@ const CounselorApproval: React.FC = () => {
         ) : filteredApplications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="w-12 h-12 text-gray-300 mb-4" />
-            <p className="text-gray-500">No counselor applications found</p>
+            <p className="text-gray-500 dark:text-gray-400">No counselor applications found</p>
           </div>
         ) : (
-          <div className="divide-y divide-gray-200">
+          <div className="divide-y divide-gray-200 dark:divide-gray-700">
             {filteredApplications.map(application => (
-              <div key={application.id} className="hover:bg-gray-50 transition-colors">
+              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                 {/* Main Row */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -337,7 +337,7 @@ const CounselorApproval: React.FC = () => {
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900">{application.name}</h3>
+                      <h3 className="font-semibold text-gray-900 dark:text-white">{application.name}</h3>
                       <div className="flex items-center gap-3 text-sm text-gray-500">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3 h-3" />
@@ -352,7 +352,7 @@ const CounselorApproval: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden md:block">
-                      <p className="text-sm font-medium text-gray-900">₹{application.hourlyRate}/hr</p>
+                      <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.hourlyRate}/hr</p>
                       <p className="text-xs text-gray-500">{application.applicationDate}</p>
                     </div>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
@@ -386,7 +386,7 @@ const CounselorApproval: React.FC = () => {
                     )}
                     <button
                       onClick={() => setExpandedRow(expandedRow === application.id ? null : application.id)}
-                      className="p-2 text-gray-400 hover:text-gray-600 rounded-lg"
+                      className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 rounded-lg"
                       title="View Details"
                     >
                       {expandedRow === application.id ? (
@@ -405,18 +405,18 @@ const CounselorApproval: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden bg-gray-50 border-t border-gray-200"
+                      className="overflow-hidden bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
                     >
                       <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {/* Contact Info */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Contact Information</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h4>
                           <div className="space-y-2">
                             <p className="flex items-center gap-2 text-sm text-gray-600">
                               <Phone className="w-4 h-4" />
                               {application.phone}
                             </p>
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                               <MapPin className="w-4 h-4" />
                               {application.city}, {application.state}
                             </p>
@@ -425,18 +425,18 @@ const CounselorApproval: React.FC = () => {
 
                         {/* Education & Experience */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Qualifications</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Qualifications</h4>
                           <div className="space-y-2">
                             <p className="flex items-center gap-2 text-sm text-gray-600">
                               <GraduationCap className="w-4 h-4" />
                               {application.education}
                             </p>
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                               <Award className="w-4 h-4" />
                               {application.institution}
                             </p>
                             {application.licenseNumber && (
-                              <p className="flex items-center gap-2 text-sm text-gray-600">
+                              <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                                 <FileText className="w-4 h-4" />
                                 License: {application.licenseNumber}
                               </p>
@@ -446,7 +446,7 @@ const CounselorApproval: React.FC = () => {
 
                         {/* Specializations */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Specializations</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Specializations</h4>
                           <div className="flex flex-wrap gap-2">
                             {application.specializations.map((spec, i) => (
                               <span key={i} className="px-2 py-1 text-xs bg-teal-100 text-teal-700 rounded-full">
@@ -458,7 +458,7 @@ const CounselorApproval: React.FC = () => {
 
                         {/* Counseling Types */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Counseling Types</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Counseling Types</h4>
                           <div className="flex flex-wrap gap-2">
                             {application.counselingTypes.map((type, i) => (
                               <span key={i} className="px-2 py-1 text-xs bg-cyan-100 text-cyan-700 rounded-full">
@@ -470,13 +470,13 @@ const CounselorApproval: React.FC = () => {
 
                         {/* Bio */}
                         <div className="md:col-span-2">
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Bio</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Bio</h4>
                           <p className="text-sm text-gray-600">{application.bio}</p>
                         </div>
 
                         {/* Session Modes */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Session Modes</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Session Modes</h4>
                           <div className="flex flex-wrap gap-2">
                             {application.sessionModes.map((mode, i) => (
                               <span key={i} className="px-2 py-1 text-xs bg-purple-100 text-purple-700 rounded-full flex items-center gap-1">
@@ -489,13 +489,13 @@ const CounselorApproval: React.FC = () => {
 
                         {/* Languages */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Languages</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Languages</h4>
                           <p className="text-sm text-gray-600">{application.languages.join(', ')}</p>
                         </div>
 
                         {/* Certifications */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Certifications</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Certifications</h4>
                           {application.certifications.length > 0 ? (
                             <div className="flex flex-wrap gap-2">
                               {application.certifications.map((cert, i) => (
@@ -505,20 +505,20 @@ const CounselorApproval: React.FC = () => {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-sm text-gray-400">No certifications provided</p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500">No certifications provided</p>
                           )}
                         </div>
 
                         {/* Documents */}
                         <div className="md:col-span-3">
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Documents</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Documents</h4>
                           <div className="flex flex-wrap gap-3">
                             {application.documents.resume && (
                               <a
                                 href={application.documents.resume}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-teal-300 hover:text-teal-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-teal-300 hover:text-teal-600"
                               >
                                 <FileText className="w-4 h-4" />
                                 Resume
@@ -530,7 +530,7 @@ const CounselorApproval: React.FC = () => {
                                 href={application.documents.idProof}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-teal-300 hover:text-teal-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-teal-300 hover:text-teal-600"
                               >
                                 <FileText className="w-4 h-4" />
                                 ID Proof
@@ -542,7 +542,7 @@ const CounselorApproval: React.FC = () => {
                                 href={application.documents.licenseCopy}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-teal-300 hover:text-teal-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-teal-300 hover:text-teal-600"
                               >
                                 <Award className="w-4 h-4" />
                                 License Copy
@@ -555,7 +555,7 @@ const CounselorApproval: React.FC = () => {
                                 href={cert}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-teal-300 hover:text-teal-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-teal-300 hover:text-teal-600"
                               >
                                 <Award className="w-4 h-4" />
                                 Certificate {i + 1}
@@ -563,18 +563,18 @@ const CounselorApproval: React.FC = () => {
                               </a>
                             ))}
                             {!application.documents.resume && !application.documents.idProof && !application.documents.licenseCopy && (!application.documents.certificates || application.documents.certificates.length === 0) && (
-                              <p className="text-sm text-gray-400 italic">No documents uploaded</p>
+                              <p className="text-sm text-gray-400 dark:text-gray-500 italic">No documents uploaded</p>
                             )}
                           </div>
                         </div>
 
                         {/* Review Notes */}
                         {application.reviewNotes && (
-                          <div className="md:col-span-3 bg-white rounded-lg p-4 border border-gray-200">
-                            <h4 className="text-sm font-semibold text-gray-900 mb-2">Review Notes</h4>
+                          <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
                             <p className="text-sm text-gray-600">{application.reviewNotes}</p>
                             {application.reviewedBy && (
-                              <p className="text-xs text-gray-400 mt-2">
+                              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
                               </p>
                             )}
@@ -604,7 +604,7 @@ const CounselorApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-md w-full"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full"
               onClick={e => e.stopPropagation()}
             >
               <div className={`p-6 border-b ${
@@ -621,7 +621,7 @@ const CounselorApproval: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                       {reviewAction === 'approve' ? 'Approve Application' : 'Reject Application'}
                     </h2>
                     <p className="text-sm text-gray-600">{selectedApplication.name}</p>
@@ -629,7 +629,7 @@ const CounselorApproval: React.FC = () => {
                 </div>
               </div>
               <div className="p-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Review Notes {reviewAction === 'reject' && <span className="text-red-500">*</span>}
                 </label>
                 <textarea
@@ -639,16 +639,16 @@ const CounselorApproval: React.FC = () => {
                     ? 'Add any notes (optional)...'
                     : 'Please provide a reason for rejection...'}
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent resize-none"
                 />
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
                 >
                   Cancel
                 </button>

@@ -392,7 +392,7 @@ const TeacherSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
@@ -409,7 +409,7 @@ const TeacherSearchPage: React.FC = () => {
                 onClick={() => setActiveTab('teachers')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'teachers'
-                    ? 'bg-white text-primary-600 shadow-lg'
+                    ? 'bg-white dark:bg-gray-800 text-primary-600 shadow-lg dark:shadow-gray-900/30'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -420,7 +420,7 @@ const TeacherSearchPage: React.FC = () => {
                 onClick={() => setActiveTab('coaching')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'coaching'
-                    ? 'bg-white text-primary-600 shadow-lg'
+                    ? 'bg-white dark:bg-gray-800 text-primary-600 shadow-lg dark:shadow-gray-900/30'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -446,23 +446,23 @@ const TeacherSearchPage: React.FC = () => {
             {/* Search Bar - Teachers */}
             {activeTab === 'teachers' && (
               <div className="max-w-3xl mx-auto">
-                <div className="bg-white rounded-2xl p-2 shadow-xl flex flex-col md:flex-row gap-2">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl dark:shadow-gray-900/40 flex flex-col md:flex-row gap-2">
                   <div className="flex-1 flex items-center gap-3 px-4">
-                    <Search className="w-5 h-5 text-gray-400" />
+                    <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                     <input
                       type="text"
                       placeholder="Search by name or subject..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="w-full py-3 outline-none text-gray-700"
+                      className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
                     />
                   </div>
-                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200">
-                    <MapPin className="w-5 h-5 text-gray-400" />
+                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200 dark:border-gray-700">
+                    <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                     <select
                       value={selectedCity}
                       onChange={(e) => setSelectedCity(e.target.value)}
-                      className="py-3 outline-none text-gray-700 bg-transparent cursor-pointer"
+                      className="py-3 outline-none text-gray-700 dark:text-gray-300 bg-transparent cursor-pointer"
                       aria-label="Select City"
                     >
                       <option value="">All Cities</option>
@@ -484,23 +484,23 @@ const TeacherSearchPage: React.FC = () => {
             {/* Search Bar - Coaching */}
             {activeTab === 'coaching' && (
               <div className="max-w-4xl mx-auto">
-                <div className="bg-white rounded-2xl p-2 shadow-xl flex flex-col md:flex-row gap-2">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl dark:shadow-gray-900/40 flex flex-col md:flex-row gap-2">
                   <div className="flex-1 flex items-center gap-3 px-4">
-                    <Search className="w-5 h-5 text-gray-400" />
+                    <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                     <input
                       type="text"
                       placeholder="Search coaching by name or city (e.g., Drishti IAS, Allen Kota...)"
                       value={coachingSearchQuery}
                       onChange={(e) => setCoachingSearchQuery(e.target.value)}
-                      className="w-full py-3 outline-none text-gray-700"
+                      className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
                     />
                   </div>
-                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200">
-                    <MapPin className="w-5 h-5 text-gray-400" />
+                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200 dark:border-gray-700">
+                    <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                     <select
                       value={selectedCoachingCity}
                       onChange={(e) => setSelectedCoachingCity(e.target.value)}
-                      className="py-3 outline-none text-gray-700 bg-transparent cursor-pointer"
+                      className="py-3 outline-none text-gray-700 dark:text-gray-300 bg-transparent cursor-pointer"
                       aria-label="Select Coaching City"
                     >
                       <option value="">All Cities</option>
@@ -509,12 +509,12 @@ const TeacherSearchPage: React.FC = () => {
                       ))}
                     </select>
                   </div>
-                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200">
-                    <BookOpen className="w-5 h-5 text-gray-400" />
+                  <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200 dark:border-gray-700">
+                    <BookOpen className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                     <select
                       value={selectedSpecialization}
                       onChange={(e) => setSelectedSpecialization(e.target.value)}
-                      className="py-3 outline-none text-gray-700 bg-transparent cursor-pointer"
+                      className="py-3 outline-none text-gray-700 dark:text-gray-300 bg-transparent cursor-pointer"
                       aria-label="Select Specialization"
                     >
                       <option value="">All Exams</option>
@@ -534,7 +534,7 @@ const TeacherSearchPage: React.FC = () => {
       </section>
 
       {/* Quick Stats */}
-      <section className="bg-white border-b py-6">
+      <section className="bg-white dark:bg-gray-800 border-b py-6">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {(activeTab === 'teachers' ? [
@@ -553,7 +553,7 @@ const TeacherSearchPage: React.FC = () => {
                   <stat.icon className="w-5 h-5 text-primary-600" />
                 </div>
                 <div className="text-left">
-                  <div className="text-xl font-bold text-gray-800">{stat.value}</div>
+                  <div className="text-xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
                   <div className="text-xs text-gray-500">{stat.label}</div>
                 </div>
               </div>
@@ -574,9 +574,9 @@ const TeacherSearchPage: React.FC = () => {
                 transition={{ duration: 0.5 }}
                 className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
               >
-              <div className="bg-white rounded-2xl shadow-soft p-6 sticky top-24">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                     <Filter className="w-5 h-5" />
                     Filters
                   </h3>
@@ -590,7 +590,7 @@ const TeacherSearchPage: React.FC = () => {
 
                 {/* Subject Filter */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 mb-3">Subject</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Subject</label>
                   <select
                     value={selectedSubject}
                     onChange={(e) => setSelectedSubject(e.target.value)}
@@ -606,7 +606,7 @@ const TeacherSearchPage: React.FC = () => {
 
                 {/* Teaching Mode Filter */}
                 <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 mb-3">Teaching Mode</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Teaching Mode</label>
                   <div className="space-y-2">
                     {modes.map(mode => (
                       <label key={mode.value} className="flex items-center gap-3 cursor-pointer">
@@ -618,15 +618,15 @@ const TeacherSearchPage: React.FC = () => {
                           onChange={(e) => setSelectedMode(e.target.value)}
                           className="w-4 h-4 text-primary-600"
                         />
-                        <span className="text-gray-700">{mode.label}</span>
+                        <span className="text-gray-700 dark:text-gray-300">{mode.label}</span>
                       </label>
                     ))}
                   </div>
                 </div>
 
                 {/* Quick Stats */}
-                <div className="pt-6 border-t border-gray-100">
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
+                <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
+                  <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
                     <Users className="w-5 h-5 text-primary-500" />
                     <span>{filteredTeachers.length} teachers found</span>
                   </div>
@@ -643,9 +643,9 @@ const TeacherSearchPage: React.FC = () => {
                 transition={{ duration: 0.5 }}
                 className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
               >
-                <div className="bg-white rounded-2xl shadow-soft p-6 sticky top-24">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                       <Filter className="w-5 h-5" />
                       Filters
                     </h3>
@@ -659,7 +659,7 @@ const TeacherSearchPage: React.FC = () => {
 
                   {/* Institute Type */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Institute Type</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Institute Type</label>
                     <select
                       value={selectedCoachingType}
                       onChange={(e) => setSelectedCoachingType(e.target.value)}
@@ -674,7 +674,7 @@ const TeacherSearchPage: React.FC = () => {
 
                   {/* Specialization */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Exam/Course</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Exam/Course</label>
                     <select
                       value={selectedSpecialization}
                       onChange={(e) => setSelectedSpecialization(e.target.value)}
@@ -690,7 +690,7 @@ const TeacherSearchPage: React.FC = () => {
 
                   {/* Popular Cities */}
                   <div className="mb-6">
-                    <label className="block text-sm font-medium text-gray-700 mb-3">Popular Cities</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Popular Cities</label>
                     <div className="flex flex-wrap gap-2">
                       {['Kota', 'Delhi', 'Patna', 'Gurgaon', 'Hyderabad'].map(city => (
                         <button
@@ -699,7 +699,7 @@ const TeacherSearchPage: React.FC = () => {
                           className={`px-3 py-1 rounded-full text-sm transition-all ${
                             selectedCoachingCity === city
                               ? 'bg-primary-600 text-white'
-                              : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
                           }`}
                         >
                           {city}
@@ -709,8 +709,8 @@ const TeacherSearchPage: React.FC = () => {
                   </div>
 
                   {/* Quick Stats */}
-                  <div className="pt-6 border-t border-gray-100">
-                    <div className="flex items-center gap-3 text-sm text-gray-600">
+                  <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
+                    <div className="flex items-center gap-3 text-sm text-gray-600 dark:text-gray-300">
                       <Building2 className="w-5 h-5 text-primary-500" />
                       <span>{filteredInstitutes.length} institutes found</span>
                     </div>
@@ -742,7 +742,7 @@ const TeacherSearchPage: React.FC = () => {
                       type="no-results"
                       title="No Teachers Found"
                       description="We couldn't find teachers matching your criteria. Try adjusting your filters or search differently."
-                      icon={<GraduationCap className="w-10 h-10 text-gray-400" />}
+                      icon={<GraduationCap className="w-10 h-10 text-gray-400 dark:text-gray-500" />}
                       onClearFilters={clearFilters}
                     />
                   ) : teachers.length === 0 ? (
@@ -758,7 +758,7 @@ const TeacherSearchPage: React.FC = () => {
                       type="no-results"
                       title="No Verified Teachers Yet"
                       description="All teachers shown are verified. New applications are being processed."
-                      icon={<GraduationCap className="w-10 h-10 text-gray-400" />}
+                      icon={<GraduationCap className="w-10 h-10 text-gray-400 dark:text-gray-500" />}
                     />
                   )
                 ) : (
@@ -799,7 +799,7 @@ const TeacherSearchPage: React.FC = () => {
 
                         <div className="px-4 pb-4">
                         <div className="flex gap-4 -mt-8">
-                          <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-2 border-white shadow-lg relative z-10">
+                          <div className="w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-2 border-white shadow-lg dark:shadow-gray-900/30 relative z-10">
                             {teacher.profile_image ? (
                               <img
                                 src={resolveImageUrl(teacher.profile_image)!}
@@ -820,13 +820,13 @@ const TeacherSearchPage: React.FC = () => {
                           <div className="flex-1 pt-8">
                             <div className="flex items-start justify-between">
                               <div>
-                                <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                                <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                                   {teacher.name}
                                   {teacher.verified && (
                                     <CheckCircle className="w-4 h-4 text-blue-500" />
                                   )}
                                 </h3>
-                                <p className="text-sm text-gray-500">{teacher.qualifications}</p>
+                                <p className="text-sm text-gray-500 dark:text-gray-400">{teacher.qualifications}</p>
                                 <p className="text-sm text-primary-600 font-medium flex items-center gap-1 mt-0.5">
                                   <Building2 className="w-3.5 h-3.5" />
                                   {teacher.coaching_name || `${teacher.name}'s Tuition Center`}
@@ -834,7 +834,7 @@ const TeacherSearchPage: React.FC = () => {
                               </div>
                             </div>
                             
-                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-600">
+                            <div className="flex items-center gap-4 mt-2 text-sm text-gray-600 dark:text-gray-300">
                               <span className="flex items-center gap-1">
                                 <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                                 {teacher.rating} ({teacher.total_reviews})
@@ -874,8 +874,8 @@ const TeacherSearchPage: React.FC = () => {
                           </div>
                         )}
 
-                        <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
-                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                        <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
                             <span className="flex items-center gap-1">
                               <Clock className="w-4 h-4" />
                               {teacher.experience_years} yrs exp
@@ -949,7 +949,7 @@ const TeacherSearchPage: React.FC = () => {
                       type="no-results"
                       title="No Coaching Institutes Found"
                       description="We couldn't find institutes matching your criteria. Try adjusting your filters."
-                      icon={<Building2 className="w-10 h-10 text-gray-400" />}
+                      icon={<Building2 className="w-10 h-10 text-gray-400 dark:text-gray-500" />}
                       onClearFilters={clearCoachingFilters}
                     />
                   ) : (
@@ -969,7 +969,7 @@ const TeacherSearchPage: React.FC = () => {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: index * 0.05 }}
-                        className="bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all cursor-pointer"
+                        className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all cursor-pointer"
                         onClick={() => setSelectedInstitute(institute)}
                       >
                         <div className="flex flex-col md:flex-row">
@@ -1000,10 +1000,10 @@ const TeacherSearchPage: React.FC = () => {
                                 e.stopPropagation();
                                 toggleSaveInstitute(institute.id);
                               }}
-                              className="absolute top-3 right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
+                              className="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
                               title={savedInstitutes.includes(institute.id) ? 'Remove from saved' : 'Save institute'}
                             >
-                              <Bookmark className={`w-5 h-5 ${savedInstitutes.includes(institute.id) ? 'fill-primary-500 text-primary-500' : 'text-gray-400'}`} />
+                              <Bookmark className={`w-5 h-5 ${savedInstitutes.includes(institute.id) ? 'fill-primary-500 text-primary-500' : 'text-gray-400 dark:text-gray-500'}`} />
                             </button>
                           </div>
 
@@ -1028,7 +1028,7 @@ const TeacherSearchPage: React.FC = () => {
                                     </span>
                                   )}
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-800">{institute.name}</h3>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{institute.name}</h3>
                                 <p className="text-gray-500 flex items-center gap-1 mt-1">
                                   <MapPin className="w-4 h-4" />
                                   {institute.city}, {institute.state}
@@ -1037,13 +1037,13 @@ const TeacherSearchPage: React.FC = () => {
                               <div className="text-right">
                                 <div className="flex items-center gap-1 text-yellow-500">
                                   <Star className="w-5 h-5 fill-yellow-500" />
-                                  <span className="font-bold text-gray-800">{institute.overall_rating || 0}</span>
+                                  <span className="font-bold text-gray-800 dark:text-gray-100">{institute.overall_rating || 0}</span>
                                 </div>
                                 <p className="text-xs text-gray-500">{(institute.total_reviews || 0).toLocaleString()} reviews</p>
                               </div>
                             </div>
 
-                            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{institute.short_description || institute.description}</p>
+                            <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">{institute.short_description || institute.description}</p>
 
                             {/* Exams Covered */}
                             {institute.exams_covered && institute.exams_covered.length > 0 && (
@@ -1054,7 +1054,7 @@ const TeacherSearchPage: React.FC = () => {
                                   </span>
                                 ))}
                                 {institute.exams_covered.length > 5 && (
-                                  <span className="px-2 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">
+                                  <span className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs rounded-full">
                                     +{institute.exams_covered.length - 5} more
                                   </span>
                                 )}
@@ -1064,25 +1064,25 @@ const TeacherSearchPage: React.FC = () => {
                             {/* Quick Info */}
                             <div className="flex flex-wrap gap-4 text-sm mb-4">
                               {institute.established_year && (
-                                <div className="flex items-center gap-1 text-gray-600">
+                                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                                   <Calendar className="w-4 h-4" />
                                   Est. {institute.established_year}
                                 </div>
                               )}
                               {institute.total_faculty && (
-                                <div className="flex items-center gap-1 text-gray-600">
+                                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                                   <Users className="w-4 h-4" />
                                   {institute.total_faculty} Faculty
                                 </div>
                               )}
                               {institute.total_centers && (
-                                <div className="flex items-center gap-1 text-gray-600">
+                                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                                   <Building2 className="w-4 h-4" />
                                   {institute.total_centers} Centers
                                 </div>
                               )}
                               {institute.total_selections && (
-                                <div className="flex items-center gap-1 text-gray-600">
+                                <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                                   <Award className="w-4 h-4" />
                                   {institute.total_selections?.toLocaleString()}+ Selections
                                 </div>
@@ -1092,13 +1092,13 @@ const TeacherSearchPage: React.FC = () => {
                             {/* Footer */}
                             <div className="flex items-center justify-between pt-4 border-t">
                               <div>
-                                <p className="text-xs text-gray-500">Fee Range</p>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">Fee Range</p>
                                 <p className="font-bold text-primary-600">
                                   {institute.fee_range || formatFee(institute.min_fees || 0, institute.max_fees || 0)}
                                 </p>
                               </div>
                               <div className="flex items-center gap-2">
-                                <span className="text-xs text-gray-500 capitalize">{institute.course_mode || 'Offline'}</span>
+                                <span className="text-xs text-gray-500 dark:text-gray-400 capitalize">{institute.course_mode || 'Offline'}</span>
                                 <button 
                                   onClick={() => setSelectedInstitute(institute)}
                                   className="btn-primary text-sm py-2 px-4"
@@ -1125,7 +1125,7 @@ const TeacherSearchPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
           >
             {/* Cover Photo Banner in Modal */}
             <div className="relative h-36 w-full">
@@ -1154,7 +1154,7 @@ const TeacherSearchPage: React.FC = () => {
 
             <div className="px-6 pb-6">
               <div className="flex items-start gap-4 -mt-12 mb-6">
-                <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-3 border-white shadow-lg relative z-10">
+                <div className="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600 border-3 border-white shadow-lg dark:shadow-gray-900/30 relative z-10">
                     {selectedTeacher.profile_image ? (
                       <img
                         src={resolveImageUrl(selectedTeacher.profile_image)!}
@@ -1173,48 +1173,48 @@ const TeacherSearchPage: React.FC = () => {
                     )}
                   </div>
                   <div className="pt-12">
-                    <h2 className="text-2xl font-bold text-gray-800 flex items-center gap-2">
+                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                       {selectedTeacher.name}
                       {selectedTeacher.verified && (
                         <CheckCircle className="w-5 h-5 text-blue-500" />
                       )}
                     </h2>
-                    <p className="text-gray-600">{selectedTeacher.qualifications}</p>
+                    <p className="text-gray-600 dark:text-gray-300">{selectedTeacher.qualifications}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                       <span className="font-semibold">{selectedTeacher.rating}</span>
-                      <span className="text-gray-500">({selectedTeacher.total_reviews} reviews)</span>
+                      <span className="text-gray-500 dark:text-gray-400">({selectedTeacher.total_reviews} reviews)</span>
                     </div>
                   </div>
               </div>
 
               <div className="space-y-6">
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-2">About</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">About</h3>
                   <p className="text-gray-600">{selectedTeacher.bio}</p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-gray-50 rounded-xl p-4">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                     <div className="text-sm text-gray-500 mb-1">Experience</div>
-                    <div className="font-semibold text-gray-800">{selectedTeacher.experience_years} Years</div>
+                    <div className="font-semibold text-gray-800 dark:text-gray-100">{selectedTeacher.experience_years} Years</div>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                     <div className="text-sm text-gray-500 mb-1">Location</div>
-                    <div className="font-semibold text-gray-800">{selectedTeacher.city}, {selectedTeacher.state}</div>
+                    <div className="font-semibold text-gray-800 dark:text-gray-100">{selectedTeacher.city}, {selectedTeacher.state}</div>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                     <div className="text-sm text-gray-500 mb-1">Teaching Mode</div>
-                    <div className="font-semibold text-gray-800 capitalize">{selectedTeacher.teaching_mode}</div>
+                    <div className="font-semibold text-gray-800 dark:text-gray-100 capitalize">{selectedTeacher.teaching_mode}</div>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                     <div className="text-sm text-gray-500 mb-1">Fee Range</div>
-                    <div className="font-semibold text-gray-800">₹{selectedTeacher.fee_range_min} - ₹{selectedTeacher.fee_range_max}/hr</div>
+                    <div className="font-semibold text-gray-800 dark:text-gray-100">₹{selectedTeacher.fee_range_min} - ₹{selectedTeacher.fee_range_max}/hr</div>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Subjects</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Subjects</h3>
                   <div className="flex flex-wrap gap-2">
                     {parseJSON(selectedTeacher.subjects).map((subject: string) => (
                       <span key={subject} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full">
@@ -1227,7 +1227,7 @@ const TeacherSearchPage: React.FC = () => {
                 {/* Rating & Feedback Section */}
                 <div className="border-t pt-4">
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                       <ThumbsUp className="w-5 h-5 text-primary-600" />
                       Rate & Review
                     </h3>
@@ -1249,7 +1249,7 @@ const TeacherSearchPage: React.FC = () => {
                     >
                       {/* Star Rating */}
                       <div>
-                        <label className="block text-sm text-gray-600 mb-2">Your Rating</label>
+                        <label className="block text-sm text-gray-600 dark:text-gray-300 mb-2">Your Rating</label>
                         <div className="flex gap-1">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <button
@@ -1271,7 +1271,7 @@ const TeacherSearchPage: React.FC = () => {
                           ))}
                         </div>
                         {userRating > 0 && (
-                          <p className="text-sm text-gray-500 mt-1">
+                          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                             {userRating === 1 && 'Poor'}
                             {userRating === 2 && 'Fair'}
                             {userRating === 3 && 'Good'}
@@ -1283,12 +1283,12 @@ const TeacherSearchPage: React.FC = () => {
 
                       {/* Review Text */}
                       <div>
-                        <label className="block text-sm text-gray-600 mb-2">Your Review</label>
+                        <label className="block text-sm text-gray-600 dark:text-gray-300 mb-2">Your Review</label>
                         <textarea
                           value={reviewText}
                           onChange={(e) => setReviewText(e.target.value)}
                           placeholder="Share your experience with this teacher..."
-                          className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                          className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                           rows={4}
                         />
                       </div>
@@ -1343,7 +1343,7 @@ const TeacherSearchPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
           >
             {/* Header Image */}
             <div className="relative h-48 bg-gradient-to-r from-primary-600 to-blue-600">
@@ -1398,36 +1398,36 @@ const TeacherSearchPage: React.FC = () => {
             <div className="p-6 space-y-6">
               {/* Stats Row */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="text-center p-4 bg-gray-50 rounded-xl">
+                <div className="text-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                   <div className="flex items-center justify-center gap-1 text-yellow-500 mb-1">
                     <Star className="w-5 h-5 fill-yellow-500" />
-                    <span className="text-xl font-bold text-gray-800">{selectedInstitute.overall_rating || 0}</span>
+                    <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.overall_rating || 0}</span>
                   </div>
                   <p className="text-xs text-gray-500">{(selectedInstitute.total_reviews || 0).toLocaleString()} reviews</p>
                 </div>
                 {selectedInstitute.established_year && (
-                  <div className="text-center p-4 bg-gray-50 rounded-xl">
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <div className="flex items-center justify-center gap-1 text-primary-600 mb-1">
                       <Calendar className="w-5 h-5" />
-                      <span className="text-xl font-bold text-gray-800">{new Date().getFullYear() - selectedInstitute.established_year}</span>
+                      <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{new Date().getFullYear() - selectedInstitute.established_year}</span>
                     </div>
                     <p className="text-xs text-gray-500">Years Old</p>
                   </div>
                 )}
                 {selectedInstitute.success_rate && (
-                  <div className="text-center p-4 bg-gray-50 rounded-xl">
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <div className="flex items-center justify-center gap-1 text-green-600 mb-1">
                       <TrendingUp className="w-5 h-5" />
-                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.success_rate}%</span>
+                      <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.success_rate}%</span>
                     </div>
                     <p className="text-xs text-gray-500">Success Rate</p>
                   </div>
                 )}
                 {selectedInstitute.total_selections && (
-                  <div className="text-center p-4 bg-gray-50 rounded-xl">
+                  <div className="text-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <div className="flex items-center justify-center gap-1 text-purple-600 mb-1">
                       <Award className="w-5 h-5" />
-                      <span className="text-xl font-bold text-gray-800">{selectedInstitute.total_selections.toLocaleString()}+</span>
+                      <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.total_selections.toLocaleString()}+</span>
                     </div>
                     <p className="text-xs text-gray-500">Total Selections</p>
                   </div>
@@ -1436,14 +1436,14 @@ const TeacherSearchPage: React.FC = () => {
 
               {/* Description */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2">About</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">About</h3>
                 <p className="text-gray-600">{selectedInstitute.description}</p>
               </div>
 
               {/* Exams Covered */}
               {selectedInstitute.exams_covered && selectedInstitute.exams_covered.length > 0 && (
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Exams Covered</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Exams Covered</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedInstitute.exams_covered.map((exam: string) => (
                       <span key={exam} className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm">
@@ -1457,7 +1457,7 @@ const TeacherSearchPage: React.FC = () => {
               {/* Courses Offered */}
               {selectedInstitute.courses_offered && selectedInstitute.courses_offered.length > 0 && (
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-2">Courses Offered</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Courses Offered</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedInstitute.courses_offered.map((course: string) => (
                       <span key={course} className="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm">
@@ -1470,52 +1470,52 @@ const TeacherSearchPage: React.FC = () => {
 
               {/* Facilities */}
               <div>
-                <h3 className="font-semibold text-gray-800 mb-2">Facilities</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Facilities</h3>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
                   {selectedInstitute.has_study_material && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Study Material</span>
                     </div>
                   )}
                   {selectedInstitute.has_test_series && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Test Series</span>
                     </div>
                   )}
                   {selectedInstitute.has_doubt_clearing && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Doubt Clearing</span>
                     </div>
                   )}
                   {selectedInstitute.has_library && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Library</span>
                     </div>
                   )}
                   {selectedInstitute.has_hostel && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Hostel</span>
                     </div>
                   )}
                   {selectedInstitute.has_wifi && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Wi-Fi</span>
                     </div>
                   )}
                   {selectedInstitute.has_ac && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">AC Classrooms</span>
                     </div>
                   )}
                   {selectedInstitute.has_online_classes && (
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <CheckCircle className="w-4 h-4 text-green-500" />
                       <span className="text-sm">Online Classes</span>
                     </div>
@@ -1525,16 +1525,16 @@ const TeacherSearchPage: React.FC = () => {
 
               {/* Fee & Info */}
               <div className="grid grid-cols-2 gap-4">
-                <div className="bg-gray-50 rounded-xl p-4">
-                  <h4 className="text-sm text-gray-500 mb-1">Fee Range</h4>
+                <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
+                  <h4 className="text-sm text-gray-500 dark:text-gray-400 mb-1">Fee Range</h4>
                   <p className="text-xl font-bold text-primary-600">
                     {selectedInstitute.fee_range || formatFee(selectedInstitute.min_fees || 0, selectedInstitute.max_fees || 0)}
                   </p>
-                  <p className="text-xs text-gray-400">Per course/year</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500">Per course/year</p>
                 </div>
-                <div className="bg-gray-50 rounded-xl p-4">
+                <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                   <h4 className="text-sm text-gray-500 mb-1">Mode</h4>
-                  <p className="text-lg font-semibold text-gray-800 capitalize">{selectedInstitute.course_mode || 'Offline'}</p>
+                  <p className="text-lg font-semibold text-gray-800 dark:text-gray-100 capitalize">{selectedInstitute.course_mode || 'Offline'}</p>
                   <p className="text-xs text-gray-400">
                     {selectedInstitute.total_faculty ? `${selectedInstitute.total_faculty} Faculty Members` : 'Teaching mode'}
                   </p>
@@ -1566,7 +1566,7 @@ const TeacherSearchPage: React.FC = () => {
                     href={selectedInstitute.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 border border-gray-300 rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-gray-50 transition-colors"
+                    className="flex-1 border border-gray-300 dark:border-gray-600 rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                   >
                     <ExternalLink className="w-5 h-5" />
                     Website

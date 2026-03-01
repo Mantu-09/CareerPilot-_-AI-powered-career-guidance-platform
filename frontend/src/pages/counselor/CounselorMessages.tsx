@@ -197,12 +197,12 @@ const CounselorMessages: React.FC = () => {
   });
 
   return (
-    <div className="h-[calc(100vh-140px)] flex bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <div className="h-[calc(100vh-140px)] flex bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
       {/* Conversations Sidebar */}
-      <div className="w-80 border-r border-gray-100 flex flex-col">
+      <div className="w-80 border-r border-gray-100 dark:border-gray-700 flex flex-col">
         {/* Header */}
-        <div className="p-4 border-b border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-800 mb-3">Messages</h2>
+        <div className="p-4 border-b border-gray-100 dark:border-gray-700">
+          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Messages</h2>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
             <input
@@ -210,7 +210,7 @@ const CounselorMessages: React.FC = () => {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
             />
           </div>
           <div className="flex space-x-2 mt-3">
@@ -221,7 +221,7 @@ const CounselorMessages: React.FC = () => {
                 className={`px-3 py-1 rounded-full text-sm capitalize ${
                   filter === f
                     ? 'bg-teal-100 text-teal-700'
-                    : 'text-gray-500 hover:bg-gray-100'
+                    : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
                 {f}
@@ -237,7 +237,7 @@ const CounselorMessages: React.FC = () => {
               key={conv.id}
               onClick={() => setActiveConversation(conv.id)}
               className={`flex items-start space-x-3 p-4 cursor-pointer border-b border-gray-50 transition-colors ${
-                activeConversation === conv.id ? 'bg-teal-50' : 'hover:bg-gray-50'
+                activeConversation === conv.id ? 'bg-teal-50' : 'hover:bg-gray-50 dark:hover:bg-gray-700'
               }`}
             >
               <div className="relative">
@@ -254,13 +254,13 @@ const CounselorMessages: React.FC = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <p className="font-medium text-gray-800 truncate flex items-center">
+                  <p className="font-medium text-gray-800 dark:text-gray-100 truncate flex items-center">
                     {conv.isPinned && <Pin className="w-3 h-3 mr-1 text-teal-500" />}
                     {conv.clientName}
                   </p>
                   <span className="text-xs text-gray-400">{conv.timestamp}</span>
                 </div>
-                <p className="text-sm text-gray-500 truncate mt-1">{conv.lastMessage}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 truncate mt-1">{conv.lastMessage}</p>
               </div>
               {conv.unreadCount > 0 && (
                 <span className="w-5 h-5 bg-teal-500 text-white text-xs rounded-full flex items-center justify-center">
@@ -277,7 +277,7 @@ const CounselorMessages: React.FC = () => {
         {activeClient ? (
           <>
             {/* Chat Header */}
-            <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+            <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <div className="flex items-center space-x-3">
                 <div className="relative">
                   <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
@@ -288,23 +288,23 @@ const CounselorMessages: React.FC = () => {
                   )}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-800">{activeClient.clientName}</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100">{activeClient.clientName}</h3>
                   <p className="text-xs text-gray-500">
                     {activeClient.isOnline ? 'Online' : 'Last seen recently'}
                   </p>
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
                   <Phone className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Video className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
                   <Star className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
                   <MoreVertical className="w-5 h-5" />
                 </button>
               </div>
@@ -313,7 +313,7 @@ const CounselorMessages: React.FC = () => {
             {/* Messages */}
             <div className="flex-1 overflow-y-auto p-6 space-y-4">
               <div className="text-center">
-                <span className="px-3 py-1 bg-gray-100 text-gray-500 text-xs rounded-full">Today</span>
+                <span className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs rounded-full">Today</span>
               </div>
               {messages.map((message) => (
                 <div
@@ -325,7 +325,7 @@ const CounselorMessages: React.FC = () => {
                       <div className={`px-4 py-3 rounded-2xl ${
                         message.sender === 'counselor'
                           ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-white'
-                          : 'bg-gray-100 text-gray-800'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}>
                         <div className="flex items-center space-x-2">
                           <File className="w-5 h-5" />
@@ -336,7 +336,7 @@ const CounselorMessages: React.FC = () => {
                       <div className={`px-4 py-2.5 rounded-2xl ${
                         message.sender === 'counselor'
                           ? 'bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-br-md'
-                          : 'bg-gray-100 text-gray-800 rounded-bl-md'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-bl-md'
                       }`}>
                         <p className="text-sm">{message.content}</p>
                       </div>
@@ -344,11 +344,11 @@ const CounselorMessages: React.FC = () => {
                     <div className={`flex items-center mt-1 space-x-1 ${
                       message.sender === 'counselor' ? 'justify-end' : ''
                     }`}>
-                      <span className="text-xs text-gray-400">{message.timestamp}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500">{message.timestamp}</span>
                       {message.sender === 'counselor' && (
                         message.read
                           ? <CheckCheck className="w-4 h-4 text-teal-500" />
-                          : <Check className="w-4 h-4 text-gray-400" />
+                          : <Check className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       )}
                     </div>
                   </div>
@@ -357,12 +357,12 @@ const CounselorMessages: React.FC = () => {
             </div>
 
             {/* Message Input */}
-            <div className="px-6 py-4 border-t border-gray-100">
+            <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700">
               <div className="flex items-center space-x-3">
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
                   <Paperclip className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
                   <Image className="w-5 h-5" />
                 </button>
                 <div className="flex-1 relative">
@@ -371,9 +371,9 @@ const CounselorMessages: React.FC = () => {
                     placeholder="Type a message..."
                     value={messageInput}
                     onChange={(e) => setMessageInput(e.target.value)}
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-full focus:outline-none focus:ring-2 focus:ring-teal-500 pr-10"
+                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-teal-500 pr-10"
                   />
-                  <button className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                  <button className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300">
                     <Smile className="w-5 h-5" />
                   </button>
                 </div>
@@ -381,7 +381,7 @@ const CounselorMessages: React.FC = () => {
                   <Send className="w-5 h-5" />
                 </button>
               </div>
-              <div className="flex items-center justify-center space-x-4 mt-3 text-xs text-gray-400">
+              <div className="flex items-center justify-center space-x-4 mt-3 text-xs text-gray-400 dark:text-gray-500">
                 <span className="flex items-center">
                   <Clock className="w-3 h-3 mr-1" />
                   Usually responds within 2 hours
@@ -393,7 +393,7 @@ const CounselorMessages: React.FC = () => {
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
               <MessageSquare className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-gray-600">Select a conversation</h3>
+              <h3 className="text-lg font-medium text-gray-600 dark:text-gray-300">Select a conversation</h3>
               <p className="text-gray-400 text-sm">Choose a client to start messaging</p>
             </div>
           </div>

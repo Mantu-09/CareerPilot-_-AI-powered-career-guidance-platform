@@ -173,12 +173,12 @@ const ChatbotManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">🤖 AI Chatbot Management</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">🤖 AI Chatbot Management</h1>
           <p className="text-gray-600">Configure and monitor the CareerPilot AI assistant</p>
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -251,7 +251,7 @@ const ChatbotManagement: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-gray-200">
+      <div className="border-b border-gray-200 dark:border-gray-700">
         <div className="flex gap-4">
           {[
             { id: 'analytics', label: 'Analytics', icon: BarChart3 },
@@ -265,7 +265,7 @@ const ChatbotManagement: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -279,16 +279,16 @@ const ChatbotManagement: React.FC = () => {
       {activeTab === 'analytics' && stats && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Top Queries */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Top Queries</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Top Queries</h3>
             <div className="space-y-3">
               {stats.topQueries.map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-sm font-medium">
                       {index + 1}
                     </span>
-                    <span className="text-gray-700">{item.query}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{item.query}</span>
                   </div>
                   <span className="text-gray-500 text-sm">{item.count.toLocaleString()}</span>
                 </div>
@@ -297,8 +297,8 @@ const ChatbotManagement: React.FC = () => {
           </div>
 
           {/* Feedback Summary */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">User Feedback</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">User Feedback</h3>
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-sm mb-1">
@@ -316,7 +316,7 @@ const ChatbotManagement: React.FC = () => {
               </div>
               <div>
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="flex items-center gap-2 text-gray-600">
+                  <span className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                     <span className="w-4 h-4 text-center">—</span> Neutral
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.neutral.toLocaleString()}</span>
@@ -346,22 +346,22 @@ const ChatbotManagement: React.FC = () => {
           </div>
 
           {/* Daily Messages Chart */}
-          <div className="bg-white rounded-xl shadow-sm p-6 lg:col-span-2">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Daily Messages (Last 7 Days)</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 lg:col-span-2">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Daily Messages (Last 7 Days)</h3>
             <div className="flex items-end justify-between h-48 gap-4">
               {stats.dailyMessages.map((value, index) => {
                 const max = Math.max(...stats.dailyMessages);
                 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                 return (
                   <div key={index} className="flex flex-col items-center flex-1">
-                    <span className="text-sm text-gray-500 mb-2">{value.toLocaleString()}</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400 mb-2">{value.toLocaleString()}</span>
                     <motion.div
                       initial={{ height: 0 }}
                       animate={{ height: `${(value / max) * 100}%` }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
                       className="w-full bg-gradient-to-t from-primary-600 to-primary-400 rounded-t-lg min-h-[20px]"
                     />
-                    <span className="text-xs text-gray-500 mt-2">{days[index]}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400 mt-2">{days[index]}</span>
                   </div>
                 );
               })}
@@ -374,7 +374,7 @@ const ChatbotManagement: React.FC = () => {
       {activeTab === 'prompts' && (
         <>
           <div className="flex justify-between items-center">
-            <p className="text-gray-600">Manage suggested prompts shown to users</p>
+            <p className="text-gray-600 dark:text-gray-300">Manage suggested prompts shown to users</p>
             <button
               onClick={() => {
                 setModalType('prompt');
@@ -387,23 +387,23 @@ const ChatbotManagement: React.FC = () => {
               Add Prompt
             </button>
           </div>
-          <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Prompt</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Category</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Tags</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Usage</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Actions</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Prompt</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Category</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Tags</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Usage</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Status</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {prompts.map((prompt) => (
-                  <tr key={prompt.id} className="hover:bg-gray-50">
+                  <tr key={prompt.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                     <td className="px-4 py-4">
-                      <p className="text-gray-800">{prompt.displayText}</p>
+                      <p className="text-gray-800 dark:text-gray-100">{prompt.displayText}</p>
                     </td>
                     <td className="px-4 py-4">
                       <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded-full text-xs">
@@ -413,18 +413,18 @@ const ChatbotManagement: React.FC = () => {
                     <td className="px-4 py-4">
                       <div className="flex flex-wrap gap-1">
                         {prompt.tags.map((tag, i) => (
-                          <span key={i} className="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">
+                          <span key={i} className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded text-xs">
                             {tag}
                           </span>
                         ))}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-gray-600">{prompt.usageCount.toLocaleString()}</td>
+                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{prompt.usageCount.toLocaleString()}</td>
                     <td className="px-4 py-4">
                       <button
                         onClick={() => handleTogglePrompt(prompt.id)}
                         className={`px-2 py-1 rounded-full text-xs ${
-                          prompt.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                          prompt.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                         }`}
                       >
                         {prompt.isActive ? 'Active' : 'Inactive'}
@@ -432,12 +432,12 @@ const ChatbotManagement: React.FC = () => {
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded">
+                        <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeletePrompt(prompt.id)}
-                          className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -455,7 +455,7 @@ const ChatbotManagement: React.FC = () => {
       {activeTab === 'faqs' && (
         <>
           <div className="flex justify-between items-center">
-            <p className="text-gray-600">Manage frequently asked questions for quick responses</p>
+            <p className="text-gray-600 dark:text-gray-300">Manage frequently asked questions for quick responses</p>
             <button
               onClick={() => {
                 setModalType('faq');
@@ -470,37 +470,37 @@ const ChatbotManagement: React.FC = () => {
           </div>
           <div className="space-y-4">
             {faqs.map((faq) => (
-              <div key={faq.id} className="bg-white rounded-xl shadow-sm p-6">
+              <div key={faq.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
                       <HelpCircle className="w-5 h-5 text-primary-600" />
-                      <h4 className="font-medium text-gray-800">{faq.question}</h4>
-                      <span className="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">
+                      <h4 className="font-medium text-gray-800 dark:text-gray-100">{faq.question}</h4>
+                      <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 rounded text-xs">
                         {faq.category}
                       </span>
                       <span className={`px-2 py-0.5 rounded text-xs ${
-                        faq.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                        faq.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}>
                         {faq.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </div>
-                    <p className="text-gray-600 ml-8">{faq.answer}</p>
+                    <p className="text-gray-600 dark:text-gray-300 ml-8">{faq.answer}</p>
                     <p className="text-sm text-gray-400 ml-8 mt-2">{faq.viewCount.toLocaleString()} views</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleToggleFAQ(faq.id)}
-                      className="p-1 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded"
                     >
                       {faq.isActive ? <CheckCircle className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                     </button>
-                    <button className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded">
+                    <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
                       <Edit className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDeleteFAQ(faq.id)}
-                      className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -514,17 +514,17 @@ const ChatbotManagement: React.FC = () => {
 
       {/* Settings Tab */}
       {activeTab === 'settings' && (
-        <div className="bg-white rounded-xl shadow-sm p-6">
-          <h3 className="text-lg font-semibold text-gray-800 mb-6">Chatbot Configuration</h3>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-6">Chatbot Configuration</h3>
           <div className="space-y-6">
             {/* Model Settings */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">AI Model</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">AI Model</label>
                 <select
                   value={settings.model}
                   onChange={(e) => setSettings({ ...settings, model: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 >
                   <option value="gpt-4.1-mini">GPT-4.1 Mini (Fast)</option>
                   <option value="gpt-4">GPT-4 (Standard)</option>
@@ -533,7 +533,7 @@ const ChatbotManagement: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Temperature</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Temperature</label>
                 <input
                   type="range"
                   min="0"
@@ -543,52 +543,52 @@ const ChatbotManagement: React.FC = () => {
                   onChange={(e) => setSettings({ ...settings, temperature: parseFloat(e.target.value) })}
                   className="w-full"
                 />
-                <div className="flex justify-between text-xs text-gray-500">
+                <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400">
                   <span>Precise (0)</span>
                   <span>{settings.temperature}</span>
                   <span>Creative (1)</span>
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Max Tokens</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Max Tokens</label>
                 <input
                   type="number"
                   value={settings.maxTokens}
                   onChange={(e) => setSettings({ ...settings, maxTokens: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>
 
             {/* System Prompt */}
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">System Prompt</label>
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">System Prompt</label>
               <textarea
                 value={settings.systemPrompt}
                 onChange={(e) => setSettings({ ...settings, systemPrompt: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
               />
             </div>
 
             {/* Messages */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Welcome Message</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Welcome Message</label>
                 <textarea
                   value={settings.welcomeMessage}
                   onChange={(e) => setSettings({ ...settings, welcomeMessage: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Fallback Message</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Fallback Message</label>
                 <textarea
                   value={settings.fallbackMessage}
                   onChange={(e) => setSettings({ ...settings, fallbackMessage: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>
@@ -602,7 +602,7 @@ const ChatbotManagement: React.FC = () => {
                   onChange={(e) => setSettings({ ...settings, enableStreaming: e.target.checked })}
                   className="w-5 h-5 text-primary-600 rounded"
                 />
-                <span className="text-sm text-gray-700">Enable Streaming</span>
+                <span className="text-sm text-gray-700 dark:text-gray-300">Enable Streaming</span>
               </label>
               <label className="flex items-center gap-3">
                 <input
@@ -611,24 +611,24 @@ const ChatbotManagement: React.FC = () => {
                   onChange={(e) => setSettings({ ...settings, enableHistory: e.target.checked })}
                   className="w-5 h-5 text-primary-600 rounded"
                 />
-                <span className="text-sm text-gray-700">Enable History</span>
+                <span className="text-sm text-gray-700 dark:text-gray-300">Enable History</span>
               </label>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Max History Messages</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Max History Messages</label>
                 <input
                   type="number"
                   value={settings.maxHistoryMessages}
                   onChange={(e) => setSettings({ ...settings, maxHistoryMessages: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Rate Limit (per 15 min)</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Rate Limit (per 15 min)</label>
                 <input
                   type="number"
                   value={settings.rateLimit}
                   onChange={(e) => setSettings({ ...settings, rateLimit: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>

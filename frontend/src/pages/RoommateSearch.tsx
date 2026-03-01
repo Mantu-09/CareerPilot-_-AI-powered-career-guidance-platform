@@ -213,10 +213,10 @@ const RoommateSearch: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600 text-lg">Finding your perfect roommate...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">Finding your perfect roommate...</p>
         </div>
       </div>
     );
@@ -226,13 +226,13 @@ const RoommateSearch: React.FC = () => {
   const hasMoreProfiles = currentIndex < profiles.length && currentProfile !== undefined;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 py-8 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-gray-900">Find Your Roommate</h1>
-            <p className="text-gray-600 mt-2">{profiles.length} roommates found near you</p>
+            <h1 className="text-4xl font-bold text-gray-900 dark:text-white">Find Your Roommate</h1>
+            <p className="text-gray-600 dark:text-gray-400 mt-2">{profiles.length} roommates found near you</p>
           </div>
           
           <div className="flex space-x-4">
@@ -248,7 +248,7 @@ const RoommateSearch: React.FC = () => {
             
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="px-6 py-3 bg-white text-gray-700 rounded-lg hover:bg-gray-50 transition-colors font-medium shadow-md flex items-center space-x-2"
+              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors font-medium shadow-md flex items-center space-x-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
@@ -286,50 +286,50 @@ const RoommateSearch: React.FC = () => {
 
         {/* Filter Panel */}
         {showFilters && (
-          <div className="bg-white rounded-2xl shadow-xl p-6 mb-8">
-            <h3 className="text-xl font-semibold mb-4">Filter Roommates</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-6 mb-8">
+            <h3 className="text-xl font-semibold dark:text-white mb-4">Filter Roommates</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">City</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City</label>
                 <input
                   type="text"
                   name="city"
                   value={filters.city}
                   onChange={handleFilterChange}
                   placeholder="e.g., Pune"
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Min Budget (₹)</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Min Budget (₹)</label>
                 <input
                   type="number"
                   name="budgetMin"
                   value={filters.budgetMin}
                   onChange={handleFilterChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Max Budget (₹)</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Max Budget (₹)</label>
                 <input
                   type="number"
                   name="budgetMax"
                   value={filters.budgetMax}
                   onChange={handleFilterChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Gender</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Gender</label>
                 <select
                   name="gender"
                   value={filters.gender}
                   onChange={handleFilterChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 >
                   <option value="">Any</option>
                   <option value="male">Male</option>
@@ -339,12 +339,12 @@ const RoommateSearch: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Occupation</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Occupation</label>
                 <select
                   name="occupation"
                   value={filters.occupation}
                   onChange={handleFilterChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 >
                   <option value="">Any</option>
                   <option value="student">Student</option>
@@ -354,12 +354,12 @@ const RoommateSearch: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Food Preference</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Food Preference</label>
                 <select
                   name="foodPreference"
                   value={filters.foodPreference}
                   onChange={handleFilterChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                 >
                   <option value="">Any</option>
                   <option value="vegetarian">Vegetarian</option>
@@ -372,7 +372,7 @@ const RoommateSearch: React.FC = () => {
             <div className="flex justify-end space-x-4 mt-6">
               <button
                 onClick={resetFilters}
-                className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
+                className="px-6 py-2 bg-gray-200 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 transition-colors"
               >
                 Reset
               </button>
@@ -388,14 +388,14 @@ const RoommateSearch: React.FC = () => {
 
         {/* Main Content */}
         {!hasMoreProfiles ? (
-          <div className="bg-white rounded-2xl shadow-xl p-12 text-center">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-12 text-center">
+            <div className="w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">No More Profiles</h2>
-            <p className="text-gray-600 mb-6">You've seen all available roommates. Check back later for new profiles!</p>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">No More Profiles</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">You've seen all available roommates. Check back later for new profiles!</p>
             <div className="flex justify-center space-x-4">
               <button
                 onClick={resetFilters}
@@ -415,7 +415,7 @@ const RoommateSearch: React.FC = () => {
           <div className="flex justify-center">
             <div className="w-full max-w-2xl">
               {/* Profile Card */}
-              <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+              <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden">
                 {/* Match Score Badge */}
                 {currentProfile?.matchScore && (
                   <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 px-6 text-center">
@@ -428,15 +428,15 @@ const RoommateSearch: React.FC = () => {
                 <div className="p-8">
                   <div className="flex justify-between items-start mb-6">
                     <div>
-                      <h2 className="text-3xl font-bold text-gray-900">
+                      <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
                         {currentProfile?.firstName} {currentProfile?.lastName?.charAt(0) || ''}.
                       </h2>
-                      <p className="text-lg text-gray-600 mt-1">
+                      <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">
                         {currentProfile?.age} years • {currentProfile?.gender}
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-500">Budget</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Budget</p>
                       <p className="text-lg font-semibold text-indigo-600">
                         ₹{currentProfile?.budgetMin?.toLocaleString() || 0} - ₹{currentProfile?.budgetMax?.toLocaleString() || 0}
                       </p>
@@ -444,7 +444,7 @@ const RoommateSearch: React.FC = () => {
                   </div>
 
                   {/* Location */}
-                  <div className="flex items-center text-gray-600 mb-6">
+                  <div className="flex items-center text-gray-600 dark:text-gray-400 mb-6">
                     <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
                     </svg>
@@ -453,21 +453,21 @@ const RoommateSearch: React.FC = () => {
 
                   {/* Quick Info Grid */}
                   <div className="grid grid-cols-2 gap-4 mb-6">
-                    <div className="bg-blue-50 p-4 rounded-lg">
-                      <p className="text-sm text-gray-600">Occupation</p>
-                      <p className="font-semibold text-gray-900 capitalize">{currentProfile?.occupation?.replace('_', ' ') || ''}</p>
+                    <div className="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Occupation</p>
+                      <p className="font-semibold text-gray-900 dark:text-white capitalize">{currentProfile?.occupation?.replace('_', ' ') || ''}</p>
                     </div>
-                    <div className="bg-purple-50 p-4 rounded-lg">
-                      <p className="text-sm text-gray-600">Sleep Schedule</p>
-                      <p className="font-semibold text-gray-900 capitalize">{currentProfile?.sleepSchedule?.replace('_', ' ') || ''}</p>
+                    <div className="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Sleep Schedule</p>
+                      <p className="font-semibold text-gray-900 dark:text-white capitalize">{currentProfile?.sleepSchedule?.replace('_', ' ') || ''}</p>
                     </div>
-                    <div className="bg-green-50 p-4 rounded-lg">
-                      <p className="text-sm text-gray-600">Food Preference</p>
-                      <p className="font-semibold text-gray-900 capitalize">{currentProfile?.foodPreference?.replace('_', ' ') || ''}</p>
+                    <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Food Preference</p>
+                      <p className="font-semibold text-gray-900 dark:text-white capitalize">{currentProfile?.foodPreference?.replace('_', ' ') || ''}</p>
                     </div>
-                    <div className="bg-pink-50 p-4 rounded-lg">
-                      <p className="text-sm text-gray-600">Personality</p>
-                      <p className="font-semibold text-gray-900 capitalize">{currentProfile?.personalityType || ''}</p>
+                    <div className="bg-pink-50 dark:bg-pink-900/30 p-4 rounded-lg">
+                      <p className="text-sm text-gray-600 dark:text-gray-400">Personality</p>
+                      <p className="font-semibold text-gray-900 dark:text-white capitalize">{currentProfile?.personalityType || ''}</p>
                     </div>
                   </div>
 
@@ -475,13 +475,13 @@ const RoommateSearch: React.FC = () => {
                   <div className="mb-6">
                     <h3 className="text-lg font-semibold mb-3">Habits & Preferences</h3>
                     <div className="flex flex-wrap gap-2">
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm">
+                      <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm dark:text-gray-300">
                         🚭 {currentProfile?.smokingPreference?.replace('_', ' ') || ''}
                       </span>
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm">
+                      <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm dark:text-gray-300">
                         🍺 {currentProfile?.drinkingPreference?.replace('_', ' ') || ''}
                       </span>
-                      <span className="px-3 py-1 bg-gray-100 rounded-full text-sm">
+                      <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm dark:text-gray-300">
                         🐾 {currentProfile?.petFriendly === 'yes' ? 'Pet Friendly' : currentProfile?.petFriendly === 'no' ? 'No Pets' : 'Pet Negotiable'}
                       </span>
                     </div>
@@ -521,25 +521,25 @@ const RoommateSearch: React.FC = () => {
                   {/* Bio */}
                   <div>
                     <h3 className="text-lg font-semibold mb-3">About</h3>
-                    <p className="text-gray-700 leading-relaxed">{currentProfile?.bio || ''}</p>
+                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed">{currentProfile?.bio || ''}</p>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="bg-gray-50 px-8 py-6 flex justify-center space-x-6">
+                <div className="bg-gray-50 dark:bg-gray-700 px-8 py-6 flex justify-center space-x-6">
                   <button
                     onClick={() => handleSwipe('pass')}
-                    className="w-16 h-16 bg-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center group hover:scale-110"
+                    className="w-16 h-16 bg-white rounded-full shadow-lg dark:shadow-gray-900/30 hover:shadow-xl transition-all flex items-center justify-center group hover:scale-110"
                     title="Pass"
                   >
-                    <svg className="w-8 h-8 text-gray-400 group-hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-8 h-8 text-gray-400 dark:text-gray-500 group-hover:text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                     </svg>
                   </button>
 
                   <button
                     onClick={() => handleSwipe('super_like')}
-                    className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center hover:scale-110"
+                    className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full shadow-lg dark:shadow-gray-900/30 hover:shadow-xl transition-all flex items-center justify-center hover:scale-110"
                     title="Super Like"
                   >
                     <svg className="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -549,10 +549,10 @@ const RoommateSearch: React.FC = () => {
 
                   <button
                     onClick={() => handleSwipe('like')}
-                    className="w-16 h-16 bg-white rounded-full shadow-lg hover:shadow-xl transition-all flex items-center justify-center group hover:scale-110"
+                    className="w-16 h-16 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 hover:shadow-xl transition-all flex items-center justify-center group hover:scale-110"
                     title="Like"
                   >
-                    <svg className="w-8 h-8 text-gray-400 group-hover:text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-8 h-8 text-gray-400 dark:text-gray-500 group-hover:text-green-500" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
                     </svg>
                   </button>
@@ -560,7 +560,7 @@ const RoommateSearch: React.FC = () => {
               </div>
 
               {/* Progress Indicator */}
-              <div className="text-center mt-6 text-gray-600">
+              <div className="text-center mt-6 text-gray-600 dark:text-gray-400">
                 <p>
                   {currentIndex + 1} of {profiles.length} profiles
                 </p>
@@ -568,14 +568,14 @@ const RoommateSearch: React.FC = () => {
             </div>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-xl p-12 text-center">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-12 text-center">
+            <div className="w-24 h-24 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-12 h-12 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
               </svg>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Loading Profiles...</h2>
-            <p className="text-gray-600">Please wait while we find roommates for you.</p>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Loading Profiles...</h2>
+            <p className="text-gray-600 dark:text-gray-400">Please wait while we find roommates for you.</p>
           </div>
         )}
       </div>

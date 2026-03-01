@@ -69,22 +69,22 @@ const Footer: React.FC = () => {
                 CareerPilot
               </span>
             </Link>
-            <p className="text-gray-400 mb-6 leading-relaxed">
+            <p className="text-gray-400 dark:text-gray-500 mb-6 leading-relaxed">
               Empowering students and professionals to navigate their career journey 
               with expert guidance, personalized assessments, and AI-powered insights.
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="mailto:contact@careerpilot.com" className="flex items-center gap-3 text-gray-400 hover:text-primary-400 transition-colors">
+              <a href="mailto:contact@careerpilot.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
                 <Mail className="w-5 h-5" />
                 <span>contact@careerpilot.com</span>
               </a>
-              <a href="tel:+911234567890" className="flex items-center gap-3 text-gray-400 hover:text-primary-400 transition-colors">
+              <a href="tel:+911234567890" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
                 <Phone className="w-5 h-5" />
                 <span>+91 123 456 7890</span>
               </a>
-              <div className="flex items-center gap-3 text-gray-400">
+              <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500">
                 <MapPin className="w-5 h-5" />
                 <span>New Delhi, India</span>
               </div>
@@ -99,7 +99,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -116,7 +116,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -133,7 +133,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -148,13 +148,13 @@ const Footer: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-white font-semibold text-lg mb-2">Subscribe to our newsletter</h3>
-              <p className="text-gray-400 text-sm">Get career tips and updates delivered to your inbox.</p>
+              <p className="text-gray-400 dark:text-gray-500 text-sm">Get career tips and updates delivered to your inbox.</p>
             </div>
             <div className="flex w-full md:w-auto gap-3">
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
               <button className="btn-primary whitespace-nowrap">
                 Subscribe
@@ -165,7 +165,7 @@ const Footer: React.FC = () => {
 
         {/* Bottom Bar */}
         <div className="py-6 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-gray-500 text-sm flex items-center gap-1">
+          <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1">
             © {new Date().getFullYear()} CareerPilot. Made with 
             <Heart className="w-4 h-4 text-red-500 fill-red-500" /> 
             in India
@@ -178,7 +178,7 @@ const Footer: React.FC = () => {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-all duration-300"
+                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:bg-primary-600 hover:text-white transition-all duration-300"
               >
                 <social.icon className="w-5 h-5" />
               </a>
@@ -190,7 +190,7 @@ const Footer: React.FC = () => {
       {/* Scroll to Top Button */}
       <button
         onClick={scrollToTop}
-        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg hover:bg-primary-700 transition-all duration-300 flex items-center justify-center z-40 hover:-translate-y-1"
+        className="fixed bottom-8 right-8 w-12 h-12 bg-primary-600 text-white rounded-full shadow-lg dark:shadow-gray-900/30 hover:bg-primary-700 transition-all duration-300 flex items-center justify-center z-40 hover:-translate-y-1"
         aria-label="Scroll to top"
       >
         <ArrowUp className="w-5 h-5" />

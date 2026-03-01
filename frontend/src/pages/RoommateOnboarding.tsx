@@ -307,10 +307,10 @@ const RoommateOnboarding: React.FC = () => {
 
   if (checkingProfile) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600">Checking your profile...</p>
+          <p className="mt-4 text-gray-600 dark:text-gray-300">Checking your profile...</p>
         </div>
       </div>
     );
@@ -320,24 +320,24 @@ const RoommateOnboarding: React.FC = () => {
   const progressPercentage = (currentStep / totalSteps) * 100;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Find Your Perfect Roommate</h1>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-2">Find Your Perfect Roommate</h1>
           <p className="text-lg text-gray-600">Create your secure roommate profile to start matching</p>
           <div className="mt-4 flex items-center justify-center space-x-2">
             <svg className="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
             </svg>
-            <span className="text-sm text-gray-600">Secure & Private - Your data is protected</span>
+            <span className="text-sm text-gray-600 dark:text-gray-300">Secure & Private - Your data is protected</span>
           </div>
         </div>
 
         {/* Progress Bar */}
         <div className="mb-8">
           <div className="flex justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700">Step {currentStep} of {totalSteps}</span>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Step {currentStep} of {totalSteps}</span>
             <span className="text-sm font-medium text-gray-700">{Math.round(progressPercentage)}%</span>
           </div>
           <div className="w-full bg-gray-200 rounded-full h-2.5">
@@ -349,7 +349,7 @@ const RoommateOnboarding: React.FC = () => {
         </div>
 
         {/* Form Card */}
-        <div className="bg-white rounded-2xl shadow-xl p-8">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8">
           {error && (
             <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded">
               <div className="flex">
@@ -369,11 +369,11 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 1: Basic Information */}
             {currentStep === 1 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Basic Information</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Basic Information</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       First Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -381,13 +381,13 @@ const RoommateOnboarding: React.FC = () => {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Last Name <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -395,13 +395,13 @@ const RoommateOnboarding: React.FC = () => {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Age <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -411,20 +411,20 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="18"
                       max="100"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Gender <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="gender"
                       value={formData.gender}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Gender</option>
@@ -436,7 +436,7 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Phone Number
                     </label>
                     <input
@@ -445,7 +445,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.phoneNumber}
                       onChange={handleInputChange}
                       placeholder="+91 XXXXX XXXXX"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -455,11 +455,11 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 2: Location & Budget */}
             {currentStep === 2 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Location & Budget</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Location & Budget</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Current City <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -468,13 +468,13 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.currentCity}
                       onChange={handleInputChange}
                       placeholder="e.g., Mumbai"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Preferred City <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -483,13 +483,13 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.preferredCity}
                       onChange={handleInputChange}
                       placeholder="e.g., Pune"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Preferred Area
                     </label>
                     <input
@@ -498,12 +498,12 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.preferredArea}
                       onChange={handleInputChange}
                       placeholder="e.g., Koregaon Park, Viman Nagar"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Minimum Budget (₹/month) <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -513,13 +513,13 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="0"
                       step="1000"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Maximum Budget (₹/month) <span className="text-red-500">*</span>
                     </label>
                     <input
@@ -529,13 +529,13 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="0"
                       step="1000"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Preferred Move-in Date
                     </label>
                     <input
@@ -544,7 +544,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.moveInDate}
                       onChange={handleInputChange}
                       min={new Date().toISOString().split('T')[0]}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -554,18 +554,18 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 3: Accommodation Preferences */}
             {currentStep === 3 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Accommodation Preferences</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Accommodation Preferences</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Room Type <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="roomType"
                       value={formData.roomType}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Room Type</option>
@@ -579,14 +579,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Sharing Preference <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="sharingPreference"
                       value={formData.sharingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Sharing Preference</option>
@@ -598,14 +598,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Furnishing Preference
                     </label>
                     <select
                       name="furnishingPreference"
                       value={formData.furnishingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Furnishing</option>
                       <option value="fully_furnished">Fully Furnished</option>
@@ -621,18 +621,18 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 4: Lifestyle */}
             {currentStep === 4 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Lifestyle</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Lifestyle</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Occupation <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="occupation"
                       value={formData.occupation}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Occupation</option>
@@ -645,14 +645,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Work Schedule
                     </label>
                     <select
                       name="workSchedule"
                       value={formData.workSchedule}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Work Schedule</option>
                       <option value="day_shift">Day Shift (9 AM - 6 PM)</option>
@@ -663,14 +663,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Sleep Schedule <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="sleepSchedule"
                       value={formData.sleepSchedule}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Sleep Schedule</option>
@@ -681,14 +681,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Food Preference <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="foodPreference"
                       value={formData.foodPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Food Preference</option>
@@ -701,14 +701,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Cooking Habits
                     </label>
                     <select
                       name="cookingHabits"
                       value={formData.cookingHabits}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Cooking Habits</option>
                       <option value="cook_daily">Cook Daily</option>
@@ -724,18 +724,18 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 5: Habits & Preferences */}
             {currentStep === 5 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Habits & Preferences</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Habits & Preferences</h2>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Smoking Preference <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="smokingPreference"
                       value={formData.smokingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -747,14 +747,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Drinking Preference <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="drinkingPreference"
                       value={formData.drinkingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -766,14 +766,14 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div className="md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Pet Friendly <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="petFriendly"
                       value={formData.petFriendly}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -790,18 +790,18 @@ const RoommateOnboarding: React.FC = () => {
             {/* Step 6: Personality & Bio */}
             {currentStep === 6 && (
               <div className="space-y-6">
-                <h2 className="text-2xl font-semibold text-gray-900 mb-6">Personality & Privacy</h2>
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-6">Personality & Privacy</h2>
                 
                 <div className="space-y-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Personality Type <span className="text-red-500">*</span>
                     </label>
                     <select
                       name="personalityType"
                       value={formData.personalityType}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Personality Type</option>
@@ -812,7 +812,7 @@ const RoommateOnboarding: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Cleanliness Level: {formData.cleanliness}/5
                     </label>
                     <input
@@ -824,14 +824,14 @@ const RoommateOnboarding: React.FC = () => {
                       max="5"
                       className="w-full"
                     />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
                       <span>Relaxed</span>
                       <span>Very Organized</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Social Level: {formData.socialLevel}/5
                     </label>
                     <input
@@ -843,14 +843,14 @@ const RoommateOnboarding: React.FC = () => {
                       max="5"
                       className="w-full"
                     />
-                    <div className="flex justify-between text-xs text-gray-500 mt-1">
+                    <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-1">
                       <span>Prefer Privacy</span>
                       <span>Very Social</span>
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       About You <span className="text-red-500">*</span>
                       <span className="text-sm text-gray-500 ml-2">(Min. 50 characters)</span>
                     </label>
@@ -860,21 +860,21 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       rows={6}
                       placeholder="Tell potential roommates about yourself, your interests, daily routine, and what you're looking for in a roommate..."
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     ></textarea>
                     <p className="text-sm text-gray-500 mt-1">{formData.bio.length} characters</p>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Privacy Level
                     </label>
                     <select
                       name="privacyLevel"
                       value={formData.privacyLevel}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="public">Public (Anyone can see my profile)</option>
                       <option value="moderate">Moderate (Only matched users can see details)</option>
@@ -888,9 +888,9 @@ const RoommateOnboarding: React.FC = () => {
                       name="showPhoneNumber"
                       checked={formData.showPhoneNumber}
                       onChange={handleInputChange}
-                      className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                      className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-600 rounded"
                     />
-                    <label className="ml-2 block text-sm text-gray-700">
+                    <label className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
                       Show phone number to matched users
                     </label>
                   </div>
@@ -904,7 +904,7 @@ const RoommateOnboarding: React.FC = () => {
                 <button
                   type="button"
                   onClick={handlePrevious}
-                  className="px-6 py-3 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors font-medium"
+                  className="px-6 py-3 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors font-medium"
                 >
                   Previous
                 </button>

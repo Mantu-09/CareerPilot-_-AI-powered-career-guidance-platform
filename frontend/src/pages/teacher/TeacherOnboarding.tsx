@@ -256,12 +256,12 @@ const TeacherOnboarding: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white rounded-2xl shadow-xl p-8 max-w-lg w-full text-center"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-lg w-full text-center"
         >
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-800 mb-4">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Application Submitted Successfully!
           </h1>
           <p className="text-gray-600 mb-6">
@@ -289,7 +289,7 @@ const TeacherOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+              className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               Back to Home
             </button>
@@ -307,7 +307,7 @@ const TeacherOnboarding: React.FC = () => {
           <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-4">
             <GraduationCap className="w-8 h-8 text-indigo-600" />
           </div>
-          <h1 className="text-3xl font-bold text-gray-800 mb-2">Teacher Application</h1>
+          <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Teacher Application</h1>
           <p className="text-gray-600">Complete your profile to start teaching on CareerPilot</p>
         </div>
 
@@ -319,7 +319,7 @@ const TeacherOnboarding: React.FC = () => {
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                   step >= stepNum
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-gray-200 text-gray-500'
+                    : 'bg-gray-200 text-gray-500 dark:text-gray-400'
                 }`}
               >
                 {stepNum}
@@ -332,7 +332,7 @@ const TeacherOnboarding: React.FC = () => {
         </div>
 
         {/* Step Labels */}
-        <div className="flex justify-between text-sm text-gray-600 mb-8 px-4">
+        <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-8 px-4">
           <span className={step === 1 ? 'text-indigo-600 font-semibold' : ''}>Personal Info</span>
           <span className={step === 2 ? 'text-indigo-600 font-semibold' : ''}>Qualifications</span>
           <span className={step === 3 ? 'text-indigo-600 font-semibold' : ''}>Teaching Details</span>
@@ -345,7 +345,7 @@ const TeacherOnboarding: React.FC = () => {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-white rounded-2xl shadow-lg p-8"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-8"
         >
           {errors.submit && (
             <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6">
@@ -356,35 +356,35 @@ const TeacherOnboarding: React.FC = () => {
           {/* Step 1: Personal Information */}
           {step === 1 && (
             <div className="space-y-6">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                 <User className="w-5 h-5 text-indigo-600" />
                 Personal Information
               </h2>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">First Name *</label>
                   <input
                     type="text"
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
                     className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                      errors.firstName ? 'border-red-500' : 'border-gray-300'
+                      errors.firstName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter first name"
                   />
                   {errors.firstName && <p className="text-red-500 text-sm mt-1">{errors.firstName}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Last Name *</label>
                   <input
                     type="text"
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
                     className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                      errors.lastName ? 'border-red-500' : 'border-gray-300'
+                      errors.lastName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter last name"
                   />
@@ -393,7 +393,7 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Phone Number *</label>
                 <div className="relative">
                   <Phone className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
@@ -402,7 +402,7 @@ const TeacherOnboarding: React.FC = () => {
                     value={formData.phone}
                     onChange={handleInputChange}
                     className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                      errors.phone ? 'border-red-500' : 'border-gray-300'
+                      errors.phone ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter phone number"
                   />
@@ -412,7 +412,7 @@ const TeacherOnboarding: React.FC = () => {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">City *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">City *</label>
                   <div className="relative">
                     <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <input
@@ -421,7 +421,7 @@ const TeacherOnboarding: React.FC = () => {
                       value={formData.city}
                       onChange={handleInputChange}
                       className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                        errors.city ? 'border-red-500' : 'border-gray-300'
+                        errors.city ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                       }`}
                       placeholder="Enter city"
                     />
@@ -429,13 +429,13 @@ const TeacherOnboarding: React.FC = () => {
                   {errors.city && <p className="text-red-500 text-sm mt-1">{errors.city}</p>}
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">State *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">State *</label>
                   <select
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
                     className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                      errors.state ? 'border-red-500' : 'border-gray-300'
+                      errors.state ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                   >
                     <option value="">Select state</option>
@@ -449,7 +449,7 @@ const TeacherOnboarding: React.FC = () => {
 
               {/* Coaching/Tuition Name */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Coaching / Tuition Name</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Coaching / Tuition Name</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">🏫</span>
                   <input
@@ -457,7 +457,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="coachingName"
                     value={formData.coachingName}
                     onChange={handleInputChange}
-                    className="w-full pl-12 pr-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full pl-12 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="e.g. Kumar's Coaching Center (optional)"
                   />
                 </div>
@@ -465,8 +465,8 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Profile Photo</label>
+                <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer">
                   <input
                     type="file"
                     accept="image/*"
@@ -476,7 +476,7 @@ const TeacherOnboarding: React.FC = () => {
                   />
                   <label htmlFor="profileImage" className="cursor-pointer">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       {formData.profileImage ? formData.profileImage.name : 'Click to upload profile photo'}
                     </p>
                     <p className="text-sm text-gray-400 mt-1">JPG, PNG up to 5MB</p>
@@ -489,19 +489,19 @@ const TeacherOnboarding: React.FC = () => {
           {/* Step 2: Professional Qualifications */}
           {step === 2 && (
             <div className="space-y-6">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                 <Award className="w-5 h-5 text-indigo-600" />
                 Professional Qualifications
               </h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Highest Qualification *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Highest Qualification *</label>
                 <select
                   name="qualifications"
                   value={formData.qualifications}
                   onChange={handleInputChange}
                   className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                    errors.qualifications ? 'border-red-500' : 'border-gray-300'
+                    errors.qualifications ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
                   <option value="">Select qualification</option>
@@ -513,25 +513,25 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Institution/University</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Institution/University</label>
                 <input
                   type="text"
                   name="institution"
                   value={formData.institution}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   placeholder="Enter institution name"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Teaching Experience *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Teaching Experience *</label>
                 <select
                   name="experience"
                   value={formData.experience}
                   onChange={handleInputChange}
                   className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                    errors.experience ? 'border-red-500' : 'border-gray-300'
+                    errors.experience ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
                   <option value="">Select experience</option>
@@ -545,7 +545,7 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Subjects You Teach *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subjects You Teach *</label>
                 <div className="flex flex-wrap gap-2">
                   {subjects.map(subject => (
                     <button
@@ -555,7 +555,7 @@ const TeacherOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.subjects.includes(subject)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {subject}
@@ -566,7 +566,7 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Grade Levels *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Grade Levels *</label>
                 <div className="flex flex-wrap gap-2">
                   {grades.map(grade => (
                     <button
@@ -576,7 +576,7 @@ const TeacherOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.grades.includes(grade)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {grade}
@@ -591,13 +591,13 @@ const TeacherOnboarding: React.FC = () => {
           {/* Step 3: Teaching Details */}
           {step === 3 && (
             <div className="space-y-6">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-indigo-600" />
                 Teaching Details
               </h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Teaching Mode *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Teaching Mode *</label>
                 <div className="grid grid-cols-3 gap-3">
                   {[
                     { value: 'online', icon: Video, label: 'Online' },
@@ -611,7 +611,7 @@ const TeacherOnboarding: React.FC = () => {
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
                         formData.teachingMode.includes(mode.value)
                           ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
-                          : 'border-gray-200 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
                       }`}
                     >
                       <mode.icon className="w-6 h-6" />
@@ -623,12 +623,12 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Availability</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Availability</label>
                 <select
                   name="availability"
                   value={formData.availability}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 >
                   <option value="">Select availability</option>
                   <option value="weekdays">Weekdays Only</option>
@@ -639,7 +639,7 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Hourly Rate (₹) *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Hourly Rate (₹) *</label>
                 <div className="relative">
                   <IndianRupee className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                   <input
@@ -648,7 +648,7 @@ const TeacherOnboarding: React.FC = () => {
                     value={formData.hourlyRate}
                     onChange={handleInputChange}
                     className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
-                      errors.hourlyRate ? 'border-red-500' : 'border-gray-300'
+                      errors.hourlyRate ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter hourly rate"
                     min="0"
@@ -658,20 +658,20 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Bio / About You *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Bio / About You *</label>
                 <textarea
                   name="bio"
                   value={formData.bio}
                   onChange={handleInputChange}
                   rows={5}
                   className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none ${
-                    errors.bio ? 'border-red-500' : 'border-gray-300'
+                    errors.bio ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                   placeholder="Tell students about yourself, your teaching style, achievements, and why they should learn from you..."
                 />
                 <div className="flex justify-between mt-1">
                   {errors.bio && <p className="text-red-500 text-sm">{errors.bio}</p>}
-                  <p className="text-sm text-gray-400 ml-auto">{formData.bio.length}/500</p>
+                  <p className="text-sm text-gray-400 dark:text-gray-500 ml-auto">{formData.bio.length}/500</p>
                 </div>
               </div>
             </div>
@@ -680,7 +680,7 @@ const TeacherOnboarding: React.FC = () => {
           {/* Step 4: Verification Documents */}
           {step === 4 && (
             <div className="space-y-6">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                 <FileText className="w-5 h-5 text-indigo-600" />
                 Verification Documents
               </h2>
@@ -693,10 +693,10 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">ID Proof *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ID Proof *</label>
                 <p className="text-sm text-gray-500 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
-                  errors.idProof ? 'border-red-300' : 'border-gray-300'
+                  errors.idProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -707,7 +707,7 @@ const TeacherOnboarding: React.FC = () => {
                   />
                   <label htmlFor="idProof" className="cursor-pointer">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       {formData.idProof ? formData.idProof.name : 'Click to upload ID proof'}
                     </p>
                   </label>
@@ -716,10 +716,10 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Qualification Certificate *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Qualification Certificate *</label>
                 <p className="text-sm text-gray-500 mb-2">Degree certificate or marksheet</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
-                  errors.qualificationProof ? 'border-red-300' : 'border-gray-300'
+                  errors.qualificationProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -730,7 +730,7 @@ const TeacherOnboarding: React.FC = () => {
                   />
                   <label htmlFor="qualificationProof" className="cursor-pointer">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       {formData.qualificationProof ? formData.qualificationProof.name : 'Click to upload certificate'}
                     </p>
                   </label>
@@ -739,9 +739,9 @@ const TeacherOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Experience Proof (Optional)</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Experience Proof (Optional)</label>
                 <p className="text-sm text-gray-500 mb-2">Experience letter, appointment letter, or any proof of teaching experience</p>
-                <div className="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer">
+                <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer">
                   <input
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png"
@@ -751,7 +751,7 @@ const TeacherOnboarding: React.FC = () => {
                   />
                   <label htmlFor="experienceProof" className="cursor-pointer">
                     <Upload className="w-8 h-8 text-gray-400 mx-auto mb-2" />
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       {formData.experienceProof ? formData.experienceProof.name : 'Click to upload (optional)'}
                     </p>
                   </label>
@@ -767,7 +767,7 @@ const TeacherOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-5 h-5 text-indigo-600 rounded mt-0.5"
                   />
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">
                     I agree to the <a href="/terms" className="text-indigo-600 hover:underline">Terms of Service</a> and 
                     <a href="/privacy" className="text-indigo-600 hover:underline"> Privacy Policy</a>
                   </span>
@@ -782,7 +782,7 @@ const TeacherOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-5 h-5 text-indigo-600 rounded mt-0.5"
                   />
-                  <span className="text-sm text-gray-700">
+                  <span className="text-sm text-gray-700 dark:text-gray-300">
                     I authorize CareerPilot to verify my documents and credentials. I confirm that all information 
                     provided is accurate and true.
                   </span>
@@ -798,7 +798,7 @@ const TeacherOnboarding: React.FC = () => {
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

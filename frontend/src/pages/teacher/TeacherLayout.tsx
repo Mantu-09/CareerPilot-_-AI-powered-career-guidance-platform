@@ -183,17 +183,17 @@ const TeacherLayout: React.FC = () => {
       case 'payment': return <IndianRupee className="text-green-500" size={16} />;
       case 'review': return <Star className="text-yellow-500" size={16} />;
       case 'reminder': return <Clock className="text-orange-500" size={16} />;
-      default: return <Bell className="text-gray-500" size={16} />;
+      default: return <Bell className="text-gray-500 dark:text-gray-400" size={16} />;
     }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Mobile Menu Button */}
       <div className="lg:hidden fixed top-4 left-4 z-50">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 bg-white rounded-lg shadow-md hover:bg-gray-50 transition-colors"
+          className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -238,7 +238,7 @@ const TeacherLayout: React.FC = () => {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
                   isActive
-                    ? 'bg-white text-indigo-900 shadow-lg'
+                    ? 'bg-white dark:bg-gray-800 text-indigo-900 shadow-lg dark:shadow-gray-900/30'
                     : 'text-indigo-100 hover:bg-white/10'
                 }`
               }
@@ -255,7 +255,7 @@ const TeacherLayout: React.FC = () => {
             <NavLink
               to="/teacher/onboarding"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg font-medium hover:from-yellow-500 hover:to-orange-600 transition-all shadow-lg"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg font-medium hover:from-yellow-500 hover:to-orange-600 transition-all shadow-lg dark:shadow-gray-900/30"
             >
               <ClipboardCheck size={18} />
               Apply for Verification
@@ -266,7 +266,7 @@ const TeacherLayout: React.FC = () => {
         {/* Quick Actions */}
         {sidebarOpen && (
           <div className="px-4 py-3 border-t border-indigo-700/50">
-            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white text-indigo-900 rounded-lg font-medium hover:bg-indigo-50 transition-colors">
+            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 text-indigo-900 rounded-lg font-medium hover:bg-indigo-50 transition-colors">
               <Video size={18} />
               Start Live Class
             </button>
@@ -296,10 +296,10 @@ const TeacherLayout: React.FC = () => {
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'}`}>
         {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white border-b border-gray-200 shadow-sm">
+        <header className="sticky top-0 z-30 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between h-16 px-4 lg:px-8">
             <div className="flex items-center gap-4 ml-12 lg:ml-0">
-              <h1 className="text-xl font-semibold text-gray-800">
+              <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
                 {menuItems.find(item => 
                   item.exact 
                     ? location.pathname === item.path 
@@ -313,11 +313,11 @@ const TeacherLayout: React.FC = () => {
               <div className="hidden md:flex items-center gap-4 mr-4">
                 <div className="text-right">
                   <p className="text-xs text-gray-500">Today's Sessions</p>
-                  <p className="text-sm font-semibold text-gray-800">3 sessions</p>
+                  <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">3 sessions</p>
                 </div>
                 <div className="w-px h-8 bg-gray-200"></div>
                 <div className="text-right">
-                  <p className="text-xs text-gray-500">This Month</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">This Month</p>
                   <p className="text-sm font-semibold text-green-600">₹24,500</p>
                 </div>
               </div>
@@ -326,7 +326,7 @@ const TeacherLayout: React.FC = () => {
               <div className="relative" ref={notificationsRef}>
                 <button
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className="relative p-2 text-gray-500 hover:bg-gray-100 rounded-full transition-colors"
+                  className="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
                   title="Notifications"
                 >
                   <Bell size={20} />
@@ -338,22 +338,22 @@ const TeacherLayout: React.FC = () => {
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-gray-200 dark:border-gray-700 py-2 z-50">
                     <div className="px-4 py-2 border-b border-gray-100 flex items-center justify-between">
-                      <h3 className="font-semibold text-gray-800">Notifications</h3>
+                      <h3 className="font-semibold text-gray-800 dark:text-gray-100">Notifications</h3>
                       <button className="text-xs text-indigo-600 hover:text-indigo-800">Mark all read</button>
                     </div>
                     <div className="max-h-80 overflow-y-auto">
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
-                          className={`px-4 py-3 hover:bg-gray-50 cursor-pointer flex items-start gap-3 ${
+                          className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 cursor-pointer flex items-start gap-3 ${
                             !notification.read ? 'bg-indigo-50/50' : ''
                           }`}
                         >
                           <div className="mt-0.5">{getNotificationIcon(notification.type)}</div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm text-gray-800">{notification.message}</p>
+                            <p className="text-sm text-gray-800 dark:text-gray-100">{notification.message}</p>
                             <p className="text-xs text-gray-500 mt-0.5">{notification.time}</p>
                           </div>
                           {!notification.read && (
@@ -362,7 +362,7 @@ const TeacherLayout: React.FC = () => {
                         </div>
                       ))}
                     </div>
-                    <div className="px-4 py-2 border-t border-gray-100">
+                    <div className="px-4 py-2 border-t border-gray-100 dark:border-gray-700">
                       <button className="w-full text-center text-sm text-indigo-600 hover:text-indigo-800 font-medium">
                         View all notifications
                       </button>
@@ -381,15 +381,15 @@ const TeacherLayout: React.FC = () => {
                   <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white">
                     {user.firstName?.charAt(0) || user.email.charAt(0).toUpperCase()}
                   </div>
-                  <ChevronDown size={16} className="text-gray-500" />
+                  <ChevronDown size={16} className="text-gray-500 dark:text-gray-400" />
                 </button>
 
                 {dropdownOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-xl border border-gray-200 py-2 z-[200]"
+                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-gray-200 dark:border-gray-700 py-2 z-[200]"
                   >
                     <div className="px-4 py-3 border-b border-gray-100">
-                      <p className="font-medium text-gray-800">
+                      <p className="font-medium text-gray-800 dark:text-gray-100">
                         {user.firstName ? `${user.firstName} ${user.lastName || ''}` : user.email}
                       </p>
                       <p className="text-sm text-gray-500 truncate">{user.email}</p>
@@ -397,22 +397,22 @@ const TeacherLayout: React.FC = () => {
                     </div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/profile'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 items-center gap-2 cursor-pointer"
                     >
                       <User size={16} />
                       My Profile
                     </button>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/settings'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 items-center gap-2 cursor-pointer"
                     >
                       <Settings size={16} />
                       Settings
                     </button>
-                    <div className="border-t border-gray-100 my-1"></div>
+                    <div className="border-t border-gray-100 dark:border-gray-700 my-1"></div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 cursor-pointer"
+                     className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
                     >
                       Back to Platform
                     </button>
@@ -454,7 +454,7 @@ const TeacherLayout: React.FC = () => {
           
           {/* Not Applied Banner - Prominent CTA for unverified teachers */}
           {hasNotApplied && (
-            <div className="mb-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-xl p-6 text-white shadow-lg">
+            <div className="mb-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-xl p-6 text-white shadow-lg dark:shadow-gray-900/30">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
                   <ClipboardCheck className="w-6 h-6" />
@@ -480,7 +480,7 @@ const TeacherLayout: React.FC = () => {
                   </ul>
                   <button 
                     onClick={() => navigate('/teacher/onboarding')}
-                    className="mt-4 px-6 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2 shadow-md"
+                    className="mt-4 px-6 py-3 bg-white dark:bg-gray-800 text-indigo- dark:hover:bg-gray-700600 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2 shadow-md"
                   >
                     <ClipboardCheck size={18} />
                     Complete Application Now

@@ -47,7 +47,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 rounded-3xl border border-indigo-100 shadow-lg"
+        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 rounded-3xl border border-indigo-100 shadow-lg dark:shadow-gray-900/30"
       >
         {/* Animated Icon */}
         <motion.div
@@ -56,7 +56,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           transition={{ type: 'spring', duration: 0.6 }}
           className="relative mx-auto mb-6"
         >
-          <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl">
+          <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl dark:shadow-gray-900/40">
             <Rocket className="w-12 h-12 text-white" />
           </div>
           {/* Sparkle decorations */}
@@ -106,7 +106,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.3 }}
-          className="text-gray-600 max-w-md mx-auto mb-6 text-lg"
+          className="text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6 text-lg"
         >
           {description || `${featureName} is launching soon. ${launchInfo}.`}
         </motion.p>
@@ -116,10 +116,10 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white rounded-full shadow-md border border-gray-100 mb-6"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-100 dark:border-gray-700 mb-6"
         >
           <Clock className="w-4 h-4 text-indigo-500" />
-          <span className="text-sm text-gray-600">We're collecting data to provide you the best results</span>
+          <span className="text-sm text-gray-600 dark:text-gray-300">We're collecting data to provide you the best results</span>
         </motion.div>
 
         {/* Action Buttons */}
@@ -130,7 +130,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           className="flex flex-wrap justify-center gap-3"
         >
           {showNotifyButton && (
-            <button className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg hover:scale-105 transition-all flex items-center gap-2">
+            <button className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium rounded-xl hover:shadow-lg dark:shadow-gray-900/30 hover:scale-105 transition-all flex items-center gap-2">
               <Bell className="w-4 h-4" />
               Notify Me When Available
             </button>
@@ -138,7 +138,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-3 bg-white text-gray-700 font-medium rounded-xl border border-gray-200 hover:bg-gray-50 hover:shadow transition-all flex items-center gap-2"
+              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 hover:shadow transition-all flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Check Again
@@ -153,7 +153,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           transition={{ delay: 0.6 }}
           className="mt-8 max-w-xs mx-auto"
         >
-          <div className="flex justify-between text-xs text-gray-500 mb-2">
+          <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
             <span>Building...</span>
             <span>Almost there!</span>
           </div>
@@ -176,13 +176,13 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-white rounded-2xl shadow-lg border border-gray-100"
+        className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
       >
         <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
           {icon || <Search className="w-10 h-10 text-gray-400" />}
         </div>
         
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">
+        <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
           {title || 'No Results Found'}
         </h3>
         
@@ -202,7 +202,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-2.5 bg-gray-100 text-gray-700 font-medium rounded-lg hover:bg-gray-200 transition flex items-center gap-2"
+              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 transition flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Refresh
@@ -218,13 +218,13 @@ const EmptyState: React.FC<EmptyStateProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-center py-16 px-6 bg-white rounded-2xl shadow-lg border border-gray-100"
+      className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
     >
       <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
         {icon || <Search className="w-10 h-10 text-gray-400" />}
       </div>
       
-      <h3 className="text-xl font-semibold text-gray-800 mb-2">
+      <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-2">
         {title || 'No Data Available'}
       </h3>
       

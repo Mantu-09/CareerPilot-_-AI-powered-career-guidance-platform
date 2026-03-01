@@ -137,11 +137,11 @@ const UserManagement: React.FC = () => {
   const getStatusBadge = (status: string) => {
     const badges: Record<string, string> = {
       active: 'bg-green-100 text-green-800',
-      inactive: 'bg-gray-100 text-gray-800',
+      inactive: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
       suspended: 'bg-red-100 text-red-800',
       pending_verification: 'bg-yellow-100 text-yellow-800'
     };
-    return badges[status] || 'bg-gray-100 text-gray-800';
+    return badges[status] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const getRoleBadge = (role: string) => {
@@ -152,7 +152,7 @@ const UserManagement: React.FC = () => {
       admin: 'bg-red-100 text-red-800',
       super_admin: 'bg-red-200 text-red-900'
     };
-    return badges[role] || 'bg-gray-100 text-gray-800';
+    return badges[role] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const formatRole = (role: string) => role.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -163,7 +163,7 @@ const UserManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">User Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">User Management</h1>
           <p className="text-gray-500">Manage all platform users</p>
         </div>
         <button className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 flex items-center gap-2">
@@ -173,24 +173,24 @@ const UserManagement: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
         <form onSubmit={handleSearch} className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
               <input
                 type="text"
                 placeholder="Search by email or phone..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
           </div>
           <select
             value={roleFilter}
             onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
-            className="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Filter by role"
           >
             <option value="">All Roles</option>
@@ -202,7 +202,7 @@ const UserManagement: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Filter by status"
           >
             <option value="">All Status</option>
@@ -222,21 +222,21 @@ const UserManagement: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-100">
+            <thead className="bg-gray-50 border-b border-gray-100 dark:border-gray-700">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Verified</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Joined</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Login</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Role</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Verified</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Joined</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Last Login</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center">
@@ -245,13 +245,13 @@ const UserManagement: React.FC = () => {
                 </tr>
               ) : users.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={7} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                     No users found
                   </td>
                 </tr>
               ) : (
                 users.map((user) => (
-                  <tr key={user.id} className="hover:bg-gray-50 transition-colors">
+                  <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
@@ -260,7 +260,7 @@ const UserManagement: React.FC = () => {
                           </span>
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900">{user.email}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">{user.email}</p>
                           <p className="text-sm text-gray-500">{user.phone || 'No phone'}</p>
                         </div>
                       </div>
@@ -282,33 +282,33 @@ const UserManagement: React.FC = () => {
                         <UserX className="w-5 h-5 text-gray-400" />
                       )}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">
+                    <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
                       {new Date(user.createdAt).toLocaleDateString()}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">
+                    <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
                       {user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleDateString() : 'Never'}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <div className="relative">
                         <button
                           onClick={() => setActionMenuId(actionMenuId === user.id ? null : user.id)}
-                          className="p-2 hover:bg-gray-100 rounded-lg"
+                          className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                           title="More actions"
                           aria-label="More actions"
                         >
-                          <MoreVertical size={18} className="text-gray-500" />
+                          <MoreVertical size={18} className="text-gray-500 dark:text-gray-400" />
                         </button>
                         {actionMenuId === user.id && (
-                          <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-10">
+                          <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
                             <button
                               onClick={() => { setSelectedUser(user); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
-                              className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                              className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 flex items-center gap-2"
                             >
                               <Eye size={16} /> View Details
                             </button>
                             <button
                               onClick={() => { setSelectedUser(user); setModalMode('edit'); setShowModal(true); setActionMenuId(null); }}
-                              className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                              className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                             >
                               <Edit size={16} /> Edit User
                             </button>
@@ -330,27 +330,27 @@ const UserManagement: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
-          <p className="text-sm text-gray-500">
+        <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {(page - 1) * 20 + 1} to {Math.min(page * 20, total)} of {total} users
           </p>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
               title="Previous page"
               aria-label="Previous page"
             >
               <ChevronLeft size={18} />
             </button>
-            <span className="px-4 py-2 text-sm text-gray-700">
+            <span className="px-4 py-2 text-sm text-gray-700 dark:text-gray-300">
               Page {page} of {totalPages}
             </span>
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="p-2 border border-gray-200 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50"
               title="Next page"
               aria-label="Next page"
             >
@@ -374,36 +374,36 @@ const UserManagement: React.FC = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white rounded-xl shadow-xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-lg w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">
+              <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'view' ? 'User Details' : 'Edit User'}
                 </h2>
-                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 rounded-lg" title="Close" aria-label="Close">
+                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Close" aria-label="Close">
                   <X size={20} />
                 </button>
               </div>
               <div className="p-6 space-y-4">
                 <div>
-                  <label htmlFor="user-email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                  <label htmlFor="user-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
                   <input
                     id="user-email"
                     type="email"
                     value={selectedUser.email}
                     disabled
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900"
                   />
                 </div>
                 <div>
-                  <label htmlFor="user-role" className="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                  <label htmlFor="user-role" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role</label>
                   <select
                     id="user-role"
                     value={selectedUser.role}
                     onChange={(e) => setSelectedUser({ ...selectedUser, role: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg disabled:bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
                   >
                     <option value="student">Student</option>
                     <option value="parent">Parent</option>
@@ -412,13 +412,13 @@ const UserManagement: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="user-status" className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                  <label htmlFor="user-status" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
                   <select
                     id="user-status"
                     value={selectedUser.status}
                     onChange={(e) => setSelectedUser({ ...selectedUser, status: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg disabled:bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -435,14 +435,14 @@ const UserManagement: React.FC = () => {
                     disabled={modalMode === 'view'}
                     className="w-4 h-4 text-primary-600 rounded"
                   />
-                  <label htmlFor="user-email-verified" className="text-sm text-gray-700">Email Verified</label>
+                  <label htmlFor="user-email-verified" className="text-sm text-gray-700 dark:text-gray-300">Email Verified</label>
                 </div>
               </div>
               {modalMode === 'edit' && (
                 <div className="p-6 border-t border-gray-100 flex justify-end gap-3">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50"
+                    className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50"
                   >
                     Cancel
                   </button>

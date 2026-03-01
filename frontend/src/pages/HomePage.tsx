@@ -110,7 +110,7 @@ const HomePage: React.FC = () => {
       )}
 
       {/* Main Ad Carousel - Top of Page */}
-   <section className="bg-gradient-to-b from-slate-50 to-white pt-4 pb-0 px-4 sm:px-6 lg:px-8">
+   <section className="bg-gradient-to-b from-slate-50 to-white dark:from-gray-900 dark:to-gray-800 pt-4 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <AdBanner variant="carousel" autoPlay={true} interval={5000} />
           
@@ -122,7 +122,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Hero Section */}
-      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50">
+      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
@@ -143,13 +143,13 @@ const HomePage: React.FC = () => {
                 #1 Career Guidance Platform in India
               </div>
               
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight mb-6">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-6">
                 Navigate Your
                 <span className="block gradient-text">Career Journey</span>
                 With Confidence
               </h1>
               
-              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+              <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 leading-relaxed">
                 Connect with expert teachers, career counselors, and discover your 
                 true potential through personalized assessments and AI-powered guidance.
               </p>
@@ -165,7 +165,7 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* Trust Badges */}
-              <div className="flex items-center gap-6 text-sm text-gray-500">
+              <div className="flex items-center gap-6 text-sm text-gray-500 dark:text-gray-400">
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-green-500" />
                   <span>Verified Experts</span>
@@ -204,13 +204,13 @@ const HomePage: React.FC = () => {
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 z-20"
+                className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
               >
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
                   <Star className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-800">4.9 Rating</p>
+                  <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
                   <p className="text-sm text-gray-500">10k+ Reviews</p>
                 </div>
               </motion.div>
@@ -218,13 +218,13 @@ const HomePage: React.FC = () => {
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-                className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3 z-20"
+                className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
               >
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
                   <Users className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-800">500+ Mentors</p>
+                  <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
                   <p className="text-sm text-gray-500">Ready to help</p>
                 </div>
               </motion.div>
@@ -235,13 +235,13 @@ const HomePage: React.FC = () => {
         {/* Wave Divider */}
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="white"/>
+            <path d="M0 120L60 105C120 90 240 60 360 45C480 30 600 30 720 37.5C840 45 960 60 1080 67.5C1200 75 1320 75 1380 75L1440 75V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" className="fill-white dark:fill-gray-900"/>
           </svg>
         </div>
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -256,7 +256,7 @@ const HomePage: React.FC = () => {
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-2xl flex items-center justify-center">
                   <stat.icon className="w-8 h-8 text-primary-600" />
                 </div>
-                <div className="text-3xl md:text-4xl font-bold text-gray-900 mb-1">{stat.value}</div>
+                <div className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</div>
                 <div className="text-gray-500">{stat.label}</div>
               </motion.div>
             ))}
@@ -265,7 +265,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -294,7 +294,7 @@ const HomePage: React.FC = () => {
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                     <feature.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-800 mb-3 group-hover:text-primary-600 transition-colors">
+                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-primary-600 transition-colors">
                     {feature.title}
                   </h3>
                   <p className="text-gray-600 leading-relaxed">
@@ -311,14 +311,14 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Ad Section */}
-      <section className="py-8 bg-white">
+      <section className="py-8 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <AdBanner variant="featured" showClose={true} />
         </div>
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.div
@@ -351,13 +351,13 @@ const HomePage: React.FC = () => {
                 viewport={{ once: true }}
                 className="relative text-center"
               >
-                <div className="w-16 h-16 mx-auto mb-6 bg-primary-600 rounded-full flex items-center justify-center text-white text-2xl font-bold relative z-10 shadow-lg">
+                <div className="w-16 h-16 mx-auto mb-6 bg-primary-600 rounded-full flex items-center justify-center text-white text-2xl font-bold relative z-10 shadow-lg dark:shadow-gray-900/30">
                   {item.step}
                 </div>
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-2xl flex items-center justify-center">
                   <item.icon className="w-8 h-8 text-primary-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-3">{item.title}</h3>
+                <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3">{item.title}</h3>
                 <p className="text-gray-600">{item.description}</p>
               </motion.div>
             ))}
@@ -390,7 +390,7 @@ const HomePage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-xl"
+                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl dark:shadow-gray-900/40"
               >
                 <div className="flex items-center gap-4 mb-6">
                   <img
@@ -399,7 +399,7 @@ const HomePage: React.FC = () => {
                     className="w-14 h-14 rounded-full object-cover"
                   />
                   <div>
-                    <h4 className="font-semibold text-gray-800">{testimonial.name}</h4>
+                    <h4 className="font-semibold text-gray-800 dark:text-gray-100">{testimonial.name}</h4>
                     <p className="text-gray-500 text-sm">{testimonial.role}</p>
                   </div>
                 </div>
@@ -408,7 +408,7 @@ const HomePage: React.FC = () => {
                     <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
                   ))}
                 </div>
-                <p className="text-gray-600 italic">"{testimonial.quote}"</p>
+                <p className="text-gray-600 dark:text-gray-300 italic">"{testimonial.quote}"</p>
               </motion.div>
             ))}
           </div>
@@ -416,7 +416,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -424,7 +424,7 @@ const HomePage: React.FC = () => {
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
               Ready to Start Your Journey?
             </h2>
             <p className="text-xl text-gray-600 mb-8">
@@ -433,7 +433,7 @@ const HomePage: React.FC = () => {
             
             <div className="flex flex-wrap justify-center gap-4 mb-12">
               {benefits.map((benefit) => (
-                <div key={benefit} className="flex items-center gap-2 text-gray-700">
+                <div key={benefit} className="flex items-center gap-2 text-gray-700 dark:text-gray-300">
                   <CheckCircle className="w-5 h-5 text-green-500" />
                   <span>{benefit}</span>
                 </div>
@@ -532,13 +532,13 @@ const HomePage: React.FC = () => {
                     
                     {/* Social Links */}
                     <div className="flex justify-center gap-4 mt-6">
-                      <a href="www.linkedin.com/in/mantu-kumar2004" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Linkedin className="w-5 h-5 text-white" />
                       </a>
-                      <a href="#" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <a href="#" aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
                       </a>
-                      <a href="#" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <a href="#" aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
                       </a>
                     </div>

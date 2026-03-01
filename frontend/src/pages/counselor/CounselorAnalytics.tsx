@@ -57,24 +57,24 @@ const CounselorAnalytics: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Analytics</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Analytics</h1>
           <p className="text-gray-500 mt-1">Track your performance and insights</p>
         </div>
         <div className="flex items-center space-x-3">
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
             {(['week', 'month', 'quarter', 'year'] as const).map((p) => (
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
                 className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors capitalize ${
-                  period === p ? 'bg-white shadow-sm text-teal-600' : 'text-gray-600'
+                  period === p ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600' : 'text-gray-600 dark:text-gray-300'
                 }`}
               >
                 {p}
               </button>
             ))}
           </div>
-          <button className="inline-flex items-center px-4 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+          <button className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
             <Download className="w-5 h-5 mr-2" />
             Export
           </button>
@@ -83,7 +83,7 @@ const CounselorAnalytics: React.FC = () => {
 
       {/* Key Metrics */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center">
               <Users className="w-6 h-6 text-teal-600" />
@@ -96,13 +96,13 @@ const CounselorAnalytics: React.FC = () => {
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.clients.total}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.clients.total}</p>
             <p className="text-gray-500 text-sm">Total Clients</p>
             <p className="text-xs text-teal-600 mt-1">+{stats.clients.new} new this {period}</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
               <Calendar className="w-6 h-6 text-cyan-600" />
@@ -110,13 +110,13 @@ const CounselorAnalytics: React.FC = () => {
             <span className="text-sm font-medium text-gray-500">{stats.sessions.completionRate}%</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.sessions.total}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.sessions.total}</p>
             <p className="text-gray-500 text-sm">Sessions</p>
             <p className="text-xs text-cyan-600 mt-1">{stats.sessions.completed} completed</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
               <DollarSign className="w-6 h-6 text-emerald-600" />
@@ -129,13 +129,13 @@ const CounselorAnalytics: React.FC = () => {
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">₹{stats.earnings.total.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.earnings.total.toLocaleString()}</p>
             <p className="text-gray-500 text-sm">Earnings</p>
             <p className="text-xs text-emerald-600 mt-1">Avg ₹{stats.earnings.average.toLocaleString()}/session</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
               <Star className="w-6 h-6 text-amber-600" />
@@ -143,7 +143,7 @@ const CounselorAnalytics: React.FC = () => {
             <span className="text-sm font-medium text-amber-500">{stats.reviews.total} reviews</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.reviews.average}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.reviews.average}</p>
             <p className="text-gray-500 text-sm">Avg Rating</p>
             <p className="text-xs text-amber-600 mt-1">+{stats.reviews.newCount} new reviews</p>
           </div>
@@ -152,8 +152,8 @@ const CounselorAnalytics: React.FC = () => {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Sessions Chart */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-800 mb-6">Weekly Sessions</h2>
+        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100 mb-6">Weekly Sessions</h2>
           <div className="flex items-end space-x-4 h-48">
             {weeklyData.map((day, idx) => (
               <div key={idx} className="flex-1 flex flex-col items-center">
@@ -161,14 +161,14 @@ const CounselorAnalytics: React.FC = () => {
                   className="w-full bg-gradient-to-t from-teal-500 to-cyan-400 rounded-t-lg transition-all hover:from-teal-400 hover:to-cyan-300"
                   style={{ height: `${(day.sessions / maxSessions) * 100}%`, minHeight: day.sessions > 0 ? '20px' : '4px' }}
                 ></div>
-                <span className="text-xs text-gray-500 mt-2">{day.day}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400 mt-2">{day.day}</span>
               </div>
             ))}
           </div>
-          <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
+          <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
             <div>
               <p className="text-sm text-gray-500">Total Sessions</p>
-              <p className="text-lg font-semibold text-gray-800">{weeklyData.reduce((sum, d) => sum + d.sessions, 0)}</p>
+              <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">{weeklyData.reduce((sum, d) => sum + d.sessions, 0)}</p>
             </div>
             <div>
               <p className="text-sm text-gray-500">Total Earnings</p>
@@ -176,22 +176,22 @@ const CounselorAnalytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Busiest Day</p>
-              <p className="text-lg font-semibold text-gray-800">Tuesday</p>
+              <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">Tuesday</p>
             </div>
           </div>
         </div>
 
         {/* Session Types */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-800 mb-6">Session Types</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100 mb-6">Session Types</h2>
           <div className="space-y-4">
             {sessionTypes.map((type, idx) => (
               <div key={idx}>
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-gray-600">{type.type}</span>
-                  <span className="font-medium text-gray-800">{type.count} ({type.percentage}%)</span>
+                  <span className="font-medium text-gray-800 dark:text-gray-100">{type.count} ({type.percentage}%)</span>
                 </div>
-                <div className="w-full bg-gray-100 rounded-full h-2">
+                <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                   <div 
                     className={`h-2 rounded-full ${
                       idx === 0 ? 'bg-teal-500' : idx === 1 ? 'bg-cyan-500' : 'bg-blue-500'
@@ -202,14 +202,14 @@ const CounselorAnalytics: React.FC = () => {
               </div>
             ))}
           </div>
-          <div className="mt-6 pt-4 border-t border-gray-100">
+          <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
             <div className="flex items-center justify-between">
               <span className="text-sm text-gray-500">Avg Duration</span>
-              <span className="font-medium text-gray-800">52 mins</span>
+              <span className="font-medium text-gray-800 dark:text-gray-100">52 mins</span>
             </div>
             <div className="flex items-center justify-between mt-2">
               <span className="text-sm text-gray-500">Peak Hours</span>
-              <span className="font-medium text-gray-800">10AM - 2PM</span>
+              <span className="font-medium text-gray-800 dark:text-gray-100">10AM - 2PM</span>
             </div>
           </div>
         </div>
@@ -217,8 +217,8 @@ const CounselorAnalytics: React.FC = () => {
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Top Clients */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-800 mb-4">Top Clients</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Top Clients</h2>
           <div className="space-y-4">
             {topClients.map((client, idx) => (
               <div key={idx} className="flex items-center justify-between">
@@ -227,7 +227,7 @@ const CounselorAnalytics: React.FC = () => {
                     {client.name.split(' ').map(n => n[0]).join('')}
                   </div>
                   <div>
-                    <p className="font-medium text-gray-800">{client.name}</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-100">{client.name}</p>
                     <p className="text-xs text-gray-500">{client.sessions} sessions</p>
                   </div>
                 </div>
@@ -238,18 +238,18 @@ const CounselorAnalytics: React.FC = () => {
         </div>
 
         {/* Performance Metrics */}
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <h2 className="font-semibold text-gray-800 mb-4">Performance Metrics</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Performance Metrics</h2>
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
                   <Target className="w-4 h-4 text-teal-500" />
-                  <span className="text-gray-600">Session Completion Rate</span>
+                  <span className="text-gray-600 dark:text-gray-300">Session Completion Rate</span>
                 </div>
                 <span className="font-semibold text-teal-600">{stats.sessions.completionRate}%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-teal-500 h-2 rounded-full" style={{ width: `${stats.sessions.completionRate}%` }}></div>
               </div>
             </div>
@@ -257,11 +257,11 @@ const CounselorAnalytics: React.FC = () => {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
                   <Activity className="w-4 h-4 text-cyan-500" />
-                  <span className="text-gray-600">Client Retention</span>
+                  <span className="text-gray-600 dark:text-gray-300">Client Retention</span>
                 </div>
                 <span className="font-semibold text-cyan-600">87%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-cyan-500 h-2 rounded-full" style={{ width: '87%' }}></div>
               </div>
             </div>
@@ -269,11 +269,11 @@ const CounselorAnalytics: React.FC = () => {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
                   <Clock className="w-4 h-4 text-blue-500" />
-                  <span className="text-gray-600">Response Time</span>
+                  <span className="text-gray-600 dark:text-gray-300">Response Time</span>
                 </div>
                 <span className="font-semibold text-blue-600">2.5 hrs</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-blue-500 h-2 rounded-full" style={{ width: '75%' }}></div>
               </div>
             </div>
@@ -281,11 +281,11 @@ const CounselorAnalytics: React.FC = () => {
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-2">
                   <Star className="w-4 h-4 text-amber-500" />
-                  <span className="text-gray-600">Client Satisfaction</span>
+                  <span className="text-gray-600 dark:text-gray-300">Client Satisfaction</span>
                 </div>
                 <span className="font-semibold text-amber-600">96%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-amber-500 h-2 rounded-full" style={{ width: '96%' }}></div>
               </div>
             </div>

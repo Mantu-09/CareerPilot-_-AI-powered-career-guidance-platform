@@ -261,7 +261,7 @@ export const MapView: React.FC<MapViewProps> = ({
 
   // Style switcher component
   const StyleSwitcher = () => (
-    <div className="absolute top-2 left-2 z-10 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-1">
+    <div className="absolute top-2 left-2 z-10 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 p-1">
       <select
         value={currentStyle}
         onChange={(e) => {
@@ -329,10 +329,10 @@ export const MapView: React.FC<MapViewProps> = ({
 // Helper function to get marker icon SVG
 function getMarkerIcon(icon: string): string {
   const iconMap: Record<string, string> = {
-    home: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
-    school: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>',
-    marker: '<svg width="12" height="12" viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="8"/></svg>',
-    star: '<svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'
+    home: '<svg width="16" height="16" viewBox="0 0 24 24" className="fill-white dark:fill-gray-900"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>',
+    school: '<svg width="16" height="16" viewBox="0 0 24 24" className="fill-white dark:fill-gray-900"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>',
+    marker: '<svg width="12" height="12" viewBox="0 0 24 24" className="fill-white dark:fill-gray-900"><circle cx="12" cy="12" r="8"/></svg>',
+    star: '<svg width="16" height="16" viewBox="0 0 24 24" className="fill-white dark:fill-gray-900"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'
   };
   return iconMap[icon] || iconMap.marker;
 }

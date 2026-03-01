@@ -268,7 +268,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 {/* CTA Button */}
                 <a
                   href={sampleAds[currentIndex].ctaLink}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white text-gray-900 rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-100 transition-all shadow-lg hover:shadow-xl w-fit"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 hover:shadow-xl w-fit"
                 >
                   {sampleAds[currentIndex].ctaText}
                   <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -325,7 +325,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               onClick={() => setCurrentIndex(index)}
               className={`h-1.5 rounded-full transition-all ${
                 index === currentIndex 
-                  ? 'w-6 bg-white' 
+                  ? 'w-6 bg-white dark:bg-gray-800' 
                   : 'w-1.5 bg-white/50 hover:bg-white/70'
               }`}
             />
@@ -380,8 +380,8 @@ const AdBanner: React.FC<AdBannerProps> = ({
       >
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-white rounded-full -translate-y-1/2 translate-x-1/2" />
-          <div className="absolute bottom-0 left-0 w-48 sm:w-64 h-48 sm:h-64 bg-white rounded-full translate-y-1/2 -translate-x-1/2" />
+          <div className="absolute top-0 right-0 w-64 sm:w-96 h-64 sm:h-96 bg-white dark:bg-gray-800 rounded-full -translate-y-1/2 translate-x-1/2" />
+          <div className="absolute bottom-0 left-0 w-48 sm:w-64 h-48 sm:h-64 bg-white dark:bg-gray-800 rounded-full translate-y-1/2 -translate-x-1/2" />
         </div>
 
         <div className="relative p-4 sm:p-6 md:p-8 flex flex-col md:flex-row items-center gap-4 sm:gap-6">
@@ -411,7 +411,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
 
             <a
               href={ad.ctaLink}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-white text-gray-900 rounded-full text-sm font-bold hover:bg-gray-100 transition-all shadow-lg"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30"
             >
               {ad.ctaText}
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -473,7 +473,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href="/premium"
-              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 transition-all whitespace-nowrap"
+              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 transition-all whitespace-nowrap"
             >
               Claim Now
             </a>

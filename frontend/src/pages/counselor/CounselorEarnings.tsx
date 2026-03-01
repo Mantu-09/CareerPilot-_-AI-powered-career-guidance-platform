@@ -61,7 +61,7 @@ const CounselorEarnings: React.FC = () => {
       case 'failed':
         return 'bg-red-100 text-red-700';
       default:
-        return 'bg-gray-100 text-gray-700';
+        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
@@ -80,7 +80,7 @@ const CounselorEarnings: React.FC = () => {
       case 'refund':
         return <ArrowDownRight className="w-5 h-5 text-red-500" />;
       default:
-        return <DollarSign className="w-5 h-5 text-gray-500" />;
+        return <DollarSign className="w-5 h-5 text-gray-500 dark:text-gray-400" />;
     }
   };
 
@@ -102,15 +102,15 @@ const CounselorEarnings: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Earnings</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Earnings</h1>
           <p className="text-gray-500 mt-1">Track your income and payment history</p>
         </div>
         <div className="flex space-x-3">
-          <button className="inline-flex items-center px-4 py-2 border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+          <button className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
             <Download className="w-5 h-5 mr-2" />
             Export
           </button>
-          <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-lg transition-shadow">
+          <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
             <Wallet className="w-5 h-5 mr-2" />
             Withdraw
           </button>
@@ -119,7 +119,7 @@ const CounselorEarnings: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-gradient-to-br from-teal-100 to-cyan-100 rounded-lg flex items-center justify-center">
               <DollarSign className="w-6 h-6 text-teal-600" />
@@ -130,12 +130,12 @@ const CounselorEarnings: React.FC = () => {
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">₹{stats.totalEarnings.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.totalEarnings.toLocaleString()}</p>
             <p className="text-gray-500 text-sm">Total Earnings</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
               <ArrowUpRight className="w-6 h-6 text-emerald-600" />
@@ -143,47 +143,47 @@ const CounselorEarnings: React.FC = () => {
             <span className="text-sm text-gray-500">This month</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">₹{stats.thisMonth.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.thisMonth.toLocaleString()}</p>
             <p className="text-gray-500 text-sm">Monthly Revenue</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
               <Clock className="w-6 h-6 text-amber-600" />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">₹{stats.pending.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.pending.toLocaleString()}</p>
             <p className="text-gray-500 text-sm">Pending Payout</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
               <Calendar className="w-6 h-6 text-cyan-600" />
             </div>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.sessions}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.sessions}</p>
             <p className="text-gray-500 text-sm">Sessions This Month</p>
           </div>
         </div>
       </div>
 
       {/* Chart Placeholder */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="font-semibold text-gray-800">Earnings Overview</h2>
-          <div className="flex bg-gray-100 rounded-lg p-1">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100">Earnings Overview</h2>
+          <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
             {(['week', 'month', 'year'] as const).map((p) => (
               <button
                 key={p}
                 onClick={() => setPeriod(p)}
                 className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors capitalize ${
-                  period === p ? 'bg-white shadow-sm text-teal-600' : 'text-gray-600'
+                  period === p ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600' : 'text-gray-600 dark:text-gray-300'
                 }`}
               >
                 {p}
@@ -194,19 +194,19 @@ const CounselorEarnings: React.FC = () => {
         <div className="h-64 flex items-center justify-center bg-gradient-to-br from-teal-50 to-cyan-50 rounded-lg">
           <div className="text-center">
             <TrendingUp className="w-12 h-12 text-teal-300 mx-auto mb-2" />
-            <p className="text-gray-500">Earnings chart visualization</p>
+            <p className="text-gray-500 dark:text-gray-400">Earnings chart visualization</p>
           </div>
         </div>
       </div>
 
       {/* Transactions */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100">
-        <div className="p-5 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <h2 className="font-semibold text-gray-800">Transaction History</h2>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <h2 className="font-semibold text-gray-800 dark:text-gray-100">Transaction History</h2>
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
           >
             <option value="all">All Transactions</option>
             <option value="completed">Completed</option>
@@ -214,7 +214,7 @@ const CounselorEarnings: React.FC = () => {
             <option value="pending">Pending</option>
           </select>
         </div>
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-gray-100 dark:divide-gray-700">
           {filteredEarnings.map((earning) => (
             <div
               key={earning.id}
@@ -225,13 +225,13 @@ const CounselorEarnings: React.FC = () => {
                   {getTypeIcon(earning.type)}
                 </div>
                 <div>
-                  <p className="font-medium text-gray-800">{earning.description}</p>
+                  <p className="font-medium text-gray-800 dark:text-gray-100">{earning.description}</p>
                   <div className="flex items-center space-x-2 mt-1">
                     {earning.clientName && (
-                      <span className="text-sm text-gray-500">{earning.clientName}</span>
+                      <span className="text-sm text-gray-500 dark:text-gray-400">{earning.clientName}</span>
                     )}
                     <span className="text-sm text-gray-400">•</span>
-                    <span className="text-sm text-gray-500">
+                    <span className="text-sm text-gray-500 dark:text-gray-400">
                       {new Date(earning.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
                   </div>
@@ -250,7 +250,7 @@ const CounselorEarnings: React.FC = () => {
             </div>
           ))}
         </div>
-        <div className="p-4 border-t border-gray-100">
+        <div className="p-4 border-t border-gray-100 dark:border-gray-700">
           <button className="w-full text-center text-teal-600 hover:text-teal-700 font-medium text-sm flex items-center justify-center">
             View All Transactions
             <ChevronRight className="w-4 h-4 ml-1" />
@@ -260,33 +260,33 @@ const CounselorEarnings: React.FC = () => {
 
       {/* Payment Methods */}
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-          <h3 className="font-semibold text-gray-800 mb-4">Payout Settings</h3>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+          <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Payout Settings</h3>
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+            <div className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
                   <CreditCard className="w-5 h-5 text-blue-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-800">Bank Transfer</p>
+                  <p className="font-medium text-gray-800 dark:text-gray-100">Bank Transfer</p>
                   <p className="text-sm text-gray-500">HDFC Bank ****4521</p>
                 </div>
               </div>
               <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Primary</span>
             </div>
-            <button className="w-full py-2 border border-dashed border-gray-300 text-gray-500 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="w-full py-2 border border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded-lg hover:bg-gray-50 transition-colors">
               + Add Payment Method
             </button>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-          <h3 className="font-semibold text-gray-800 mb-4">Payout Schedule</h3>
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+          <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Payout Schedule</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-gray-600">Payout frequency</span>
-              <select className="px-3 py-2 border border-gray-200 rounded-lg">
+              <select className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg">
                 <option value="weekly">Weekly</option>
                 <option value="biweekly" selected>Bi-weekly</option>
                 <option value="monthly">Monthly</option>
@@ -294,16 +294,16 @@ const CounselorEarnings: React.FC = () => {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-gray-600">Minimum payout</span>
-              <span className="font-medium text-gray-800">₹500</span>
+              <span className="font-medium text-gray-800 dark:text-gray-100">₹500</span>
             </div>
             <div className="flex items-center justify-between">
               <span className="text-gray-600">Next payout</span>
               <span className="font-medium text-teal-600">Jan 25, 2024</span>
             </div>
-            <div className="pt-4 border-t border-gray-100">
+            <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
               <div className="flex items-center justify-between">
                 <span className="text-gray-600">Available for withdrawal</span>
-                <span className="text-xl font-bold text-gray-800">₹{stats.pending.toLocaleString()}</span>
+                <span className="text-xl font-bold text-gray-800 dark:text-gray-100">₹{stats.pending.toLocaleString()}</span>
               </div>
             </div>
           </div>
