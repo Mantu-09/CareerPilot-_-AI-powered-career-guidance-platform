@@ -5,7 +5,7 @@ import path from 'path';
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
 export const config = {
-  port: parseInt(process.env.PAPERS_SERVICE_PORT || '3004', 10),
+  port: parseInt(process.env.PAPERS_SERVICE_PORT || '3012', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
   
   database: {
