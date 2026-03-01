@@ -12,13 +12,7 @@ import {
   CheckCircle,
   Sparkles,
   ChevronDown,
-  Users,
-  GraduationCap,
-  BookOpen,
-  Compass,
-  Handshake,
-  Home
-} from 'lucide-react';
+  Users,} from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const RegisterPage: React.FC = () => {

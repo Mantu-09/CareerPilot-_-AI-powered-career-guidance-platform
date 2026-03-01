@@ -20,7 +20,6 @@ import {
   Upload,
   Building2,
   Edit,
-  ImageIcon
 } from 'lucide-react';
 
 interface Property {
@@ -239,9 +238,9 @@ const AccommodationManagement: React.FC = () => {
     is_furnished: true
   });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab]);
 
   const fetchData = async () => {

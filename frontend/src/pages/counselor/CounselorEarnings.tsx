@@ -1,19 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
   DollarSign,
-  TrendingUp,
-  TrendingDown,
-  Calendar,
-  Download,
-  Filter,
-  CreditCard,
+  TrendingUp,  Calendar,
+  Download,  CreditCard,
   Wallet,
   ArrowUpRight,
   ArrowDownRight,
   Clock,
-  CheckCircle,
-  AlertCircle,
-  FileText,
+  CheckCircle,  FileText,
   ChevronRight
 } from 'lucide-react';
 

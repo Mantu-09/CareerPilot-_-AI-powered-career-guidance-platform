@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search, Plus, Edit2, Trash2, Eye, Filter, ChevronDown, ChevronUp,
-  Building2, BookOpen, Star, BarChart3, MapPin, Phone, Mail, Globe,
-  Users, Award, CheckCircle, XCircle, Clock, AlertCircle, RefreshCw,
-  X, Check, ChevronLeft, ChevronRight, Download, Upload, MoreVertical,
-  TrendingUp, Target, GraduationCap, Layers, Video, Wifi, Home
+  Search, Plus, Edit2, Trash2,
+  Building2, BookOpen, Star, BarChart3, MapPin, Phone,
+  Users, Award, CheckCircle, AlertCircle, RefreshCw,
+  X, Check, ChevronLeft, ChevronRight,
+  TrendingUp, Target, Layers, Wifi
 } from 'lucide-react';
 
 const API_BASE = 'http://localhost:3001/api/v1/coaching';

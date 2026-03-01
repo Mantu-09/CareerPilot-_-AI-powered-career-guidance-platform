@@ -11,10 +11,7 @@ import {
   Smartphone,
   Mail,
   Eye,
-  EyeOff,
-  ChevronRight,
-  Check,
-  X,
+  EyeOff,  X,
   AlertTriangle,
   Trash2,
   Download

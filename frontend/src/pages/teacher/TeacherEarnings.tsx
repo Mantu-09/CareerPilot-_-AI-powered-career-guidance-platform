@@ -1,19 +1,12 @@
 import React, { useState } from 'react';
 import {
   DollarSign,
-  TrendingUp,
-  TrendingDown,
-  Download,
-  Calendar,
-  Filter,
-  CreditCard,
+  TrendingUp,  Download,  CreditCard,
   Wallet,
   ArrowUpRight,
   ArrowDownRight,
   Clock,
-  CheckCircle,
-  XCircle,
-  ChevronRight,
+  CheckCircle,  ChevronRight,
   Plus,
   Edit2,
   BanknoteIcon as Bank
@@ -39,10 +32,10 @@ const TeacherEarnings: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('month');
   const [showPayoutModal, setShowPayoutModal] = useState(false);
   const [showAddPaymentModal, setShowAddPaymentModal] = useState(false);
-  const [earningsData, setEarningsData] = useState(initialEarningsData);
-  const [transactions, setTransactions] = useState(initialTransactions);
-  const [monthlyData, setMonthlyData] = useState(initialMonthlyData);
-  const [paymentMethods, setPaymentMethods] = useState(initialPaymentMethods);
+  const [earningsData] = useState(initialEarningsData);
+  const [transactions] = useState(initialTransactions);
+  const [monthlyData] = useState(initialMonthlyData);
+  const [paymentMethods] = useState(initialPaymentMethods);
 
   const getTransactionIcon = (type: string) => {
     switch (type) {

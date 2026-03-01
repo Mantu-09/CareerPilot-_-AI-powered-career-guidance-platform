@@ -11,15 +11,9 @@ import {
   User,
   Check,
   CheckCheck,
-  Clock,
-  Star,
-  Archive,
+  Clock,  Archive,
   Trash2,
-  Pin,
-  Bell,
-  BellOff,
-  X,
-  ChevronLeft
+  Pin,  BellOff,  ChevronLeft
 } from 'lucide-react';
 
 // Empty initial data - will be populated from API
@@ -28,8 +22,8 @@ const initialConversations: any[] = [];
 const initialMessages: any[] = [];
 
 const TeacherMessages: React.FC = () => {
-  const [conversations, setConversations] = useState<any[]>(initialConversations);
-  const [messages, setMessages] = useState<any[]>(initialMessages);
+  const [conversations] = useState<any[]>(initialConversations);
+  const [messages] = useState<any[]>(initialMessages);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedConversation, setSelectedConversation] = useState<any>(null);
   const [messageText, setMessageText] = useState('');

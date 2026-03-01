@@ -6,17 +6,11 @@ import {
   Settings,
   Plus,
   Edit,
-  Trash2,
-  Eye,
-  Check,
+  Trash2,  Check,
   X,
-  Lock,
-  Unlock,
-  ChevronDown,
+  Lock,  ChevronDown,
   ChevronRight,
-  Search,
-  AlertTriangle,
-  Save
+  Search,  Save
 } from 'lucide-react';
 
 interface Permission {
@@ -41,10 +35,10 @@ const RolePermissionManager: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'roles' | 'permissions'>('roles');
   const [roles, setRoles] = useState<Role[]>([]);
   const [permissions, setPermissions] = useState<Permission[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState<'create' | 'edit'>('create');
-  const [selectedRole, setSelectedRole] = useState<Role | null>(null);
+  const [, setSelectedRole] = useState<Role | null>(null);
   const [expandedModule, setExpandedModule] = useState<string | null>(null);
   const [search, setSearch] = useState('');
 

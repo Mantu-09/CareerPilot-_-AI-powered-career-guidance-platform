@@ -45,13 +45,10 @@ const FinancialManagement: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'overview' | 'transactions' | 'subscriptions' | 'payouts'>('overview');
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [subscriptions, setSubscriptions] = useState<SubscriptionPlan[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [typeFilter, setTypeFilter] = useState('all');
-  const [dateRange, setDateRange] = useState({ start: '', end: '' });
-
-  const stats = {
+  const [typeFilter, setTypeFilter] = useState('all');  const stats = {
     totalRevenue: 2456000,
     monthlyRevenue: 345000,
     revenueGrowth: 12.5,

@@ -36,6 +36,7 @@ const RoommateMatches: React.FC = () => {
       return;
     }
     fetchMatches();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterStatus]);
 
   const fetchMatches = async () => {

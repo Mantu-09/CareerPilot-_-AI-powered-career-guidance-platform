@@ -7,18 +7,13 @@ import {
   File,
   Video,
   Image,
-  Link,
-  Plus,
-  Search,
+  Link,  Search,
   Filter,
   MoreVertical,
   Edit2,
   Trash2,
   Share2,
-  Eye,
-  Clock,
-  Users,
-  ChevronRight,
+  Eye,  ChevronRight,
   X,
   FolderPlus
 } from 'lucide-react';
@@ -42,9 +37,9 @@ const TeacherMaterials: React.FC = () => {
   const [selectedFolder, setSelectedFolder] = useState<string | null>(null);
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [showCreateFolderModal, setShowCreateFolderModal] = useState(false);
-  const [folders, setFolders] = useState(initialFolders);
-  const [materials, setMaterials] = useState(initialMaterials);
-  const [stats, setStats] = useState(initialStats);
+  const [folders] = useState(initialFolders);
+  const [materials] = useState(initialMaterials);
+  const [stats] = useState(initialStats);
 
   const getFileIcon = (type: string) => {
     switch (type) {

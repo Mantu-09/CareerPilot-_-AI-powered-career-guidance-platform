@@ -81,13 +81,17 @@ const ChatbotManagement: React.FC = () => {
   });
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'analytics' | 'prompts' | 'faqs' | 'settings'>('analytics');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [showModal, setShowModal] = useState(false);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [modalType, setModalType] = useState<'prompt' | 'faq'>('prompt');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [editingItem, setEditingItem] = useState<any>(null);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+
   useEffect(() => {
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchData = async () => {

@@ -1,20 +1,11 @@
 import React, { useState } from 'react';
 import {
-  Star,
-  MessageSquare,
-  ThumbsUp,
-  Flag,
-  Filter,
-  Search,
+  Star,  ThumbsUp,
+  Flag,  Search,
   TrendingUp,
-  TrendingDown,
-  Calendar,
-  User,
-  Reply,
+  TrendingDown,  Reply,
   MoreVertical,
-  Award,
-  Heart,
-  Share2
+  Award,  Share2
 } from 'lucide-react';
 
 interface Review {

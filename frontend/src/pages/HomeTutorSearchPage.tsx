@@ -18,10 +18,7 @@ import {
   MessageCircle,
   SlidersHorizontal,
   Loader2,
-  Trash2,
-  Edit3,
-  ThumbsUp,
-} from 'lucide-react';
+  Trash2,} from 'lucide-react';
 
 const AUTH_BASE_URL = 'http://localhost:3001';
 

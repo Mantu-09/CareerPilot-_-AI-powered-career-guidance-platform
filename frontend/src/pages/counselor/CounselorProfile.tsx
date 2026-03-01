@@ -14,11 +14,7 @@ import {
   Plus,
   X,
   Star,
-  Clock,
-  Calendar,
-  CheckCircle,
-  AlertCircle
-} from 'lucide-react';
+  Clock,  CheckCircle,} from 'lucide-react';
 
 const CounselorProfile: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'basic' | 'professional' | 'qualifications' | 'services'>('basic');
@@ -47,11 +43,11 @@ const CounselorProfile: React.FC = () => {
     targetAudience: [] as string[]
   });
 
-  const [qualifications, setQualifications] = useState<Array<{ id: number; degree: string; institution: string; year: string; verified: boolean }>>([]);
+  const [qualifications] = useState<Array<{ id: number; degree: string; institution: string; year: string; verified: boolean }>>([]);
 
-  const [certifications, setCertifications] = useState<Array<{ id: number; name: string; issuer: string; year: string; verified: boolean }>>([]);
+  const [certifications] = useState<Array<{ id: number; name: string; issuer: string; year: string; verified: boolean }>>([]);
 
-  const [services, setServices] = useState<Array<{ id: number; name: string; duration: number; price: number; active: boolean }>>([]);
+  const [services] = useState<Array<{ id: number; name: string; duration: number; price: number; active: boolean }>>([]);
 
   const allSpecializations = [
     'Career Counseling', 'Academic Guidance', 'Life Coaching', 'Mental Health Counseling',

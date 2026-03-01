@@ -47,7 +47,7 @@ const RoommateSearch: React.FC = () => {
   const [error, setError] = useState<string>('');
   const [showFilters, setShowFilters] = useState<boolean>(false);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const [hasProfile, setHasProfile] = useState<boolean>(false);
+  const [, setHasProfile] = useState<boolean>(false);
   const [successMessage, setSuccessMessage] = useState<string>('');
   
   const [filters, setFilters] = useState<Filters>({
@@ -62,13 +62,13 @@ const RoommateSearch: React.FC = () => {
   });
 
   useEffect(() => {
-    // Show success message if coming from onboarding
     if (location.state?.message) {
       setSuccessMessage(location.state.message);
       setTimeout(() => setSuccessMessage(''), 5000);
     }
 
     checkProfileAndFetchRoommates();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const checkProfileAndFetchRoommates = async () => {
