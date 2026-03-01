@@ -15,16 +15,19 @@ function getClient(): GoogleGenerativeAI {
 
 /**
  * Generate embedding vector for a text string
- * Uses Google text-embedding-004 (768 dimensions, FREE tier)
+ * Uses Google gemini-embedding-001 (768 dimensions via outputDimensionality, FREE tier)
  */
 export async function generateEmbedding(text: string): Promise<number[]> {
   const client = getClient();
   const model = client.getGenerativeModel({ model: config.gemini.embeddingModel });
 
   // Truncate very long texts (embedding models have token limits)
-  const truncated = text.length > 8000 ? text.substring(0, 8000) : text;
+  const truncated = text.length > 2000 ? text.substring(0, 2000) : text;
 
-  const result = await model.embedContent(truncated);
+  const result = await model.embedContent({
+    content: { role: 'user', parts: [{ text: truncated }] },
+    outputDimensionality: config.gemini.embeddingDimensions,
+  } as any);
   return result.embedding.values;
 }
 
@@ -44,8 +47,11 @@ export async function generateEmbeddings(texts: string[]): Promise<number[][]> {
 
     const batchResults = await Promise.all(
       batch.map(async (text) => {
-        const truncated = text.length > 8000 ? text.substring(0, 8000) : text;
-        const result = await model.embedContent(truncated);
+        const truncated = text.length > 2000 ? text.substring(0, 2000) : text;
+        const result = await model.embedContent({
+          content: { role: 'user', parts: [{ text: truncated }] },
+          outputDimensionality: config.gemini.embeddingDimensions,
+        } as any);
         return result.embedding.values;
       })
     );
