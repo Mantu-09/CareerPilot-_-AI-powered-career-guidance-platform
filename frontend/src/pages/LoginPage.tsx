@@ -327,39 +327,7 @@ const LoginPage: React.FC = () => {
                 </Link>
               </p>
 
-              {/* Admin Login Option */}
-              <div className="mt-6 pt-6 border-t border-gray-200">
-                <p className="text-center text-sm text-gray-500 mb-3">Demo Access</p>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    setIsLoading(true);
-                    setError('');
-                    try {
-                      const result = await login('admin@careerpilot.com', 'admin@123');
-                      if (result.success) {
-                        navigate(redirectTo !== '/' ? redirectTo : '/admin');
-                      } else {
-                        setError(result.error || 'Admin login failed');
-                      }
-                    } catch (err) {
-                      setError('Admin login failed. Please try again.');
-                    } finally {
-                      setIsLoading(false);
-                    }
-                  }}
-                  disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-purple-600 to-indigo-600 text-white rounded-xl hover:from-purple-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg disabled:opacity-50"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                  <span className="font-medium">{isLoading ? 'Logging in...' : 'Login as Admin'}</span>
-                </button>
-                <p className="text-xs text-gray-400 text-center mt-2">
-                  admin@careerpilot.com / admin@123
-                </p>
-              </div>
+
             </div>
           </motion.div>
         </div>
