@@ -6,7 +6,7 @@ import {
   Heart, ArrowRight, Phone, Rocket, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
-  Sun, Moon
+  Sun, Moon, Search
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
@@ -119,6 +119,7 @@ const Navbar: React.FC = () => {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
@@ -137,7 +138,20 @@ const Navbar: React.FC = () => {
     setActiveMenu(null);
     setIsOpen(false);
     setMobileSubmenu(null);
+    setIsSearchOpen(false);
   }, [location.pathname]);
+
+  // Ctrl+K to toggle search overlay
+  useEffect(() => {
+    const handleSearchShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        setIsSearchOpen(prev => !prev);
+      }
+    };
+    document.addEventListener('keydown', handleSearchShortcut);
+    return () => document.removeEventListener('keydown', handleSearchShortcut);
+  }, []);
 
   const handleMenuEnter = (menu: string) => {
     if (menuTimeoutRef.current) clearTimeout(menuTimeoutRef.current);
@@ -239,10 +253,17 @@ const Navbar: React.FC = () => {
                 </div>
               </div>
 
-              {/* AI Search Bar - Desktop */}
-              <div className="hidden xl:block flex-shrink-0 w-64 2xl:w-80">
-                <AISearchBar compact placeholder="AI Search (Ctrl+K)" />
-              </div>
+              {/* AI Search Trigger - Desktop */}
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                className="hidden lg:flex items-center gap-2.5 px-4 py-2 bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/70 rounded-xl text-slate-400 dark:text-slate-500 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-300 group cursor-pointer flex-shrink-0 shadow-sm hover:shadow-md hover:shadow-indigo-500/10"
+              >
+                <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0 group-hover:shadow-lg group-hover:shadow-indigo-500/30 transition-all duration-300">
+                  <Search className="w-3 h-3 text-white" />
+                </div>
+                <span className="text-sm text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors">AI Search</span>
+                <kbd className="hidden xl:inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-md text-slate-400 dark:text-slate-500 group-hover:border-indigo-200 dark:group-hover:border-indigo-600 transition-colors ml-1">Ctrl+K</kbd>
+              </button>
 
               {/* Right Side Actions */}
               <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
@@ -580,6 +601,36 @@ const Navbar: React.FC = () => {
       </header>
       {/* Spacer: h-[76px] (72px navbar + 4px accent) for mobile, lg: h-[76px] + h-9 announcement bar = 112px */}
       <div className="h-[76px] lg:h-[112px]" />
+
+      {/* AI Search Overlay - Command Palette Style */}
+      <AnimatePresence>
+        {isSearchOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm"
+            onClick={() => setIsSearchOpen(false)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: -30, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.96 }}
+              transition={{ type: 'spring', damping: 28, stiffness: 350 }}
+              className="max-w-2xl mx-auto mt-[12vh] px-4"
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+            >
+              <AISearchBar
+                modal
+                autoFocus
+                onClose={() => setIsSearchOpen(false)}
+                placeholder="Search careers, colleges, teachers, jobs..."
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

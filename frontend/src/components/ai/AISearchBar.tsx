@@ -11,12 +11,19 @@ import {
  * AISearchBar — Global AI-powered search component
  * Works like Grok on X: searches across ALL platform content
  * and returns AI-powered results with direct links
+ * 
+ * Supports two modes:
+ * - Inline (default): compact bar embedded in the page
+ * - Modal: premium command-palette style overlay with glassmorphism
  */
 const AISearchBar: React.FC<{
   className?: string;
   placeholder?: string;
   compact?: boolean;
-}> = ({ className = '', placeholder = 'Ask AI anything about careers, colleges, coaching...', compact = false }) => {
+  modal?: boolean;
+  autoFocus?: boolean;
+  onClose?: () => void;
+}> = ({ className = '', placeholder = 'Ask AI anything about careers, colleges, coaching...', compact = false, modal = false, autoFocus = false, onClose }) => {
   const [query, setQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [results, setResults] = useState<AISearchResponse | null>(null);
@@ -27,8 +34,18 @@ const AISearchBar: React.FC<{
   const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const navigate = useNavigate();
 
-  // Close dropdown on outside click
+  // Auto-focus when modal opens
   useEffect(() => {
+    if (autoFocus && inputRef.current) {
+      // Small delay to let animation start
+      const t = setTimeout(() => inputRef.current?.focus(), 50);
+      return () => clearTimeout(t);
+    }
+  }, [autoFocus]);
+
+  // Close dropdown on outside click (inline mode only)
+  useEffect(() => {
+    if (modal) return; // modal mode handles closing via overlay
     const handleClickOutside = (e: MouseEvent) => {
       if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
         setShowResults(false);
@@ -36,23 +53,27 @@ const AISearchBar: React.FC<{
     };
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  }, [modal]);
 
-  // Keyboard shortcut: Ctrl+K to focus search
+  // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      if (!modal && (e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         inputRef.current?.focus();
       }
       if (e.key === 'Escape') {
-        setShowResults(false);
-        inputRef.current?.blur();
+        if (modal && onClose) {
+          onClose();
+        } else {
+          setShowResults(false);
+          inputRef.current?.blur();
+        }
       }
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [modal, onClose]);
 
   const handleSearch = useCallback(async (searchQuery: string) => {
     if (!searchQuery.trim() || searchQuery.trim().length < 2) {
@@ -96,6 +117,7 @@ const AISearchBar: React.FC<{
 
   const handleResultClick = (result: AISearchResult) => {
     setShowResults(false);
+    if (onClose) onClose();
     navigate(result.url);
   };
 
@@ -105,17 +127,31 @@ const AISearchBar: React.FC<{
     <div ref={searchRef} className={`relative ${className}`}>
       {/* Search Input */}
       <form onSubmit={handleSubmit} className="relative">
-        <div className={`flex items-center bg-white border-2 border-gray-200 rounded-xl shadow-sm
-          focus-within:border-blue-500 focus-within:shadow-md transition-all duration-200
-          ${compact ? 'px-3 py-2' : 'px-4 py-3'}`}
+        <div className={`flex items-center transition-all duration-300
+          ${modal
+            ? 'bg-white dark:bg-slate-900 rounded-2xl shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-500/5 border border-slate-200/60 dark:border-slate-700/60 ring-1 ring-indigo-500/10 px-5 py-4'
+            : compact
+              ? 'bg-white border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-3 py-2'
+              : 'bg-white border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-4 py-3'
+          }`}
         >
           {/* AI Icon */}
           <div className="flex-shrink-0 mr-3">
-            <svg className={`${compact ? 'w-5 h-5' : 'w-6 h-6'} text-blue-500`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-              />
-            </svg>
+            {modal ? (
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                  />
+                </svg>
+              </div>
+            ) : (
+              <svg className={`${compact ? 'w-5 h-5' : 'w-6 h-6'} text-blue-500`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+                />
+              </svg>
+            )}
           </div>
 
           <input
@@ -125,19 +161,31 @@ const AISearchBar: React.FC<{
             onChange={handleInputChange}
             onFocus={() => results && setShowResults(true)}
             placeholder={placeholder}
-            className={`flex-1 outline-none bg-transparent text-gray-800 placeholder-gray-400
-              ${compact ? 'text-sm' : 'text-base'}`}
+            className={`flex-1 outline-none bg-transparent placeholder-slate-400 dark:placeholder-slate-500
+              ${modal
+                ? 'text-base text-slate-800 dark:text-slate-100'
+                : compact
+                  ? 'text-sm text-gray-800'
+                  : 'text-base text-gray-800'
+              }`}
           />
 
           {/* Loading spinner */}
           {isSearching && (
-            <div className="flex-shrink-0 ml-2">
-              <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <div className="flex-shrink-0 ml-3">
+              <div className={`border-2 border-indigo-500 border-t-transparent rounded-full animate-spin ${modal ? 'w-6 h-6' : 'w-5 h-5'}`} />
             </div>
           )}
 
           {/* Keyboard shortcut hint */}
-          {!compact && !query && (
+          {modal && !query && (
+            <div className="flex-shrink-0 ml-3 flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500">
+              <kbd className="px-2 py-1 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-[11px] font-medium">Esc</kbd>
+              <span>to close</span>
+            </div>
+          )}
+
+          {!modal && !compact && !query && (
             <div className="flex-shrink-0 ml-2 hidden sm:flex items-center gap-1 text-xs text-gray-400">
               <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs">Ctrl</kbd>
               <span>+</span>
@@ -145,18 +193,40 @@ const AISearchBar: React.FC<{
             </div>
           )}
         </div>
+
+        {/* Modal mode: quick action hints below input */}
+        {modal && !query && !showResults && (
+          <div className="mt-3 flex flex-wrap items-center gap-2 px-1">
+            <span className="text-xs text-slate-400 dark:text-slate-500">Try:</span>
+            {['Best engineering colleges', 'Jobs for freshers', 'Find PG near me', 'Career in AI'].map((hint) => (
+              <button
+                key={hint}
+                type="button"
+                onClick={() => { setQuery(hint); handleSearch(hint); }}
+                className="px-3 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-600 transition-all duration-200 cursor-pointer"
+              >
+                {hint}
+              </button>
+            ))}
+          </div>
+        )}
       </form>
 
-      {/* Entity Type Filters */}
+      {/* Results Dropdown */}
       {showResults && (
-        <div className="absolute top-full left-0 right-0 mt-2 z-50">
-          <div className="bg-white border border-gray-200 rounded-xl shadow-xl max-h-[70vh] overflow-hidden">
+        <div className={`${modal ? 'mt-3' : 'absolute top-full left-0 right-0 mt-2 z-50'}`}>
+          <div className={`bg-white dark:bg-slate-900 border rounded-xl shadow-xl overflow-hidden
+            ${modal
+              ? 'border-slate-200/60 dark:border-slate-700/60 shadow-2xl shadow-indigo-500/10'
+              : 'border-gray-200'
+            } max-h-[60vh]`}
+          >
             {/* Filter chips */}
-            <div className="flex flex-wrap gap-1.5 px-4 pt-3 pb-2 border-b border-gray-100">
+            <div className="flex flex-wrap gap-1.5 px-4 pt-3 pb-2 border-b border-slate-100 dark:border-slate-800">
               <button
                 onClick={() => { setSelectedFilter(null); handleSearch(query); }}
                 className={`px-3 py-1 rounded-full text-xs font-medium transition-colors
-                  ${!selectedFilter ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                  ${!selectedFilter ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
               >
                 All
               </button>
@@ -167,7 +237,7 @@ const AISearchBar: React.FC<{
                     key={type}
                     onClick={() => { setSelectedFilter(type === selectedFilter ? null : type); handleSearch(query); }}
                     className={`px-3 py-1 rounded-full text-xs font-medium transition-colors
-                      ${selectedFilter === type ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                      ${selectedFilter === type ? 'bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700'}`}
                   >
                     {meta?.icon} {meta?.label || type}
                   </button>
@@ -177,10 +247,10 @@ const AISearchBar: React.FC<{
 
             {/* AI Response */}
             {results?.aiResponse && (
-              <div className="px-4 py-3 bg-gradient-to-r from-blue-50 to-purple-50 border-b border-gray-100">
+              <div className="px-4 py-3 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-start gap-2">
                   <span className="text-lg mt-0.5">✨</span>
-                  <div className="text-sm text-gray-700 leading-relaxed prose prose-sm max-w-none"
+                  <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed prose prose-sm max-w-none dark:prose-invert"
                     dangerouslySetInnerHTML={{
                       __html: formatAIResponse(results.aiResponse),
                     }}
@@ -192,14 +262,14 @@ const AISearchBar: React.FC<{
             {/* Search Results */}
             <div className="max-h-[40vh] overflow-y-auto">
               {isSearching && !results && (
-                <div className="flex items-center justify-center py-8 text-gray-500">
-                  <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mr-3" />
+                <div className="flex items-center justify-center py-8 text-slate-500 dark:text-slate-400">
+                  <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mr-3" />
                   Searching across platform...
                 </div>
               )}
 
               {results && results.results.length === 0 && (
-                <div className="text-center py-8 text-gray-500">
+                <div className="text-center py-8 text-slate-500 dark:text-slate-400">
                   <p className="text-lg mb-1">No results found</p>
                   <p className="text-sm">Try a different query or remove filters</p>
                 </div>
@@ -211,7 +281,7 @@ const AISearchBar: React.FC<{
                   <button
                     key={`${result.type}-${result.id}`}
                     onClick={() => handleResultClick(result)}
-                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-gray-50 transition-colors border-b border-gray-50 text-left"
+                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50 text-left"
                   >
                     {/* Entity icon */}
                     <span className="text-xl flex-shrink-0 mt-0.5">{meta?.icon || '📄'}</span>
@@ -219,29 +289,29 @@ const AISearchBar: React.FC<{
                     {/* Content */}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="font-medium text-gray-900 text-sm truncate">{result.title}</h4>
-                        <span className={`flex-shrink-0 px-2 py-0.5 rounded-full text-xs font-medium bg-${meta?.color || 'gray'}-100 text-${meta?.color || 'gray'}-700`}>
+                        <h4 className="font-medium text-slate-900 dark:text-slate-100 text-sm truncate">{result.title}</h4>
+                        <span className={`flex-shrink-0 px-2 py-0.5 rounded-full text-xs font-medium bg-${meta?.color || 'gray'}-100 dark:bg-${meta?.color || 'gray'}-900/30 text-${meta?.color || 'gray'}-700 dark:text-${meta?.color || 'gray'}-400`}>
                           {meta?.label || result.type}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500 mt-0.5 line-clamp-2">{result.summary}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{result.summary}</p>
 
                       {/* Metadata chips */}
                       <div className="flex flex-wrap gap-1 mt-1">
                         {result.metadata?.city && (
-                          <span className="text-xs text-gray-400">📍 {result.metadata.city}</span>
+                          <span className="text-xs text-slate-400 dark:text-slate-500">📍 {result.metadata.city}</span>
                         )}
                         {result.metadata?.rating && (
-                          <span className="text-xs text-gray-400">⭐ {result.metadata.rating}</span>
+                          <span className="text-xs text-slate-400 dark:text-slate-500">⭐ {result.metadata.rating}</span>
                         )}
                         {result.relevance > 0 && (
-                          <span className="text-xs text-blue-400">{result.relevance}% match</span>
+                          <span className="text-xs text-indigo-400 dark:text-indigo-500">{result.relevance}% match</span>
                         )}
                       </div>
                     </div>
 
                     {/* Arrow */}
-                    <svg className="w-4 h-4 text-gray-300 flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <svg className="w-4 h-4 text-slate-300 dark:text-slate-600 flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </button>
@@ -251,13 +321,13 @@ const AISearchBar: React.FC<{
 
             {/* Footer */}
             {results && results.totalResults > 0 && (
-              <div className="px-4 py-2 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
-                <span className="text-xs text-gray-400">
+              <div className="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 flex items-center justify-between">
+                <span className="text-xs text-slate-400 dark:text-slate-500">
                   {results.totalResults} results in {results.responseTimeMs}ms
                 </span>
                 <button
-                  onClick={() => navigate(`/ai-chat?q=${encodeURIComponent(query)}`)}
-                  className="text-xs text-blue-600 hover:text-blue-700 font-medium"
+                  onClick={() => { if (onClose) onClose(); navigate(`/ai-chat?q=${encodeURIComponent(query)}`); }}
+                  className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 font-medium transition-colors"
                 >
                   Continue in AI Chat →
                 </button>
