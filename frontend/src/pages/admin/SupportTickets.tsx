@@ -1,27 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Search,
-  Filter,
-  MessageSquare,
+  Search,  MessageSquare,
   Clock,
   CheckCircle,
   AlertCircle,
-  XCircle,
-  Eye,
-  Reply,
-  User,
-  Mail,
-  Calendar,
-  Tag,
-  ChevronDown,
-  ChevronUp,
-  MoreVertical,
-  Paperclip,
+  XCircle,  User,  Tag,  Paperclip,
   Send,
-  Star,
-  ArrowUpCircle,
-  RefreshCw
+  Star,  RefreshCw
 } from 'lucide-react';
 
 interface Ticket {

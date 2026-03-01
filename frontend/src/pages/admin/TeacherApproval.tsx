@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search,
-  Filter,
   Check,
   X,
   Eye,
@@ -13,15 +12,12 @@ import {
   Phone,
   MapPin,
   FileText,
-  Star,
   Award,
   Briefcase,
   GraduationCap,
-  Calendar,
   AlertCircle,
   ChevronDown,
   ChevronUp,
-  MessageSquare,
   Download,
   Plus,
   User,
@@ -29,8 +25,6 @@ import {
   Globe,
   BookOpen,
   Building,
-  IndianRupee,
-  Languages,
   Copy,
   Camera,
   Image,
@@ -119,6 +113,7 @@ const TeacherApproval: React.FC = () => {
   const profilePhotoRef = useRef<HTMLInputElement>(null);
   const coachingPhotoRef = useRef<HTMLInputElement>(null);
   const [specializationInput, setSpecializationInput] = useState('');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [certificationInput, setCertificationInput] = useState('');
 
   const INDIAN_STATES = [
@@ -145,6 +140,7 @@ const TeacherApproval: React.FC = () => {
 
   useEffect(() => {
     fetchApplications();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [statusFilter]);
 
   const fetchApplications = async () => {
@@ -453,24 +449,7 @@ const TeacherApproval: React.FC = () => {
     }));
   };
 
-  // Add certification tag
-  const addCertification = () => {
-    if (certificationInput.trim() && !addTeacherForm.certifications.includes(certificationInput.trim())) {
-      setAddTeacherForm(prev => ({
-        ...prev,
-        certifications: [...prev.certifications, certificationInput.trim()]
-      }));
-      setCertificationInput('');
-    }
-  };
 
-  // Remove certification tag
-  const removeCertification = (cert: string) => {
-    setAddTeacherForm(prev => ({
-      ...prev,
-      certifications: prev.certifications.filter(c => c !== cert)
-    }));
-  };
 
   // Copy credentials to clipboard
   const copyCredentials = () => {

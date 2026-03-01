@@ -1,17 +1,11 @@
 import React, { useState } from 'react';
 import {
   Plus,
-  Search,
-  Filter,
-  MoreVertical,
+  Search,  MoreVertical,
   Users,
   Clock,
   IndianRupee,
-  Star,
-  Eye,
-  Edit2,
-  Trash2,
-  Copy,
+  Star,  Edit2,  Copy,
   X,
   BookOpen,
   Video,
@@ -24,13 +18,10 @@ import {
 const initialClasses: any[] = [];
 
 const TeacherClasses: React.FC = () => {
-  const [classes, setClasses] = useState(initialClasses);
+  const [classes] = useState(initialClasses);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [selectedClass, setSelectedClass] = useState<any>(null);
-
-  const filteredClasses = classes.filter(cls => {
+  const [showCreateModal, setShowCreateModal] = useState(false);  const filteredClasses = classes.filter(cls => {
     const matchesSearch = cls.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
                          cls.subject.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesStatus = statusFilter === 'all' || cls.status === statusFilter;

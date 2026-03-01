@@ -6,9 +6,7 @@ import {
   Phone,
   MessageCircle,
   User,
-  Plus,
-  Filter,
-  ChevronLeft,
+  Plus,  ChevronLeft,
   ChevronRight,
   MoreVertical,
   CheckCircle,
@@ -41,9 +39,7 @@ const CounselorAppointments: React.FC = () => {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [view, setView] = useState<'list' | 'calendar'>('list');
   const [filterStatus, setFilterStatus] = useState<string>('all');
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [selectedAppointment, setSelectedAppointment] = useState<Appointment | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [currentDate, setCurrentDate] = useState(new Date());  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     // Empty state - data will come from API

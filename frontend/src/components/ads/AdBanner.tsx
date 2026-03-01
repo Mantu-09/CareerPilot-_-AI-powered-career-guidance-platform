@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   X, ChevronLeft, ChevronRight, ExternalLink, Sparkles, 
-  Zap, Gift, Percent, Clock, Star, ArrowRight, Volume2, VolumeX
+  Zap, Gift, Percent, Clock, Star, ArrowRight
 } from 'lucide-react';
 
 // Ad types for different formats
@@ -155,10 +155,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isMuted, setIsMuted] = useState(true);
-
-  // Auto-rotate carousel
+  const [isPaused, setIsPaused] = useState(false);  // Auto-rotate carousel
   useEffect(() => {
     if (!autoPlay || isPaused || variant !== 'carousel') return;
     const timer = setInterval(() => {

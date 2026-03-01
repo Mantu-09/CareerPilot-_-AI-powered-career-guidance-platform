@@ -1,26 +1,20 @@
 import React, { useState } from 'react';
 import {
-  Search,
-  Filter,
-  Calendar,
+  Search,  Calendar,
   Clock,
   Video,
   MapPin,
   User,
   Check,
   X,
-  MessageSquare,
-  ChevronDown,
-  Eye,
-  MoreVertical,
-  RefreshCw
+  MessageSquare,  Eye,  RefreshCw
 } from 'lucide-react';
 
 // Empty initial data - will be populated from API
 const initialBookings: any[] = [];
 
 const TeacherBookings: React.FC = () => {
-  const [bookings, setBookings] = useState<any[]>(initialBookings);
+  const [bookings] = useState<any[]>(initialBookings);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');

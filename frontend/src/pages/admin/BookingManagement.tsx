@@ -53,9 +53,7 @@ const BookingManagement: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [statusFilter, setStatusFilter] = useState('all');
   const [typeFilter, setTypeFilter] = useState('all');
-  const [search, setSearch] = useState('');
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
+  const [search, setSearch] = useState('');  const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list');
 
   const stats = {
     totalBookings: 567,

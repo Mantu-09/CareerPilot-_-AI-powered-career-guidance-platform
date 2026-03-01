@@ -2,13 +2,7 @@ import React, { useState } from 'react';
 import {
   Star,
   ThumbsUp,
-  MessageSquare,
-  Filter,
-  Search,
-  Calendar,
-  User,
-  ChevronDown,
-  Flag,
+  MessageSquare,  Search,  User,  Flag,
   Reply,
   MoreVertical,
   TrendingUp,
@@ -33,8 +27,8 @@ const initialReviewStats = {
 const initialReviews: any[] = [];
 
 const TeacherReviews: React.FC = () => {
-  const [reviewStats, setReviewStats] = useState(initialReviewStats);
-  const [reviews, setReviews] = useState<any[]>(initialReviews);
+  const [reviewStats] = useState(initialReviewStats);
+  const [reviews] = useState<any[]>(initialReviews);
   const [filterRating, setFilterRating] = useState('all');
   const [sortBy, setSortBy] = useState('recent');
   const [searchQuery, setSearchQuery] = useState('');

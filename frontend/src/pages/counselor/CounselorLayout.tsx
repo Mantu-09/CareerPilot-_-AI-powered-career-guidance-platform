@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -18,7 +18,6 @@ import {
   X,
   Bell,
   Heart,
-  Shield,
   ChevronDown,
   CheckCircle,
   AlertCircle,
@@ -42,8 +41,6 @@ import CounselorSettings from './CounselorSettings';
 import CounselorOnboarding from './CounselorOnboarding';
 
 // Counselor roles that can access the portal
-const COUNSELOR_ROLES = ['counselor', 'counselor_pending', 'counselor_verified', 'career_counselor', 'college_counselor', 'mental_health_counselor'];
-
 const menuItems = [
   { path: '/counselor', icon: LayoutDashboard, label: 'Dashboard', exact: true },
   { path: '/counselor/clients', icon: Users, label: 'Clients' },
@@ -62,7 +59,7 @@ const menuItems = [
 const CounselorLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user, logout, isAuthenticated } = useAuth();
+  const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);

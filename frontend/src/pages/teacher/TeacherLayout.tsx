@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, NavLink, Link, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -90,18 +90,7 @@ const TeacherLayout: React.FC = () => {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
-  // Handle navigation from dropdown
-  const handleDropdownNavigation = (path: string) => {
-    setDropdownOpen(false);
-    navigate(path);
-  };
 
-  // Handle logout from dropdown
-  const handleDropdownLogout = () => {
-    setDropdownOpen(false);
-    logout();
-    navigate('/login');
-  };
 
   // Notifications - will be populated from API
   const [notifications] = useState<any[]>([]);
@@ -131,14 +120,6 @@ const TeacherLayout: React.FC = () => {
   if (isOnboardingPage) {
     return <TeacherOnboarding />;
   }
-
-  const handleLogout = () => {
-    setDropdownOpen(false);
-    logout();
-    setTimeout(() => {
-      navigate('/login');
-    }, 100);
-  };
 
   const getVerificationBadge = () => {
     // Only show Verified when admin has actually approved

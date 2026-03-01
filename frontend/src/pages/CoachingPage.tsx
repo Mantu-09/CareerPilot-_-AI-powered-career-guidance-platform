@@ -2,9 +2,9 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Search, Filter, MapPin, Star, Heart, ChevronDown, ChevronUp,
-  Building2, BookOpen, Users, Award, Phone, Mail, Globe, Clock,
-  CheckCircle, Video, Wifi, Home, X, ChevronLeft, ChevronRight,
-  TrendingUp, Target, GraduationCap, Shield, Bookmark, ExternalLink
+  Building2, Users, Award, Phone, Mail, Globe,
+  CheckCircle, X, ChevronLeft, ChevronRight,
+  TrendingUp, Shield, ExternalLink
 } from 'lucide-react';
 
 const API_BASE = 'http://localhost:3001/api/v1/coaching';

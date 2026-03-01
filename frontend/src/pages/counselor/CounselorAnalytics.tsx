@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import {
-  BarChart3,
-  TrendingUp,
+import {  TrendingUp,
   TrendingDown,
   Users,
   Calendar,
@@ -12,9 +10,7 @@ import {
   Activity,
   ArrowUpRight,
   ArrowDownRight,
-  Download,
-  Filter
-} from 'lucide-react';
+  Download,} from 'lucide-react';
 
 const CounselorAnalytics: React.FC = () => {
   const [period, setPeriod] = useState<'week' | 'month' | 'quarter' | 'year'>('month');

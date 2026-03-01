@@ -218,25 +218,6 @@ const PapersManagement: React.FC = () => {
     }
   };
 
-  const handleToggleStatus = async (paper: Paper) => {
-    try {
-      const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/papers/${paper.id}`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ 
-          status: paper.status === 'active' ? 'inactive' : 'active' 
-        })
-      });
-      fetchPapers();
-    } catch (error) {
-      console.error('Failed to toggle status:', error);
-    }
-  };
-
   const handleToggleFeatured = async (paper: Paper) => {
     try {
       const token = localStorage.getItem('authToken');
@@ -277,16 +258,6 @@ const PapersManagement: React.FC = () => {
       case 'active': return 'bg-green-100 text-green-800';
       case 'inactive': return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
       case 'pending': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-    }
-  };
-
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'easy': return 'bg-green-100 text-green-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'hard': return 'bg-orange-100 text-orange-800';
-      case 'expert': return 'bg-red-100 text-red-800';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };

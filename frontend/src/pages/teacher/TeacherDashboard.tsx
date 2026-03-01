@@ -1,20 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import {
   Users,
   Calendar,
   IndianRupee,
   TrendingUp,
-  Clock,
-  CheckCircle,
-  AlertCircle,
-  BookOpen,
+  Clock,  BookOpen,
   Star,
   ArrowUpRight,
   ArrowDownRight,
   Video,
-  ChevronRight,
-  Bell,
-  Target
+  ChevronRight,  Target
 } from 'lucide-react';
 
 // Empty initial data - will be populated from API
@@ -30,13 +25,10 @@ const initialStats = {
 };
 
 const TeacherDashboard: React.FC = () => {
-  const [stats, setStats] = useState(initialStats);
-  const [upcomingSessions, setUpcomingSessions] = useState<any[]>([]);
-  const [pendingBookings, setPendingBookings] = useState<any[]>([]);
-  const [recentReviews, setRecentReviews] = useState<any[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  const currentHour = new Date().getHours();
+  const [stats] = useState(initialStats);
+  const [upcomingSessions] = useState<any[]>([]);
+  const [pendingBookings] = useState<any[]>([]);
+  const [recentReviews] = useState<any[]>([]);  const currentHour = new Date().getHours();
   const greeting = currentHour < 12 ? 'Good Morning' : currentHour < 17 ? 'Good Afternoon' : 'Good Evening';
 
   const StatCard: React.FC<{

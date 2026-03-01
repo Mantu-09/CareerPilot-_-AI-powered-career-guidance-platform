@@ -1,19 +1,12 @@
 import React, { useState } from 'react';
-import {
-  TrendingUp,
-  TrendingDown,
-  Users,
+import {  Users,
   Calendar,
   Clock,
   Star,
-  BookOpen,
-  DollarSign,
-  Target,
+  BookOpen,  Target,
   Award,
   ArrowUpRight,
-  ArrowDownRight,
-  Filter,
-  Download
+  ArrowDownRight,  Download
 } from 'lucide-react';
 
 // Empty initial data - will be populated from API
@@ -41,11 +34,11 @@ const initialRecentReviews: any[] = [];
 const TeacherAnalytics: React.FC = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('month');
   const [selectedMetric, setSelectedMetric] = useState('students');
-  const [analytics, setAnalytics] = useState(initialAnalytics);
-  const [monthlyStats, setMonthlyStats] = useState(initialMonthlyStats);
-  const [subjectPerformance, setSubjectPerformance] = useState(initialSubjectPerformance);
-  const [studentRetention, setStudentRetention] = useState(initialStudentRetention);
-  const [recentReviews, setRecentReviews] = useState(initialRecentReviews);
+  const [analytics] = useState(initialAnalytics);
+  const [monthlyStats] = useState(initialMonthlyStats);
+  const [subjectPerformance] = useState(initialSubjectPerformance);
+  const [studentRetention] = useState(initialStudentRetention);
+  const [recentReviews] = useState(initialRecentReviews);
 
   const maxValue = Math.max(1, ...monthlyStats.map(d => {
     if (selectedMetric === 'students') return d.students;

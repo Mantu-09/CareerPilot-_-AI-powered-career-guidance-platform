@@ -535,12 +535,12 @@ const HomePage: React.FC = () => {
                       <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Linkedin className="w-5 h-5 text-white" />
                       </a>
-                      <a href="#" aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
-                      </a>
-                      <a href="#" aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      </button>
+                      <button onClick={() => window.location.href = 'mailto:contact@carrierpilot.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
-                      </a>
+                      </button>
                     </div>
                   </div>
                 </div>
