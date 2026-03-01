@@ -347,7 +347,7 @@ const ProfilePage: React.FC = () => {
     } finally {
       setProfileLoading(false);
     }
-  }, [user]);
+  }, [user, navigate]);
 
   useEffect(() => {
     if (user) fetchProfile();

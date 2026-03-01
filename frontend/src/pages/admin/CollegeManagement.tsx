@@ -8,13 +8,11 @@ import {
   Eye,
   GraduationCap,
   MapPin,
-  Users,
   X,
   Save,
   ChevronDown,
   ChevronUp,
   Star,
-  AlertCircle,
   CheckCircle,
   BookOpen,
   TrendingUp,
@@ -24,13 +22,10 @@ import {
   Phone,
   Mail,
   DollarSign,
-  Calendar,
   Briefcase,
   Home,
-  Heart,
   ThumbsUp,
   ThumbsDown,
-  Filter,
   RefreshCw
 } from 'lucide-react';
 
@@ -251,6 +246,7 @@ const CollegeManagement: React.FC = () => {
   });
 
   // Temp inputs for array fields
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [tempInputs, setTempInputs] = useState({
     accreditations: '',
     entranceExams: '',
@@ -534,20 +530,6 @@ const CollegeManagement: React.FC = () => {
     } catch (error) {
       console.error('Error updating review:', error);
     }
-  };
-
-  const addArrayItem = (field: keyof typeof tempInputs) => {
-    const value = tempInputs[field].trim();
-    if (value) {
-      const currentArray = (formData[field as keyof College] as string[]) || [];
-      setFormData({ ...formData, [field]: [...currentArray, value] });
-      setTempInputs({ ...tempInputs, [field]: '' });
-    }
-  };
-
-  const removeArrayItem = (field: keyof College, index: number) => {
-    const currentArray = (formData[field] as string[]) || [];
-    setFormData({ ...formData, [field]: currentArray.filter((_, i) => i !== index) });
   };
 
   const toggleSection = (section: string) => {

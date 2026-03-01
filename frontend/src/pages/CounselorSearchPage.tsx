@@ -149,9 +149,9 @@ const CounselorSearchPage: React.FC = () => {
     { value: 'both', label: 'Both' }
   ];
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchCounselors();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCity, selectedSpecialization, selectedMode]);
 
   const fetchCounselors = async () => {

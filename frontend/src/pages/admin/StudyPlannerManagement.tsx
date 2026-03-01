@@ -92,12 +92,11 @@ const StudyPlannerManagement: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'overview' | 'templates' | 'user-plans' | 'settings'>('overview');
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [showModal, setShowModal] = useState(false);
-  const [editingTemplate, setEditingTemplate] = useState<StudyPlanTemplate | null>(null);
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchData();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchData = async () => {

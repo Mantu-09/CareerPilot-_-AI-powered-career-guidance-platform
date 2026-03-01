@@ -206,17 +206,17 @@ const TeacherSearchPage: React.FC = () => {
   // Track which teachers have published promotions/success stories
   const [teacherPromotions, setTeacherPromotions] = useState<Record<string, { promotions: number; successStories: number }>>({});
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     fetchTeachers();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedCity, selectedSubject, selectedMode]);
 
   // Fetch coaching institutes when tab changes or filters change
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (activeTab === 'coaching') {
       fetchCoachingInstitutes();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeTab, selectedCoachingCity, selectedCoachingType]);
 
   const fetchTeachers = async () => {

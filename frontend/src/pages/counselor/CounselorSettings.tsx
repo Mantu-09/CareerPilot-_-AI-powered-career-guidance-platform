@@ -1,23 +1,13 @@
 import React, { useState } from 'react';
-import {
-  Settings,
-  Bell,
-  Lock,
-  Shield,
+import {  Bell,  Shield,
   CreditCard,
   Globe,
   Palette,
   Calendar,
   Mail,
   Smartphone,
-  Eye,
-  EyeOff,
-  Save,
-  AlertCircle,
-  CheckCircle,
-  Clock,
-  Volume2,
-  Moon,
+  Eye,  Save,  CheckCircle,
+  Clock,  Moon,
   Sun,
   Trash2
 } from 'lucide-react';

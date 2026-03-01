@@ -1,17 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Clock,
-  Plus,
-  Trash2,
+  Clock,  Trash2,
   Save,
   Calendar,
   Video,
   Phone,
   MessageCircle,
   MapPin,
-  AlertCircle,
-  CheckCircle
-} from 'lucide-react';
+  AlertCircle,} from 'lucide-react';
 
 interface TimeSlot {
   id: string;
@@ -35,9 +31,7 @@ const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 
 
 const CounselorSchedule: React.FC = () => {
   const [schedule, setSchedule] = useState<TimeSlot[]>([]);
-  const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
-  const [showBlockModal, setShowBlockModal] = useState(false);
+  const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);  const [showBlockModal, setShowBlockModal] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [loading, setLoading] = useState(true);
 

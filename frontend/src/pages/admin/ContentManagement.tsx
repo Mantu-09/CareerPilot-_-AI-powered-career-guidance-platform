@@ -75,9 +75,6 @@ interface Announcement {
   endDate: string;
   status: 'active' | 'scheduled' | 'expired';
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
-
 const ContentManagement: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'colleges' | 'careers' | 'faqs' | 'announcements'>('colleges');
   const [colleges, setColleges] = useState<College[]>([]);
@@ -87,6 +84,7 @@ const ContentManagement: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [modalMode, setModalMode] = useState<'create' | 'edit' | 'view'>('create');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [search, setSearch] = useState('');
 

@@ -1,22 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Search,
-  Filter,
-  Plus,
-  MoreVertical,
-  User,
-  Mail,
-  Phone,
-  Calendar,
-  Clock,
-  MessageSquare,
+  Search,  Plus,  User,  Calendar,  MessageSquare,
   FileText,
   ChevronRight,
   AlertCircle,
   CheckCircle,
-  Target,
-  TrendingUp,
-  Heart
+  Target,  Heart
 } from 'lucide-react';
 
 interface Client {
@@ -42,7 +31,7 @@ const CounselorClients: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [selectedClient, setSelectedClient] = useState<Client | null>(null);
-  const [showAddModal, setShowAddModal] = useState(false);
+  const [, setShowAddModal] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

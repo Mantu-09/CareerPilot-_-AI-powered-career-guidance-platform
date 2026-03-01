@@ -13,12 +13,7 @@ import {
   CheckCheck,
   Image,
   File,
-  Smile,
-  Archive,
-  Trash2,
-  Pin,
-  Circle
-} from 'lucide-react';
+  Smile,  Pin,} from 'lucide-react';
 
 interface Message {
   id: number;

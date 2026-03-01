@@ -5,9 +5,7 @@ import {
   User,
   Phone,
   MapPin,
-  Brain,
-  GraduationCap,
-  IndianRupee,
+  Brain,  IndianRupee,
   Upload,
   CheckCircle,
   AlertCircle,
@@ -18,9 +16,7 @@ import {
   ArrowRight,
   ArrowLeft,
   Loader2,
-  Heart,
-  Briefcase,
-  MessageCircle
+  Heart,  MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 

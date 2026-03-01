@@ -1,17 +1,10 @@
 import React, { useState } from 'react';
 import {
   Search,
-  Filter,
-  Plus,
-  MoreVertical,
+  Filter,  MoreVertical,
   Mail,
-  Phone,
-  Calendar,
-  TrendingUp,
-  Download,
-  UserPlus,
-  ChevronDown,
-  Eye,
+  Phone,  Download,
+  UserPlus,  Eye,
   Edit2,
   MessageSquare,
   Award,
@@ -22,7 +15,7 @@ import {
 const initialStudents: any[] = [];
 
 const TeacherStudents: React.FC = () => {
-  const [students, setStudents] = useState<any[]>(initialStudents);
+  const [students] = useState<any[]>(initialStudents);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [showAddModal, setShowAddModal] = useState(false);

@@ -1,9 +1,8 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
-  Menu, X, ChevronDown, User, LogIn, Bot, Sparkles, LogOut, Settings, Shield,
-  GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare,
-  Heart, ArrowRight, Phone, Rocket, Star, FileText, Briefcase,
+  Menu, X, ChevronDown, User, LogIn, Bot, LogOut, Settings, Shield,
+  GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare, ArrowRight, Rocket, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
   Sun, Moon, Search
@@ -115,7 +114,7 @@ const menuConfig = {
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false); // eslint-disable-line @typescript-eslint/no-unused-vars
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
@@ -124,7 +123,7 @@ const Navbar: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
-  const { theme, toggleTheme, isDark } = useTheme();
+  const { toggleTheme, isDark } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {

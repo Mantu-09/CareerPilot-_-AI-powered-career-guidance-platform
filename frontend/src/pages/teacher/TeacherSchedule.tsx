@@ -7,11 +7,7 @@ import {
   MapPin,
   Clock,
   Users,
-  X,
-  Edit2,
-  Trash2,
-  Copy
-} from 'lucide-react';
+  X,  Trash2,} from 'lucide-react';
 
 // Types
 interface TimeSlot {
@@ -41,8 +37,8 @@ const TeacherSchedule: React.FC = () => {
   const [viewMode, setViewMode] = useState<'week' | 'month'>('week');
   const [showAvailabilityModal, setShowAvailabilityModal] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<any>(null);
-  const [events, setEvents] = useState<any[]>(initialEvents);
-  const [availability, setAvailability] = useState<Availability>(initialAvailability);
+  const [events] = useState<any[]>(initialEvents);
+  const [availability] = useState<Availability>(initialAvailability);
 
   const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   const timeSlots = Array.from({ length: 14 }, (_, i) => `${(i + 8).toString().padStart(2, '0')}:00`);
