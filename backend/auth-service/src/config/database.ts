@@ -2,6 +2,8 @@ import { Sequelize, Options } from 'sequelize';
 import dotenv from 'dotenv';
 import path from 'path';
 
+// Load env from backend root
+dotenv.config({ path: path.join(__dirname, '../../../.env') });
 dotenv.config();
 
 const isProduction = process.env.NODE_ENV === 'production';
@@ -31,10 +33,9 @@ const postgresConfig: Options = {
     underscored: true,
     freezeTableName: true
   },
-  dialectOptions: isProduction ? {
+  dialectOptions: (isProduction || process.env.DB_SSL === 'true') ? {
     ssl: {
-      require: true,
-      rejectUnauthorized: false
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
     }
   } : {}
 };
