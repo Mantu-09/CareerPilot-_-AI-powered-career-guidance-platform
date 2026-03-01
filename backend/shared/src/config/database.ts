@@ -28,12 +28,11 @@ const postgresConfig: Options = {
     underscored: true,
     freezeTableName: true
   },
-  dialectOptions: isProduction ? {
+  dialectOptions: (isProduction || process.env.DB_SSL === 'true') ? {
     ssl: {
-      require: true,
-      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false', // Secure by default
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false',
     },
-    statement_timeout: 30000,        // Kill queries running > 30s
+    statement_timeout: 30000,
     idle_in_transaction_session_timeout: 60000,
   } : {},
   retry: {
