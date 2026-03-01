@@ -567,13 +567,13 @@ const CollegeManagement: React.FC = () => {
       medical: 'bg-red-100 text-red-800',
       law: 'bg-amber-100 text-amber-800',
       university: 'bg-indigo-100 text-indigo-800',
-      college: 'bg-gray-100 text-gray-800',
+      college: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
       deemed: 'bg-teal-100 text-teal-800',
       autonomous: 'bg-orange-100 text-orange-800',
       private: 'bg-pink-100 text-pink-800',
       arts: 'bg-rose-100 text-rose-800'
     };
-    return styles[type] || 'bg-gray-100 text-gray-800';
+    return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const formatCurrency = (amount?: number) => {
@@ -599,11 +599,11 @@ const CollegeManagement: React.FC = () => {
   const renderSectionHeader = (title: string, section: string, icon: React.ReactNode) => (
     <button
       onClick={() => toggleSection(section)}
-      className="w-full flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+      className="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
     >
       <div className="flex items-center gap-2">
         {icon}
-        <span className="font-medium text-gray-700">{title}</span>
+        <span className="font-medium text-gray-700 dark:text-gray-300">{title}</span>
       </div>
       {expandedSections.includes(section) ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
     </button>
@@ -657,36 +657,36 @@ const CollegeManagement: React.FC = () => {
 
         {/* Second Row Stats */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <div className="flex items-center gap-3">
               <div className="bg-indigo-100 p-3 rounded-lg">
                 <Award className="h-6 w-6 text-indigo-600" />
               </div>
               <div>
                 <p className="text-gray-500 text-sm">Verified Colleges</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.overview.verifiedColleges}</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.verifiedColleges}</p>
               </div>
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <div className="flex items-center gap-3">
               <div className="bg-pink-100 p-3 rounded-lg">
                 <ThumbsUp className="h-6 w-6 text-pink-600" />
               </div>
               <div>
                 <p className="text-gray-500 text-sm">Total Reviews</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.overview.totalReviews}</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.totalReviews}</p>
               </div>
             </div>
           </div>
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <div className="flex items-center gap-3">
               <div className="bg-yellow-100 p-3 rounded-lg">
                 <Star className="h-6 w-6 text-yellow-600" />
               </div>
               <div>
                 <p className="text-gray-500 text-sm">Average Rating</p>
-                <p className="text-2xl font-bold text-gray-900">{stats.overview.averageRating?.toFixed(1) || 'N/A'}</p>
+                <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.averageRating?.toFixed(1) || 'N/A'}</p>
               </div>
             </div>
           </div>
@@ -695,7 +695,7 @@ const CollegeManagement: React.FC = () => {
         {/* Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* By Type */}
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <Building2 size={20} className="text-blue-600" />
               Colleges by Type
@@ -703,21 +703,21 @@ const CollegeManagement: React.FC = () => {
             <div className="space-y-3">
               {stats.collegesByType?.map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
-                  <div className="w-24 text-sm text-gray-600">{item.type}</div>
+                  <div className="w-24 text-sm text-gray-600 dark:text-gray-300">{item.type}</div>
                   <div className="flex-1 bg-gray-200 rounded-full h-4">
                     <div
                       className="bg-blue-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
                     />
                   </div>
-                  <div className="w-10 text-sm font-medium text-gray-700">{item.count}</div>
+                  <div className="w-10 text-sm font-medium text-gray-700 dark:text-gray-300">{item.count}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* By Category */}
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <BookOpen size={20} className="text-green-600" />
               Colleges by Category
@@ -725,33 +725,33 @@ const CollegeManagement: React.FC = () => {
             <div className="space-y-3">
               {stats.collegesByCategory?.slice(0, 6).map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
-                  <div className="w-24 text-sm text-gray-600 truncate">{item.category}</div>
+                  <div className="w-24 text-sm text-gray-600 dark:text-gray-300 truncate">{item.category}</div>
                   <div className="flex-1 bg-gray-200 rounded-full h-4">
                     <div
                       className="bg-green-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
                     />
                   </div>
-                  <div className="w-10 text-sm font-medium text-gray-700">{item.count}</div>
+                  <div className="w-10 text-sm font-medium text-gray-700 dark:text-gray-300">{item.count}</div>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Top Rated */}
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <TrendingUp size={20} className="text-amber-600" />
               Top Rated Colleges
             </h3>
             <div className="space-y-3">
               {stats.topRatedColleges?.slice(0, 5).map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-sm font-medium">
                       {index + 1}
                     </span>
-                    <span className="text-sm text-gray-700 truncate max-w-[200px]">{item.name}</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300 truncate max-w-[200px]">{item.name}</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <Star className="h-4 w-4 text-amber-400 fill-current" />
@@ -763,7 +763,7 @@ const CollegeManagement: React.FC = () => {
           </div>
 
           {/* By State */}
-          <div className="bg-white rounded-xl p-5 shadow-sm border">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border">
             <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
               <MapPin size={20} className="text-purple-600" />
               Colleges by State
@@ -771,14 +771,14 @@ const CollegeManagement: React.FC = () => {
             <div className="space-y-3 max-h-[250px] overflow-y-auto">
               {stats.collegesByState?.slice(0, 8).map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
-                  <div className="w-24 text-sm text-gray-600 truncate">{item.state}</div>
+                  <div className="w-24 text-sm text-gray-600 dark:text-gray-300 truncate">{item.state}</div>
                   <div className="flex-1 bg-gray-200 rounded-full h-4">
                     <div
                       className="bg-purple-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
                     />
                   </div>
-                  <div className="w-10 text-sm font-medium text-gray-700">{item.count}</div>
+                  <div className="w-10 text-sm font-medium text-gray-700 dark:text-gray-300">{item.count}</div>
                 </div>
               ))}
             </div>
@@ -792,11 +792,11 @@ const CollegeManagement: React.FC = () => {
   const renderColleges = () => (
     <div className="space-y-4">
       {/* Filters */}
-      <div className="bg-white rounded-xl p-4 shadow-sm border">
+      <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={18} />
               <input
                 type="text"
                 placeholder="Search colleges..."
@@ -853,12 +853,12 @@ const CollegeManagement: React.FC = () => {
         {loading ? (
           <div className="text-center py-8">
             <RefreshCw className="h-8 w-8 animate-spin mx-auto text-gray-400" />
-            <p className="mt-2 text-gray-500">Loading colleges...</p>
+            <p className="mt-2 text-gray-500 dark:text-gray-400">Loading colleges...</p>
           </div>
         ) : filteredColleges.length === 0 ? (
-          <div className="text-center py-8 bg-white rounded-xl border">
+          <div className="text-center py-8 bg-white dark:bg-gray-800 rounded-xl border">
             <GraduationCap className="h-12 w-12 mx-auto text-gray-300" />
-            <p className="mt-2 text-gray-500">No colleges found</p>
+            <p className="mt-2 text-gray-500 dark:text-gray-400">No colleges found</p>
           </div>
         ) : (
           filteredColleges.map(college => (
@@ -866,16 +866,16 @@ const CollegeManagement: React.FC = () => {
               key={college.id}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-xl border shadow-sm overflow-hidden hover:shadow-md transition-shadow"
+              className="bg-white dark:bg-gray-800 rounded-xl border shadow-sm overflow-hidden hover:shadow-md transition-shadow"
             >
               <div className="p-5">
                 <div className="flex items-start gap-4">
                   {/* Logo */}
-                  <div className="w-16 h-16 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <div className="w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center flex-shrink-0">
                     {college.logo ? (
                       <img src={college.logo} alt={college.name} className="w-full h-full object-cover rounded-lg" />
                     ) : (
-                      <GraduationCap className="h-8 w-8 text-gray-400" />
+                      <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500" />
                     )}
                   </div>
 
@@ -883,13 +883,13 @@ const CollegeManagement: React.FC = () => {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                           {college.name}
                           {college.isVerified && (
                             <CheckCircle className="h-5 w-5 text-blue-500" />
                           )}
                         </h3>
-                        <div className="flex items-center gap-2 mt-1 text-sm text-gray-500">
+                        <div className="flex items-center gap-2 mt-1 text-sm text-gray-500 dark:text-gray-400">
                           <MapPin size={14} />
                           {college.city}, {college.state}
                         </div>
@@ -909,31 +909,31 @@ const CollegeManagement: React.FC = () => {
                     {/* Quick Stats */}
                     <div className="flex flex-wrap items-center gap-4 mt-3 text-sm">
                       {college.nirfRanking && (
-                        <span className="flex items-center gap-1 text-gray-600">
+                        <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                           <Award size={14} className="text-amber-500" />
                           NIRF #{college.nirfRanking}
                         </span>
                       )}
                       {college.overallRating > 0 && (
-                        <span className="flex items-center gap-1 text-gray-600">
+                        <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                           <Star size={14} className="text-yellow-500 fill-current" />
                           {Number(college.overallRating || 0).toFixed(1)} ({college.totalReviews} reviews)
                         </span>
                       )}
                       {college.averageFees && (
-                        <span className="flex items-center gap-1 text-gray-600">
+                        <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                           <DollarSign size={14} className="text-green-500" />
                           {formatCurrency(college.averageFees)}
                         </span>
                       )}
                       {college.placementPercentage && (
-                        <span className="flex items-center gap-1 text-gray-600">
+                        <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                           <Briefcase size={14} className="text-blue-500" />
                           {college.placementPercentage}% placements
                         </span>
                       )}
                       {college.numberOfCourses ? (
-                        <span className="flex items-center gap-1 text-gray-600">
+                        <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                           <BookOpen size={14} className="text-purple-500" />
                           {college.numberOfCourses} courses
                         </span>
@@ -945,21 +945,21 @@ const CollegeManagement: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleViewCollege(college)}
-                      className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
                       title="View"
                     >
                       <Eye size={18} />
                     </button>
                     <button
                       onClick={() => handleEditCollege(college)}
-                      className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
                       title="Edit"
                     >
                       <Edit size={18} />
                     </button>
                     <button
                       onClick={() => handleCreateCourse(college)}
-                      className="p-2 text-gray-500 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
                       title="Add Course"
                     >
                       <BookOpen size={18} />
@@ -969,7 +969,7 @@ const CollegeManagement: React.FC = () => {
                       className={`p-2 rounded-lg transition-colors ${
                         college.isFeatured
                           ? 'text-yellow-600 bg-yellow-50 hover:bg-yellow-100'
-                          : 'text-gray-500 hover:text-yellow-600 hover:bg-yellow-50'
+                          : 'text-gray-500 dark:text-gray-400 hover:text-yellow-600 hover:bg-yellow-50'
                       }`}
                       title={college.isFeatured ? 'Remove Featured' : 'Mark Featured'}
                     >
@@ -980,7 +980,7 @@ const CollegeManagement: React.FC = () => {
                       className={`p-2 rounded-lg transition-colors ${
                         college.isVerified
                           ? 'text-blue-600 bg-blue-50'
-                          : 'text-gray-500 hover:text-blue-600 hover:bg-blue-50'
+                          : 'text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50'
                       }`}
                       title={college.isVerified ? 'Verified' : 'Verify'}
                     >
@@ -988,7 +988,7 @@ const CollegeManagement: React.FC = () => {
                     </button>
                     <button
                       onClick={() => handleDeleteCollege(college.id)}
-                      className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                       title="Delete"
                     >
                       <Trash2 size={18} />
@@ -1009,48 +1009,48 @@ const CollegeManagement: React.FC = () => {
       {loading ? (
         <div className="text-center py-8">
           <RefreshCw className="h-8 w-8 animate-spin mx-auto text-gray-400" />
-          <p className="mt-2 text-gray-500">Loading courses...</p>
+          <p className="mt-2 text-gray-500 dark:text-gray-400">Loading courses...</p>
         </div>
       ) : courses.length === 0 ? (
-        <div className="text-center py-8 bg-white rounded-xl border">
+        <div className="text-center py-8 bg-white dark:bg-gray-800 rounded-xl border">
           <BookOpen className="h-12 w-12 mx-auto text-gray-300" />
-          <p className="mt-2 text-gray-500">No courses found</p>
+          <p className="mt-2 text-gray-500 dark:text-gray-400">No courses found</p>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-50 border-b">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Course</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">College</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Level</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Duration</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Fees</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Course</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">College</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Level</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Duration</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Fees</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Status</th>
+                  <th className="px-4 py-3 text-right text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y">
                 {courses.map(course => (
-                  <tr key={course.id} className="hover:bg-gray-50">
+                  <tr key={course.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                     <td className="px-4 py-3">
                       <div>
-                        <p className="font-medium text-gray-900">{course.name}</p>
+                        <p className="font-medium text-gray-900 dark:text-white">{course.name}</p>
                         <p className="text-sm text-gray-500">{course.department}</p>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{course.collegeName}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{course.collegeName}</td>
                     <td className="px-4 py-3">
                       <span className="px-2 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                         {course.level}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{course.duration}</td>
-                    <td className="px-4 py-3 text-sm text-gray-600">{formatCurrency(course.totalFees)}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{course.duration}</td>
+                    <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{formatCurrency(course.totalFees)}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        course.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+                        course.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}>
                         {course.isActive ? 'Active' : 'Inactive'}
                       </span>
@@ -1059,13 +1059,13 @@ const CollegeManagement: React.FC = () => {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => handleEditCourse(course)}
-                          className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                          className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                         >
                           <Edit size={16} />
                         </button>
                         <button
                           onClick={() => handleDeleteCourse(course.id)}
-                          className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                          className="p-1.5 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                         >
                           <Trash2 size={16} />
                         </button>
@@ -1087,21 +1087,21 @@ const CollegeManagement: React.FC = () => {
       {loading ? (
         <div className="text-center py-8">
           <RefreshCw className="h-8 w-8 animate-spin mx-auto text-gray-400" />
-          <p className="mt-2 text-gray-500">Loading reviews...</p>
+          <p className="mt-2 text-gray-500 dark:text-gray-400">Loading reviews...</p>
         </div>
       ) : reviews.length === 0 ? (
-        <div className="text-center py-8 bg-white rounded-xl border">
+        <div className="text-center py-8 bg-white dark:bg-gray-800 rounded-xl border">
           <ThumbsUp className="h-12 w-12 mx-auto text-gray-300" />
-          <p className="mt-2 text-gray-500">No reviews found</p>
+          <p className="mt-2 text-gray-500 dark:text-gray-400">No reviews found</p>
         </div>
       ) : (
         <div className="grid gap-4">
           {reviews.map(review => (
-            <div key={review.id} className="bg-white rounded-xl border shadow-sm p-5">
+            <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border shadow-sm p-5">
               <div className="flex items-start justify-between">
                 <div className="flex-1">
                   <div className="flex items-center gap-3">
-                    <h4 className="font-medium text-gray-900">{review.title}</h4>
+                    <h4 className="font-medium text-gray-900 dark:text-white">{review.title}</h4>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                       review.isApproved ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
                     }`}>
@@ -1111,13 +1111,13 @@ const CollegeManagement: React.FC = () => {
                   <p className="text-sm text-gray-500 mt-1">
                     For: {review.collegeName} • By: {review.userName}
                   </p>
-                  <p className="text-gray-600 mt-2 line-clamp-2">{review.review}</p>
+                  <p className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">{review.review}</p>
                   <div className="flex items-center gap-4 mt-3">
                     <div className="flex items-center gap-1">
                       <Star className="h-4 w-4 text-yellow-500 fill-current" />
                       <span className="text-sm font-medium">{Number(review.overallRating || 0).toFixed(1)}</span>
                     </div>
-                    <span className="text-sm text-gray-500">
+                    <span className="text-sm text-gray-500 dark:text-gray-400">
                       {new Date(review.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -1125,7 +1125,7 @@ const CollegeManagement: React.FC = () => {
                 <div className="flex items-center gap-2 ml-4">
                   <button
                     onClick={() => handleViewReview(review)}
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                     title="View Details"
                   >
                     <Eye size={18} />
@@ -1133,7 +1133,7 @@ const CollegeManagement: React.FC = () => {
                   {!review.isApproved && (
                     <button
                       onClick={() => handleUpdateReviewStatus(review.id, true)}
-                      className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg"
                       title="Approve"
                     >
                       <ThumbsUp size={18} />
@@ -1142,7 +1142,7 @@ const CollegeManagement: React.FC = () => {
                   {review.isApproved && (
                     <button
                       onClick={() => handleUpdateReviewStatus(review.id, false)}
-                      className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                      className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                       title="Reject"
                     >
                       <ThumbsDown size={18} />
@@ -1162,7 +1162,7 @@ const CollegeManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3">
             <GraduationCap className="h-8 w-8 text-blue-600" />
             College Management
           </h1>
@@ -1170,7 +1170,7 @@ const CollegeManagement: React.FC = () => {
         </div>
         <button
           onClick={fetchData}
-          className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg"
+          className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 rounded-lg"
           title="Refresh"
         >
           <RefreshCw size={20} />
@@ -1192,7 +1192,7 @@ const CollegeManagement: React.FC = () => {
               className={`flex items-center gap-2 pb-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon size={18} />
@@ -1222,7 +1222,7 @@ const CollegeManagement: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl w-full max-w-4xl max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 w-full max-w-4xl max-h-[90vh] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
@@ -1232,7 +1232,7 @@ const CollegeManagement: React.FC = () => {
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
-                  className="p-2 hover:bg-gray-100 rounded-lg"
+     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                 >
                   <X size={20} />
                 </button>
@@ -1244,16 +1244,16 @@ const CollegeManagement: React.FC = () => {
                   // View Mode
                   <div className="space-y-6">
                     <div className="flex items-center gap-4">
-                      <div className="w-20 h-20 bg-gray-100 rounded-xl flex items-center justify-center">
+                      <div className="w-20 h-20 bg-gray-100 dark:bg-gray-800 rounded-xl flex items-center justify-center">
                         {selectedCollege.logo ? (
                           <img src={selectedCollege.logo} alt="" className="w-full h-full object-cover rounded-xl" />
                         ) : (
-                          <GraduationCap className="h-10 w-10 text-gray-400" />
+                          <GraduationCap className="h-10 w-10 text-gray-400 dark:text-gray-500" />
                         )}
                       </div>
                       <div>
                         <h3 className="text-xl font-bold">{selectedCollege.name}</h3>
-                        <p className="text-gray-500">{selectedCollege.city}, {selectedCollege.state}</p>
+                        <p className="text-gray-500 dark:text-gray-400">{selectedCollege.city}, {selectedCollege.state}</p>
                         <div className="flex items-center gap-2 mt-2">
                           <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeBadge(selectedCollege.type)}`}>
                             {selectedCollege.type.toUpperCase()}
@@ -1269,14 +1269,14 @@ const CollegeManagement: React.FC = () => {
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {selectedCollege.nirfRanking && (
-                        <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="text-xs text-gray-500">NIRF Ranking</p>
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">NIRF Ranking</p>
                           <p className="text-lg font-bold">#{selectedCollege.nirfRanking}</p>
                         </div>
                       )}
                       {selectedCollege.overallRating > 0 && (
-                        <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="text-xs text-gray-500">Rating</p>
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Rating</p>
                           <p className="text-lg font-bold flex items-center gap-1">
                             <Star className="h-4 w-4 text-yellow-500 fill-current" />
                             {Number(selectedCollege.overallRating || 0).toFixed(1)}
@@ -1284,47 +1284,47 @@ const CollegeManagement: React.FC = () => {
                         </div>
                       )}
                       {selectedCollege.placementPercentage && (
-                        <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="text-xs text-gray-500">Placements</p>
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Placements</p>
                           <p className="text-lg font-bold">{selectedCollege.placementPercentage}%</p>
                         </div>
                       )}
                       {selectedCollege.averagePackage && (
-                        <div className="bg-gray-50 rounded-lg p-3">
-                          <p className="text-xs text-gray-500">Avg Package</p>
+                        <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Avg Package</p>
                           <p className="text-lg font-bold">{formatCurrency(selectedCollege.averagePackage)}</p>
                         </div>
                       )}
                     </div>
 
                     <div>
-                      <h4 className="font-medium text-gray-700 mb-2">Description</h4>
+                      <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Description</h4>
                       <p className="text-gray-600">{selectedCollege.description}</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <h4 className="font-medium text-gray-700 mb-2">Contact</h4>
+                        <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Contact</h4>
                         <div className="space-y-2 text-sm">
                           {selectedCollege.email && (
-                            <p className="flex items-center gap-2 text-gray-600">
+                            <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                               <Mail size={14} /> {selectedCollege.email}
                             </p>
                           )}
                           {selectedCollege.phone && (
-                            <p className="flex items-center gap-2 text-gray-600">
+                            <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                               <Phone size={14} /> {selectedCollege.phone}
                             </p>
                           )}
                           {selectedCollege.website && (
-                            <p className="flex items-center gap-2 text-gray-600">
+                            <p className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                               <Globe size={14} /> {selectedCollege.website}
                             </p>
                           )}
                         </div>
                       </div>
                       <div>
-                        <h4 className="font-medium text-gray-700 mb-2">Facilities</h4>
+                        <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Facilities</h4>
                         <div className="flex flex-wrap gap-2">
                           {selectedCollege.hostelAvailable && (
                             <span className="px-2 py-1 bg-green-100 text-green-800 rounded-full text-xs">Hostel</span>
@@ -1348,9 +1348,9 @@ const CollegeManagement: React.FC = () => {
                     {/* Basic Information */}
                     {renderSectionHeader('Basic Information', 'basic', <Building2 size={18} className="text-blue-600" />)}
                     {expandedSections.includes('basic') && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                         <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700 mb-1">College Name *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">College Name *</label>
                           <input
                             type="text"
                             value={formData.name || ''}
@@ -1360,7 +1360,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Short Name</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Short Name</label>
                           <input
                             type="text"
                             value={formData.shortName || ''}
@@ -1370,7 +1370,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Type *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Type *</label>
                           <select
                             value={formData.type || 'college'}
                             onChange={(e) => setFormData({ ...formData, type: e.target.value as College['type'] })}
@@ -1382,7 +1382,7 @@ const CollegeManagement: React.FC = () => {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category *</label>
                           <select
                             value={formData.category || 'engineering'}
                             onChange={(e) => setFormData({ ...formData, category: e.target.value as College['category'] })}
@@ -1394,7 +1394,7 @@ const CollegeManagement: React.FC = () => {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Established Year</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Established Year</label>
                           <input
                             type="number"
                             value={formData.establishedYear || ''}
@@ -1404,7 +1404,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Description *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description *</label>
                           <textarea
                             value={formData.description || ''}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -1419,9 +1419,9 @@ const CollegeManagement: React.FC = () => {
                     {/* Location */}
                     {renderSectionHeader('Location & Contact', 'location', <MapPin size={18} className="text-green-600" />)}
                     {expandedSections.includes('location') && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                         <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Address *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address *</label>
                           <input
                             type="text"
                             value={formData.address || ''}
@@ -1431,7 +1431,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">City *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City *</label>
                           <input
                             type="text"
                             value={formData.city || ''}
@@ -1441,7 +1441,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">State *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State *</label>
                           <select
                             value={formData.state || ''}
                             onChange={(e) => setFormData({ ...formData, state: e.target.value })}
@@ -1454,7 +1454,7 @@ const CollegeManagement: React.FC = () => {
                           </select>
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Pincode</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pincode</label>
                           <input
                             type="text"
                             value={formData.pincode || ''}
@@ -1464,7 +1464,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
                           <input
                             type="email"
                             value={formData.email || ''}
@@ -1474,7 +1474,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
                           <input
                             type="tel"
                             value={formData.phone || ''}
@@ -1484,7 +1484,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Website</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Website</label>
                           <input
                             type="url"
                             value={formData.website || ''}
@@ -1499,9 +1499,9 @@ const CollegeManagement: React.FC = () => {
                     {/* Details */}
                     {renderSectionHeader('Academic Details', 'details', <Award size={18} className="text-amber-600" />)}
                     {expandedSections.includes('details') && (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-lg">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">NIRF Ranking</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">NIRF Ranking</label>
                           <input
                             type="number"
                             value={formData.nirfRanking || ''}
@@ -1511,7 +1511,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Students</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Total Students</label>
                           <input
                             type="number"
                             value={formData.totalStudents || ''}
@@ -1521,7 +1521,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Total Faculty</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Total Faculty</label>
                           <input
                             type="number"
                             value={formData.totalFaculty || ''}
@@ -1531,7 +1531,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Campus Size (Acres)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Campus Size (Acres)</label>
                           <input
                             type="number"
                             value={formData.campusSizeAcres || ''}
@@ -1541,7 +1541,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Average Fees (₹)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Average Fees (₹)</label>
                           <input
                             type="number"
                             value={formData.averageFees || ''}
@@ -1551,7 +1551,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Placement %</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Placement %</label>
                           <input
                             type="number"
                             step="0.1"
@@ -1562,7 +1562,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Avg Package (₹)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Avg Package (₹)</label>
                           <input
                             type="number"
                             value={formData.averagePackage || ''}
@@ -1572,7 +1572,7 @@ const CollegeManagement: React.FC = () => {
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Highest Package (₹)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Highest Package (₹)</label>
                           <input
                             type="number"
                             value={formData.highestPackage || ''}
@@ -1587,7 +1587,7 @@ const CollegeManagement: React.FC = () => {
                     {/* Facilities */}
                     {renderSectionHeader('Facilities & Status', 'facilities', <Home size={18} className="text-purple-600" />)}
                     {expandedSections.includes('facilities') && (
-                      <div className="p-4 bg-gray-50 rounded-lg">
+                      <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1596,7 +1596,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, hostelAvailable: e.target.checked })}
                               className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                             />
-                            <span className="text-sm text-gray-700">Hostel Available</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Hostel Available</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1605,7 +1605,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, wifiAvailable: e.target.checked })}
                               className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                             />
-                            <span className="text-sm text-gray-700">WiFi Available</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">WiFi Available</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1614,7 +1614,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, sportsAvailable: e.target.checked })}
                               className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                             />
-                            <span className="text-sm text-gray-700">Sports Facilities</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Sports Facilities</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1623,7 +1623,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, scholarshipsAvailable: e.target.checked })}
                               className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                             />
-                            <span className="text-sm text-gray-700">Scholarships</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Scholarships</span>
                           </label>
                         </div>
                         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -1634,7 +1634,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, isActive: e.target.checked })}
                               className="w-4 h-4 text-green-600 rounded focus:ring-green-500"
                             />
-                            <span className="text-sm text-gray-700">Active</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Active</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1643,7 +1643,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
                               className="w-4 h-4 text-yellow-600 rounded focus:ring-yellow-500"
                             />
-                            <span className="text-sm text-gray-700">Featured</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Featured</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input
@@ -1652,7 +1652,7 @@ const CollegeManagement: React.FC = () => {
                               onChange={(e) => setFormData({ ...formData, isVerified: e.target.checked })}
                               className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                             />
-                            <span className="text-sm text-gray-700">Verified</span>
+                            <span className="text-sm text-gray-700 dark:text-gray-300">Verified</span>
                           </label>
                         </div>
                       </div>
@@ -1663,10 +1663,10 @@ const CollegeManagement: React.FC = () => {
 
               {/* Modal Footer */}
               {modalMode !== 'view' && (
-                <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50">
+                <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg transition-colors"
                   >
                     Cancel
                   </button>
@@ -1698,7 +1698,7 @@ const CollegeManagement: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl w-full max-w-2xl"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 w-full max-w-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between p-4 border-b">
@@ -1712,7 +1712,7 @@ const CollegeManagement: React.FC = () => {
 
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Course Name *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Course Name *</label>
                   <input
                     type="text"
                     value={courseFormData.name || ''}
@@ -1723,7 +1723,7 @@ const CollegeManagement: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Department *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department *</label>
                     <input
                       type="text"
                       value={courseFormData.department || ''}
@@ -1733,7 +1733,7 @@ const CollegeManagement: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Level *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Level *</label>
                     <select
                       value={courseFormData.level || 'undergraduate'}
                       onChange={(e) => setCourseFormData({ ...courseFormData, level: e.target.value as CollegeCourse['level'] })}
@@ -1747,7 +1747,7 @@ const CollegeManagement: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Duration *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Duration *</label>
                     <input
                       type="text"
                       value={courseFormData.duration || ''}
@@ -1757,7 +1757,7 @@ const CollegeManagement: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Duration (Months) *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Duration (Months) *</label>
                     <input
                       type="number"
                       value={courseFormData.durationMonths || ''}
@@ -1769,7 +1769,7 @@ const CollegeManagement: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Total Fees (₹)</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Total Fees (₹)</label>
                     <input
                       type="number"
                       value={courseFormData.totalFees || ''}
@@ -1779,7 +1779,7 @@ const CollegeManagement: React.FC = () => {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Total Seats</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Total Seats</label>
                     <input
                       type="number"
                       value={courseFormData.totalSeats || ''}
@@ -1790,7 +1790,7 @@ const CollegeManagement: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Eligibility</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Eligibility</label>
                   <textarea
                     value={courseFormData.eligibility || ''}
                     onChange={(e) => setCourseFormData({ ...courseFormData, eligibility: e.target.value })}
@@ -1800,7 +1800,7 @@ const CollegeManagement: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Entrance Exam</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Entrance Exam</label>
                   <input
                     type="text"
                     value={courseFormData.entranceExam || ''}
@@ -1816,14 +1816,14 @@ const CollegeManagement: React.FC = () => {
                     onChange={(e) => setCourseFormData({ ...courseFormData, isActive: e.target.checked })}
                     className="w-4 h-4 text-blue-600 rounded focus:ring-blue-500"
                   />
-                  <span className="text-sm text-gray-700">Active</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">Active</span>
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50">
+              <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowCourseModal(false)}
-                  className="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg"
                 >
                   Cancel
                 </button>
@@ -1854,12 +1854,12 @@ const CollegeManagement: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl w-full max-w-2xl"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 w-full max-w-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between p-4 border-b">
                 <h2 className="text-xl font-semibold">Review Details</h2>
-                <button onClick={() => setShowReviewModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+       <button onClick={() => setShowReviewModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1876,11 +1876,11 @@ const CollegeManagement: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-4 text-sm">
                   <div>
-                    <span className="text-gray-500">College:</span>
+                    <span className="text-gray-500 dark:text-gray-400">College:</span>
                     <span className="ml-2 font-medium">{selectedReview.collegeName}</span>
                   </div>
                   <div>
-                    <span className="text-gray-500">Reviewer:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Reviewer:</span>
                     <span className="ml-2 font-medium">{selectedReview.userName}</span>
                   </div>
                 </div>
@@ -1890,13 +1890,13 @@ const CollegeManagement: React.FC = () => {
                     <Star className="h-5 w-5 text-yellow-500 fill-current" />
                     <span className="font-bold text-lg">{Number(selectedReview.overallRating || 0).toFixed(1)}</span>
                   </div>
-                  <span className="text-gray-500 text-sm">
+                  <span className="text-gray-500 dark:text-gray-400 text-sm">
                     {new Date(selectedReview.createdAt).toLocaleDateString()}
                   </span>
                 </div>
 
                 <div>
-                  <h4 className="font-medium text-gray-700 mb-2">Review</h4>
+                  <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Review</h4>
                   <p className="text-gray-600">{selectedReview.review}</p>
                 </div>
 
@@ -1905,7 +1905,7 @@ const CollegeManagement: React.FC = () => {
                     {selectedReview.pros?.length && (
                       <div>
                         <h4 className="font-medium text-green-700 mb-2">Pros</h4>
-                        <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
                           {selectedReview.pros.map((pro, i) => <li key={i}>{pro}</li>)}
                         </ul>
                       </div>
@@ -1913,7 +1913,7 @@ const CollegeManagement: React.FC = () => {
                     {selectedReview.cons?.length && (
                       <div>
                         <h4 className="font-medium text-red-700 mb-2">Cons</h4>
-                        <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                        <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-300 space-y-1">
                           {selectedReview.cons.map((con, i) => <li key={i}>{con}</li>)}
                         </ul>
                       </div>
@@ -1922,10 +1922,10 @@ const CollegeManagement: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50">
+              <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowReviewModal(false)}
-                  className="px-4 py-2 text-gray-700 hover:bg-gray-200 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg"
                 >
                   Close
                 </button>

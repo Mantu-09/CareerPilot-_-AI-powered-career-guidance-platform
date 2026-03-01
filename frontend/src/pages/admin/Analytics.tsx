@@ -152,7 +152,7 @@ const Analytics: React.FC = () => {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
-          <p className="text-gray-500">Unable to load analytics data</p>
+          <p className="text-gray-500 dark:text-gray-400">Unable to load analytics data</p>
           <button 
             onClick={fetchAnalytics}
             className="mt-4 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
@@ -169,14 +169,14 @@ const Analytics: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Analytics Dashboard</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Analytics Dashboard</h1>
           <p className="text-gray-500">Platform performance and user insights</p>
         </div>
         <div className="flex items-center gap-3">
           <select
             value={dateRange}
             onChange={(e) => setDateRange(e.target.value)}
-            className="px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Select date range"
           >
             <option value="7d">Last 7 days</option>
@@ -186,11 +186,11 @@ const Analytics: React.FC = () => {
           </select>
           <button
             onClick={fetchAnalytics}
-            className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50"
+            className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
             title="Refresh analytics"
             aria-label="Refresh analytics"
           >
-            <RefreshCcw size={20} className="text-gray-600" />
+            <RefreshCcw size={20} className="text-gray-600 dark:text-gray-300" />
           </button>
           <button className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 flex items-center gap-2">
             <Download size={18} />
@@ -204,7 +204,7 @@ const Analytics: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-3 bg-blue-100 rounded-lg">
@@ -212,7 +212,7 @@ const Analytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Daily Active</p>
-              <p className="text-2xl font-bold text-gray-900">{analytics.engagementMetrics.dailyActiveUsers.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.dailyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
         </motion.div>
@@ -221,7 +221,7 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-3 bg-green-100 rounded-lg">
@@ -229,7 +229,7 @@ const Analytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Weekly Active</p>
-              <p className="text-2xl font-bold text-gray-900">{analytics.engagementMetrics.weeklyActiveUsers.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.weeklyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
         </motion.div>
@@ -238,7 +238,7 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-3 bg-purple-100 rounded-lg">
@@ -246,7 +246,7 @@ const Analytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Monthly Active</p>
-              <p className="text-2xl font-bold text-gray-900">{analytics.engagementMetrics.monthlyActiveUsers.toLocaleString()}</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.monthlyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
         </motion.div>
@@ -255,7 +255,7 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-3 bg-orange-100 rounded-lg">
@@ -263,7 +263,7 @@ const Analytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Avg Session</p>
-              <p className="text-2xl font-bold text-gray-900">{analytics.engagementMetrics.avgSessionDuration}</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.avgSessionDuration}</p>
             </div>
           </div>
         </motion.div>
@@ -272,7 +272,7 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-3 bg-red-100 rounded-lg">
@@ -280,7 +280,7 @@ const Analytics: React.FC = () => {
             </div>
             <div>
               <p className="text-sm text-gray-500">Bounce Rate</p>
-              <p className="text-2xl font-bold text-gray-900">{analytics.engagementMetrics.bounceRate}%</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.bounceRate}%</p>
             </div>
           </div>
         </motion.div>
@@ -292,11 +292,11 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.5 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">User Growth</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Growth</h3>
               <p className="text-sm text-gray-500">New registrations over time</p>
             </div>
             <BarChart3 className="text-gray-400" />
@@ -308,9 +308,9 @@ const Analytics: React.FC = () => {
               const parentsWidth = (week.parents / 250) * 100;
               return (
                 <div key={index} className="flex items-center gap-4">
-                  <span className="text-sm text-gray-500 w-16">{week.period}</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400 w-16">{week.period}</span>
                   <div className="flex-1 flex items-center gap-2">
-                    <div className="flex-1 h-4 bg-gray-100 rounded-full overflow-hidden flex">
+                    <div className="flex-1 h-4 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden flex">
                       <ProgressSegment
                         width={studentsWidth}
                         color="bg-blue-500"
@@ -333,7 +333,7 @@ const Analytics: React.FC = () => {
                         max={250}
                       />
                     </div>
-                    <span className="text-sm font-medium text-gray-700 w-12">
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-12">
                       {week.students + week.teachers + week.parents}
                     </span>
                   </div>
@@ -344,15 +344,15 @@ const Analytics: React.FC = () => {
           <div className="mt-4 flex items-center gap-6 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-blue-500 rounded-full"></div>
-              <span className="text-gray-600">Students</span>
+              <span className="text-gray-600 dark:text-gray-300">Students</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="text-gray-600">Teachers</span>
+              <span className="text-gray-600 dark:text-gray-300">Teachers</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-purple-500 rounded-full"></div>
-              <span className="text-gray-600">Parents</span>
+              <span className="text-gray-600 dark:text-gray-300">Parents</span>
             </div>
           </div>
         </motion.div>
@@ -362,11 +362,11 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">User Distribution</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Distribution</h3>
               <p className="text-sm text-gray-500">By role</p>
             </div>
             <PieChart className="text-gray-400" />
@@ -375,10 +375,10 @@ const Analytics: React.FC = () => {
             {analytics.roleDistribution.map((role, index) => (
               <div key={index}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-medium text-gray-700">{role.role}</span>
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{role.role}</span>
                   <span className="text-sm text-gray-500">{role.count.toLocaleString()} ({role.percentage}%)</span>
                 </div>
-                <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+                <div className="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${role.percentage}%` }}
@@ -403,20 +403,20 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.7 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">Top Features</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Top Features</h3>
               <p className="text-sm text-gray-500">Most used platform features</p>
             </div>
           </div>
           <div className="space-y-4">
             {analytics.topFeatures.map((feature, index) => (
-              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+              <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                 <div className="flex items-center gap-3">
                   <span className="text-lg font-bold text-gray-400">#{index + 1}</span>
-                  <span className="font-medium text-gray-800">{feature.feature}</span>
+                  <span className="font-medium text-gray-800 dark:text-gray-100">{feature.feature}</span>
                 </div>
                 <div className="flex items-center gap-4">
                   <span className="text-sm text-gray-600">{feature.usage.toLocaleString()} uses</span>
@@ -435,11 +435,11 @@ const Analytics: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          className="bg-white p-6 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h3 className="text-lg font-semibold text-gray-900">Retention Rate</h3>
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Retention Rate</h3>
               <p className="text-sm text-gray-500">User retention over 6 weeks</p>
             </div>
           </div>
@@ -448,9 +448,9 @@ const Analytics: React.FC = () => {
               <div key={index}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm text-gray-600">{week.week}</span>
-                  <span className="text-sm font-medium text-gray-800">{week.rate}%</span>
+                  <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{week.rate}%</span>
                 </div>
-                <div className="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${week.rate}%` }}

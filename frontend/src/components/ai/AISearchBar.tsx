@@ -131,14 +131,14 @@ const AISearchBar: React.FC<{
           ${modal
             ? 'bg-white dark:bg-slate-900 rounded-2xl shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-500/5 border border-slate-200/60 dark:border-slate-700/60 ring-1 ring-indigo-500/10 px-5 py-4'
             : compact
-              ? 'bg-white border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-3 py-2'
-              : 'bg-white border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-4 py-3'
+              ? 'bg-white dark:bg-gray-800 border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-3 py-2'
+              : 'bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-4 py-3'
           }`}
         >
           {/* AI Icon */}
           <div className="flex-shrink-0 mr-3">
             {modal ? (
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/25">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25">
                 <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                     d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
@@ -186,10 +186,10 @@ const AISearchBar: React.FC<{
           )}
 
           {!modal && !compact && !query && (
-            <div className="flex-shrink-0 ml-2 hidden sm:flex items-center gap-1 text-xs text-gray-400">
-              <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs">Ctrl</kbd>
+            <div className="flex-shrink-0 ml-2 hidden sm:flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500">
+              <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-xs">Ctrl</kbd>
               <span>+</span>
-              <kbd className="px-1.5 py-0.5 bg-gray-100 border border-gray-300 rounded text-xs">K</kbd>
+              <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-xs">K</kbd>
             </div>
           )}
         </div>
@@ -215,7 +215,7 @@ const AISearchBar: React.FC<{
       {/* Results Dropdown */}
       {showResults && (
         <div className={`${modal ? 'mt-3' : 'absolute top-full left-0 right-0 mt-2 z-50'}`}>
-          <div className={`bg-white dark:bg-slate-900 border rounded-xl shadow-xl overflow-hidden
+          <div className={`bg-white dark:bg-slate-900 border rounded-xl shadow-xl dark:shadow-gray-900/40 overflow-hidden
             ${modal
               ? 'border-slate-200/60 dark:border-slate-700/60 shadow-2xl shadow-indigo-500/10'
               : 'border-gray-200'
@@ -281,7 +281,7 @@ const AISearchBar: React.FC<{
                   <button
                     key={`${result.type}-${result.id}`}
                     onClick={() => handleResultClick(result)}
-                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-50 dark:border-slate-800/50 text-left"
+                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-slate-50/50 transition-colors border-b border-slate-50 dark:border-slate-800/50 text-left"
                   >
                     {/* Entity icon */}
                     <span className="text-xl flex-shrink-0 mt-0.5">{meta?.icon || '📄'}</span>

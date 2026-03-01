@@ -146,26 +146,26 @@ const ContentManagement: React.FC = () => {
   const renderCollegesTable = () => (
     <div className="overflow-x-auto">
       <table className="w-full">
-        <thead className="bg-gray-50">
+        <thead className="bg-gray-50 dark:bg-gray-900">
           <tr>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">College</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Type</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Location</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Ranking</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Status</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Actions</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">College</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Type</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Location</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Ranking</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Status</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {colleges.filter(c => c.name.toLowerCase().includes(search.toLowerCase())).map(college => (
-            <tr key={college.id} className="hover:bg-gray-50">
+            <tr key={college.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
               <td className="px-4 py-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                     <GraduationCap className="w-5 h-5 text-primary-600" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">{college.name}</p>
+                    <p className="font-medium text-gray-900 dark:text-white">{college.name}</p>
                     <p className="text-sm text-gray-500">{college.category}</p>
                   </div>
                 </div>
@@ -177,7 +177,7 @@ const ContentManagement: React.FC = () => {
                   {college.type}
                 </span>
               </td>
-              <td className="px-4 py-4 text-gray-600">
+              <td className="px-4 py-4 text-gray-600 dark:text-gray-300">
                 <div className="flex items-center gap-1">
                   <MapPin className="w-4 h-4" />
                   {college.city}, {college.state}
@@ -187,7 +187,7 @@ const ContentManagement: React.FC = () => {
                 <div className="flex items-center gap-1">
                   <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                   <span className="font-medium">{college.rating}</span>
-                  {college.ranking && <span className="text-gray-500 text-sm ml-2">#{college.ranking}</span>}
+                  {college.ranking && <span className="text-gray-500 dark:text-gray-400 text-sm ml-2">#{college.ranking}</span>}
                 </div>
               </td>
               <td className="px-4 py-4">
@@ -203,21 +203,21 @@ const ContentManagement: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => { setSelectedItem(college); setModalMode('view'); setShowModal(true); }}
-                    className="p-2 text-gray-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg"
                     title="View"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => { setSelectedItem(college); setModalMode('edit'); setShowModal(true); }}
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                     title="Edit"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(college.id)}
-                    className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -234,17 +234,17 @@ const ContentManagement: React.FC = () => {
   const renderCareersTable = () => (
     <div className="overflow-x-auto">
       <table className="w-full">
-        <thead className="bg-gray-50">
+        <thead className="bg-gray-50 dark:bg-gray-900">
           <tr>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Career</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Category</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Salary Range</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Demand</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Growth</th>
-            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Actions</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Career</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Category</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Salary Range</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Demand</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Growth</th>
+            <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-200">
+        <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {careers.filter(c => c.title.toLowerCase().includes(search.toLowerCase())).map(career => (
             <tr key={career.id} className="hover:bg-gray-50">
               <td className="px-4 py-4">
@@ -253,13 +253,13 @@ const ContentManagement: React.FC = () => {
                     <Briefcase className="w-5 h-5 text-accent-600" />
                   </div>
                   <div>
-                    <p className="font-medium text-gray-900">{career.title}</p>
+                    <p className="font-medium text-gray-900 dark:text-white">{career.title}</p>
                     <p className="text-sm text-gray-500">{career.skills.slice(0, 2).join(', ')}</p>
                   </div>
                 </div>
               </td>
-              <td className="px-4 py-4 text-gray-600">{career.category}</td>
-              <td className="px-4 py-4 text-gray-600">
+              <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{career.category}</td>
+              <td className="px-4 py-4 text-gray-600 dark:text-gray-300">
                 ₹{(career.salaryRange.min / 100000).toFixed(1)}L - ₹{(career.salaryRange.max / 100000).toFixed(1)}L
               </td>
               <td className="px-4 py-4">
@@ -278,21 +278,21 @@ const ContentManagement: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => { setSelectedItem(career); setModalMode('view'); setShowModal(true); }}
-                    className="p-2 text-gray-500 hover:text-primary-600 hover:bg-primary-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded-lg"
                     title="View"
                   >
                     <Eye className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => { setSelectedItem(career); setModalMode('edit'); setShowModal(true); }}
-                    className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                     title="Edit"
                   >
                     <Edit className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(career.id)}
-                    className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                    className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                     title="Delete"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -309,7 +309,7 @@ const ContentManagement: React.FC = () => {
   const renderFAQsTable = () => (
     <div className="space-y-4">
       {faqs.filter(f => f.question.toLowerCase().includes(search.toLowerCase())).map(faq => (
-        <div key={faq.id} className="bg-white border border-gray-200 rounded-xl p-4">
+        <div key={faq.id} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4">
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
@@ -317,25 +317,25 @@ const ContentManagement: React.FC = () => {
                   {faq.category}
                 </span>
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  faq.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-700'
+                  faq.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-700'
                 }`}>
                   {faq.status}
                 </span>
               </div>
-              <h4 className="font-medium text-gray-900 mb-2">{faq.question}</h4>
+              <h4 className="font-medium text-gray-900 dark:text-white mb-2">{faq.question}</h4>
               <p className="text-gray-600 text-sm">{faq.answer}</p>
             </div>
             <div className="flex items-center gap-2 ml-4">
               <button
                 onClick={() => { setSelectedItem(faq); setModalMode('edit'); setShowModal(true); }}
-                className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                 title="Edit"
               >
                 <Edit className="w-4 h-4" />
               </button>
               <button
                 onClick={() => handleDelete(faq.id)}
-                className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                 title="Delete"
               >
                 <Trash2 className="w-4 h-4" />
@@ -370,12 +370,12 @@ const ContentManagement: React.FC = () => {
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
                   announcement.status === 'active' ? 'bg-green-100 text-green-700' :
                   announcement.status === 'scheduled' ? 'bg-purple-100 text-purple-700' :
-                  'bg-gray-100 text-gray-700'
+                  'bg-gray-100 dark:bg-gray-800 text-gray-700'
                 }`}>
                   {announcement.status}
                 </span>
               </div>
-              <h4 className="font-semibold text-gray-900 mb-1">{announcement.title}</h4>
+              <h4 className="font-semibold text-gray-900 dark:text-white mb-1">{announcement.title}</h4>
               <p className="text-gray-700 text-sm mb-2">{announcement.content}</p>
               <p className="text-xs text-gray-500">
                 {announcement.startDate} - {announcement.endDate} | Target: {announcement.targetAudience.join(', ')}
@@ -384,14 +384,14 @@ const ContentManagement: React.FC = () => {
             <div className="flex items-center gap-2 ml-4">
               <button
                 onClick={() => { setSelectedItem(announcement); setModalMode('edit'); setShowModal(true); }}
-                className="p-2 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                 title="Edit"
               >
                 <Edit className="w-4 h-4" />
               </button>
               <button
                 onClick={() => handleDelete(announcement.id)}
-                className="p-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg"
+                className="p-2 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg"
                 title="Delete"
               >
                 <Trash2 className="w-4 h-4" />
@@ -408,15 +408,15 @@ const ContentManagement: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Content Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Content Management</h1>
           <p className="text-gray-600">Manage colleges, career paths, FAQs, and announcements</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50">
             <Upload className="w-4 h-4" />
             Import
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50">
             <Download className="w-4 h-4" />
             Export
           </button>
@@ -431,8 +431,8 @@ const ContentManagement: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="border-b border-gray-200">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="border-b border-gray-200 dark:border-gray-700">
           <div className="flex overflow-x-auto">
             {tabs.map(tab => (
               <button
@@ -441,13 +441,13 @@ const ContentManagement: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
                 {tab.label}
                 <span className={`px-2 py-0.5 text-xs rounded-full ${
-                  activeTab === tab.id ? 'bg-primary-100 text-primary-700' : 'bg-gray-100 text-gray-600'
+                  activeTab === tab.id ? 'bg-primary-100 text-primary-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
                 }`}>
                   {tab.count}
                 </span>
@@ -457,19 +457,19 @@ const ContentManagement: React.FC = () => {
         </div>
 
         {/* Search & Filters */}
-        <div className="p-4 border-b border-gray-200 bg-gray-50">
+        <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
           <div className="flex items-center gap-4">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
               <input
                 type="text"
                 placeholder={`Search ${activeTab}...`}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50">
+            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50">
               <Filter className="w-4 h-4" />
               Filters
             </button>
@@ -507,18 +507,18 @@ const ContentManagement: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-200 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">
+              <div className="p-6 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? `Add New ${activeTab.slice(0, -1)}` :
                    modalMode === 'edit' ? `Edit ${activeTab.slice(0, -1)}` :
                    `${activeTab.slice(0, -1)} Details`}
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
-                  className="p-2 text-gray-400 hover:text-gray-600 rounded-lg"
+                  className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 rounded-lg"
                   title="Close"
                 >
                   <X className="w-5 h-5" />
@@ -526,14 +526,14 @@ const ContentManagement: React.FC = () => {
               </div>
               <div className="p-6">
                 {/* Form content based on activeTab and modalMode */}
-                <p className="text-gray-500 text-center py-8">
+                <p className="text-gray-500 dark:text-gray-400 text-center py-8">
                   Form for {modalMode} {activeTab} will be implemented here
                 </p>
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
                 >
                   Cancel
                 </button>

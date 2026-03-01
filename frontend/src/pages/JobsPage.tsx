@@ -314,7 +314,7 @@ const JobsPage: React.FC = () => {
       'contract': 'bg-orange-100 text-orange-800',
       'freelance': 'bg-pink-100 text-pink-800'
     };
-    return styles[type] || 'bg-gray-100 text-gray-800';
+    return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const getStatusBadge = (status: string) => {
@@ -326,9 +326,9 @@ const JobsPage: React.FC = () => {
       offered: { bg: 'bg-teal-100', text: 'text-teal-800' },
       hired: { bg: 'bg-green-100', text: 'text-green-800' },
       rejected: { bg: 'bg-red-100', text: 'text-red-800' },
-      withdrawn: { bg: 'bg-gray-100', text: 'text-gray-800' }
+      withdrawn: { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-800 dark:text-gray-100' }
     };
-    const style = styles[status] || { bg: 'bg-gray-100', text: 'text-gray-800' };
+    const style = styles[status] || { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-800 dark:text-gray-100' };
     return `${style.bg} ${style.text}`;
   };
 
@@ -337,7 +337,7 @@ const JobsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
 
       {/* Hero Section */}
@@ -369,13 +369,13 @@ const JobsPage: React.FC = () => {
               className="flex flex-col md:flex-row gap-4"
             >
               <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
                 <input
                   type="text"
                   placeholder="Search jobs, companies, skills..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 focus:ring-4 focus:ring-indigo-400"
+                  className="w-full pl-12 pr-4 py-4 rounded-xl text-gray-900 dark:text-white focus:ring-4 focus:ring-indigo-400"
                 />
               </div>
               <button
@@ -422,7 +422,7 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors ${
                   activeTab === 'browse'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white text-gray-700 hover:bg-gray-50'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 Browse Jobs
@@ -432,13 +432,13 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
                   activeTab === 'applications'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white text-gray-700 hover:bg-gray-50'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50'
                 }`}
               >
                 My Applications
                 {myApplications.length > 0 && (
                   <span className={`px-2 py-0.5 text-xs rounded-full ${
-                    activeTab === 'applications' ? 'bg-white text-indigo-600' : 'bg-indigo-100 text-indigo-600'
+                    activeTab === 'applications' ? 'bg-white dark:bg-gray-800 text-indigo-600' : 'bg-indigo-100 text-indigo-600'
                   }`}>
                     {myApplications.length}
                   </span>
@@ -451,9 +451,9 @@ const JobsPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
               {/* Filters Sidebar */}
               <div className="lg:col-span-1">
-                <div className="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 sticky top-24">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="font-semibold text-gray-900">Filters</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white">Filters</h3>
                     <button
                       onClick={() => {
                         setFilterType('');
@@ -470,14 +470,14 @@ const JobsPage: React.FC = () => {
                   <div className="space-y-6">
                     {/* Job Type */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Job Type</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Job Type</label>
                       <select
                         value={filterType}
                         onChange={(e) => {
                           setFilterType(e.target.value);
                           setTimeout(fetchJobs, 100);
                         }}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       >
                         {JOB_TYPES.map(type => (
                           <option key={type.value} value={type.value}>{type.label}</option>
@@ -487,14 +487,14 @@ const JobsPage: React.FC = () => {
 
                     {/* Location Type */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Work Location</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Work Location</label>
                       <select
                         value={filterLocation}
                         onChange={(e) => {
                           setFilterLocation(e.target.value);
                           setTimeout(fetchJobs, 100);
                         }}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       >
                         {LOCATION_TYPES.map(loc => (
                           <option key={loc.value} value={loc.value}>{loc.label}</option>
@@ -504,14 +504,14 @@ const JobsPage: React.FC = () => {
 
                     {/* Experience */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Experience</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Experience</label>
                       <select
                         value={filterExperience}
                         onChange={(e) => {
                           setFilterExperience(e.target.value);
                           setTimeout(fetchJobs, 100);
                         }}
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       >
                         {EXPERIENCE_LEVELS.map(exp => (
                           <option key={exp.value} value={exp.value}>{exp.label}</option>
@@ -527,7 +527,7 @@ const JobsPage: React.FC = () => {
                 {/* Featured Jobs */}
                 {featuredJobs.length > 0 && !filterType && !filterLocation && !filterExperience && !search && (
                   <div className="mb-8">
-                    <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                       <Sparkles className="text-yellow-500" size={24} />
                       Featured Opportunities
                     </h2>
@@ -537,17 +537,17 @@ const JobsPage: React.FC = () => {
                           key={job.id}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-xl p-6 hover:shadow-lg transition-all cursor-pointer"
+                          className="bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 rounded-xl p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all cursor-pointer"
                           onClick={() => handleViewJob(job)}
                         >
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-12 h-12 rounded-lg bg-white shadow-sm flex items-center justify-center">
+                              <div className="w-12 h-12 rounded-lg bg-white dark:bg-gray-800 shadow-sm flex items-center justify-center">
                                 <Building2 className="text-indigo-600" size={24} />
                               </div>
                               <div>
-                                <h3 className="font-semibold text-gray-900">{job.title}</h3>
-                                <p className="text-sm text-gray-600">{job.company}</p>
+                                <h3 className="font-semibold text-gray-900 dark:text-white">{job.title}</h3>
+                                <p className="text-sm text-gray-600 dark:text-gray-400">{job.company}</p>
                               </div>
                             </div>
                             <Star className="text-yellow-500 fill-yellow-500" size={20} />
@@ -556,11 +556,11 @@ const JobsPage: React.FC = () => {
                             <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeBadge(job.type)}`}>
                               {job.type.replace('-', ' ')}
                             </span>
-                            <span className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full capitalize">
+                            <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full capitalize">
                               {job.locationType}
                             </span>
                           </div>
-                          <div className="flex items-center gap-4 text-sm text-gray-600">
+                          <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
                             <span className="flex items-center gap-1">
                               <MapPin size={14} />
                               {job.location}
@@ -577,7 +577,7 @@ const JobsPage: React.FC = () => {
                 )}
 
                 {/* All Jobs */}
-                <h2 className="text-xl font-bold text-gray-900 mb-4">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
                   {search || filterType || filterLocation || filterExperience 
                     ? `Search Results (${jobs.length})`
                     : 'All Opportunities'
@@ -589,10 +589,10 @@ const JobsPage: React.FC = () => {
                     <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
                   </div>
                 ) : jobs.length === 0 ? (
-                  <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-                    <Briefcase className="mx-auto text-gray-300 mb-4" size={64} />
-                    <h3 className="text-xl font-semibold text-gray-900 mb-2">No jobs found</h3>
-                    <p className="text-gray-600">Try adjusting your search or filters</p>
+                  <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
+                    <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 mb-4" size={64} />
+                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No jobs found</h3>
+                    <p className="text-gray-600 dark:text-gray-400">Try adjusting your search or filters</p>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -601,7 +601,7 @@ const JobsPage: React.FC = () => {
                         key={job.id}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="bg-white rounded-xl shadow-sm p-6 hover:shadow-md transition-all"
+                        className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 hover:shadow-md transition-all"
                       >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex items-start gap-4 flex-1">
@@ -610,7 +610,7 @@ const JobsPage: React.FC = () => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="font-semibold text-lg text-gray-900">{job.title}</h3>
+                                <h3 className="font-semibold text-lg text-gray-900 dark:text-white">{job.title}</h3>
                                 {job.isUrgent && (
                                   <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-medium rounded-full flex items-center gap-1">
                                     <AlertCircle size={12} />
@@ -624,8 +624,8 @@ const JobsPage: React.FC = () => {
                                   </span>
                                 )}
                               </div>
-                              <p className="text-gray-600">{job.company}</p>
-                              <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-gray-500">
+                              <p className="text-gray-600 dark:text-gray-400">{job.company}</p>
+                              <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
                                 <span className="flex items-center gap-1">
                                   <MapPin size={14} />
                                   {job.location}
@@ -643,7 +643,7 @@ const JobsPage: React.FC = () => {
                                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeBadge(job.type)}`}>
                                   {job.type.replace('-', ' ')}
                                 </span>
-                                <span className="px-2 py-1 text-xs bg-gray-100 text-gray-700 rounded-full capitalize">
+                                <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full capitalize">
                                   {job.locationType}
                                 </span>
                                 {job.skills.slice(0, 3).map((skill, i) => (
@@ -652,7 +652,7 @@ const JobsPage: React.FC = () => {
                                   </span>
                                 ))}
                                 {job.skills.length > 3 && (
-                                  <span className="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded-full">
+                                  <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full">
                                     +{job.skills.length - 3} more
                                   </span>
                                 )}
@@ -678,7 +678,7 @@ const JobsPage: React.FC = () => {
                           </div>
                         </div>
                         {job.applicationDeadline && (
-                          <div className="mt-4 pt-4 border-t border-gray-100 flex items-center gap-2 text-sm text-gray-500">
+                          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
                             <Calendar size={14} />
                             <span>Apply by {new Date(job.applicationDeadline).toLocaleDateString()}</span>
                           </div>
@@ -692,12 +692,12 @@ const JobsPage: React.FC = () => {
           ) : (
             /* My Applications Tab */
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-xl font-bold text-gray-900 mb-6">My Applications</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">My Applications</h2>
               {myApplications.length === 0 ? (
-                <div className="bg-white rounded-xl shadow-sm p-12 text-center">
-                  <Briefcase className="mx-auto text-gray-300 mb-4" size={64} />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">No applications yet</h3>
-                  <p className="text-gray-600 mb-4">Start applying to jobs to track your applications here</p>
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
+                  <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 mb-4" size={64} />
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No applications yet</h3>
+                  <p className="text-gray-600 dark:text-gray-400 mb-4">Start applying to jobs to track your applications here</p>
                   <button
                     onClick={() => setActiveTab('browse')}
                     className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
@@ -712,7 +712,7 @@ const JobsPage: React.FC = () => {
                       key={app.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="bg-white rounded-xl shadow-sm p-6"
+                      className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6"
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex items-start gap-4">
@@ -720,9 +720,9 @@ const JobsPage: React.FC = () => {
                             <Building2 className="text-indigo-600" size={24} />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-gray-900">{app.job.title}</h3>
-                            <p className="text-gray-600">{app.job.company}</p>
-                            <div className="flex items-center gap-3 mt-2 text-sm text-gray-500">
+                            <h3 className="font-semibold text-gray-900 dark:text-white">{app.job.title}</h3>
+                            <p className="text-gray-600 dark:text-gray-400">{app.job.company}</p>
+                            <div className="flex items-center gap-3 mt-2 text-sm text-gray-500 dark:text-gray-400">
                               <span className="flex items-center gap-1">
                                 <MapPin size={14} />
                                 {app.job.location}
@@ -771,20 +771,20 @@ const JobsPage: React.FC = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b">
+              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-indigo-100 flex items-center justify-center">
                     <Building2 className="text-indigo-600" size={28} />
                   </div>
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">{selectedJob.title}</h2>
-                    <p className="text-gray-600">{selectedJob.company}</p>
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedJob.title}</h2>
+                    <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={24} />
                 </button>
               </div>
@@ -792,22 +792,22 @@ const JobsPage: React.FC = () => {
               <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-6">
                 {/* Quick Info */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-500">Location</p>
-                    <p className="font-medium">{selectedJob.location}</p>
+                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
+                    <p className="font-medium dark:text-white">{selectedJob.location}</p>
                     <p className="text-sm text-gray-400 capitalize">{selectedJob.locationType}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-500">Salary</p>
-                    <p className="font-medium">{formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency)}</p>
+                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Salary</p>
+                    <p className="font-medium dark:text-white">{formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency)}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-500">Experience</p>
-                    <p className="font-medium">{selectedJob.experience}</p>
+                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Experience</p>
+                    <p className="font-medium dark:text-white">{selectedJob.experience}</p>
                   </div>
-                  <div className="p-4 bg-gray-50 rounded-lg">
-                    <p className="text-sm text-gray-500">Openings</p>
-                    <p className="font-medium">{selectedJob.openings}</p>
+                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Openings</p>
+                    <p className="font-medium dark:text-white">{selectedJob.openings}</p>
                   </div>
                 </div>
 
@@ -816,27 +816,27 @@ const JobsPage: React.FC = () => {
                   <span className={`px-3 py-1 text-sm font-medium rounded-full ${getTypeBadge(selectedJob.type)}`}>
                     {selectedJob.type.replace('-', ' ')}
                   </span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded-full">
+                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full">
                     {selectedJob.category}
                   </span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded-full">
+                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full">
                     {selectedJob.industry}
                   </span>
                 </div>
 
                 {/* Description */}
                 <div>
-                  <h3 className="font-semibold text-gray-900 mb-2">About the Role</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About the Role</h3>
                   <p className="text-gray-600 whitespace-pre-wrap">{selectedJob.description}</p>
                 </div>
 
                 {/* Responsibilities */}
                 {selectedJob.responsibilities.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Responsibilities</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Responsibilities</h3>
                     <ul className="space-y-2">
                       {selectedJob.responsibilities.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-600">
+                        <li key={i} className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
                           <CheckCircle className="text-green-500 flex-shrink-0 mt-0.5" size={16} />
                           {item}
                         </li>
@@ -848,10 +848,10 @@ const JobsPage: React.FC = () => {
                 {/* Requirements */}
                 {selectedJob.requirements.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Requirements</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Requirements</h3>
                     <ul className="space-y-2">
                       {selectedJob.requirements.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-600">
+                        <li key={i} className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
                           <CheckCircle className="text-indigo-500 flex-shrink-0 mt-0.5" size={16} />
                           {item}
                         </li>
@@ -863,7 +863,7 @@ const JobsPage: React.FC = () => {
                 {/* Skills */}
                 {selectedJob.skills.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Skills Required</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Skills Required</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedJob.skills.map((skill, i) => (
                         <span key={i} className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">
@@ -877,7 +877,7 @@ const JobsPage: React.FC = () => {
                 {/* Benefits */}
                 {selectedJob.benefits.length > 0 && (
                   <div>
-                    <h3 className="font-semibold text-gray-900 mb-2">Benefits</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Benefits</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedJob.benefits.map((benefit, i) => (
                         <span key={i} className="px-3 py-1 bg-green-50 text-green-700 rounded-full text-sm">
@@ -901,8 +901,8 @@ const JobsPage: React.FC = () => {
               </div>
 
               {/* Footer */}
-              <div className="flex items-center justify-between p-6 border-t bg-gray-50">
-                <div className="text-sm text-gray-500">
+              <div className="flex items-center justify-between p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
+                <div className="text-sm text-gray-500 dark:text-gray-400">
                   Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString() : 'Recently'}
                 </div>
                 {!isApplied(selectedJob.id) ? (
@@ -942,13 +942,13 @@ const JobsPage: React.FC = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b">
+              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
                 <div>
-                  <h2 className="text-xl font-bold text-gray-900">Apply for {selectedJob.title}</h2>
-                  <p className="text-gray-600">{selectedJob.company}</p>
+                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">Apply for {selectedJob.title}</h2>
+                  <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                 </div>
                 <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
                   <X size={24} />
@@ -958,45 +958,45 @@ const JobsPage: React.FC = () => {
               <form onSubmit={handleSubmitApplication} className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name *</label>
                     <input
                       type="text"
                       required
                       value={applicationForm.applicantName}
                       onChange={(e) => setApplicationForm({ ...applicationForm, applicantName: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
                     <input
                       type="email"
                       required
                       value={applicationForm.applicantEmail}
                       onChange={(e) => setApplicationForm({ ...applicationForm, applicantEmail: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
                     <input
                       type="tel"
                       value={applicationForm.applicantPhone}
                       onChange={(e) => setApplicationForm({ ...applicationForm, applicantPhone: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       placeholder="+91 XXXXXXXXXX"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Experience *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience *</label>
                     <select
                       required
                       value={applicationForm.experience}
                       onChange={(e) => setApplicationForm({ ...applicationForm, experience: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     >
                       {EXPERIENCE_LEVELS.slice(1).map(exp => (
                         <option key={exp.value} value={exp.value}>{exp.label}</option>
@@ -1007,35 +1007,35 @@ const JobsPage: React.FC = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Current Education</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Current Education</label>
                     <input
                       type="text"
                       value={applicationForm.currentEducation}
                       onChange={(e) => setApplicationForm({ ...applicationForm, currentEducation: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       placeholder="e.g., B.Tech in Computer Science"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">College/University</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">College/University</label>
                     <input
                       type="text"
                       value={applicationForm.college}
                       onChange={(e) => setApplicationForm({ ...applicationForm, college: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Skills</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Skills</label>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={tempSkill}
                       onChange={(e) => setTempSkill(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
-                      className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                      className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                       placeholder="Add a skill and press Enter"
                     />
                     <button
@@ -1061,33 +1061,33 @@ const JobsPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Why are you interested in this role?</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Why are you interested in this role?</label>
                   <textarea
                     value={applicationForm.whyInterested}
                     onChange={(e) => setApplicationForm({ ...applicationForm, whyInterested: e.target.value })}
                     rows={3}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     placeholder="Tell us why you're a great fit for this role..."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Cover Letter (Optional)</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cover Letter (Optional)</label>
                   <textarea
                     value={applicationForm.coverLetter}
                     onChange={(e) => setApplicationForm({ ...applicationForm, coverLetter: e.target.value })}
                     rows={4}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                     placeholder="Write a brief cover letter..."
                   />
                 </div>
               </form>
 
-              <div className="flex items-center justify-end gap-3 p-6 border-t bg-gray-50">
+              <div className="flex items-center justify-end gap-3 p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
                 <button
                   type="button"
                   onClick={() => setShowApplyModal(false)}
-                  className="px-6 py-2 text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50"
                 >
                   Cancel
                 </button>

@@ -352,7 +352,7 @@ const TeacherApproval: React.FC = () => {
       case 'under_review': return 'bg-blue-100 text-blue-700 border-blue-200';
       case 'approved': return 'bg-green-100 text-green-700 border-green-200';
       case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
-      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
 
@@ -544,7 +544,7 @@ const TeacherApproval: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Teacher/Counselor Approval</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Teacher/Counselor Approval</h1>
           <p className="text-gray-600">Review and approve counselor applications</p>
         </div>
         <button
@@ -561,11 +561,11 @@ const TeacherApproval: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Pending Review</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Pending Review</p>
               <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
             </div>
             <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
@@ -578,11 +578,11 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Under Review</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Under Review</p>
               <p className="text-2xl font-bold text-blue-600">{stats.underReview}</p>
             </div>
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
@@ -595,11 +595,11 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Approved</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Approved</p>
               <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
@@ -612,11 +612,11 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-xl border border-gray-200 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Rejected</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Rejected</p>
               <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
             </div>
             <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
@@ -627,16 +627,16 @@ const TeacherApproval: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl border border-gray-200 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
             <input
               type="text"
               placeholder="Search by name, email, or specialization..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
           </div>
           <div className="flex gap-2">
@@ -647,7 +647,7 @@ const TeacherApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -658,7 +658,7 @@ const TeacherApproval: React.FC = () => {
       </div>
 
       {/* Applications List */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
@@ -666,12 +666,12 @@ const TeacherApproval: React.FC = () => {
         ) : filteredApplications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
             <AlertCircle className="w-12 h-12 text-gray-300 mb-4" />
-            <p className="text-gray-500">No applications found</p>
+            <p className="text-gray-500 dark:text-gray-400">No applications found</p>
           </div>
         ) : (
-          <div className="divide-y divide-gray-200">
+          <div className="divide-y divide-gray-200 dark:divide-gray-700">
             {filteredApplications.map(application => (
-              <div key={application.id} className="hover:bg-gray-50 transition-colors">
+              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                 {/* Main Row */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -681,7 +681,7 @@ const TeacherApproval: React.FC = () => {
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900">{application.name}</h3>
+                      <h3 className="font-semibold text-gray-900 dark:text-white">{application.name}</h3>
                       <div className="flex items-center gap-3 text-sm text-gray-500">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3 h-3" />
@@ -696,7 +696,7 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden md:block">
-                      <p className="text-sm font-medium text-gray-900">₹{application.hourlyRate}/hr</p>
+                      <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.hourlyRate}/hr</p>
                       <p className="text-xs text-gray-500">{application.applicationDate}</p>
                     </div>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
@@ -704,7 +704,7 @@ const TeacherApproval: React.FC = () => {
                     </span>
                     
                     {/* CRUD Action Buttons */}
-                    <div className="flex items-center gap-1 border-l border-gray-200 pl-3 ml-1">
+                    <div className="flex items-center gap-1 border-l border-gray-200 dark:border-gray-700 pl-3 ml-1">
                       <button
                         onClick={() => {
                           setSelectedApplication(application);
@@ -779,7 +779,7 @@ const TeacherApproval: React.FC = () => {
                     )}
                     <button
                       onClick={() => setExpandedRow(expandedRow === application.id ? null : application.id)}
-                      className="p-2 text-gray-400 hover:text-gray-600 rounded-lg"
+                      className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 rounded-lg"
                       title="View Details"
                     >
                       {expandedRow === application.id ? (
@@ -798,18 +798,18 @@ const TeacherApproval: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden bg-gray-50 border-t border-gray-200"
+                      className="overflow-hidden bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
                     >
                       <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {/* Contact Info */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Contact Information</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h4>
                           <div className="space-y-2">
                             <p className="flex items-center gap-2 text-sm text-gray-600">
                               <Phone className="w-4 h-4" />
                               {application.phone}
                             </p>
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                               <MapPin className="w-4 h-4" />
                               {application.city}, {application.state}
                             </p>
@@ -818,13 +818,13 @@ const TeacherApproval: React.FC = () => {
 
                         {/* Education & Experience */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Qualifications</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Qualifications</h4>
                           <div className="space-y-2">
                             <p className="flex items-center gap-2 text-sm text-gray-600">
                               <GraduationCap className="w-4 h-4" />
                               {application.education}
                             </p>
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                               <Award className="w-4 h-4" />
                               {application.institution}
                             </p>
@@ -833,7 +833,7 @@ const TeacherApproval: React.FC = () => {
 
                         {/* Specializations */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Specializations</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Specializations</h4>
                           <div className="flex flex-wrap gap-2">
                             {application.specialization.map((spec, i) => (
                               <span key={i} className="px-2 py-1 text-xs bg-primary-100 text-primary-700 rounded-full">
@@ -845,13 +845,13 @@ const TeacherApproval: React.FC = () => {
 
                         {/* Bio */}
                         <div className="md:col-span-2">
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Bio</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Bio</h4>
                           <p className="text-sm text-gray-600">{application.bio}</p>
                         </div>
 
                         {/* Certifications */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Certifications</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Certifications</h4>
                           {application.certifications.length > 0 ? (
                             <div className="flex flex-wrap gap-2">
                               {application.certifications.map((cert, i) => (
@@ -861,31 +861,31 @@ const TeacherApproval: React.FC = () => {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-sm text-gray-400">No certifications provided</p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500">No certifications provided</p>
                           )}
                         </div>
 
                         {/* Languages & Availability */}
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Languages</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Languages</h4>
                           <p className="text-sm text-gray-600">{application.languages.join(', ')}</p>
                         </div>
 
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Availability</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Availability</h4>
                           <p className="text-sm text-gray-600">{application.availability.join(', ')}</p>
                         </div>
 
                         {/* Documents */}
                         <div className="md:col-span-3">
-                          <h4 className="text-sm font-semibold text-gray-900 mb-3">Documents</h4>
+                          <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Documents</h4>
                           <div className="flex flex-wrap gap-3">
                             {application.documents.resume && (
                               <a
                                 href={application.documents.resume}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <FileText className="w-4 h-4" />
                                 Resume
@@ -897,7 +897,7 @@ const TeacherApproval: React.FC = () => {
                                 href={application.documents.idProof}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <FileText className="w-4 h-4" />
                                 ID Proof
@@ -910,7 +910,7 @@ const TeacherApproval: React.FC = () => {
                                 href={cert}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm text-gray-600 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
                               >
                                 <Award className="w-4 h-4" />
                                 Certificate {i + 1}
@@ -918,18 +918,18 @@ const TeacherApproval: React.FC = () => {
                               </a>
                             ))}
                             {!application.documents.resume && !application.documents.idProof && (!application.documents.certificates || application.documents.certificates.length === 0) && (
-                              <p className="text-sm text-gray-400 italic">No documents uploaded</p>
+                              <p className="text-sm text-gray-400 dark:text-gray-500 italic">No documents uploaded</p>
                             )}
                           </div>
                         </div>
 
                         {/* Review Notes */}
                         {application.reviewNotes && (
-                          <div className="md:col-span-3 bg-white rounded-lg p-4 border border-gray-200">
-                            <h4 className="text-sm font-semibold text-gray-900 mb-2">Review Notes</h4>
+                          <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
                             <p className="text-sm text-gray-600">{application.reviewNotes}</p>
                             {application.reviewedBy && (
-                              <p className="text-xs text-gray-400 mt-2">
+                              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
                               </p>
                             )}
@@ -959,7 +959,7 @@ const TeacherApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-md w-full"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full"
               onClick={e => e.stopPropagation()}
             >
               <div className={`p-6 border-b ${
@@ -976,7 +976,7 @@ const TeacherApproval: React.FC = () => {
                     )}
                   </div>
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900">
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                       {reviewAction === 'approve' ? 'Approve Application' : 'Reject Application'}
                     </h2>
                     <p className="text-sm text-gray-600">{selectedApplication.name}</p>
@@ -984,7 +984,7 @@ const TeacherApproval: React.FC = () => {
                 </div>
               </div>
               <div className="p-6">
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Review Notes {reviewAction === 'reject' && <span className="text-red-500">*</span>}
                 </label>
                 <textarea
@@ -994,16 +994,16 @@ const TeacherApproval: React.FC = () => {
                     ? 'Add any notes (optional)...'
                     : 'Please provide a reason for rejection...'}
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                 />
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
                 >
                   Cancel
                 </button>
@@ -1036,11 +1036,11 @@ const TeacherApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-primary-600 to-primary-700">
+              <div className="p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-primary-600 to-primary-700">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold text-white">Add Teacher Directly</h2>
@@ -1069,25 +1069,25 @@ const TeacherApproval: React.FC = () => {
                     <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                       <Check className="w-8 h-8 text-green-600" />
                     </div>
-                    <h3 className="text-lg font-semibold text-gray-900">Teacher Added Successfully!</h3>
+                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Teacher Added Successfully!</h3>
                     <p className="text-gray-600 text-sm mt-1">
                       The teacher is now verified and visible in Find Teachers
                     </p>
                   </div>
 
-                  <div className="bg-gray-50 rounded-xl p-4 mb-6">
-                    <h4 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 mb-6">
+                    <h4 className="font-medium text-gray-900 dark:text-white mb-3 flex items-center gap-2">
                       <Lock className="w-4 h-4" />
                       Login Credentials
                     </h4>
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between bg-white p-3 rounded-lg border">
+                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
                         <span className="text-sm text-gray-600">Email:</span>
-                        <span className="font-mono text-sm text-gray-900">{createdTeacherCredentials.email}</span>
+                        <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.email}</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white p-3 rounded-lg border">
+                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
                         <span className="text-sm text-gray-600">Password:</span>
-                        <span className="font-mono text-sm text-gray-900">{createdTeacherCredentials.password}</span>
+                        <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.password}</span>
                       </div>
                     </div>
                     <button
@@ -1118,7 +1118,7 @@ const TeacherApproval: React.FC = () => {
                         setShowAddTeacherModal(false);
                         setCreatedTeacherCredentials(null);
                       }}
-                      className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                      className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
                     >
                       Close
                     </button>
@@ -1130,55 +1130,55 @@ const TeacherApproval: React.FC = () => {
                   <div className="p-6 space-y-6">
                     {/* Basic Information */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <User className="w-4 h-4" />
                         Basic Information
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name *</label>
                           <input
                             type="text"
                             value={addTeacherForm.name}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, name: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Enter full name"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
                           <input
                             type="email"
                             value={addTeacherForm.email}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, email: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="teacher@email.com"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone *</label>
                           <input
                             type="tel"
                             value={addTeacherForm.phone}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, phone: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="10-digit mobile number"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                             Password <span className="text-gray-400">(default: Teacher@123)</span>
                           </label>
                           <input
                             type="text"
                             value={addTeacherForm.password}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, password: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Teacher@123"
                           />
                         </div>
                         <div className="md:col-span-2">
-                          <label className="block text-sm font-medium text-gray-700 mb-1">
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                             <Building className="w-4 h-4 inline-block mr-1" />
                             Coaching/Institute Name
                           </label>
@@ -1186,25 +1186,25 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.coachingName}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, coachingName: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., Sharma Coaching Classes, ABC Academy"
                           />
-                          <p className="text-xs text-gray-400 mt-1">Name of coaching center or institute (helps students find you easily)</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Name of coaching center or institute (helps students find you easily)</p>
                         </div>
                       </div>
                     </div>
 
                     {/* Photo Upload */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <Camera className="w-4 h-4" />
                         Photos
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Profile Photo */}
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
-                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Profile Photo</label>
+                          <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
                             {addTeacherForm.profilePhoto ? (
                               <div className="relative">
                                 <img 
@@ -1227,7 +1227,7 @@ const TeacherApproval: React.FC = () => {
                                 className="cursor-pointer py-4"
                               >
                                 <Upload className="w-8 h-8 mx-auto text-gray-400 mb-2" />
-                                <p className="text-sm text-gray-500">Click to upload profile photo</p>
+                                <p className="text-sm text-gray-500 dark:text-gray-400">Click to upload profile photo</p>
                                 <p className="text-xs text-gray-400 mt-1">Max 5MB (JPG, PNG)</p>
                               </div>
                             )}
@@ -1244,8 +1244,8 @@ const TeacherApproval: React.FC = () => {
 
                         {/* Coaching/Tuition Photo */}
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-2">Coaching/Tuition Photo</label>
-                          <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Coaching/Tuition Photo</label>
+                          <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-4 text-center hover:border-primary-500 transition-colors">
                             {addTeacherForm.coachingPhoto ? (
                               <div className="relative">
                                 <img 
@@ -1268,7 +1268,7 @@ const TeacherApproval: React.FC = () => {
                                 className="cursor-pointer py-4"
                               >
                                 <Image className="w-8 h-8 mx-auto text-gray-400 mb-2" />
-                                <p className="text-sm text-gray-500">Click to upload coaching/tuition photo</p>
+                                <p className="text-sm text-gray-500 dark:text-gray-400">Click to upload coaching/tuition photo</p>
                                 <p className="text-xs text-gray-400 mt-1">Max 5MB (JPG, PNG)</p>
                               </div>
                             )}
@@ -1287,27 +1287,27 @@ const TeacherApproval: React.FC = () => {
 
                     {/* Location */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <MapPin className="w-4 h-4" />
                         Location
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City</label>
                           <input
                             type="text"
                             value={addTeacherForm.city}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, city: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Enter city"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State</label>
                           <select
                             value={addTeacherForm.state}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, state: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           >
                             <option value="">Select State</option>
                             {INDIAN_STATES.map(state => (
@@ -1320,57 +1320,57 @@ const TeacherApproval: React.FC = () => {
 
                     {/* Professional Details */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <Briefcase className="w-4 h-4" />
                         Professional Details
                       </h3>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Education/Qualification</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Education/Qualification</label>
                           <input
                             type="text"
                             value={addTeacherForm.education}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, education: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., M.Sc Mathematics"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Institution</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Institution</label>
                           <input
                             type="text"
                             value={addTeacherForm.institution}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, institution: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., Delhi University"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Experience (Years)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience (Years)</label>
                           <input
                             type="number"
                             min="0"
                             max="50"
                             value={addTeacherForm.experience}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, experience: parseInt(e.target.value) || 0 }))}
-                            className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           />
                         </div>
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 mb-1">Fee Rate (₹)</label>
+                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Fee Rate (₹)</label>
                           <div className="flex gap-2">
                             <input
                               type="number"
                               min="0"
                               value={addTeacherForm.hourlyRate}
                               onChange={(e) => setAddTeacherForm(prev => ({ ...prev, hourlyRate: parseInt(e.target.value) || 0 }))}
-                              className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                              className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                               placeholder="e.g., 500"
                             />
                             <select
                               value={addTeacherForm.rateType}
                               onChange={(e) => setAddTeacherForm(prev => ({ ...prev, rateType: e.target.value as 'hourly' | 'monthly' | 'yearly' | 'per_class' }))}
-                              className="px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white"
+                              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800"
                             >
                               <option value="hourly">Per Hour</option>
                               <option value="per_class">Per Class</option>
@@ -1378,7 +1378,7 @@ const TeacherApproval: React.FC = () => {
                               <option value="yearly">Per Year</option>
                             </select>
                           </div>
-                          <p className="text-xs text-gray-500 mt-1">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
                             {addTeacherForm.rateType === 'hourly' && 'Rate charged per hour of teaching'}
                             {addTeacherForm.rateType === 'per_class' && 'Rate charged per class/session'}
                             {addTeacherForm.rateType === 'monthly' && 'Fixed monthly fee for regular classes'}
@@ -1390,7 +1390,7 @@ const TeacherApproval: React.FC = () => {
 
                     {/* Subjects/Specializations */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <BookOpen className="w-4 h-4" />
                         Subjects / Specializations
                       </h3>
@@ -1400,7 +1400,7 @@ const TeacherApproval: React.FC = () => {
                           value={specializationInput}
                           onChange={(e) => setSpecializationInput(e.target.value)}
                           onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSpecialization())}
-                          className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Type subject and press Enter"
                         />
                         <button
@@ -1422,13 +1422,13 @@ const TeacherApproval: React.FC = () => {
                         ))}
                       </div>
                       <div className="flex flex-wrap gap-2">
-                        <span className="text-xs text-gray-500 mr-2">Quick add:</span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400 mr-2">Quick add:</span>
                         {COMMON_SUBJECTS.filter(s => !addTeacherForm.specializations.includes(s)).slice(0, 8).map(subject => (
                           <button
                             key={subject}
                             type="button"
                             onClick={() => setAddTeacherForm(prev => ({ ...prev, specializations: [...prev.specializations, subject] }))}
-                            className="px-2 py-1 text-xs bg-gray-100 text-gray-600 rounded hover:bg-gray-200"
+                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded hover:bg-gray-200"
                           >
                             + {subject}
                           </button>
@@ -1438,7 +1438,7 @@ const TeacherApproval: React.FC = () => {
 
                     {/* Teaching Mode */}
                     <div>
-                      <h3 className="text-sm font-semibold text-gray-900 mb-4 flex items-center gap-2">
+                      <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <Globe className="w-4 h-4" />
                         Teaching Mode
                       </h3>
@@ -1461,22 +1461,22 @@ const TeacherApproval: React.FC = () => {
 
                     {/* Bio */}
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Bio / About</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio / About</label>
                       <textarea
                         value={addTeacherForm.bio}
                         onChange={(e) => setAddTeacherForm(prev => ({ ...prev, bio: e.target.value }))}
                         rows={3}
-                        className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                         placeholder="Brief introduction about the teacher..."
                       />
                     </div>
                   </div>
 
                   {/* Form Actions */}
-                  <div className="p-6 border-t border-gray-200 bg-gray-50 flex justify-end gap-3">
+                  <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 flex justify-end gap-3">
                     <button
                       onClick={() => setShowAddTeacherModal(false)}
-                      className="px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-lg hover:bg-gray-50"
+                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50"
                     >
                       Cancel
                     </button>
@@ -1517,7 +1517,7 @@ const TeacherApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
               <div className="p-6 border-b bg-gradient-to-r from-blue-600 to-blue-700 text-white">
@@ -1546,27 +1546,27 @@ const TeacherApproval: React.FC = () => {
                 <div className="grid grid-cols-2 gap-6">
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Phone</h4>
-                    <p className="text-gray-900">{selectedApplication.phone}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.phone}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Experience</h4>
-                    <p className="text-gray-900">{selectedApplication.experience} years</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.experience} years</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Location</h4>
-                    <p className="text-gray-900">{selectedApplication.city}, {selectedApplication.state}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.city}, {selectedApplication.state}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Hourly Rate</h4>
-                    <p className="text-gray-900">₹{selectedApplication.hourlyRate}/hr</p>
+                    <p className="text-gray-900 dark:text-white">₹{selectedApplication.hourlyRate}/hr</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Education</h4>
-                    <p className="text-gray-900">{selectedApplication.education}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.education}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Institution</h4>
-                    <p className="text-gray-900">{selectedApplication.institution}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.institution}</p>
                   </div>
                   <div className="col-span-2">
                     <h4 className="text-sm font-semibold text-gray-500 mb-2">Specializations</h4>
@@ -1580,15 +1580,15 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <div className="col-span-2">
                     <h4 className="text-sm font-semibold text-gray-500 mb-2">Bio</h4>
-                    <p className="text-gray-900">{selectedApplication.bio || 'No bio provided'}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.bio || 'No bio provided'}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-2">Languages</h4>
-                    <p className="text-gray-900">{selectedApplication.languages.join(', ')}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.languages.join(', ')}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-2">Availability</h4>
-                    <p className="text-gray-900">{selectedApplication.availability.join(', ')}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.availability.join(', ')}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Status</h4>
@@ -1598,11 +1598,11 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 mb-1">Application Date</h4>
-                    <p className="text-gray-900">{selectedApplication.applicationDate}</p>
+                    <p className="text-gray-900 dark:text-white">{selectedApplication.applicationDate}</p>
                   </div>
                 </div>
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowViewModal(false);
@@ -1638,7 +1638,7 @@ const TeacherApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
               <div className="p-6 border-b bg-gradient-to-r from-amber-500 to-amber-600 text-white">
@@ -1662,125 +1662,125 @@ const TeacherApproval: React.FC = () => {
               <div className="p-6 overflow-y-auto max-h-[60vh] space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Name *</label>
                     <input
                       type="text"
                       value={editForm.name}
                       onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Full name"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
                     <input
                       type="email"
                       value={editForm.email}
                       onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Email address"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Phone *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone *</label>
                     <input
                       type="tel"
                       value={editForm.phone}
                       onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Phone number"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Experience (Years)</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience (Years)</label>
                     <input
                       type="number"
                       value={editForm.experience}
                       onChange={(e) => setEditForm({ ...editForm, experience: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       min="0"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City</label>
                     <input
                       type="text"
                       value={editForm.city}
                       onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="City"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State</label>
                     <input
                       type="text"
                       value={editForm.state}
                       onChange={(e) => setEditForm({ ...editForm, state: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="State"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Education</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Education</label>
                     <input
                       type="text"
                       value={editForm.education}
                       onChange={(e) => setEditForm({ ...editForm, education: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Education qualification"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Hourly Rate (₹)</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hourly Rate (₹)</label>
                     <input
                       type="number"
                       value={editForm.hourlyRate}
                       onChange={(e) => setEditForm({ ...editForm, hourlyRate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       min="0"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Institution</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Institution</label>
                   <input
                     type="text"
                     value={editForm.institution}
                     onChange={(e) => setEditForm({ ...editForm, institution: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                     placeholder="Institution name"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Coaching/Institute Name</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Coaching/Institute Name</label>
                   <input
                     type="text"
                     value={editForm.coachingName || ''}
                     onChange={(e) => setEditForm({ ...editForm, coachingName: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                     placeholder="e.g., ABC Coaching Center"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
                   <textarea
                     value={editForm.bio}
                     onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
                     rows={3}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
                     placeholder="Brief bio..."
                   />
                 </div>
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowEditModal(false);
                     setEditForm(null);
                   }}
                   disabled={editSubmitting}
-                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1819,7 +1819,7 @@ const TeacherApproval: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-2xl shadow-xl max-w-md w-full"
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full"
               onClick={e => e.stopPropagation()}
             >
               <div className="p-6 border-b bg-red-50 border-red-200">
@@ -1828,27 +1828,27 @@ const TeacherApproval: React.FC = () => {
                     <Trash2 className="w-6 h-6 text-red-600" />
                   </div>
                   <div>
-                    <h2 className="text-xl font-semibold text-gray-900">Delete Teacher</h2>
+                    <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Delete Teacher</h2>
                     <p className="text-sm text-gray-600">This action cannot be undone</p>
                   </div>
                 </div>
               </div>
               <div className="p-6">
-                <p className="text-gray-700 mb-4">
+                <p className="text-gray-700 dark:text-gray-300 mb-4">
                   Are you sure you want to delete <strong>{selectedApplication.name}</strong>?
                 </p>
                 <p className="text-sm text-gray-500">
                   This will permanently remove the teacher's profile, application, and all associated data from the system.
                 </p>
               </div>
-              <div className="p-6 border-t border-gray-200 flex justify-end gap-3">
+              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowDeleteModal(false);
                     setSelectedApplication(null);
                   }}
                   disabled={deleteSubmitting}
-                  className="px-4 py-2 text-gray-600 bg-gray-100 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 disabled:opacity-50"
                 >
                   Cancel
                 </button>

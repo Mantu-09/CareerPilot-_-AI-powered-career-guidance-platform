@@ -259,7 +259,7 @@ const HomeTutorApproval: React.FC = () => {
       case 'approved': return 'bg-green-100 text-green-700 border-green-200';
       case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
       case 'suspended': return 'bg-orange-100 text-orange-700 border-orange-200';
-      default: return 'bg-gray-100 text-gray-700 border-gray-200';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
 
@@ -300,7 +300,7 @@ const HomeTutorApproval: React.FC = () => {
       {/* Header */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Home Tutor Approval</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Home Tutor Approval</h1>
           <p className="text-gray-500 mt-1">Review and manage home tutor registrations</p>
         </div>
         <button
@@ -316,14 +316,14 @@ const HomeTutorApproval: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-gray-100"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gray-100 rounded-lg">
               <Users className="w-5 h-5 text-gray-600" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+              <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.total}</p>
               <p className="text-sm text-gray-500">Total</p>
             </div>
           </div>
@@ -331,7 +331,7 @@ const HomeTutorApproval: React.FC = () => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-yellow-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-yellow-100 cursor-pointer"
           onClick={() => setStatusFilter('pending')}
         >
           <div className="flex items-center gap-3">
@@ -340,14 +340,14 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
-              <p className="text-sm text-gray-500">Pending</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Pending</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-blue-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-blue-100 cursor-pointer"
           onClick={() => setStatusFilter('under_review')}
         >
           <div className="flex items-center gap-3">
@@ -356,14 +356,14 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-blue-600">{stats.under_review}</p>
-              <p className="text-sm text-gray-500">Under Review</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Under Review</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-green-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-green-100 cursor-pointer"
           onClick={() => setStatusFilter('approved')}
         >
           <div className="flex items-center gap-3">
@@ -372,14 +372,14 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
-              <p className="text-sm text-gray-500">Approved</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Approved</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-red-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-red-100 cursor-pointer"
           onClick={() => setStatusFilter('rejected')}
         >
           <div className="flex items-center gap-3">
@@ -388,14 +388,14 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
-              <p className="text-sm text-gray-500">Rejected</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Rejected</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-orange-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-orange-100 cursor-pointer"
           onClick={() => setStatusFilter('suspended')}
         >
           <div className="flex items-center gap-3">
@@ -404,14 +404,14 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-orange-600">{stats.suspended}</p>
-              <p className="text-sm text-gray-500">Suspended</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Suspended</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white p-4 rounded-xl shadow-sm border border-emerald-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-emerald-100 cursor-pointer"
           onClick={() => setStatusFilter('all')}
         >
           <div className="flex items-center gap-3">
@@ -420,31 +420,31 @@ const HomeTutorApproval: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-emerald-600">{stats.active}</p>
-              <p className="text-sm text-gray-500">Active</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Active</p>
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white p-4 rounded-xl shadow-sm border border-gray-100">
+      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
             <input
               type="text"
               placeholder="Search by name, email, city, or subject..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
-            <Filter className="w-5 h-5 text-gray-400" />
+            <Filter className="w-5 h-5 text-gray-400 dark:text-gray-500" />
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
               title="Filter by status"
             >
               <option value="all">All Status</option>
@@ -459,13 +459,13 @@ const HomeTutorApproval: React.FC = () => {
       </div>
 
       {/* Tutors Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
           </div>
         ) : filteredTutors.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-64 text-gray-500">
+          <div className="flex flex-col items-center justify-center h-64 text-gray-500 dark:text-gray-400">
             <Home className="w-12 h-12 mb-4 text-gray-300" />
             <p className="text-lg">No tutors found</p>
             <p className="text-sm">Try adjusting your search or filter criteria</p>
@@ -473,38 +473,38 @@ const HomeTutorApproval: React.FC = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
+              <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Tutor
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Type
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Location
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Subjects
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Fee
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Applied
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Actions
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredTutors.map((tutor) => (
                   <React.Fragment key={tutor.id}>
-                    <tr className="hover:bg-gray-50 transition-colors">
+                    <tr className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center gap-3">
                           {tutor.profile_image ? (
@@ -521,18 +521,18 @@ const HomeTutorApproval: React.FC = () => {
                             </div>
                           )}
                           <div>
-                            <p className="font-medium text-gray-900">{tutor.full_name}</p>
+                            <p className="font-medium text-gray-900 dark:text-white">{tutor.full_name}</p>
                             <p className="text-sm text-gray-500">{tutor.email}</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-gray-600 dark:text-gray-300">
                           {getTutorTypeLabel(tutor.tutor_type)}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center gap-1 text-sm text-gray-600">
+                        <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-300">
                           <MapPin className="w-4 h-4" />
                           {tutor.area}, {tutor.city}
                         </div>
@@ -548,14 +548,14 @@ const HomeTutorApproval: React.FC = () => {
                             </span>
                           ))}
                           {tutor.subjects.length > 3 && (
-                            <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+                            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
                               +{tutor.subjects.length - 3}
                             </span>
                           )}
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center gap-1 text-sm font-medium text-gray-900">
+                        <div className="flex items-center gap-1 text-sm font-medium text-gray-900 dark:text-white">
                           <IndianRupee className="w-4 h-4" />
                           {tutor.hourly_rate}/hr
                         </div>
@@ -566,7 +566,7 @@ const HomeTutorApproval: React.FC = () => {
                           {tutor.verification_status.replace('_', ' ')}
                         </span>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                         {new Date(tutor.created_at).toLocaleDateString()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -576,7 +576,7 @@ const HomeTutorApproval: React.FC = () => {
                               setSelectedTutor(tutor);
                               setShowViewModal(true);
                             }}
-                            className="p-2 text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                             title="View Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -588,14 +588,14 @@ const HomeTutorApproval: React.FC = () => {
                               setReviewNotes(tutor.admin_notes || '');
                               setShowReviewModal(true);
                             }}
-                            className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
                             title="Review"
                           >
                             <ShieldCheck className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => setExpandedRow(expandedRow === tutor.id ? null : tutor.id)}
-                            className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                             title={expandedRow === tutor.id ? "Collapse" : "Expand details"}
                           >
                             {expandedRow === tutor.id ? (
@@ -610,7 +610,7 @@ const HomeTutorApproval: React.FC = () => {
                     <AnimatePresence>
                       {expandedRow === tutor.id && (
                         <tr>
-                          <td colSpan={8} className="px-6 py-4 bg-gray-50">
+                          <td colSpan={8} className="px-6 py-4 bg-gray-50 dark:bg-gray-900">
                             <motion.div
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: 'auto' }}
@@ -618,50 +618,50 @@ const HomeTutorApproval: React.FC = () => {
                               className="grid grid-cols-1 md:grid-cols-3 gap-4"
                             >
                               <div className="space-y-2">
-                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                   <User className="w-4 h-4" /> Contact Info
                                 </h4>
-                                <p className="text-sm text-gray-600 flex items-center gap-2">
+                                <p className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2">
                                   <Phone className="w-4 h-4" /> {tutor.phone}
                                 </p>
-                                <p className="text-sm text-gray-600 flex items-center gap-2">
+                                <p className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2">
                                   <Mail className="w-4 h-4" /> {tutor.email}
                                 </p>
                                 {tutor.alternate_phone && (
-                                  <p className="text-sm text-gray-600 flex items-center gap-2">
+                                  <p className="text-sm text-gray-600 dark:text-gray-300 flex items-center gap-2">
                                     <Phone className="w-4 h-4" /> {tutor.alternate_phone} (Alt)
                                   </p>
                                 )}
                               </div>
                               <div className="space-y-2">
-                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                   <GraduationCap className="w-4 h-4" /> Qualifications
                                 </h4>
-                                <p className="text-sm text-gray-600">{tutor.highest_qualification}</p>
-                                <p className="text-sm text-gray-600">Experience: {tutor.experience_years} years</p>
-                                <p className="text-sm text-gray-600">Students taught: {tutor.total_students_taught}</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">{tutor.highest_qualification}</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">Experience: {tutor.experience_years} years</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">Students taught: {tutor.total_students_taught}</p>
                               </div>
                               <div className="space-y-2">
-                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                   <MapPinned className="w-4 h-4" /> Full Address
                                 </h4>
-                                <p className="text-sm text-gray-600">
+                                <p className="text-sm text-gray-600 dark:text-gray-300">
                                   {tutor.full_address || `${tutor.area}, ${tutor.city}, ${tutor.state} - ${tutor.pincode}`}
                                 </p>
-                                <p className="text-sm text-gray-600">Service radius: {tutor.service_radius_km} km</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">Service radius: {tutor.service_radius_km} km</p>
                               </div>
                               <div className="md:col-span-3 space-y-2">
-                                <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                   <FileText className="w-4 h-4" /> Bio
                                 </h4>
-                                <p className="text-sm text-gray-600">{tutor.bio}</p>
+                                <p className="text-sm text-gray-600 dark:text-gray-300">{tutor.bio}</p>
                               </div>
                               {tutor.admin_notes && (
                                 <div className="md:col-span-3 space-y-2">
-                                  <h4 className="font-semibold text-gray-900 flex items-center gap-2">
+                                  <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                     <MessageSquare className="w-4 h-4" /> Admin Notes
                                   </h4>
-                                  <p className="text-sm text-gray-600 bg-yellow-50 p-2 rounded">{tutor.admin_notes}</p>
+                                  <p className="text-sm text-gray-600 dark:text-gray-300 bg-yellow-50 p-2 rounded">{tutor.admin_notes}</p>
                                 </div>
                               )}
                             </motion.div>
@@ -691,7 +691,7 @@ const HomeTutorApproval: React.FC = () => {
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
-              className="bg-white rounded-2xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-3xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-between items-start mb-6">
@@ -710,7 +710,7 @@ const HomeTutorApproval: React.FC = () => {
                     </div>
                   )}
                   <div>
-                    <h2 className="text-xl font-bold text-gray-900">{selectedTutor.full_name}</h2>
+                    <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedTutor.full_name}</h2>
                     <p className="text-gray-500">{getTutorTypeLabel(selectedTutor.tutor_type)}</p>
                     <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border mt-2 ${getStatusColor(selectedTutor.verification_status)}`}>
                       {getStatusIcon(selectedTutor.verification_status)}
@@ -730,24 +730,24 @@ const HomeTutorApproval: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Contact Information */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Contact Information</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Contact Information</h3>
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center gap-2">
-                      <Mail className="w-4 h-4 text-gray-400" />
+                      <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>{selectedTutor.email}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-gray-400" />
+                      <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>{selectedTutor.phone}</span>
                     </p>
                     {selectedTutor.alternate_phone && (
                       <p className="flex items-center gap-2">
-                        <Phone className="w-4 h-4 text-gray-400" />
+                        <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                         <span>{selectedTutor.alternate_phone} (Alt)</span>
                       </p>
                     )}
                     <p className="flex items-center gap-2">
-                      <MapPin className="w-4 h-4 text-gray-400" />
+                      <MapPin className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>{selectedTutor.area}, {selectedTutor.city}, {selectedTutor.state} - {selectedTutor.pincode}</span>
                     </p>
                   </div>
@@ -755,22 +755,22 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Teaching Information */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Teaching Information</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Teaching Information</h3>
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center gap-2">
-                      <Briefcase className="w-4 h-4 text-gray-400" />
+                      <Briefcase className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>Experience: {selectedTutor.experience_years} years</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <Users className="w-4 h-4 text-gray-400" />
+                      <Users className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>Students taught: {selectedTutor.total_students_taught}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <IndianRupee className="w-4 h-4 text-gray-400" />
+                      <IndianRupee className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>₹{selectedTutor.hourly_rate}/hr {selectedTutor.is_negotiable && '(Negotiable)'}</span>
                     </p>
                     <p className="flex items-center gap-2">
-                      <GraduationCap className="w-4 h-4 text-gray-400" />
+                      <GraduationCap className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>{selectedTutor.highest_qualification}</span>
                     </p>
                   </div>
@@ -778,7 +778,7 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Subjects */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Subjects</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Subjects</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.subjects.map((subject, idx) => (
                       <span key={idx} className="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">
@@ -790,7 +790,7 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Classes */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Classes</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Classes</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.classes.map((cls, idx) => (
                       <span key={idx} className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-sm">
@@ -802,7 +802,7 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Boards */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Boards</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Boards</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.boards.map((board, idx) => (
                       <span key={idx} className="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-sm">
@@ -814,7 +814,7 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Languages */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Languages</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Languages</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.languages.map((lang, idx) => (
                       <span key={idx} className="px-3 py-1 bg-orange-50 text-orange-600 rounded-full text-sm">
@@ -826,28 +826,28 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Bio */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Bio</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Bio</h3>
                   <p className="text-sm text-gray-600">{selectedTutor.bio}</p>
                 </div>
 
                 {/* Teaching Methodology */}
                 {selectedTutor.teaching_methodology && (
                   <div className="md:col-span-2 space-y-4">
-                    <h3 className="font-semibold text-gray-900 border-b pb-2">Teaching Methodology</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Teaching Methodology</h3>
                     <p className="text-sm text-gray-600">{selectedTutor.teaching_methodology}</p>
                   </div>
                 )}
 
                 {/* Documents */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Documents</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Documents</h3>
                   <div className="grid grid-cols-3 gap-4">
                     {selectedTutor.id_proof_image && (
                       <a 
                         href={selectedTutor.id_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
                       >
                         <FileText className="w-5 h-5 text-indigo-600" />
                         <span className="text-sm">ID Proof</span>
@@ -858,7 +858,7 @@ const HomeTutorApproval: React.FC = () => {
                         href={selectedTutor.education_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
                       >
                         <GraduationCap className="w-5 h-5 text-emerald-600" />
                         <span className="text-sm">Education Proof</span>
@@ -869,7 +869,7 @@ const HomeTutorApproval: React.FC = () => {
                         href={selectedTutor.address_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
                       >
                         <MapPinned className="w-5 h-5 text-purple-600" />
                         <span className="text-sm">Address Proof</span>
@@ -880,25 +880,25 @@ const HomeTutorApproval: React.FC = () => {
 
                 {/* Activity Stats */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 border-b pb-2">Activity</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Activity</h3>
                   <div className="grid grid-cols-4 gap-4">
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                    <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                       <p className="text-2xl font-bold text-indigo-600">{selectedTutor.profile_views}</p>
-                      <p className="text-sm text-gray-500">Profile Views</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Profile Views</p>
                     </div>
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                    <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                       <p className="text-2xl font-bold text-emerald-600">{selectedTutor.contact_requests}</p>
-                      <p className="text-sm text-gray-500">Contact Requests</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Contact Requests</p>
                     </div>
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                    <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                       <p className="text-2xl font-bold text-yellow-600 flex items-center justify-center gap-1">
                         <Star className="w-5 h-5 fill-current" /> {Number(selectedTutor.rating || 0).toFixed(1)}
                       </p>
-                      <p className="text-sm text-gray-500">{selectedTutor.total_reviews} Reviews</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{selectedTutor.total_reviews} Reviews</p>
                     </div>
-                    <div className="text-center p-3 bg-gray-50 rounded-lg">
+                    <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                       <p className="text-2xl font-bold text-blue-600">{selectedTutor.current_students}/{selectedTutor.max_students}</p>
-                      <p className="text-sm text-gray-500">Students</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Students</p>
                     </div>
                   </div>
                 </div>
@@ -907,7 +907,7 @@ const HomeTutorApproval: React.FC = () => {
               <div className="flex justify-end gap-3 mt-6 pt-4 border-t">
                 <button
                   onClick={() => setShowViewModal(false)}
-                  className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg transition-colors"
                 >
                   Close
                 </button>
@@ -942,10 +942,10 @@ const HomeTutorApproval: React.FC = () => {
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
-              className="bg-white rounded-2xl p-6 max-w-md w-full"
+              className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-md w-full"
               onClick={(e) => e.stopPropagation()}
             >
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Review Tutor Application</h2>
+              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Review Tutor Application</h2>
               
               <div className="flex items-center gap-3 mb-6">
                 {selectedTutor.profile_image ? (
@@ -962,14 +962,14 @@ const HomeTutorApproval: React.FC = () => {
                   </div>
                 )}
                 <div>
-                  <p className="font-medium text-gray-900">{selectedTutor.full_name}</p>
+                  <p className="font-medium text-gray-900 dark:text-white">{selectedTutor.full_name}</p>
                   <p className="text-sm text-gray-500">{selectedTutor.email}</p>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Verification Status
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -978,7 +978,7 @@ const HomeTutorApproval: React.FC = () => {
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'approved'
                           ? 'border-green-500 bg-green-50 text-green-700'
-                          : 'border-gray-200 hover:border-green-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-green-300'
                       }`}
                     >
                       <Check className="w-4 h-4" />
@@ -989,7 +989,7 @@ const HomeTutorApproval: React.FC = () => {
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'rejected'
                           ? 'border-red-500 bg-red-50 text-red-700'
-                          : 'border-gray-200 hover:border-red-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-red-300'
                       }`}
                     >
                       <X className="w-4 h-4" />
@@ -1000,7 +1000,7 @@ const HomeTutorApproval: React.FC = () => {
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'under_review'
                           ? 'border-blue-500 bg-blue-50 text-blue-700'
-                          : 'border-gray-200 hover:border-blue-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-blue-300'
                       }`}
                     >
                       <Eye className="w-4 h-4" />
@@ -1011,7 +1011,7 @@ const HomeTutorApproval: React.FC = () => {
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'suspended'
                           ? 'border-orange-500 bg-orange-50 text-orange-700'
-                          : 'border-gray-200 hover:border-orange-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-orange-300'
                       }`}
                     >
                       <Ban className="w-4 h-4" />
@@ -1021,14 +1021,14 @@ const HomeTutorApproval: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     {reviewAction === 'rejected' ? 'Rejection Reason' : 'Admin Notes'}
                   </label>
                   <textarea
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
                     rows={4}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
+                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
                     placeholder={reviewAction === 'rejected' 
                       ? 'Please provide a reason for rejection...' 
                       : 'Add any notes about this tutor...'
@@ -1059,7 +1059,7 @@ const HomeTutorApproval: React.FC = () => {
                 <button
                   onClick={() => setShowReviewModal(false)}
                   disabled={reviewSubmitting}
-                  className="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>

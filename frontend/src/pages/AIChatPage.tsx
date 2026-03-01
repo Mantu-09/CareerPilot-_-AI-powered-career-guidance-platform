@@ -404,7 +404,7 @@ const AIChatPage: React.FC = () => {
               <div className="p-4 border-b dark:border-gray-700">
                 <button
                   onClick={startNewChat}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg dark:shadow-gray-900/30 transition-all"
                 >
                   <MessageSquare className="w-5 h-5" />
                   New Chat
@@ -415,7 +415,7 @@ const AIChatPage: React.FC = () => {
                 {/* Pinned */}
                 {sessions.filter((s) => s.isPinned).length > 0 && (
                   <div className="mb-4">
-                    <h3 className="text-xs font-semibold text-gray-500 uppercase mb-3 flex items-center gap-1">
+                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1">
                       <Pin className="w-3 h-3" /> Pinned
                     </h3>
                     <div className="space-y-1">
@@ -438,11 +438,11 @@ const AIChatPage: React.FC = () => {
 
                 {/* Recent */}
                 <div>
-                  <h3 className="text-xs font-semibold text-gray-500 uppercase mb-3 flex items-center gap-1">
+                  <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1">
                     <Clock className="w-3 h-3" /> Recent Chats
                   </h3>
                   {sessions.filter((s) => !s.isPinned).length === 0 ? (
-                    <p className="text-sm text-gray-400 text-center py-4">No previous chats</p>
+                    <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">No previous chats</p>
                   ) : (
                     <div className="space-y-1">
                       {sessions
@@ -468,7 +468,7 @@ const AIChatPage: React.FC = () => {
                   <Brain className="w-5 h-5 text-primary-500" />
                   <span>CareerPilot AI v3.0</span>
                 </div>
-                <p className="text-xs text-gray-400 mt-1">Powered by Gemini + RAG</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Powered by Gemini + RAG</p>
               </div>
             </motion.aside>
           )}
@@ -514,7 +514,7 @@ const AIChatPage: React.FC = () => {
               )}
               <button
                 onClick={startNewChat}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
                 title="New chat"
               >
                 <Trash2 className="w-5 h-5" />
@@ -584,7 +584,7 @@ const AIChatPage: React.FC = () => {
                             >
                               <Search className="w-3 h-3" />
                               {message.sources.length} sources found
-                              <span className="text-gray-400">
+                              <span className="text-gray-400 dark:text-gray-500">
                                 {expandedSources === message.id ? '▲' : '▼'}
                               </span>
                             </button>
@@ -616,7 +616,7 @@ const AIChatPage: React.FC = () => {
                                               {meta?.label} &bull; {src.relevance}% match
                                             </p>
                                           </div>
-                                          <ExternalLink className="w-3 h-3 text-gray-400 flex-shrink-0" />
+                                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 flex-shrink-0" />
                                         </a>
                                       );
                                     })}
@@ -632,7 +632,7 @@ const AIChatPage: React.FC = () => {
                         <div className="flex items-center gap-2 mt-2">
                           <button
                             onClick={() => copyMessage(message.id, message.content)}
-                            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600"
+                            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-300"
                             title="Copy"
                           >
                             {copiedId === message.id ? (
@@ -646,7 +646,7 @@ const AIChatPage: React.FC = () => {
                             className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
                               message.feedback === 'positive'
                                 ? 'text-green-500'
-                                : 'text-gray-400 hover:text-gray-600'
+                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-300'
                             }`}
                             title="Good"
                           >
@@ -657,7 +657,7 @@ const AIChatPage: React.FC = () => {
                             className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
                               message.feedback === 'negative'
                                 ? 'text-red-500'
-                                : 'text-gray-400 hover:text-gray-600'
+                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-300'
                             }`}
                             title="Bad"
                           >
@@ -719,8 +719,8 @@ const AIChatPage: React.FC = () => {
                   disabled={!inputValue.trim() || isLoading}
                   className={`p-3 rounded-xl transition-all ${
                     inputValue.trim() && !isLoading
-                      ? 'bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:shadow-lg'
-                      : 'bg-gray-100 dark:bg-gray-700 text-gray-400 cursor-not-allowed'
+                      ? 'bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:shadow-lg dark:shadow-gray-900/30'
+                      : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
                   }`}
                 >
                   {isLoading ? (
@@ -730,7 +730,7 @@ const AIChatPage: React.FC = () => {
                   )}
                 </button>
               </div>
-              <p className="text-xs text-gray-400 text-center mt-3">
+              <p className="text-xs text-gray-400 dark:text-gray-500 text-center mt-3">
                 AI searches across all CareerPilot data — colleges, coaching, careers, jobs, papers,
                 tutors & more. Always verify important info.
               </p>
@@ -775,7 +775,7 @@ const SessionItem: React.FC<{
         >
           <Pin
             className={`w-3.5 h-3.5 ${
-              session.isPinned ? 'text-primary-600 fill-primary-600' : 'text-gray-500'
+              session.isPinned ? 'text-primary-600 fill-primary-600' : 'text-gray-500 dark:text-gray-400'
             }`}
           />
         </button>
@@ -797,7 +797,7 @@ const WelcomeScreen: React.FC<{
 }> = ({ suggestedPrompts, onPromptClick }) => (
   <div className="max-w-4xl mx-auto px-4 py-12">
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-      <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+      <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg dark:shadow-gray-900/30">
         <Bot className="w-10 h-10 text-white" />
       </div>
       <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-3">

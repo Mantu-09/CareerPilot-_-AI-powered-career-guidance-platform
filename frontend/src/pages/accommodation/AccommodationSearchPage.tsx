@@ -158,16 +158,16 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex"
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden flex"
       >
         <div className="relative w-72 h-52 flex-shrink-0">
           <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover" />
           <button
             onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white transition-colors"
+            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
           >
-            <span className={isWishlisted ? 'text-red-500' : 'text-gray-400'}>
+            <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
               <HeartIcon filled={isWishlisted} />
             </span>
           </button>
@@ -191,7 +191,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
                 <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
                   {genderBadge[property.gender_preference].label}
                 </span>
-                <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">
+                <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded-full">
                   {propertyTypeLabel[property.property_type]}
                 </span>
                 {property.is_verified && (
@@ -201,13 +201,13 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
                 )}
               </div>
               <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
-                <h3 className="text-lg font-semibold text-gray-900 hover:text-indigo-600 transition-colors">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors">
                   {property.property_name}
                 </h3>
               </Link>
               {/* Owner Name */}
               {(property.owner?.owner_name || property.owner_name) && (
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                   by <span className="font-medium text-indigo-600">{property.owner?.owner_name || property.owner_name}</span>
                   {property.owner?.is_verified && (
                     <span className="ml-1 text-green-500 inline-flex items-center">
@@ -218,7 +218,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
                   )}
                 </p>
               )}
-              <p className="text-gray-500 text-sm flex items-center gap-1 mt-1">
+              <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1 mt-1">
                 <MapPinIcon />
                 {property.locality}, {property.city}
               </p>
@@ -227,31 +227,31 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
               <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
                 <span className="text-yellow-500"><StarIcon /></span>
                 <span className="font-semibold text-green-700">{property.rating.toFixed(1)}</span>
-                <span className="text-gray-500 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
+                <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
               </div>
             ) : (
-              <span className="text-xs text-gray-400 bg-gray-50 px-2 py-1 rounded italic">No reviews yet</span>
+              <span className="text-xs text-gray-400 bg-gray-50 dark:bg-gray-900 px-2 py-1 rounded italic">No reviews yet</span>
             )}
           </div>
 
           <div className="flex flex-wrap gap-2 mt-3">
             {property.amenities?.slice(0, 6).map((amenity, idx) => (
-              <span key={idx} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+              <span key={idx} className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
                 {amenity.display_name}
               </span>
             ))}
           </div>
 
-          <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100">
+          <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-700">
             <div>
               <p className="text-2xl font-bold text-indigo-600">
                 ₹{property.min_rent.toLocaleString()}
                 {property.max_rent !== property.min_rent && (
                   <span className="text-lg font-normal text-gray-400"> - ₹{property.max_rent.toLocaleString()}</span>
                 )}
-                <span className="text-sm font-normal text-gray-500">/month</span>
+                <span className="text-sm font-normal text-gray-500 dark:text-gray-400">/month</span>
               </p>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-gray-500 dark:text-gray-400">
                 {property.available_beds} beds available
               </p>
             </div>
@@ -272,16 +272,16 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group"
+      className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group"
     >
       <div className="relative h-48">
         <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         <button
           onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white transition-colors"
+          className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
         >
-          <span className={isWishlisted ? 'text-red-500' : 'text-gray-400'}>
+          <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
             <HeartIcon filled={isWishlisted} />
           </span>
         </button>
@@ -313,7 +313,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
       <div className="p-4">
         <div className="flex items-start justify-between mb-1">
           <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
-            <h3 className="font-semibold text-gray-900 hover:text-indigo-600 transition-colors line-clamp-1">
+            <h3 className="font-semibold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors line-clamp-1">
               {property.property_name}
             </h3>
           </Link>
@@ -326,7 +326,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
 
         {/* Owner Name */}
         {(property.owner?.owner_name || property.owner_name) && (
-          <p className="text-xs text-gray-500 mb-1">
+          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">
             by <span className="font-medium text-indigo-600">{property.owner?.owner_name || property.owner_name}</span>
             {property.owner?.is_verified && (
               <span className="ml-1 text-green-500 inline-flex items-center">
@@ -338,7 +338,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
           </p>
         )}
 
-        <p className="text-gray-500 text-sm flex items-center gap-1 mb-2">
+        <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1 mb-2">
           <MapPinIcon />
           {property.locality}, {property.city}
         </p>
@@ -349,7 +349,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
             <div className="flex items-center gap-1 bg-green-50 px-2 py-0.5 rounded">
               <span className="text-yellow-500"><StarIcon /></span>
               <span className="font-semibold text-green-700 text-sm">{property.rating.toFixed(1)}</span>
-              <span className="text-gray-500 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
+              <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
             </div>
           ) : (
             <span className="text-xs text-gray-400 italic">No reviews yet</span>
@@ -358,24 +358,24 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
 
         <div className="flex flex-wrap gap-1 mb-3">
           {property.amenities?.slice(0, 3).map((amenity, idx) => (
-            <span key={idx} className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+            <span key={idx} className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
               {amenity.display_name}
             </span>
           ))}
           {property.amenities?.length > 3 && (
-            <span className="px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
               +{property.amenities.length - 3} more
             </span>
           )}
         </div>
 
-        <div className="pt-3 border-t border-gray-100">
+        <div className="pt-3 border-t border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between mb-3">
             <p className="text-lg font-bold text-indigo-600">
               ₹{property.min_rent.toLocaleString()}
-              <span className="text-sm font-normal text-gray-500">/mo</span>
+              <span className="text-sm font-normal text-gray-500 dark:text-gray-400">/mo</span>
             </p>
-            <span className="text-xs text-gray-500">{property.available_beds} beds left</span>
+            <span className="text-xs text-gray-500 dark:text-gray-400">{property.available_beds} beds left</span>
           </div>
           <Link
             to={`/accommodation/${property.slug || property.id}`}
@@ -425,8 +425,8 @@ const FilterSidebar: React.FC<{
         className={`
           xl:block xl:w-64 xl:shrink-0 xl:sticky xl:top-24 xl:self-start
           fixed inset-y-0 left-0 w-72 bg-gradient-to-b from-white to-gray-50 
-          border-r xl:border border-gray-200 z-50 xl:z-0 overflow-y-auto 
-          shadow-2xl xl:shadow-lg xl:rounded-2xl xl:max-h-[calc(100vh-120px)] 
+          border-r xl:border border-gray-200 dark:border-gray-700 z-50 xl:z-0 overflow-y-auto 
+          shadow-2xl xl:shadow-lg dark:shadow-gray-900/30 xl:rounded-2xl xl:max-h-[calc(100vh-120px)] 
           transform transition-transform duration-300
           ${isOpen ? 'translate-x-0' : '-translate-x-full xl:translate-x-0'}
         `}
@@ -450,8 +450,8 @@ const FilterSidebar: React.FC<{
 
         <div className="p-4 space-y-5">
           {/* Property Type */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-blue-100 rounded-lg flex items-center justify-center">🏠</span>
               Property Type
             </h3>
@@ -469,7 +469,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                     filters.propertyType === type.value
                       ? 'bg-indigo-600 text-white shadow-md scale-[1.02]'
-                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   <span>{type.icon}</span>
@@ -480,8 +480,8 @@ const FilterSidebar: React.FC<{
           </div>
 
           {/* Gender */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-pink-100 rounded-lg flex items-center justify-center">👥</span>
               Gender Preference
             </h3>
@@ -498,7 +498,7 @@ const FilterSidebar: React.FC<{
                   className={`px-3 py-2 rounded-lg text-xs font-medium transition-all flex-1 min-w-[70px] ${
                     filters.gender === option.value
                       ? 'bg-indigo-600 text-white shadow-md'
-                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   {option.label}
@@ -508,8 +508,8 @@ const FilterSidebar: React.FC<{
           </div>
 
           {/* Room Type */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-green-100 rounded-lg flex items-center justify-center">🛏️</span>
               Room Type
             </h3>
@@ -526,7 +526,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all ${
                     filters.roomType === type.value
                       ? 'bg-indigo-50 border-2 border-indigo-500'
-                      : 'bg-gray-50 border-2 border-transparent hover:bg-gray-100'
+                      : 'bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 border-2 border-transparent hover:bg-gray-100'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -538,7 +538,7 @@ const FilterSidebar: React.FC<{
                       onChange={(e) => setFilters(prev => ({ ...prev, roomType: e.target.value }))}
                       className="w-4 h-4 text-indigo-600"
                     />
-                    <span className="text-gray-800 text-sm font-medium">{type.label}</span>
+                    <span className="text-gray-800 dark:text-gray-100 text-sm font-medium">{type.label}</span>
                   </div>
                   <span className="text-xs text-gray-500">{type.desc}</span>
                 </label>
@@ -547,31 +547,31 @@ const FilterSidebar: React.FC<{
           </div>
 
           {/* Budget Range */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-yellow-100 rounded-lg flex items-center justify-center">💰</span>
               Budget / Month
             </h3>
             <div className="flex gap-2 mb-3">
               <div className="flex-1">
-                <label className="text-xs text-gray-500 mb-1 block">Min ₹</label>
+                <label className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Min ₹</label>
                 <input
                   type="number"
                   placeholder="0"
                   value={filters.minRent || ''}
                   onChange={(e) => setFilters(prev => ({ ...prev, minRent: parseInt(e.target.value) || 0 }))}
-                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
                 />
               </div>
               <div className="flex items-end pb-2 text-gray-400">—</div>
               <div className="flex-1">
-                <label className="text-xs text-gray-500 mb-1 block">Max ₹</label>
+                <label className="text-xs text-gray-500 dark:text-gray-400 mb-1 block">Max ₹</label>
                 <input
                   type="number"
                   placeholder="50000"
                   value={filters.maxRent || ''}
                   onChange={(e) => setFilters(prev => ({ ...prev, maxRent: parseInt(e.target.value) || 0 }))}
-                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                  className="w-full px-3 py-2 text-sm border-2 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
                 />
               </div>
             </div>
@@ -588,7 +588,7 @@ const FilterSidebar: React.FC<{
                   className={`py-1.5 text-xs rounded-lg font-medium transition-all ${
                     filters.minRent === range.min && filters.maxRent === range.max
                       ? 'bg-indigo-600 text-white'
-                      : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
                   }`}
                 >
                   {range.label}
@@ -598,14 +598,14 @@ const FilterSidebar: React.FC<{
           </div>
 
           {/* Food & Verified */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-orange-100 rounded-lg flex items-center justify-center">🍽️</span>
               Food & Verification
             </h3>
             
             <div className="mb-3">
-              <p className="text-xs text-gray-500 mb-2">Meals Included</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Meals Included</p>
               <div className="flex gap-2">
                 {[
                   { value: null, label: 'Any', icon: '📋' },
@@ -618,7 +618,7 @@ const FilterSidebar: React.FC<{
                     className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
                       filters.foodAvailable === option.value
                         ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 border border-gray-200 dark:border-gray-700'
                     }`}
                   >
                     {option.icon} {option.label}
@@ -635,7 +635,7 @@ const FilterSidebar: React.FC<{
                 className="w-5 h-5 text-green-600 rounded"
               />
               <div>
-                <span className="text-gray-800 text-sm font-semibold flex items-center gap-1">
+                <span className="text-gray-800 dark:text-gray-100 text-sm font-semibold flex items-center gap-1">
                   ✅ Verified Only
                 </span>
                 <span className="text-xs text-gray-500">Trusted properties</span>
@@ -644,8 +644,8 @@ const FilterSidebar: React.FC<{
           </div>
 
           {/* Amenities */}
-          <div className="bg-white rounded-xl p-3 shadow-sm border border-gray-100">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2 text-sm">
+          <div className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-sm border border-gray-100 dark:border-gray-700">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2 text-sm">
               <span className="w-6 h-6 bg-purple-100 rounded-lg flex items-center justify-center">⭐</span>
               Amenities
             </h3>
@@ -668,7 +668,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center gap-1.5 px-2 py-2 rounded-lg text-xs font-medium transition-all ${
                     filters.amenities.includes(amenity.value)
                       ? 'bg-indigo-600 text-white shadow-md'
-                      : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border border-gray-200'
+            : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   <span>{amenity.icon}</span>
@@ -693,7 +693,7 @@ const FilterSidebar: React.FC<{
               isVerified: null,
               sortBy: 'relevance'
             })}
-            className="w-full py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white font-semibold rounded-xl hover:from-gray-700 hover:to-gray-800 transition-all shadow-lg flex items-center justify-center gap-2"
+            className="w-full py-3 bg-gradient-to-r from-gray-800 to-gray-900 text-white font-semibold rounded-xl hover:from-gray-700 hover:to-gray-800 transition-all shadow-lg dark:shadow-gray-900/30 flex items-center justify-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -801,7 +801,7 @@ const AccommodationSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Hero Search Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
@@ -832,9 +832,9 @@ const AccommodationSearchPage: React.FC = () => {
                     setShowSuggestions(true);
                   }}
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
-                  className="w-full px-5 py-4 pl-12 text-gray-900 bg-white rounded-xl shadow-lg focus:ring-4 focus:ring-indigo-300 focus:outline-none"
+                  className="w-full px-5 py-4 pl-12 text-gray-900 dark:text-white bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 focus:ring-4 focus:ring-indigo-300 focus:outline-none"
                 />
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
                   <SearchIcon />
                 </span>
                 
@@ -845,7 +845,7 @@ const AccommodationSearchPage: React.FC = () => {
                       initial={{ opacity: 0, y: -10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -10 }}
-                      className="absolute top-full left-0 right-0 mt-2 bg-white rounded-xl shadow-lg overflow-hidden z-50"
+                      className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 overflow-hidden z-50"
                     >
                       {suggestions.map((suggestion, idx) => (
                         <button
@@ -855,7 +855,7 @@ const AccommodationSearchPage: React.FC = () => {
                             setShowSuggestions(false);
                             setFilters(prev => ({ ...prev, city: suggestion }));
                           }}
-                          className="w-full px-5 py-3 text-left text-gray-700 hover:bg-indigo-50 flex items-center gap-3"
+                          className="w-full px-5 py-3 text-left text-gray-700 dark:text-gray-300 hover:bg-indigo-50 flex items-center gap-3"
                         >
                           <MapPinIcon />
                           {suggestion}
@@ -867,7 +867,7 @@ const AccommodationSearchPage: React.FC = () => {
               </div>
               <button
                 onClick={handleSearch}
-                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-xl shadow-lg transition-colors"
+                className="px-8 py-4 bg-yellow-400 hover:bg-yellow-500 text-gray-900 dark:text-white font-semibold rounded-xl shadow-lg dark:shadow-gray-900/30 transition-colors"
               >
                 Search
               </button>
@@ -907,7 +907,7 @@ const AccommodationSearchPage: React.FC = () => {
         >
           <Link
             to="/roommate/search"
-            className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl overflow-hidden hover:shadow-2xl transition-shadow"
+            className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl dark:shadow-gray-900/40 overflow-hidden hover:shadow-2xl transition-shadow"
           >
             <div className="flex items-center justify-between p-5 md:p-6">
               <div className="flex items-center gap-4">
@@ -924,7 +924,7 @@ const AccommodationSearchPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="hidden sm:flex items-center gap-2 bg-white text-purple-600 px-5 py-2.5 rounded-xl font-semibold hover:bg-white/90 transition-colors">
+              <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 text-purple-600 px-5 py-2.5 rounded-xl font-semibold hover:bg-white/90 transition-colors">
                 Find Roommates
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -954,7 +954,7 @@ const AccommodationSearchPage: React.FC = () => {
             {/* Results Header */}
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-xl font-semibold text-gray-900">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {filters.city ? `PG in ${filters.city}` : 'All Properties'}
                 </h2>
                 <p className="text-gray-500">{totalResults} properties found</p>
@@ -964,7 +964,7 @@ const AccommodationSearchPage: React.FC = () => {
                 {/* Mobile Filter Button */}
                 <button
                   onClick={() => setShowFilters(true)}
-                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50"
+                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   <FilterIcon />
                   Filters
@@ -975,7 +975,7 @@ const AccommodationSearchPage: React.FC = () => {
                   value={filters.sortBy}
                   onChange={(e) => setFilters(prev => ({ ...prev, sortBy: e.target.value }))}
                   aria-label="Sort properties"
-                  className="px-4 py-2 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                  className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="relevance">Relevance</option>
                   <option value="price_low">Price: Low to High</option>
@@ -985,18 +985,18 @@ const AccommodationSearchPage: React.FC = () => {
                 </select>
 
                 {/* View Toggle */}
-                <div className="hidden sm:flex bg-white border border-gray-300 rounded-lg overflow-hidden">
+                <div className="hidden sm:flex bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg overflow-hidden">
                   <button
                     onClick={() => setViewMode('grid')}
                     aria-label="Grid view"
-                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100'}`}
                   >
                     <GridIcon />
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
                     aria-label="List view"
-                    className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'}`}
+   className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                   >
                     <ListIcon />
                   </button>
@@ -1032,7 +1032,7 @@ const AccommodationSearchPage: React.FC = () => {
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
-                  <div key={i} className="bg-white rounded-xl overflow-hidden animate-pulse">
+                  <div key={i} className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden animate-pulse">
                     <div className="h-44 bg-gray-200" />
                     <div className="p-4">
                       <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
@@ -1061,7 +1061,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-white border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
                   >
                     Previous
                   </button>
@@ -1071,7 +1071,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => prev + 1)}
                     disabled={properties.length < 12}
-                    className="px-4 py-2 bg-white border border-gray-300 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50"
                   >
                     Next
                   </button>
@@ -1130,7 +1130,7 @@ const AccommodationSearchPage: React.FC = () => {
         {/* Popular Cities Section */}
         {!filters.city && (
           <section className="mt-12">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Popular Cities for PG</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Popular Cities for PG</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3">
               {popularCities.map((city) => (
                 <motion.button

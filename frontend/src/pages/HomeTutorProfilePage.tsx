@@ -157,12 +157,12 @@ const HomeTutorProfilePage: React.FC = () => {
     under_review: { color: 'text-blue-600', bg: 'bg-blue-50 border-blue-200', icon: <Eye className="w-5 h-5" />, label: 'Under Review' },
     approved: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', icon: <CheckCircle className="w-5 h-5" />, label: 'Approved & Live' },
     rejected: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', icon: <AlertCircle className="w-5 h-5" />, label: 'Rejected' },
-    suspended: { color: 'text-gray-600', bg: 'bg-gray-50 border-gray-200', icon: <Shield className="w-5 h-5" />, label: 'Suspended' },
+    suspended: { color: 'text-gray-600 dark:text-gray-300', bg: 'bg-gray-50 border-gray-200 dark:border-gray-700', icon: <Shield className="w-5 h-5" />, label: 'Suspended' },
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <Loader2 className="w-10 h-10 text-indigo-500 animate-spin" />
       </div>
     );
@@ -170,11 +170,11 @@ const HomeTutorProfilePage: React.FC = () => {
 
   if (!tutorProfile) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <BookOpen className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-700 mb-2">No Tutor Profile Found</h2>
-          <p className="text-gray-500 mb-6">You haven't registered as a home tutor yet.</p>
+          <BookOpen className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+          <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200 mb-2">No Tutor Profile Found</h2>
+          <p className="text-gray-500 dark:text-gray-400 mb-6">You haven't registered as a home tutor yet.</p>
           <button
             onClick={() => navigate('/home-tutors/register')}
             className="px-6 py-3 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700 transition"
@@ -189,22 +189,22 @@ const HomeTutorProfilePage: React.FC = () => {
   const status = statusConfig[tutorProfile.verification_status] || statusConfig.pending;
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-12">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <button onClick={() => navigate('/profile')} className="flex items-center gap-2 text-gray-500 hover:text-gray-700 mb-4 text-sm">
+          <button onClick={() => navigate('/profile')} className="flex items-center gap-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-4 text-sm">
             <ArrowLeft size={16} /> Back to Profile
           </button>
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900">My Tutor Profile</h1>
-              <p className="text-gray-600 mt-1">Manage your home tutor profile and settings</p>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">My Tutor Profile</h1>
+              <p className="text-gray-600 dark:text-gray-400 mt-1">Manage your home tutor profile and settings</p>
             </div>
             {tutorProfile.verification_status === 'approved' && (
               <button
                 onClick={() => navigate(`/home-tutors`)}
-                className="px-4 py-2 bg-indigo-50 text-indigo-600 rounded-lg font-medium hover:bg-indigo-100 transition text-sm flex items-center gap-2"
+                className="px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition text-sm flex items-center gap-2"
               >
                 <Eye size={16} /> View Public Profile
               </button>
@@ -231,12 +231,12 @@ const HomeTutorProfilePage: React.FC = () => {
           className={`mb-6 p-5 rounded-2xl border-2 ${status.bg}`}
         >
           <div className="flex items-center gap-4">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${status.color} bg-white shadow-sm`}>
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${status.color} bg-white dark:bg-gray-700 shadow-sm`}>
               {status.icon}
             </div>
             <div className="flex-1">
               <h3 className={`text-lg font-bold ${status.color}`}>{status.label}</h3>
-              <p className="text-gray-600 text-sm mt-0.5">
+              <p className="text-gray-600 dark:text-gray-400 text-sm mt-0.5">
                 {tutorProfile.verification_status === 'approved'
                   ? 'Your profile is live and visible to parents looking for tutors.'
                   : tutorProfile.verification_status === 'rejected'
@@ -245,7 +245,7 @@ const HomeTutorProfilePage: React.FC = () => {
               </p>
             </div>
             {tutorProfile.verification_status !== 'approved' && (
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-gray-500 dark:text-gray-400">
                 Applied: {new Date(tutorProfile.createdAt || tutorProfile.created_at).toLocaleDateString()}
               </div>
             )}
@@ -255,7 +255,7 @@ const HomeTutorProfilePage: React.FC = () => {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left Column - Profile Card */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
               <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-6 text-center">
                 <div className="w-20 h-20 mx-auto rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
                   {tutorProfile.profile_image ? (
@@ -273,31 +273,31 @@ const HomeTutorProfilePage: React.FC = () => {
                 )}
               </div>
               <div className="p-5 space-y-3">
-                <div className="flex items-center gap-3 text-gray-600">
-                  <Mail className="w-4 h-4 text-gray-400" />
+                <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                  <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                   <span className="text-sm truncate">{tutorProfile.email}</span>
                 </div>
-                <div className="flex items-center gap-3 text-gray-600">
-                  <Phone className="w-4 h-4 text-gray-400" />
+                <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                  <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                   <span className="text-sm">{tutorProfile.phone}</span>
                 </div>
-                <div className="flex items-center gap-3 text-gray-600">
-                  <MapPin className="w-4 h-4 text-gray-400" />
+                <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                  <MapPin className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                   <span className="text-sm">{[tutorProfile.area, tutorProfile.city, tutorProfile.state].filter(Boolean).join(', ')}</span>
                 </div>
                 {tutorProfile.experience_years > 0 && (
-                  <div className="flex items-center gap-3 text-gray-600">
-                    <Briefcase className="w-4 h-4 text-gray-400" />
+                  <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                    <Briefcase className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                     <span className="text-sm">{tutorProfile.experience_years} years experience</span>
                   </div>
                 )}
-                <div className="flex items-center gap-3 text-gray-600">
-                  <IndianRupee className="w-4 h-4 text-gray-400" />
+                <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
+                  <IndianRupee className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                   <span className="text-sm">₹{tutorProfile.hourly_rate}/hr</span>
-                  {tutorProfile.monthly_rate > 0 && <span className="text-sm text-gray-400">| ₹{tutorProfile.monthly_rate}/mo</span>}
+                  {tutorProfile.monthly_rate > 0 && <span className="text-sm text-gray-400 dark:text-gray-500">| ₹{tutorProfile.monthly_rate}/mo</span>}
                 </div>
                 {(tutorProfile.rating || 0) > 0 && (
-                  <div className="flex items-center gap-3 text-gray-600">
+                  <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
                     <Star className="w-4 h-4 text-yellow-400" />
                     <span className="text-sm">{Number(tutorProfile.rating).toFixed(1)} ({tutorProfile.total_reviews || 0} reviews)</span>
                   </div>
@@ -307,24 +307,24 @@ const HomeTutorProfilePage: React.FC = () => {
 
             {/* Quick Stats */}
             {tutorProfile.verification_status === 'approved' && (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-                <h3 className="font-semibold text-gray-900 mb-3">Quick Stats</h3>
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Quick Stats</h3>
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-teal-50 rounded-xl p-3 text-center">
+                  <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-3 text-center">
                     <p className="text-2xl font-bold text-teal-600">{tutorProfile.total_students || 0}</p>
-                    <p className="text-xs text-gray-500">Students</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Students</p>
                   </div>
-                  <div className="bg-blue-50 rounded-xl p-3 text-center">
+                  <div className="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-3 text-center">
                     <p className="text-2xl font-bold text-blue-600">{tutorProfile.contact_requests || 0}</p>
-                    <p className="text-xs text-gray-500">Requests</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Requests</p>
                   </div>
-                  <div className="bg-amber-50 rounded-xl p-3 text-center">
+                  <div className="bg-amber-50 dark:bg-amber-900/30 rounded-xl p-3 text-center">
                     <p className="text-2xl font-bold text-amber-600">{tutorProfile.profile_views || 0}</p>
-                    <p className="text-xs text-gray-500">Views</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Views</p>
                   </div>
-                  <div className="bg-purple-50 rounded-xl p-3 text-center">
+                  <div className="bg-purple-50 dark:bg-purple-900/30 rounded-xl p-3 text-center">
                     <p className="text-2xl font-bold text-purple-600">{tutorProfile.total_reviews || 0}</p>
-                    <p className="text-xs text-gray-500">Reviews</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Reviews</p>
                   </div>
                 </div>
               </div>
@@ -338,7 +338,7 @@ const HomeTutorProfilePage: React.FC = () => {
               {!editing ? (
                 <button
                   onClick={() => setEditing(true)}
-                  className="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-lg font-medium hover:bg-indigo-100 transition text-sm"
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition text-sm"
                 >
                   <Edit2 size={16} /> Edit Profile
                 </button>
@@ -346,7 +346,7 @@ const HomeTutorProfilePage: React.FC = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => { setEditing(false); setEditData(tutorProfile); }}
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-600 rounded-lg font-medium hover:bg-gray-200 transition text-sm"
+                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition text-sm"
                   >
                     <X size={16} /> Cancel
                   </button>
@@ -362,198 +362,198 @@ const HomeTutorProfilePage: React.FC = () => {
             </div>
 
             {/* Teaching Info */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-indigo-500" /> Teaching Information
               </h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Subjects</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Subjects</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {subjectsList.map(s => (
                         <button key={s} type="button"
                           onClick={() => setEditData({ ...editData, subjects: toggleArrayItem(editData.subjects || [], s) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.subjects || []).includes(s) ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.subjects || []).includes(s) ? 'bg-indigo-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         >{s}</button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {(Array.isArray(tutorProfile.subjects) ? tutorProfile.subjects : []).map((s: string, i: number) => (
-                        <span key={i} className="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-medium">{s}</span>
+                        <span key={i} className="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-medium">{s}</span>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Classes</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Classes</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {classesList.map(c => (
                         <button key={c} type="button"
                           onClick={() => setEditData({ ...editData, classes: toggleArrayItem(editData.classes || [], c) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.classes || []).includes(c) ? 'bg-teal-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.classes || []).includes(c) ? 'bg-teal-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         >{c}</button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {(Array.isArray(tutorProfile.classes) ? tutorProfile.classes : []).map((c: string, i: number) => (
-                        <span key={i} className="px-2.5 py-1 bg-teal-50 text-teal-700 rounded-full text-xs font-medium">{c}</span>
+                        <span key={i} className="px-2.5 py-1 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-xs font-medium">{c}</span>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Boards</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Boards</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {boardsList.map(b => (
                         <button key={b} type="button"
                           onClick={() => setEditData({ ...editData, boards: toggleArrayItem(editData.boards || [], b) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.boards || []).includes(b) ? 'bg-purple-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.boards || []).includes(b) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         >{b}</button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {(Array.isArray(tutorProfile.boards) ? tutorProfile.boards : []).map((b: string, i: number) => (
-                        <span key={i} className="px-2.5 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium">{b}</span>
+                        <span key={i} className="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-xs font-medium">{b}</span>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Languages</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Languages</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {languagesList.map(l => (
                         <button key={l} type="button"
                           onClick={() => setEditData({ ...editData, languages: toggleArrayItem(editData.languages || [], l) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.languages || []).includes(l) ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.languages || []).includes(l) ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         >{l}</button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {(Array.isArray(tutorProfile.languages) ? tutorProfile.languages : []).map((l: string, i: number) => (
-                        <span key={i} className="px-2.5 py-1 bg-blue-50 text-blue-700 rounded-full text-xs font-medium">{l}</span>
+                        <span key={i} className="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium">{l}</span>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Qualification</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Qualification</p>
                   {editing ? (
                     <select
                       value={editData.highest_qualification || ''}
                       onChange={e => setEditData({ ...editData, highest_qualification: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       title="Qualification"
                     >
                       <option value="">Select Qualification</option>
                       {qualificationsList.map(q => <option key={q} value={q}>{q}</option>)}
                     </select>
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.highest_qualification || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.highest_qualification || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Experience</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Experience</p>
                   {editing ? (
                     <input
                       type="number" min={0} max={50}
                       value={editData.experience_years || 0}
                       onChange={e => setEditData({ ...editData, experience_years: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Years of experience"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.experience_years || 0} years</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.experience_years || 0} years</p>
                   )}
                 </div>
               </div>
             </div>
 
             {/* About & Bio */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <User className="w-5 h-5 text-indigo-500" /> About
               </h3>
               <div className="space-y-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Bio</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Bio</p>
                   {editing ? (
                     <textarea
                       value={editData.bio || ''}
                       onChange={e => setEditData({ ...editData, bio: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={4}
                       placeholder="Write about yourself, your teaching experience, and approach..."
                     />
                   ) : (
-                    <p className="text-sm text-gray-700 whitespace-pre-line">{tutorProfile.bio || 'No bio provided.'}</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300 whitespace-pre-line">{tutorProfile.bio || 'No bio provided.'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Teaching Methodology</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Teaching Methodology</p>
                   {editing ? (
                     <textarea
                       value={editData.teaching_methodology || ''}
                       onChange={e => setEditData({ ...editData, teaching_methodology: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={3}
                       placeholder="Describe your teaching methodology..."
                     />
                   ) : (
-                    <p className="text-sm text-gray-700">{tutorProfile.teaching_methodology || 'Not specified.'}</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{tutorProfile.teaching_methodology || 'Not specified.'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Why Choose Me</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Why Choose Me</p>
                   {editing ? (
                     <textarea
                       value={editData.why_choose_me || ''}
                       onChange={e => setEditData({ ...editData, why_choose_me: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={3}
                       placeholder="Why should students choose you as their tutor?"
                     />
                   ) : (
-                    <p className="text-sm text-gray-700">{tutorProfile.why_choose_me || 'Not specified.'}</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{tutorProfile.why_choose_me || 'Not specified.'}</p>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Availability & Fees */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-indigo-500" /> Availability & Fees
               </h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Available Days</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Available Days</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {daysOfWeek.map(d => (
                         <button key={d} type="button"
                           onClick={() => setEditData({ ...editData, available_days: toggleArrayItem(editData.available_days || [], d) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.available_days || []).includes(d) ? 'bg-green-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.available_days || []).includes(d) ? 'bg-green-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                         >{d}</button>
                       ))}
                     </div>
                   ) : (
                     <div className="flex flex-wrap gap-1.5">
                       {(Array.isArray(tutorProfile.available_days) ? tutorProfile.available_days : []).map((d: string, i: number) => (
-                        <span key={i} className="px-2.5 py-1 bg-green-50 text-green-700 rounded-full text-xs font-medium">{d}</span>
+                        <span key={i} className="px-2.5 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium">{d}</span>
                       ))}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Time Slots</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Time Slots</p>
                   {editing ? (
                     <div className="flex flex-wrap gap-1.5">
                       {timeSlotOptions.map(({ key, label }) => {
@@ -561,7 +561,7 @@ const HomeTutorProfilePage: React.FC = () => {
                         return (
                           <button key={key} type="button"
                             onClick={() => setEditData({ ...editData, available_time_slots: { ...slots, [key]: !slots[key] } })}
-                            className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${slots[key] ? 'bg-amber-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+                            className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${slots[key] ? 'bg-amber-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
                           >{label}</button>
                         );
                       })}
@@ -572,42 +572,42 @@ const HomeTutorProfilePage: React.FC = () => {
                         Object.entries(tutorProfile.available_time_slots)
                           .filter(([, v]) => v)
                           .map(([slot], i) => (
-                            <span key={i} className="px-2.5 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium capitalize">{slot}</span>
+                            <span key={i} className="px-2.5 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded-full text-xs font-medium capitalize">{slot}</span>
                           ))
                       }
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Hourly Rate (₹)</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Hourly Rate (₹)</p>
                   {editing ? (
                     <input
                       type="number" min={0}
                       value={editData.hourly_rate || ''}
                       onChange={e => setEditData({ ...editData, hourly_rate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="e.g. 500"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5 font-semibold">₹{tutorProfile.hourly_rate}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5 font-semibold">₹{tutorProfile.hourly_rate}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Monthly Rate (₹)</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Monthly Rate (₹)</p>
                   {editing ? (
                     <input
                       type="number" min={0}
                       value={editData.monthly_rate || ''}
                       onChange={e => setEditData({ ...editData, monthly_rate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="e.g. 5000"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5 font-semibold">{tutorProfile.monthly_rate > 0 ? `₹${tutorProfile.monthly_rate}` : '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5 font-semibold">{tutorProfile.monthly_rate > 0 ? `₹${tutorProfile.monthly_rate}` : '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Negotiable</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Negotiable</p>
                   {editing ? (
                     <label className="flex items-center gap-2 cursor-pointer mt-1">
                       <input
@@ -616,14 +616,14 @@ const HomeTutorProfilePage: React.FC = () => {
                         onChange={e => setEditData({ ...editData, is_negotiable: e.target.checked })}
                         className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
                       />
-                      <span className="text-sm text-gray-700">Fee is negotiable</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">Fee is negotiable</span>
                     </label>
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.is_negotiable ? 'Yes' : 'No'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.is_negotiable ? 'Yes' : 'No'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Free Demo Class</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Free Demo Class</p>
                   {editing ? (
                     <label className="flex items-center gap-2 cursor-pointer mt-1">
                       <input
@@ -632,133 +632,133 @@ const HomeTutorProfilePage: React.FC = () => {
                         onChange={e => setEditData({ ...editData, demo_class_free: e.target.checked })}
                         className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
                       />
-                      <span className="text-sm text-gray-700">Offer free demo class</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">Offer free demo class</span>
                     </label>
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.demo_class_free ? 'Yes' : 'No'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.demo_class_free ? 'Yes' : 'No'}</p>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Location */}
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-              <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-indigo-500" /> Location
               </h3>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Full Name</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Full Name</p>
                   {editing ? (
                     <input
                       type="text"
                       value={editData.full_name || ''}
                       onChange={e => setEditData({ ...editData, full_name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Full Name"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.full_name || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.full_name || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Phone</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Phone</p>
                   {editing ? (
                     <input
                       type="tel"
                       value={editData.phone || ''}
                       onChange={e => setEditData({ ...editData, phone: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Phone Number"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.phone || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.phone || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Area</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Area</p>
                   {editing ? (
                     <input
                       type="text"
                       value={editData.area || ''}
                       onChange={e => setEditData({ ...editData, area: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Area / Locality"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.area || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.area || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">City</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">City</p>
                   {editing ? (
                     <input
                       type="text"
                       value={editData.city || ''}
                       onChange={e => setEditData({ ...editData, city: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="City"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.city || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.city || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">State</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">State</p>
                   {editing ? (
                     <select
                       value={editData.state || ''}
                       onChange={e => setEditData({ ...editData, state: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       title="State"
                     >
                       <option value="">Select State</option>
                       {statesList.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.state || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.state || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Pincode</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Pincode</p>
                   {editing ? (
                     <input
                       type="text" maxLength={6}
                       value={editData.pincode || ''}
                       onChange={e => setEditData({ ...editData, pincode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Pincode"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.pincode || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.pincode || '—'}</p>
                   )}
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Service Radius (km)</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Service Radius (km)</p>
                   {editing ? (
                     <input
                       type="number" min={1} max={50}
                       value={editData.service_radius_km || 5}
                       onChange={e => setEditData({ ...editData, service_radius_km: parseInt(e.target.value) || 5 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Service radius in km"
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.service_radius_km || 5} km</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.service_radius_km || 5} km</p>
                   )}
                 </div>
                 <div className="md:col-span-2">
-                  <p className="text-xs font-medium text-gray-500 uppercase mb-1">Full Address</p>
+                  <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-1">Full Address</p>
                   {editing ? (
                     <textarea
                       value={editData.full_address || ''}
                       onChange={e => setEditData({ ...editData, full_address: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={2}
                       placeholder="Enter your complete address..."
                     />
                   ) : (
-                    <p className="text-sm text-gray-900 mt-0.5">{tutorProfile.full_address || '—'}</p>
+                    <p className="text-sm text-gray-900 dark:text-white mt-0.5">{tutorProfile.full_address || '—'}</p>
                   )}
                 </div>
               </div>

@@ -447,7 +447,7 @@ const TeacherProfile: React.FC = () => {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mx-auto mb-4" />
-          <p className="text-gray-500">Loading your profile...</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading your profile...</p>
         </div>
       </div>
     );
@@ -470,7 +470,7 @@ const TeacherProfile: React.FC = () => {
       )}
 
       {/* Cover & Profile Header */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
         {/* Cover Photo */}
         <div className="h-48 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative overflow-hidden">
           {profile.coverPhoto && <img src={profile.coverPhoto} alt="Cover" className="w-full h-full object-cover" />}
@@ -503,7 +503,7 @@ const TeacherProfile: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end gap-4 -mt-16 relative z-10">
             {/* Avatar */}
             <div className="relative">
-              <div className="w-32 h-32 rounded-xl bg-indigo-100 border-4 border-white shadow-lg flex items-center justify-center overflow-hidden">
+              <div className="w-32 h-32 rounded-xl bg-indigo-100 border-4 border-white shadow-lg dark:shadow-gray-900/30 flex items-center justify-center overflow-hidden">
                 {profile.avatar ? (
                   <img src={profile.avatar} alt="Profile" className="w-full h-full object-cover" />
                 ) : (
@@ -528,7 +528,7 @@ const TeacherProfile: React.FC = () => {
                 aria-label="Change profile photo"
                 onClick={() => avatarInputRef.current?.click()}
                 disabled={uploadingAvatar}
-                className="absolute bottom-2 right-2 p-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 shadow-lg disabled:opacity-50"
+                className="absolute bottom-2 right-2 p-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 shadow-lg dark:shadow-gray-900/30 disabled:opacity-50"
               >
                 <Camera size={16} />
               </button>
@@ -539,7 +539,7 @@ const TeacherProfile: React.FC = () => {
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h1 className="text-2xl font-bold text-gray-800">{profile.name || 'Your Name'}</h1>
+                    <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{profile.name || 'Your Name'}</h1>
                     {profile.verificationStatus === 'verified' && (
                       <span className="p-1 bg-green-100 rounded-full">
                         <Check className="w-4 h-4 text-green-600" />
@@ -547,7 +547,7 @@ const TeacherProfile: React.FC = () => {
                     )}
                   </div>
                   {profile.coachingName && <p className="text-indigo-600 font-medium mt-0.5">{profile.coachingName}</p>}
-                  <p className="text-gray-500 mt-1">
+                  <p className="text-gray-500 dark:text-gray-400 mt-1">
                     {profile.headline ||
                       (profile.qualifications
                         ? `${profile.qualifications} | ${profile.experienceYears}+ Years Experience`
@@ -565,7 +565,7 @@ const TeacherProfile: React.FC = () => {
                   }}
                   disabled={saving}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-                    isEditing ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'border border-gray-200 text-gray-600 hover:bg-gray-50'
+                    isEditing ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                   }`}
                 >
                   {saving ? (
@@ -587,22 +587,22 @@ const TeacherProfile: React.FC = () => {
           </div>
 
           {/* Quick Stats */}
-          <div className="flex flex-wrap gap-4 mt-6 pt-6 border-t border-gray-100">
+          <div className="flex flex-wrap gap-4 mt-6 pt-6 border-t border-gray-100 dark:border-gray-700">
             <div className="flex items-center gap-2">
               <Star className="w-5 h-5 text-yellow-500 fill-current" />
-              <span className="font-semibold text-gray-800">{profile.rating || 0}</span>
+              <span className="font-semibold text-gray-800 dark:text-gray-100">{profile.rating || 0}</span>
               <span className="text-gray-500">({profile.totalReviews} reviews)</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-600">
+            <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
               <User className="w-5 h-5 text-gray-400" />
               <span>{profile.totalStudents} students</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-600">
+            <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
               <Calendar className="w-5 h-5 text-gray-400" />
               <span>{profile.totalSessions} sessions</span>
             </div>
             {location && (
-              <div className="flex items-center gap-2 text-gray-600">
+              <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                 <MapPin className="w-5 h-5 text-gray-400" />
                 <span>{location}</span>
               </div>
@@ -612,14 +612,14 @@ const TeacherProfile: React.FC = () => {
       </div>
 
       {/* ──────────── Tabs ──────────── */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
-        <div className="flex overflow-x-auto border-b border-gray-100">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="flex overflow-x-auto border-b border-gray-100 dark:border-gray-700">
           {['about', 'subjects', 'education', 'experience'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`px-6 py-4 text-sm font-medium capitalize whitespace-nowrap transition-colors ${
-                activeTab === tab ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-gray-500 hover:text-gray-700'
+                activeTab === tab ? 'text-indigo-600 border-b-2 border-indigo-600' : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               {tab}
@@ -633,17 +633,17 @@ const TeacherProfile: React.FC = () => {
             <div className="space-y-6">
               {/* Bio */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-3">About Me</h3>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">About Me</h3>
                 {isEditing ? (
                   <textarea
                     value={editForm.bio}
                     onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
                     placeholder="Write something about yourself, your teaching style, and experience..."
                     rows={4}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                    className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                   />
                 ) : (
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
                     {profile.bio || <span className="italic text-gray-400">No bio added yet. Click "Edit Profile" to add one.</span>}
                   </p>
                 )}
@@ -652,46 +652,46 @@ const TeacherProfile: React.FC = () => {
               {/* Editable personal fields */}
               {isEditing && (
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Personal Information</h3>
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Personal Information</h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
                       <input
                         type="text"
                         title="First Name"
                         value={editForm.firstName}
                         onChange={(e) => setEditForm({ ...editForm, firstName: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
                       <input
                         type="text"
                         title="Last Name"
                         value={editForm.lastName}
                         onChange={(e) => setEditForm({ ...editForm, lastName: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date of Birth</label>
                       <input
                         type="date"
                         title="Date of Birth"
                         value={editForm.dateOfBirth}
                         onChange={(e) => setEditForm({ ...editForm, dateOfBirth: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">Gender</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender</label>
                       <select
                         title="Gender"
                         aria-label="Gender"
                         value={editForm.gender}
                         onChange={(e) => setEditForm({ ...editForm, gender: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800"
                       >
                         <option value="">Select</option>
                         <option value="male">Male</option>
@@ -700,23 +700,23 @@ const TeacherProfile: React.FC = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City</label>
                       <input
                         type="text"
                         title="City"
                         value={editForm.city}
                         onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State</label>
                       <input
                         type="text"
                         title="State"
                         value={editForm.state}
                         onChange={(e) => setEditForm({ ...editForm, state: e.target.value })}
-                        className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                       />
                     </div>
                   </div>
@@ -725,26 +725,26 @@ const TeacherProfile: React.FC = () => {
 
               {/* Contact Info */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-3">Contact Information</h3>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Contact Information</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Mail className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Email</p>
-                      <p className="font-medium text-gray-800">{profile.email || 'Not set'}</p>
+                      <p className="font-medium text-gray-800 dark:text-gray-100">{profile.email || 'Not set'}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Phone className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="text-sm text-gray-500">Phone</p>
-                      <p className="font-medium text-gray-800">{profile.phone || 'Not set'}</p>
+                      <p className="font-medium text-gray-800 dark:text-gray-100">{profile.phone || 'Not set'}</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Globe className="w-5 h-5 text-gray-400 flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-500">Website</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Website</p>
                       {editingWebsite ? (
                         <div className="flex items-center gap-2 mt-1">
                           <input
@@ -753,7 +753,7 @@ const TeacherProfile: React.FC = () => {
                             value={websiteInput}
                             onChange={(e) => setWebsiteInput(e.target.value)}
                             placeholder="https://yourwebsite.com"
-                            className="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="flex-1 px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             autoFocus
                           />
                           <button
@@ -779,7 +779,7 @@ const TeacherProfile: React.FC = () => {
                             title="Cancel"
                             aria-label="Cancel website edit"
                             onClick={() => setEditingWebsite(false)}
-                            className="p-1.5 text-gray-400 hover:bg-gray-100 rounded-lg"
+                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                           >
                             <X size={16} />
                           </button>
@@ -789,13 +789,13 @@ const TeacherProfile: React.FC = () => {
                           {profile.website ? (
                             <a href={profile.website} target="_blank" rel="noopener noreferrer" className="font-medium text-indigo-600 hover:underline truncate">{profile.website}</a>
                           ) : (
-                            <p className="font-medium text-gray-400 italic">Not set</p>
+                            <p className="font-medium text-gray-400 dark:text-gray-500 italic">Not set</p>
                           )}
                           <button
                             title="Edit website"
                             aria-label="Edit website"
                             onClick={() => { setWebsiteInput(profile.website || ''); setEditingWebsite(true); }}
-                            className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                           >
                             <Edit2 size={14} />
                           </button>
@@ -803,10 +803,10 @@ const TeacherProfile: React.FC = () => {
                       )}
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Linkedin className="w-5 h-5 text-gray-400 flex-shrink-0" />
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm text-gray-500">LinkedIn</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">LinkedIn</p>
                       {editingLinkedin ? (
                         <div className="flex items-center gap-2 mt-1">
                           <input
@@ -815,7 +815,7 @@ const TeacherProfile: React.FC = () => {
                             value={linkedinInput}
                             onChange={(e) => setLinkedinInput(e.target.value)}
                             placeholder="https://linkedin.com/in/yourprofile"
-                            className="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                            className="flex-1 px-3 py-1.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
                             autoFocus
                           />
                           <button
@@ -841,7 +841,7 @@ const TeacherProfile: React.FC = () => {
                             title="Cancel"
                             aria-label="Cancel LinkedIn edit"
                             onClick={() => setEditingLinkedin(false)}
-                            className="p-1.5 text-gray-400 hover:bg-gray-100 rounded-lg"
+                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 rounded-lg"
                           >
                             <X size={16} />
                           </button>
@@ -851,13 +851,13 @@ const TeacherProfile: React.FC = () => {
                           {profile.linkedin ? (
                             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="font-medium text-indigo-600 hover:underline truncate">{profile.linkedin}</a>
                           ) : (
-                            <p className="font-medium text-gray-400 italic">Not set</p>
+                            <p className="font-medium text-gray-400 dark:text-gray-500 italic">Not set</p>
                           )}
                           <button
                             title="Edit LinkedIn"
                             aria-label="Edit LinkedIn"
                             onClick={() => { setLinkedinInput(profile.linkedin || ''); setEditingLinkedin(true); }}
-                            className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                           >
                             <Edit2 size={14} />
                           </button>
@@ -870,14 +870,14 @@ const TeacherProfile: React.FC = () => {
 
               {/* Teaching Details */}
               <div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-3">Teaching Details</h3>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Teaching Details</h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   <div className="p-4 bg-indigo-50 rounded-xl">
                     <div className="flex items-center gap-2 text-indigo-600 mb-2">
                       <Clock className="w-5 h-5" />
                       <span className="font-medium">Fee Range</span>
                     </div>
-                    <p className="text-2xl font-bold text-gray-800">
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">
                       {profile.feeRangeMin || profile.feeRangeMax
                         ? `₹${profile.feeRangeMin} - ₹${profile.feeRangeMax}`
                         : 'Not set'}
@@ -891,7 +891,7 @@ const TeacherProfile: React.FC = () => {
                     <div className="flex gap-2 flex-wrap">
                       {profile.teachingModes.length > 0 ? (
                         profile.teachingModes.map((mode) => (
-                          <span key={mode} className="px-3 py-1 bg-white rounded-full text-sm capitalize text-gray-700">
+                          <span key={mode} className="px-3 py-1 bg-white dark:bg-gray-800 rounded-full text-sm capitalize text-gray-700 dark:text-gray-300">
                             {mode}
                           </span>
                         ))
@@ -905,7 +905,7 @@ const TeacherProfile: React.FC = () => {
                       <GraduationCap className="w-5 h-5" />
                       <span className="font-medium">Experience</span>
                     </div>
-                    <p className="text-2xl font-bold text-gray-800">
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">
                       {profile.experienceYears ? `${profile.experienceYears} Years` : 'Not set'}
                     </p>
                   </div>
@@ -915,11 +915,11 @@ const TeacherProfile: React.FC = () => {
               {/* Location */}
               {(profile.city || profile.state) && (
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Location</h3>
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Location</h3>
+                  <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <MapPin className="w-5 h-5 text-gray-400" />
                     <div>
-                      <p className="font-medium text-gray-800">{location}</p>
+                      <p className="font-medium text-gray-800 dark:text-gray-100">{location}</p>
                       <p className="text-sm text-gray-500">{profile.country}</p>
                     </div>
                   </div>
@@ -932,7 +932,7 @@ const TeacherProfile: React.FC = () => {
           {activeTab === 'subjects' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-800">Subjects I Teach</h3>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Subjects I Teach</h3>
                 <button onClick={() => handleAddClick('subject')} className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800">
                   <Plus size={18} />
                   Add Subject
@@ -941,12 +941,12 @@ const TeacherProfile: React.FC = () => {
               {profile.subjects.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {profile.subjects.map((subject, index) => (
-                    <div key={index} className="p-4 border border-gray-200 rounded-xl hover:border-indigo-200 hover:bg-indigo-50/30 transition-colors">
+                    <div key={index} className="p-4 border border-gray-200 dark:border-gray-700 rounded-xl hover:border-indigo-200 hover:bg-indigo-50/30 transition-colors">
                       <div className="flex items-center gap-3 mb-3">
                         <div className="p-2 bg-indigo-100 rounded-lg">
                           <BookOpen className="w-5 h-5 text-indigo-600" />
                         </div>
-                        <h4 className="font-semibold text-gray-800">{subject.name}</h4>
+                        <h4 className="font-semibold text-gray-800 dark:text-gray-100">{subject.name}</h4>
                       </div>
                       <div className="flex items-center justify-between text-sm">
                         <span
@@ -960,13 +960,13 @@ const TeacherProfile: React.FC = () => {
                         >
                           {subject.level}
                         </span>
-                        {subject.experience && <span className="text-gray-500">{subject.experience}</span>}
+                        {subject.experience && <span className="text-gray-500 dark:text-gray-400">{subject.experience}</span>}
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-400">
+                <div className="text-center py-12 text-gray-400 dark:text-gray-500">
                   <BookOpen className="w-12 h-12 mx-auto mb-3 opacity-40" />
                   <p>No subjects added yet. Click "Add Subject" to get started.</p>
                 </div>
@@ -980,7 +980,7 @@ const TeacherProfile: React.FC = () => {
               {/* Education */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-gray-800">Education</h3>
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Education</h3>
                   <button onClick={() => handleAddClick('education')} className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800">
                     <Plus size={18} />
                     Add Education
@@ -989,23 +989,23 @@ const TeacherProfile: React.FC = () => {
                 {profile.education.length > 0 ? (
                   <div className="space-y-4">
                     {profile.education.map((edu, index) => (
-                      <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+                      <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                         <div className="p-3 bg-indigo-100 rounded-lg">
                           <GraduationCap className="w-6 h-6 text-indigo-600" />
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-semibold text-gray-800">{edu.degree}</h4>
+                          <h4 className="font-semibold text-gray-800 dark:text-gray-100">{edu.degree}</h4>
                           <p className="text-gray-600">{edu.institution}</p>
                           {edu.year && <p className="text-sm text-gray-500">{edu.year}</p>}
                         </div>
-                        <button title="Edit education" aria-label="Edit education" className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <button title="Edit education" aria-label="Edit education" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                           <Edit2 size={16} />
                         </button>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-12 text-gray-400">
+                  <div className="text-center py-12 text-gray-400 dark:text-gray-500">
                     <GraduationCap className="w-12 h-12 mx-auto mb-3 opacity-40" />
                     <p>No education added yet.</p>
                   </div>
@@ -1015,13 +1015,13 @@ const TeacherProfile: React.FC = () => {
               {/* Qualifications */}
               {profile.qualifications && (
                 <div>
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Qualifications</h3>
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Qualifications</h3>
                   <div className="flex items-start gap-4 p-4 bg-indigo-50 rounded-xl">
                     <div className="p-3 bg-indigo-100 rounded-lg">
                       <Award className="w-6 h-6 text-indigo-600" />
                     </div>
                     <div>
-                      <h4 className="font-semibold text-gray-800">{profile.qualifications}</h4>
+                      <h4 className="font-semibold text-gray-800 dark:text-gray-100">{profile.qualifications}</h4>
                       <p className="text-sm text-gray-500">Highest Qualification</p>
                     </div>
                   </div>
@@ -1031,7 +1031,7 @@ const TeacherProfile: React.FC = () => {
               {/* Certifications */}
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-semibold text-gray-800">Certifications</h3>
+                  <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Certifications</h3>
                   <button onClick={() => handleAddClick('certification')} className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800">
                     <Plus size={18} />
                     Add Certification
@@ -1040,23 +1040,23 @@ const TeacherProfile: React.FC = () => {
                 {profile.certifications.length > 0 ? (
                   <div className="space-y-4">
                     {profile.certifications.map((cert, index) => (
-                      <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+                      <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                         <div className="p-3 bg-yellow-100 rounded-lg">
                           <Award className="w-6 h-6 text-yellow-600" />
                         </div>
                         <div className="flex-1">
-                          <h4 className="font-semibold text-gray-800">{cert.name}</h4>
+                          <h4 className="font-semibold text-gray-800 dark:text-gray-100">{cert.name}</h4>
                           <p className="text-gray-600">{cert.issuer}</p>
                           {cert.year && <p className="text-sm text-gray-500">{cert.year}</p>}
                         </div>
-                        <button title="Edit certification" aria-label="Edit certification" className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                        <button title="Edit certification" aria-label="Edit certification" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
                           <Edit2 size={16} />
                         </button>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-12 text-gray-400">
+                  <div className="text-center py-12 text-gray-400 dark:text-gray-500">
                     <Award className="w-12 h-12 mx-auto mb-3 opacity-40" />
                     <p>No certifications added yet.</p>
                   </div>
@@ -1069,7 +1069,7 @@ const TeacherProfile: React.FC = () => {
           {activeTab === 'experience' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="text-lg font-semibold text-gray-800">Work Experience</h3>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Work Experience</h3>
                 <button onClick={() => handleAddClick('experience')} className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800">
                   <Plus size={18} />
                   Add Experience
@@ -1078,23 +1078,23 @@ const TeacherProfile: React.FC = () => {
               {profile.experience.length > 0 ? (
                 <div className="space-y-4">
                   {profile.experience.map((exp, index) => (
-                    <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+                    <div key={index} className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <div className="p-3 bg-green-100 rounded-lg">
                         <BookOpen className="w-6 h-6 text-green-600" />
                       </div>
                       <div className="flex-1">
-                        <h4 className="font-semibold text-gray-800">{exp.role}</h4>
+                        <h4 className="font-semibold text-gray-800 dark:text-gray-100">{exp.role}</h4>
                         <p className="text-gray-600">{exp.organization}</p>
                         {exp.duration && <p className="text-sm text-gray-500">{exp.duration}</p>}
                       </div>
-                      <button title="Edit experience" aria-label="Edit experience" className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                      <button title="Edit experience" aria-label="Edit experience" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
                         <Edit2 size={16} />
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <div className="text-center py-12 text-gray-400">
+                <div className="text-center py-12 text-gray-400 dark:text-gray-500">
                   <BookOpen className="w-12 h-12 mx-auto mb-3 opacity-40" />
                   <p>No work experience added yet.</p>
                 </div>
@@ -1112,7 +1112,7 @@ const TeacherProfile: React.FC = () => {
               setIsEditing(false);
               setEditForm(profile);
             }}
-            className="px-6 py-2.5 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+            className="px-6 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
           >
             Cancel
           </button>
@@ -1130,10 +1130,10 @@ const TeacherProfile: React.FC = () => {
       {/* ──────────── Add Modal ──────────── */}
       {showAddModal && addModalType && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md">
-            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-gray-800 capitalize">Add {addModalType}</h2>
-              <button title="Close" aria-label="Close" onClick={() => setShowAddModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
+            <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 capitalize">Add {addModalType}</h2>
+            <button title="Close" aria-label="Close" onClick={() => setShowAddModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -1141,33 +1141,33 @@ const TeacherProfile: React.FC = () => {
               {addModalType === 'education' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Degree</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Degree</label>
                     <input
                       type="text"
                       value={modalForm.degree || ''}
                       onChange={(e) => setModalForm({ ...modalForm, degree: e.target.value })}
                       placeholder="e.g., B.Sc. in Mathematics"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Institution</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Institution</label>
                     <input
                       type="text"
                       value={modalForm.institution || ''}
                       onChange={(e) => setModalForm({ ...modalForm, institution: e.target.value })}
                       placeholder="e.g., Delhi University"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Year</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Year</label>
                     <input
                       type="text"
                       value={modalForm.year || ''}
                       onChange={(e) => setModalForm({ ...modalForm, year: e.target.value })}
                       placeholder="e.g., 2020"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </>
@@ -1175,33 +1175,33 @@ const TeacherProfile: React.FC = () => {
               {addModalType === 'certification' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Certification Name</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Certification Name</label>
                     <input
                       type="text"
                       value={modalForm.name || ''}
                       onChange={(e) => setModalForm({ ...modalForm, name: e.target.value })}
                       placeholder="e.g., Teaching Excellence Award"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Issuing Organization</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Issuing Organization</label>
                     <input
                       type="text"
                       value={modalForm.issuer || ''}
                       onChange={(e) => setModalForm({ ...modalForm, issuer: e.target.value })}
                       placeholder="e.g., NCERT"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Year</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Year</label>
                     <input
                       type="text"
                       value={modalForm.year || ''}
                       onChange={(e) => setModalForm({ ...modalForm, year: e.target.value })}
                       placeholder="e.g., 2021"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </>
@@ -1209,33 +1209,33 @@ const TeacherProfile: React.FC = () => {
               {addModalType === 'experience' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Role</label>
                     <input
                       type="text"
                       value={modalForm.role || ''}
                       onChange={(e) => setModalForm({ ...modalForm, role: e.target.value })}
                       placeholder="e.g., Senior Faculty"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Organization</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Organization</label>
                     <input
                       type="text"
                       value={modalForm.organization || ''}
                       onChange={(e) => setModalForm({ ...modalForm, organization: e.target.value })}
                       placeholder="e.g., ABC Coaching Center"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Duration</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Duration</label>
                     <input
                       type="text"
                       value={modalForm.duration || ''}
                       onChange={(e) => setModalForm({ ...modalForm, duration: e.target.value })}
                       placeholder="e.g., 2018-2022"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </>
@@ -1243,23 +1243,23 @@ const TeacherProfile: React.FC = () => {
               {addModalType === 'subject' && (
                 <>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Subject</label>
                     <input
                       type="text"
                       value={modalForm.name || ''}
                       onChange={(e) => setModalForm({ ...modalForm, name: e.target.value })}
                       placeholder="e.g., Mathematics"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Expertise Level</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Expertise Level</label>
                     <select
                       title="Expertise Level"
                       aria-label="Expertise Level"
                       value={modalForm.level || 'Intermediate'}
                       onChange={(e) => setModalForm({ ...modalForm, level: e.target.value })}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-gray-800"
                     >
                       <option>Beginner</option>
                       <option>Intermediate</option>
@@ -1268,20 +1268,20 @@ const TeacherProfile: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Years of Experience</label>
                     <input
                       type="text"
                       value={modalForm.experience || ''}
                       onChange={(e) => setModalForm({ ...modalForm, experience: e.target.value })}
                       placeholder="e.g., 5 years"
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     />
                   </div>
                 </>
               )}
             </div>
             <div className="p-6 border-t border-gray-100 flex gap-3">
-              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
                 Cancel
               </button>
               <button onClick={handleAddItem} className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">

@@ -409,7 +409,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
   if (checkingProfile) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
       </div>
     );
@@ -417,16 +417,16 @@ const HomeTutorOnboarding: React.FC = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 flex items-center justify-center p-4">
+      <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center p-4">
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          className="bg-white rounded-2xl shadow-xl p-8 max-w-md text-center"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-md text-center"
         >
           <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-4">Registration Successful!</h2>
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Registration Successful!</h2>
           <p className="text-gray-600 mb-6">
             Your profile is now pending admin verification. You'll be notified once your profile is approved and visible to parents.
           </p>
@@ -439,7 +439,7 @@ const HomeTutorOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 bg-gray-100 text-gray-700 rounded-lg font-semibold hover:bg-gray-200 transition"
+              className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-200 transition"
             >
               Go to Home
             </button>
@@ -450,13 +450,13 @@ const HomeTutorOnboarding: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
       {/* Header */}
-      <div className="bg-white shadow-sm sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-xl font-bold text-gray-800">Become a Home Tutor</h1>
+              <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">Become a Home Tutor</h1>
               <p className="text-sm text-gray-500">Earn by teaching from home</p>
             </div>
             <div className="flex items-center gap-2">
@@ -509,7 +509,7 @@ const HomeTutorOnboarding: React.FC = () => {
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
-          className="bg-white rounded-2xl shadow-lg p-6 md:p-8"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-6 md:p-8"
         >
           {/* Step 1: Personal Information */}
           {currentStep === 1 && (
@@ -519,7 +519,7 @@ const HomeTutorOnboarding: React.FC = () => {
                   <User className="w-6 h-6 text-indigo-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Personal Information</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Personal Information</h2>
                   <p className="text-gray-500">Tell us about yourself</p>
                 </div>
               </div>
@@ -527,11 +527,11 @@ const HomeTutorOnboarding: React.FC = () => {
               {/* Profile Image */}
               <div className="flex justify-center mb-6">
                 <div className="relative">
-                  <div className="w-24 h-24 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center">
+                  <div className="w-24 h-24 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden flex items-center justify-center">
                     {formData.profile_image ? (
                       <img src={formData.profile_image} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
-                      <Camera className="w-8 h-8 text-gray-400" />
+                      <Camera className="w-8 h-8 text-gray-400 dark:text-gray-500" />
                     )}
                   </div>
                   <label className="absolute bottom-0 right-0 w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-indigo-700 transition">
@@ -549,7 +549,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -557,20 +557,20 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Enter your full name"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Gender <span className="text-red-500">*</span>
                   </label>
                   <select
                     name="gender"
                     value={formData.gender}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select gender"
                   >
                     <option value="">Select Gender</option>
@@ -581,7 +581,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Email <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -589,13 +589,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="your.email@example.com"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Phone <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -603,13 +603,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="9876543210"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Alternate Phone
                   </label>
                   <input
@@ -617,13 +617,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="alternate_phone"
                     value={formData.alternate_phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Optional"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Date of Birth
                   </label>
                   <input
@@ -631,7 +631,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="date_of_birth"
                     value={formData.date_of_birth}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select date of birth"
                   />
                 </div>
@@ -647,7 +647,7 @@ const HomeTutorOnboarding: React.FC = () => {
                   <Briefcase className="w-6 h-6 text-purple-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Tutor Type</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Tutor Type</h2>
                   <p className="text-gray-500">Select your category</p>
                 </div>
               </div>
@@ -660,12 +660,12 @@ const HomeTutorOnboarding: React.FC = () => {
                     className={`p-4 border-2 rounded-xl cursor-pointer transition ${
                       formData.tutor_type === type.value
                         ? 'border-indigo-500 bg-indigo-50'
-                        : 'border-gray-200 hover:border-gray-300'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="font-semibold text-gray-800">{type.label}</h3>
+                        <h3 className="font-semibold text-gray-800 dark:text-gray-100">{type.label}</h3>
                         <p className="text-sm text-gray-500">{type.desc}</p>
                       </div>
                       {formData.tutor_type === type.value && (
@@ -679,7 +679,7 @@ const HomeTutorOnboarding: React.FC = () => {
               {formData.tutor_type && (
                 <div className="mt-6 space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       Current Occupation/Course
                     </label>
                     <input
@@ -687,13 +687,13 @@ const HomeTutorOnboarding: React.FC = () => {
                       name="current_occupation"
                       value={formData.current_occupation}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       placeholder="e.g., B.Tech 3rd Year, Retired School Teacher"
                     />
                   </div>
                   
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                       College/Institution Name
                     </label>
                     <input
@@ -701,7 +701,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       name="institution_name"
                       value={formData.institution_name}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       placeholder="Name of your college or school"
                     />
                   </div>
@@ -718,21 +718,21 @@ const HomeTutorOnboarding: React.FC = () => {
                   <MapPin className="w-6 h-6 text-green-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Location Details</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Location Details</h2>
                   <p className="text-gray-500">Where will you teach?</p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     State <span className="text-red-500">*</span>
                   </label>
                   <select
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select state"
                   >
                     <option value="">Select State</option>
@@ -743,7 +743,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     City <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -751,13 +751,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Enter your city"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Area/Locality <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -765,13 +765,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="area"
                     value={formData.area}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="e.g., Koramangala, Andheri East"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Pincode <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -779,28 +779,28 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="pincode"
                     value={formData.pincode}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="6 digit pincode"
                     maxLength={6}
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Full Address
                   </label>
                   <textarea
                     name="full_address"
                     value={formData.full_address}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Complete address (optional)"
                     rows={2}
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Service Radius (km)
                   </label>
                   <div className="flex items-center gap-4">
@@ -816,7 +816,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     />
                     <span className="w-12 text-center font-medium">{formData.service_radius_km} km</span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-1">How far are you willing to travel for tuition?</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">How far are you willing to travel for tuition?</p>
                 </div>
               </div>
             </div>
@@ -830,14 +830,14 @@ const HomeTutorOnboarding: React.FC = () => {
                   <GraduationCap className="w-6 h-6 text-blue-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Teaching & Qualifications</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Teaching & Qualifications</h2>
                   <p className="text-gray-500">What will you teach?</p>
                 </div>
               </div>
 
               {/* Subjects */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Subjects <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -849,7 +849,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.subjects.includes(subject)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {subject}
@@ -860,7 +860,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Classes */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Classes <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -872,7 +872,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.classes.includes(cls)
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {cls}
@@ -883,7 +883,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Boards */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Boards <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -895,7 +895,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.boards.includes(board)
                           ? 'bg-purple-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {board}
@@ -906,7 +906,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Languages */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Teaching Languages
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -918,7 +918,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.languages.includes(lang)
                           ? 'bg-orange-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {lang}
@@ -929,14 +929,14 @@ const HomeTutorOnboarding: React.FC = () => {
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Highest Qualification <span className="text-red-500">*</span>
                   </label>
                   <select
                     name="highest_qualification"
                     value={formData.highest_qualification}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select highest qualification"
                   >
                     <option value="">Select Qualification</option>
@@ -947,7 +947,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Experience (Years)
                   </label>
                   <input
@@ -957,7 +957,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     min="0"
                     max="50"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Years of teaching experience"
                     placeholder="0"
                   />
@@ -966,7 +966,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Specializations */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Specializations (Optional)
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -978,7 +978,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.specializations.includes(spec)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {spec}
@@ -997,14 +997,14 @@ const HomeTutorOnboarding: React.FC = () => {
                   <IndianRupee className="w-6 h-6 text-yellow-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Fees & Availability</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Fees & Availability</h2>
                   <p className="text-gray-500">Set your rates and schedule</p>
                 </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Hourly Rate (₹) <span className="text-red-500">*</span>
                   </label>
                   <input
@@ -1013,14 +1013,14 @@ const HomeTutorOnboarding: React.FC = () => {
                     value={formData.hourly_rate}
                     onChange={handleInputChange}
                     min="100"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Enter hourly rate"
                     placeholder="500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     Monthly Rate (₹)
                   </label>
                   <input
@@ -1029,7 +1029,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     value={formData.monthly_rate}
                     onChange={handleInputChange}
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Optional"
                   />
                 </div>
@@ -1044,7 +1044,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-4 h-4 text-indigo-600 rounded"
                   />
-                  <span className="text-sm text-gray-700">Fees Negotiable</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">Fees Negotiable</span>
                 </label>
                 
                 <label className="flex items-center gap-2 cursor-pointer">
@@ -1055,13 +1055,13 @@ const HomeTutorOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     className="w-4 h-4 text-indigo-600 rounded"
                   />
-                  <span className="text-sm text-gray-700">Free Demo Class</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-300">Free Demo Class</span>
                 </label>
               </div>
 
               {/* Available Days */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Available Days <span className="text-red-500">*</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -1073,7 +1073,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                         formData.available_days.includes(day.toLowerCase())
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       {day.substring(0, 3)}
@@ -1084,7 +1084,7 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Time Slots */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Available Time Slots
                 </label>
                 <div className="flex flex-wrap gap-3">
@@ -1100,7 +1100,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 ${
                         formData.available_time_slots[slot.key]
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                       }`}
                     >
                       <span>{slot.icon}</span>
@@ -1111,7 +1111,7 @@ const HomeTutorOnboarding: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Max Students
                 </label>
                 <input
@@ -1121,11 +1121,11 @@ const HomeTutorOnboarding: React.FC = () => {
                   onChange={handleInputChange}
                   min="1"
                   max="50"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   title="Maximum number of students"
                   placeholder="10"
                 />
-                <p className="text-xs text-gray-500 mt-1">Maximum number of students you can handle</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Maximum number of students you can handle</p>
               </div>
             </div>
           )}
@@ -1138,65 +1138,65 @@ const HomeTutorOnboarding: React.FC = () => {
                   <FileText className="w-6 h-6 text-pink-600" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-gray-800">Profile & Bio</h2>
+                  <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Profile & Bio</h2>
                   <p className="text-gray-500">Tell parents why they should choose you</p>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   About You <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   name="bio"
                   value={formData.bio}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Write about yourself, your background, and teaching passion (min 50 characters)"
                   rows={4}
                 />
-                <p className={`text-xs mt-1 ${formData.bio.length >= 50 ? 'text-green-600' : 'text-gray-500'}`}>
+                <p className={`text-xs mt-1 ${formData.bio.length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}`}>
                   {formData.bio.length}/50 characters minimum
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Teaching Methodology
                 </label>
                 <textarea
                   name="teaching_methodology"
                   value={formData.teaching_methodology}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Describe your teaching style and methods"
                   rows={3}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Why Choose Me?
                 </label>
                 <textarea
                   name="why_choose_me"
                   value={formData.why_choose_me}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="What makes you stand out as a tutor?"
                   rows={3}
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                   Achievements (Optional)
                 </label>
                 <textarea
                   name="achievements"
                   value={formData.achievements}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Any notable achievements or student success stories"
                   rows={2}
                 />
@@ -1204,23 +1204,23 @@ const HomeTutorOnboarding: React.FC = () => {
 
               {/* Summary Card */}
               <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 border border-indigo-100">
-                <h3 className="font-semibold text-gray-800 mb-3">Profile Summary</h3>
+                <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Profile Summary</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                   <div>
                     <span className="text-gray-500">Subjects:</span>
-                    <p className="font-medium text-gray-800">{formData.subjects.length} selected</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-100">{formData.subjects.length} selected</p>
                   </div>
                   <div>
                     <span className="text-gray-500">Classes:</span>
-                    <p className="font-medium text-gray-800">{formData.classes.length} selected</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-100">{formData.classes.length} selected</p>
                   </div>
                   <div>
                     <span className="text-gray-500">Rate:</span>
-                    <p className="font-medium text-gray-800">₹{formData.hourly_rate}/hr</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-100">₹{formData.hourly_rate}/hr</p>
                   </div>
                   <div>
                     <span className="text-gray-500">Location:</span>
-                    <p className="font-medium text-gray-800">{formData.city || 'Not set'}</p>
+                    <p className="font-medium text-gray-800 dark:text-gray-100">{formData.city || 'Not set'}</p>
                   </div>
                 </div>
               </div>
@@ -1235,8 +1235,8 @@ const HomeTutorOnboarding: React.FC = () => {
               disabled={currentStep === 1}
               className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition ${
                 currentStep === 1
-                  ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                  ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
               }`}
             >
               <ArrowLeft className="w-5 h-5" />

@@ -223,7 +223,7 @@ const RegisterPage: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-12">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Side - Form */}
@@ -233,24 +233,24 @@ const RegisterPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="order-2 lg:order-1"
           >
-            <div className="bg-white rounded-2xl shadow-soft p-8 md:p-10 max-w-md mx-auto lg:mx-0">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-8 md:p-10 max-w-md mx-auto lg:mx-0">
               {/* Progress Indicator */}
               <div className="flex items-center justify-center gap-4 mb-8">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  step >= 1 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'
+                  step >= 1 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500 dark:text-gray-400'
                 }`}>
                   1
                 </div>
                 <div className={`flex-1 h-1 rounded ${step >= 2 ? 'bg-primary-600' : 'bg-gray-200'}`}></div>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                  step >= 2 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500'
+                  step >= 2 ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500 dark:text-gray-400'
                 }`}>
                   2
                 </div>
               </div>
 
               <div className="text-center mb-8">
-                <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">
+                <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                   {step === 1 ? 'Create Account' : 'Complete Setup'}
                 </h1>
                 <p className="text-gray-600">
@@ -279,11 +279,11 @@ const RegisterPage: React.FC = () => {
                   >
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                           First Name
                         </label>
                         <div className="relative">
-                          <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                          <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                           <input
                             type="text"
                             name="firstName"
@@ -298,7 +298,7 @@ const RegisterPage: React.FC = () => {
                         )}
                       </div>
                       <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                           Last Name
                         </label>
                         <input
@@ -316,11 +316,11 @@ const RegisterPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Email Address
                       </label>
                       <div className="relative">
-                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type="email"
                           name="email"
@@ -336,11 +336,11 @@ const RegisterPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Phone Number
                       </label>
                       <div className="relative">
-                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type="tel"
                           name="phone"
@@ -371,11 +371,11 @@ const RegisterPage: React.FC = () => {
                     className="space-y-6"
                   >
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type={showPassword ? 'text' : 'password'}
                           name="password"
@@ -387,7 +387,7 @@ const RegisterPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                         >
                           {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                         </button>
@@ -401,7 +401,7 @@ const RegisterPage: React.FC = () => {
                                 style={{ width: `${(passwordStrength() / 5) * 100}%` }}
                               />
                             </div>
-                            <span className="text-xs text-gray-500">{getStrengthText()}</span>
+                            <span className="text-xs text-gray-500 dark:text-gray-400">{getStrengthText()}</span>
                           </div>
                         </div>
                       )}
@@ -411,11 +411,11 @@ const RegisterPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Confirm Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type={showConfirmPassword ? 'text' : 'password'}
                           name="confirmPassword"
@@ -427,7 +427,7 @@ const RegisterPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                         >
                           {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                         </button>
@@ -438,7 +438,7 @@ const RegisterPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         I am a
                       </label>
                       <div className="relative">
@@ -446,10 +446,10 @@ const RegisterPage: React.FC = () => {
                           name="role"
                           value={formData.role}
                           onChange={handleChange}
-                          className={`w-full px-4 py-3.5 pl-12 pr-10 border-2 rounded-xl bg-white appearance-none cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
+                          className={`w-full px-4 py-3.5 pl-12 pr-10 border-2 rounded-xl bg-white dark:bg-gray-800 appearance-none cursor-pointer transition-all focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 ${
                             formData.role 
-                              ? 'border-primary-400 text-gray-900' 
-                              : 'border-gray-200 text-gray-500'
+                              ? 'border-primary-400 text-gray-900 dark:text-white' 
+                              : 'border-gray-200 dark:border-gray-700 text-gray-500'
                           } ${errors.role ? 'border-red-500' : ''}`}
                         >
                           <option value="" disabled>Select your role</option>
@@ -465,10 +465,10 @@ const RegisterPage: React.FC = () => {
                               {roles.find(r => r.value === formData.role)?.icon}
                             </span>
                           ) : (
-                            <Users className="w-5 h-5 text-gray-400" />
+                            <Users className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                           )}
                         </div>
-                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" />
+                        <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 pointer-events-none" />
                       </div>
                       {formData.role && (
                         <motion.div
@@ -499,7 +499,7 @@ const RegisterPage: React.FC = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                       >
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                           Current Grade/Level
                         </label>
                         <select
@@ -522,9 +522,9 @@ const RegisterPage: React.FC = () => {
                         name="agreeTerms"
                         checked={formData.agreeTerms}
                         onChange={handleChange}
-                        className="w-4 h-4 mt-1 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                        className="w-4 h-4 mt-1 rounded border-gray-300 dark:border-gray-600 text-primary-600 focus:ring-primary-500"
                       />
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-gray-600 dark:text-gray-300">
                         I agree to the{' '}
                         <Link to="/terms" className="text-primary-600 hover:underline">Terms of Service</Link>
                         {' '}and{' '}
@@ -569,10 +569,10 @@ const RegisterPage: React.FC = () => {
               <div className="mt-6">
                 <div className="relative">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-gray-200"></div>
+                    <div className="w-full border-t border-gray-200 dark:border-gray-700"></div>
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="px-4 bg-white text-gray-500">Or sign up with</span>
+                    <span className="px-4 bg-white dark:bg-gray-800 text-gray-500 dark:text-gray-400">Or sign up with</span>
                   </div>
                 </div>
 
@@ -597,12 +597,12 @@ const RegisterPage: React.FC = () => {
                       }
                     }}
                     disabled={isLoading || isGoogleLoading}
-                    className="w-full flex items-center justify-center gap-3 px-4 py-3 border-2 border-gray-200 rounded-xl hover:bg-gray-50 hover:border-gray-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-3 px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isGoogleLoading ? (
                       <>
                         <span className="loader-small"></span>
-                        <span className="text-sm font-medium text-gray-700">Signing up...</span>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Signing up...</span>
                       </>
                     ) : (
                       <>
@@ -612,14 +612,14 @@ const RegisterPage: React.FC = () => {
                           <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                           <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                         </svg>
-                        <span className="text-sm font-medium text-gray-700">Continue with Google</span>
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Continue with Google</span>
                       </>
                     )}
                   </button>
                 </div>
               </div>
 
-              <p className="mt-8 text-center text-gray-600">
+              <p className="mt-8 text-center text-gray-600 dark:text-gray-300">
                 Already have an account?{' '}
                 <Link to={`/login${redirectTo !== '/' ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''}`} className="text-primary-600 font-semibold hover:underline">
                   Sign in

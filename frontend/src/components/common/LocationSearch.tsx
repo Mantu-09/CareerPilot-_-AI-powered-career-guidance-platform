@@ -220,7 +220,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
           type="text"
           disabled
           placeholder="Location search unavailable"
-          className="w-full px-4 py-2 border rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed"
+          className="w-full px-4 py-2 border rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed"
         />
       </div>
     );
@@ -236,7 +236,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
       )}
 
       <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
           {isLoading ? (
             <Loader className="w-5 h-5 animate-spin" />
           ) : (
@@ -268,7 +268,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
               type="button"
               onClick={handleGetCurrentLocation}
               disabled={isGettingLocation || disabled}
-              className="p-1.5 text-gray-400 hover:text-blue-500 disabled:opacity-50"
+              className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-blue-500 disabled:opacity-50"
               title="Use current location"
             >
               <Navigation className={`w-4 h-4 ${isGettingLocation ? 'animate-pulse' : ''}`} />
@@ -279,7 +279,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
               type="button"
               onClick={handleClear}
               disabled={disabled}
-              className="p-1.5 text-gray-400 hover:text-gray-600"
+              className="p-1.5 text-gray-400 hover:text-gray-600 dark:text-gray-300"
               title="Clear"
             >
               <X className="w-4 h-4" />
@@ -295,7 +295,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
 
       {/* Results dropdown */}
       {isOpen && results.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border dark:border-gray-700 z-50 max-h-80 overflow-y-auto">
+        <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 z-50 max-h-80 overflow-y-auto">
           {results.map((result, index) => (
             <button
               key={result.id}
@@ -332,7 +332,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
 
       {/* No results message */}
       {isOpen && results.length === 0 && inputValue.length >= minChars && !isLoading && (
-        <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg border dark:border-gray-700 z-50 p-4 text-center text-gray-500 dark:text-gray-400">
+        <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 z-50 p-4 text-center text-gray-500 dark:text-gray-400">
           No locations found for "{inputValue}"
         </div>
       )}

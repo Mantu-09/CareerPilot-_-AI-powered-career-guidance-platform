@@ -147,7 +147,7 @@ const AuditLogs: React.FC = () => {
     if (action.includes('created')) return 'text-green-600 bg-green-100';
     if (action.includes('login')) return 'text-blue-600 bg-blue-100';
     if (action.includes('changed') || action.includes('updated')) return 'text-orange-600 bg-orange-100';
-    return 'text-gray-600 bg-gray-100';
+    return 'text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800';
   };
 
   const formatAction = (action: string) => action.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -157,17 +157,17 @@ const AuditLogs: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Audit Logs</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Audit Logs</h1>
           <p className="text-gray-500">Track all administrative actions</p>
         </div>
         <div className="flex items-center gap-3">
           <button
             onClick={fetchLogs}
-            className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50"
+            className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
             title="Refresh logs"
             aria-label="Refresh logs"
           >
-            <RefreshCcw size={20} className="text-gray-600" />
+            <RefreshCcw size={20} className="text-gray-600 dark:text-gray-300" />
           </button>
           <button
             onClick={exportLogs}
@@ -180,17 +180,17 @@ const AuditLogs: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
         <div className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
               <input
                 type="text"
                 placeholder="Search by email or description..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
           </div>
@@ -198,7 +198,7 @@ const AuditLogs: React.FC = () => {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="Filter by action type"
             >
               <option value="">All Actions</option>
@@ -208,20 +208,20 @@ const AuditLogs: React.FC = () => {
             </select>
           </div>
           <div className="flex items-center gap-2">
-            <Calendar size={18} className="text-gray-400" />
+            <Calendar size={18} className="text-gray-400 dark:text-gray-500" />
             <input
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="Start date"
             />
-            <span className="text-gray-500">to</span>
+            <span className="text-gray-500 dark:text-gray-400">to</span>
             <input
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="End date"
             />
           </div>
@@ -236,20 +236,20 @@ const AuditLogs: React.FC = () => {
       </div>
 
       {/* Logs Table */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-100">
+            <thead className="bg-gray-50 border-b border-gray-100 dark:border-gray-700">
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Timestamp</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">User</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Action</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Resource</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Description</th>
-                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">IP Address</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Timestamp</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">User</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Action</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Resource</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Description</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">IP Address</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
               {loading ? (
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center">
@@ -260,7 +260,7 @@ const AuditLogs: React.FC = () => {
                 </tr>
               ) : logs.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-6 py-12 text-center text-gray-500">
+                  <td colSpan={6} className="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
                     No audit logs found
                   </td>
                 </tr>
@@ -273,11 +273,11 @@ const AuditLogs: React.FC = () => {
                     className="hover:bg-gray-50 cursor-pointer"
                     onClick={() => setSelectedLog(log)}
                   >
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <span className="text-sm font-medium text-gray-900">{log.userEmail}</span>
+                      <span className="text-sm font-medium text-gray-900 dark:text-white">{log.userEmail}</span>
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getActionColor(log.action)}`}>
@@ -285,10 +285,10 @@ const AuditLogs: React.FC = () => {
                         {formatAction(log.action)}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 capitalize">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-300 capitalize">
                       {log.resource}
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-600 max-w-xs truncate">
+                    <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300 max-w-xs truncate">
                       {log.description}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
@@ -302,15 +302,15 @@ const AuditLogs: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 border-t border-gray-100 flex items-center justify-between">
-          <p className="text-sm text-gray-500">
+        <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             Page {page} of {totalPages}
           </p>
           <div className="flex items-center gap-2">
             <button
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -325,7 +325,7 @@ const AuditLogs: React.FC = () => {
                   className={`w-10 h-10 rounded-lg ${
                     page === pageNum
                       ? 'bg-primary-600 text-white'
-                      : 'border border-gray-200 hover:bg-gray-50'
+                 : 'border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
                   }`}
                 >
                   {pageNum}
@@ -335,7 +335,7 @@ const AuditLogs: React.FC = () => {
             <button
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page === totalPages}
-              className="p-2 border border-gray-200 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+         className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Next page"
               aria-label="Next page"
             >
@@ -354,21 +354,21 @@ const AuditLogs: React.FC = () => {
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 border-b border-gray-100">
-              <h2 className="text-xl font-semibold text-gray-900">Audit Log Details</h2>
+            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Audit Log Details</h2>
             </div>
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-gray-500">Timestamp</label>
-                  <p className="text-gray-900">{new Date(selectedLog.createdAt).toLocaleString()}</p>
+                  <p className="text-gray-900 dark:text-white">{new Date(selectedLog.createdAt).toLocaleString()}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-500">User</label>
-                  <p className="text-gray-900">{selectedLog.userEmail}</p>
+                  <p className="text-gray-900 dark:text-white">{selectedLog.userEmail}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-500">Action</label>
@@ -379,48 +379,48 @@ const AuditLogs: React.FC = () => {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-500">Resource</label>
-                  <p className="text-gray-900 capitalize">{selectedLog.resource}</p>
+                  <p className="text-gray-900 dark:text-white capitalize">{selectedLog.resource}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-500">Resource ID</label>
-                  <p className="text-gray-900 font-mono">{selectedLog.resourceId || 'N/A'}</p>
+                  <p className="text-gray-900 dark:text-white font-mono">{selectedLog.resourceId || 'N/A'}</p>
                 </div>
                 <div>
                   <label className="text-sm font-medium text-gray-500">IP Address</label>
-                  <p className="text-gray-900 font-mono">{selectedLog.ipAddress || 'N/A'}</p>
+                  <p className="text-gray-900 dark:text-white font-mono">{selectedLog.ipAddress || 'N/A'}</p>
                 </div>
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-500">Description</label>
-                <p className="text-gray-900">{selectedLog.description}</p>
+                <p className="text-gray-900 dark:text-white">{selectedLog.description}</p>
               </div>
               {selectedLog.userAgent && (
                 <div>
                   <label className="text-sm font-medium text-gray-500">User Agent</label>
-                  <p className="text-gray-600 text-sm font-mono break-all">{selectedLog.userAgent}</p>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm font-mono break-all">{selectedLog.userAgent}</p>
                 </div>
               )}
               {selectedLog.previousValue && (
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Previous Value</label>
-                  <pre className="mt-1 p-3 bg-gray-50 rounded-lg text-sm overflow-x-auto">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Previous Value</label>
+                  <pre className="mt-1 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg text-sm overflow-x-auto">
                     {JSON.stringify(selectedLog.previousValue, null, 2)}
                   </pre>
                 </div>
               )}
               {selectedLog.newValue && (
                 <div>
-                  <label className="text-sm font-medium text-gray-500">New Value</label>
-                  <pre className="mt-1 p-3 bg-gray-50 rounded-lg text-sm overflow-x-auto">
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">New Value</label>
+                  <pre className="mt-1 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg text-sm overflow-x-auto">
                     {JSON.stringify(selectedLog.newValue, null, 2)}
                   </pre>
                 </div>
               )}
             </div>
-            <div className="p-6 border-t border-gray-100 flex justify-end">
+            <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex justify-end">
               <button
                 onClick={() => setSelectedLog(null)}
-                className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
               >
                 Close
               </button>

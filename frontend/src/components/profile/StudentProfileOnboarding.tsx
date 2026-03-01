@@ -896,7 +896,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.needScholarship}
                   onChange={(e) => updateField('needScholarship', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I need scholarship information</span>
               </label>
@@ -906,7 +906,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.needEducationLoan}
                   onChange={(e) => updateField('needEducationLoan', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I may need education loan</span>
               </label>
@@ -916,7 +916,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.canRelocate}
                   onChange={(e) => updateField('canRelocate', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I can relocate to another city for education</span>
               </label>
@@ -991,7 +991,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 type="checkbox"
                 checked={formData.mentorshipNeeded}
                 onChange={(e) => updateField('mentorshipNeeded', e.target.checked)}
-                className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
               />
               <span className="text-gray-700 dark:text-gray-300">I would like mentorship/counseling sessions</span>
             </label>
@@ -1032,13 +1032,13 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                         ? 'bg-green-500 text-white'
                         : isCurrent
                         ? 'bg-blue-500 text-white'
-                        : 'bg-gray-200 text-gray-500 dark:bg-gray-700'
+                        : 'bg-gray-200 text-gray-500 dark:text-gray-400 dark:bg-gray-700'
                     }`}
                   >
                     {isCompleted ? <Check size={20} /> : <Icon size={20} />}
                   </div>
                   <span className={`text-xs mt-1 text-center ${
-                    isCurrent ? 'text-blue-600 font-medium' : 'text-gray-500'
+                    isCurrent ? 'text-blue-600 font-medium' : 'text-gray-500 dark:text-gray-400'
                   }`}>
                     {step.title}
                   </span>
@@ -1059,7 +1059,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -20 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 mb-6"
+          className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-6 mb-6"
         >
           <div className="mb-6">
             <h2 className="text-xl font-semibold text-gray-900 dark:text-white">

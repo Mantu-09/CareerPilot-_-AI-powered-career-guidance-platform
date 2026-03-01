@@ -792,7 +792,7 @@ const CollegeSearchPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
@@ -817,7 +817,7 @@ const CollegeSearchPage: React.FC = () => {
                 onClick={() => setActiveTab('colleges')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'colleges'
-                    ? 'bg-white text-purple-600 shadow-lg'
+                    ? 'bg-white dark:bg-gray-800 text-purple-600 shadow-lg dark:shadow-gray-900/30'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -828,7 +828,7 @@ const CollegeSearchPage: React.FC = () => {
                 onClick={() => setActiveTab('jobs')}
                 className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
                   activeTab === 'jobs'
-                    ? 'bg-white text-purple-600 shadow-lg'
+                    ? 'bg-white dark:bg-gray-800 text-purple-600 shadow-lg dark:shadow-gray-900/30'
                     : 'bg-white/20 text-white hover:bg-white/30'
                 }`}
               >
@@ -854,16 +854,16 @@ const CollegeSearchPage: React.FC = () => {
             {/* Search Bar - Colleges */}
             {activeTab === 'colleges' && (
               <div className="max-w-4xl mx-auto">
-                <div className="bg-white rounded-2xl p-2 shadow-xl">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl dark:shadow-gray-900/40">
                   <div className="flex flex-col md:flex-row gap-2">
                     <div className="flex-1 flex items-center gap-3 px-4">
-                      <Search className="w-5 h-5 text-gray-400" />
+                      <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                       <input
                         type="text"
                         placeholder="Search by college name, location, or course..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full py-3 outline-none text-gray-700"
+                        className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -872,7 +872,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'india'
                             ? 'bg-orange-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         🇮🇳 India
@@ -882,7 +882,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'world'
                             ? 'bg-blue-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         🌍 World
@@ -892,7 +892,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'all'
                             ? 'bg-purple-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         All
@@ -906,16 +906,16 @@ const CollegeSearchPage: React.FC = () => {
             {/* Search Bar - Jobs */}
             {activeTab === 'jobs' && (
               <div className="max-w-4xl mx-auto">
-                <div className="bg-white rounded-2xl p-2 shadow-xl">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl p-2 shadow-xl dark:shadow-gray-900/40">
                   <div className="flex flex-col md:flex-row gap-2">
                     <div className="flex-1 flex items-center gap-3 px-4">
-                      <Search className="w-5 h-5 text-gray-400" />
+                      <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                       <input
                         type="text"
                         placeholder="Search jobs by title, company, or skills..."
                         value={jobSearchQuery}
                         onChange={(e) => setJobSearchQuery(e.target.value)}
-                        className="w-full py-3 outline-none text-gray-700"
+                        className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -924,7 +924,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'students'
                             ? 'bg-green-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         🎓 For Students
@@ -934,7 +934,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'graduates'
                             ? 'bg-blue-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         🎯 For Graduates
@@ -944,7 +944,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'all'
                             ? 'bg-purple-500 text-white'
-                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                         }`}
                       >
                         All
@@ -959,7 +959,7 @@ const CollegeSearchPage: React.FC = () => {
       </section>
 
       {/* Quick Stats */}
-      <section className="bg-white border-b py-8">
+      <section className="bg-white dark:bg-gray-800 border-b py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {(activeTab === 'colleges' ? [
@@ -984,7 +984,7 @@ const CollegeSearchPage: React.FC = () => {
                   <stat.icon className="w-6 h-6 text-purple-600" />
                 </div>
                 <div className="text-left">
-                  <div className="text-2xl font-bold text-gray-800">{stat.value}</div>
+                  <div className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
                   <div className="text-sm text-gray-500">{stat.label}</div>
                 </div>
               </motion.div>
@@ -1004,9 +1004,9 @@ const CollegeSearchPage: React.FC = () => {
               transition={{ duration: 0.5 }}
               className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
             >
-              <div className="bg-white rounded-2xl shadow-soft p-6 sticky top-24">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-semibold text-gray-800 flex items-center gap-2">
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
                     <Filter className="w-5 h-5 text-purple-600" />
                     Filters
                   </h3>
@@ -1023,7 +1023,7 @@ const CollegeSearchPage: React.FC = () => {
                   <>
                     {/* Institution Type */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Institution Type</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Institution Type</label>
                       <select
                         value={selectedType}
                         onChange={(e) => setSelectedType(e.target.value)}
@@ -1038,7 +1038,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Country */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Country</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Country</label>
                       <select
                         value={selectedCountry}
                         onChange={(e) => setSelectedCountry(e.target.value)}
@@ -1054,7 +1054,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Course */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Course/Field</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Course/Field</label>
                       <select
                         value={selectedCourse}
                         onChange={(e) => setSelectedCourse(e.target.value)}
@@ -1070,7 +1070,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Sort By */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Sort By</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Sort By</label>
                       <select
                         value={sortBy}
                         onChange={(e) => setSortBy(e.target.value as 'ranking' | 'rating' | 'fees')}
@@ -1084,10 +1084,10 @@ const CollegeSearchPage: React.FC = () => {
                     </div>
 
                     {/* Study Planner CTA */}
-                    <div className="pt-6 border-t border-gray-100">
+                    <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
                       <Link
                         to="/study-planner"
-                        className="block w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white text-center py-3 rounded-xl font-medium hover:shadow-lg transition-shadow"
+                        className="block w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white text-center py-3 rounded-xl font-medium hover:shadow-lg dark:shadow-gray-900/30 transition-shadow"
                       >
                         <FileText className="w-4 h-4 inline mr-2" />
                         Create Study Plan
@@ -1101,7 +1101,7 @@ const CollegeSearchPage: React.FC = () => {
                   <>
                     {/* Domain */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Domain</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Domain</label>
                       <select
                         value={selectedDomain}
                         onChange={(e) => setSelectedDomain(e.target.value)}
@@ -1117,7 +1117,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Location */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Location</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Location</label>
                       <select
                         value={selectedJobLocation}
                         onChange={(e) => setSelectedJobLocation(e.target.value)}
@@ -1133,7 +1133,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Job Type */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Job Type</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Job Type</label>
                       <select
                         value={selectedJobType}
                         onChange={(e) => setSelectedJobType(e.target.value)}
@@ -1150,7 +1150,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Work Mode */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Work Mode</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Work Mode</label>
                       <select
                         value={selectedWorkMode}
                         onChange={(e) => setSelectedWorkMode(e.target.value)}
@@ -1166,7 +1166,7 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Eligibility */}
                     <div className="mb-6">
-                      <label className="block text-sm font-medium text-gray-700 mb-3">Eligibility</label>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Eligibility</label>
                       <select
                         value={selectedEligibility}
                         onChange={(e) => setSelectedEligibility(e.target.value as 'all' | 'students' | 'graduates' | 'both')}
@@ -1182,10 +1182,10 @@ const CollegeSearchPage: React.FC = () => {
 
                     {/* Saved Jobs CTA */}
                     {savedJobs.length > 0 && (
-                      <div className="pt-6 border-t border-gray-100">
+                      <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
                         <div className="bg-pink-50 rounded-xl p-4 text-center">
                           <Bookmark className="w-6 h-6 mx-auto text-pink-600 mb-2" />
-                          <p className="text-sm text-gray-700 font-medium">{savedJobs.length} jobs saved</p>
+                          <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">{savedJobs.length} jobs saved</p>
                           <p className="text-xs text-gray-500">Apply before they close!</p>
                         </div>
                       </div>
@@ -1210,7 +1210,7 @@ const CollegeSearchPage: React.FC = () => {
               {activeTab === 'colleges' && (
                 <>
                   <div className="flex items-center justify-between mb-6">
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       Showing <span className="font-semibold text-purple-600">{filteredColleges.length}</span> institutions
                     </p>
                     {favorites.length > 0 && (
@@ -1222,9 +1222,9 @@ const CollegeSearchPage: React.FC = () => {
 
                   {/* College Cards */}
                   {filteredColleges.length === 0 ? (
-                    <div className="text-center py-20 bg-white rounded-2xl shadow-soft">
+                    <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-soft">
                       <GraduationCap className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                      <h3 className="text-xl font-semibold text-gray-700 mb-2">No institutions found</h3>
+                      <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No institutions found</h3>
                       <p className="text-gray-500">Try adjusting your search or filters</p>
                     </div>
                   ) : (
@@ -1235,7 +1235,7 @@ const CollegeSearchPage: React.FC = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.05 }}
-                      className="bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all cursor-pointer"
+                      className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all cursor-pointer"
                       onClick={() => setSelectedCollege(college)}
                     >
                       <div className="flex flex-col md:flex-row">
@@ -1260,10 +1260,10 @@ const CollegeSearchPage: React.FC = () => {
                               e.stopPropagation();
                               toggleFavorite(college.id);
                             }}
-                            className="absolute top-3 right-3 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
+                            className="absolute top-3 right-3 w-10 h-10 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform"
                             title={favorites.includes(college.id) ? 'Remove from favorites' : 'Add to favorites'}
                           >
-                            <Heart className={`w-5 h-5 ${favorites.includes(college.id) ? 'fill-pink-500 text-pink-500' : 'text-gray-400'}`} />
+                            <Heart className={`w-5 h-5 ${favorites.includes(college.id) ? 'fill-pink-500 text-pink-500' : 'text-gray-400 dark:text-gray-500'}`} />
                           </button>
                         </div>
 
@@ -1281,7 +1281,7 @@ const CollegeSearchPage: React.FC = () => {
                                   </span>
                                 )}
                               </div>
-                              <h3 className="text-xl font-bold text-gray-800">{college.name}</h3>
+                              <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{college.name}</h3>
                               <p className="text-gray-500 flex items-center gap-1 mt-1">
                                 <MapPin className="w-4 h-4" />
                                 {college.location}, {college.country}
@@ -1290,25 +1290,25 @@ const CollegeSearchPage: React.FC = () => {
                             <div className="text-right">
                               <div className="flex items-center gap-1 text-yellow-500">
                                 <Star className="w-5 h-5 fill-yellow-500" />
-                                <span className="font-bold text-gray-800">{college.rating}</span>
+                                <span className="font-bold text-gray-800 dark:text-gray-100">{college.rating}</span>
                               </div>
                               <p className="text-xs text-gray-500">{college.reviews.toLocaleString()} reviews</p>
                             </div>
                           </div>
 
-                          <p className="text-gray-600 text-sm mb-4 line-clamp-2">{college.description}</p>
+                          <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">{college.description}</p>
 
                           {/* Quick Info */}
                           <div className="flex flex-wrap gap-4 text-sm mb-4">
-                            <div className="flex items-center gap-1 text-gray-600">
+                            <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                               <Calendar className="w-4 h-4" />
                               Est. {college.established}
                             </div>
-                            <div className="flex items-center gap-1 text-gray-600">
+                            <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                               <Users className="w-4 h-4" />
                               {college.studentCount?.toLocaleString()} students
                             </div>
-                            <div className="flex items-center gap-1 text-gray-600">
+                            <div className="flex items-center gap-1 text-gray-600 dark:text-gray-300">
                               <TrendingUp className="w-4 h-4" />
                               {college.acceptanceRate}% acceptance
                             </div>
@@ -1317,12 +1317,12 @@ const CollegeSearchPage: React.FC = () => {
                           {/* Courses */}
                           <div className="flex flex-wrap gap-2 mb-4">
                             {college.courses.slice(0, 4).map(course => (
-                              <span key={course} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                              <span key={course} className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
                                 {course}
                               </span>
                             ))}
                             {college.courses.length > 4 && (
-                              <span className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                              <span className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
                                 +{college.courses.length - 4} more
                               </span>
                             )}
@@ -1331,13 +1331,13 @@ const CollegeSearchPage: React.FC = () => {
                           {/* Footer */}
                           <div className="flex items-center justify-between pt-4 border-t">
                             <div>
-                              <p className="text-xs text-gray-500">Annual Fees</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">Annual Fees</p>
                               <p className="font-bold text-purple-600">
                                 {formatCurrency(college.fees.min, college.fees.currency)} - {formatCurrency(college.fees.max, college.fees.currency)}
                               </p>
                             </div>
                             <div>
-                              <p className="text-xs text-gray-500">Avg. Placement</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">Avg. Placement</p>
                               <p className="font-bold text-green-600">
                                 {formatCurrency(college.placement.average, college.placement.currency)}
                               </p>
@@ -1359,7 +1359,7 @@ const CollegeSearchPage: React.FC = () => {
               {activeTab === 'jobs' && (
                 <>
                   <div className="flex items-center justify-between mb-6">
-                    <p className="text-gray-600">
+                    <p className="text-gray-600 dark:text-gray-300">
                       Showing <span className="font-semibold text-purple-600">{filteredJobs.length}</span> opportunities
                     </p>
                     {savedJobs.length > 0 && (
@@ -1371,9 +1371,9 @@ const CollegeSearchPage: React.FC = () => {
 
                   {/* Job Cards */}
                   {filteredJobs.length === 0 ? (
-                    <div className="text-center py-20 bg-white rounded-2xl shadow-soft">
+                    <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-soft">
                       <Briefcase className="w-16 h-16 mx-auto text-gray-300 mb-4" />
-                      <h3 className="text-xl font-semibold text-gray-700 mb-2">No jobs found</h3>
+                      <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No jobs found</h3>
                       <p className="text-gray-500">Try adjusting your search or filters</p>
                     </div>
                   ) : (
@@ -1384,7 +1384,7 @@ const CollegeSearchPage: React.FC = () => {
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.5, delay: index * 0.05 }}
-                          className="bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all cursor-pointer"
+                          className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all cursor-pointer"
                           onClick={() => setSelectedJob(job)}
                         >
                           <div className="p-6">
@@ -1396,7 +1396,7 @@ const CollegeSearchPage: React.FC = () => {
                                       ? 'bg-green-100 text-green-700'
                                       : job.type === 'Full-time'
                                       ? 'bg-blue-100 text-blue-700'
-                                      : 'bg-gray-100 text-gray-700'
+                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                                   }`}>
                                     {job.type}
                                   </span>
@@ -1405,7 +1405,7 @@ const CollegeSearchPage: React.FC = () => {
                                       ? 'bg-purple-100 text-purple-700'
                                       : job.workMode === 'Hybrid'
                                       ? 'bg-orange-100 text-orange-700'
-                                      : 'bg-gray-100 text-gray-700'
+                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                                   }`}>
                                     <Laptop className="w-3 h-3 inline mr-1" />
                                     {job.workMode}
@@ -1420,7 +1420,7 @@ const CollegeSearchPage: React.FC = () => {
                                     {job.eligibility === 'students' ? '🎓 Students' : job.eligibility === 'graduates' ? '🎯 Graduates' : '👥 Open to All'}
                                   </span>
                                 </div>
-                                <h3 className="text-xl font-bold text-gray-800 mb-1">{job.title}</h3>
+                                <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-1">{job.title}</h3>
                                 <p className="text-lg text-purple-600 font-medium mb-2">{job.company}</p>
                                 <p className="text-gray-500 flex items-center gap-1">
                                   <MapPin className="w-4 h-4" />
@@ -1432,19 +1432,19 @@ const CollegeSearchPage: React.FC = () => {
                                   e.stopPropagation();
                                   toggleSaveJob(job.id);
                                 }}
-                                className="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center hover:bg-pink-100 transition-colors"
+                                className="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-100 transition-colors"
                                 title={savedJobs.includes(job.id) ? 'Unsave job' : 'Save job'}
                               >
                                 <Bookmark className={`w-5 h-5 ${savedJobs.includes(job.id) ? 'fill-pink-500 text-pink-500' : 'text-gray-400'}`} />
                               </button>
                             </div>
 
-                            <p className="text-gray-600 text-sm mb-4 line-clamp-2">{job.description}</p>
+                            <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">{job.description}</p>
 
                             {/* Skills */}
                             <div className="flex flex-wrap gap-2 mb-4">
                               {job.skills.map(skill => (
-                                <span key={skill} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
+                                <span key={skill} className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
                                   {skill}
                                 </span>
                               ))}
@@ -1454,13 +1454,13 @@ const CollegeSearchPage: React.FC = () => {
                             <div className="flex items-center justify-between pt-4 border-t">
                               <div className="flex items-center gap-4">
                                 <div>
-                                  <p className="text-xs text-gray-500">{job.stipend ? 'Stipend' : 'Salary'}</p>
+                                  <p className="text-xs text-gray-500 dark:text-gray-400">{job.stipend ? 'Stipend' : 'Salary'}</p>
                                   <p className="font-bold text-green-600">{formatJobSalary(job)}</p>
                                 </div>
                                 {job.durationMonths && (
                                   <div>
                                     <p className="text-xs text-gray-500">Duration</p>
-                                    <p className="font-medium text-gray-700 flex items-center gap-1">
+                                    <p className="font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1">
                                       <Clock className="w-4 h-4" />
                                       {job.durationMonths} months
                                     </p>
@@ -1500,7 +1500,7 @@ const CollegeSearchPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
             >
               {/* Header Image */}
               <div className="relative h-48 md:h-64">
@@ -1541,34 +1541,34 @@ const CollegeSearchPage: React.FC = () => {
                 <div className="grid md:grid-cols-4 gap-4 mb-6">
                   <div className="bg-purple-50 rounded-xl p-4 text-center">
                     <Star className="w-6 h-6 mx-auto text-yellow-500 mb-2" />
-                    <p className="text-2xl font-bold text-gray-800">{selectedCollege.rating}</p>
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.rating}</p>
                     <p className="text-xs text-gray-500">{selectedCollege.reviews.toLocaleString()} reviews</p>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <TrendingUp className="w-6 h-6 mx-auto text-green-600 mb-2" />
-                    <p className="text-2xl font-bold text-gray-800">{selectedCollege.acceptanceRate}%</p>
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.acceptanceRate}%</p>
                     <p className="text-xs text-gray-500">Acceptance Rate</p>
                   </div>
                   <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <Users className="w-6 h-6 mx-auto text-blue-600 mb-2" />
-                    <p className="text-2xl font-bold text-gray-800">{selectedCollege.studentCount?.toLocaleString()}</p>
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.studentCount?.toLocaleString()}</p>
                     <p className="text-xs text-gray-500">Students</p>
                   </div>
                   <div className="bg-orange-50 rounded-xl p-4 text-center">
                     <Calendar className="w-6 h-6 mx-auto text-orange-600 mb-2" />
-                    <p className="text-2xl font-bold text-gray-800">{selectedCollege.established}</p>
+                    <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.established}</p>
                     <p className="text-xs text-gray-500">Established</p>
                   </div>
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-800 mb-2">About</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">About</h3>
                   <p className="text-gray-600">{selectedCollege.description}</p>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
-                    <h3 className="font-semibold text-gray-800 mb-3">Courses Offered</h3>
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Courses Offered</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedCollege.courses.map(course => (
                         <span key={course} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">
@@ -1578,7 +1578,7 @@ const CollegeSearchPage: React.FC = () => {
                     </div>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-gray-800 mb-3">Accreditations</h3>
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Accreditations</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedCollege.accreditation.map(acc => (
                         <span key={acc} className="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm flex items-center gap-1">
@@ -1590,8 +1590,8 @@ const CollegeSearchPage: React.FC = () => {
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <div className="bg-gray-50 rounded-xl p-4">
-                    <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
                       {selectedCollege.fees.currency === 'INR' ? <IndianRupee className="w-5 h-5" /> : <DollarSign className="w-5 h-5" />}
                       Fee Structure
                     </h3>
@@ -1600,8 +1600,8 @@ const CollegeSearchPage: React.FC = () => {
                     </p>
                     <p className="text-sm text-gray-500">Per Year</p>
                   </div>
-                  <div className="bg-gray-50 rounded-xl p-4">
-                    <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
                       <Award className="w-5 h-5" />
                       Placement Statistics
                     </h3>
@@ -1610,23 +1610,23 @@ const CollegeSearchPage: React.FC = () => {
                         <p className="text-xl font-bold text-green-600">
                           {formatCurrency(selectedCollege.placement.average, selectedCollege.placement.currency)}
                         </p>
-                        <p className="text-sm text-gray-500">Average Package</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Average Package</p>
                       </div>
                       <div>
                         <p className="text-xl font-bold text-blue-600">
                           {formatCurrency(selectedCollege.placement.highest, selectedCollege.placement.currency)}
                         </p>
-                        <p className="text-sm text-gray-500">Highest Package</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Highest Package</p>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-800 mb-3">Facilities</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Facilities</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedCollege.facilities.map(facility => (
-                      <span key={facility} className="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+                      <span key={facility} className="px-3 py-1 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full text-sm">
                         {facility}
                       </span>
                     ))}
@@ -1645,7 +1645,7 @@ const CollegeSearchPage: React.FC = () => {
                   </a>
                   <Link
                     to={`/study-planner?college=${selectedCollege.id}`}
-                    className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
+                    className="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-semibold flex items-center justify-center gap-2 hover:shadow-lg dark:shadow-gray-900/30 transition-shadow"
                   >
                     <FileText className="w-5 h-5" />
                     Create Study Plan
@@ -1665,7 +1665,7 @@ const CollegeSearchPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             >
               {/* Header */}
               <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-6 text-white relative">
@@ -1701,28 +1701,28 @@ const CollegeSearchPage: React.FC = () => {
                 <div className="grid grid-cols-3 gap-4 mb-6">
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <IndianRupee className="w-6 h-6 mx-auto text-green-600 mb-2" />
-                    <p className="text-xl font-bold text-gray-800">{formatJobSalary(selectedJob)}</p>
+                    <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{formatJobSalary(selectedJob)}</p>
                     <p className="text-xs text-gray-500">{selectedJob.stipend ? 'Stipend' : 'Salary'}</p>
                   </div>
                   <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <Clock className="w-6 h-6 mx-auto text-blue-600 mb-2" />
-                    <p className="text-xl font-bold text-gray-800">{selectedJob.durationMonths || '12'}mo</p>
+                    <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedJob.durationMonths || '12'}mo</p>
                     <p className="text-xs text-gray-500">Duration</p>
                   </div>
                   <div className="bg-purple-50 rounded-xl p-4 text-center">
                     <Users className="w-6 h-6 mx-auto text-purple-600 mb-2" />
-                    <p className="text-xl font-bold text-gray-800 capitalize">{selectedJob.eligibility}</p>
+                    <p className="text-xl font-bold text-gray-800 dark:text-gray-100 capitalize">{selectedJob.eligibility}</p>
                     <p className="text-xs text-gray-500">Eligibility</p>
                   </div>
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-800 mb-2">About the Role</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">About the Role</h3>
                   <p className="text-gray-600">{selectedJob.description}</p>
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-800 mb-3">Required Skills</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Required Skills</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedJob.skills.map(skill => (
                       <span key={skill} className="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm">
@@ -1733,21 +1733,21 @@ const CollegeSearchPage: React.FC = () => {
                 </div>
 
                 <div className="mb-6">
-                  <h3 className="font-semibold text-gray-800 mb-3">Job Details</h3>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Job Details</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="flex items-center gap-2 text-gray-600">
                       <Briefcase className="w-4 h-4" />
                       <span>{selectedJob.type}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <Laptop className="w-4 h-4" />
                       <span>{selectedJob.workMode}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <MapPin className="w-4 h-4" />
                       <span>{selectedJob.location}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                       <Calendar className="w-4 h-4" />
                       <span>Posted: {new Date(selectedJob.postedDate).toLocaleDateString()}</span>
                     </div>
@@ -1760,7 +1760,7 @@ const CollegeSearchPage: React.FC = () => {
                     className={`flex-1 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all ${
                       savedJobs.includes(selectedJob.id)
                         ? 'bg-pink-100 text-pink-600'
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
                     }`}
                   >
                     <Bookmark className={`w-5 h-5 ${savedJobs.includes(selectedJob.id) ? 'fill-pink-600' : ''}`} />

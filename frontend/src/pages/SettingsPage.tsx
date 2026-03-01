@@ -142,7 +142,7 @@ const SettingsPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
       </div>
     );
@@ -153,7 +153,7 @@ const SettingsPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-12">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-12">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <motion.div
@@ -161,7 +161,7 @@ const SettingsPage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <h1 className="text-3xl font-bold text-gray-900">Settings</h1>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Settings</h1>
           <p className="text-gray-600 mt-2">Manage your account settings and preferences</p>
         </motion.div>
 
@@ -190,7 +190,7 @@ const SettingsPage: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             className="lg:w-64 flex-shrink-0"
           >
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -198,7 +198,7 @@ const SettingsPage: React.FC = () => {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                     activeTab === tab.id
                       ? 'bg-primary-50 text-primary-600'
-                      : 'text-gray-600 hover:bg-gray-50'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                   }`}
                 >
                   <tab.icon className="w-5 h-5" />
@@ -218,35 +218,35 @@ const SettingsPage: React.FC = () => {
             {activeTab === 'security' && (
               <div className="space-y-6">
                 {/* Change Password */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
                       <Key className="w-5 h-5 text-primary-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">Change Password</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Change Password</h3>
                       <p className="text-sm text-gray-500">Update your password regularly for security</p>
                     </div>
                   </div>
 
                   <form onSubmit={handlePasswordChange} className="space-y-4">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Current Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type={showPasswords.current ? 'text' : 'password'}
                           value={passwordData.currentPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Enter current password"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPasswords({ ...showPasswords, current: !showPasswords.current })}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                         >
                           {showPasswords.current ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                         </button>
@@ -254,22 +254,22 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         New Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type={showPasswords.new ? 'text' : 'password'}
                           value={passwordData.newPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Enter new password"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPasswords({ ...showPasswords, new: !showPasswords.new })}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                         >
                           {showPasswords.new ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                         </button>
@@ -277,22 +277,22 @@ const SettingsPage: React.FC = () => {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                         Confirm New Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
                         <input
                           type={showPasswords.confirm ? 'text' : 'password'}
                           value={passwordData.confirmPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Confirm new password"
                         />
                         <button
                           type="button"
                           onClick={() => setShowPasswords({ ...showPasswords, confirm: !showPasswords.confirm })}
-                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300"
                         >
                           {showPasswords.confirm ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                         </button>
@@ -315,14 +315,14 @@ const SettingsPage: React.FC = () => {
                 </div>
 
                 {/* Two-Factor Authentication */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
                         <Smartphone className="w-5 h-5 text-green-600" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-semibold text-gray-900">Two-Factor Authentication</h3>
+                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Two-Factor Authentication</h3>
                         <p className="text-sm text-gray-500">Add an extra layer of security</p>
                       </div>
                     </div>
@@ -333,25 +333,25 @@ const SettingsPage: React.FC = () => {
                         onChange={(e) => setPreferences({ ...preferences, twoFactorEnabled: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                     </label>
                   </div>
                 </div>
 
                 {/* Active Sessions */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
                       <Globe className="w-5 h-5 text-blue-600" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-semibold text-gray-900">Active Sessions</h3>
+                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Sessions</h3>
                       <p className="text-sm text-gray-500">Manage your active login sessions</p>
                     </div>
                   </div>
-                  <div className="p-4 bg-gray-50 rounded-xl flex items-center justify-between">
+                  <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl flex items-center justify-between">
                     <div>
-                      <p className="font-medium text-gray-900">Current Session</p>
+                      <p className="font-medium text-gray-900 dark:text-white">Current Session</p>
                       <p className="text-sm text-gray-500">Windows • Chrome • Active Now</p>
                     </div>
                     <span className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">Active</span>
@@ -362,8 +362,8 @@ const SettingsPage: React.FC = () => {
 
             {/* Notifications Tab */}
             {activeTab === 'notifications' && (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-6">Notification Preferences</h3>
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Notification Preferences</h3>
                 <div className="space-y-4">
                   {[
                     { key: 'emailNotifications', label: 'Email Notifications', desc: 'Receive notifications via email', icon: Mail },
@@ -373,11 +373,11 @@ const SettingsPage: React.FC = () => {
                     { key: 'promotionalEmails', label: 'Promotional Emails', desc: 'Receive promotional content', icon: Mail },
                     { key: 'weeklyDigest', label: 'Weekly Digest', desc: 'Summary of your weekly activities', icon: Bell }
                   ].map((item) => (
-                    <div key={item.key} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                    <div key={item.key} className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <div className="flex items-center gap-3">
                         <item.icon className="w-5 h-5 text-gray-400" />
                         <div>
-                          <p className="font-medium text-gray-900">{item.label}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">{item.label}</p>
                           <p className="text-sm text-gray-500">{item.desc}</p>
                         </div>
                       </div>
@@ -388,7 +388,7 @@ const SettingsPage: React.FC = () => {
                           onChange={(e) => setNotifications({ ...notifications, [item.key]: e.target.checked })}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                       </label>
                     </div>
                   ))}
@@ -400,28 +400,28 @@ const SettingsPage: React.FC = () => {
             {activeTab === 'preferences' && (
               <div className="space-y-6">
                 {/* Theme */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Appearance</h3>
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Appearance</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <button
                       onClick={() => setPreferences({ ...preferences, theme: 'light' })}
                       className={`p-4 rounded-xl border-2 flex items-center gap-3 ${
-                        preferences.theme === 'light' ? 'border-primary-500 bg-primary-50' : 'border-gray-200'
+                        preferences.theme === 'light' ? 'border-primary-500 bg-primary-50' : 'border-gray-200 dark:border-gray-700'
                       }`}
                     >
                       <Sun className={`w-6 h-6 ${preferences.theme === 'light' ? 'text-primary-600' : 'text-gray-400'}`} />
-                      <span className={preferences.theme === 'light' ? 'text-primary-700 font-medium' : 'text-gray-600'}>
+                      <span className={preferences.theme === 'light' ? 'text-primary-700 font-medium' : 'text-gray-600 dark:text-gray-300'}>
                         Light Mode
                       </span>
                     </button>
                     <button
                       onClick={() => setPreferences({ ...preferences, theme: 'dark' })}
                       className={`p-4 rounded-xl border-2 flex items-center gap-3 ${
-                        preferences.theme === 'dark' ? 'border-primary-500 bg-primary-50' : 'border-gray-200'
+                        preferences.theme === 'dark' ? 'border-primary-500 bg-primary-50' : 'border-gray-200 dark:border-gray-700'
                       }`}
                     >
                       <Moon className={`w-6 h-6 ${preferences.theme === 'dark' ? 'text-primary-600' : 'text-gray-400'}`} />
-                      <span className={preferences.theme === 'dark' ? 'text-primary-700 font-medium' : 'text-gray-600'}>
+                      <span className={preferences.theme === 'dark' ? 'text-primary-700 font-medium' : 'text-gray-600 dark:text-gray-300'}>
                         Dark Mode
                       </span>
                     </button>
@@ -429,12 +429,12 @@ const SettingsPage: React.FC = () => {
                 </div>
 
                 {/* Language */}
-                <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Language</h3>
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Language</h3>
                   <select
                     value={preferences.language}
                     onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   >
                     <option value="en">English</option>
                     <option value="hi">Hindi</option>
@@ -447,7 +447,7 @@ const SettingsPage: React.FC = () => {
 
             {/* Danger Zone Tab */}
             {activeTab === 'danger' && (
-              <div className="bg-white rounded-2xl shadow-sm border border-red-200 p-6">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-red-200 p-6">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
                     <AlertTriangle className="w-5 h-5 text-red-600" />
@@ -487,14 +487,14 @@ const SettingsPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-2xl p-6 max-w-md w-full mx-4"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-md w-full mx-4"
           >
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
                 <AlertTriangle className="w-6 h-6 text-red-600" />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Delete Account</h3>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-white">Delete Account</h3>
                 <p className="text-gray-500">This action cannot be undone</p>
               </div>
             </div>
@@ -505,7 +505,7 @@ const SettingsPage: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-3 border border-gray-200 text-gray-700 rounded-xl hover:bg-gray-50 transition-colors"
+                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
               >
                 Cancel
               </button>

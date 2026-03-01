@@ -179,10 +179,10 @@ const EmployeeManagement: React.FC = () => {
   const getStatusBadge = (status: string) => {
     const badges: Record<string, string> = {
       active: 'bg-green-100 text-green-800',
-      inactive: 'bg-gray-100 text-gray-800',
+      inactive: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
       terminated: 'bg-red-100 text-red-800'
     };
-    return badges[status] || 'bg-gray-100 text-gray-800';
+    return badges[status] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const formatRole = (role: string) => role.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
@@ -192,7 +192,7 @@ const EmployeeManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Employee Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Employee Management</h1>
           <p className="text-gray-500">Manage platform staff and their access</p>
         </div>
         <button
@@ -205,17 +205,17 @@ const EmployeeManagement: React.FC = () => {
       </div>
 
       {/* Search */}
-      <div className="bg-white rounded-xl shadow-sm p-4 border border-gray-100">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
         <div className="flex gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
             <input
               type="text"
               placeholder="Search employees..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               onKeyPress={(e) => e.key === 'Enter' && fetchEmployees()}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             />
           </div>
           <button
@@ -234,7 +234,7 @@ const EmployeeManagement: React.FC = () => {
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
           </div>
         ) : employees.length === 0 ? (
-          <div className="col-span-full text-center py-12 text-gray-500">
+          <div className="col-span-full text-center py-12 text-gray-500 dark:text-gray-400">
             No employees found. Add your first employee to get started.
           </div>
         ) : (
@@ -243,7 +243,7 @@ const EmployeeManagement: React.FC = () => {
               key={employee.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden"
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden"
             >
               <div className="p-6">
                 <div className="flex items-start justify-between">
@@ -252,30 +252,30 @@ const EmployeeManagement: React.FC = () => {
                       {employee.firstName.charAt(0)}{employee.lastName.charAt(0)}
                     </div>
                     <div>
-                      <h3 className="font-semibold text-gray-900">{employee.firstName} {employee.lastName}</h3>
+                      <h3 className="font-semibold text-gray-900 dark:text-white">{employee.firstName} {employee.lastName}</h3>
                       <p className="text-sm text-gray-500">{employee.employeeId}</p>
                     </div>
                   </div>
                   <div className="relative">
                     <button
                       onClick={() => setActionMenuId(actionMenuId === employee.id ? null : employee.id)}
-                      className="p-2 hover:bg-gray-100 rounded-lg"
+                      className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                       title="More actions"
                       aria-label="More actions"
                     >
-                      <MoreVertical size={18} className="text-gray-500" />
+                      <MoreVertical size={18} className="text-gray-500 dark:text-gray-400" />
                     </button>
                     {actionMenuId === employee.id && (
-                      <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-10">
+                      <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
                         <button
                           onClick={() => { setSelectedEmployee(employee); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
-                          className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 flex items-center gap-2"
                         >
                           <Eye size={16} /> View Details
                         </button>
                         <button
                           onClick={() => { setSelectedEmployee(employee); setModalMode('edit'); setShowModal(true); setActionMenuId(null); }}
-                          className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                         >
                           <Edit size={16} /> Edit
                         </button>
@@ -293,15 +293,15 @@ const EmployeeManagement: React.FC = () => {
                 </div>
 
                 <div className="mt-4 space-y-2">
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                     <Briefcase size={16} className="text-gray-400" />
                     <span>{employee.position}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                     <Building size={16} className="text-gray-400" />
                     <span>{employee.department}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
                     <Mail size={16} className="text-gray-400" />
                     <span className="truncate">{employee.email}</span>
                   </div>
@@ -311,7 +311,7 @@ const EmployeeManagement: React.FC = () => {
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusBadge(employee.status)}`}>
                     {employee.status.charAt(0).toUpperCase() + employee.status.slice(1)}
                   </span>
-                  <span className="text-xs text-gray-500 flex items-center gap-1">
+                  <span className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
                     <Shield size={12} />
                     {formatRole(employee.role)}
                   </span>
@@ -336,14 +336,14 @@ const EmployeeManagement: React.FC = () => {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-                <h2 className="text-xl font-semibold text-gray-900">
+              <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? 'Add New Employee' : modalMode === 'edit' ? 'Edit Employee' : 'Employee Details'}
                 </h2>
-                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 rounded-lg" title="Close" aria-label="Close">
+                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Close" aria-label="Close">
                   <X size={20} />
                 </button>
               </div>
@@ -363,7 +363,7 @@ const EmployeeManagement: React.FC = () => {
               <form onSubmit={handleCreateEmployee} className="p-6 space-y-6">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="emp-firstName" className="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                    <label htmlFor="emp-firstName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name *</label>
                     <input
                       id="emp-firstName"
                       type="text"
@@ -371,11 +371,11 @@ const EmployeeManagement: React.FC = () => {
                       value={formData.firstName}
                       onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     />
                   </div>
                   <div>
-                    <label htmlFor="emp-lastName" className="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                    <label htmlFor="emp-lastName" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name *</label>
                     <input
                       id="emp-lastName"
                       type="text"
@@ -383,14 +383,14 @@ const EmployeeManagement: React.FC = () => {
                       value={formData.lastName}
                       onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="emp-email" className="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                    <label htmlFor="emp-email" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
                     <input
                       id="emp-email"
                       type="email"
@@ -398,25 +398,25 @@ const EmployeeManagement: React.FC = () => {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       disabled={modalMode !== 'create'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     />
                   </div>
                   <div>
-                    <label htmlFor="emp-phone" className="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                    <label htmlFor="emp-phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone</label>
                     <input
                       id="emp-phone"
                       type="tel"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     />
                   </div>
                 </div>
 
                 {modalMode === 'create' && (
                   <div>
-                    <label htmlFor="emp-password" className="block text-sm font-medium text-gray-700 mb-1">Temporary Password *</label>
+                    <label htmlFor="emp-password" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Temporary Password *</label>
                     <div className="flex gap-2">
                       <input
                         id="emp-password"
@@ -424,29 +424,29 @@ const EmployeeManagement: React.FC = () => {
                         required
                         value={formData.password}
                         onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                        className="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                       <button
                         type="button"
                         onClick={generatePassword}
-                        className="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
                       >
                         Generate
                       </button>
                     </div>
-                    <p className="text-xs text-gray-500 mt-1">Employee will need to change this on first login</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Employee will need to change this on first login</p>
                   </div>
                 )}
 
                 <div>
-                  <label htmlFor="emp-role" className="block text-sm font-medium text-gray-700 mb-1">Role *</label>
+                  <label htmlFor="emp-role" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Role *</label>
                   <select
                     id="emp-role"
                     required
                     value={formData.role}
                     onChange={(e) => setFormData({ ...formData, role: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                   >
                     {ADMIN_ROLES.map((role) => (
                       <option key={role.value} value={role.value}>
@@ -458,14 +458,14 @@ const EmployeeManagement: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="emp-department" className="block text-sm font-medium text-gray-700 mb-1">Department *</label>
+                    <label htmlFor="emp-department" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Department *</label>
                     <select
                       id="emp-department"
                       required
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     >
                       {DEPARTMENTS.map((dept) => (
                         <option key={dept} value={dept}>{dept}</option>
@@ -473,7 +473,7 @@ const EmployeeManagement: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label htmlFor="emp-position" className="block text-sm font-medium text-gray-700 mb-1">Position *</label>
+                    <label htmlFor="emp-position" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Position *</label>
                     <input
                       id="emp-position"
                       type="text"
@@ -482,13 +482,13 @@ const EmployeeManagement: React.FC = () => {
                       value={formData.position}
                       onChange={(e) => setFormData({ ...formData, position: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="emp-hireDate" className="block text-sm font-medium text-gray-700 mb-1">Hire Date *</label>
+                  <label htmlFor="emp-hireDate" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Hire Date *</label>
                   <input
                     id="emp-hireDate"
                     type="date"
@@ -496,28 +496,28 @@ const EmployeeManagement: React.FC = () => {
                     value={formData.hireDate}
                     onChange={(e) => setFormData({ ...formData, hireDate: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notes</label>
                   <textarea
                     rows={3}
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50"
+                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:bg-gray-50 dark:bg-gray-900"
                     placeholder="Additional notes about this employee..."
                   />
                 </div>
 
                 {modalMode !== 'view' && (
-                  <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                  <div className="flex justify-end gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
                     <button
                       type="button"
                       onClick={() => setShowModal(false)}
-                      className="px-4 py-2 border border-gray-200 rounded-lg hover:bg-gray-50"
+                      className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
                       Cancel
                     </button>

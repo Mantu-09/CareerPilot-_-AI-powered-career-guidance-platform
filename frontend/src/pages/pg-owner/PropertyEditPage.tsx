@@ -121,9 +121,9 @@ const PropertyEditPage: React.FC = () => {
   if (!property) {
     return (
       <div className="p-6">
-        <div className="text-center py-12 bg-white rounded-xl">
+        <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-xl">
           <AlertCircle className="w-12 h-12 mx-auto text-red-500 mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900">Property Not Found</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Property Not Found</h2>
           <p className="text-gray-500 mt-2">The property you're looking for doesn't exist.</p>
           <Link to="/pg-owner/properties" className="mt-4 inline-block text-indigo-600 hover:underline">
             ← Back to Properties
@@ -146,12 +146,12 @@ const PropertyEditPage: React.FC = () => {
         <div className="flex items-center gap-4">
           <Link
             to="/pg-owner/properties"
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">{property.name}</h1>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
             <p className="text-gray-500 flex items-center gap-1">
               <MapPin className="w-4 h-4" />
               {property.locality}, {property.city}
@@ -199,7 +199,7 @@ const PropertyEditPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
         <div className="border-b">
           <div className="flex">
             {tabs.map(tab => (
@@ -209,7 +209,7 @@ const PropertyEditPage: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 ${
                   activeTab === tab.id
                     ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -225,7 +225,7 @@ const PropertyEditPage: React.FC = () => {
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Property Name
                   </label>
                   <input
@@ -233,19 +233,19 @@ const PropertyEditPage: React.FC = () => {
                     name="name"
                     value={property.name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Enter property name"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Property Type
                   </label>
                   <select
                     name="property_type"
                     value={property.property_type}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     title="Property Type"
                   >
                     <option value="pg">PG</option>
@@ -257,7 +257,7 @@ const PropertyEditPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Description
                 </label>
                 <textarea
@@ -265,14 +265,14 @@ const PropertyEditPage: React.FC = () => {
                   value={property.description || ''}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   placeholder="Describe your property..."
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Address
                   </label>
                   <input
@@ -280,12 +280,12 @@ const PropertyEditPage: React.FC = () => {
                     name="address"
                     value={property.address || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Full address"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Locality
                   </label>
                   <input
@@ -293,7 +293,7 @@ const PropertyEditPage: React.FC = () => {
                     name="locality"
                     value={property.locality || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="Area/Locality"
                   />
                 </div>
@@ -301,7 +301,7 @@ const PropertyEditPage: React.FC = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     City
                   </label>
                   <input
@@ -309,12 +309,12 @@ const PropertyEditPage: React.FC = () => {
                     name="city"
                     value={property.city || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="City"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     State
                   </label>
                   <input
@@ -322,12 +322,12 @@ const PropertyEditPage: React.FC = () => {
                     name="state"
                     value={property.state || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="State"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Pincode
                   </label>
                   <input
@@ -335,21 +335,21 @@ const PropertyEditPage: React.FC = () => {
                     name="pincode"
                     value={property.pincode || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="6-digit pincode"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Accommodation Type
                 </label>
                 <select
                   name="accommodation_type"
                   value={property.accommodation_type || 'boys'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   title="Accommodation Type"
                 >
                   <option value="boys">Boys Only</option>
@@ -378,7 +378,7 @@ const PropertyEditPage: React.FC = () => {
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Minimum Price (₹/month)
                   </label>
                   <input
@@ -386,12 +386,12 @@ const PropertyEditPage: React.FC = () => {
                     name="price_min"
                     value={property.price_min || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="e.g., 5000"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                     Maximum Price (₹/month)
                   </label>
                   <input
@@ -399,38 +399,38 @@ const PropertyEditPage: React.FC = () => {
                     name="price_max"
                     value={property.price_max || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="e.g., 15000"
                   />
                 </div>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-6">
-                <h3 className="font-semibold text-gray-900 mb-4">Bed Availability Summary</h3>
+              <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-6">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Bed Availability Summary</h3>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white rounded-lg p-4 border">
+                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
                     <p className="text-3xl font-bold text-indigo-600">{property.total_beds}</p>
-                    <p className="text-sm text-gray-500">Total Beds</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Total Beds</p>
                   </div>
-                  <div className="bg-white rounded-lg p-4 border">
+                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
                     <p className="text-3xl font-bold text-green-600">{property.available_beds}</p>
-                    <p className="text-sm text-gray-500">Available Beds</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Available Beds</p>
                   </div>
                 </div>
-                <p className="text-sm text-gray-500 mt-4">
+                <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
                   💡 Bed counts are automatically calculated from the rooms you add in the Room Management tab.
                 </p>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                   Property Status
                 </label>
                 <select
                   name="status"
                   value={property.status || 'active'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   title="Property Status"
                 >
                   <option value="active">Active - Visible to students</option>
