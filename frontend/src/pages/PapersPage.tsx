@@ -113,7 +113,7 @@ const PapersPage: React.FC = () => {
       case 'medium': return 'bg-yellow-100 text-yellow-800';
       case 'hard': return 'bg-orange-100 text-orange-800';
       case 'expert': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
@@ -123,7 +123,7 @@ const PapersPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-indigo-600"></div>
       </div>
     );
@@ -132,7 +132,7 @@ const PapersPage: React.FC = () => {
   // HOME VIEW - Category Selection
   if (viewMode === 'home') {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
         {/* Hero Section */}
         <div className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-20 px-4">
           <div className="max-w-6xl mx-auto text-center">
@@ -153,13 +153,13 @@ const PapersPage: React.FC = () => {
             {/* School Board Exams */}
             <button
               onClick={() => handleCategorySelect('school')}
-              className="group bg-white rounded-2xl shadow-xl p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-blue-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-blue-500"
             >
               <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🎓</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-3">School Board Exams</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">School Board Exams</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
                 Previous year papers for Class 10, 11 & 12 from CBSE, ICSE, and State Boards
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
@@ -178,13 +178,13 @@ const PapersPage: React.FC = () => {
             {/* College & University */}
             <button
               onClick={() => handleCategorySelect('college')}
-              className="group bg-white rounded-2xl shadow-xl p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-purple-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-purple-500"
             >
               <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🏛️</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-3">College & University</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">College & University</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
                 Semester papers from top universities for B.Tech, BCA, MBA, MCA and more
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
@@ -203,13 +203,13 @@ const PapersPage: React.FC = () => {
             {/* Competitive Exams */}
             <button
               onClick={() => handleCategorySelect('competitive')}
-              className="group bg-white rounded-2xl shadow-xl p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-orange-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-orange-500"
             >
               <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🏆</span>
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 mb-3">Competitive Exams</h3>
-              <p className="text-gray-600 mb-4">
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Competitive Exams</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
                 Previous year papers for JEE, NEET, UPSC, SSC, Banking and more
               </p>
               <div className="flex flex-wrap gap-2 mb-4">
@@ -232,48 +232,48 @@ const PapersPage: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <div className="text-4xl font-bold text-indigo-600">149+</div>
-              <div className="text-gray-600">Question Papers</div>
+              <div className="text-gray-600 dark:text-gray-400">Question Papers</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-purple-600">31</div>
-              <div className="text-gray-600">Boards & Universities</div>
+              <div className="text-gray-600 dark:text-gray-400">Boards & Universities</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-pink-600">25+</div>
-              <div className="text-gray-600">Subjects</div>
+              <div className="text-gray-600 dark:text-gray-400">Subjects</div>
             </div>
             <div className="text-center">
               <div className="text-4xl font-bold text-orange-600">1M+</div>
-              <div className="text-gray-600">Downloads</div>
+              <div className="text-gray-600 dark:text-gray-400">Downloads</div>
             </div>
           </div>
         </div>
 
         {/* How It Works */}
-        <div className="bg-gray-50 py-16">
+        <div className="bg-gray-50 dark:bg-gray-800 py-16">
           <div className="max-w-6xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center text-gray-800 mb-12">How to Find Your Papers</h2>
+            <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">How to Find Your Papers</h2>
             <div className="grid md:grid-cols-3 gap-8">
               <div className="text-center">
                 <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">1️⃣</span>
                 </div>
                 <h3 className="text-xl font-semibold mb-2">Choose Category</h3>
-                <p className="text-gray-600">Select School, College, or Competitive Exam category above</p>
+                <p className="text-gray-600 dark:text-gray-400">Select School, College, or Competitive Exam category above</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">2️⃣</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Apply Filters</h3>
-                <p className="text-gray-600">Use filters to narrow down by year, board, subject, etc.</p>
+                <h3 className="text-xl font-semibold mb-2 dark:text-white">Apply Filters</h3>
+                <p className="text-gray-600 dark:text-gray-400">Use filters to narrow down by year, board, subject, etc.</p>
               </div>
               <div className="text-center">
-                <div className="w-16 h-16 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-pink-100 dark:bg-pink-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">3️⃣</span>
                 </div>
-                <h3 className="text-xl font-semibold mb-2">Download & Practice</h3>
-                <p className="text-gray-600">Download papers with solutions and start practicing</p>
+                <h3 className="text-xl font-semibold mb-2 dark:text-white">Download & Practice</h3>
+                <p className="text-gray-600 dark:text-gray-400">Download papers with solutions and start practicing</p>
               </div>
             </div>
           </div>
@@ -304,12 +304,12 @@ const PapersPage: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
           {/* Class Level */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Class</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Class</label>
             <select
               title="Select Class"
               value={filters.classLevel || ''}
               onChange={(e) => handleFilterChange('classLevel', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Classes</option>
               <option value="10">Class 10</option>
@@ -320,12 +320,12 @@ const PapersPage: React.FC = () => {
 
           {/* Board */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Board</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Board</label>
             <select
               title="Select Board"
               value={filters.board || ''}
               onChange={(e) => handleFilterChange('board', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Boards</option>
               {getSchoolBoards().map((board) => (
@@ -336,12 +336,12 @@ const PapersPage: React.FC = () => {
 
           {/* State - NEW */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">State</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State</label>
             <select
               title="Select State"
               value={filters.state || ''}
               onChange={(e) => handleFilterChange('state', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All States</option>
               <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -387,12 +387,12 @@ const PapersPage: React.FC = () => {
 
           {/* Subject */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject</label>
             <select
               title="Select Subject"
               value={filters.subject || ''}
               onChange={(e) => handleFilterChange('subject', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Subjects</option>
               {subjects.map((subject) => (
@@ -403,12 +403,12 @@ const PapersPage: React.FC = () => {
 
           {/* Year */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Year</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year</label>
             <select
               title="Select Year"
               value={filters.year || ''}
               onChange={(e) => handleFilterChange('year', e.target.value ? parseInt(e.target.value) : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Years</option>
               {years.map((year) => (
@@ -419,12 +419,12 @@ const PapersPage: React.FC = () => {
 
           {/* Stream */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Stream</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Stream</label>
             <select
               title="Select Stream"
               value={filters.stream || ''}
               onChange={(e) => handleFilterChange('stream', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Streams</option>
               <option value="science">Science</option>
@@ -437,12 +437,12 @@ const PapersPage: React.FC = () => {
         {/* Additional Filter Row - With Solutions */}
         <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Solutions</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Solutions</label>
             <select
               title="Select Solution Availability"
               value={filters.hasSolution ? 'yes' : ''}
               onChange={(e) => handleFilterChange('hasSolution', e.target.value === 'yes' ? true : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             >
               <option value="">All Papers</option>
               <option value="yes">With Solutions Only</option>
@@ -452,7 +452,7 @@ const PapersPage: React.FC = () => {
 
         {/* Quick Filters */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="text-sm text-gray-500 mr-2">Quick:</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400 mr-2">Quick:</span>
           <button
             onClick={() => setFilters({ ...filters, classLevel: '10', page: 1 })}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
@@ -544,12 +544,12 @@ const PapersPage: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {/* Course/Program */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Course</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Course</label>
             <select
               title="Select Course"
               value={filters.examType || ''}
               onChange={(e) => handleFilterChange('examType', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Courses</option>
               <option value="btech">B.Tech</option>
@@ -565,12 +565,12 @@ const PapersPage: React.FC = () => {
 
           {/* University */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">University</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">University</label>
             <select
               title="Select University"
               value={filters.board || ''}
               onChange={(e) => handleFilterChange('board', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Universities</option>
               {getCollegeBoards().map((board) => (
@@ -581,12 +581,12 @@ const PapersPage: React.FC = () => {
 
           {/* Semester */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Semester</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Semester</label>
             <select
               title="Select Semester"
               value={filters.semester || ''}
               onChange={(e) => handleFilterChange('semester', e.target.value ? parseInt(e.target.value) : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Semesters</option>
               {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
@@ -597,12 +597,12 @@ const PapersPage: React.FC = () => {
 
           {/* Subject */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Subject</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject</label>
             <select
               title="Select Subject"
               value={filters.subject || ''}
               onChange={(e) => handleFilterChange('subject', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Subjects</option>
               {subjects.map((subject) => (
@@ -613,12 +613,12 @@ const PapersPage: React.FC = () => {
 
           {/* Year */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Year</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year</label>
             <select
               title="Select Year"
               value={filters.year || ''}
               onChange={(e) => handleFilterChange('year', e.target.value ? parseInt(e.target.value) : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Years</option>
               {years.map((year) => (
@@ -631,12 +631,12 @@ const PapersPage: React.FC = () => {
         {/* Additional Filter Row - With Solutions */}
         <div className="mt-4 grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Solutions</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Solutions</label>
             <select
               title="Select Solution Availability"
               value={filters.hasSolution ? 'yes' : ''}
               onChange={(e) => handleFilterChange('hasSolution', e.target.value === 'yes' ? true : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             >
               <option value="">All Papers</option>
               <option value="yes">With Solutions Only</option>
@@ -646,7 +646,7 @@ const PapersPage: React.FC = () => {
 
         {/* Quick Filters */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="text-sm text-gray-500 mr-2">Popular:</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400 mr-2">Popular:</span>
           <button
             onClick={() => setFilters({ ...filters, examType: 'btech', page: 1 })}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
@@ -722,12 +722,12 @@ const PapersPage: React.FC = () => {
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Exam Type */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Exam</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Exam</label>
             <select
               title="Select Exam"
               value={filters.examType || ''}
               onChange={(e) => handleFilterChange('examType', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
             >
               <option value="">All Exams</option>
               <optgroup label="Engineering">
@@ -772,12 +772,12 @@ const PapersPage: React.FC = () => {
 
           {/* Year */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Year</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year</label>
             <select
               title="Select Year"
               value={filters.year || ''}
               onChange={(e) => handleFilterChange('year', e.target.value ? parseInt(e.target.value) : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
             >
               <option value="">All Years</option>
               {years.map((year) => (
@@ -788,12 +788,12 @@ const PapersPage: React.FC = () => {
 
           {/* Language */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Language</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Language</label>
             <select
               title="Select Language"
               value={filters.language || ''}
               onChange={(e) => handleFilterChange('language', e.target.value)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
             >
               <option value="">All Languages</option>
               <option value="English">English</option>
@@ -804,12 +804,12 @@ const PapersPage: React.FC = () => {
 
           {/* With Solutions */}
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Solutions</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Solutions</label>
             <select
               title="Select Solution Type"
               value={filters.hasSolution ? 'yes' : ''}
               onChange={(e) => handleFilterChange('hasSolution', e.target.value === 'yes' ? true : undefined)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
             >
               <option value="">All Papers</option>
               <option value="yes">With Solutions Only</option>
@@ -819,7 +819,7 @@ const PapersPage: React.FC = () => {
 
         {/* Quick Filters */}
         <div className="mt-4 flex flex-wrap gap-2">
-          <span className="text-sm text-gray-500 mr-2">Popular:</span>
+          <span className="text-sm text-gray-500 dark:text-gray-400 mr-2">Popular:</span>
           <button
             onClick={() => setFilters({ ...filters, examType: 'jee-main', page: 1 })}
             className={`px-3 py-1 rounded-full text-sm transition-colors ${
@@ -938,7 +938,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
       <div className={`bg-gradient-to-r ${gradientFrom} ${gradientTo} text-white py-8 px-4`}>
         <div className="max-w-6xl mx-auto">
@@ -958,9 +958,9 @@ const CategoryView: React.FC<CategoryViewProps> = ({
 
       {/* Filters Section */}
       <div className="max-w-6xl mx-auto px-4 -mt-4 relative z-10">
-        <div className="bg-white rounded-xl shadow-lg p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 p-6">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-800">🔍 Filter Papers</h3>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">🔍 Filter Papers</h3>
             <button
               onClick={clearFilters}
               className="text-sm text-gray-500 hover:text-gray-700"
@@ -978,7 +978,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
         <div className="flex items-center justify-between mb-6">
           <div>
             <p className="text-gray-600">
-              Found <span className="font-semibold text-gray-800">{pagination.totalItems}</span> papers
+              Found <span className="font-semibold text-gray-800 dark:text-gray-100">{pagination.totalItems}</span> papers
             </p>
           </div>
           <div className="flex items-center gap-2">
@@ -987,7 +987,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
               title="Sort By"
               value={filters.sortBy || 'year'}
               onChange={(e) => setFilters({ ...filters, sortBy: e.target.value as SearchParams['sortBy'] })}
-              className={`px-3 py-1 border border-gray-300 rounded-lg text-sm ${colorClasses[accentColor].ring}`}
+              className={`px-3 py-1 border border-gray-300 dark:border-gray-600 rounded-lg text-sm ${colorClasses[accentColor].ring}`}
             >
               <option value="year">Newest First</option>
               <option value="downloads">Most Downloaded</option>
@@ -1002,9 +1002,9 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <div className={`animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 ${colorClasses[accentColor].spinner}`}></div>
           </div>
         ) : papers.length === 0 ? (
-          <div className="text-center py-20 bg-white rounded-xl shadow-lg">
+          <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30">
             <div className="text-6xl mb-4">📭</div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">No Papers Found</h3>
+            <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">No Papers Found</h3>
             <p className="text-gray-600 mb-6">Try adjusting your filters</p>
             <button
               onClick={clearFilters}
@@ -1032,7 +1032,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <button
               onClick={() => setFilters({ ...filters, page: Math.max(1, (filters.page || 1) - 1) })}
               disabled={(filters.page || 1) <= 1}
-              className="px-4 py-2 rounded-lg bg-white shadow hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Previous
             </button>
@@ -1046,7 +1046,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
                   className={`px-4 py-2 rounded-lg ${
                     filters.page === page
                       ? `${colorClasses[accentColor].button} text-white`
-                      : 'bg-white shadow hover:bg-gray-50'
+                      : 'bg-white dark:bg-gray-800 shadow hover:bg-gray-50'
                   }`}
                 >
                   {page}
@@ -1059,7 +1059,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <button
               onClick={() => setFilters({ ...filters, page: Math.min(pagination.totalPages, (filters.page || 1) + 1) })}
               disabled={(filters.page || 1) >= pagination.totalPages}
-              className="px-4 py-2 rounded-lg bg-white shadow hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
@@ -1080,7 +1080,7 @@ interface PaperCardProps {
 
 const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyColor, featured }) => {
   return (
-    <div className={`bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow ${featured ? 'ring-2 ring-yellow-400' : ''}`}>
+    <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 overflow-hidden hover:shadow-xl transition-shadow ${featured ? 'ring-2 ring-yellow-400' : ''}`}>
       {featured && (
         <div className="bg-gradient-to-r from-yellow-400 to-orange-400 text-white text-center text-xs py-1 font-semibold">
           ⭐ FEATURED
@@ -1090,7 +1090,7 @@ const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyC
         {/* Header */}
         <div className="flex items-start justify-between mb-3">
           <div className="flex-1">
-            <h3 className="font-bold text-gray-800 text-lg leading-tight line-clamp-2">
+            <h3 className="font-bold text-gray-800 dark:text-gray-100 text-lg leading-tight line-clamp-2">
               {paper.title}
             </h3>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -1098,12 +1098,12 @@ const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyC
                 {paper.year}
               </span>
               {paper.classLevel && (
-                <span className="text-sm text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                <span className="text-sm text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">
                   Class {paper.classLevel}
                 </span>
               )}
               {paper.semester && (
-                <span className="text-sm text-gray-600 bg-gray-100 px-2 py-0.5 rounded">
+                <span className="text-sm text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 px-2 py-0.5 rounded">
                   Sem {paper.semester}
                 </span>
               )}
@@ -1124,14 +1124,14 @@ const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyC
             </span>
           )}
           {paper.examType && (
-            <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+            <span className="text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-2 py-1 rounded-full">
               {paper.examType.name}
             </span>
           )}
         </div>
 
         {/* Stats Row */}
-        <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
+        <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400 mb-4">
           <div className="flex items-center">
             <svg className="w-4 h-4 mr-1 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
               <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />

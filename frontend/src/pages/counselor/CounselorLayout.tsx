@@ -131,7 +131,7 @@ const CounselorLayout: React.FC = () => {
     <div className="min-h-screen bg-gray-50 flex">
       {/* Sidebar - Desktop */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-50 flex flex-col bg-white shadow-xl transition-all duration-300 ${
+        className={`fixed lg:static inset-y-0 left-0 z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl dark:shadow-gray-900/40 transition-all duration-300 ${
           sidebarOpen ? 'w-64' : 'w-20'
         } ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
@@ -164,7 +164,7 @@ const CounselorLayout: React.FC = () => {
                 {user?.firstName?.[0] || 'C'}{user?.lastName?.[0] || 'P'}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-gray-800 truncate">
+                <p className="font-medium text-gray-800 dark:text-gray-100 truncate">
                   {user?.firstName || 'Counselor'} {user?.lastName || 'User'}
                 </p>
                 {getVerificationBadge()}
@@ -189,7 +189,7 @@ const CounselorLayout: React.FC = () => {
                     className={`flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all duration-200 ${
                       isActive || (item.exact && location.pathname === '/counselor')
                         ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-md'
-                        : 'text-gray-600 hover:bg-gray-100'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
                     }`}
                     title={!sidebarOpen ? item.label : undefined}
                   >
@@ -204,11 +204,11 @@ const CounselorLayout: React.FC = () => {
 
         {/* Apply for Verification - Show if not verified and not pending */}
         {hasNotApplied && sidebarOpen && (
-          <div className="px-4 py-3 border-t border-gray-200">
+          <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
             <NavLink
               to="/counselor/onboarding"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-400 to-cyan-500 text-white rounded-lg font-medium hover:from-teal-500 hover:to-cyan-600 transition-all shadow-lg"
+              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-400 to-cyan-500 text-white rounded-lg font-medium hover:from-teal-500 hover:to-cyan-600 transition-all shadow-lg dark:shadow-gray-900/30"
             >
               <ClipboardList size={18} />
               Apply for Verification
@@ -218,7 +218,7 @@ const CounselorLayout: React.FC = () => {
 
         {/* Pending verification banner */}
         {isPendingVerification && !isCounselorVerified && sidebarOpen && (
-          <div className="px-4 py-3 border-t border-gray-200">
+          <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
             <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
               <div className="flex items-center gap-2 text-yellow-700 mb-1">
                 <AlertCircle size={16} />
@@ -241,7 +241,7 @@ const CounselorLayout: React.FC = () => {
         <div className="p-3 border-t">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-xl mb-2"
+            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-xl mb-2"
           >
             <Menu className="w-5 h-5" />
             {sidebarOpen && <span className="ml-2 font-medium">Collapse</span>}
@@ -259,19 +259,19 @@ const CounselorLayout: React.FC = () => {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-40 bg-white border-b shadow-sm">
+        <header className="sticky top-0 z-40 bg-white dark:bg-gray-800 border-b shadow-sm">
           <div className="flex items-center justify-between px-4 h-16">
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 hover:bg-gray-100 rounded-lg"
+           className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
             >
               <Menu className="w-6 h-6" />
             </button>
 
             {/* Page Title */}
             <div className="hidden lg:block">
-              <h2 className="text-xl font-semibold text-gray-800">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
                 {menuItems.find(item => 
                   item.exact 
                     ? location.pathname === item.path 
@@ -288,7 +288,7 @@ const CounselorLayout: React.FC = () => {
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
                   className="relative p-2 hover:bg-gray-100 rounded-xl transition-colors"
                 >
-                  <Bell className="w-6 h-6 text-gray-600" />
+                  <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300" />
                   {unreadCount > 0 && (
                     <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs rounded-full flex items-center justify-center">
                       {unreadCount}
@@ -297,22 +297,22 @@ const CounselorLayout: React.FC = () => {
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-lg border py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
                     <div className="px-4 py-2 border-b">
-                      <h3 className="font-semibold text-gray-800">Notifications</h3>
+                      <h3 className="font-semibold text-gray-800 dark:text-gray-100">Notifications</h3>
                     </div>
                     <div className="max-h-96 overflow-y-auto">
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
-                          className={`px-4 py-3 hover:bg-gray-50 cursor-pointer ${
+                          className={`px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer ${
                             !notification.read ? 'bg-teal-50' : ''
                           }`}
                         >
                           <div className="flex items-start space-x-3">
                             <span className="text-xl">{getNotificationIcon(notification.type)}</span>
                             <div className="flex-1">
-                              <p className="text-sm text-gray-800">{notification.message}</p>
+                              <p className="text-sm text-gray-800 dark:text-gray-100">{notification.message}</p>
                               <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
                             </div>
                           </div>
@@ -338,19 +338,19 @@ const CounselorLayout: React.FC = () => {
                     {user?.firstName?.[0] || 'C'}{user?.lastName?.[0] || 'P'}
                   </div>
                   <div className="hidden md:block text-left">
-                    <p className="text-sm font-medium text-gray-800">
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
                       {user?.firstName || 'Counselor'} {user?.lastName || 'User'}
                     </p>
                     <p className="text-xs text-gray-500">Counselor</p>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-gray-400 hidden md:block" />
+                  <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 hidden md:block" />
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white rounded-xl shadow-lg border py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
                     <NavLink
                       to="/counselor/profile"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-50"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <User size={16} />
@@ -358,7 +358,7 @@ const CounselorLayout: React.FC = () => {
                     </NavLink>
                     <NavLink
                       to="/counselor/settings"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 hover:bg-gray-50"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <Settings size={16} />

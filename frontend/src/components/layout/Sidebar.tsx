@@ -232,7 +232,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
       <div className={`flex items-center ${isCollapsed ? 'justify-center px-3' : 'px-5'} py-5 border-b border-slate-800/50`}>
         <Link to="/" className="flex items-center gap-3 group">
           <div className="relative">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30 group-hover:shadow-purple-500/50 transition-all duration-300">
+            <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-purple-500/30 group-hover:shadow-purple-500/50 transition-all duration-300">
               <Rocket className="w-5 h-5 text-white" />
             </div>
             <div className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 rounded-full border-2 border-slate-900 animate-pulse" />
@@ -250,7 +250,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                   <span className="text-white">Career</span>
                   <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Pilot</span>
                 </span>
-                <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">Navigate Your Future</p>
+                <p className="text-[10px] text-slate-500 dark:text-gray-400 font-medium tracking-wider uppercase">Navigate Your Future</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -261,7 +261,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
       {!isCollapsed && (
         <div className="px-4 py-3" ref={searchContainerRef}>
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 dark:text-gray-400" />
             <input
               ref={searchInputRef}
               type="text"
@@ -276,7 +276,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
               placeholder="Quick search..."
               className="w-full pl-10 pr-12 py-2.5 bg-slate-800/50 border border-slate-700/50 rounded-xl text-sm text-slate-300 placeholder-slate-500 focus:outline-none focus:border-indigo-500/50 focus:bg-slate-800 transition-all"
             />
-            <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 bg-slate-800 border border-slate-700 rounded">⌘K</kbd>
+            <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-medium text-slate-500 dark:text-gray-400 bg-slate-800 border border-slate-700 rounded">⌘K</kbd>
             
             {/* Search Results Dropdown */}
             <AnimatePresence>
@@ -301,12 +301,12 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                               : 'text-slate-300 hover:bg-slate-700/50'
                           }`}
                         >
-                          <span className={`flex-shrink-0 ${selectedSearchIndex === index ? 'text-indigo-400' : 'text-slate-500'}`}>
+                          <span className={`flex-shrink-0 ${selectedSearchIndex === index ? 'text-indigo-400' : 'text-slate-500 dark:text-gray-400'}`}>
                             {iconMap[item.icon] || <FileText className="w-5 h-5" />}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium truncate">{item.label}</p>
-                            <p className="text-xs text-slate-500">{item.group}</p>
+                            <p className="text-xs text-slate-500 dark:text-gray-400">{item.group}</p>
                           </div>
                           {item.badge && (
                             <span className={`px-2 py-0.5 text-[10px] font-bold rounded-full border ${getBadgeStyle(item.badgeColor || 'purple')}`}>
@@ -318,13 +318,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                     </div>
                   ) : searchQuery.trim() ? (
                     <div className="px-4 py-6 text-center">
-                      <Search className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+                      <Search className="w-8 h-8 text-slate-600 dark:text-gray-300 mx-auto mb-2" />
                       <p className="text-sm text-slate-400">No results found for "{searchQuery}"</p>
                       <p className="text-xs text-slate-500 mt-1">Try searching for pages like "teachers" or "papers"</p>
                     </div>
                   ) : (
                     <div className="px-4 py-3">
-                      <p className="text-xs text-slate-500 mb-2">Quick Links</p>
+                      <p className="text-xs text-slate-500 dark:text-gray-400 mb-2">Quick Links</p>
                       <div className="space-y-1">
                         {allSearchItems.slice(0, 5).map((item) => (
                           <button
@@ -332,7 +332,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                             onClick={() => handleSearchItemClick(item.to)}
                             className="flex items-center gap-3 w-full px-2 py-2 text-slate-400 hover:text-white hover:bg-slate-700/50 rounded-lg transition-colors"
                           >
-                            <span className="text-slate-500">{iconMap[item.icon] || <FileText className="w-5 h-5" />}</span>
+                            <span className="text-slate-500 dark:text-gray-400">{iconMap[item.icon] || <FileText className="w-5 h-5" />}</span>
                             <span className="text-sm">{item.label}</span>
                           </button>
                         ))}
@@ -341,7 +341,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                   )}
                   
                   {/* Search footer with keyboard hints */}
-                  <div className="px-4 py-2 border-t border-slate-700 bg-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
+                  <div className="px-4 py-2 border-t border-slate-700 bg-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 dark:text-gray-400">
                     <div className="flex items-center gap-3">
                       <span className="flex items-center gap-1">
                         <kbd className="px-1 py-0.5 bg-slate-700 rounded">↑</kbd>
@@ -373,7 +373,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
             {!isCollapsed && (
               <button
                 onClick={() => toggleGroup(group.id)}
-                className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider hover:text-slate-400 transition-colors"
+                className="flex items-center justify-between w-full px-3 py-2 text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase tracking-wider hover:text-slate-400 transition-colors"
               >
                 <span>{group.label}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${expandedGroup === group.id ? 'rotate-180' : ''}`} />
@@ -401,7 +401,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                       } ${isCollapsed ? 'justify-center' : ''}`}
                       title={isCollapsed ? item.label : undefined}
                     >
-                      <span className={`flex-shrink-0 transition-colors ${isActive(item.to) ? 'text-indigo-400' : 'text-slate-500 group-hover:text-indigo-400'}`}>
+                      <span className={`flex-shrink-0 transition-colors ${isActive(item.to) ? 'text-indigo-400' : 'text-slate-500 dark:text-gray-400 group-hover:text-indigo-400'}`}>
                         {iconMap[item.icon] || <FileText className="w-5 h-5" />}
                       </span>
                       {!isCollapsed && (
@@ -415,7 +415,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                         </>
                       )}
                       {isCollapsed && item.badge && (
-                        <span className="absolute left-full ml-2 px-2 py-1 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-xl border border-slate-700 z-50">
+                        <span className="absolute left-full ml-2 px-2 py-1 bg-slate-800 text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none whitespace-nowrap shadow-xl dark:shadow-gray-900/40 border border-slate-700 z-50">
                           {item.label}
                         </span>
                       )}
@@ -436,7 +436,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
             className="block p-4 bg-gradient-to-br from-violet-600/20 via-purple-600/20 to-indigo-600/20 border border-violet-500/30 rounded-2xl hover:border-violet-500/50 transition-all group"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/30">
+              <div className="w-10 h-10 bg-gradient-to-br from-violet-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-purple-500/30">
                 <Bot className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -462,7 +462,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
             className="block p-4 bg-gradient-to-br from-amber-500/20 via-orange-500/20 to-red-500/20 border border-amber-500/40 rounded-2xl hover:border-amber-500/60 transition-all group animate-pulse hover:animate-none"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30">
+              <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-orange-500/30">
                 <BadgeCheck className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -488,7 +488,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
               <ClipboardCheck className="w-4 h-4" />
               <span className="text-xs font-medium">Verification Pending</span>
             </div>
-            <p className="text-[10px] text-slate-500 mt-1">Under review (2-3 days)</p>
+            <p className="text-[10px] text-slate-500 dark:text-gray-400 mt-1">Under review (2-3 days)</p>
           </div>
         </div>
       )}
@@ -501,7 +501,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
             className="block p-4 bg-gradient-to-br from-orange-500/20 via-amber-500/20 to-yellow-500/20 border border-orange-500/40 rounded-2xl hover:border-orange-500/60 transition-all group animate-pulse hover:animate-none"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg shadow-orange-500/30">
+              <div className="w-10 h-10 bg-gradient-to-br from-orange-500 to-amber-600 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-orange-500/30">
                 <BadgeCheck className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -527,7 +527,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
               <ClipboardCheck className="w-4 h-4" />
               <span className="text-xs font-medium">Verification Pending</span>
             </div>
-            <p className="text-[10px] text-slate-500 mt-1">Under review (2-3 days)</p>
+            <p className="text-[10px] text-slate-500 dark:text-gray-400 mt-1">Under review (2-3 days)</p>
           </div>
         </div>
       )}
@@ -542,7 +542,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
             <Phone className="w-4 h-4 text-emerald-400" />
             <div className="flex-1">
               <p className="text-xs font-medium text-emerald-400">24/7 Support</p>
-              <p className="text-[10px] text-slate-500">+91 98765 43210</p>
+              <p className="text-[10px] text-slate-500 dark:text-gray-400">+91 98765 43210</p>
             </div>
           </a>
         </div>
@@ -557,7 +557,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
               className={`flex items-center gap-3 w-full p-2 rounded-xl hover:bg-slate-800/50 transition-colors ${isCollapsed ? 'justify-center' : ''}`}
             >
               <div className="relative flex-shrink-0">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-semibold shadow-lg">
+                <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-semibold shadow-lg dark:shadow-gray-900/30">
                   {user.firstName ? user.firstName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
                 </div>
                 <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-slate-900 rounded-full" />
@@ -568,9 +568,9 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                     <p className="text-sm font-medium text-white truncate">
                       {user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                    <p className="text-xs text-slate-500 dark:text-gray-400 truncate">{user.email}</p>
                   </div>
-                  <ChevronDown className={`w-4 h-4 text-slate-500 transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`w-4 h-4 text-slate-500 dark:text-gray-400 transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
                 </>
               )}
             </button>
@@ -675,7 +675,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                     onClick={() => setShowUserMenu(false)}
                     className="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700/50 transition-colors"
                   >
-                    <User className="w-4 h-4 text-slate-500" />
+                    <User className="w-4 h-4 text-slate-500 dark:text-gray-400" />
                     <span className="text-sm">My Profile</span>
                   </Link>
                   <Link
@@ -683,7 +683,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                     onClick={() => setShowUserMenu(false)}
                     className="flex items-center gap-3 px-4 py-3 text-slate-300 hover:bg-slate-700/50 transition-colors"
                   >
-                    <Settings className="w-4 h-4 text-slate-500" />
+                    <Settings className="w-4 h-4 text-slate-500 dark:text-gray-400" />
                     <span className="text-sm">Settings</span>
                   </Link>
                   <button
@@ -710,7 +710,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 </Link>
                 <Link
                   to="/register"
-                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 transition-all"
+                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg dark:shadow-gray-900/30 shadow-purple-500/30 hover:shadow-purple-500/50 transition-all"
                   title="Get Started"
                 >
                   <ArrowRight className="w-5 h-5" />
@@ -727,7 +727,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 </Link>
                 <Link
                   to="/register"
-                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-purple-500/30 hover:shadow-purple-500/50 transition-all text-sm font-medium"
+                  className="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg dark:shadow-gray-900/30 shadow-purple-500/30 hover:shadow-purple-500/50 transition-all text-sm font-medium"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4" />
@@ -741,7 +741,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
       {/* Collapse Button (Desktop) */}
       <button
         onClick={() => setIsCollapsed(!isCollapsed)}
-        className="hidden lg:flex absolute -right-3 top-20 w-6 h-6 bg-slate-800 border border-slate-700 rounded-full items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-all shadow-lg z-10"
+        className="hidden lg:flex absolute -right-3 top-20 w-6 h-6 bg-slate-800 border border-slate-700 rounded-full items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition-all shadow-lg dark:shadow-gray-900/30 z-10"
       >
         {isCollapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
       </button>
@@ -759,37 +759,37 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
   return (
     <div className="flex min-h-screen bg-slate-50">
       {/* Mobile Header */}
-      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-slate-200 px-4 h-14 flex items-center justify-between shadow-sm">
+      <header className="lg:hidden fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-b border-slate-200 dark:border-gray-700 px-4 h-14 flex items-center justify-between shadow-sm">
         <Link to="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-lg flex items-center justify-center shadow-lg">
+          <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-lg flex items-center justify-center shadow-lg dark:shadow-gray-900/30">
             <Rocket className="w-4 h-4 text-white" />
           </div>
           <span className="text-lg font-bold">
-            <span className="text-slate-900">Career</span>
+            <span className="text-slate-900 dark:text-white">Career</span>
             <span className="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Pilot</span>
           </span>
         </Link>
         <div className="flex items-center gap-1">
           {isAuthenticated && user ? (
-            <Link to="/profile" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-              <User className="w-5 h-5 text-slate-700" />
+            <Link to="/profile" className="p-2 rounded-lg bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 transition-colors">
+              <User className="w-5 h-5 text-slate-700 dark:text-gray-300" />
             </Link>
           ) : (
-            <Link to="/login" className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors">
-              <LogIn className="w-5 h-5 text-slate-700" />
+            <Link to="/login" className="p-2 rounded-lg bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 transition-colors">
+              <LogIn className="w-5 h-5 text-slate-700 dark:text-gray-300" />
             </Link>
           )}
           <button
             onClick={() => setIsMobileOpen(!isMobileOpen)}
-            className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors"
+            className="p-2 rounded-lg bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 transition-colors"
           >
-            <Menu className="w-5 h-5 text-slate-700" />
+            <Menu className="w-5 h-5 text-slate-700 dark:text-gray-300" />
           </button>
         </div>
       </header>
 
       {/* Mobile Bottom Navigation Bar - Always Visible */}
-      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 px-2 pb-safe shadow-lg">
+      <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-800 border-t border-slate-200 dark:border-gray-700 px-2 pb-safe shadow-lg dark:shadow-gray-900/30">
         <div className="flex items-center justify-around py-2">
           {bottomNavItems.map((item) => {
             const Icon = item.icon;
@@ -801,13 +801,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 className={`flex flex-col items-center justify-center min-w-[4rem] py-1 px-2 rounded-xl transition-all ${
                   active
                     ? 'text-indigo-600'
-                    : 'text-slate-500 hover:text-indigo-600'
+                    : 'text-slate-500 dark:text-gray-400 hover:text-indigo-600'
                 }`}
               >
                 <div className={`p-1.5 rounded-lg transition-all ${active ? 'bg-indigo-100' : ''}`}>
                   <Icon className="w-5 h-5" />
                 </div>
-                <span className={`text-[10px] font-medium mt-0.5 ${active ? 'text-indigo-600' : 'text-slate-600'}`}>
+                <span className={`text-[10px] font-medium mt-0.5 ${active ? 'text-indigo-600' : 'text-slate-600 dark:text-gray-300'}`}>
                   {item.label}
                 </span>
               </Link>
@@ -815,12 +815,12 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
           })}
           <button
             onClick={() => setIsMobileOpen(true)}
-            className="flex flex-col items-center justify-center min-w-[4rem] py-1 px-2 rounded-xl text-slate-500 hover:text-indigo-600 transition-all"
+            className="flex flex-col items-center justify-center min-w-[4rem] py-1 px-2 rounded-xl text-slate-500 dark:text-gray-400 hover:text-indigo-600 transition-all"
           >
             <div className="p-1.5 rounded-lg">
               <Menu className="w-5 h-5" />
             </div>
-            <span className="text-[10px] font-medium mt-0.5 text-slate-600">More</span>
+            <span className="text-[10px] font-medium mt-0.5 text-slate-600 dark:text-gray-300">More</span>
           </button>
         </div>
       </nav>
@@ -842,16 +842,16 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="lg:hidden fixed right-0 top-0 bottom-0 w-full max-w-sm bg-white z-[60] shadow-2xl overflow-y-auto"
+              className="lg:hidden fixed right-0 top-0 bottom-0 w-full max-w-sm bg-white dark:bg-gray-800 z-[60] shadow-2xl overflow-y-auto"
             >
               {/* Mobile Menu Header */}
-              <div className="sticky top-0 bg-white border-b border-slate-200 px-4 py-4 flex items-center justify-between">
-                <h2 className="text-lg font-bold text-slate-900">All Features</h2>
+              <div className="sticky top-0 bg-white dark:bg-gray-800 border-b border-slate-200 dark:border-gray-700 px-4 py-4 flex items-center justify-between">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white">All Features</h2>
                 <button
                   onClick={() => setIsMobileOpen(false)}
-                  className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-colors"
+                  className="p-2 rounded-lg bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 transition-colors"
                 >
-                  <X className="w-5 h-5 text-slate-700" />
+                  <X className="w-5 h-5 text-slate-700 dark:text-gray-300" />
                 </button>
               </div>
 
@@ -863,7 +863,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                   <input
                     type="text"
                     placeholder="Search features..."
-                    className="w-full pl-10 pr-4 py-3 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
+                    className="w-full pl-10 pr-4 py-3 bg-slate-100 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl text-sm text-slate-700 dark:text-gray-300 placeholder-slate-400 focus:outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 transition-all"
                   />
                 </div>
 
@@ -871,7 +871,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 <Link
                   to="/ai-chat"
                   onClick={() => setIsMobileOpen(false)}
-                  className="block p-4 bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl mb-4 shadow-lg shadow-purple-500/20"
+                  className="block p-4 bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl mb-4 shadow-lg dark:shadow-gray-900/30 shadow-purple-500/20"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
@@ -903,10 +903,10 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                           className={`flex items-center gap-3 px-3 py-3 rounded-xl transition-all ${
                             isActive(item.to)
                               ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
-                              : 'text-slate-700 hover:bg-slate-100'
+                              : 'text-slate-700 dark:text-gray-300 hover:bg-slate-100'
                           }`}
                         >
-                          <span className={`flex-shrink-0 ${isActive(item.to) ? 'text-indigo-600' : 'text-slate-500'}`}>
+                          <span className={`flex-shrink-0 ${isActive(item.to) ? 'text-indigo-600' : 'text-slate-500 dark:text-gray-400'}`}>
                             {iconMap[item.icon] || <FileText className="w-5 h-5" />}
                           </span>
                           <span className="flex-1 text-sm font-medium">{item.label}</span>
@@ -927,18 +927,18 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 ))}
 
                 {/* Account Section */}
-                <div className="mt-6 pt-4 border-t border-slate-200">
+                <div className="mt-6 pt-4 border-t border-slate-200 dark:border-gray-700">
                   <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-wider px-2 mb-2">
                     Account
                   </h3>
                   {isAuthenticated && user ? (
                     <div className="space-y-1">
-                      <div className="flex items-center gap-3 px-3 py-3 bg-slate-50 rounded-xl mb-2">
+                      <div className="flex items-center gap-3 px-3 py-3 bg-slate-50 dark:bg-gray-900 rounded-xl mb-2">
                         <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-semibold">
                           {user.firstName ? user.firstName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
                         </div>
                         <div className="flex-1">
-                          <p className="text-sm font-medium text-slate-900">
+                          <p className="text-sm font-medium text-slate-900 dark:text-white">
                             {user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}
                           </p>
                           <p className="text-xs text-slate-500 truncate">{user.email}</p>
@@ -987,7 +987,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                       <Link
                         to="/profile"
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 hover:bg-slate-100"
+                        className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-100"
                       >
                         <User className="w-5 h-5 text-slate-500" />
                         <span className="text-sm font-medium">My Profile</span>
@@ -995,7 +995,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                       <Link
                         to="/settings"
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 hover:bg-slate-100"
+                        className="flex items-center gap-3 px-3 py-3 rounded-xl text-slate-700 dark:text-gray-300 hover:bg-slate-100"
                       >
                         <Settings className="w-5 h-5 text-slate-500" />
                         <span className="text-sm font-medium">Settings</span>
@@ -1013,7 +1013,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                       <Link
                         to="/login"
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all text-sm font-medium"
+                        className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-gray-800 hover:bg-slate-200 text-slate-700 dark:text-gray-300 transition-all text-sm font-medium"
                       >
                         <LogIn className="w-4 h-4" />
                         Login
@@ -1021,7 +1021,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                       <Link
                         to="/register"
                         onClick={() => setIsMobileOpen(false)}
-                        className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg shadow-purple-500/30 transition-all text-sm font-medium"
+                        className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 text-white shadow-lg dark:shadow-gray-900/30 shadow-purple-500/30 transition-all text-sm font-medium"
                       >
                         Get Started
                         <ArrowRight className="w-4 h-4" />

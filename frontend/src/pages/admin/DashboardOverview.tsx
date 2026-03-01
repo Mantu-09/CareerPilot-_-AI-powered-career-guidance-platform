@@ -174,7 +174,7 @@ const BarChart: React.FC<{ data: number[]; labels: string[]; color: string }> = 
             className="w-full rounded-t-md"
             style={{ backgroundColor: color, minHeight: 4 }}
           />
-          <span className="text-xs text-gray-500 mt-1">{labels[index]}</span>
+          <span className="text-xs text-gray-500 dark:text-gray-400 mt-1">{labels[index]}</span>
         </div>
       ))}
     </div>
@@ -305,7 +305,7 @@ const DashboardOverview: React.FC = () => {
       case 'booking': return <Calendar className="w-4 h-4 text-purple-500" />;
       case 'teacher': return <GraduationCap className="w-4 h-4 text-orange-500" />;
       case 'payment': return <DollarSign className="w-4 h-4 text-emerald-500" />;
-      default: return <Activity className="w-4 h-4 text-gray-500" />;
+      default: return <Activity className="w-4 h-4 text-gray-500 dark:text-gray-400" />;
     }
   };
 
@@ -323,7 +323,7 @@ const DashboardOverview: React.FC = () => {
       <div className="flex items-center justify-center h-96">
         <div className="flex flex-col items-center gap-4">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-          <p className="text-gray-500">Loading dashboard...</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading dashboard...</p>
         </div>
       </div>
     );
@@ -398,7 +398,7 @@ const DashboardOverview: React.FC = () => {
     { label: 'Add User', icon: UserPlus, color: 'bg-blue-100 text-blue-600 hover:bg-blue-200' },
     { label: 'View Reports', icon: FileText, color: 'bg-green-100 text-green-600 hover:bg-green-200' },
     { label: 'Manage Teachers', icon: GraduationCap, color: 'bg-purple-100 text-purple-600 hover:bg-purple-200' },
-    { label: 'Settings', icon: Settings, color: 'bg-gray-100 text-gray-600 hover:bg-gray-200' }
+    { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200' }
   ];
 
   return (
@@ -406,13 +406,13 @@ const DashboardOverview: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
           <p className="text-gray-500 mt-1">
             Welcome back! Here's what's happening with CareerPilot today.
           </p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-gray-500 dark:text-gray-400">
             Last updated: {lastUpdated.toLocaleTimeString()}
           </span>
           <motion.button
@@ -420,7 +420,7 @@ const DashboardOverview: React.FC = () => {
             whileTap={{ scale: 0.95 }}
             onClick={fetchDashboardStats}
             disabled={refreshing}
-            className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
@@ -436,7 +436,7 @@ const DashboardOverview: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: index * 0.1 }}
-            className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-lg transition-all duration-300"
+            className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300"
           >
             <div className="flex items-start justify-between mb-4">
               <div className={`p-3 rounded-xl bg-gradient-to-br ${stat.color}`}>
@@ -454,10 +454,10 @@ const DashboardOverview: React.FC = () => {
               </span>
             </div>
             <div className="space-y-2">
-              <h3 className="text-3xl font-bold text-gray-900">{stat.value}</h3>
+              <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</h3>
               <p className="text-sm text-gray-500">{stat.title}</p>
             </div>
-            <div className="mt-4 pt-4 border-t border-gray-100">
+            <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
               <MiniLineChart 
                 data={stat.sparkData} 
                 color={stat.isPositive ? '#10b981' : '#ef4444'} 
@@ -473,9 +473,9 @@ const DashboardOverview: React.FC = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: 0.3 }}
-        className="bg-white rounded-xl border border-gray-100 p-6"
+        className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
       >
-        <h2 className="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {quickActions.map((action) => (
             <motion.button
@@ -498,11 +498,11 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.4 }}
-          className="lg:col-span-2 bg-white rounded-xl border border-gray-100 p-6"
+          className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-lg font-semibold text-gray-900">Weekly Signups</h2>
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Weekly Signups</h2>
               <p className="text-sm text-gray-500">User registrations over the past week</p>
             </div>
             <div className="flex items-center gap-2 text-green-600 bg-green-50 px-3 py-1 rounded-full">
@@ -522,33 +522,33 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.5 }}
-          className="bg-white rounded-xl border border-gray-100 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
-          <h2 className="text-lg font-semibold text-gray-900 mb-6">Platform Health</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Platform Health</h2>
           <div className="space-y-6">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <CircularProgress value={stats.platformHealth.uptime} color="#10b981" />
                 <div>
-                  <p className="text-sm font-medium text-gray-900">Uptime</p>
+                  <p className="text-sm font-medium text-gray-900 dark:text-white">Uptime</p>
                   <p className="text-2xl font-bold text-green-600">{stats.platformHealth.uptime}%</p>
                 </div>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 bg-gray-50 rounded-xl">
-                <div className="flex items-center gap-2 text-gray-500 mb-1">
+              <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+                <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-1">
                   <Zap className="w-4 h-4" />
                   <span className="text-xs">Response</span>
                 </div>
-                <p className="text-lg font-bold text-gray-900">{stats.platformHealth.responseTime}ms</p>
+                <p className="text-lg font-bold text-gray-900 dark:text-white">{stats.platformHealth.responseTime}ms</p>
               </div>
-              <div className="p-4 bg-gray-50 rounded-xl">
-                <div className="flex items-center gap-2 text-gray-500 mb-1">
+              <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+                <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-1">
                   <AlertCircle className="w-4 h-4" />
                   <span className="text-xs">Error Rate</span>
                 </div>
-                <p className="text-lg font-bold text-gray-900">{stats.platformHealth.errorRate}%</p>
+                <p className="text-lg font-bold text-gray-900 dark:text-white">{stats.platformHealth.errorRate}%</p>
               </div>
             </div>
             <div className="flex items-center gap-2 p-4 bg-blue-50 rounded-xl">
@@ -569,9 +569,9 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.6 }}
-          className="bg-white rounded-xl border border-gray-100 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
-          <h2 className="text-lg font-semibold text-gray-900 mb-6">User Distribution</h2>
+          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">User Distribution</h2>
           <div className="space-y-4">
             {[
               { label: 'Students', count: stats.usersByRole.student, color: 'bg-blue-500', icon: BookOpen },
@@ -586,15 +586,15 @@ const DashboardOverview: React.FC = () => {
                 <div key={role.label} className="space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <role.icon className="w-4 h-4 text-gray-500" />
+                      <role.icon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       <span className="text-sm font-medium text-gray-700">{role.label}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-gray-900">{role.count.toLocaleString()}</span>
+                      <span className="text-sm font-bold text-gray-900 dark:text-white">{role.count.toLocaleString()}</span>
                       <span className="text-xs text-gray-500">({percentage}%)</span>
                     </div>
                   </div>
-                  <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                  <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${percentage}%` }}
@@ -613,10 +613,10 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.7 }}
-          className="bg-white rounded-xl border border-gray-100 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Top Colleges</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Top Colleges</h2>
             <button className="text-sm text-primary-600 hover:text-primary-700">View All</button>
           </div>
           <div className="space-y-4">
@@ -624,7 +624,7 @@ const DashboardOverview: React.FC = () => {
               <div key={college.name} className="flex items-center gap-4">
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold ${
                   index === 0 ? 'bg-yellow-100 text-yellow-700' :
-                  index === 1 ? 'bg-gray-100 text-gray-700' :
+                  index === 1 ? 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' :
                   index === 2 ? 'bg-orange-100 text-orange-700' :
                   'bg-blue-50 text-blue-600'
                 }`}>
@@ -632,7 +632,7 @@ const DashboardOverview: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-gray-900">{college.name}</span>
+                    <span className="font-medium text-gray-900 dark:text-white">{college.name}</span>
                     <div className="flex items-center gap-3 text-xs text-gray-500">
                       <span className="flex items-center gap-1">
                         <Eye className="w-3 h-3" /> {(college.views / 1000).toFixed(1)}K
@@ -656,25 +656,25 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.8 }}
-          className="bg-white rounded-xl border border-gray-100 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">Recent Activity</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h2>
             <button className="text-sm text-primary-600 hover:text-primary-700">View All</button>
           </div>
           <div className="space-y-4">
             {stats.recentActivity.slice(0, 5).map((activity) => (
               <div key={activity.id} className="flex items-start gap-4">
-                <div className="p-2 bg-gray-50 rounded-lg">
+                <div className="p-2 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   {getActivityIcon(activity.type)}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">{activity.message}</p>
+                  <p className="text-sm text-gray-900 dark:text-white">{activity.message}</p>
                   {activity.user && (
                     <p className="text-xs text-gray-500 mt-0.5">{activity.user}</p>
                   )}
                 </div>
-                <span className="text-xs text-gray-400 whitespace-nowrap">{activity.time}</span>
+                <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">{activity.time}</span>
               </div>
             ))}
           </div>
@@ -685,10 +685,10 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.9 }}
-          className="bg-white rounded-xl border border-gray-100 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-lg font-semibold text-gray-900">System Notifications</h2>
+            <h2 className="text-lg font-semibold text-gray-900 dark:text-white">System Notifications</h2>
             <span className="px-2 py-1 bg-red-100 text-red-600 text-xs font-medium rounded-full">
               {stats.notifications.length} new
             </span>
@@ -703,7 +703,7 @@ const DashboardOverview: React.FC = () => {
               }`}>
                 {getNotificationIcon(notification.type)}
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm text-gray-900">{notification.message}</p>
+                  <p className="text-sm text-gray-900 dark:text-white">{notification.message}</p>
                   <span className="text-xs text-gray-500">{notification.time}</span>
                 </div>
               </div>

@@ -88,7 +88,7 @@ const FinancialManagement: React.FC = () => {
       case 'pending': return 'bg-yellow-100 text-yellow-700';
       case 'failed': return 'bg-red-100 text-red-700';
       case 'refunded': return 'bg-purple-100 text-purple-700';
-      default: return 'bg-gray-100 text-gray-700';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
@@ -98,7 +98,7 @@ const FinancialManagement: React.FC = () => {
       case 'session_booking': return 'bg-green-100 text-green-700';
       case 'refund': return 'bg-red-100 text-red-700';
       case 'payout': return 'bg-purple-100 text-purple-700';
-      default: return 'bg-gray-100 text-gray-700';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
@@ -131,17 +131,17 @@ const FinancialManagement: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Financial Management</h1>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Financial Management</h1>
           <p className="text-gray-600">Monitor revenue, transactions, and payouts</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
             <Download className="w-4 h-4" />
             Export
           </button>
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 bg-white border border-gray-200 rounded-xl hover:bg-gray-50"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -173,7 +173,7 @@ const FinancialManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-xl border border-gray-200 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
@@ -181,14 +181,14 @@ const FinancialManagement: React.FC = () => {
             </div>
           </div>
           <p className="text-sm text-gray-500">Monthly Revenue</p>
-          <p className="text-2xl font-bold text-gray-900">{formatCurrency(stats.monthlyRevenue)}</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.monthlyRevenue)}</p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white rounded-xl border border-gray-200 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
@@ -196,14 +196,14 @@ const FinancialManagement: React.FC = () => {
             </div>
           </div>
           <p className="text-sm text-gray-500">Active Subscriptions</p>
-          <p className="text-2xl font-bold text-gray-900">{stats.activeSubscriptions}</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.activeSubscriptions}</p>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white rounded-xl border border-gray-200 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
             <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
@@ -211,13 +211,13 @@ const FinancialManagement: React.FC = () => {
             </div>
           </div>
           <p className="text-sm text-gray-500">Pending Payouts</p>
-          <p className="text-2xl font-bold text-gray-900">{formatCurrency(stats.pendingPayouts)}</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.pendingPayouts)}</p>
         </motion.div>
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <div className="border-b border-gray-200">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="border-b border-gray-200 dark:border-gray-700">
           <div className="flex overflow-x-auto">
             {tabs.map(tab => (
               <button
@@ -226,7 +226,7 @@ const FinancialManagement: React.FC = () => {
                 className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:bg-gray-50'
+                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50'
                 }`}
               >
                 {tab.label}
@@ -240,19 +240,19 @@ const FinancialManagement: React.FC = () => {
           <div className="p-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Revenue Chart Placeholder */}
-              <div className="border border-gray-200 rounded-xl p-5">
-                <h3 className="font-semibold text-gray-900 mb-4">Revenue Trend</h3>
-                <div className="h-64 flex items-center justify-center bg-gray-50 rounded-lg">
+              <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Revenue Trend</h3>
+                <div className="h-64 flex items-center justify-center bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <p className="text-gray-400">Revenue chart will be displayed here</p>
                 </div>
               </div>
 
               {/* Recent Transactions */}
-              <div className="border border-gray-200 rounded-xl p-5">
-                <h3 className="font-semibold text-gray-900 mb-4">Recent Transactions</h3>
+              <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+                <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Recent Transactions</h3>
                 <div className="space-y-3">
                   {transactions.slice(0, 5).map(t => (
-                    <div key={t.id} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+                    <div key={t.id} className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0">
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                           t.type === 'refund' || t.type === 'payout' ? 'bg-red-100' : 'bg-green-100'
@@ -264,7 +264,7 @@ const FinancialManagement: React.FC = () => {
                           )}
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-gray-900">{t.user.name}</p>
+                          <p className="text-sm font-medium text-gray-900 dark:text-white">{t.user.name}</p>
                           <p className="text-xs text-gray-500">{t.description}</p>
                         </div>
                       </div>
@@ -275,7 +275,7 @@ const FinancialManagement: React.FC = () => {
                           {t.type === 'refund' || t.type === 'payout' ? '-' : '+'}
                           {formatCurrency(t.amount)}
                         </p>
-                        <p className="text-xs text-gray-400">{t.createdAt}</p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500">{t.createdAt}</p>
                       </div>
                     </div>
                   ))}
@@ -291,19 +291,19 @@ const FinancialManagement: React.FC = () => {
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
                 <input
                   type="text"
                   placeholder="Search by ID, name, or description..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 />
               </div>
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 rounded-lg text-sm"
+                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                 title="Filter by type"
                 aria-label="Filter by type"
               >
@@ -316,7 +316,7 @@ const FinancialManagement: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 rounded-lg text-sm"
+                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                 title="Filter by status"
                 aria-label="Filter by status"
               >
@@ -331,28 +331,28 @@ const FinancialManagement: React.FC = () => {
             {/* Transactions Table */}
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-gray-50">
+                <thead className="bg-gray-50 dark:bg-gray-900">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Transaction</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">User</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Type</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Amount</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Status</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 uppercase">Action</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Transaction</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">User</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Type</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Amount</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Status</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Date</th>
+                    <th className="px-4 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {filteredTransactions.map(t => (
                     <tr key={t.id} className="hover:bg-gray-50">
                       <td className="px-4 py-4">
                         <div>
-                          <p className="font-medium text-gray-900">{t.transactionId}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">{t.transactionId}</p>
                           <p className="text-xs text-gray-500">{t.paymentMethod}</p>
                         </div>
                       </td>
                       <td className="px-4 py-4">
-                        <p className="text-gray-900">{t.user.name}</p>
+                        <p className="text-gray-900 dark:text-white">{t.user.name}</p>
                         <p className="text-xs text-gray-500">{t.user.email}</p>
                       </td>
                       <td className="px-4 py-4">
@@ -373,7 +373,7 @@ const FinancialManagement: React.FC = () => {
                           {t.status}
                         </span>
                       </td>
-                      <td className="px-4 py-4 text-sm text-gray-600">{t.createdAt}</td>
+                      <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{t.createdAt}</td>
                       <td className="px-4 py-4">
                         <button className="p-2 text-gray-400 hover:text-primary-600 rounded-lg" title="View Details">
                           <Eye className="w-4 h-4" />
@@ -392,25 +392,25 @@ const FinancialManagement: React.FC = () => {
           <div className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {subscriptions.map(plan => (
-                <div key={plan.id} className="border border-gray-200 rounded-xl p-5 hover:border-primary-300 transition-colors">
+                <div key={plan.id} className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 hover:border-primary-300 transition-colors">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="font-semibold text-gray-900">{plan.name}</h3>
+                      <h3 className="font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
                       <p className="text-sm text-gray-500">{plan.duration}</p>
                     </div>
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                      plan.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+                      plan.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
                     }`}>
                       {plan.status}
                     </span>
                   </div>
                   <div className="flex items-end justify-between">
                     <div>
-                      <p className="text-2xl font-bold text-gray-900">{formatCurrency(plan.price)}</p>
+                      <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(plan.price)}</p>
                       <p className="text-sm text-gray-500">{plan.activeSubscribers} subscribers</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-sm text-gray-500">Revenue</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Revenue</p>
                       <p className="font-semibold text-green-600">{formatCurrency(plan.revenue)}</p>
                     </div>
                   </div>
@@ -440,18 +440,18 @@ const FinancialManagement: React.FC = () => {
 
             <div className="space-y-4">
               {transactions.filter(t => t.type === 'payout').map(payout => (
-                <div key={payout.id} className="flex items-center justify-between p-4 border border-gray-200 rounded-xl">
+                <div key={payout.id} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-xl">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
                       <DollarSign className="w-5 h-5 text-purple-600" />
                     </div>
                     <div>
-                      <p className="font-medium text-gray-900">{payout.user.name}</p>
+                      <p className="font-medium text-gray-900 dark:text-white">{payout.user.name}</p>
                       <p className="text-sm text-gray-500">{payout.description}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">
-                    <span className="font-semibold text-gray-900">{formatCurrency(payout.amount)}</span>
+                    <span className="font-semibold text-gray-900 dark:text-white">{formatCurrency(payout.amount)}</span>
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(payout.status)}`}>
                       {payout.status}
                     </span>

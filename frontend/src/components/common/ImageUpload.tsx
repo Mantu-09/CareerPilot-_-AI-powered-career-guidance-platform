@@ -161,7 +161,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             relative w-32 h-32 rounded-full overflow-hidden cursor-pointer
             border-4 transition-all duration-300
             ${isDragging 
-              ? 'border-blue-500 shadow-lg shadow-blue-500/30' 
+              ? 'border-blue-500 shadow-lg dark:shadow-gray-900/30 shadow-blue-500/30' 
               : 'border-gray-200 dark:border-gray-700 hover:border-blue-400'
             }
             ${error ? 'border-red-500' : ''}
@@ -175,7 +175,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             />
           ) : (
             <div className="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-              <ImageIcon className="w-10 h-10 text-gray-400" />
+              <ImageIcon className="w-10 h-10 text-gray-400 dark:text-gray-500" />
             </div>
           )}
 
@@ -238,7 +238,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           className={`
             relative w-16 h-16 rounded-lg overflow-hidden cursor-pointer
             border-2 border-dashed transition-all duration-300
-            ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 hover:border-blue-400'}
+            ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'}
           `}
         >
           {previewUrl ? (
@@ -248,7 +248,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
               {isUploading ? (
                 <Loader2 className="w-5 h-5 text-blue-500 animate-spin" />
               ) : (
-                <Upload className="w-5 h-5 text-gray-400" />
+                <Upload className="w-5 h-5 text-gray-400 dark:text-gray-500" />
               )}
             </div>
           )}
@@ -275,7 +275,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
               <span className="truncate">{error}</span>
             </div>
           ) : (
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               {isUploading ? 'Uploading...' : 'Click to upload'}
             </p>
           )}
@@ -359,7 +359,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                 className="h-full bg-blue-500 rounded-full"
               />
             </div>
-            <p className="text-xs text-gray-500 mt-1">{uploadProgress}%</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{uploadProgress}%</p>
           </div>
         )}
       </div>

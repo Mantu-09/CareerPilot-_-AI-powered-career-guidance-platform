@@ -49,7 +49,7 @@ const TeacherEarnings: React.FC = () => {
       case 'credit': return <ArrowUpRight className="w-5 h-5 text-green-600" />;
       case 'debit': return <ArrowDownRight className="w-5 h-5 text-red-600" />;
       case 'payout': return <Wallet className="w-5 h-5 text-indigo-600" />;
-      default: return <DollarSign className="w-5 h-5 text-gray-600" />;
+      default: return <DollarSign className="w-5 h-5 text-gray-600 dark:text-gray-300" />;
     }
   };
 
@@ -58,7 +58,7 @@ const TeacherEarnings: React.FC = () => {
       case 'credit': return 'text-green-600';
       case 'debit': return 'text-red-600';
       case 'payout': return 'text-indigo-600';
-      default: return 'text-gray-600';
+      default: return 'text-gray-600 dark:text-gray-300';
     }
   };
 
@@ -69,11 +69,11 @@ const TeacherEarnings: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Earnings</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Earnings</h1>
           <p className="text-gray-500">Track your income and manage payouts</p>
         </div>
         <div className="flex gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
             <Download size={18} />
             Export
           </button>
@@ -100,39 +100,39 @@ const TeacherEarnings: React.FC = () => {
           <p className="text-indigo-100 text-sm mt-2">All time earnings</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-gray-500">This Month</p>
+            <p className="text-gray-500 dark:text-gray-400">This Month</p>
             <div className="p-2 bg-green-100 rounded-lg">
               <TrendingUp className="w-5 h-5 text-green-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{earningsData.monthlyEarnings.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">₹{earningsData.monthlyEarnings.toLocaleString()}</p>
           <div className="flex items-center gap-1 text-sm mt-2">
             <span className="text-green-600">+{earningsData.growth}%</span>
-            <span className="text-gray-500">vs last month</span>
+            <span className="text-gray-500 dark:text-gray-400">vs last month</span>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-gray-500">Pending Payout</p>
+            <p className="text-gray-500 dark:text-gray-400">Pending Payout</p>
             <div className="p-2 bg-yellow-100 rounded-lg">
               <Clock className="w-5 h-5 text-yellow-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{earningsData.pendingPayouts.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">₹{earningsData.pendingPayouts.toLocaleString()}</p>
           <p className="text-gray-500 text-sm mt-2">Available for withdrawal</p>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <p className="text-gray-500">Last Payout</p>
+            <p className="text-gray-500 dark:text-gray-400">Last Payout</p>
             <div className="p-2 bg-indigo-100 rounded-lg">
               <CreditCard className="w-5 h-5 text-indigo-600" />
             </div>
           </div>
-          <p className="text-3xl font-bold text-gray-800">₹{earningsData.lastPayout.toLocaleString()}</p>
+          <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">₹{earningsData.lastPayout.toLocaleString()}</p>
           <p className="text-gray-500 text-sm mt-2">
             {new Date(earningsData.lastPayoutDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
           </p>
@@ -141,16 +141,16 @@ const TeacherEarnings: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Earnings Chart */}
-        <div className="lg:col-span-2 bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <div className="flex items-center justify-between mb-6">
-            <h3 className="text-lg font-semibold text-gray-800">Earnings Overview</h3>
-            <div className="flex items-center gap-2 bg-gray-100 rounded-lg p-1">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Earnings Overview</h3>
+            <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
               {['week', 'month', 'year'].map((period) => (
                 <button 
                   key={period}
                   onClick={() => setSelectedPeriod(period)}
                   className={`px-3 py-1.5 text-sm rounded-md transition-colors capitalize ${
-                    selectedPeriod === period ? 'bg-white text-gray-800 shadow-sm' : 'text-gray-600'
+                    selectedPeriod === period ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600'
                   }`}
                 >
                   {period}
@@ -170,16 +170,16 @@ const TeacherEarnings: React.FC = () => {
                     minHeight: '20px'
                   }}
                 ></div>
-                <span className="text-xs text-gray-500">{data.month}</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">{data.month}</span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Payment Methods */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-gray-800">Payment Methods</h3>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Payment Methods</h3>
             <button 
               onClick={() => setShowAddPaymentModal(true)}
               className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg"
@@ -193,7 +193,7 @@ const TeacherEarnings: React.FC = () => {
               <div 
                 key={method.id} 
                 className={`p-4 rounded-xl border-2 ${
-                  method.primary ? 'border-indigo-200 bg-indigo-50' : 'border-gray-100 bg-gray-50'
+                  method.primary ? 'border-indigo-200 bg-indigo-50' : 'border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -208,11 +208,11 @@ const TeacherEarnings: React.FC = () => {
                       )}
                     </div>
                     <div>
-                      <p className="font-medium text-gray-800">{method.name}</p>
+                      <p className="font-medium text-gray-800 dark:text-gray-100">{method.name}</p>
                       <p className="text-sm text-gray-500">{method.details}</p>
                     </div>
                   </div>
-                  <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg">
+                  <button className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <Edit2 size={16} />
                   </button>
                 </div>
@@ -228,14 +228,14 @@ const TeacherEarnings: React.FC = () => {
       </div>
 
       {/* Transactions */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-sm">
-        <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-gray-800">Recent Transactions</h3>
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+          <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Recent Transactions</h3>
           <button className="flex items-center gap-2 text-indigo-600 hover:text-indigo-800 text-sm">
             View All <ChevronRight size={16} />
           </button>
         </div>
-        <div className="divide-y divide-gray-100">
+        <div className="divide-y divide-gray-100 dark:divide-gray-700">
           {transactions.map((transaction) => (
             <div key={transaction.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
               <div className="flex items-center gap-4">
@@ -246,7 +246,7 @@ const TeacherEarnings: React.FC = () => {
                   {getTransactionIcon(transaction.type)}
                 </div>
                 <div>
-                  <p className="font-medium text-gray-800">{transaction.description}</p>
+                  <p className="font-medium text-gray-800 dark:text-gray-100">{transaction.description}</p>
                   <p className="text-sm text-gray-500">
                     {new Date(transaction.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </p>
@@ -279,22 +279,22 @@ const TeacherEarnings: React.FC = () => {
       {/* Payout Modal */}
       {showPayoutModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md">
-            <div className="p-6 border-b border-gray-100">
-              <h2 className="text-xl font-semibold text-gray-800">Request Payout</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
+            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Request Payout</h2>
               <p className="text-gray-500 text-sm mt-1">
                 Available balance: ₹{earningsData.pendingPayouts.toLocaleString()}
               </p>
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount</label>
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
                   <input
                     type="number"
                     placeholder="0"
-                    className="w-full pl-8 pr-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg font-semibold"
+                    className="w-full pl-8 pr-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-lg font-semibold"
                   />
                 </div>
                 <button className="mt-2 text-sm text-indigo-600 hover:text-indigo-800">
@@ -303,10 +303,10 @@ const TeacherEarnings: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method</label>
                 <div className="space-y-2">
                   {paymentMethods.map((method) => (
-                    <label key={method.id} className="flex items-center gap-3 p-3 border border-gray-200 rounded-xl cursor-pointer hover:bg-gray-50">
+                    <label key={method.id} className="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray- dark:hover:bg-gray-700700 rounded-xl cursor-pointer hover:bg-gray-50">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -314,7 +314,7 @@ const TeacherEarnings: React.FC = () => {
                         className="text-indigo-600 focus:ring-indigo-500"
                       />
                       <div className="flex-1">
-                        <p className="font-medium text-gray-800">{method.name}</p>
+                        <p className="font-medium text-gray-800 dark:text-gray-100">{method.name}</p>
                         <p className="text-sm text-gray-500">{method.details}</p>
                       </div>
                     </label>
@@ -322,15 +322,15 @@ const TeacherEarnings: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-4 bg-gray-50 rounded-xl text-sm text-gray-600">
-                <p className="font-medium text-gray-800 mb-1">Note:</p>
+              <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-600">
+                <p className="font-medium text-gray-800 dark:text-gray-100 mb-1">Note:</p>
                 <p>Payouts typically take 2-3 business days to process. Platform fee (10%) will be deducted.</p>
               </div>
             </div>
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowPayoutModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
               >
                 Cancel
               </button>
@@ -348,9 +348,9 @@ const TeacherEarnings: React.FC = () => {
       {/* Add Payment Method Modal */}
       {showAddPaymentModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md">
-            <div className="p-6 border-b border-gray-100">
-              <h2 className="text-xl font-semibold text-gray-800">Add Payment Method</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
+            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+              <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Add Payment Method</h2>
             </div>
             <div className="p-6 space-y-4">
               <div>
@@ -358,11 +358,11 @@ const TeacherEarnings: React.FC = () => {
                 <div className="grid grid-cols-2 gap-3">
                   <button className="p-4 border-2 border-indigo-200 bg-indigo-50 rounded-xl flex flex-col items-center gap-2">
                     <Bank className="w-6 h-6 text-indigo-600" />
-                    <span className="font-medium text-gray-800">Bank Account</span>
+                    <span className="font-medium text-gray-800 dark:text-gray-100">Bank Account</span>
                   </button>
-                  <button className="p-4 border-2 border-gray-200 rounded-xl flex flex-col items-center gap-2 hover:bg-gray-50">
+                  <button className="p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl flex flex-col items-center gap-2 hover:bg-gray-50">
                     <CreditCard className="w-6 h-6 text-gray-600" />
-                    <span className="font-medium text-gray-800">UPI</span>
+                    <span className="font-medium text-gray-800 dark:text-gray-100">UPI</span>
                   </button>
                 </div>
               </div>
@@ -372,37 +372,37 @@ const TeacherEarnings: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Enter name as per bank records"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Account Number</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Account Number</label>
                 <input
                   type="text"
                   placeholder="Enter account number"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">IFSC Code</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">IFSC Code</label>
                 <input
                   type="text"
                   placeholder="Enter IFSC code"
-                  className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
                 />
               </div>
 
               <label className="flex items-center gap-2">
                 <input type="checkbox" className="rounded text-indigo-600 focus:ring-indigo-500" />
-                <span className="text-sm text-gray-600">Set as primary payment method</span>
+                <span className="text-sm text-gray-600 dark:text-gray-300">Set as primary payment method</span>
               </label>
             </div>
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowAddPaymentModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 rounded-lg text-gray-600 hover:bg-gray-50"
+                className="flex-1 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
               >
                 Cancel
               </button>

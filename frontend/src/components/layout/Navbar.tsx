@@ -180,7 +180,7 @@ const Navbar: React.FC = () => {
               <Link to="/accommodation" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-1">
                 Find PG <ArrowRight className="w-3 h-3" />
               </Link>
-              <span className="text-slate-600">|</span>
+              <span className="text-slate-600 dark:text-gray-300">|</span>
               <div className="flex items-center gap-2 text-cyan-400">
                 <Users2 className="w-3.5 h-3.5 animate-pulse" />
               </div>
@@ -202,7 +202,7 @@ const Navbar: React.FC = () => {
                 <div className="flex items-center min-w-0 flex-1">
                   {/* Logo */}
                   <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0 mr-6 xl:mr-10">
-                    <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center shadow-lg shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300">
+                    <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300">
                       <Rocket className="w-5 h-5 text-white" />
                     </div>
                     <span className="text-xl font-bold tracking-tight">
@@ -258,7 +258,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsSearchOpen(true)}
                 className="hidden lg:flex items-center gap-2.5 px-4 py-2 bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/70 rounded-xl text-slate-400 dark:text-slate-500 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-300 group cursor-pointer flex-shrink-0 shadow-sm hover:shadow-md hover:shadow-indigo-500/10"
               >
-                <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0 group-hover:shadow-lg group-hover:shadow-indigo-500/30 transition-all duration-300">
+                <div className="w-5 h-5 rounded-md bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center flex-shrink-0 group-hover:shadow-lg dark:shadow-gray-900/30 group-hover:shadow-indigo-500/30 transition-all duration-300">
                   <Search className="w-3 h-3 text-white" />
                 </div>
                 <span className="text-sm text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors">AI Search</span>
@@ -277,7 +277,7 @@ const Navbar: React.FC = () => {
                   {isDark ? (
                     <Sun className="w-5 h-5 text-yellow-500" />
                   ) : (
-                    <Moon className="w-5 h-5 text-slate-600" />
+                    <Moon className="w-5 h-5 text-slate-600 dark:text-gray-300" />
                   )}
                 </button>
 
@@ -313,7 +313,7 @@ const Navbar: React.FC = () => {
                     
                     <AnimatePresence>
                       {showUserMenu && (
-                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }} className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-slate-100 dark:border-gray-700 overflow-hidden">
+                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }} className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-slate-100 dark:border-gray-700 overflow-hidden">
                           <div className="px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600">
                             <p className="font-semibold text-white">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
                             <p className="text-sm text-white/70 truncate">{user.email}</p>
@@ -384,10 +384,10 @@ const Navbar: React.FC = () => {
                   {isDark ? (
                     <Sun className="w-5 h-5 text-yellow-500" />
                   ) : (
-                    <Moon className="w-5 h-5 text-slate-600" />
+                    <Moon className="w-5 h-5 text-slate-600 dark:text-gray-300" />
                   )}
                 </button>
-                <Link to="/ai-chat" className="p-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg shadow-lg">
+                <Link to="/ai-chat" className="p-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg shadow-lg dark:shadow-gray-900/30">
                   <Bot className="w-5 h-5" />
                 </Link>
                 <button onClick={() => setIsOpen(!isOpen)} className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors" aria-label={isOpen ? 'Close menu' : 'Open menu'}>
@@ -447,7 +447,7 @@ const Navbar: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-4">
                         <span className="text-sm text-slate-500 dark:text-slate-400">Need personalized help?</span>
-                        <Link to="/ai-chat" className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg text-sm font-medium hover:shadow-lg transition-all">
+                        <Link to="/ai-chat" className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg text-sm font-medium hover:shadow-lg dark:shadow-gray-900/30 transition-all">
                           <Bot className="w-4 h-4" />Chat with AI Guide
                         </Link>
                       </div>
@@ -552,7 +552,7 @@ const Navbar: React.FC = () => {
                         <Link 
                           to="/accommodation" 
                           onClick={closeMobileMenu} 
-                          className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-medium text-sm shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all"
+                          className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-xl font-medium text-sm shadow-lg dark:shadow-gray-900/30 shadow-orange-500/25 hover:shadow-orange-500/40 transition-all"
                         >
                           <Home className="w-5 h-5" />
                           <span>Find PG</span>
@@ -561,7 +561,7 @@ const Navbar: React.FC = () => {
                         <Link 
                           to="/roommate/search" 
                           onClick={closeMobileMenu} 
-                          className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium text-sm shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all"
+                          className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium text-sm shadow-lg dark:shadow-gray-900/30 shadow-blue-500/25 hover:shadow-blue-500/40 transition-all"
                         >
                           <Users2 className="w-5 h-5" />
                           <span>Roommate</span>

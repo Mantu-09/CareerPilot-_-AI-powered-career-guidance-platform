@@ -95,7 +95,7 @@ const CounselorDashboard: React.FC = () => {
       case 'in_progress':
         return 'bg-yellow-100 text-yellow-700';
       default:
-        return 'bg-gray-100 text-gray-700';
+        return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
@@ -112,7 +112,7 @@ const CounselorDashboard: React.FC = () => {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Dashboard</h1>
           <p className="text-gray-500 mt-1">Welcome back! Here's your practice overview.</p>
         </div>
         <div className="mt-4 sm:mt-0 flex items-center space-x-2">
@@ -125,7 +125,7 @@ const CounselorDashboard: React.FC = () => {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-teal-100 rounded-lg flex items-center justify-center">
               <Users className="w-6 h-6 text-teal-600" />
@@ -136,12 +136,12 @@ const CounselorDashboard: React.FC = () => {
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.activeClients}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.activeClients}</p>
             <p className="text-gray-500 text-sm">Active Clients</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
               <Calendar className="w-6 h-6 text-cyan-600" />
@@ -149,12 +149,12 @@ const CounselorDashboard: React.FC = () => {
             <span className="text-blue-500 text-sm font-medium">This week</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.weekAppointments}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.weekAppointments}</p>
             <p className="text-gray-500 text-sm">Appointments</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
               <DollarSign className="w-6 h-6 text-emerald-600" />
@@ -165,12 +165,12 @@ const CounselorDashboard: React.FC = () => {
             </span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">₹{stats.totalEarnings.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.totalEarnings.toLocaleString()}</p>
             <p className="text-gray-500 text-sm">Total Earnings</p>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-100">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between">
             <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
               <Star className="w-6 h-6 text-amber-600" />
@@ -178,7 +178,7 @@ const CounselorDashboard: React.FC = () => {
             <span className="text-amber-500 text-sm font-medium">{stats.totalReviews} reviews</span>
           </div>
           <div className="mt-4">
-            <p className="text-2xl font-bold text-gray-800">{stats.rating}</p>
+            <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.rating}</p>
             <p className="text-gray-500 text-sm">Average Rating</p>
           </div>
         </div>
@@ -186,19 +186,19 @@ const CounselorDashboard: React.FC = () => {
 
       {/* Quick Actions */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <button className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-xl p-4 flex items-center space-x-3 hover:shadow-lg transition-shadow">
+        <button className="bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-xl p-4 flex items-center space-x-3 hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
           <Video className="w-6 h-6" />
           <span className="font-medium">Start Session</span>
         </button>
-        <button className="bg-white border border-gray-200 text-gray-700 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
           <Users className="w-6 h-6 text-teal-600" />
           <span className="font-medium">Add Client</span>
         </button>
-        <button className="bg-white border border-gray-200 text-gray-700 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
           <Clock className="w-6 h-6 text-cyan-600" />
           <span className="font-medium">Set Availability</span>
         </button>
-        <button className="bg-white border border-gray-200 text-gray-700 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p- dark:hover:bg-gray-7004 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
           <MessageSquare className="w-6 h-6 text-emerald-600" />
           <span className="font-medium">Messages ({stats.unreadMessages})</span>
         </button>
@@ -206,22 +206,22 @@ const CounselorDashboard: React.FC = () => {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Today's Schedule */}
-        <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-100">
-          <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-            <h2 className="font-semibold text-gray-800">Today's Schedule</h2>
+        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+          <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+            <h2 className="font-semibold text-gray-800 dark:text-gray-100">Today's Schedule</h2>
             <span className="text-sm text-gray-500">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
           </div>
           <div className="p-5 space-y-4">
             {todayAppointments.length === 0 ? (
               <div className="text-center py-8">
                 <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-                <p className="text-gray-500">No appointments scheduled for today</p>
+                <p className="text-gray-500 dark:text-gray-400">No appointments scheduled for today</p>
               </div>
             ) : (
               todayAppointments.map((appointment) => (
                 <div
                   key={appointment.id}
-                  className="flex items-center space-x-4 p-4 rounded-lg border border-gray-100 hover:border-teal-200 hover:bg-teal-50/50 transition-all cursor-pointer"
+                  className="flex items-center space-x-4 p-4 rounded-lg border border-gray-100 dark:border-gray-700 hover:border-teal-200 hover:bg-teal-50/50 transition-all cursor-pointer"
                 >
                   <div className="flex-shrink-0">
                     <div className="w-14 h-14 bg-gradient-to-br from-teal-100 to-cyan-100 rounded-lg flex flex-col items-center justify-center">
@@ -231,12 +231,12 @@ const CounselorDashboard: React.FC = () => {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-2">
-                      <h3 className="font-medium text-gray-800 truncate">{appointment.title}</h3>
+                      <h3 className="font-medium text-gray-800 dark:text-gray-100 truncate">{appointment.title}</h3>
                       <span className={`px-2 py-0.5 text-xs rounded-full ${getStatusColor(appointment.status)}`}>
                         {appointment.status}
                       </span>
                     </div>
-                    <p className="text-sm text-gray-500">{appointment.clientName}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{appointment.clientName}</p>
                     <div className="flex items-center space-x-3 mt-1 text-xs text-gray-400">
                       <span className="flex items-center">
                         <Clock className="w-3 h-3 mr-1" />
@@ -255,7 +255,7 @@ const CounselorDashboard: React.FC = () => {
               ))
             )}
           </div>
-          <div className="p-4 border-t border-gray-100">
+          <div className="p-4 border-t border-gray-100 dark:border-gray-700">
             <button className="w-full text-center text-teal-600 hover:text-teal-700 font-medium text-sm flex items-center justify-center">
               View Full Schedule
               <ArrowRight className="w-4 h-4 ml-1" />
@@ -266,8 +266,8 @@ const CounselorDashboard: React.FC = () => {
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Practice Overview */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-            <h3 className="font-semibold text-gray-800 mb-4">Practice Overview</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Practice Overview</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
@@ -275,13 +275,13 @@ const CounselorDashboard: React.FC = () => {
                     <Target className="w-5 h-5 text-teal-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-800">Session Completion</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Session Completion</p>
                     <p className="text-xs text-gray-500">This month</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-teal-600">94%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-gradient-to-r from-teal-500 to-cyan-500 h-2 rounded-full" style={{ width: '94%' }}></div>
               </div>
 
@@ -291,13 +291,13 @@ const CounselorDashboard: React.FC = () => {
                     <Activity className="w-5 h-5 text-cyan-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-800">Client Retention</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Client Retention</p>
                     <p className="text-xs text-gray-500">Last 6 months</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-cyan-600">87%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-2 rounded-full" style={{ width: '87%' }}></div>
               </div>
 
@@ -307,40 +307,40 @@ const CounselorDashboard: React.FC = () => {
                     <Heart className="w-5 h-5 text-emerald-600" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-gray-800">Client Satisfaction</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Client Satisfaction</p>
                     <p className="text-xs text-gray-500">Based on reviews</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-emerald-600">96%</span>
               </div>
-              <div className="w-full bg-gray-100 rounded-full h-2">
+              <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-2">
                 <div className="bg-gradient-to-r from-emerald-500 to-green-500 h-2 rounded-full" style={{ width: '96%' }}></div>
               </div>
             </div>
           </div>
 
           {/* Pending Actions */}
-          <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
-            <h3 className="font-semibold text-gray-800 mb-4">Pending Actions</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Pending Actions</h3>
             <div className="space-y-3">
               <div className="flex items-center space-x-3 p-3 bg-amber-50 rounded-lg">
                 <AlertCircle className="w-5 h-5 text-amber-500" />
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-800">{stats.pendingAppointments} pending confirmations</p>
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{stats.pendingAppointments} pending confirmations</p>
                   <p className="text-xs text-gray-500">Appointment requests</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
                 <MessageSquare className="w-5 h-5 text-blue-500" />
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-800">{stats.unreadMessages} unread messages</p>
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{stats.unreadMessages} unread messages</p>
                   <p className="text-xs text-gray-500">From clients</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
                 <CheckCircle className="w-5 h-5 text-green-500" />
                 <div className="flex-1">
-                  <p className="text-sm font-medium text-gray-800">3 session notes pending</p>
+                  <p className="text-sm font-medium text-gray-800 dark:text-gray-100">3 session notes pending</p>
                   <p className="text-xs text-gray-500">Complete documentation</p>
                 </div>
               </div>

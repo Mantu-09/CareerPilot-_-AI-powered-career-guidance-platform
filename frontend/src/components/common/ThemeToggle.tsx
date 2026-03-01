@@ -42,7 +42,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({
         <motion.span
           layout
           transition={{ type: 'spring', stiffness: 500, damping: 30 }}
-          className={`inline-flex items-center justify-center w-6 h-6 rounded-full bg-white shadow-md transform transition-transform ${
+          className={`inline-flex items-center justify-center w-6 h-6 rounded-full bg-white dark:bg-gray-800 shadow-md transform transition-transform ${
             isDark ? 'translate-x-9' : 'translate-x-1'
           }`}
         >

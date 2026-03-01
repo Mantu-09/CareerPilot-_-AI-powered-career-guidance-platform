@@ -137,7 +137,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleCompleteProfile}
-                  className="inline-flex items-center gap-1 px-4 py-1.5 bg-white text-blue-600 rounded-full text-sm font-medium hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center gap-1 px-4 py-1.5 bg-white dark:bg-gray-800 text-blue-600 rounded-full text-sm font-medium hover:bg-blue-50 transition-colors"
                 >
                   {status.hasProfile ? 'Complete Profile' : 'Get Started'}
                   <ChevronRight size={16} />
@@ -161,7 +161,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
                 initial={{ width: 0 }}
                 animate={{ width: `${status.completionPercentage}%` }}
                 transition={{ duration: 1, delay: 0.3 }}
-                className="h-full bg-white rounded-full"
+                className="h-full bg-white dark:bg-gray-800 rounded-full"
               />
             </div>
           </div>
@@ -186,7 +186,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.9, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl max-w-md w-full overflow-hidden"
+            className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full overflow-hidden"
           >
             {/* Header */}
             <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white">
@@ -290,7 +290,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden"
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 overflow-hidden"
       >
         <div className="p-5">
           <div className="flex items-start gap-4">

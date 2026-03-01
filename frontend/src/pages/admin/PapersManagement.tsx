@@ -268,16 +268,16 @@ const PapersManagement: React.FC = () => {
       case 'school': return 'bg-blue-100 text-blue-800';
       case 'college': return 'bg-purple-100 text-purple-800';
       case 'competitive': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active': return 'bg-green-100 text-green-800';
-      case 'inactive': return 'bg-gray-100 text-gray-800';
+      case 'inactive': return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
       case 'pending': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
@@ -287,7 +287,7 @@ const PapersManagement: React.FC = () => {
       case 'medium': return 'bg-yellow-100 text-yellow-800';
       case 'hard': return 'bg-orange-100 text-orange-800';
       case 'expert': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
+      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
@@ -304,13 +304,13 @@ const PapersManagement: React.FC = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">📚 Papers Management</h1>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">📚 Papers Management</h1>
           <p className="text-gray-600">Manage previous year question papers across all categories</p>
         </div>
         <div className="flex gap-3">
           <button
             onClick={() => fetchPapers()}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200"
+            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -390,7 +390,7 @@ const PapersManagement: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-gray-200">
+      <div className="border-b border-gray-200 dark:border-gray-700">
         <div className="flex gap-4">
           {[
             { id: 'papers', label: 'All Papers', icon: FileText },
@@ -403,7 +403,7 @@ const PapersManagement: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -420,20 +420,20 @@ const PapersManagement: React.FC = () => {
           <div className="flex flex-wrap gap-4 items-center">
             <div className="flex-1 min-w-[300px]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search papers by title, subject, or board..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
                 />
               </div>
             </div>
             <select
               value={filterCategory}
               onChange={(e) => setFilterCategory(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500"
             >
               <option value="">All Categories</option>
               <option value="school">School</option>
@@ -443,7 +443,7 @@ const PapersManagement: React.FC = () => {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500"
+              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500"
             >
               <option value="">All Status</option>
               <option value="active">Active</option>
@@ -453,30 +453,30 @@ const PapersManagement: React.FC = () => {
           </div>
 
           {/* Papers Table */}
-          <div className="bg-white rounded-xl shadow-sm overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
             <table className="w-full">
               <thead className="bg-gray-50">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Paper</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Category</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Board</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Year</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Downloads</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Rating</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase">Status</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 uppercase">Actions</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Paper</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Category</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Board</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Year</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Downloads</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Rating</th>
+                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Status</th>
+                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredPapers.map((paper) => (
-                  <tr key={paper.id} className="hover:bg-gray-50">
+                  <tr key={paper.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
                           <FileText className="w-5 h-5 text-primary-600" />
                         </div>
                         <div>
-                          <p className="font-medium text-gray-800">{paper.title}</p>
+                          <p className="font-medium text-gray-800 dark:text-gray-100">{paper.title}</p>
                           <p className="text-sm text-gray-500">{paper.subject}</p>
                         </div>
                         {paper.isFeatured && (
@@ -489,13 +489,13 @@ const PapersManagement: React.FC = () => {
                         {paper.category}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-gray-600">{paper.board}</td>
-                    <td className="px-4 py-4 text-gray-600">{paper.year}</td>
-                    <td className="px-4 py-4 text-gray-600">{paper.downloadCount.toLocaleString()}</td>
+                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.board}</td>
+                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.year}</td>
+                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.downloadCount.toLocaleString()}</td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-1">
                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        <span className="text-gray-600">{paper.rating}</span>
+                        <span className="text-gray-600 dark:text-gray-300">{paper.rating}</span>
                       </div>
                     </td>
                     <td className="px-4 py-4">
@@ -507,28 +507,28 @@ const PapersManagement: React.FC = () => {
                       <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => handleView(paper)}
-                          className="p-1 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"
                           title="View"
                         >
                           <Eye className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleEdit(paper)}
-                          className="p-1 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded"
                           title="Edit"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleToggleFeatured(paper)}
-                          className={`p-1 rounded ${paper.isFeatured ? 'text-yellow-600 bg-yellow-50' : 'text-gray-500 hover:text-yellow-600 hover:bg-yellow-50'}`}
+                          className={`p-1 rounded ${paper.isFeatured ? 'text-yellow-600 bg-yellow-50' : 'text-gray-500 dark:text-gray-400 hover:text-yellow-600 hover:bg-yellow-50'}`}
                           title="Toggle Featured"
                         >
                           <Star className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(paper.id)}
-                          className="p-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
                           title="Delete"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -547,13 +547,13 @@ const PapersManagement: React.FC = () => {
       {activeTab === 'analytics' && stats && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Category Breakdown */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Category Breakdown</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Category Breakdown</h3>
             <div className="space-y-4">
               {stats.categoryBreakdown.map((item, index) => (
                 <div key={index}>
                   <div className="flex justify-between text-sm mb-1">
-                    <span className="text-gray-600">{item.category}</span>
+                    <span className="text-gray-600 dark:text-gray-300">{item.category}</span>
                     <span className="font-medium">{item.count} papers</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
@@ -568,16 +568,16 @@ const PapersManagement: React.FC = () => {
           </div>
 
           {/* Top Downloaded */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Top Downloaded Papers</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Top Downloaded Papers</h3>
             <div className="space-y-3">
               {stats.topDownloaded.map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <div className="flex items-center gap-3">
                     <span className="w-6 h-6 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-sm font-medium">
                       {index + 1}
                     </span>
-                    <span className="text-gray-700">{item.title}</span>
+                    <span className="text-gray-700 dark:text-gray-300">{item.title}</span>
                   </div>
                   <span className="text-gray-500">{item.downloads.toLocaleString()} downloads</span>
                 </div>
@@ -589,17 +589,17 @@ const PapersManagement: React.FC = () => {
 
       {/* Bulk Upload Tab */}
       {activeTab === 'bulk' && (
-        <div className="bg-white rounded-xl shadow-sm p-8">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
           <div className="text-center">
             <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Upload className="w-8 h-8 text-primary-600" />
             </div>
-            <h3 className="text-lg font-semibold text-gray-800 mb-2">Bulk Upload Papers</h3>
+            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Bulk Upload Papers</h3>
             <p className="text-gray-600 mb-6">Upload multiple papers at once using CSV or Excel file</p>
-            <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-primary-500 transition-colors">
+            <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 hover:border-primary-500 transition-colors">
               <input type="file" accept=".csv,.xlsx" className="hidden" id="bulk-upload" />
               <label htmlFor="bulk-upload" className="cursor-pointer">
-                <p className="text-gray-500 mb-2">Drag and drop your file here, or click to browse</p>
+                <p className="text-gray-500 dark:text-gray-400 mb-2">Drag and drop your file here, or click to browse</p>
                 <p className="text-sm text-gray-400">Supported formats: CSV, XLSX</p>
               </label>
             </div>
@@ -624,15 +624,15 @@ const PapersManagement: React.FC = () => {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+              className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-bold text-gray-800">
+                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                   {modalMode === 'create' ? 'Add New Paper' : modalMode === 'edit' ? 'Edit Paper' : 'Paper Details'}
                 </h2>
-                <button onClick={() => setShowModal(false)} className="p-1 hover:bg-gray-100 rounded">
+                <button onClick={() => setShowModal(false)} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -641,23 +641,23 @@ const PapersManagement: React.FC = () => {
               <div className="p-6 space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Title *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
                     <input
                       type="text"
                       value={formData.title || ''}
                       onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                       placeholder="e.g., CBSE Class 12 Physics 2024"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Category *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category *</label>
                     <select
                       value={formData.category || ''}
                       onChange={(e) => setFormData({ ...formData, category: e.target.value as any })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     >
                       <option value="school">School</option>
                       <option value="college">College</option>
@@ -665,44 +665,44 @@ const PapersManagement: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Board *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Board *</label>
                     <input
                       type="text"
                       value={formData.board || ''}
                       onChange={(e) => setFormData({ ...formData, board: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                       placeholder="e.g., CBSE, ICSE, UP Board"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Subject *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject *</label>
                     <input
                       type="text"
                       value={formData.subject || ''}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                       placeholder="e.g., Physics, Mathematics"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Year *</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year *</label>
                     <input
                       type="number"
                       value={formData.year || ''}
                       onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value) })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Class Level</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Class Level</label>
                     <select
                       value={formData.classLevel || ''}
                       onChange={(e) => setFormData({ ...formData, classLevel: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     >
                       <option value="">Select Class</option>
                       <option value="10">Class 10</option>
@@ -711,12 +711,12 @@ const PapersManagement: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Language</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Language</label>
                     <select
                       value={formData.language || ''}
                       onChange={(e) => setFormData({ ...formData, language: e.target.value })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     >
                       <option value="English">English</option>
                       <option value="Hindi">Hindi</option>
@@ -724,12 +724,12 @@ const PapersManagement: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Difficulty</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Difficulty</label>
                     <select
                       value={formData.difficulty || ''}
                       onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as any })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     >
                       <option value="easy">Easy</option>
                       <option value="medium">Medium</option>
@@ -738,12 +738,12 @@ const PapersManagement: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
                     <select
                       value={formData.status || ''}
                       onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
                       disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100"
+                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
                     >
                       <option value="pending">Pending</option>
                       <option value="active">Active</option>
@@ -762,7 +762,7 @@ const PapersManagement: React.FC = () => {
                       disabled={modalMode === 'view'}
                       className="w-4 h-4 text-primary-600"
                     />
-                    <span className="text-sm text-gray-700">Has Solution</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Has Solution</span>
                   </label>
                   <label className="flex items-center gap-2">
                     <input
@@ -772,7 +772,7 @@ const PapersManagement: React.FC = () => {
                       disabled={modalMode === 'view'}
                       className="w-4 h-4 text-primary-600"
                     />
-                    <span className="text-sm text-gray-700">Verified</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Verified</span>
                   </label>
                   <label className="flex items-center gap-2">
                     <input
@@ -782,7 +782,7 @@ const PapersManagement: React.FC = () => {
                       disabled={modalMode === 'view'}
                       className="w-4 h-4 text-primary-600"
                     />
-                    <span className="text-sm text-gray-700">Featured</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300">Featured</span>
                   </label>
                 </div>
               </div>
@@ -792,7 +792,7 @@ const PapersManagement: React.FC = () => {
                 <div className="flex justify-end gap-3 p-6 border-t">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200"
                   >
                     Cancel
                   </button>

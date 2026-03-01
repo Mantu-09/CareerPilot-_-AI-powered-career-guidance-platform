@@ -101,7 +101,7 @@ const AssessmentPage: React.FC = () => {
   const testimonials: { name: string; role: string; image: string; text: string }[] = [];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-accent-600 via-purple-700 to-violet-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
@@ -132,7 +132,7 @@ const AssessmentPage: React.FC = () => {
               interests, and personality traits for informed career decisions.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#assessments" className="btn-primary bg-white text-purple-700 hover:bg-gray-100">
+              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700">
                 Start Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </a>
@@ -146,7 +146,7 @@ const AssessmentPage: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="bg-white py-12 border-b">
+      <section className="bg-white dark:bg-gray-800 py-12 border-b dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
@@ -163,7 +163,7 @@ const AssessmentPage: React.FC = () => {
                 viewport={{ once: true }}
               >
                 <div className="text-3xl font-bold text-accent-600">{stat.value}</div>
-                <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
+                <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -180,10 +180,10 @@ const AssessmentPage: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
               Choose Your Assessment
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
               Each assessment is designed to evaluate different aspects of your career potential
             </p>
           </motion.div>
@@ -196,7 +196,7 @@ const AssessmentPage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`bg-white rounded-2xl shadow-soft overflow-hidden hover:shadow-xl transition-all duration-300 cursor-pointer ${
+                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 cursor-pointer ${
                   selectedAssessment === assessment.id ? 'ring-2 ring-accent-500' : ''
                 }`}
                 onClick={() => setSelectedAssessment(assessment.id)}
@@ -210,7 +210,7 @@ const AssessmentPage: React.FC = () => {
 
                 {/* Body */}
                 <div className="p-6">
-                  <div className="flex items-center gap-6 mb-6 text-sm text-gray-600">
+                  <div className="flex items-center gap-6 mb-6 text-sm text-gray-600 dark:text-gray-400">
                     <span className="flex items-center gap-2">
                       <Clock className="w-4 h-4" />
                       {assessment.duration}
@@ -223,13 +223,13 @@ const AssessmentPage: React.FC = () => {
 
                   <div className="space-y-2 mb-6">
                     {assessment.features.slice(0, 4).map((feature, i) => (
-                      <div key={i} className="flex items-center gap-2 text-sm text-gray-600">
+                      <div key={i} className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                         <CheckCircle className="w-4 h-4 text-green-500" />
                         {feature}
                       </div>
                     ))}
                     {assessment.features.length > 4 && (
-                      <div className="text-sm text-gray-400">
+                      <div className="text-sm text-gray-400 dark:text-gray-500">
                         +{assessment.features.length - 4} more
                       </div>
                     )}
@@ -284,7 +284,7 @@ const AssessmentPage: React.FC = () => {
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2">₹999</div>
                 <div className="text-white/60 line-through text-sm mb-4">₹1,499</div>
-                <button className="btn-primary bg-white text-purple-700 hover:bg-gray-100">
+                <button className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100">
                   Get Complete Package
                 </button>
               </div>
@@ -294,7 +294,7 @@ const AssessmentPage: React.FC = () => {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -303,10 +303,10 @@ const AssessmentPage: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
               Why Take Our Assessments?
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
               Our assessments are designed by experts and backed by research
             </p>
           </motion.div>
@@ -321,11 +321,11 @@ const AssessmentPage: React.FC = () => {
                 viewport={{ once: true }}
                 className="text-center"
               >
-                <div className="w-16 h-16 mx-auto mb-4 bg-accent-100 rounded-2xl flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-accent-100 dark:bg-accent-900/30 rounded-2xl flex items-center justify-center">
                   <benefit.icon className="w-8 h-8 text-accent-600" />
                 </div>
-                <h3 className="text-lg font-semibold text-gray-800 mb-2">{benefit.title}</h3>
-                <p className="text-gray-600 text-sm">{benefit.description}</p>
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2">{benefit.title}</h3>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">{benefit.description}</p>
               </motion.div>
             ))}
           </div>
@@ -333,7 +333,7 @@ const AssessmentPage: React.FC = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -342,10 +342,10 @@ const AssessmentPage: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4">
               Success Stories
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-600 dark:text-gray-300">
               Hear from students who found their path
             </p>
           </motion.div>
@@ -358,9 +358,9 @@ const AssessmentPage: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl p-6 shadow-soft"
+                className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-soft"
               >
-                <p className="text-gray-600 mb-6 italic">"{testimonial.text}"</p>
+                <p className="text-gray-600 dark:text-gray-300 mb-6 italic">"{testimonial.text}"</p>
                 <div className="flex items-center gap-4">
                   <img
                     src={testimonial.image}
@@ -368,8 +368,8 @@ const AssessmentPage: React.FC = () => {
                     className="w-12 h-12 rounded-full object-cover"
                   />
                   <div>
-                    <div className="font-semibold text-gray-800">{testimonial.name}</div>
-                    <div className="text-sm text-gray-500">{testimonial.role}</div>
+                    <div className="font-semibold text-gray-800 dark:text-white">{testimonial.name}</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">{testimonial.role}</div>
                   </div>
                 </div>
               </motion.div>
@@ -393,7 +393,7 @@ const AssessmentPage: React.FC = () => {
             <p className="text-xl text-white/80 mb-8">
               Join over 100,000 students who have found clarity in their career journey
             </p>
-            <a href="#assessments" className="btn-primary bg-white text-purple-700 hover:bg-gray-100 inline-flex items-center">
+            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 inline-flex items-center">
               Start Free Assessment
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>
