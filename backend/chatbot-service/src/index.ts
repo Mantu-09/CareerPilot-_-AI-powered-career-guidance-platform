@@ -5,12 +5,15 @@ import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
 import dotenv from 'dotenv';
+import path from 'path';
 import { CareerPilotChatbot } from './services/chatbotService';
 import { getSuggestedPrompts, getPromptById, fillPromptTemplate } from './data/promptTemplates';
 import { ChatContext, StudentProfile } from './types';
 import rateLimit from 'express-rate-limit';
 import axios from 'axios';
 
+// Load env from backend root
+dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config();
 
 const isProduction = process.env.NODE_ENV === 'production';

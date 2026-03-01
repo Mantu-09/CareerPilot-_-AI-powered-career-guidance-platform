@@ -2,6 +2,8 @@ import { Sequelize, Options } from 'sequelize';
 import path from 'path';
 import dotenv from 'dotenv';
 
+// Load env from backend root
+dotenv.config({ path: path.join(__dirname, '../../../.env') });
 dotenv.config();
 
 const useSQLite = process.env.USE_SQLITE === 'true';
@@ -18,6 +20,11 @@ const postgresConfig: Options = {
     timestamps: true,
     underscored: true,
   },
+  dialectOptions: process.env.DB_SSL === 'true' ? {
+    ssl: {
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
+    }
+  } : {},
 };
 
 const sqliteConfig: Options = {

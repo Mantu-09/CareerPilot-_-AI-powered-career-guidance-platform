@@ -29,6 +29,11 @@ if (config.database.useSQLite) {
         acquire: 30000,
         idle: 10000,
       },
+      dialectOptions: process.env.DB_SSL === 'true' ? {
+        ssl: {
+          rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
+        }
+      } : {},
     }
   );
 }
