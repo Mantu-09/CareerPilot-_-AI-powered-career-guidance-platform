@@ -289,7 +289,7 @@ const AIChatPage: React.FC = () => {
           setIsLoading(false);
           abortRef.current = null;
         },
-        onError: (err: Error) => {
+        onError: (err: string) => {
           console.error('AI chat error:', err);
           setMessages((prev) =>
             prev.map((msg) =>
@@ -306,7 +306,7 @@ const AIChatPage: React.FC = () => {
           abortRef.current = null;
         },
       });
-      abortRef.current = abort;
+      abortRef.current = () => abort.abort();
     } catch (err) {
       console.error('Chat stream init error:', err);
       setMessages((prev) =>

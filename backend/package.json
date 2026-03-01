@@ -22,7 +22,8 @@
     "counselor-service",
     "papers-service",
     "teacher-service",
-    "study-planner-service"
+    "study-planner-service",
+    "ai-service"
   ],
   "keywords": [
     "career-guidance",
@@ -36,6 +37,7 @@
     "@types/compression": "^1.8.1",
     "@types/hpp": "^0.2.7",
     "@types/node": "^20.10.0",
+    "@types/pg": "^8.18.0",
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
     "eslint": "^8.55.0",
