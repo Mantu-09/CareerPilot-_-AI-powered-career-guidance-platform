@@ -154,29 +154,6 @@ const Navbar: React.FC = () => {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
-        {/* Announcement Bar - Promoting PG & Roommate */}
-        <div className="hidden lg:block bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800">
-          <div className="max-w-[1800px] mx-auto px-6 xl:px-10">
-            <div className="flex items-center justify-center h-9 gap-4 text-xs">
-              <div className="flex items-center gap-2 text-orange-400">
-                <Home className="w-3.5 h-3.5 animate-pulse" />
-                <span className="font-semibold">TRENDING:</span>
-              </div>
-              <span className="text-slate-300">Find verified PG & Hostels near your college</span>
-              <Link to="/accommodation" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-1">
-                Find PG <ArrowRight className="w-3 h-3" />
-              </Link>
-              <span className="text-slate-600">|</span>
-              <div className="flex items-center gap-2 text-cyan-400">
-                <Users2 className="w-3.5 h-3.5 animate-pulse" />
-              </div>
-              <span className="text-slate-300">Looking for a roommate?</span>
-              <Link to="/roommate/search" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
-                Find Roommate <ArrowRight className="w-3 h-3" />
-              </Link>
-            </div>
-          </div>
-        </div>
 
         {/* Main Navbar */}
         <nav className="w-full bg-white dark:bg-gray-900 transition-colors duration-300">
@@ -236,20 +213,6 @@ const Navbar: React.FC = () => {
                 <Link to="/about" className={`px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap ${isActive('/about') ? 'text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'}`}>
                   About
                 </Link>
-
-                {/* Highlighted Featured Links - PG & Roommate */}
-                <div className="flex items-center gap-1.5 ml-1.5 pl-2.5 border-l border-slate-200 dark:border-slate-700">
-                  <Link to="/accommodation" className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${isActive('/accommodation') ? 'bg-orange-500 text-white' : 'bg-gradient-to-r from-orange-500 to-red-500 text-white hover:shadow-lg hover:shadow-orange-500/30 hover:scale-105'}`}>
-                    <Home className="w-3.5 h-3.5" />
-                    Find PG
-                    <span className="px-1 py-0.5 text-[8px] font-bold bg-white/20 rounded-full">HOT</span>
-                  </Link>
-                  <Link to="/roommate/search" className={`flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${isActive('/roommate') ? 'bg-blue-500 text-white' : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105'}`}>
-                    <Users2 className="w-3.5 h-3.5" />
-                    Roommate
-                    <span className="px-1 py-0.5 text-[8px] font-bold bg-white/20 rounded-full">NEW</span>
-                  </Link>
-                </div>
                 </div>
               </div>
 
