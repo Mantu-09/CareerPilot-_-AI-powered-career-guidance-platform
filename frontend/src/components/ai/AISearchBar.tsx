@@ -24,7 +24,7 @@ const AISearchBar: React.FC<{
   const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const debounceRef = useRef<NodeJS.Timeout>();
+  const debounceRef = useRef<NodeJS.Timeout | undefined>(undefined);
   const navigate = useNavigate();
 
   // Close dropdown on outside click

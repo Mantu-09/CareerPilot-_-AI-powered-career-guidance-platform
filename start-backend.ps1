@@ -69,23 +69,17 @@ Write-Host ""
 # Start Auth Service (Port 3001)
 Start-BackendService -Name "Auth Service" -Path "$backendPath\backend\auth-service" -Port 3001
 
-# Start Study Planner Service (Port 3002)
-Start-BackendService -Name "Study Planner Service" -Path "$backendPath\backend\study-planner-service" -Port 3002
-
 # Start Assessment Service (Port 3003)
 Start-BackendService -Name "Assessment Service" -Path "$backendPath\backend\assessment-service" -Port 3003
 
-# Start Papers Service (Port 3004)
-Start-BackendService -Name "Papers Service" -Path "$backendPath\backend\papers-service" -Port 3004
+# Start College Service (Port 3004)
+Start-BackendService -Name "College Service" -Path "$backendPath\backend\college-service" -Port 3004
 
 # Start Contact Service (Port 3005)
 Start-BackendService -Name "Contact Service" -Path "$backendPath\backend\contact-service" -Port 3005
 
-# Start Chatbot Service (Port 3006)
-Start-BackendService -Name "Chatbot Service" -Path "$backendPath\backend\chatbot-service" -Port 3006
-
-# Start College Service (Port 3007)
-Start-BackendService -Name "College Service" -Path "$backendPath\backend\college-service" -Port 3007
+# Start Study Planner Service (Port 3007)
+Start-BackendService -Name "Study Planner Service" -Path "$backendPath\backend\study-planner-service" -Port 3007
 
 # Start Counselor Service (Port 3008)
 Start-BackendService -Name "Counselor Service" -Path "$backendPath\backend\counselor-service" -Port 3008
@@ -96,6 +90,15 @@ Start-BackendService -Name "Accommodation Service" -Path "$backendPath\backend\a
 # Start Teacher Service (Port 3010)
 Start-BackendService -Name "Teacher Service" -Path "$backendPath\backend\teacher-service" -Port 3010
 
+# Start Chatbot Service (Port 3011)
+Start-BackendService -Name "Chatbot Service" -Path "$backendPath\backend\chatbot-service" -Port 3011
+
+# Start Papers Service (Port 3012)
+Start-BackendService -Name "Papers Service" -Path "$backendPath\backend\papers-service" -Port 3012
+
+# Start AI Service (Port 3013)
+Start-BackendService -Name "AI Service" -Path "$backendPath\backend\ai-service" -Port 3013
+
 Write-Host ""
 Write-Host "=======================================================" -ForegroundColor Cyan
 Write-Host "CareerPilot Backend Services Status:" -ForegroundColor Cyan
@@ -105,15 +108,16 @@ Write-Host ""
 # Final status check
 $services = @(
     @{Name="Auth Service"; Port=3001},
-    @{Name="Study Planner Service"; Port=3002},
     @{Name="Assessment Service"; Port=3003},
-    @{Name="Papers Service"; Port=3004},
+    @{Name="College Service"; Port=3004},
     @{Name="Contact Service"; Port=3005},
-    @{Name="Chatbot Service"; Port=3006},
-    @{Name="College Service"; Port=3007},
+    @{Name="Study Planner Service"; Port=3007},
     @{Name="Counselor Service"; Port=3008},
     @{Name="Accommodation Service"; Port=3009},
-    @{Name="Teacher Service"; Port=3010}
+    @{Name="Teacher Service"; Port=3010},
+    @{Name="Chatbot Service"; Port=3011},
+    @{Name="Papers Service"; Port=3012},
+    @{Name="AI Service"; Port=3013}
 )
 
 foreach ($service in $services) {

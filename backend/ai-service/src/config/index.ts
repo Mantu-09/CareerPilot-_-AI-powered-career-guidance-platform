@@ -1,5 +1,8 @@
 import dotenv from 'dotenv';
+import path from 'path';
+// Load from ai-service dir first, fall back to parent backend dir
 dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
 export const config = {
   port: parseInt(process.env.AI_SERVICE_PORT || '3013', 10),

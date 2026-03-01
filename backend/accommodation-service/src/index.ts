@@ -31,7 +31,7 @@ app.use(helmet({
 
 app.use(cors({
   origin: isProduction
-    ? (config.corsOrigin || '').split(',').map((o: string) => o.trim())
+    ? String(config.corsOrigin || '').split(',').map((o: string) => o.trim())
     : true,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
