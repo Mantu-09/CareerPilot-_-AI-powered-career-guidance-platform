@@ -56,6 +56,7 @@ export interface RoommateMatchAttributes {
   superLikeBy?: string;
   
   // Notes (private to each user)
+  initialMessage?: string;
   user1Notes?: string;
   user2Notes?: string;
   
@@ -108,6 +109,7 @@ class RoommateMatch extends Model<RoommateMatchAttributes, RoommateMatchCreation
   public isSuperLike!: boolean;
   public superLikeBy?: string;
   
+  public initialMessage?: string;
   public user1Notes?: string;
   public user2Notes?: string;
   
@@ -230,6 +232,11 @@ RoommateMatch.init(
       type: DataTypes.UUID,
       allowNull: true,
       field: 'super_like_by',
+    },
+    initialMessage: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+      field: 'initial_message',
     },
     user1Notes: {
       type: DataTypes.TEXT,
