@@ -3,34 +3,36 @@
 -- Run this AFTER the initial rentmate-migration.sql
 -- ============================================
 
--- Add initial_message column to roommate_matches (used by controller for first messages)
+-- Step 1: Add all missing columns to roommate_matches
 DO $$
 BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM information_schema.columns
-        WHERE table_name = 'roommate_matches' AND column_name = 'initial_message'
-    ) THEN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='initial_message') THEN
         ALTER TABLE roommate_matches ADD COLUMN initial_message TEXT;
     END IF;
-END $$;
-
--- Enforce normalized pair ordering so (A,B) and (B,A) always resolve to (A,B)
--- This prevents duplicate match rows for the same pair.
--- NOTE: This only works if the application always inserts with profileId1 < profileId2
--- (which the updated controller now does). Existing rows with wrong ordering should be fixed.
-DO $$
-BEGIN
-    IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conname = 'enforce_pair_order'
-    ) THEN
-        ALTER TABLE roommate_matches
-            ADD CONSTRAINT enforce_pair_order CHECK (profile_id_1 < profile_id_2);
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='user_1_notes') THEN
+        ALTER TABLE roommate_matches ADD COLUMN user_1_notes TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='user_2_notes') THEN
+        ALTER TABLE roommate_matches ADD COLUMN user_2_notes TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='compatibility_details') THEN
+        ALTER TABLE roommate_matches ADD COLUMN compatibility_details JSONB;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='reported') THEN
+        ALTER TABLE roommate_matches ADD COLUMN reported BOOLEAN DEFAULT false;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='reported_by') THEN
+        ALTER TABLE roommate_matches ADD COLUMN reported_by UUID;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='report_reason') THEN
+        ALTER TABLE roommate_matches ADD COLUMN report_reason TEXT;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='roommate_matches' AND column_name='report_reviewed') THEN
+        ALTER TABLE roommate_matches ADD COLUMN report_reviewed BOOLEAN DEFAULT false;
     END IF;
 END $$;
 
--- Fix any existing rows where profile_id_1 > profile_id_2 by swapping them
--- This must run BEFORE the constraint is added, but wrapped safely
+-- Step 2: Fix rows where profile_id_1 > profile_id_2 by swapping
 UPDATE roommate_matches
 SET
     profile_id_1 = profile_id_2,
@@ -43,11 +45,19 @@ SET
     user_2_notes = user_1_notes
 WHERE profile_id_1 > profile_id_2;
 
--- Remove duplicates that may have formed after swapping (keep the newest)
+-- Step 3: Remove duplicates after swapping (keep newest)
 DELETE FROM roommate_matches a
 USING roommate_matches b
 WHERE a.id < b.id
 AND a.profile_id_1 = b.profile_id_1
 AND a.profile_id_2 = b.profile_id_2;
 
-SELECT 'Roommate migration patch applied successfully' AS status;
+-- Step 4: Add pair ordering constraint
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='enforce_pair_order') THEN
+        ALTER TABLE roommate_matches ADD CONSTRAINT enforce_pair_order CHECK (profile_id_1 < profile_id_2);
+    END IF;
+END $$;
+
+SELECT 'Roommate migration patch applied successfully!' AS status;
