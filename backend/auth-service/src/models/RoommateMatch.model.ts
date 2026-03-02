@@ -55,8 +55,18 @@ export interface RoommateMatchAttributes {
   isSuperLike: boolean;
   superLikeBy?: string;
   
-  // Message
-  initialMessage?: string;
+  // Notes (private to each user)
+  user1Notes?: string;
+  user2Notes?: string;
+  
+  // Compatibility Breakdown
+  compatibilityDetails?: object;
+  
+  // Reporting
+  reported: boolean;
+  reportedBy?: string;
+  reportReason?: string;
+  reportReviewed: boolean;
   
   // Timestamps
   createdAt?: Date;
@@ -66,7 +76,8 @@ export interface RoommateMatchAttributes {
 export interface RoommateMatchCreationAttributes extends Optional<RoommateMatchAttributes, 
   'id' | 'overallScore' | 'lifestyleScore' | 'habitsScore' | 'socialScore' | 
   'preferencesScore' | 'status' | 'user1Action' | 'user2Action' | 'isMutual' | 
-  'chatEnabled' | 'contactShared' | 'isSuperLike' | 'createdAt' | 'updatedAt'> {}
+  'chatEnabled' | 'contactShared' | 'isSuperLike' | 'reported' | 'reportReviewed' |
+  'createdAt' | 'updatedAt'> {}
 
 class RoommateMatch extends Model<RoommateMatchAttributes, RoommateMatchCreationAttributes> 
   implements RoommateMatchAttributes {
@@ -97,7 +108,15 @@ class RoommateMatch extends Model<RoommateMatchAttributes, RoommateMatchCreation
   public isSuperLike!: boolean;
   public superLikeBy?: string;
   
-  public initialMessage?: string;
+  public user1Notes?: string;
+  public user2Notes?: string;
+  
+  public compatibilityDetails?: object;
+  
+  public reported!: boolean;
+  public reportedBy?: string;
+  public reportReason?: string;
+  public reportReviewed!: boolean;
   
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
@@ -212,10 +231,40 @@ RoommateMatch.init(
       allowNull: true,
       field: 'super_like_by',
     },
-    initialMessage: {
+    user1Notes: {
       type: DataTypes.TEXT,
       allowNull: true,
-      field: 'initial_message',
+      field: 'user_1_notes',
+    },
+    user2Notes: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+      field: 'user_2_notes',
+    },
+    compatibilityDetails: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+      defaultValue: {},
+      field: 'compatibility_details',
+    },
+    reported: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+    },
+    reportedBy: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      field: 'reported_by',
+    },
+    reportReason: {
+      type: DataTypes.TEXT,
+      allowNull: true,
+      field: 'report_reason',
+    },
+    reportReviewed: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+      field: 'report_reviewed',
     },
     createdAt: {
       type: DataTypes.DATE,

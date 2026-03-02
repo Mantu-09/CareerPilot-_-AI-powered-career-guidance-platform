@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { checkRoommateProfile, createRoommateProfile } from '../services/roommateApi';
 
 interface FormData {
   // Basic Info
@@ -95,20 +96,11 @@ const RoommateOnboarding: React.FC = () => {
       }
 
       try {
-        const token = localStorage.getItem('authToken');
-        const response = await fetch('http://localhost:3001/api/v1/roommate/check', {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        if (response.ok) {
-          const data = await response.json();
-          // Security Check 2: If already has roommate profile, redirect to search
-          if (data.hasProfile) {
-            navigate('/roommate/search', { state: { message: 'You already have a roommate profile' } });
-            return;
-          }
+        const data = await checkRoommateProfile();
+        // Security Check 2: If already has roommate profile, redirect to search
+        if (data.hasProfile) {
+          navigate('/roommate/search', { state: { message: 'You already have a roommate profile' } });
+          return;
         }
       } catch (err) {
         console.error('Error checking profile:', err);
@@ -167,12 +159,16 @@ const RoommateOnboarding: React.FC = () => {
         }
         break;
       case 2:
-        if (!formData.currentCity || !formData.preferredCity || !formData.budgetMin || !formData.budgetMax) {
-          setError('Please fill all location and budget fields');
+        if (!formData.currentCity || !formData.preferredCity) {
+          setError('Please fill city fields');
           return false;
         }
-        if (formData.budgetMin >= formData.budgetMax) {
-          setError('Minimum budget must be less than maximum budget');
+        if (formData.budgetMax <= 0) {
+          setError('Please set a maximum budget');
+          return false;
+        }
+        if (formData.budgetMin > formData.budgetMax) {
+          setError('Minimum budget must be less than or equal to maximum budget');
           return false;
         }
         break;
@@ -219,8 +215,6 @@ const RoommateOnboarding: React.FC = () => {
     setError('');
 
     try {
-      const token = localStorage.getItem('authToken');
-
       const occupationMap: Record<string, string> = {
         entrepreneur: 'business_owner',
       };
@@ -240,7 +234,7 @@ const RoommateOnboarding: React.FC = () => {
         non_smoker: 'never',
         occasional: 'sometimes',
         smoker: 'regularly',
-        no_preference: 'outside_only',
+        no_preference: 'never',
       };
 
       const drinkingMap: Record<string, string> = {
@@ -250,22 +244,33 @@ const RoommateOnboarding: React.FC = () => {
         no_preference: 'socially',
       };
 
+      const petFriendlyMap = (val: string): boolean => {
+        return val === 'yes' || val === 'negotiable';
+      };
+
+      const hasPetsFromPetFriendly = (val: string): boolean => {
+        return val === 'yes';
+      };
+
       const privacyMap: Record<string, string> = {
         moderate: 'matches_only',
         private: 'hidden',
       };
 
+      // Derive workFromHome from workSchedule
+      const workFromHome = formData.workSchedule === 'work_from_home';
+
       // Map frontend form fields to backend API expected fields
       const profilePayload = {
         displayName: `${formData.firstName} ${formData.lastName}`.trim(),
         age: formData.age,
-        gender: formData.gender,
+        gender: formData.gender === 'other' ? 'non_binary' : formData.gender,
         occupation: occupationMap[formData.occupation] || formData.occupation,
         preferredCity: formData.preferredCity,
-        preferredLocality: formData.preferredArea,
+        preferredLocality: formData.preferredArea || undefined,
         preferredCities: [formData.currentCity, formData.preferredCity].filter(Boolean),
         preferredLocalities: formData.preferredArea ? [formData.preferredArea] : [],
-        budgetMin: formData.budgetMin || 1,
+        budgetMin: formData.budgetMin || 0,
         budgetMax: formData.budgetMax,
         moveInDate: formData.moveInDate || undefined,
         sleepSchedule: formData.sleepSchedule || 'flexible',
@@ -273,32 +278,27 @@ const RoommateOnboarding: React.FC = () => {
         cookingFrequency: cookingFrequencyMap[formData.cookingHabits] || 'few_times_week',
         smoking: smokingMap[formData.smokingPreference] || 'never',
         drinking: drinkingMap[formData.drinkingPreference] || 'socially',
-        petFriendly: formData.petFriendly === 'yes' || formData.petFriendly === 'negotiable',
+        petFriendly: petFriendlyMap(formData.petFriendly),
+        hasPets: hasPetsFromPetFriendly(formData.petFriendly),
         personalityType: formData.personalityType || 'ambivert',
         cleanlinessLevel: Math.min(5, Math.max(1, Number(formData.cleanliness) || 3)),
         socialLevel: Math.min(5, Math.max(1, Number(formData.socialLevel) || 3)),
         bio: formData.bio,
         privacyLevel: privacyMap[formData.privacyLevel] || formData.privacyLevel || 'public',
+        workFromHome,
+        showContactTo: formData.showPhoneNumber ? 'matches_only' : 'no_one',
       };
 
-      const response = await fetch('http://localhost:3001/api/v1/roommate/profile', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(profilePayload),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
+      try {
+        await createRoommateProfile(profilePayload);
         navigate('/roommate/search', { state: { message: 'Roommate profile created successfully!' } });
-      } else {
-        setError(data.message || 'Failed to create profile. Please try again.');
+      } catch (apiError: any) {
+        setError(apiError.message || 'Failed to create profile. Please try again.');
       }
-    } catch (err) {
-      setError('Network error. Please check your connection and try again.');
+    } catch (err: any) {
+      if (!error) {
+        setError(err.message || 'Network error. Please check your connection and try again.');
+      }
       console.error('Profile creation error:', err);
     } finally {
       setLoading(false);
@@ -430,7 +430,7 @@ const RoommateOnboarding: React.FC = () => {
                       <option value="">Select Gender</option>
                       <option value="male">Male</option>
                       <option value="female">Female</option>
-                      <option value="other">Other</option>
+                      <option value="non_binary">Non-Binary</option>
                       <option value="prefer_not_to_say">Prefer not to say</option>
                     </select>
                   </div>
