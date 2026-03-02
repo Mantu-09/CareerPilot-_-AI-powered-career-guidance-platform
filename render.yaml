@@ -1,0 +1,59 @@
+# ─── Render Blueprint ──────────────────────────────────────────────────────────
+# Deploy: https://render.com/deploy → connect repo → Render reads this file
+# Docs:   https://render.com/docs/infrastructure-as-code
+#
+# This deploys the auth-service (main backend) from the npm-workspace monorepo.
+# ───────────────────────────────────────────────────────────────────────────────
+
+services:
+  - type: web
+    name: careerpilot-api
+    runtime: node
+    region: singapore              # closest to India — change if needed
+    plan: free                     # upgrade to starter ($7/mo) to remove sleep
+    rootDir: backend
+    buildCommand: npm install && npm run build -w shared && npm run build -w auth-service
+    startCommand: cd auth-service && node dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+      # ── Server ──
+      # PORT is auto-injected by Render — do NOT set it manually
+
+      # ── Database (Supabase) ──
+      - key: DB_HOST
+        value: db.auvvadchtgnvgynctfwc.supabase.co
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER
+        value: postgres
+      - key: DB_PASSWORD
+        sync: false                # set in Render dashboard (secret)
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+
+      # ── Auth / JWT ──
+      - key: JWT_SECRET
+        sync: false                # set in Render dashboard (secret)
+
+      # ── CORS ──
+      - key: CORS_ORIGIN
+        sync: false                # set after Vercel deploy (e.g. https://careerpilot.vercel.app)
+
+      # ── Firebase Admin (base64-encoded service account JSON) ──
+      - key: FIREBASE_SERVICE_ACCOUNT_BASE64
+        sync: false                # set in Render dashboard (secret)
+
+      # ── Cloudinary ──
+      - key: CLOUDINARY_CLOUD_NAME
+        value: ds9fnntlj
+      - key: CLOUDINARY_API_KEY
+        sync: false                # set in Render dashboard
+      - key: CLOUDINARY_API_SECRET
+        sync: false                # set in Render dashboard

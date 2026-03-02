@@ -11,11 +11,6 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "moduleResolution": "node",
-    "baseUrl": ".",
-    "paths": {
-      "@careerpilot/shared": ["../shared/src"],
-      "@careerpilot/shared/*": ["../shared/src/*"]
-    },
     "types": ["node"]
   },
   "include": ["src/**/*"],
