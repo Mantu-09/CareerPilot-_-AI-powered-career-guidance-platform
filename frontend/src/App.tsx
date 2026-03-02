@@ -28,6 +28,7 @@ import { AccommodationSearchPage, PropertyDetailPage } from './pages/accommodati
 import RoommateOnboarding from './pages/RoommateOnboarding';
 import RoommateSearch from './pages/RoommateSearch';
 import RoommateMatches from './pages/RoommateMatches';
+import RoommateProfileView from './pages/RoommateProfileView';
 
 // Jobs and Internships
 import JobsPage from './pages/JobsPage';
@@ -132,6 +133,8 @@ function App() {
             <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
             <Route path="/roommate/search" element={<ProtectedRoute><RoommateSearch /></ProtectedRoute>} />
             <Route path="/roommate/matches" element={<ProtectedRoute><RoommateMatches /></ProtectedRoute>} />
+            <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
+            <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
