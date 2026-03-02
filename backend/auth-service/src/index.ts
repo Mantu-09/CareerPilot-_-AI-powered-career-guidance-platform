@@ -40,7 +40,8 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const app: Application = express();
-const PORT = Number(process.env.AUTH_SERVICE_PORT) || 3001;
+// Render.com provides PORT env var; fall back to AUTH_SERVICE_PORT, then 3001
+const PORT = Number(process.env.PORT) || Number(process.env.AUTH_SERVICE_PORT) || 3001;
 
 // ─── Production Security Middleware ───────────────────────────────────────────
 applySecurityMiddleware(app, {
