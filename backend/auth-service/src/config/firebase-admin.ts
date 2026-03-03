@@ -29,6 +29,25 @@ import fs from 'fs';
 
 let firebaseApp: admin.app.App | null = null;
 
+const parseFirebaseServiceAccount = (input: string): any => {
+  let value = input.trim();
+
+  if (
+    (value.startsWith('"') && value.endsWith('"')) ||
+    (value.startsWith("'") && value.endsWith("'"))
+  ) {
+    value = value.slice(1, -1);
+  }
+
+  if (value.startsWith('{')) {
+    return JSON.parse(value);
+  }
+
+  const compactBase64 = value.replace(/\s+/g, '');
+  const decoded = Buffer.from(compactBase64, 'base64').toString('utf-8');
+  return JSON.parse(decoded);
+};
+
 export const initializeFirebaseAdmin = (): admin.app.App => {
   if (firebaseApp) return firebaseApp;
 
@@ -53,13 +72,12 @@ export const initializeFirebaseAdmin = (): admin.app.App => {
     // Option B: Base64-encoded service account
     const base64ServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
     if (base64ServiceAccount) {
-      const decoded = Buffer.from(base64ServiceAccount, 'base64').toString('utf-8');
-      const serviceAccount = JSON.parse(decoded);
+      const serviceAccount = parseFirebaseServiceAccount(base64ServiceAccount);
       firebaseApp = admin.initializeApp({
         credential: admin.credential.cert(serviceAccount),
         projectId: serviceAccount.project_id,
       });
-      logger.info('🔥 Firebase Admin initialized with base64 service account');
+      logger.info('🔥 Firebase Admin initialized from FIREBASE_SERVICE_ACCOUNT_BASE64');
       return firebaseApp;
     }
 
