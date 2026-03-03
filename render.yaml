@@ -12,7 +12,7 @@ services:
     region: singapore              # closest to India — change if needed
     plan: free                     # upgrade to starter ($7/mo) to remove sleep
     rootDir: backend
-    buildCommand: npm install && npm run build -w shared && npm run build -w auth-service
+    buildCommand: npm install --include=dev && npm run build -w shared && npm run build -w auth-service
     startCommand: cd auth-service && node dist/index.js
     healthCheckPath: /health
     envVars:
