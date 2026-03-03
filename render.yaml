@@ -22,15 +22,15 @@ services:
       # ── Server ──
       # PORT is auto-injected by Render — do NOT set it manually
 
-      # ── Database (Supabase) ──
+      # ── Database (Supabase Pooler — IPv4 compatible) ──
       - key: DB_HOST
-        value: db.auvvadchtgnvgynctfwc.supabase.co
+        value: aws-1-ap-south-1.pooler.supabase.com
       - key: DB_PORT
-        value: "5432"
+        value: "6543"
       - key: DB_NAME
         value: postgres
       - key: DB_USER
-        value: postgres
+        value: postgres.auvvadchtgnvgynctfwc
       - key: DB_PASSWORD
         sync: false                # set in Render dashboard (secret)
       - key: DB_SSL
