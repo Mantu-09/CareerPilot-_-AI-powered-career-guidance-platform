@@ -8,7 +8,6 @@ dotenv.config();
 
 const isProduction = process.env.NODE_ENV === 'production';
 const useSQLite = process.env.USE_SQLITE === 'true';
-const forceIPv4 = process.env.DB_FORCE_IPV4 !== 'false';
 
 /**
  * PostgreSQL Database Configuration (Production)
@@ -42,8 +41,7 @@ const postgresConfig: Options = {
           }
         }
       : {}),
-    ...(forceIPv4 ? { family: 4 } : {})
-  } as any
+  }
 };
 
 const sqliteConfig: Options = {
