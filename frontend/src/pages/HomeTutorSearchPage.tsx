@@ -74,7 +74,7 @@ const resolveImageUrl = (imagePath: string | null | undefined): string | null =>
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
     return imagePath;
   }
-  return `${AUTH_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
+  return `${API_BASE_URL}${imagePath.startsWith('/') ? '' : '/'}${imagePath}`;
 };
 
 const HomeTutorSearchPage: React.FC = () => {
