@@ -140,18 +140,14 @@ export const sanitizeInput = (req: Request, _res: Response, next: NextFunction) 
   const sanitize = (obj: any): any => {
     if (typeof obj === 'string') {
       return obj
-        .replace(/[<>]/g, '') // Strip HTML tags
-        .replace(/\$/g, '')   // Strip MongoDB operators
+        .replace(/[<>]/g, '') // Strip HTML angle brackets
         .trim();
     }
     if (Array.isArray(obj)) return obj.map(sanitize);
     if (obj && typeof obj === 'object') {
       const clean: Record<string, any> = {};
       for (const [key, val] of Object.entries(obj)) {
-        // Block keys starting with $ (NoSQL injection)
-        if (!key.startsWith('$')) {
-          clean[key] = sanitize(val);
-        }
+        clean[key] = sanitize(val);
       }
       return clean;
     }

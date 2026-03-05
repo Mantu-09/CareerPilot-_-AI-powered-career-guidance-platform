@@ -11,24 +11,20 @@ import { verifyFirebaseToken, isFirebaseConfigured } from '../config/firebase-ad
  * Generate JWT Token
  */
 const generateToken = (userId: string, role: UserRole, email: string): string => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET environment variable is not set');
   const options: SignOptions = { expiresIn: '7d' };
-  return jwt.sign(
-    { userId, role, email },
-    process.env.JWT_SECRET || 'your_jwt_secret',
-    options
-  );
+  return jwt.sign({ userId, role, email }, secret, options);
 };
 
 /**
  * Generate Refresh Token
  */
 const generateRefreshToken = (userId: string): string => {
+  const secret = process.env.JWT_REFRESH_SECRET;
+  if (!secret) throw new Error('JWT_REFRESH_SECRET environment variable is not set');
   const options: SignOptions = { expiresIn: '30d' };
-  return jwt.sign(
-    { userId },
-    process.env.JWT_REFRESH_SECRET || 'your_refresh_secret',
-    options
-  );
+  return jwt.sign({ userId }, secret, options);
 };
 
 /**
