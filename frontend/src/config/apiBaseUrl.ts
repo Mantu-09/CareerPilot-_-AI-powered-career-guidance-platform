@@ -1,5 +1,5 @@
 const LOCAL_API_BASE_URL = 'http://localhost:3001';
-const PROD_API_BASE_URL = 'https://careerpilot-api-kxxk.onrender.com';
+const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
 
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
