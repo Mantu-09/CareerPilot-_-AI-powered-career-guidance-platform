@@ -265,7 +265,7 @@ const HomeTutorProfilePage: React.FC = () => {
               <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-6 text-center">
                 <div className="w-20 h-20 mx-auto rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
                   {tutorProfile.profile_image ? (
-                    <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${AUTH_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
+                    <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${API_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
                     <User className="w-10 h-10 text-white" />
                   )}
