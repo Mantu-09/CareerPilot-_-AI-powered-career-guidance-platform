@@ -21,8 +21,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();

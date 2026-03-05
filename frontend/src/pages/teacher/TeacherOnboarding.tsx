@@ -20,6 +20,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface TeacherFormData {
   // Personal Information
@@ -221,7 +222,7 @@ const TeacherOnboarding: React.FC = () => {
       console.log('Auth token present:', !!authToken);
 
       // Submit to backend API
-      const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/auth/teacher-application`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/auth/teacher-application`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`

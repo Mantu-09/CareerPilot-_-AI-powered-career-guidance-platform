@@ -1,11 +1,12 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+﻿import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
-const API_BASE_URL = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010/api/v1/teachers';
-const AUTH_BASE_URL = (process.env.REACT_APP_AUTH_API_URL || 'http://localhost:3001/api/v1/auth').replace('/api/v1/auth', '');
+const TEACHER_API_URL = process.env.REACT_APP_TEACHER_API_URL || `${API_BASE_URL}/api/v1/teachers`;
+const AUTH_BASE_URL = API_BASE_URL;
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
@@ -194,7 +195,7 @@ const InquiryModal: React.FC<{ teacher: TeacherDetails; onClose: () => void }> =
           className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full text-center"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="text-6xl mb-4">✅</div>
+          <div className="text-6xl mb-4">âœ…</div>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Inquiry Sent!</h3>
           <p className="text-gray-600 mb-6">The teacher will contact you shortly.</p>
           <button onClick={onClose} className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
@@ -402,7 +403,7 @@ const TeacherDetailPage: React.FC = () => {
     if (!id) return;
     setReviewsLoading(true);
     try {
-      const response = await axios.get(`${API_BASE_URL}/${id}/reviews`);
+      const response = await axios.get(`${TEACHER_API_URL}/${id}/reviews`);
       if (response.data.success) {
         setReviews(response.data.data.reviews || []);
       }
@@ -428,7 +429,7 @@ const TeacherDetailPage: React.FC = () => {
 
     setReviewSubmitting(true);
     try {
-      await axios.post(`${API_BASE_URL}/${id}/reviews`, {
+      await axios.post(`${TEACHER_API_URL}/${id}/reviews`, {
         student_id: user.id,
         rating: newReview.rating,
         review_text: newReview.comment,
@@ -464,7 +465,7 @@ const TeacherDetailPage: React.FC = () => {
   const fetchSimilarTeachers = useCallback(async (teacherData: TeacherDetails) => {
     try {
       const subjects = parseJSON(teacherData.subjects);
-      const response = await axios.get(`${API_BASE_URL}/search`, {
+      const response = await axios.get(`${TEACHER_API_URL}/search`, {
         params: {
           city: teacherData.city,
           subject: subjects[0],
@@ -483,7 +484,7 @@ const TeacherDetailPage: React.FC = () => {
     const fetchTeacher = async () => {
       setLoading(true);
       try {
-        const response = await axios.get(`${API_BASE_URL}/${id}`);
+        const response = await axios.get(`${TEACHER_API_URL}/${id}`);
         if (response.data.success) {
           setTeacher(response.data.data);
           fetchSimilarTeachers(response.data.data);
@@ -501,7 +502,7 @@ const TeacherDetailPage: React.FC = () => {
 
       // Fetch promotions
       setPromotionLoading(true);
-      axios.get(`${API_BASE_URL}/${id}/promotions`).then(res => {
+      axios.get(`${TEACHER_API_URL}/${id}/promotions`).then(res => {
         if (res.data.success) {
           setPromotionData(res.data.data);
           if (res.data.data.years?.length > 0) setSelectedYear(res.data.data.years[0]);
@@ -555,7 +556,7 @@ const TeacherDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">😔</div>
+          <div className="text-6xl mb-4">ðŸ˜”</div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Teacher Not Found</h2>
           <p className="text-gray-600 mb-6">The teacher you're looking for doesn't exist or has been removed.</p>
           <Link to="/teachers" className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
@@ -571,9 +572,9 @@ const TeacherDetailPage: React.FC = () => {
   const availability = parseAvailability(teacher.availability);
 
   const teachingModeLabel = {
-    online: { label: 'Online Only', icon: '💻', color: 'bg-blue-100 text-blue-700' },
-    offline: { label: 'In-Person Only', icon: '🏠', color: 'bg-green-100 text-green-700' },
-    both: { label: 'Online & In-Person', icon: '🔄', color: 'bg-purple-100 text-purple-700' },
+    online: { label: 'Online Only', icon: 'ðŸ’»', color: 'bg-blue-100 text-blue-700' },
+    offline: { label: 'In-Person Only', icon: 'ðŸ ', color: 'bg-green-100 text-green-700' },
+    both: { label: 'Online & In-Person', icon: 'ðŸ”„', color: 'bg-purple-100 text-purple-700' },
   };
 
   const currentMode = teachingModeLabel[teacher.teaching_mode as keyof typeof teachingModeLabel] || teachingModeLabel.both;
@@ -588,18 +589,18 @@ const TeacherDetailPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* ═══════ Top Announcement Bar (like the screenshot) ═══════ */}
+      {/* â•â•â•â•â•â•â• Top Announcement Bar (like the screenshot) â•â•â•â•â•â•â• */}
       {showAnnouncementBar && promotionData.promotions.length > 0 && (
         <div className="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 text-white">
           <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
-                ⚡ NEW
+                âš¡ NEW
               </span>
               <span className="text-sm font-medium">
-                🎉 {promotionData.promotions[0].title}
+                ðŸŽ‰ {promotionData.promotions[0].title}
                 {promotionData.promotions[0].highlights && (
-                  <span className="hidden sm:inline"> — {promotionData.promotions[0].highlights}</span>
+                  <span className="hidden sm:inline"> â€” {promotionData.promotions[0].highlights}</span>
                 )}
               </span>
             </div>
@@ -615,7 +616,7 @@ const TeacherDetailPage: React.FC = () => {
                 className="text-white/70 hover:text-white transition-colors"
                 aria-label="Dismiss announcement"
               >
-                ✕
+                âœ•
               </button>
             </div>
           </div>
@@ -695,7 +696,7 @@ const TeacherDetailPage: React.FC = () => {
                     </div>
                     <p className="text-gray-600 text-sm mb-1">{teacher.qualifications}</p>
                     <p className="text-primary-600 font-medium flex items-center gap-2 mb-2">
-                      <span className="text-lg">🏫</span>
+                      <span className="text-lg">ðŸ«</span>
                       {teacher.coaching_name || `${teacher.name}'s Tuition Center`}
                     </p>
                     <p className="text-gray-500 dark:text-gray-400 flex items-center gap-2 mb-3">
@@ -772,7 +773,7 @@ const TeacherDetailPage: React.FC = () => {
                       : 'text-gray-500 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
-                  {tab === 'promotions' ? '🏆 Success Stories' : tab.charAt(0).toUpperCase() + tab.slice(1)}
+                  {tab === 'promotions' ? 'ðŸ† Success Stories' : tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
               ))}
             </div>
@@ -787,7 +788,7 @@ const TeacherDetailPage: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                   className="space-y-6"
                 >
-                  {/* ═══════ Hero Carousel Banner (like the screenshot) ═══════ */}
+                  {/* â•â•â•â•â•â•â• Hero Carousel Banner (like the screenshot) â•â•â•â•â•â•â• */}
                   {allPromoSlides.length > 0 && (
                     <div className="rounded-2xl overflow-hidden shadow-lg dark:shadow-gray-900/30 relative">
                       <AnimatePresence mode="wait">
@@ -823,10 +824,10 @@ const TeacherDetailPage: React.FC = () => {
                                     {/* Badges */}
                                     <div className="flex items-center gap-2 mb-3">
                                       <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-white/30 flex items-center gap-1">
-                                        ✨ {isSuccessStory ? 'SUCCESS STORY' : 'SPONSORED'}
+                                        âœ¨ {isSuccessStory ? 'SUCCESS STORY' : 'SPONSORED'}
                                       </span>
                                       <span className="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                                        ⚡ TRENDING
+                                        âš¡ TRENDING
                                       </span>
                                     </div>
 
@@ -853,7 +854,7 @@ const TeacherDetailPage: React.FC = () => {
                                       onClick={() => setActiveTab('promotions')}
                                       className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-bold px-6 py-3 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 flex items-center gap-2 text-sm"
                                     >
-                                      {isSuccessStory ? 'View Results' : 'Enroll Now'} →
+                                      {isSuccessStory ? 'View Results' : 'Enroll Now'} â†’
                                     </button>
                                   </div>
 
@@ -926,7 +927,7 @@ const TeacherDetailPage: React.FC = () => {
                     </div>
                   )}
 
-                  {/* ═══════ Ad-Style Colored Cards (like the screenshot's bottom row) ═══════ */}
+                  {/* â•â•â•â•â•â•â• Ad-Style Colored Cards (like the screenshot's bottom row) â•â•â•â•â•â•â• */}
                   {allPromoSlides.length > 0 && (
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {allPromoSlides.slice(0, 4).map((item: any, idx: number) => {
@@ -940,7 +941,7 @@ const TeacherDetailPage: React.FC = () => {
                           >
                             {/* "Ad" badge */}
                             <span className="absolute top-3 left-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
-                              {isStory ? '🏆' : 'Ad'}
+                              {isStory ? 'ðŸ†' : 'Ad'}
                             </span>
 
                             <div className="mt-5">
@@ -951,7 +952,7 @@ const TeacherDetailPage: React.FC = () => {
                                 {item.highlights || item.description || `Year ${item.year}`}
                               </p>
                               <span className="text-sm font-bold flex items-center gap-1 group-hover:gap-2 transition-all">
-                                {isStory ? 'View Results' : 'Explore'} →
+                                {isStory ? 'View Results' : 'Explore'} â†’
                               </span>
                             </div>
 
@@ -968,7 +969,7 @@ const TeacherDetailPage: React.FC = () => {
                   {/* About */}
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                      <span className="text-2xl">👤</span> About
+                      <span className="text-2xl">ðŸ‘¤</span> About
                     </h3>
                     <p className="text-gray-600 leading-relaxed">
                       {teacher.bio || `Experienced ${teacher.type === 'counselor' ? 'career counselor' : 'teacher'} with ${teacher.experience_years} years of teaching experience. Specializing in ${subjects.slice(0, 3).join(', ')} for grades ${grades.join(', ')}.`}
@@ -1035,7 +1036,7 @@ const TeacherDetailPage: React.FC = () => {
                 >
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">🎓</span> Education & Qualifications
+                      <span className="text-2xl">ðŸŽ“</span> Education & Qualifications
                     </h3>
                     <div className="space-y-4">
                       <div className="flex items-start gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
@@ -1052,7 +1053,7 @@ const TeacherDetailPage: React.FC = () => {
 
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">💼</span> Teaching Experience
+                      <span className="text-2xl">ðŸ’¼</span> Teaching Experience
                     </h3>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 bg-blue-50 rounded-xl">
@@ -1068,7 +1069,7 @@ const TeacherDetailPage: React.FC = () => {
 
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">🎯</span> Specializations
+                      <span className="text-2xl">ðŸŽ¯</span> Specializations
                     </h3>
                     <div className="space-y-3">
                       {subjects.map((subject: string, index: number) => (
@@ -1123,13 +1124,13 @@ const TeacherDetailPage: React.FC = () => {
 
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">📍</span> Teaching Mode
+                      <span className="text-2xl">ðŸ“</span> Teaching Mode
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {(teacher.teaching_mode === 'online' || teacher.teaching_mode === 'both') && (
                         <div className="p-4 bg-blue-50 rounded-xl border-2 border-blue-200">
                           <div className="flex items-center gap-3 mb-2">
-                            <span className="text-2xl">💻</span>
+                            <span className="text-2xl">ðŸ’»</span>
                             <h4 className="font-semibold text-blue-900">Online Classes</h4>
                           </div>
                           <p className="text-blue-700 text-sm">Available via Zoom, Google Meet, or other platforms</p>
@@ -1138,7 +1139,7 @@ const TeacherDetailPage: React.FC = () => {
                       {(teacher.teaching_mode === 'offline' || teacher.teaching_mode === 'both') && (
                         <div className="p-4 bg-green-50 rounded-xl border-2 border-green-200">
                           <div className="flex items-center gap-3 mb-2">
-                            <span className="text-2xl">🏠</span>
+                            <span className="text-2xl">ðŸ </span>
                             <h4 className="font-semibold text-green-900">Home Tuition</h4>
                           </div>
                           <p className="text-green-700 text-sm">Available in {teacher.city}, {teacher.state}</p>
@@ -1160,7 +1161,7 @@ const TeacherDetailPage: React.FC = () => {
                   {/* Location Details */}
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">📍</span> Location & Directions
+                      <span className="text-2xl">ðŸ“</span> Location & Directions
                     </h3>
                     
                     {/* Address Card */}
@@ -1229,33 +1230,33 @@ const TeacherDetailPage: React.FC = () => {
                   {/* Nearby Landmarks */}
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                      <span className="text-2xl">🏛️</span> How to Reach
+                      <span className="text-2xl">ðŸ›ï¸</span> How to Reach
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="p-4 bg-orange-50 rounded-xl border border-orange-100">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="text-2xl">🚇</span>
+                          <span className="text-2xl">ðŸš‡</span>
                           <h4 className="font-semibold text-orange-900">By Metro/Train</h4>
                         </div>
                         <p className="text-orange-700 text-sm">Take metro/train to {teacher.city} station and take a local transport</p>
                       </div>
                       <div className="p-4 bg-green-50 rounded-xl border border-green-100">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="text-2xl">🚌</span>
+                          <span className="text-2xl">ðŸšŒ</span>
                           <h4 className="font-semibold text-green-900">By Bus</h4>
                         </div>
                         <p className="text-green-700 text-sm">Bus services available to {teacher.city} from nearby areas</p>
                       </div>
                       <div className="p-4 bg-blue-50 rounded-xl border border-blue-100">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="text-2xl">🚗</span>
+                          <span className="text-2xl">ðŸš—</span>
                           <h4 className="font-semibold text-blue-900">By Car/Cab</h4>
                         </div>
                         <p className="text-blue-700 text-sm">Use Google Maps for navigation. Parking available nearby</p>
                       </div>
                       <div className="p-4 bg-purple-50 rounded-xl border border-purple-100">
                         <div className="flex items-center gap-3 mb-2">
-                          <span className="text-2xl">🛺</span>
+                          <span className="text-2xl">ðŸ›º</span>
                           <h4 className="font-semibold text-purple-900">By Auto/Rickshaw</h4>
                         </div>
                         <p className="text-purple-700 text-sm">Auto-rickshaws available from major points in {teacher.city}</p>
@@ -1303,7 +1304,7 @@ const TeacherDetailPage: React.FC = () => {
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Reviews & Ratings</h3>
                         <p className="text-gray-600">
-                          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} • Share your experience
+                          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} â€¢ Share your experience
                         </p>
                       </div>
                       <button
@@ -1330,10 +1331,10 @@ const TeacherDetailPage: React.FC = () => {
                       </div>
                       <div className="flex-1 space-y-2">
                         {[
-                          { label: 'Teaching Quality', value: avgCategories.teaching_quality, icon: '📚' },
-                          { label: 'Communication', value: avgCategories.communication, icon: '💬' },
-                          { label: 'Punctuality', value: avgCategories.punctuality, icon: '⏰' },
-                          { label: 'Subject Knowledge', value: avgCategories.knowledge, icon: '🧠' },
+                          { label: 'Teaching Quality', value: avgCategories.teaching_quality, icon: 'ðŸ“š' },
+                          { label: 'Communication', value: avgCategories.communication, icon: 'ðŸ’¬' },
+                          { label: 'Punctuality', value: avgCategories.punctuality, icon: 'â°' },
+                          { label: 'Subject Knowledge', value: avgCategories.knowledge, icon: 'ðŸ§ ' },
                         ].map((item) => (
                           <div key={item.label} className="flex items-center gap-3">
                             <span className="text-lg">{item.icon}</span>
@@ -1396,10 +1397,10 @@ const TeacherDetailPage: React.FC = () => {
                         {/* Category Ratings */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                           {[
-                            { key: 'teaching_quality', label: 'Teaching', icon: '📚' },
-                            { key: 'communication', label: 'Communication', icon: '💬' },
-                            { key: 'punctuality', label: 'Punctuality', icon: '⏰' },
-                            { key: 'knowledge', label: 'Knowledge', icon: '🧠' },
+                            { key: 'teaching_quality', label: 'Teaching', icon: 'ðŸ“š' },
+                            { key: 'communication', label: 'Communication', icon: 'ðŸ’¬' },
+                            { key: 'punctuality', label: 'Punctuality', icon: 'â°' },
+                            { key: 'knowledge', label: 'Knowledge', icon: 'ðŸ§ ' },
                           ].map((category) => (
                             <div key={category.key} className="text-center">
                               <span className="text-2xl">{category.icon}</span>
@@ -1538,7 +1539,7 @@ const TeacherDetailPage: React.FC = () => {
                     </div>
                   ) : !reviewsLoading && (
                     <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center">
-                      <div className="text-4xl mb-3">📝</div>
+                      <div className="text-4xl mb-3">ðŸ“</div>
                       <h4 className="font-medium text-gray-900 dark:text-white mb-2">No reviews yet</h4>
                       <p className="text-gray-500">Be the first to review this teacher!</p>
                     </div>
@@ -1560,7 +1561,7 @@ const TeacherDetailPage: React.FC = () => {
                     </div>
                   ) : (promotionData.promotions.length === 0 && promotionData.successStories.length === 0) ? (
                     <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center">
-                      <div className="text-4xl mb-3">🏆</div>
+                      <div className="text-4xl mb-3">ðŸ†</div>
                       <h4 className="font-medium text-gray-900 dark:text-white mb-2">No promotions or success stories yet</h4>
                       <p className="text-gray-500">This teacher hasn't published any success stories.</p>
                     </div>
@@ -1570,7 +1571,7 @@ const TeacherDetailPage: React.FC = () => {
                       {promotionData.promotions.length > 0 && (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                            📢 Promotions & Offers
+                            ðŸ“¢ Promotions & Offers
                           </h3>
                           <div className="space-y-4">
                             {promotionData.promotions.map((promo: any) => (
@@ -1582,7 +1583,7 @@ const TeacherDetailPage: React.FC = () => {
                                 )}
                                 <div className="p-5">
                                   <div className="flex items-center gap-2 mb-2">
-                                    <span className="px-2.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">📢 Promotion</span>
+                                    <span className="px-2.5 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">ðŸ“¢ Promotion</span>
                                     <span className="text-sm text-gray-400">{promo.year}</span>
                                   </div>
                                   <h4 className="font-bold text-gray-900 dark:text-white text-lg">{promo.title}</h4>
@@ -1596,7 +1597,7 @@ const TeacherDetailPage: React.FC = () => {
                                     </div>
                                   ) : promo.description && (
                                     <button onClick={() => setExpandedPromo(promo.id)} className="text-indigo-600 text-sm font-medium mt-2 hover:underline">
-                                      View Details →
+                                      View Details â†’
                                     </button>
                                   )}
                                 </div>
@@ -1610,7 +1611,7 @@ const TeacherDetailPage: React.FC = () => {
                       {promotionData.successStories.length > 0 && (
                         <div>
                           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                            🏆 Success Stories
+                            ðŸ† Success Stories
                           </h3>
 
                           {/* Year Filter */}
@@ -1644,7 +1645,7 @@ const TeacherDetailPage: React.FC = () => {
                                   )}
                                   <div className="p-5">
                                     <div className="flex items-center gap-2 mb-2">
-                                      <span className="px-2.5 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">🏆 Success Story</span>
+                                      <span className="px-2.5 py-0.5 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">ðŸ† Success Story</span>
                                       <span className="text-sm text-gray-400">{story.year}</span>
                                     </div>
                                     <h4 className="font-bold text-gray-900 dark:text-white text-lg">{story.title}</h4>
@@ -1666,7 +1667,7 @@ const TeacherDetailPage: React.FC = () => {
                                                   <div className="font-semibold text-gray-900 dark:text-white">{sr.name}</div>
                                                   {sr.exam && <div className="text-sm text-indigo-600 font-medium">{sr.exam}</div>}
                                                   {sr.marks && <div className="text-sm text-gray-600 dark:text-gray-300">Score: <span className="font-bold text-green-700">{sr.marks}</span></div>}
-                                                  {sr.achievement && <div className="text-sm text-amber-700 mt-1">🏅 {sr.achievement}</div>}
+                                                  {sr.achievement && <div className="text-sm text-amber-700 mt-1">ðŸ… {sr.achievement}</div>}
                                                 </div>
                                               ))}
                                             </div>
@@ -1678,7 +1679,7 @@ const TeacherDetailPage: React.FC = () => {
                                       </div>
                                     ) : (
                                       <button onClick={() => setExpandedPromo(story.id)} className="text-indigo-600 text-sm font-medium mt-3 hover:underline flex items-center gap-1">
-                                        View Details →
+                                        View Details â†’
                                       </button>
                                     )}
                                   </div>
@@ -1701,10 +1702,10 @@ const TeacherDetailPage: React.FC = () => {
               <div className="mb-4">
                 <div className="flex items-baseline gap-2">
                   <span className="text-3xl font-bold text-primary-600">
-                    ₹{teacher.fee_range_min?.toLocaleString() || 'N/A'}
+                    â‚¹{teacher.fee_range_min?.toLocaleString() || 'N/A'}
                   </span>
                   {teacher.fee_range_max && teacher.fee_range_max !== teacher.fee_range_min && (
-                    <span className="text-gray-500 dark:text-gray-400">- ₹{teacher.fee_range_max.toLocaleString()}</span>
+                    <span className="text-gray-500 dark:text-gray-400">- â‚¹{teacher.fee_range_max.toLocaleString()}</span>
                   )}
                   <span className="text-gray-500 dark:text-gray-400">/hour</span>
                 </div>

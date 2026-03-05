@@ -27,6 +27,7 @@ import {
   Heart,
   Star
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // Types
 interface DashboardStats {
@@ -73,8 +74,6 @@ interface DashboardStats {
     time: string;
   }[];
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 // Mini Line Chart Component
 const MiniLineChart: React.FC<{ data: number[]; color: string; height?: number }> = ({ 

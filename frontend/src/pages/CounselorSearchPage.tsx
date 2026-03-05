@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Languages
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface Counselor {
   id: string;
@@ -162,7 +163,7 @@ const CounselorSearchPage: React.FC = () => {
       if (selectedSpecialization) params.append('specialization', selectedSpecialization);
       if (selectedMode) params.append('sessionType', selectedMode);
 
-      const response = await axios.get(`http://localhost:3008/api/v1/counselors/search?${params.toString()}`);
+      const response = await axios.get(`${API_BASE_URL}/api/v1/counselors/search?${params.toString()}`);
       
       // Map counselor-service response to expected format
       const counselorData = response.data.data || [];
@@ -230,7 +231,7 @@ const CounselorSearchPage: React.FC = () => {
   const fetchReviews = async (counselorId: string) => {
     setReviewsLoading(true);
     try {
-      const response = await axios.get(`http://localhost:3008/api/v1/counselors/${counselorId}/reviews`);
+      const response = await axios.get(`${API_BASE_URL}/api/v1/counselors/${counselorId}/reviews`);
       setReviews(response.data.data || []);
     } catch (error) {
       console.error('Error fetching reviews:', error);
@@ -265,7 +266,7 @@ const CounselorSearchPage: React.FC = () => {
         return;
       }
       await axios.post(
-        `http://localhost:3008/api/v1/counselors/${selectedCounselor.id}/reviews`,
+        `${API_BASE_URL}/api/v1/counselors/${selectedCounselor.id}/reviews`,
         { rating: reviewRating, review: reviewText.trim(), title: reviewTitle.trim() },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -289,7 +290,7 @@ const CounselorSearchPage: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       await axios.delete(
-        `http://localhost:3008/api/v1/counselors/${selectedCounselor.id}/reviews`,
+        `${API_BASE_URL}/api/v1/counselors/${selectedCounselor.id}/reviews`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       fetchReviews(selectedCounselor.id);
@@ -310,7 +311,7 @@ const CounselorSearchPage: React.FC = () => {
         return;
       }
       await axios.post(
-        `http://localhost:3008/api/v1/counselors/${selectedCounselor.id}/book`,
+        `${API_BASE_URL}/api/v1/counselors/${selectedCounselor.id}/book`,
         {
           date: bookingDate,
           startTime: bookingTime,

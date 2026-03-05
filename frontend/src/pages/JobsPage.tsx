@@ -20,6 +20,7 @@ import {
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface Job {
   id: string;
@@ -65,8 +66,6 @@ interface JobApplication {
     status: string;
   };
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const JOB_TYPES = [
   { value: '', label: 'All Types' },

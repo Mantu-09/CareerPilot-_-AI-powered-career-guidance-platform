@@ -29,6 +29,7 @@ import {
   Ban,
   RefreshCw
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface HomeTutor {
   id: string;
@@ -126,9 +127,8 @@ const HomeTutorApproval: React.FC = () => {
     active: 0
   });
 
-  const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:3001';
-
-  useEffect(() => {
+  const API_BASE = API_BASE_URL;
+useEffect(() => {
     fetchTutors();
     fetchStats();
     // eslint-disable-next-line react-hooks/exhaustive-deps

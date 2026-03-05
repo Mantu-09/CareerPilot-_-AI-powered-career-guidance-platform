@@ -23,6 +23,7 @@ import {
   IndianRupee,
   Bed
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface PGOwnerApplication {
   id: string;
@@ -87,7 +88,7 @@ const PGOwnerApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/pg-owners/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
+        `${API_BASE_URL}/api/v1/admin/pg-owners/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -160,7 +161,7 @@ const PGOwnerApproval: React.FC = () => {
       console.log('Reviewing PG owner application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/pg-owners/applications/${selectedApplication.id}/review`,
+        `${API_BASE_URL}/api/v1/admin/pg-owners/applications/${selectedApplication.id}/review`,
         {
           method: 'POST',
           headers: {

@@ -30,10 +30,11 @@ import {
   Eye,
   ThumbsUp
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
-const API_BASE_URL = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010/api/v1/teachers';
-const COACHING_API_URL = process.env.REACT_APP_COACHING_API_URL || 'http://localhost:3010/api/v1/coaching';
-const AUTH_BASE_URL = (process.env.REACT_APP_AUTH_API_URL || 'http://localhost:3001/api/v1/auth').replace('/api/v1/auth', '') || 'http://localhost:3001';
+const TEACHER_API_URL = process.env.REACT_APP_TEACHER_API_URL || `${API_BASE_URL}/api/v1/teachers`;
+const COACHING_API_URL = process.env.REACT_APP_COACHING_API_URL || `${API_BASE_URL}/api/v1/coaching`;
+const AUTH_BASE_URL = API_BASE_URL;
 
 // Helper function to resolve image URLs
 const resolveImageUrl = (imagePath: string | null | undefined): string | null => {
@@ -228,13 +229,13 @@ const TeacherSearchPage: React.FC = () => {
       if (selectedSubject) params.append('subject', selectedSubject);
       if (selectedMode) params.append('teaching_mode', selectedMode);
 
-      const response = await axios.get(`${API_BASE_URL}/search?${params.toString()}`);
+      const response = await axios.get(`${TEACHER_API_URL}/search?${params.toString()}`);
       const fetchedTeachers = response.data.data.teachers || [];
       setTeachers(fetchedTeachers);
 
       // Fetch promotion counts for each teacher (fire & forget)
       fetchedTeachers.forEach((t: Teacher) => {
-        axios.get(`${API_BASE_URL}/${t.id}/promotions`).then(res => {
+        axios.get(`${TEACHER_API_URL}/${t.id}/promotions`).then(res => {
           if (res.data.success) {
             const d = res.data.data;
             setTeacherPromotions(prev => ({
@@ -307,7 +308,7 @@ const TeacherSearchPage: React.FC = () => {
         return;
       }
 
-      await axios.post(`${API_BASE_URL}/${selectedTeacher.id}/reviews`, {
+      await axios.post(`${TEACHER_API_URL}/${selectedTeacher.id}/reviews`, {
         rating: userRating,
         review: reviewText
       }, {
