@@ -91,7 +91,7 @@ const STATES = [
 
 const PGOwnerOnboarding: React.FC = () => {
   const navigate = useNavigate();
-  const { user, updateUser } = useAuth();
+  const { user, token, updateUser } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -171,8 +171,7 @@ const PGOwnerOnboarding: React.FC = () => {
     setError(null);
 
     try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch('http://localhost:3001/api/v1/auth/pg-owner-application', {
+      const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/auth/pg-owner-application`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

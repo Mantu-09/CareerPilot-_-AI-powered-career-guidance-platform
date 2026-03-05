@@ -16,7 +16,7 @@ import {
   Briefcase
 } from 'lucide-react';
 
-const AUTH_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 interface FormData {
   // Personal Information
@@ -77,7 +77,7 @@ interface FormData {
 
 const HomeTutorOnboarding: React.FC = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, token, isLoading: authLoading, logout } = useAuth();
   const [currentStep, setCurrentStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -184,19 +184,27 @@ const HomeTutorOnboarding: React.FC = () => {
 
   const daysOfWeek = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
-  // Check existing profile
+  // Check existing profile — wait for auth verification to complete first
   useEffect(() => {
+    if (authLoading) return; // Wait until AuthContext finishes verifying/refreshing token
+
     const checkProfile = async () => {
-      if (!user) {
+      if (!user || !token) {
         navigate('/register?redirectTo=' + encodeURIComponent('/home-tutors/register'));
         return;
       }
 
       try {
-        const token = localStorage.getItem('authToken');
-        const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/my-profile`, {
+        const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
+
+        if (response.status === 401) {
+          // Token rejected — session expired
+          logout();
+          navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
+          return;
+        }
         
         if (response.ok) {
           const data = await response.json();
@@ -215,16 +223,15 @@ const HomeTutorOnboarding: React.FC = () => {
     };
 
     checkProfile();
-  }, [user, navigate]);
+  }, [user, token, authLoading, navigate, logout]);
 
   // Fetch pre-fill data from student profile
   useEffect(() => {
     const fetchPreFillData = async () => {
-      if (!user) return;
+      if (authLoading || !user || !token) return;
 
       try {
-        const token = localStorage.getItem('authToken');
-        const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/pre-fill`, {
+        const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/pre-fill`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
 
@@ -266,7 +273,7 @@ const HomeTutorOnboarding: React.FC = () => {
     };
 
     fetchPreFillData();
-  }, [user]);
+  }, [user, token, authLoading]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -383,8 +390,13 @@ const HomeTutorOnboarding: React.FC = () => {
     setError('');
 
     try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/register`, {
+      if (!token) {
+        logout();
+        navigate('/login', { state: { message: 'Please log in to register as a tutor.' } });
+        return;
+      }
+
+      const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -392,6 +404,12 @@ const HomeTutorOnboarding: React.FC = () => {
         },
         body: JSON.stringify(formData)
       });
+
+      if (response.status === 401) {
+        logout();
+        navigate('/login', { state: { message: 'Session expired. Please log in and try again.' } });
+        return;
+      }
 
       const data = await response.json();
 

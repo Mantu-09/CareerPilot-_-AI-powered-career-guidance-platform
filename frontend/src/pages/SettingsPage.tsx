@@ -22,9 +22,11 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
-  const { user, isAuthenticated, isLoading, logout } = useAuth();
+  const { user, token, isAuthenticated, isLoading, logout } = useAuth();
   const [activeTab, setActiveTab] = useState('security');
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -83,8 +85,7 @@ const SettingsPage: React.FC = () => {
     setIsChangingPassword(true);
 
     try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch('http://localhost:3001/api/v1/users/change-password', {
+      const response = await fetch(`${API_BASE_URL}/api/v1/users/change-password`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -113,8 +114,7 @@ const SettingsPage: React.FC = () => {
 
   const handleDeleteAccount = async () => {
     try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch('http://localhost:3001/api/v1/users/account', {
+      const response = await fetch(`${API_BASE_URL}/api/v1/users/account`, {
         method: 'DELETE',
         headers: {
           'Authorization': `Bearer ${token}`
