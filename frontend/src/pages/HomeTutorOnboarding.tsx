@@ -88,7 +88,14 @@ const HomeTutorOnboarding: React.FC = () => {
   const isTokenErrorMessage = (message?: string): boolean => {
     if (!message) return false;
     const normalized = message.toLowerCase();
-    return normalized.includes('invalid or expired token') || normalized.includes('authentication required');
+    return normalized.includes('invalid or expired token') || normalized.includes('authentication required') || normalized.includes('invalid token');
+  };
+
+  const normalizeToken = (value: string | null | undefined): string | null => {
+    if (!value) return null;
+    const trimmed = value.trim();
+    if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
+    return trimmed;
   };
 
   const refreshAccessToken = async (): Promise<string | null> => {
@@ -123,7 +130,7 @@ const HomeTutorOnboarding: React.FC = () => {
     init: RequestInit = {}
   ): Promise<Response | null> => {
     const existingHeaders = init.headers ? (init.headers as Record<string, string>) : {};
-    const accessToken = localStorage.getItem('authToken') || token;
+    const accessToken = normalizeToken(token) || normalizeToken(localStorage.getItem('authToken'));
 
     if (!accessToken) return null;
 
