@@ -7,8 +7,9 @@ import {
   X, Check, ChevronLeft, ChevronRight,
   TrendingUp, Target, Layers, Wifi
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
-const API_BASE = 'http://localhost:3001/api/v1/coaching';
+const API_BASE = `${API_BASE_URL}/api/v1/coaching`;
 
 // Types
 interface Coaching {

@@ -22,9 +22,10 @@ import {
   Globe
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
-const AUTH_API = process.env.REACT_APP_API_URL || 'http://localhost:3001';
-const TEACHER_API = process.env.REACT_APP_TEACHER_API_URL || 'http://localhost:3010';
+const AUTH_API = API_BASE_URL;
+const TEACHER_API = process.env.REACT_APP_TEACHER_API_URL || API_BASE_URL;
 
 // Types
 interface Subject {

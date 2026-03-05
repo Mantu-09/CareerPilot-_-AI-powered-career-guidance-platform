@@ -1,3 +1,4 @@
+import { API_BASE_URL } from '../config/apiBaseUrl';
 /**
  * Image Upload Service
  * Handles all image uploads to Cloudinary through the backend API
@@ -5,8 +6,6 @@
  * SECURITY: All uploads go through our backend API which handles Cloudinary credentials
  * Never expose Cloudinary API secret to frontend!
  */
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 export const UPLOAD_FOLDERS = {
   PROFILE_IMAGES: 'careerpilot/profiles',

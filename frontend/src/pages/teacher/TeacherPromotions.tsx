@@ -6,14 +6,13 @@ import {
   ChevronRight, Award
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 const TEACHER_SERVICE = process.env.REACT_APP_TEACHER_API_URL
   ? process.env.REACT_APP_TEACHER_API_URL.replace(/\/api\/v1\/teachers\/?$/, '')
-  : 'http://localhost:3010';
+  : API_BASE_URL;
 
-const AUTH_BASE_URL = process.env.REACT_APP_API_URL
-  ? process.env.REACT_APP_API_URL.replace(/\/api\/v1\/auth\/?$/, '').replace(/\/api\/v1\/?$/, '')
-  : 'http://localhost:3001';
+const AUTH_BASE_URL = API_BASE_URL;
 
 // ────────── Types ──────────
 interface StudentResult {

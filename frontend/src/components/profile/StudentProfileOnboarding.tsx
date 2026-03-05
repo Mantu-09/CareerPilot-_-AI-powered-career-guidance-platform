@@ -4,8 +4,7 @@ import {
   User, GraduationCap, BookOpen, Target, Heart, Wallet, MessageCircle,
   ChevronRight, ChevronLeft, Check, Sparkles, AlertCircle
 } from 'lucide-react';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface OnboardingData {
   // Step 1: Personal Info

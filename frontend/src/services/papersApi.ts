@@ -1,9 +1,10 @@
 import axios from 'axios';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
-const API_BASE_URL = process.env.REACT_APP_PAPERS_API_URL || 'http://localhost:3008/api';
+const PAPERS_API_URL = process.env.REACT_APP_PAPERS_API_URL || `${API_BASE_URL}/api`;
 
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: PAPERS_API_URL,
   headers: {
     'Content-Type': 'application/json',
   },

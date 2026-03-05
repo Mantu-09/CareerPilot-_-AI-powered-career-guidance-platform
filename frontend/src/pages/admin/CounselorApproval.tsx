@@ -22,6 +22,7 @@ import {
   Brain,
   Heart
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface CounselorApplication {
   id: string;
@@ -83,7 +84,7 @@ const CounselorApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/counselors/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
+        `${API_BASE_URL}/api/v1/admin/counselors/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -144,7 +145,7 @@ const CounselorApproval: React.FC = () => {
       console.log('Reviewing counselor application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/counselors/applications/${selectedApplication.id}/review`,
+        `${API_BASE_URL}/api/v1/admin/counselors/applications/${selectedApplication.id}/review`,
         {
           method: 'POST',
           headers: {

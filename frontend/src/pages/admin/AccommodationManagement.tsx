@@ -21,6 +21,7 @@ import {
   Building2,
   Edit,
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface Property {
   id: string;
@@ -97,7 +98,7 @@ interface AccommodationStats {
   ownerApplications: number;
 }
 
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009/api/v1/accommodation';
+
 
 // Image type for property photos
 interface PropertyImage {

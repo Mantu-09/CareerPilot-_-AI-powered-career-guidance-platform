@@ -14,6 +14,7 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface AuditLogEntry {
   id: string;
@@ -29,8 +30,6 @@ interface AuditLogEntry {
   newValue?: object;
   createdAt: string;
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const ACTION_TYPES = [
   'user_login',

@@ -1,9 +1,9 @@
+import { API_BASE_URL } from '../config/apiBaseUrl';
 /**
  * Roommate Feature API Service
  * Centralized API calls for the Find Roommate feature
  */
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 const ROOMMATE_API = `${API_BASE_URL}/api/v1/roommate`;
 
 // Helper to get auth headers

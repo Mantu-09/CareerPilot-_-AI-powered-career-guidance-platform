@@ -24,8 +24,7 @@ import {
   Eye,
   Loader2,
 } from 'lucide-react';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 const subjectsList = [
   'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Hindi',

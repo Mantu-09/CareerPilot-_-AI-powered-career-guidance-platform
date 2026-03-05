@@ -33,6 +33,7 @@ import {
   Trash2,
   RotateCcw
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface TeacherApplication {
   id: string;
@@ -148,7 +149,7 @@ const TeacherApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
+        `${API_BASE_URL}/api/v1/admin/teachers/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -209,7 +210,7 @@ const TeacherApproval: React.FC = () => {
       console.log('Reviewing application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/applications/${selectedApplication.id}/review`,
+        `${API_BASE_URL}/api/v1/admin/teachers/applications/${selectedApplication.id}/review`,
         {
           method: 'POST',
           headers: {
@@ -257,7 +258,7 @@ const TeacherApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/${selectedApplication.id}`,
+        `${API_BASE_URL}/api/v1/admin/teachers/${selectedApplication.id}`,
         {
           method: 'PUT',
           headers: {
@@ -314,7 +315,7 @@ const TeacherApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/${selectedApplication.id}`,
+        `${API_BASE_URL}/api/v1/admin/teachers/${selectedApplication.id}`,
         {
           method: 'DELETE',
           headers: {
@@ -372,7 +373,7 @@ const TeacherApproval: React.FC = () => {
     try {
       const token = localStorage.getItem('authToken');
       const response = await fetch(
-        `${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/admin/teachers/direct-add`,
+        `${API_BASE_URL}/api/v1/admin/teachers/direct-add`,
         {
           method: 'POST',
           headers: {

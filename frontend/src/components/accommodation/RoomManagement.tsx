@@ -12,8 +12,9 @@ import {
   Sofa,
   Bath
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
 
 interface Room {
   id?: string;

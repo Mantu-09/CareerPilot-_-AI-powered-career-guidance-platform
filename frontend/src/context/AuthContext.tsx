@@ -245,7 +245,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     } catch (error: any) {
       console.error('Login error:', error);
       if (error?.message?.includes('Failed to fetch') || error?.message?.includes('NetworkError') || error?.name === 'TypeError') {
-        return { success: false, error: 'Cannot reach the server. Please make sure the backend is running on port 3001.' };
+        return { success: false, error: 'Cannot reach the server. Please check your internet connection and try again.' };
       }
       return { success: false, error: 'Network error. Please try again.' };
     }
@@ -290,7 +290,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           continue;
         }
         if (error?.message?.includes('Failed to fetch') || error?.message?.includes('NetworkError') || error?.name === 'TypeError') {
-          return { success: false, error: 'Cannot reach the server. Please make sure the backend is running on port 3001.' };
+          return { success: false, error: 'Cannot reach the server. Please check your internet connection and try again.' };
         }
         return { success: false, error: 'Network error. Please try again.' };
       }

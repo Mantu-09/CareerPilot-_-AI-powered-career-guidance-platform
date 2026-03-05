@@ -12,6 +12,7 @@ import {
   PieChart,
   Activity
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // Progress bar segment component to avoid inline style linting issues
 // eslint-disable-next-line react/forbid-component-props
@@ -64,8 +65,6 @@ interface AnalyticsData {
     rate: number;
   }[];
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const Analytics: React.FC = () => {
   const [analytics, setAnalytics] = useState<AnalyticsData | null>(null);

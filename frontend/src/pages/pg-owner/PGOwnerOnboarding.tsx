@@ -21,6 +21,7 @@ import {
   WashingMachine
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface FormData {
   // Owner Info
@@ -171,7 +172,7 @@ const PGOwnerOnboarding: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/auth/pg-owner-application`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/auth/pg-owner-application`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
