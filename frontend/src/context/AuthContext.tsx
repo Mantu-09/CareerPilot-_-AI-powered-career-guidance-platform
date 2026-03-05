@@ -52,6 +52,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [isLoading, setIsLoading] = useState(true);
   const refreshTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  const normalizeToken = useCallback((value: string | null): string | null => {
+    if (!value) return null;
+    const trimmed = value.trim();
+    if (!trimmed || trimmed === 'null' || trimmed === 'undefined') return null;
+    return trimmed;
+  }, []);
+
   /**
    * Force logout & redirect to login page.
    * Called when token is invalid/expired and refresh also fails.
@@ -149,7 +156,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
 
       // 2. Fall back to checking stored auth
-      const storedToken = localStorage.getItem('authToken');
+      const storedToken = normalizeToken(localStorage.getItem('authToken'));
       const storedUser = localStorage.getItem('authUser');
       
       if (storedToken && storedUser) {
@@ -207,7 +214,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [normalizeToken]);
 
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
     try {
