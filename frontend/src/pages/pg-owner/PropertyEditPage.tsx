@@ -13,8 +13,9 @@ import {
   CheckCircle
 } from 'lucide-react';
 import RoomManagement from '../../components/accommodation/RoomManagement';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
 
 interface Property {
   id: string;

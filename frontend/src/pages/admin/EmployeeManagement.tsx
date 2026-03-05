@@ -13,6 +13,7 @@ import {
   Briefcase,
   Shield
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface Employee {
   id: string;
@@ -30,8 +31,6 @@ interface Employee {
   reportingTo?: string;
   createdAt: string;
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const ADMIN_ROLES = [
   { value: 'platform_admin', label: 'Platform Admin', description: 'Full platform management access' },

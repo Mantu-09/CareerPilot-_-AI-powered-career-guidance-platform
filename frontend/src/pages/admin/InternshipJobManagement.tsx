@@ -20,6 +20,7 @@ import {
   TrendingUp,
   Target
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // Types
 interface Job {
@@ -104,8 +105,6 @@ interface JobStats {
   jobsByCategory: { category: string; count: number }[];
   applicationsByStatus: { status: string; count: number }[];
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 // Job categories
 const JOB_CATEGORIES = [

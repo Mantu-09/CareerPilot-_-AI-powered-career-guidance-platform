@@ -28,6 +28,7 @@ import {
   ThumbsDown,
   RefreshCw
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // Types
 interface College {
@@ -142,8 +143,6 @@ interface CollegeStats {
   collegesByState: { state: string; count: number }[];
   topRatedColleges: { name: string; rating: number }[];
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 // Constants
 const COLLEGE_TYPES = [

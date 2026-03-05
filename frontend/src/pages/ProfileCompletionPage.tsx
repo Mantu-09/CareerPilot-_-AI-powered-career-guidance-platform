@@ -4,8 +4,7 @@ import { motion } from 'framer-motion';
 import StudentProfileOnboarding from '../components/profile/StudentProfileOnboarding';
 import { ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface ProfileStatus {
   hasProfile: boolean;

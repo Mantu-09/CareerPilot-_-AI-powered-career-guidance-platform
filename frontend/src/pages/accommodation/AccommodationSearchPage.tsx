@@ -2,9 +2,10 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '../../components/common';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // API Base URL for accommodation service
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009';
+
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
@@ -751,7 +752,7 @@ const AccommodationSearchPage: React.FC = () => {
       params.set('sortBy', filters.sortBy);
       params.set('page', currentPage.toString());
 
-      const response = await fetch(`http://localhost:3009/api/v1/accommodation/search?${params}`);
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search?${params}`);
       const data = await response.json();
       
       if (data.success) {
@@ -774,7 +775,7 @@ const AccommodationSearchPage: React.FC = () => {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:3009/api/v1/accommodation/search/suggestions?query=${query}`);
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search/suggestions?query=${query}`);
       const data = await response.json();
       if (data.success) {
         setSuggestions(data.data?.suggestions?.map((s: any) => s.text) || []);

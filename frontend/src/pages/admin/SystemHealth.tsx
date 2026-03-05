@@ -13,6 +13,7 @@ import {
   Zap,
   MemoryStick
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface ServiceStatus {
   name: string;
@@ -45,8 +46,6 @@ interface SystemMetrics {
     queryTime: number;
   };
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const SystemHealth: React.FC = () => {
   const [services, setServices] = useState<ServiceStatus[]>([]);

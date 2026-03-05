@@ -17,6 +17,7 @@ import {
   BarChart3,
   RefreshCw
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface Paper {
   id: string;
@@ -51,7 +52,7 @@ interface PaperStats {
   topDownloaded: { title: string; downloads: number }[];
 }
 
-const API_BASE_URL = process.env.REACT_APP_PAPERS_API_URL || 'http://localhost:3008/api';
+
 
 const PapersManagement: React.FC = () => {
   const [papers, setPapers] = useState<Paper[]>([]);

@@ -4,12 +4,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 // Google Maps embedded via iframe - no JS API needed
 import { useAuthGuard } from '../../components/ProtectedRoute';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 // Google Maps API Key - Replace with your actual key
 
-const API_BASE_URL = process.env.REACT_APP_ACCOMMODATION_API_URL || 'http://localhost:3009/api/v1/accommodation';
+
 // Backend root URL for serving static files like uploaded images
-const BACKEND_URL = API_BASE_URL.replace('/api/v1/accommodation', '') || 'http://localhost:3009';
+const BACKEND_URL = API_BASE_URL;
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {

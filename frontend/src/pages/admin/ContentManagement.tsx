@@ -18,6 +18,7 @@ import {
   Download,
   Upload
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface College {
   id: string;
@@ -99,7 +100,7 @@ const ContentManagement: React.FC = () => {
       
       // Try to fetch from real APIs
       try {
-        const collegesRes = await fetch('http://localhost:3004/api/v1/colleges', {
+        const collegesRes = await fetch(`${API_BASE_URL}/api/v1/colleges`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (collegesRes.ok) {

@@ -19,6 +19,7 @@ import {
   Heart,  MessageCircle
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface CounselorFormData {
   // Personal Information
@@ -223,7 +224,7 @@ const CounselorOnboarding: React.FC = () => {
       console.log('Auth token present:', !!authToken);
 
       // Submit to backend API
-      const response = await fetch(`${process.env.REACT_APP_API_URL || 'http://localhost:3001'}/api/v1/auth/counselor-application`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/auth/counselor-application`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('authToken')}`

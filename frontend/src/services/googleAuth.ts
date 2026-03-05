@@ -15,8 +15,7 @@
 
 import { signInWithPopup, signInWithRedirect, getRedirectResult, UserCredential } from 'firebase/auth';
 import { auth, googleProvider } from '../config/firebase';
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 export interface GoogleLoginResult {
   success: boolean;

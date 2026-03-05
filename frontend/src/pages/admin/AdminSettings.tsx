@@ -13,6 +13,7 @@ import {
   CheckCircle,
   Info
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface PlatformSettings {
   general: {
@@ -46,8 +47,6 @@ interface PlatformSettings {
     analyticsId: string;
   };
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const AdminSettings: React.FC = () => {
   const [settings, setSettings] = useState<PlatformSettings>({

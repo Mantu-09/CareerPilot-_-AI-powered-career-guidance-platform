@@ -14,6 +14,7 @@ import {
   ChevronRight,
   X
 } from 'lucide-react';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface User {
   id: string;
@@ -25,8 +26,6 @@ interface User {
   createdAt: string;
   lastLoginAt?: string;
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const UserManagement: React.FC = () => {
   const [users, setUsers] = useState<User[]>([]);

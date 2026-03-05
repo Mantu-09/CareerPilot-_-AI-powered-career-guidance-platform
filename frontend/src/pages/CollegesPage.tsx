@@ -26,6 +26,7 @@ import {
   RefreshCw
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface College {
   id: string;
@@ -88,8 +89,6 @@ interface FilterOptions {
   categories: string[];
   states: string[];
 }
-
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const CollegesPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
