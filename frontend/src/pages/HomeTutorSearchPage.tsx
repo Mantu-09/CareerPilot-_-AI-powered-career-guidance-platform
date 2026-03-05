@@ -18,9 +18,10 @@ import {
   MessageCircle,
   SlidersHorizontal,
   Loader2,
-  Trash2,} from 'lucide-react';
+  Trash2,
+} from 'lucide-react';
 
-const AUTH_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 interface HomeTutor {
   id: string;
@@ -78,7 +79,7 @@ const resolveImageUrl = (imagePath: string | null | undefined): string | null =>
 
 const HomeTutorSearchPage: React.FC = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, token, logout } = useAuth();
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
   const [loading, setLoading] = useState(true);
@@ -147,7 +148,7 @@ const HomeTutorSearchPage: React.FC = () => {
       if (minRate) params.append('min_rate', minRate);
       if (maxRate) params.append('max_rate', maxRate);
 
-      const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/search?${params}`);
+      const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/search?${params}`);
       const data = await response.json();
 
       if (data.success) {
@@ -193,7 +194,7 @@ const HomeTutorSearchPage: React.FC = () => {
   const fetchReviews = async (tutorId: string) => {
     setReviewsLoading(true);
     try {
-      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${tutorId}/reviews?limit=50`);
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/${tutorId}/reviews?limit=50`);
       const data = await res.json();
       if (data.success) {
         setReviews(data.data.reviews);
@@ -233,8 +234,7 @@ const HomeTutorSearchPage: React.FC = () => {
     setSubmittingReview(true);
     setReviewMessage(null);
     try {
-      const token = localStorage.getItem('authToken');
-      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -273,8 +273,7 @@ const HomeTutorSearchPage: React.FC = () => {
     if (!selectedTutor) return;
     setSubmittingReview(true);
     try {
-      const token = localStorage.getItem('authToken');
-      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/${selectedTutor.id}/reviews`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` },
       });
@@ -476,8 +475,7 @@ const HomeTutorSearchPage: React.FC = () => {
       setError('');
 
       try {
-        const token = localStorage.getItem('authToken');
-        const response = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/contact`, {
+        const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/contact`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
