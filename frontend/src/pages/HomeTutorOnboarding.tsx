@@ -84,6 +84,66 @@ const HomeTutorOnboarding: React.FC = () => {
   const [success, setSuccess] = useState(false);
   const [checkingProfile, setCheckingProfile] = useState(true);
   const [preFilledFields, setPreFilledFields] = useState<Set<string>>(new Set());
+
+  const refreshAccessToken = async (): Promise<string | null> => {
+    const storedRefreshToken = localStorage.getItem('refreshToken');
+    if (!storedRefreshToken) return null;
+
+    try {
+      const refreshRes = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken: storedRefreshToken }),
+      });
+
+      const refreshData = await refreshRes.json();
+      if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
+        const newAccessToken = refreshData.data.token;
+        localStorage.setItem('authToken', newAccessToken);
+        if (refreshData.data.refreshToken) {
+          localStorage.setItem('refreshToken', refreshData.data.refreshToken);
+        }
+        return newAccessToken;
+      }
+    } catch {
+      // Ignore and return null to trigger logout flow
+    }
+
+    return null;
+  };
+
+  const fetchWithAuthRetry = async (
+    url: string,
+    init: RequestInit = {}
+  ): Promise<Response | null> => {
+    const existingHeaders = init.headers ? (init.headers as Record<string, string>) : {};
+    const accessToken = localStorage.getItem('authToken') || token;
+
+    if (!accessToken) return null;
+
+    let response = await fetch(url, {
+      ...init,
+      headers: {
+        ...existingHeaders,
+        Authorization: `Bearer ${accessToken}`,
+      },
+    });
+
+    if (response.status !== 401) return response;
+
+    const newAccessToken = await refreshAccessToken();
+    if (!newAccessToken) return response;
+
+    response = await fetch(url, {
+      ...init,
+      headers: {
+        ...existingHeaders,
+        Authorization: `Bearer ${newAccessToken}`,
+      },
+    });
+
+    return response;
+  };
   
   const totalSteps = 6;
 
@@ -195,9 +255,12 @@ const HomeTutorOnboarding: React.FC = () => {
       }
 
       try {
-        const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const response = await fetchWithAuthRetry(`${API_BASE_URL}/api/v1/home-tutors/my-profile`);
+
+        if (!response) {
+          navigate('/login', { state: { message: 'Please log in again.' } });
+          return;
+        }
 
         if (response.status === 401) {
           // Token rejected — session expired
@@ -231,9 +294,13 @@ const HomeTutorOnboarding: React.FC = () => {
       if (authLoading || !user || !token) return;
 
       try {
-        const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/pre-fill`, {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
+        const response = await fetchWithAuthRetry(`${API_BASE_URL}/api/v1/home-tutors/pre-fill`);
+
+        if (!response || response.status === 401) {
+          logout();
+          navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
+          return;
+        }
 
         if (response.ok) {
           const result = await response.json();
@@ -273,7 +340,7 @@ const HomeTutorOnboarding: React.FC = () => {
     };
 
     fetchPreFillData();
-  }, [user, token, authLoading]);
+  }, [user, token, authLoading, logout, navigate]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
@@ -396,14 +463,19 @@ const HomeTutorOnboarding: React.FC = () => {
         return;
       }
 
-      const response = await fetch(`${API_BASE_URL}/api/v1/home-tutors/register`, {
+      const response = await fetchWithAuthRetry(`${API_BASE_URL}/api/v1/home-tutors/register`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
+          'Content-Type': 'application/json'
         },
         body: JSON.stringify(formData)
       });
+
+      if (!response) {
+        logout();
+        navigate('/login', { state: { message: 'Please log in and try again.' } });
+        return;
+      }
 
       if (response.status === 401) {
         logout();
