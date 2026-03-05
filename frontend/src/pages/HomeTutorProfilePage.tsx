@@ -25,7 +25,7 @@ import {
   Loader2,
 } from 'lucide-react';
 
-const AUTH_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:3001';
 
 const subjectsList = [
   'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English', 'Hindi',
@@ -72,7 +72,7 @@ const toggleArrayItem = (arr: string[], item: string): string[] =>
 const HomeTutorProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, token, isLoading: authLoading, logout } = useAuth();
   const [tutorProfile, setTutorProfile] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(false);
@@ -85,15 +85,16 @@ const HomeTutorProfilePage: React.FC = () => {
   const [editData, setEditData] = useState<any>({});
 
   const fetchProfile = useCallback(async () => {
+    if (!token) return;
     try {
       setLoading(true);
-      const token = localStorage.getItem('authToken');
-      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/my-profile`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       if (res.status === 401) {
-        navigate('/login');
+        logout();
+        navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
         return;
       }
 
@@ -113,22 +114,27 @@ const HomeTutorProfilePage: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [navigate]);
+  }, [navigate, token, logout]);
 
   useEffect(() => {
-    if (!user) {
+    if (authLoading) return;
+    if (!user || !token) {
       navigate('/login');
       return;
     }
     fetchProfile();
-  }, [user, fetchProfile, navigate]);
+  }, [user, token, authLoading, fetchProfile, navigate]);
 
   const handleSave = async () => {
     setSaving(true);
     setMessage(null);
     try {
-      const token = localStorage.getItem('authToken');
-      const res = await fetch(`${AUTH_BASE_URL}/api/v1/home-tutors/my-profile`, {
+      if (!token) {
+        logout();
+        navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
+        return;
+      }
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
