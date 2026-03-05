@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -97,7 +97,7 @@ const HomeTutorOnboarding: React.FC = () => {
     return trimmed;
   };
 
-  const refreshAccessToken = async (): Promise<string | null> => {
+  const refreshAccessToken = useCallback(async (): Promise<string | null> => {
     const storedRefreshToken = localStorage.getItem('refreshToken');
     if (!storedRefreshToken) return null;
 
@@ -122,9 +122,9 @@ const HomeTutorOnboarding: React.FC = () => {
     }
 
     return null;
-  };
+  }, []);
 
-  const fetchWithAuthRetry = async (
+  const fetchWithAuthRetry = useCallback(async (
     url: string,
     init: RequestInit = {}
   ): Promise<Response | null> => {
@@ -155,7 +155,7 @@ const HomeTutorOnboarding: React.FC = () => {
     });
 
     return response;
-  };
+  }, [refreshAccessToken, token]);
   
   const totalSteps = 6;
 
@@ -311,7 +311,7 @@ const HomeTutorOnboarding: React.FC = () => {
     };
 
     checkProfile();
-  }, [user, token, authLoading, navigate, logout]);
+  }, [user, token, authLoading, navigate, logout, fetchWithAuthRetry]);
 
   // Fetch pre-fill data from student profile
   useEffect(() => {
@@ -378,7 +378,7 @@ const HomeTutorOnboarding: React.FC = () => {
     };
 
     fetchPreFillData();
-  }, [user, token, authLoading, logout, navigate]);
+  }, [user, token, authLoading, logout, navigate, fetchWithAuthRetry]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
