@@ -85,6 +85,12 @@ const HomeTutorOnboarding: React.FC = () => {
   const [checkingProfile, setCheckingProfile] = useState(true);
   const [preFilledFields, setPreFilledFields] = useState<Set<string>>(new Set());
 
+  const isTokenErrorMessage = (message?: string): boolean => {
+    if (!message) return false;
+    const normalized = message.toLowerCase();
+    return normalized.includes('invalid or expired token') || normalized.includes('authentication required');
+  };
+
   const refreshAccessToken = async (): Promise<string | null> => {
     const storedRefreshToken = localStorage.getItem('refreshToken');
     if (!storedRefreshToken) return null;
@@ -268,6 +274,19 @@ const HomeTutorOnboarding: React.FC = () => {
           navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
           return;
         }
+
+        if (!response.ok) {
+          try {
+            const failedData = await response.json();
+            if (isTokenErrorMessage(failedData?.message)) {
+              logout();
+              navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
+              return;
+            }
+          } catch {
+            // Ignore parsing failures for non-JSON error responses
+          }
+        }
         
         if (response.ok) {
           const data = await response.json();
@@ -300,6 +319,19 @@ const HomeTutorOnboarding: React.FC = () => {
           logout();
           navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
           return;
+        }
+
+        if (!response.ok) {
+          try {
+            const failedData = await response.json();
+            if (isTokenErrorMessage(failedData?.message)) {
+              logout();
+              navigate('/login', { state: { message: 'Session expired. Please log in again.' } });
+              return;
+            }
+          } catch {
+            // Ignore parsing failures for non-JSON error responses
+          }
         }
 
         if (response.ok) {
@@ -484,6 +516,12 @@ const HomeTutorOnboarding: React.FC = () => {
       }
 
       const data = await response.json();
+
+      if (isTokenErrorMessage(data?.message)) {
+        logout();
+        navigate('/login', { state: { message: 'Session expired. Please log in and try again.' } });
+        return;
+      }
 
       if (data.success) {
         setSuccess(true);

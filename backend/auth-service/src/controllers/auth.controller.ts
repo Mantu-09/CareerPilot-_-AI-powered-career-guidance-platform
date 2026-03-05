@@ -231,10 +231,19 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
       });
     }
 
+    const refreshSecret = process.env.JWT_REFRESH_SECRET;
+    if (!refreshSecret) {
+      logger.error('JWT_REFRESH_SECRET is not configured');
+      return res.status(500).json({
+        success: false,
+        message: 'Server configuration error',
+      });
+    }
+
     // Verify refresh token
     const decoded = jwt.verify(
       token,
-      process.env.JWT_REFRESH_SECRET || 'your_refresh_secret'
+      refreshSecret
     ) as { userId: string };
 
     // Find user
