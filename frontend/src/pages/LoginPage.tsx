@@ -50,7 +50,8 @@ const LoginPage: React.FC = () => {
       const isNewGoogleUser = sessionStorage.getItem('google_new_user');
       if (isNewGoogleUser) {
         sessionStorage.removeItem('google_new_user');
-        navigate('/profile/complete');
+        // Go to homepage — ProfileCompletionPrompt banner will nudge profile completion
+        navigate('/');
         return;
       }
       // Redirect admin users to admin dashboard, or back to intended page
@@ -80,7 +81,8 @@ const LoginPage: React.FC = () => {
       const result = await login(formData.email, formData.password);
       
       if (result.success) {
-        navigate(redirectTo);
+        // Let the useEffect handle redirect (it checks admin role etc.)
+        // This prevents double-navigation for admin users
       } else {
         setError(result.error || 'Invalid email or password');
       }

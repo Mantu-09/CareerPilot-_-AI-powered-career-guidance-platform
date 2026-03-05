@@ -109,7 +109,11 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
       success: true,
       message: 'User registered successfully',
       data: {
-        user: user.toJSON(),
+        user: {
+          ...user.toJSON(),
+          firstName: firstName || '',
+          lastName: lastName || '',
+        },
         token,
         refreshToken,
       },
@@ -166,6 +170,13 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
       return res.status(403).json({
         success: false,
         message: 'Account has been suspended. Please contact support.',
+      });
+    }
+
+    if (user.status === UserStatus.INACTIVE) {
+      return res.status(403).json({
+        success: false,
+        message: 'Account is inactive. Please contact support to reactivate.',
       });
     }
 

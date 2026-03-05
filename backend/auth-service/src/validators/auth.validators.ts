@@ -5,6 +5,14 @@ import { UserRole } from '../types';
  * Register Validation Schema
  */
 export const registerSchema = Joi.object({
+  firstName: Joi.string()
+    .optional()
+    .allow(''),
+
+  lastName: Joi.string()
+    .optional()
+    .allow(''),
+
   email: Joi.string()
     .email()
     .required()
