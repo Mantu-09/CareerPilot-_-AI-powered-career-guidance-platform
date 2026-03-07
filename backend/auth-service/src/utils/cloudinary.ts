@@ -21,6 +21,7 @@ export const UPLOAD_FOLDERS = {
   PROFILE_IMAGES: 'careerpilot/profiles',
   COVER_IMAGES: 'careerpilot/covers',
   TEACHER_IMAGES: 'careerpilot/teachers',
+  TUTOR_IMAGES: 'careerpilot/tutors',
   COUNSELOR_IMAGES: 'careerpilot/counselors',
   COLLEGE_IMAGES: 'careerpilot/colleges',
   ACCOMMODATION_IMAGES: 'careerpilot/accommodations',
