@@ -78,7 +78,7 @@ const resolveImageUrl = (imagePath: string | null | undefined): string | null =>
 
 const HomeTutorSearchPage: React.FC = () => {
   const navigate = useNavigate();
-  const { user, token, logout } = useAuth();
+  const { user, token } = useAuth();
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
   const [loading, setLoading] = useState(true);
