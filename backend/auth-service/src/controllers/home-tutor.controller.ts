@@ -6,9 +6,6 @@
 
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import fs from 'fs';
-import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
 import HomeTutor, { VerificationStatus, TutorType, Gender } from '../models/HomeTutor.model';
 import TutorContactRequest, { ContactRequestStatus } from '../models/TutorContactRequest.model';
 import TutorReview from '../models/TutorReview.model';
@@ -16,31 +13,21 @@ import User from '../models/User.model';
 import UserProfile from '../models/UserProfile.model';
 import { AuthRequest } from '../middleware/auth.middleware';
 import { logger } from '../utils/logger';
-
-// Setup uploads directory for tutor photos
-const TUTOR_UPLOADS_DIR = path.join(__dirname, '../../uploads/tutors');
-if (!fs.existsSync(TUTOR_UPLOADS_DIR)) {
-  fs.mkdirSync(TUTOR_UPLOADS_DIR, { recursive: true });
-}
+import { uploadBase64Image, UPLOAD_FOLDERS } from '../utils/cloudinary';
 
 /**
- * Save base64 image to disk and return the relative URL
+ * Upload a base64 image to Cloudinary and return the secure URL.
+ * Falls back to null if the upload fails or data is invalid.
  */
-const saveBase64Image = (base64Data: string, prefix: string): string | null => {
+const uploadTutorImage = async (base64Data: string, prefix: string): Promise<string | null> => {
   if (!base64Data || typeof base64Data !== 'string' || !base64Data.startsWith('data:image')) {
     return null;
   }
-  
-  const matches = base64Data.match(/^data:image\/(\w+);base64,(.+)$/);
-  if (!matches) return null;
-  
-  const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
-  const data = matches[2];
-  const filename = `${prefix}-${uuidv4()}.${ext}`;
-  const filepath = path.join(TUTOR_UPLOADS_DIR, filename);
-  
-  fs.writeFileSync(filepath, data, 'base64');
-  return `/uploads/tutors/${filename}`;
+  const result = await uploadBase64Image(base64Data, {
+    folder: UPLOAD_FOLDERS.TUTOR_IMAGES,
+    publicId: `${prefix}-${Date.now()}`,
+  });
+  return result.success && result.secureUrl ? result.secureUrl : null;
 };
 
 /**
@@ -120,23 +107,32 @@ export const registerAsTutor = async (req: AuthRequest, res: Response) => {
       });
     }
 
-    // Process images
+    // Process images — upload to Cloudinary (persistent across deploys)
     let profileImageUrl: string | undefined = undefined;
     let idProofUrl: string | undefined = undefined;
     let educationProofUrl: string | undefined = undefined;
     let addressProofUrl: string | undefined = undefined;
 
     if (profile_image) {
-      profileImageUrl = saveBase64Image(profile_image, 'profile') || undefined;
+      profileImageUrl = (await uploadTutorImage(profile_image, 'profile')) || undefined;
     }
+
+    // If no profile photo uploaded, fall back to the student's profile avatar
+    if (!profileImageUrl) {
+      const userProfile = await UserProfile.findOne({ where: { userId } });
+      if (userProfile?.avatarUrl) {
+        profileImageUrl = userProfile.avatarUrl;
+      }
+    }
+
     if (id_proof_image) {
-      idProofUrl = saveBase64Image(id_proof_image, 'id-proof') || undefined;
+      idProofUrl = (await uploadTutorImage(id_proof_image, 'id-proof')) || undefined;
     }
     if (education_proof_image) {
-      educationProofUrl = saveBase64Image(education_proof_image, 'edu-proof') || undefined;
+      educationProofUrl = (await uploadTutorImage(education_proof_image, 'edu-proof')) || undefined;
     }
     if (address_proof_image) {
-      addressProofUrl = saveBase64Image(address_proof_image, 'addr-proof') || undefined;
+      addressProofUrl = (await uploadTutorImage(address_proof_image, 'addr-proof')) || undefined;
     }
 
     // Sanitize integer fields - convert empty strings to proper defaults
@@ -288,9 +284,9 @@ export const updateTutorProfile = async (req: AuthRequest, res: Response) => {
 
     const updateData: any = { ...req.body };
 
-    // Process profile image if updated
+    // Process profile image if updated — upload to Cloudinary
     if (updateData.profile_image && updateData.profile_image.startsWith('data:image')) {
-      updateData.profile_image = saveBase64Image(updateData.profile_image, 'profile');
+      updateData.profile_image = await uploadTutorImage(updateData.profile_image, 'profile');
     }
 
     // Convert arrays to JSON strings
@@ -414,22 +410,54 @@ export const searchTutors = async (req: Request, res: Response) => {
         exclude: ['id_proof_number', 'id_proof_image', 'education_proof_image', 
                   'address_proof_image', 'admin_notes', 'rejection_reason']
       },
+      include: [{
+        model: User,
+        as: 'user',
+        attributes: [],
+        include: [{
+          model: UserProfile,
+          as: 'profile',
+          attributes: ['avatarUrl'],
+        }],
+      }],
       limit: Number(limit),
       offset,
       order: [[sortBy as string, sortOrder as string]]
     });
 
+    /**
+     * Resolve the best available profile image for a tutor:
+     * 1. Cloudinary URL (starts with https://) — preferred
+     * 2. User's student profile avatarUrl — fallback
+     * 3. null — frontend shows initials
+     */
+    const resolveProfileImage = (tutor: any): string | null => {
+      const img = tutor.profile_image;
+      // If it's a full Cloudinary/external URL, use it directly
+      if (img && (img.startsWith('https://') || img.startsWith('http://'))) return img;
+      // If it's a stale local path (/uploads/...), ignore — file won't exist on Render
+      // Fall back to student avatar
+      const avatar = tutor.user?.profile?.avatarUrl;
+      if (avatar) return avatar;
+      return null;
+    };
+
     // Parse JSON fields for response
-    const parsedTutors = tutors.map(tutor => ({
-      ...tutor.toJSON(),
-      subjects: JSON.parse(tutor.subjects || '[]'),
-      classes: JSON.parse(tutor.classes || '[]'),
-      boards: JSON.parse(tutor.boards || '[]'),
-      languages: JSON.parse(tutor.languages || '[]'),
-      available_days: JSON.parse(tutor.available_days || '[]'),
-      available_time_slots: JSON.parse(tutor.available_time_slots || '{}'),
-      specializations: tutor.specializations ? JSON.parse(tutor.specializations) : []
-    }));
+    const parsedTutors = tutors.map(tutor => {
+      const tutorData = tutor.toJSON();
+      return {
+        ...tutorData,
+        profile_image: resolveProfileImage(tutorData),
+        subjects: JSON.parse(tutor.subjects || '[]'),
+        classes: JSON.parse(tutor.classes || '[]'),
+        boards: JSON.parse(tutor.boards || '[]'),
+        languages: JSON.parse(tutor.languages || '[]'),
+        available_days: JSON.parse(tutor.available_days || '[]'),
+        available_time_slots: JSON.parse(tutor.available_time_slots || '{}'),
+        specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
+        user: undefined, // don't leak joined user data to client
+      };
+    });
 
     res.json({
       success: true,
@@ -469,7 +497,17 @@ export const getTutorById = async (req: Request, res: Response) => {
       attributes: {
         exclude: ['id_proof_number', 'id_proof_image', 'education_proof_image', 
                   'address_proof_image', 'admin_notes', 'rejection_reason']
-      }
+      },
+      include: [{
+        model: User,
+        as: 'user',
+        attributes: [],
+        include: [{
+          model: UserProfile,
+          as: 'profile',
+          attributes: ['avatarUrl'],
+        }],
+      }],
     });
 
     if (!tutor) {
@@ -482,16 +520,25 @@ export const getTutorById = async (req: Request, res: Response) => {
     // Increment profile views
     await tutor.increment('profile_views');
 
+    const raw = tutor.toJSON() as any;
+    // Resolve best profile image (Cloudinary URL > student avatar > null)
+    let profileImage = raw.profile_image;
+    if (!profileImage || (!profileImage.startsWith('https://') && !profileImage.startsWith('http://'))) {
+      profileImage = raw.user?.profile?.avatarUrl || null;
+    }
+
     // Parse JSON fields
     const tutorData = {
-      ...tutor.toJSON(),
+      ...raw,
+      profile_image: profileImage,
       subjects: JSON.parse(tutor.subjects || '[]'),
       classes: JSON.parse(tutor.classes || '[]'),
       boards: JSON.parse(tutor.boards || '[]'),
       languages: JSON.parse(tutor.languages || '[]'),
       available_days: JSON.parse(tutor.available_days || '[]'),
       available_time_slots: JSON.parse(tutor.available_time_slots || '{}'),
-      specializations: tutor.specializations ? JSON.parse(tutor.specializations) : []
+      specializations: tutor.specializations ? JSON.parse(tutor.specializations) : [],
+      user: undefined, // don't leak joined user data
     };
 
     res.json({
