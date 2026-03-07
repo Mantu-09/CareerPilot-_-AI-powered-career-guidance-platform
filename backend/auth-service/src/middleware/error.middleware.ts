@@ -26,12 +26,28 @@ export const errorHandler = (
     stack: err.stack,
   });
 
+  // Handle database connection / timeout errors with a friendly message
+  const dbErrors = [
+    'SequelizeConnectionError',
+    'SequelizeConnectionAcquireTimeoutError',
+    'SequelizeConnectionRefusedError',
+    'SequelizeHostNotFoundError',
+    'SequelizeConnectionTimedOutError',
+  ];
+  if (dbErrors.includes(err.name) || (err.message && err.message.includes('timeout'))) {
+    return res.status(503).json({
+      success: false,
+      message: 'Service is temporarily unavailable. Please try again in a moment.',
+    });
+  }
+
   const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
 
   const errorResponse: ErrorResponse = {
     success: false,
-    message,
+    message: process.env.NODE_ENV === 'production'
+      ? 'Something went wrong. Please try again.'
+      : (err.message || 'Internal Server Error'),
   };
 
   // Include error details in development
