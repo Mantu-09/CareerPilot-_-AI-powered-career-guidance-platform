@@ -23,6 +23,7 @@ import {
   Shield,
   Eye,
   Loader2,
+  Camera,
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
@@ -82,6 +83,47 @@ const HomeTutorProfilePage: React.FC = () => {
 
   // Editable fields
   const [editData, setEditData] = useState<any>({});
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const photoInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !token) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage({ type: 'error', text: 'Photo must be less than 5MB' });
+      return;
+    }
+    if (!file.type.startsWith('image/')) {
+      setMessage({ type: 'error', text: 'Please select an image file' });
+      return;
+    }
+    setUploadingPhoto(true);
+    try {
+      const base64 = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result as string);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ profile_image: base64 }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setMessage({ type: 'success', text: 'Profile photo updated!' });
+        fetchProfile();
+      } else {
+        setMessage({ type: 'error', text: data.message || 'Failed to update photo' });
+      }
+    } catch {
+      setMessage({ type: 'error', text: 'Failed to upload photo' });
+    } finally {
+      setUploadingPhoto(false);
+      if (photoInputRef.current) photoInputRef.current.value = '';
+    }
+  };
 
   const fetchProfile = useCallback(async () => {
     if (!token) return;
@@ -262,12 +304,31 @@ const HomeTutorProfilePage: React.FC = () => {
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="lg:col-span-1 space-y-6">
             <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
               <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-6 text-center">
-                <div className="w-20 h-20 mx-auto rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+                <input
+                  ref={photoInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  aria-label="Upload profile photo"
+                  onChange={handlePhotoUpload}
+                />
+                <div
+                  className="w-20 h-20 mx-auto rounded-full bg-white/20 flex items-center justify-center overflow-hidden relative group cursor-pointer"
+                  onClick={() => photoInputRef.current?.click()}
+                  title="Click to change profile photo"
+                >
                   {tutorProfile.profile_image ? (
                     <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${API_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
                   ) : (
                     <User className="w-10 h-10 text-white" />
                   )}
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
+                    {uploadingPhoto ? (
+                      <Loader2 className="w-6 h-6 text-white animate-spin" />
+                    ) : (
+                      <Camera className="w-6 h-6 text-white" />
+                    )}
+                  </div>
                 </div>
                 <h2 className="text-white text-xl font-bold mt-3">{tutorProfile.full_name}</h2>
                 <p className="text-white/80 text-sm capitalize">{tutorProfile.tutor_type} Tutor</p>
