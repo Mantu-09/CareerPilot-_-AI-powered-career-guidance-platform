@@ -313,16 +313,18 @@ const HomeTutorProfilePage: React.FC = () => {
                   onChange={handlePhotoUpload}
                 />
                 <div
-                  className="w-20 h-20 mx-auto rounded-full bg-white/20 flex items-center justify-center overflow-hidden relative cursor-pointer"
+                  className="relative w-20 h-20 mx-auto cursor-pointer"
                   onClick={() => !uploadingPhoto && photoInputRef.current?.click()}
                   title="Click to change profile photo"
                 >
-                  {tutorProfile.profile_image ? (
-                    <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${API_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
-                  ) : (
-                    <User className="w-10 h-10 text-white" />
-                  )}
-                  <div className="absolute bottom-0 right-0 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md border-2 border-teal-500">
+                  <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+                    {tutorProfile.profile_image ? (
+                      <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${API_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
+                    ) : (
+                      <User className="w-10 h-10 text-white" />
+                    )}
+                  </div>
+                  <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md border-2 border-teal-500">
                     {uploadingPhoto ? (
                       <Loader2 className="w-3.5 h-3.5 text-teal-600 animate-spin" />
                     ) : (
