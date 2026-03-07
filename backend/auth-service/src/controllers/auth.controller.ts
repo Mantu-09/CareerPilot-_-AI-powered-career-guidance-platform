@@ -6,6 +6,7 @@ import { TeacherApplication, CounselorApplication, PGOwnerApplication } from '..
 import { UserRole, UserStatus } from '../types';
 import { logger } from '../utils/logger';
 import { verifyFirebaseToken, isFirebaseConfigured } from '../config/firebase-admin';
+import { ensureConnection } from '../config/database';
 
 /**
  * Generate JWT Token
@@ -35,6 +36,9 @@ const generateRefreshToken = (userId: string): string => {
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password, phone, role: requestedRole, firstName, lastName } = req.body;
+
+    // Ensure DB connection is alive (handles Render cold-start stale pools)
+    await ensureConnection();
 
     // SECURITY: Block any attempt to register as admin role
     const adminRoles = [
@@ -140,6 +144,22 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
         message: messages,
       });
     }
+
+    // Handle database connection / timeout errors
+    const isConnectionError =
+      error.name === 'SequelizeConnectionError' ||
+      error.name === 'SequelizeConnectionAcquireTimeoutError' ||
+      error.name === 'SequelizeConnectionRefusedError' ||
+      error.name === 'SequelizeHostNotFoundError' ||
+      error.name === 'SequelizeConnectionTimedOutError' ||
+      (error.message && error.message.includes('timeout'));
+
+    if (isConnectionError) {
+      return res.status(503).json({
+        success: false,
+        message: 'Service is temporarily unavailable. Please try again in a moment.',
+      });
+    }
     
     next(error);
   }
@@ -151,6 +171,9 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 export const login = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body;
+
+    // Ensure DB connection is alive (handles Render cold-start stale pools)
+    await ensureConnection();
 
     // Find user by email
     const user = await User.findOne({ where: { email } });
@@ -211,8 +234,25 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
         refreshToken,
       },
     });
-  } catch (error) {
+  } catch (error: any) {
     logger.error('Login error:', error);
+
+    // Handle database connection / timeout errors with a user-friendly message
+    const isConnectionError =
+      error.name === 'SequelizeConnectionError' ||
+      error.name === 'SequelizeConnectionAcquireTimeoutError' ||
+      error.name === 'SequelizeConnectionRefusedError' ||
+      error.name === 'SequelizeHostNotFoundError' ||
+      error.name === 'SequelizeConnectionTimedOutError' ||
+      (error.message && error.message.includes('timeout'));
+
+    if (isConnectionError) {
+      return res.status(503).json({
+        success: false,
+        message: 'Service is temporarily unavailable. Please try again in a moment.',
+      });
+    }
+
     next(error);
   }
 };
@@ -245,6 +285,9 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
       token,
       refreshSecret
     ) as { userId: string };
+
+    // Ensure DB connection is alive
+    await ensureConnection();
 
     // Find user
     const user = await User.findByPk(decoded.userId);

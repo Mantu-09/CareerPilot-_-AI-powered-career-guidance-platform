@@ -65,10 +65,18 @@ app.use('/uploads', express.static(path.join(__dirname, '../uploads'), {
 }));
 
 // Health check (excluded from rate limiting)
-app.get('/health', (_req: Request, res: Response) => {
+app.get('/health', async (_req: Request, res: Response) => {
+  let dbStatus = 'unknown';
+  try {
+    await sequelize.authenticate();
+    dbStatus = 'connected';
+  } catch {
+    dbStatus = 'disconnected';
+  }
   res.json({
-    status: 'healthy',
+    status: dbStatus === 'connected' ? 'healthy' : 'degraded',
     service: 'auth-service',
+    database: dbStatus,
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
