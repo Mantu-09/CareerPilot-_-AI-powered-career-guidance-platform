@@ -107,8 +107,16 @@ const RegisterPage: React.FC = () => {
 
       if (result.success) {
         setRegistrationComplete(true);
-        // Go straight to the dashboard — ProfileCompletionPrompt will nudge them
-        navigate('/');
+        // Role-based redirect to onboarding/portal
+        const roleRedirects: Record<string, string> = {
+          teacher: '/teacher/onboarding',
+          counselor: '/counselor/onboarding',
+          pg_owner: '/pg-owner/onboarding',
+          mentor: '/profile/complete',
+          parent: '/profile/complete',
+          student: '/',
+        };
+        navigate(roleRedirects[formData.role] || '/');
       } else {
         setErrors({ submit: result.error || 'Registration failed. Please try again.' });
       }
