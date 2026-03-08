@@ -336,6 +336,12 @@ const Navbar: React.FC = () => {
                                 <span className="font-medium text-sm">Counselor Portal</span>
                               </Link>
                             )}
+                            {user.role === 'pg_owner' && (
+                              <Link to="/pg-owner" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/30 hover:bg-orange-100 dark:hover:bg-orange-900/50 rounded-lg transition-colors mb-1">
+                                <Building2 className="w-4 h-4" />
+                                <span className="font-medium text-sm">PG Owner Portal</span>
+                              </Link>
+                            )}
                             <Link to="/profile" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <User className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">My Profile</span>
@@ -580,6 +586,9 @@ const Navbar: React.FC = () => {
                         </div>
                         <div className="grid grid-cols-2 gap-2">
                           {isAdminRole(user.role) && <Link to="/admin" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-600 text-white rounded-xl font-medium text-sm"><Shield className="w-4 h-4" />Admin Dashboard</Link>}
+                          {(user.role === 'teacher' || user.role === 'teacher_pending') && <Link to="/teacher" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-indigo-500 text-white rounded-xl font-medium text-sm"><GraduationCap className="w-4 h-4" />Teacher Portal</Link>}
+                          {user.role === 'counselor' && <Link to="/counselor" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 text-white rounded-xl font-medium text-sm"><Users className="w-4 h-4" />Counselor Portal</Link>}
+                          {user.role === 'pg_owner' && <Link to="/pg-owner" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-500 text-white rounded-xl font-medium text-sm"><Building2 className="w-4 h-4" />PG Owner Portal</Link>}
                           <Link to="/profile" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-xl text-slate-700 dark:text-slate-200 font-medium text-sm"><User className="w-4 h-4" />Profile</Link>
                           <button onClick={() => { logout(); navigate('/'); closeMobileMenu(); }} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-xl font-medium text-sm"><LogOut className="w-4 h-4" />Sign Out</button>
                           {user.role === 'student' && <Link to="/home-tutors/register" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 text-white rounded-xl font-medium text-sm"><BookOpen className="w-4 h-4" />Become a Tutor</Link>}
