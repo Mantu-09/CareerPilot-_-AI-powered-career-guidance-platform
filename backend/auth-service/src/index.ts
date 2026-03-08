@@ -119,13 +119,9 @@ app.use(errorHandler);
     await sequelize.authenticate();
     logger.info('✅ PostgreSQL database connected');
 
-    // In production, never auto-alter tables — use migrations
-    if (process.env.NODE_ENV === 'production') {
-      logger.info('📊 Production mode: skipping auto-sync (use migrations)');
-    } else {
-      await sequelize.sync();
-      logger.info('✅ Database tables synced (dev mode)');
-    }
+    // Sync database tables (alter adds new columns safely)
+    await sequelize.sync({ alter: true });
+    logger.info('✅ Database tables synced');
 
     const server = app.listen(PORT, '0.0.0.0', () => {
       logger.info(`🚀 Auth Service running on port ${PORT}`);

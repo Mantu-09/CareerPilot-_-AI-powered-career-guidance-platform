@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS pg_owner_applications (
     landmark VARCHAR(255),
     
     -- Property Details
-    total_beds INTEGER NOT NULL DEFAULT 0,
+    total_rooms INTEGER NOT NULL DEFAULT 0,
+    available_rooms INTEGER NOT NULL DEFAULT 0,
     amenities TEXT[] DEFAULT '{}',
     food_included BOOLEAN DEFAULT false,
     meal_types TEXT[] DEFAULT '{}',
@@ -76,6 +77,19 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
                    WHERE table_name = 'users' AND column_name = 'counselor_verified') THEN
         ALTER TABLE users ADD COLUMN counselor_verified BOOLEAN DEFAULT false;
+    END IF;
+END $$;
+
+-- Migration: Replace total_beds with total_rooms and available_rooms
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'pg_owner_applications' AND column_name = 'total_rooms') THEN
+        ALTER TABLE pg_owner_applications ADD COLUMN total_rooms INTEGER NOT NULL DEFAULT 0;
+    END IF;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name = 'pg_owner_applications' AND column_name = 'available_rooms') THEN
+        ALTER TABLE pg_owner_applications ADD COLUMN available_rooms INTEGER NOT NULL DEFAULT 0;
     END IF;
 END $$;
 
