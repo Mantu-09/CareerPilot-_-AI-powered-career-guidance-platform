@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS pg_owner_applications (
     -- PG Details
     pg_name VARCHAR(255) NOT NULL,
     pg_type VARCHAR(20) NOT NULL DEFAULT 'boys', -- boys, girls, co-ed
-    property_type VARCHAR(50) NOT NULL DEFAULT 'apartment', -- apartment, independent_house, villa, hostel
+    property_type VARCHAR(50) NOT NULL DEFAULT 'apartment', -- apartment, pg, villa, hostel
     
     -- Address
     address TEXT NOT NULL,
@@ -114,5 +114,5 @@ CREATE TRIGGER trigger_update_pg_owner_applications_updated_at
 COMMENT ON TABLE pg_owner_applications IS 'Stores PG/Hostel owner verification applications for platform approval';
 COMMENT ON COLUMN pg_owner_applications.application_number IS 'Unique application number with format PGO followed by date and sequence';
 COMMENT ON COLUMN pg_owner_applications.pg_type IS 'Type of PG: boys, girls, or co-ed';
-COMMENT ON COLUMN pg_owner_applications.property_type IS 'Type of property: apartment, independent_house, villa, or hostel';
+COMMENT ON COLUMN pg_owner_applications.property_type IS 'Type of property: apartment, pg, villa, or hostel';
 COMMENT ON COLUMN pg_owner_applications.status IS 'Application status: pending, under_review, approved, or rejected';

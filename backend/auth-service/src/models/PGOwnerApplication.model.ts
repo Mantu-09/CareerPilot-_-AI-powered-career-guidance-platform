@@ -13,7 +13,7 @@ export interface PGOwnerApplicationAttributes {
   // PG Details
   pgName: string;
   pgType: 'boys' | 'girls' | 'co-ed';
-  propertyType: 'apartment' | 'independent_house' | 'villa' | 'hostel';
+  propertyType: 'apartment' | 'pg' | 'villa' | 'hostel';
   address: string;
   city: string;
   state: string;
@@ -68,7 +68,7 @@ export class PGOwnerApplication extends Model<PGOwnerApplicationAttributes, PGOw
   public avatar?: string;
   public pgName!: string;
   public pgType!: 'boys' | 'girls' | 'co-ed';
-  public propertyType!: 'apartment' | 'independent_house' | 'villa' | 'hostel';
+  public propertyType!: 'apartment' | 'pg' | 'villa' | 'hostel';
   public address!: string;
   public city!: string;
   public state!: string;
@@ -151,7 +151,7 @@ PGOwnerApplication.init(
       field: 'pg_type',
     },
     propertyType: {
-      type: DataTypes.ENUM('apartment', 'independent_house', 'villa', 'hostel'),
+      type: DataTypes.ENUM('apartment', 'pg', 'villa', 'hostel'),
       allowNull: false,
       field: 'property_type',
     },
