@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, NavLink, useNavigate, useLocation, Navigate, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -19,9 +19,7 @@ import {
   Bell,
   Heart,
   ChevronDown,
-  CheckCircle,
-  AlertCircle,
-  ArrowRight
+  CheckCircle
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -92,10 +90,61 @@ const CounselorLayout: React.FC = () => {
     return <CounselorOnboarding />;
   }
 
-  // Check if counselor is verified
-  const isCounselorVerified = user?.counselorVerified || user?.counselorApplicationStatus === 'approved';
-  const isPendingVerification = user?.counselorApplicationStatus === 'pending' || user?.status === 'pending_verification';
-  const hasNotApplied = !isCounselorVerified && !isPendingVerification;
+  // Gate access: require verification before accessing the portal
+  const isCounselorVerified = user?.counselorVerified === true || user?.counselorApplicationStatus === 'approved';
+  const applicationStatus = user?.counselorApplicationStatus;
+
+  if (!isCounselorVerified) {
+    // Application pending — show review message
+    if (applicationStatus === 'pending') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Clock className="w-10 h-10 text-yellow-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Under Review</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Your counselor application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                Return to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Application rejected
+    if (applicationStatus === 'rejected') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+              <X className="w-10 h-10 text-red-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Not Approved</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Unfortunately, your counselor application was not approved. Please review the requirements and try again, or contact support for details.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                Return to Home
+              </Link>
+              <Link to="/counselor/onboarding" className="px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-xl font-medium hover:from-teal-600 hover:to-cyan-700 transition-all">
+                Apply Again
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // No application submitted — redirect to onboarding
+    return <Navigate to="/counselor/onboarding" replace />;
+  }
 
   const getVerificationBadge = () => {
     if (isCounselorVerified) {
@@ -107,21 +156,7 @@ const CounselorLayout: React.FC = () => {
       );
     }
     
-    if (isPendingVerification) {
-      return (
-        <span className="flex items-center gap-1 text-xs text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
-          <AlertCircle size={12} />
-          Pending Verification
-        </span>
-      );
-    }
-    
-    return (
-      <span className="flex items-center gap-1 text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
-        <AlertCircle size={12} />
-        Not Verified
-      </span>
-    );
+    return null;
   };
 
   return (
@@ -198,41 +233,6 @@ const CounselorLayout: React.FC = () => {
             })}
           </ul>
         </nav>
-
-        {/* Apply for Verification - Show if not verified and not pending */}
-        {hasNotApplied && sidebarOpen && (
-          <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
-            <NavLink
-              to="/counselor/onboarding"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-400 to-cyan-500 text-white rounded-lg font-medium hover:from-teal-500 hover:to-cyan-600 transition-all shadow-lg dark:shadow-gray-900/30"
-            >
-              <ClipboardList size={18} />
-              Apply for Verification
-            </NavLink>
-          </div>
-        )}
-
-        {/* Pending verification banner */}
-        {isPendingVerification && !isCounselorVerified && sidebarOpen && (
-          <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
-            <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-3">
-              <div className="flex items-center gap-2 text-yellow-700 mb-1">
-                <AlertCircle size={16} />
-                <span className="font-medium text-sm">Verification Pending</span>
-              </div>
-              <p className="text-xs text-yellow-600">
-                Your application is under review. We'll notify you once verified.
-              </p>
-              <button
-                onClick={() => navigate('/counselor/onboarding')}
-                className="mt-2 text-xs text-yellow-700 hover:text-yellow-800 flex items-center gap-1"
-              >
-                View Application <ArrowRight size={12} />
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* Sidebar Toggle & Logout */}
         <div className="p-3 border-t">
