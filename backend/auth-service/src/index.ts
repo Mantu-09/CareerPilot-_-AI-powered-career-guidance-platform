@@ -21,7 +21,7 @@ import profileRoutes from './routes/profile.routes';
 import uploadRoutes from './routes/upload.routes';
 import verificationRoutes from './routes/verification.routes';
 import { errorHandler } from './middleware/error.middleware';
-import { sequelize } from './config/database';
+import { sequelize, ensureConnection } from './config/database';
 
 dotenv.config();
 
@@ -80,6 +80,16 @@ app.get('/health', async (_req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
+});
+
+// ─── Auto-reconnect stale DB connections (Render free tier / Supabase pooler) ─
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await ensureConnection();
+  } catch (err) {
+    logger.error('DB reconnect failed in middleware', err);
+  }
+  next();
 });
 
 // ─── Routes with targeted rate limiting ───────────────────────────────────────
