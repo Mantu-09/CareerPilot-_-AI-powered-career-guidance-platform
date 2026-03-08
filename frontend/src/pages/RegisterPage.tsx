@@ -10,6 +10,12 @@ import {
   User,
   CheckCircle,
   Sparkles,
+  GraduationCap,
+  Users,
+  BookOpen,
+  Home,
+  HeartHandshake,
+  Compass,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -25,8 +31,18 @@ const RegisterPage: React.FC = () => {
     fullName: '',
     email: '',
     password: '',
+    role: '',
     agreeTerms: false
   });
+
+  const roleOptions = [
+    { value: 'student', label: 'Student', icon: GraduationCap, desc: 'Access career guidance & study tools' },
+    { value: 'parent', label: 'Parent', icon: Users, desc: 'Monitor your child\'s progress' },
+    { value: 'teacher', label: 'Teacher', icon: BookOpen, desc: 'Offer home tutoring services' },
+    { value: 'counselor', label: 'Counselor', icon: Compass, desc: 'Provide career counseling' },
+    { value: 'pg_owner', label: 'PG Owner', icon: Home, desc: 'List your accommodation' },
+    { value: 'mentor', label: 'Mentor', icon: HeartHandshake, desc: 'Guide & mentor students' },
+  ];
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [registrationComplete, setRegistrationComplete] = useState(false);
 
@@ -58,6 +74,7 @@ const RegisterPage: React.FC = () => {
     const newErrors: Record<string, string> = {};
 
     if (!formData.fullName.trim()) newErrors.fullName = 'Name is required';
+    if (!formData.role) newErrors.role = 'Please select who you are';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email format';
     if (!formData.password) newErrors.password = 'Password is required';
@@ -85,7 +102,7 @@ const RegisterPage: React.FC = () => {
         lastName,
         email: formData.email,
         password: formData.password,
-        role: 'student' // Default role — can be changed later in settings
+        role: formData.role
       });
 
       if (result.success) {
@@ -226,6 +243,40 @@ const RegisterPage: React.FC = () => {
                     />
                   </div>
                   {errors.fullName && <p className="text-red-500 text-sm mt-1">{errors.fullName}</p>}
+                </div>
+
+                {/* Role Selection */}
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                    I am a...
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {roleOptions.map(opt => {
+                      const Icon = opt.icon;
+                      const selected = formData.role === opt.value;
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => {
+                            setFormData(prev => ({ ...prev, role: opt.value }));
+                            if (errors.role) setErrors(prev => ({ ...prev, role: '' }));
+                          }}
+                          className={`flex flex-col items-center gap-1 p-2.5 rounded-xl border-2 transition-all text-center ${
+                            selected
+                              ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
+                              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600'
+                          }`}
+                        >
+                          <Icon className={`w-5 h-5 ${selected ? 'text-primary-600' : 'text-gray-400'}`} />
+                          <span className={`text-xs font-semibold ${selected ? 'text-primary-700 dark:text-primary-400' : 'text-gray-600 dark:text-gray-400'}`}>
+                            {opt.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {errors.role && <p className="text-red-500 text-sm mt-1">{errors.role}</p>}
                 </div>
 
                 {/* Email */}
