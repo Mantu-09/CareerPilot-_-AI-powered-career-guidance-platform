@@ -23,7 +23,8 @@ export interface PGOwnerApplicationAttributes {
   ownerAadhar: string;
   ownerPan?: string;
   experience: number;
-  totalBeds: number;
+  totalRooms: number;
+  availableRooms: number;
   // Amenities & Facilities
   amenities: string[];
   foodIncluded: boolean;
@@ -42,7 +43,7 @@ export interface PGOwnerApplicationAttributes {
   // Additional Info
   bio: string;
   rules: string[];
-  nearbyPlaces: string[];
+  nearbyPlaces: { name: string; distance: string }[];
   // Status
   status: 'pending' | 'approved' | 'rejected' | 'under_review';
   reviewNotes?: string;
@@ -76,7 +77,8 @@ export class PGOwnerApplication extends Model<PGOwnerApplicationAttributes, PGOw
   public ownerAadhar!: string;
   public ownerPan?: string;
   public experience!: number;
-  public totalBeds!: number;
+  public totalRooms!: number;
+  public availableRooms!: number;
   public amenities!: string[];
   public foodIncluded!: boolean;
   public mealTypes?: string[];
@@ -92,7 +94,7 @@ export class PGOwnerApplication extends Model<PGOwnerApplicationAttributes, PGOw
   };
   public bio!: string;
   public rules!: string[];
-  public nearbyPlaces!: string[];
+  public nearbyPlaces!: { name: string; distance: string }[];
   public status!: 'pending' | 'approved' | 'rejected' | 'under_review';
   public reviewNotes?: string;
   public reviewedById?: string;
@@ -188,10 +190,17 @@ PGOwnerApplication.init(
       allowNull: false,
       defaultValue: 0,
     },
-    totalBeds: {
+    totalRooms: {
       type: DataTypes.INTEGER,
       allowNull: false,
-      field: 'total_beds',
+      defaultValue: 0,
+      field: 'total_rooms',
+    },
+    availableRooms: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
+      field: 'available_rooms',
     },
     amenities: {
       type: DataTypes.JSONB,

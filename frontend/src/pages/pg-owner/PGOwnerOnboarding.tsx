@@ -17,7 +17,10 @@ import {
   Droplets,
   Wind,
   Tv,
-  WashingMachine
+  WashingMachine,
+  MapPin,
+  Trash2,
+  Plus
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
@@ -39,7 +42,8 @@ interface FormData {
   state: string;
   pincode: string;
   landmark: string;
-  totalBeds: string;
+  totalRooms: string;
+  availableRooms: string;
   // Amenities
   amenities: string[];
   foodIncluded: boolean;
@@ -50,7 +54,7 @@ interface FormData {
   priceRangeMax: string;
   bio: string;
   rules: string[];
-  nearbyPlaces: string[];
+  nearbyPlaces: { name: string; distance: string }[];
 }
 
 const AMENITIES = [
@@ -112,7 +116,8 @@ const PGOwnerOnboarding: React.FC = () => {
     state: '',
     pincode: '',
     landmark: '',
-    totalBeds: '',
+    totalRooms: '',
+    availableRooms: '',
     amenities: [],
     foodIncluded: false,
     mealTypes: [],
@@ -179,7 +184,8 @@ const PGOwnerOnboarding: React.FC = () => {
         body: JSON.stringify({
           ...formData,
           experience: parseInt(formData.experience) || 0,
-          totalBeds: parseInt(formData.totalBeds) || 0,
+          totalRooms: parseInt(formData.totalRooms) || 0,
+          availableRooms: parseInt(formData.availableRooms) || 0,
           priceRangeMin: parseFloat(formData.priceRangeMin) || 0,
           priceRangeMax: parseFloat(formData.priceRangeMax) || 0,
         }),
@@ -480,7 +486,7 @@ const PGOwnerOnboarding: React.FC = () => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Landmark</label>
                   <input
@@ -493,16 +499,92 @@ const PGOwnerOnboarding: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Total Beds Available *</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Total Rooms *</label>
                   <input
                     type="number"
-                    name="totalBeds"
-                    value={formData.totalBeds}
+                    name="totalRooms"
+                    value={formData.totalRooms}
                     onChange={handleInputChange}
                     min="1"
+                    placeholder="e.g., 20"
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Available Rooms *</label>
+                  <input
+                    type="number"
+                    name="availableRooms"
+                    value={formData.availableRooms}
+                    onChange={handleInputChange}
+                    min="0"
+                    max={formData.totalRooms || undefined}
+                    placeholder="e.g., 5"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Nearby Places */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
+                  <MapPin className="w-4 h-4 inline mr-1" />
+                  Distance from Nearby Places
+                </label>
+                <div className="space-y-3">
+                  {formData.nearbyPlaces.map((place, index) => (
+                    <div key={index} className="flex gap-3 items-center">
+                      <input
+                        type="text"
+                        value={place.name}
+                        onChange={(e) => {
+                          const updated = [...formData.nearbyPlaces];
+                          updated[index] = { ...updated[index], name: e.target.value };
+                          setFormData(prev => ({ ...prev, nearbyPlaces: updated }));
+                        }}
+                        placeholder="e.g., Punjab University"
+                        className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      />
+                      <input
+                        type="text"
+                        value={place.distance}
+                        onChange={(e) => {
+                          const updated = [...formData.nearbyPlaces];
+                          updated[index] = { ...updated[index], distance: e.target.value };
+                          setFormData(prev => ({ ...prev, nearbyPlaces: updated }));
+                        }}
+                        placeholder="e.g., 2 km"
+                        className="w-32 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setFormData(prev => ({
+                            ...prev,
+                            nearbyPlaces: prev.nearbyPlaces.filter((_, i) => i !== index)
+                          }));
+                        }}
+                        className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                      >
+                        <Trash2 className="w-5 h-5" />
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setFormData(prev => ({
+                        ...prev,
+                        nearbyPlaces: [...prev.nearbyPlaces, { name: '', distance: '' }]
+                      }));
+                    }}
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-orange-600 border border-orange-300 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
+                  >
+                    <Plus className="w-4 h-4" />
+                    Add Nearby Place
+                  </button>
                 </div>
               </div>
             </div>
