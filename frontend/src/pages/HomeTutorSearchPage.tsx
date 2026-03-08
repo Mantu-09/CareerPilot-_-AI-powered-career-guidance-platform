@@ -748,11 +748,11 @@ const HomeTutorSearchPage: React.FC = () => {
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+          className="bg-white dark:bg-gray-800 rounded-2xl max-w-6xl w-full max-h-[92vh] overflow-y-auto"
           onClick={e => e.stopPropagation()}
         >
-          {/* Cover Photo (LinkedIn-style) */}
-          <div className="h-48 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative rounded-t-2xl">
+          {/* Cover Photo */}
+          <div className="h-40 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative rounded-t-2xl">
             <button
               onClick={() => setSelectedTutor(null)}
               className="absolute top-4 right-4 p-2 bg-black/30 hover:bg-black/50 rounded-full text-white transition-colors z-10"
@@ -762,25 +762,40 @@ const HomeTutorSearchPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Profile Section (LinkedIn-style) */}
+          {/* Profile Section */}
           <div className="px-6 pb-6 relative">
             {/* Profile Photo - overlapping the cover */}
-            <div className="absolute -top-16 left-6">
+            <div className="absolute -top-14 left-6">
               {imageUrl ? (
                 <img
                   src={imageUrl}
                   alt={selectedTutor.full_name}
-                  className="w-32 h-32 rounded-full object-cover border-4 border-white shadow-xl dark:shadow-gray-900/40 ring-2 ring-gray-100"
+                  className="w-28 h-28 rounded-full object-cover border-4 border-white shadow-xl dark:shadow-gray-900/40 ring-2 ring-gray-100"
                 />
               ) : (
-                <div className={`w-32 h-32 rounded-full border-4 border-white shadow-xl dark:shadow-gray-900/40 ring-2 ring-gray-100 bg-gradient-to-br ${getGradientColor(selectedTutor.full_name)} flex items-center justify-center`}>
-                  <span className="text-4xl font-bold text-white">{getInitials(selectedTutor.full_name)}</span>
+                <div className={`w-28 h-28 rounded-full border-4 border-white shadow-xl dark:shadow-gray-900/40 ring-2 ring-gray-100 bg-gradient-to-br ${getGradientColor(selectedTutor.full_name)} flex items-center justify-center`}>
+                  <span className="text-3xl font-bold text-white">{getInitials(selectedTutor.full_name)}</span>
                 </div>
               )}
             </div>
 
-            {/* Rating - positioned top right, beside the avatar */}
-            <div className="flex justify-end pt-3">
+            {/* Name row with rating */}
+            <div className="flex items-start justify-between pt-16">
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{selectedTutor.full_name}</h2>
+                  {selectedTutor.verification_status === 'approved' && (
+                    <div className="bg-blue-500 rounded-full p-1" title="Verified">
+                      <CheckCircle className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                </div>
+                <p className="text-indigo-600 font-semibold text-base mt-0.5">{tutorTypeLabels[selectedTutor.tutor_type]}</p>
+                <div className="flex items-center gap-1 text-gray-500 dark:text-gray-400 mt-1">
+                  <MapPin className="w-4 h-4" />
+                  <span className="text-sm">{selectedTutor.area}, {selectedTutor.city}</span>
+                </div>
+              </div>
               <div className="text-right">
                 <div className="flex items-center gap-1 justify-end">
                   <Star className="w-5 h-5 text-yellow-500 fill-current" />
@@ -790,268 +805,234 @@ const HomeTutorSearchPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Name & Info - below avatar with proper spacing */}
-            <div className="mt-8">
-              <div className="flex items-center gap-2">
-                <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{selectedTutor.full_name}</h2>
-                {selectedTutor.verification_status === 'approved' && (
-                  <div className="bg-blue-500 rounded-full p-1" title="Verified">
-                    <CheckCircle className="w-4 h-4 text-white" />
-                  </div>
-                )}
-              </div>
-              <p className="text-indigo-600 font-semibold text-base mt-0.5">{tutorTypeLabels[selectedTutor.tutor_type]}</p>
-              <div className="flex items-center gap-1 text-gray-500 dark:text-gray-400 mt-1">
-                <MapPin className="w-4 h-4" />
-                <span className="text-sm">{selectedTutor.area}, {selectedTutor.city}</span>
-              </div>
-            </div>
-
             {/* Stats */}
-            <div className="grid grid-cols-4 gap-4 mt-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
+            <div className="grid grid-cols-4 gap-4 mt-5 p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
               <div className="text-center">
-                <div className="text-2xl font-bold text-indigo-600">{selectedTutor.experience_years}</div>
+                <div className="text-xl font-bold text-indigo-600">{selectedTutor.experience_years}</div>
                 <div className="text-xs text-gray-500 dark:text-gray-400">Years Exp</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-green-600">₹{selectedTutor.hourly_rate}</div>
+                <div className="text-xl font-bold text-green-600">₹{selectedTutor.hourly_rate}</div>
                 <div className="text-xs text-gray-500 dark:text-gray-400">Per Hour</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-purple-600">{selectedTutor.subjects.length}</div>
+                <div className="text-xl font-bold text-purple-600">{selectedTutor.subjects.length}</div>
                 <div className="text-xs text-gray-500 dark:text-gray-400">Subjects</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-orange-600">{selectedTutor.profile_views}</div>
+                <div className="text-xl font-bold text-orange-600">{selectedTutor.profile_views}</div>
                 <div className="text-xs text-gray-500">Views</div>
               </div>
             </div>
 
-            {/* Bio */}
-            <div className="mt-6">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">About</h3>
-              <p className="text-gray-600">{selectedTutor.bio}</p>
-            </div>
-
-            {/* Teaching Methodology */}
-            {selectedTutor.teaching_methodology && (
-              <div className="mt-4">
-                <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Teaching Methodology</h3>
-                <p className="text-gray-600">{selectedTutor.teaching_methodology}</p>
-              </div>
-            )}
-
-            {/* Subjects */}
-            <div className="mt-6">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Subjects</h3>
-              <div className="flex flex-wrap gap-2">
-                {selectedTutor.subjects.map((subject, idx) => (
-                  <span key={idx} className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">
-                    {subject}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Classes */}
-            <div className="mt-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Classes</h3>
-              <div className="flex flex-wrap gap-2">
-                {selectedTutor.classes.map((cls, idx) => (
-                  <span key={idx} className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">
-                    {cls}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Boards */}
-            <div className="mt-4">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Boards</h3>
-              <div className="flex flex-wrap gap-2">
-                {selectedTutor.boards.map((board, idx) => (
-                  <span key={idx} className="bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm">
-                    {board}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Availability */}
-            <div className="mt-6">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Availability</h3>
-              <div className="flex flex-wrap gap-2">
-                {selectedTutor.available_days.map((day, idx) => (
-                  <span key={idx} className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 px-3 py-1 rounded-full text-sm capitalize">
-                    {day}
-                  </span>
-                ))}
-              </div>
-              <div className="flex gap-2 mt-2">
-                {selectedTutor.available_time_slots.morning && (
-                  <span className="bg-yellow-100 text-yellow-700 px-2 py-1 rounded text-xs">Morning</span>
-                )}
-                {selectedTutor.available_time_slots.afternoon && (
-                  <span className="bg-orange-100 text-orange-700 px-2 py-1 rounded text-xs">Afternoon</span>
-                )}
-                {selectedTutor.available_time_slots.evening && (
-                  <span className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-xs">Evening</span>
-                )}
-              </div>
-            </div>
-
-            {/* Features */}
-            <div className="mt-6 flex flex-wrap gap-3">
+            {/* Features badges */}
+            <div className="mt-4 flex flex-wrap gap-3">
               {selectedTutor.demo_class_free && (
                 <div className="flex items-center gap-1 text-green-600 text-sm">
-                  <CheckCircle className="w-4 h-4" />
-                  Free Demo Class
+                  <CheckCircle className="w-4 h-4" /> Free Demo Class
                 </div>
               )}
               {selectedTutor.is_negotiable && (
                 <div className="flex items-center gap-1 text-blue-600 text-sm">
-                  <CheckCircle className="w-4 h-4" />
-                  Fees Negotiable
+                  <CheckCircle className="w-4 h-4" /> Fees Negotiable
                 </div>
               )}
               <div className="flex items-center gap-1 text-purple-600 text-sm">
-                <MapPin className="w-4 h-4" />
-                {selectedTutor.service_radius_km} km radius
+                <MapPin className="w-4 h-4" /> {selectedTutor.service_radius_km} km radius
               </div>
             </div>
 
-            {/* ===== Reviews & Ratings Section ===== */}
-            <div className="mt-8 border-t border-gray-100 dark:border-gray-700 pt-6">
-              <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4 flex items-center gap-2">
-                <Star className="w-5 h-5 text-yellow-500" />
-                Reviews & Ratings
-                <span className="text-sm font-normal text-gray-500 dark:text-gray-400">({selectedTutor.total_reviews})</span>
-              </h3>
+            {/* ===== Two Column Layout ===== */}
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              {/* Left Column */}
+              <div className="space-y-5">
+                {/* Bio */}
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">About</h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{selectedTutor.bio}</p>
+                </div>
 
-              {/* Write a Review (authenticated users only, not self) */}
-              {user && (user as any).id !== selectedTutor.user_id && (user as any).userId !== selectedTutor.user_id ? (
-                <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 mb-5">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                    {myExistingReview ? 'Update your review' : 'Rate this tutor'}
-                  </p>
-                  {/* Star picker */}
-                  <div className="flex items-center gap-1 mb-3">
-                    {[1, 2, 3, 4, 5].map(star => (
-                      <button
-                        key={star}
-                        type="button"
-                        onClick={() => setReviewRating(star)}
-                        onMouseEnter={() => setReviewHover(star)}
-                        onMouseLeave={() => setReviewHover(0)}
-                        className="p-0.5 transition-transform hover:scale-110"
-                        title={`${star} star${star > 1 ? 's' : ''}`}
-                      >
-                        <Star
-                          className={`w-7 h-7 transition-colors ${
-                            star <= (reviewHover || reviewRating)
-                              ? 'text-yellow-400 fill-yellow-400'
-                              : 'text-gray-300'
-                          }`}
-                        />
-                      </button>
+                {/* Teaching Methodology */}
+                {selectedTutor.teaching_methodology && (
+                  <div>
+                    <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">Teaching Methodology</h3>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed">{selectedTutor.teaching_methodology}</p>
+                  </div>
+                )}
+
+                {/* Subjects */}
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">Subjects</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedTutor.subjects.map((subject, idx) => (
+                      <span key={idx} className="bg-indigo-100 text-indigo-700 px-2.5 py-0.5 rounded-full text-xs font-medium">{subject}</span>
                     ))}
-                    {reviewRating > 0 && (
-                      <span className="ml-2 text-sm text-gray-600 dark:text-gray-300 font-medium">
-                        {['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][reviewRating]}
-                      </span>
-                    )}
-                  </div>
-                  {/* Review text */}
-                  <textarea
-                    value={reviewText}
-                    onChange={e => setReviewText(e.target.value)}
-                    placeholder="Share your experience with this tutor (optional)..."
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
-                    rows={3}
-                  />
-                  {/* Review message */}
-                  {reviewMessage && (
-                    <p className={`text-sm mt-2 ${reviewMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
-                      {reviewMessage.text}
-                    </p>
-                  )}
-                  {/* Actions */}
-                  <div className="flex items-center gap-2 mt-3">
-                    <button
-                      onClick={handleSubmitReview}
-                      disabled={submittingReview || reviewRating === 0}
-                      className="px-4 py-2 bg-indigo-600 text-white text-sm rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50 flex items-center gap-2"
-                    >
-                      {submittingReview ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                      {myExistingReview ? 'Update Review' : 'Submit Review'}
-                    </button>
-                    {myExistingReview && (
-                      <button
-                        onClick={handleDeleteReview}
-                        disabled={submittingReview}
-                        className="px-4 py-2 bg-red-50 text-red-600 text-sm rounded-lg font-medium hover:bg-red-100 transition disabled:opacity-50 flex items-center gap-2"
-                      >
-                        <Trash2 className="w-4 h-4" /> Delete
-                      </button>
-                    )}
                   </div>
                 </div>
-              ) : !user ? (
-                <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 mb-5 text-center">
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    <button
-                      onClick={() => navigate('/login')}
-                      className="text-indigo-600 font-medium hover:underline"
-                    >
-                      Sign in
-                    </button>{' '}
-                    to leave a review for this tutor.
-                  </p>
-                </div>
-              ) : null}
 
-              {/* Reviews List */}
-              {reviewsLoading ? (
-                <div className="flex items-center justify-center py-6">
-                  <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
+                {/* Classes */}
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">Classes</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedTutor.classes.map((cls, idx) => (
+                      <span key={idx} className="bg-green-100 text-green-700 px-2.5 py-0.5 rounded-full text-xs font-medium">{cls}</span>
+                    ))}
+                  </div>
                 </div>
-              ) : reviews.length === 0 ? (
-                <div className="text-center py-6">
-                  <Star className="w-10 h-10 text-gray-200 mx-auto mb-2" />
-                  <p className="text-sm text-gray-500 dark:text-gray-400">No reviews yet. Be the first to review!</p>
+
+                {/* Boards */}
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">Boards</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedTutor.boards.map((board, idx) => (
+                      <span key={idx} className="bg-purple-100 text-purple-700 px-2.5 py-0.5 rounded-full text-xs font-medium">{board}</span>
+                    ))}
+                  </div>
                 </div>
-              ) : (
-                <div className="space-y-4 max-h-64 overflow-y-auto pr-1">
-                  {reviews.map((review: any) => (
-                    <div key={review.id} className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-sm font-bold">
-                            {(review.reviewer?.name || 'U').charAt(0).toUpperCase()}
-                          </div>
-                          <div>
-                            <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{review.reviewer?.name || 'Anonymous'}</p>
-                            <div className="flex items-center gap-1">
-                              {[1, 2, 3, 4, 5].map(s => (
-                                <Star
-                                  key={s}
-                                  className={`w-3.5 h-3.5 ${s <= review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}`}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                        <span className="text-xs text-gray-400 dark:text-gray-500">
-                          {new Date(review.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                        </span>
+
+                {/* Availability */}
+                <div>
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1.5">Availability</h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {selectedTutor.available_days.map((day, idx) => (
+                      <span key={idx} className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 px-2.5 py-0.5 rounded-full text-xs font-medium capitalize">{day}</span>
+                    ))}
+                  </div>
+                  <div className="flex gap-1.5 mt-2">
+                    {selectedTutor.available_time_slots.morning && (
+                      <span className="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded text-xs">Morning</span>
+                    )}
+                    {selectedTutor.available_time_slots.afternoon && (
+                      <span className="bg-orange-100 text-orange-700 px-2 py-0.5 rounded text-xs">Afternoon</span>
+                    )}
+                    {selectedTutor.available_time_slots.evening && (
+                      <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-xs">Evening</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column - Reviews */}
+              <div>
+                <div className="border border-gray-100 dark:border-gray-700 rounded-xl p-4">
+                  <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
+                    <Star className="w-5 h-5 text-yellow-500" />
+                    Reviews & Ratings
+                    <span className="text-sm font-normal text-gray-500 dark:text-gray-400">({selectedTutor.total_reviews})</span>
+                  </h3>
+
+                  {/* Write a Review */}
+                  {user && (user as any).id !== selectedTutor.user_id && (user as any).userId !== selectedTutor.user_id ? (
+                    <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-3 mb-4">
+                      <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        {myExistingReview ? 'Update your review' : 'Rate this tutor'}
+                      </p>
+                      <div className="flex items-center gap-1 mb-2">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <button
+                            key={star}
+                            type="button"
+                            onClick={() => setReviewRating(star)}
+                            onMouseEnter={() => setReviewHover(star)}
+                            onMouseLeave={() => setReviewHover(0)}
+                            className="p-0.5 transition-transform hover:scale-110"
+                            title={`${star} star${star > 1 ? 's' : ''}`}
+                          >
+                            <Star
+                              className={`w-6 h-6 transition-colors ${
+                                star <= (reviewHover || reviewRating)
+                                  ? 'text-yellow-400 fill-yellow-400'
+                                  : 'text-gray-300'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                        {reviewRating > 0 && (
+                          <span className="ml-2 text-xs text-gray-600 dark:text-gray-300 font-medium">
+                            {['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][reviewRating]}
+                          </span>
+                        )}
                       </div>
-                      {review.review_text && (
-                        <p className="text-sm text-gray-600 dark:text-gray-300 mt-2 leading-relaxed">{review.review_text}</p>
+                      <textarea
+                        value={reviewText}
+                        onChange={e => setReviewText(e.target.value)}
+                        placeholder="Share your experience (optional)..."
+                        className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+                        rows={2}
+                      />
+                      {reviewMessage && (
+                        <p className={`text-xs mt-1 ${reviewMessage.type === 'success' ? 'text-green-600' : 'text-red-600'}`}>
+                          {reviewMessage.text}
+                        </p>
                       )}
+                      <div className="flex items-center gap-2 mt-2">
+                        <button
+                          onClick={handleSubmitReview}
+                          disabled={submittingReview || reviewRating === 0}
+                          className="px-3 py-1.5 bg-indigo-600 text-white text-xs rounded-lg font-medium hover:bg-indigo-700 transition disabled:opacity-50 flex items-center gap-1.5"
+                        >
+                          {submittingReview ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+                          {myExistingReview ? 'Update' : 'Submit'}
+                        </button>
+                        {myExistingReview && (
+                          <button
+                            onClick={handleDeleteReview}
+                            disabled={submittingReview}
+                            className="px-3 py-1.5 bg-red-50 text-red-600 text-xs rounded-lg font-medium hover:bg-red-100 transition disabled:opacity-50 flex items-center gap-1.5"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Delete
+                          </button>
+                        )}
+                      </div>
                     </div>
-                  ))}
+                  ) : !user ? (
+                    <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-3 mb-4 text-center">
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                        <button onClick={() => navigate('/login')} className="text-indigo-600 font-medium hover:underline">Sign in</button>{' '}
+                        to leave a review.
+                      </p>
+                    </div>
+                  ) : null}
+
+                  {/* Reviews List */}
+                  {reviewsLoading ? (
+                    <div className="flex items-center justify-center py-4">
+                      <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
+                    </div>
+                  ) : reviews.length === 0 ? (
+                    <div className="text-center py-4">
+                      <Star className="w-8 h-8 text-gray-200 mx-auto mb-2" />
+                      <p className="text-sm text-gray-500 dark:text-gray-400">No reviews yet. Be the first!</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                      {reviews.map((review: any) => (
+                        <div key={review.id} className="border border-gray-100 dark:border-gray-700 rounded-lg p-3">
+                          <div className="flex items-start justify-between">
+                            <div className="flex items-center gap-2">
+                              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-xs font-bold">
+                                {(review.reviewer?.name || 'U').charAt(0).toUpperCase()}
+                              </div>
+                              <div>
+                                <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">{review.reviewer?.name || 'Anonymous'}</p>
+                                <div className="flex items-center gap-0.5">
+                                  {[1, 2, 3, 4, 5].map(s => (
+                                    <Star key={s} className={`w-3 h-3 ${s <= review.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-200'}`} />
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                            <span className="text-xs text-gray-400">{new Date(review.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                          </div>
+                          {review.review_text && (
+                            <p className="text-xs text-gray-600 dark:text-gray-300 mt-1.5 leading-relaxed">{review.review_text}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </div>
 
             {/* CTA */}
