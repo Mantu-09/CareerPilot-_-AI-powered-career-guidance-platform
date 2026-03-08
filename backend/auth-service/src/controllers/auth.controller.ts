@@ -1036,8 +1036,11 @@ export const submitPGOwnerApplication = async (req: Request, res: Response, next
         },
       },
     });
-  } catch (error) {
+  } catch (error: any) {
     logger.error('PG Owner application error:', error);
-    next(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || 'Failed to submit application',
+    });
   }
 };

@@ -146,7 +146,7 @@ PGOwnerApplication.init(
       field: 'pg_name',
     },
     pgType: {
-      type: DataTypes.ENUM('boys', 'girls', 'co-ed'),
+      type: DataTypes.STRING(20),
       allowNull: false,
       field: 'pg_type',
     },
