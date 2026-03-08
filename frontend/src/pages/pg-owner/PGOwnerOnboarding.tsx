@@ -7,7 +7,6 @@ import {
   CheckCircle,
   ArrowRight,
   ArrowLeft,
-  Upload,
   AlertCircle,
   Loader2,
   Wifi,
@@ -129,7 +128,6 @@ const PGOwnerOnboarding: React.FC = () => {
     { id: 1, title: 'Owner Info', icon: User },
     { id: 2, title: 'Property Details', icon: Building2 },
     { id: 3, title: 'Amenities & Pricing', icon: Home },
-    { id: 4, title: 'Documents', icon: Upload },
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
@@ -208,7 +206,7 @@ const PGOwnerOnboarding: React.FC = () => {
   };
 
   const nextStep = () => {
-    if (currentStep < 4) setCurrentStep(currentStep + 1);
+    if (currentStep < 3) setCurrentStep(currentStep + 1);
     else handleSubmit();
   };
 
@@ -633,67 +631,6 @@ const PGOwnerOnboarding: React.FC = () => {
             </div>
           )}
 
-          {/* Step 4: Documents */}
-          {currentStep === 4 && (
-            <div className="space-y-6">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Verification Documents</h2>
-              
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
-                <div className="flex items-start gap-3">
-                  <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5" />
-                  <div>
-                    <p className="font-medium text-amber-800">Important</p>
-                    <p className="text-sm text-amber-700">
-                      To verify your property ownership and identity, please keep the following documents ready. Our team may request these during the verification process.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-4">
-                <div className="p-4 border border-gray-200 dark:border-gray-700 rounded-xl">
-                  <h3 className="font-medium text-gray-900 dark:text-white mb-2">Required Documents:</h3>
-                  <ul className="space-y-2 text-sm text-gray-600">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      Property Ownership Proof (Sale Deed / Rent Agreement)
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      Owner's Aadhar Card Copy
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      Property Photos (Exterior, Rooms, Common Areas)
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle className="w-4 h-4 text-green-600" />
-                      Police NOC (if available)
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-600 dark:text-gray-300">
-                    <strong>Note:</strong> Document upload is optional at this stage. After submitting this application, our team will contact you to collect the required documents for verification.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-orange-50 border border-orange-200 rounded-xl p-6">
-                <h3 className="font-semibold text-orange-900 mb-2">Ready to Submit?</h3>
-                <p className="text-sm text-orange-800 mb-4">
-                  By submitting this application, you confirm that all the information provided is accurate. Our team will review your application and verify your property within 2-3 business days.
-                </p>
-                <ul className="text-sm text-orange-700 space-y-1">
-                  <li>✓ Property details are accurate</li>
-                  <li>✓ Pricing information is up-to-date</li>
-                  <li>✓ You have necessary documents ready for verification</li>
-                </ul>
-              </div>
-            </div>
-          )}
-
           {/* Navigation Buttons */}
           <div className="flex justify-between mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
             <button
@@ -719,7 +656,7 @@ const PGOwnerOnboarding: React.FC = () => {
                   <Loader2 className="w-5 h-5 animate-spin" />
                   Submitting...
                 </>
-              ) : currentStep === 4 ? (
+              ) : currentStep === 3 ? (
                 <>
                   Submit Application
                   <CheckCircle className="w-5 h-5" />
