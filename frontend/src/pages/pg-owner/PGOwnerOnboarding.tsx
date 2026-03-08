@@ -36,7 +36,7 @@ interface FormData {
   // PG Details
   pgName: string;
   pgType: 'boys' | 'girls' | 'co-ed';
-  propertyType: 'apartment' | 'independent_house' | 'villa' | 'hostel';
+  propertyType: 'apartment' | 'pg' | 'villa' | 'hostel';
   address: string;
   city: string;
   state: string;
@@ -425,7 +425,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   >
                     <option value="apartment">Apartment</option>
-                    <option value="independent_house">Independent House</option>
+                    <option value="pg">PG</option>
                     <option value="villa">Villa</option>
                     <option value="hostel">Hostel</option>
                   </select>
