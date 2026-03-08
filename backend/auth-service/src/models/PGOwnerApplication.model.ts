@@ -151,7 +151,7 @@ PGOwnerApplication.init(
       field: 'pg_type',
     },
     propertyType: {
-      type: DataTypes.ENUM('apartment', 'pg', 'villa', 'hostel'),
+      type: DataTypes.STRING(50),
       allowNull: false,
       field: 'property_type',
     },
