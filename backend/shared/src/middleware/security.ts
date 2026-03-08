@@ -11,15 +11,17 @@ import hpp from 'hpp';
 
 // ─── CORS Configuration ───────────────────────────────────────────────────────
 
+// Hardcoded production origins — always allowed even if CORS_ORIGIN env is missing
+const PRODUCTION_ORIGINS = [
+  'https://careerpilot-app.vercel.app',
+];
+
 const getAllowedOrigins = (): (string | RegExp)[] => {
-  const origins = process.env.CORS_ORIGIN?.split(',').map(o => o.trim()) || [];
+  const origins = process.env.CORS_ORIGIN?.split(',').map(o => o.trim()).filter(Boolean) || [];
   if (process.env.NODE_ENV === 'production') {
-    // In production, ONLY allow explicitly configured origins
-    if (origins.length === 0) {
-      console.warn('⚠️  CORS_ORIGIN not set in production! Defaulting to no origins allowed.');
-      return [];
-    }
-    return origins;
+    // Merge env origins with hardcoded production origins (deduplicated)
+    const all = [...new Set([...PRODUCTION_ORIGINS, ...origins])];
+    return all;
   }
   // In development, allow localhost variants
   return [
@@ -248,12 +250,32 @@ export const applySecurityMiddleware = (
   app.set('trust proxy', 1);
   app.disable('x-powered-by');
 
+  // ── Manual preflight + CORS fallback ──────────────────────────────────────
+  // Ensures CORS headers are ALWAYS present, even on errors or cold starts
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const origin = req.headers.origin as string | undefined;
+    if (origin) {
+      const allowed = getAllowedOrigins();
+      if (allowed.some(o => (o instanceof RegExp ? o.test(origin) : o === origin))) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Access-Control-Allow-Credentials', 'true');
+      }
+    }
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,PATCH,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Requested-With,X-Request-ID');
+      res.setHeader('Access-Control-Max-Age', '86400');
+      return res.status(204).end();
+    }
+    next();
+  });
+
   // Security headers
   app.use(helmetMiddleware());
   app.use(extraSecurityHeaders);
   app.use(requestId);
 
-  // CORS
+  // CORS (additional handling via cors package)
   app.use(corsMiddleware());
 
   // Compression
