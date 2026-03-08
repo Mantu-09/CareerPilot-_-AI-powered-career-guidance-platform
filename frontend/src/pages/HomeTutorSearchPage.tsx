@@ -8,9 +8,6 @@ import {
   MapPin,
   Star,
   Filter,
-  Clock,
-  IndianRupee,
-  GraduationCap,
   X,
   CheckCircle,
   Send,
@@ -327,119 +324,108 @@ const HomeTutorSearchPage: React.FC = () => {
 
     return (
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 hover:shadow-xl transition-all duration-300 overflow-hidden group"
+        className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:border-indigo-200 dark:hover:border-indigo-800 transition-all duration-300 overflow-hidden cursor-pointer group"
+        onClick={() => setSelectedTutor(tutor)}
       >
-        {/* Header with gradient */}
-        <div className="h-24 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 relative">
-          {tutor.demo_class_free && (
-            <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded-full">
-              Free Demo
-            </div>
-          )}
-        </div>
-
-        {/* Profile Image */}
-        <div className="relative flex justify-center -mt-12">
-          {imageUrl ? (
-            <img
-              src={imageUrl}
-              alt={tutor.full_name}
-              className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg dark:shadow-gray-900/30"
-            />
-          ) : (
-            <div className={`w-24 h-24 rounded-full border-4 border-white shadow-lg dark:shadow-gray-900/30 bg-gradient-to-br ${getGradientColor(tutor.full_name)} flex items-center justify-center`}>
-              <span className="text-2xl font-bold text-white">{getInitials(tutor.full_name)}</span>
-            </div>
-          )}
-          {tutor.verification_status === 'approved' && (
-            <div className="absolute bottom-0 right-1/2 transform translate-x-12 translate-y-1 bg-blue-500 rounded-full p-1">
-              <CheckCircle className="w-4 h-4 text-white" />
-            </div>
-          )}
-        </div>
-
-        {/* Content */}
-        <div className="p-5 pt-3">
-          <div className="text-center mb-4">
-            <h3 className="text-lg font-bold text-gray-800 dark:text-gray-100">{tutor.full_name}</h3>
-            <p className="text-sm text-indigo-600 font-medium">{tutorTypeLabels[tutor.tutor_type] || tutor.tutor_type}</p>
-            <div className="flex items-center justify-center gap-1 mt-1">
-              <MapPin className="w-3 h-3 text-gray-400" />
-              <span className="text-sm text-gray-500 dark:text-gray-400">{tutor.area}, {tutor.city}</span>
-            </div>
-          </div>
-
-          {/* Rating */}
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="flex items-center gap-1 bg-yellow-50 px-2 py-1 rounded-full">
-              <Star className="w-4 h-4 text-yellow-500 fill-current" />
-              <span className="font-semibold text-gray-800 dark:text-gray-100">{Number(tutor.rating || 0).toFixed(1)}</span>
-            </div>
-            <span className="text-sm text-gray-500">({tutor.total_reviews} reviews)</span>
-          </div>
-
-          {/* Subjects */}
-          <div className="mb-4">
-            <div className="flex flex-wrap gap-1 justify-center">
-              {tutor.subjects.slice(0, 3).map((subject, idx) => (
-                <span key={idx} className="bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs px-2 py-1 rounded-full">
-                  {subject}
-                </span>
-              ))}
-              {tutor.subjects.length > 3 && (
-                <span className="bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 text-xs px-2 py-1 rounded-full">
-                  +{tutor.subjects.length - 3}
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Classes */}
-          <div className="flex items-center justify-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-4">
-            <div className="flex items-center gap-1">
-              <GraduationCap className="w-4 h-4" />
-              <span>{tutor.classes.length} Classes</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Clock className="w-4 h-4" />
-              <span>{tutor.experience_years}y exp</span>
-            </div>
-          </div>
-
-          {/* Price */}
-          <div className="text-center mb-4">
-            <div className="flex items-center justify-center gap-1">
-              <IndianRupee className="w-5 h-5 text-green-600" />
-              <span className="text-2xl font-bold text-green-600">{tutor.hourly_rate}</span>
-              <span className="text-gray-500 dark:text-gray-400">/hour</span>
-            </div>
-            {tutor.is_negotiable && (
-              <span className="text-xs text-gray-400">Negotiable</span>
+        <div className="flex gap-4 p-4">
+          {/* Left: Avatar */}
+          <div className="flex-shrink-0 relative">
+            {imageUrl ? (
+              <img
+                src={imageUrl}
+                alt={tutor.full_name}
+                className="w-16 h-16 rounded-xl object-cover ring-2 ring-gray-100 dark:ring-gray-700"
+              />
+            ) : (
+              <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${getGradientColor(tutor.full_name)} flex items-center justify-center ring-2 ring-gray-100 dark:ring-gray-700`}>
+                <span className="text-lg font-bold text-white">{getInitials(tutor.full_name)}</span>
+              </div>
+            )}
+            {tutor.verification_status === 'approved' && (
+              <div className="absolute -bottom-1 -right-1 bg-blue-500 rounded-full p-0.5 ring-2 ring-white dark:ring-gray-800">
+                <CheckCircle className="w-3 h-3 text-white" />
+              </div>
             )}
           </div>
 
-          {/* Actions */}
-          <div className="flex gap-2">
-            <button
-              onClick={() => setSelectedTutor(tutor)}
-              className="flex-1 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-200 transition flex items-center justify-center gap-1"
-            >
-              <Eye className="w-4 h-4" />
-              View
-            </button>
-            <button
-              onClick={() => {
-                setSelectedTutor(tutor);
-                setShowContactModal(true);
-              }}
-              className="flex-1 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition flex items-center justify-center gap-1"
-            >
-              <Send className="w-4 h-4" />
-              Contact
-            </button>
+          {/* Right: Info */}
+          <div className="flex-1 min-w-0">
+            {/* Row 1: Name + Price */}
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white truncate group-hover:text-indigo-600 transition-colors">{tutor.full_name}</h3>
+                <p className="text-xs text-indigo-600 font-medium">{tutorTypeLabels[tutor.tutor_type] || tutor.tutor_type}</p>
+              </div>
+              <div className="text-right flex-shrink-0">
+                <div className="text-base font-bold text-green-600">₹{tutor.hourly_rate}<span className="text-xs font-normal text-gray-400">/hr</span></div>
+                {tutor.is_negotiable && <span className="text-[10px] text-gray-400">Negotiable</span>}
+              </div>
+            </div>
+
+            {/* Row 2: Location + Rating */}
+            <div className="flex items-center gap-3 mt-1.5">
+              <div className="flex items-center gap-1 text-gray-400 text-xs min-w-0">
+                <MapPin className="w-3 h-3 flex-shrink-0" />
+                <span className="truncate">{tutor.area}, {tutor.city}</span>
+              </div>
+              <div className="flex items-center gap-1 flex-shrink-0">
+                <Star className="w-3 h-3 text-yellow-500 fill-current" />
+                <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">{Number(tutor.rating || 0).toFixed(1)}</span>
+                <span className="text-[10px] text-gray-400">({tutor.total_reviews})</span>
+              </div>
+            </div>
+
+            {/* Row 3: Tags */}
+            <div className="flex flex-wrap items-center gap-1 mt-2">
+              {tutor.subjects.slice(0, 2).map((subject, idx) => (
+                <span key={idx} className="bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 text-[10px] font-medium px-1.5 py-0.5 rounded">{subject}</span>
+              ))}
+              {tutor.subjects.length > 2 && (
+                <span className="text-[10px] text-gray-400">+{tutor.subjects.length - 2}</span>
+              )}
+              <span className="w-px h-3 bg-gray-200 dark:bg-gray-600 mx-0.5" />
+              <span className="text-[10px] text-gray-500 dark:text-gray-400">{tutor.classes.length} Classes</span>
+              <span className="w-px h-3 bg-gray-200 dark:bg-gray-600 mx-0.5" />
+              <span className="text-[10px] text-gray-500 dark:text-gray-400">{tutor.experience_years}y exp</span>
+              {tutor.demo_class_free && (
+                <>
+                  <span className="w-px h-3 bg-gray-200 dark:bg-gray-600 mx-0.5" />
+                  <span className="text-[10px] text-green-600 font-medium">Free Demo</span>
+                </>
+              )}
+            </div>
           </div>
+        </div>
+
+        {/* Bottom action bar */}
+        <div className="flex border-t border-gray-100 dark:border-gray-700">
+          <button
+            onClick={(e) => { e.stopPropagation(); setSelectedTutor(tutor); }}
+            className="flex-1 py-2 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition flex items-center justify-center gap-1.5"
+          >
+            <Eye className="w-3.5 h-3.5" /> View Details
+          </button>
+          <div className="w-px bg-gray-100 dark:bg-gray-700" />
+          {tutor.phone && (
+            <>
+              <a
+                href={`tel:${tutor.phone}`}
+                onClick={(e) => e.stopPropagation()}
+                className="flex-1 py-2 text-xs font-medium text-green-600 hover:bg-green-50 dark:hover:bg-green-900/20 transition flex items-center justify-center gap-1.5"
+              >
+                <Phone className="w-3.5 h-3.5" /> Call
+              </a>
+              <div className="w-px bg-gray-100 dark:bg-gray-700" />
+            </>
+          )}
+          <button
+            onClick={(e) => { e.stopPropagation(); setSelectedTutor(tutor); setShowContactModal(true); }}
+            className="flex-1 py-2 text-xs font-medium text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 transition flex items-center justify-center gap-1.5"
+          >
+            <Send className="w-3.5 h-3.5" /> Contact
+          </button>
         </div>
       </motion.div>
     );
@@ -1301,7 +1287,7 @@ const HomeTutorSearchPage: React.FC = () => {
                 />
               )
             ) : (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {tutors.map(tutor => (
                   <TutorCard key={tutor.id} tutor={tutor} />
                 ))}
