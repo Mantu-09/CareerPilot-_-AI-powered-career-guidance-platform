@@ -502,8 +502,13 @@ const PGOwnerLayout: React.FC = () => {
   const applicationStatus = user?.pgOwnerApplicationStatus;
   const isOnboardingPage = location.pathname === '/pg-owner/onboarding';
 
-  // If not verified and not on onboarding page, show pending state or redirect to onboarding
-  if (!isVerified && !isOnboardingPage) {
+  // Onboarding page renders without the portal layout (no sidebar)
+  if (isOnboardingPage) {
+    return <PGOwnerOnboarding />;
+  }
+
+  // If not verified, show pending state or redirect to onboarding
+  if (!isVerified) {
     // If application is pending, show pending message
     if (applicationStatus === 'pending') {
       return (
