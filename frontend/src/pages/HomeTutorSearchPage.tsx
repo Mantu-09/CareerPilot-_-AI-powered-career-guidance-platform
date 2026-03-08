@@ -504,7 +504,7 @@ const HomeTutorSearchPage: React.FC = () => {
           initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto"
+          className="bg-white dark:bg-gray-800 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
           onClick={e => e.stopPropagation()}
         >
           <div className="p-6">
@@ -533,142 +533,152 @@ const HomeTutorSearchPage: React.FC = () => {
                   <div className="p-3 bg-red-50 text-red-700 rounded-lg text-sm">{error}</div>
                 )}
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.parent_name}
-                      onChange={e => setFormData(prev => ({ ...prev, parent_name: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="Enter your name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Phone *</label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.parent_phone}
-                      onChange={e => setFormData(prev => ({ ...prev, parent_phone: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="Enter phone number"
-                    />
-                  </div>
-                </div>
+                {/* Two column layout for the form */}
+                <div className="grid md:grid-cols-2 gap-x-6 gap-y-4">
+                  {/* Left Column */}
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Name *</label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.parent_name}
+                          onChange={e => setFormData(prev => ({ ...prev, parent_name: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                          placeholder="Enter your name"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Phone *</label>
+                        <input
+                          type="tel"
+                          required
+                          value={formData.parent_phone}
+                          onChange={e => setFormData(prev => ({ ...prev, parent_phone: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                          placeholder="Enter phone number"
+                        />
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Email *</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.parent_email}
-                    onChange={e => setFormData(prev => ({ ...prev, parent_email: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    placeholder="Enter email address"
-                  />
-                </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Email *</label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.parent_email}
+                        onChange={e => setFormData(prev => ({ ...prev, parent_email: e.target.value }))}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                        placeholder="Enter email address"
+                      />
+                    </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Student Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={formData.student_name}
-                      onChange={e => setFormData(prev => ({ ...prev, student_name: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="Enter student name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Student Class *</label>
-                    <select
-                      required
-                      value={formData.student_class}
-                      onChange={e => setFormData(prev => ({ ...prev, student_class: e.target.value }))}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      title="Select student class"
-                    >
-                      <option value="">Select Class</option>
-                      {classes.map(c => <option key={c} value={c}>{c}</option>)}
-                    </select>
-                  </div>
-                </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Student Name *</label>
+                        <input
+                          type="text"
+                          required
+                          value={formData.student_name}
+                          onChange={e => setFormData(prev => ({ ...prev, student_name: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                          placeholder="Enter student name"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Student Class *</label>
+                        <select
+                          required
+                          value={formData.student_class}
+                          onChange={e => setFormData(prev => ({ ...prev, student_class: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                          title="Select student class"
+                        >
+                          <option value="">Select Class</option>
+                          {classes.map(c => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Board *</label>
-                  <select
-                    required
-                    value={formData.student_board}
-                    onChange={e => setFormData(prev => ({ ...prev, student_board: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    title="Select board"
-                  >
-                    <option value="">Select Board</option>
-                    {boards.map(b => <option key={b} value={b}>{b}</option>)}
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subjects Needed *</label>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedTutor.subjects.map(subject => (
-                      <button
-                        key={subject}
-                        type="button"
-                        onClick={() => setFormData(prev => ({
-                          ...prev,
-                          subjects_needed: prev.subjects_needed.includes(subject)
-                            ? prev.subjects_needed.filter(s => s !== subject)
-                            : [...prev.subjects_needed, subject]
-                        }))}
-                        className={`px-3 py-1 rounded-full text-sm ${
-                          formData.subjects_needed.includes(subject)
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
-                        }`}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Board *</label>
+                      <select
+                        required
+                        value={formData.student_board}
+                        onChange={e => setFormData(prev => ({ ...prev, student_board: e.target.value }))}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                        title="Select board"
                       >
-                        {subject}
-                      </button>
-                    ))}
+                        <option value="">Select Board</option>
+                        {boards.map(b => <option key={b} value={b}>{b}</option>)}
+                      </select>
+                    </div>
                   </div>
-                </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Preferred Time *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="e.g., Morning 9-11 AM"
-                    value={formData.preferred_time}
-                    onChange={e => setFormData(prev => ({ ...prev, preferred_time: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
+                  {/* Right Column */}
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subjects Needed *</label>
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedTutor.subjects.map(subject => (
+                          <button
+                            key={subject}
+                            type="button"
+                            onClick={() => setFormData(prev => ({
+                              ...prev,
+                              subjects_needed: prev.subjects_needed.includes(subject)
+                                ? prev.subjects_needed.filter(s => s !== subject)
+                                : [...prev.subjects_needed, subject]
+                            }))}
+                            className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${
+                              formData.subjects_needed.includes(subject)
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            }`}
+                          >
+                            {subject}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Location *</label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Area, City"
-                    value={formData.location}
-                    onChange={e => setFormData(prev => ({ ...prev, location: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                  />
-                </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Preferred Time *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="e.g., Morning 9-11 AM"
+                          value={formData.preferred_time}
+                          onChange={e => setFormData(prev => ({ ...prev, preferred_time: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Your Location *</label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="Area, City"
+                          value={formData.location}
+                          onChange={e => setFormData(prev => ({ ...prev, location: e.target.value }))}
+                          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                        />
+                      </div>
+                    </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message (Optional)</label>
-                  <textarea
-                    value={formData.message}
-                    onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
-                    className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    rows={3}
-                    placeholder="Any specific requirements..."
-                  />
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Message (Optional)</label>
+                      <textarea
+                        value={formData.message}
+                        onChange={e => setFormData(prev => ({ ...prev, message: e.target.value }))}
+                        className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm"
+                        rows={3}
+                        placeholder="Any specific requirements..."
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <button
