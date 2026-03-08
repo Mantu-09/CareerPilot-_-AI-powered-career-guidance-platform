@@ -121,8 +121,23 @@ app.use(errorHandler);
 
     // Run migration queries before sync to handle column/type changes
     try {
+      // Convert ENUM columns to VARCHAR (PostgreSQL can't auto-alter ENUMs)
       await sequelize.query(`
         DO $$ BEGIN
+          -- Convert pg_type from ENUM to VARCHAR if needed
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='pg_owner_applications' AND column_name='pg_type' AND data_type='USER-DEFINED'
+          ) THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN pg_type TYPE VARCHAR(20) USING pg_type::text;
+          END IF;
+          -- Convert property_type from ENUM to VARCHAR if needed
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='pg_owner_applications' AND column_name='property_type' AND data_type='USER-DEFINED'
+          ) THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN property_type TYPE VARCHAR(50) USING property_type::text;
+          END IF;
           -- Add total_rooms column if missing
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='total_rooms') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN total_rooms INTEGER NOT NULL DEFAULT 0;
@@ -131,15 +146,11 @@ app.use(errorHandler);
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='available_rooms') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN available_rooms INTEGER NOT NULL DEFAULT 0;
           END IF;
-          -- Change property_type from ENUM to VARCHAR if it's an enum
-          IF EXISTS (
-            SELECT 1 FROM information_schema.columns
-            WHERE table_name='pg_owner_applications' AND column_name='property_type' AND data_type='USER-DEFINED'
-          ) THEN
-            ALTER TABLE pg_owner_applications ALTER COLUMN property_type TYPE VARCHAR(50);
-          END IF;
         END $$;
       `);
+      // Drop old ENUM types if they exist
+      await sequelize.query(`DROP TYPE IF EXISTS "enum_pg_owner_applications_property_type" CASCADE;`);
+      await sequelize.query(`DROP TYPE IF EXISTS "enum_pg_owner_applications_pg_type" CASCADE;`);
       logger.info('✅ Migration queries executed');
     } catch (migrationErr: any) {
       logger.warn('⚠️ Migration queries skipped:', migrationErr.message);
