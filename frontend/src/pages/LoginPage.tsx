@@ -54,9 +54,15 @@ const LoginPage: React.FC = () => {
         navigate('/');
         return;
       }
-      // Redirect admin users to admin dashboard, or back to intended page
+      // Role-based redirect after login
       if (isAdminRole(user.role)) {
         navigate(redirectTo !== '/' ? redirectTo : '/admin');
+      } else if (user.role === 'teacher' || user.role === 'teacher_pending') {
+        navigate(redirectTo !== '/' ? redirectTo : '/teacher');
+      } else if (user.role === 'counselor') {
+        navigate(redirectTo !== '/' ? redirectTo : '/counselor');
+      } else if (user.role === 'pg_owner') {
+        navigate(redirectTo !== '/' ? redirectTo : '/pg-owner');
       } else {
         navigate(redirectTo);
       }
