@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Routes, Route, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import { Routes, Route, NavLink, useNavigate, useLocation, Navigate, Link } from 'react-router-dom';
 import {
   LayoutDashboard,
   Users,
@@ -19,11 +19,8 @@ import {
   FileText,
   Star,
   CheckCircle,
-  AlertCircle,
   Video,
   User,
-  ClipboardCheck,
-  ArrowRight,
   Layers
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
@@ -121,42 +118,72 @@ const TeacherLayout: React.FC = () => {
     return <TeacherOnboarding />;
   }
 
+  // Gate access: require verification before accessing the portal
+  const isTeacherVerified = user.teacherVerified === true || user.teacherApplicationStatus === 'approved';
+  const applicationStatus = user.teacherApplicationStatus;
+
+  if (!isTeacherVerified) {
+    // Application pending — show review message
+    if (applicationStatus === 'pending') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Clock className="w-10 h-10 text-yellow-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Under Review</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Your teacher application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                Return to Home
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // Application rejected — show message with option to re-apply
+    if (applicationStatus === 'rejected') {
+      return (
+        <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
+            <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
+              <X className="w-10 h-10 text-red-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Not Approved</h2>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
+              Unfortunately, your teacher application was not approved. Please review the requirements and try again, or contact support for details.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+                Return to Home
+              </Link>
+              <Link to="/teacher/onboarding" className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl font-medium hover:from-indigo-600 hover:to-purple-700 transition-all">
+                Apply Again
+              </Link>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    // No application submitted — redirect to onboarding
+    return <Navigate to="/teacher/onboarding" replace />;
+  }
+
   const getVerificationBadge = () => {
-    // Only show Verified when admin has actually approved
-    const isVerified = user.teacherVerified === true || user.teacherApplicationStatus === 'approved';
-    const isPending = user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification';
-    
-    if (isVerified) {
-      return (
-        <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
-          <CheckCircle size={12} />
-          Verified
-        </span>
-      );
-    }
-    
-    if (isPending) {
-      return (
-        <span className="flex items-center gap-1 text-xs text-yellow-600 bg-yellow-50 px-2 py-0.5 rounded-full">
-          <AlertCircle size={12} />
-          Pending Verification
-        </span>
-      );
-    }
-    
-    // Not applied yet
     return (
-      <span className="flex items-center gap-1 text-xs text-red-600 bg-red-50 px-2 py-0.5 rounded-full">
-        <AlertCircle size={12} />
-        Not Verified
+      <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+        <CheckCircle size={12} />
+        Verified
       </span>
     );
   };
 
-  // Check if teacher is verified
-  const isTeacherVerified = user.teacherVerified || user.teacherApplicationStatus === 'approved';
-  const isPendingVerification = user.teacherApplicationStatus === 'pending' || user.status === 'pending_verification';
-  const hasNotApplied = !isTeacherVerified && !isPendingVerification;
+  // Only verified teachers reach this point (gating above handles unverified)
 
   const getNotificationIcon = (type: string) => {
     switch (type) {
@@ -229,20 +256,6 @@ const TeacherLayout: React.FC = () => {
             </NavLink>
           ))}
         </nav>
-
-        {/* Apply for Verification - Show if not verified and not pending */}
-        {hasNotApplied && sidebarOpen && (
-          <div className="px-4 py-3 border-t border-indigo-700/50">
-            <NavLink
-              to="/teacher/onboarding"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white rounded-lg font-medium hover:from-yellow-500 hover:to-orange-600 transition-all shadow-lg dark:shadow-gray-900/30"
-            >
-              <ClipboardCheck size={18} />
-              Apply for Verification
-            </NavLink>
-          </div>
-        )}
 
         {/* Quick Actions */}
         {sidebarOpen && (
@@ -413,65 +426,6 @@ const TeacherLayout: React.FC = () => {
 
         {/* Page Content */}
         <main className="p-4 lg:p-6">
-          {/* Pending Verification Banner */}
-          {isPendingVerification && !isTeacherVerified && (
-            <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4 flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5 flex-shrink-0" />
-              <div className="flex-1">
-                <h3 className="font-semibold text-yellow-800">Verification Pending</h3>
-                <p className="text-sm text-yellow-700 mt-1">
-                  Your teacher application is under review. Your profile will be visible to students only after verification is complete.
-                  This usually takes 2-3 business days.
-                </p>
-                <button 
-                  onClick={() => navigate('/teacher/onboarding')}
-                  className="mt-2 text-sm font-medium text-yellow-800 hover:text-yellow-900 underline"
-                >
-                  Update your application →
-                </button>
-              </div>
-            </div>
-          )}
-          
-          {/* Not Applied Banner - Prominent CTA for unverified teachers */}
-          {hasNotApplied && (
-            <div className="mb-6 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 rounded-xl p-6 text-white shadow-lg dark:shadow-gray-900/30">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center flex-shrink-0">
-                  <ClipboardCheck className="w-6 h-6" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold">Complete Your Teacher Application</h3>
-                  <p className="text-white/90 mt-2">
-                    You're just a few steps away from getting verified! Complete your application to:
-                  </p>
-                  <ul className="mt-2 space-y-1 text-white/80 text-sm">
-                    <li className="flex items-center gap-2">
-                      <CheckCircle size={14} />
-                      Appear in the "Find Teachers" section for students to discover you
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle size={14} />
-                      Get a verified badge on your profile
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <CheckCircle size={14} />
-                      Start accepting bookings and earning
-                    </li>
-                  </ul>
-                  <button 
-                    onClick={() => navigate('/teacher/onboarding')}
-                    className="mt-4 px-6 py-3 bg-white dark:bg-gray-800 text-indigo- dark:hover:bg-gray-700600 rounded-lg font-semibold hover:bg-gray-100 transition-colors flex items-center gap-2 shadow-md"
-                  >
-                    <ClipboardCheck size={18} />
-                    Complete Application Now
-                    <ArrowRight size={18} />
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-          
           <Routes>
             <Route path="/" element={<TeacherDashboard />} />
             <Route path="/onboarding" element={<TeacherOnboarding />} />
