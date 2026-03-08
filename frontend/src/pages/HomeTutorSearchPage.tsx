@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   Loader2,
   Trash2,
+  Phone,
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
@@ -1055,6 +1056,15 @@ const HomeTutorSearchPage: React.FC = () => {
 
             {/* CTA */}
             <div className="mt-6 flex gap-3">
+              {selectedTutor.phone && (
+                <a
+                  href={`tel:${selectedTutor.phone}`}
+                  className="py-3 px-5 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-5 h-5" />
+                  Call Tutor
+                </a>
+              )}
               <button
                 onClick={() => setShowContactModal(true)}
                 className="flex-1 py-3 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 transition flex items-center justify-center gap-2"
