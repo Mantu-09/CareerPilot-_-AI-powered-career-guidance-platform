@@ -138,6 +138,13 @@ app.use(errorHandler);
           ) THEN
             ALTER TABLE pg_owner_applications ALTER COLUMN property_type TYPE VARCHAR(50) USING property_type::text;
           END IF;
+          -- Convert status from ENUM to VARCHAR if needed
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='pg_owner_applications' AND column_name='status' AND data_type='USER-DEFINED'
+          ) THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN status TYPE VARCHAR(20) USING status::text;
+          END IF;
           -- Add total_rooms column if missing
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='total_rooms') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN total_rooms INTEGER NOT NULL DEFAULT 0;
@@ -151,13 +158,14 @@ app.use(errorHandler);
       // Drop old ENUM types if they exist
       await sequelize.query(`DROP TYPE IF EXISTS "enum_pg_owner_applications_property_type" CASCADE;`);
       await sequelize.query(`DROP TYPE IF EXISTS "enum_pg_owner_applications_pg_type" CASCADE;`);
+      await sequelize.query(`DROP TYPE IF EXISTS "enum_pg_owner_applications_status" CASCADE;`);
       logger.info('✅ Migration queries executed');
     } catch (migrationErr: any) {
       logger.warn('⚠️ Migration queries skipped:', migrationErr.message);
     }
 
-    // Sync database tables (alter adds new columns safely)
-    await sequelize.sync({ alter: true });
+    // Sync database tables
+    await sequelize.sync();
     logger.info('✅ Database tables synced');
 
     const server = app.listen(PORT, '0.0.0.0', () => {
