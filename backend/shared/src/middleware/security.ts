@@ -98,7 +98,7 @@ export const globalRateLimiter = (windowMinutes = 15, maxRequests = 100) =>
 export const authRateLimiter = () =>
   rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 10, // 10 attempts per window
+    max: 50, // 50 attempts per window
     standardHeaders: true,
     legacyHeaders: false,
     message: {
