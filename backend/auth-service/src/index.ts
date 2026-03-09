@@ -145,6 +145,10 @@ app.use(errorHandler);
           ) THEN
             ALTER TABLE pg_owner_applications ALTER COLUMN status TYPE VARCHAR(20) USING status::text;
           END IF;
+          -- Drop old total_beds column if it exists (replaced by total_rooms/available_rooms)
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='total_beds') THEN
+            ALTER TABLE pg_owner_applications DROP COLUMN total_beds;
+          END IF;
           -- Add total_rooms column if missing
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='total_rooms') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN total_rooms INTEGER NOT NULL DEFAULT 0;
@@ -184,6 +188,31 @@ app.use(errorHandler);
           -- Add rejected_at column if missing
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='rejected_at') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN rejected_at TIMESTAMPTZ;
+          END IF;
+          -- Rename reviewed_by to reviewed_by_id if old column exists
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='reviewed_by')
+             AND NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='reviewed_by_id') THEN
+            ALTER TABLE pg_owner_applications RENAME COLUMN reviewed_by TO reviewed_by_id;
+          END IF;
+          -- Convert amenities/rules/room_types/meal_types from TEXT[] to JSONB if needed
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='amenities' AND data_type='ARRAY') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN amenities TYPE JSONB USING to_jsonb(amenities);
+          END IF;
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='rules' AND data_type='ARRAY') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN rules TYPE JSONB USING to_jsonb(rules);
+          END IF;
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='room_types' AND data_type='ARRAY') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN room_types TYPE JSONB USING to_jsonb(room_types);
+          END IF;
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='meal_types' AND data_type='ARRAY') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN meal_types TYPE JSONB USING to_jsonb(meal_types);
+          END IF;
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='nearby_places' AND data_type='ARRAY') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN nearby_places TYPE JSONB USING to_jsonb(nearby_places);
+          END IF;
+          -- Make application_number nullable if it's NOT NULL
+          IF EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='application_number' AND is_nullable='NO') THEN
+            ALTER TABLE pg_owner_applications ALTER COLUMN application_number DROP NOT NULL;
           END IF;
         END $$;
       `);
