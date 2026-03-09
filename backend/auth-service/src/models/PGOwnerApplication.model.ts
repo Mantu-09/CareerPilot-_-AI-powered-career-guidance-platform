@@ -255,7 +255,7 @@ PGOwnerApplication.init(
       field: 'nearby_places',
     },
     status: {
-      type: DataTypes.ENUM('pending', 'approved', 'rejected', 'under_review'),
+      type: DataTypes.STRING(20),
       allowNull: false,
       defaultValue: 'pending',
     },
