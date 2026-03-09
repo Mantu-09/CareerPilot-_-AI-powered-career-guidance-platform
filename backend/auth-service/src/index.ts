@@ -153,6 +153,38 @@ app.use(errorHandler);
           IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='available_rooms') THEN
             ALTER TABLE pg_owner_applications ADD COLUMN available_rooms INTEGER NOT NULL DEFAULT 0;
           END IF;
+          -- Add nearby_places column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='nearby_places') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN nearby_places JSONB NOT NULL DEFAULT '[]'::jsonb;
+          END IF;
+          -- Add bio column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='bio') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN bio TEXT NOT NULL DEFAULT '';
+          END IF;
+          -- Add rules column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='rules') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN rules JSONB NOT NULL DEFAULT '[]'::jsonb;
+          END IF;
+          -- Add documents column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='documents') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN documents JSONB NOT NULL DEFAULT '{}'::jsonb;
+          END IF;
+          -- Add avatar column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='avatar') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN avatar VARCHAR(500);
+          END IF;
+          -- Add reviewed_by_name column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='reviewed_by_name') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN reviewed_by_name VARCHAR(200);
+          END IF;
+          -- Add approved_at column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='approved_at') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN approved_at TIMESTAMPTZ;
+          END IF;
+          -- Add rejected_at column if missing
+          IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name='pg_owner_applications' AND column_name='rejected_at') THEN
+            ALTER TABLE pg_owner_applications ADD COLUMN rejected_at TIMESTAMPTZ;
+          END IF;
         END $$;
       `);
       // Drop old ENUM types if they exist
