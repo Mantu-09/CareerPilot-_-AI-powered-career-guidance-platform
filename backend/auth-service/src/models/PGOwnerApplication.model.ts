@@ -116,7 +116,7 @@ PGOwnerApplication.init(
     applicationNumber: {
       type: DataTypes.STRING(20),
       unique: true,
-      allowNull: false,
+      allowNull: true,
       field: 'application_number',
     },
     userId: {
