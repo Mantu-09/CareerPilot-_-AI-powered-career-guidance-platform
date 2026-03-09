@@ -169,7 +169,7 @@ const PGOwnerApproval: React.FC = () => {
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            status: reviewAction === 'approve' ? 'approved' : 'rejected',
+            action: reviewAction,
             reviewNotes
           })
         }
