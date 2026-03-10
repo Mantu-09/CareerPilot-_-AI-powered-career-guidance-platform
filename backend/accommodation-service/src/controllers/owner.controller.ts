@@ -28,20 +28,29 @@ export const registerOwner = async (req: Request, res: Response) => {
     } = req.body;
 
     // Check if email or phone already exists
-    const existing = await PropertyOwner.findOne({
-      where: {
-        [Op.or]: [
-          { email },
-          { phone }
-        ]
-      }
-    });
+    const orConditions: any[] = [];
+    if (email) orConditions.push({ email });
+    if (phone) orConditions.push({ phone });
 
-    if (existing) {
-      return res.status(400).json({
-        success: false,
-        message: 'An owner with this email or phone already exists'
+    if (orConditions.length > 0) {
+      const existing = await PropertyOwner.findOne({
+        where: { [Op.or]: orConditions }
       });
+
+      if (existing) {
+        // If it's the same user, return the existing record instead of error
+        if (existing.user_id === user_id) {
+          return res.json({
+            success: true,
+            message: 'Owner profile already exists',
+            data: existing
+          });
+        }
+        return res.status(400).json({
+          success: false,
+          message: 'An owner with this email or phone already exists'
+        });
+      }
     }
 
     const owner = await PropertyOwner.create({

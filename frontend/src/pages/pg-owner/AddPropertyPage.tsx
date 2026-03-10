@@ -94,7 +94,7 @@ const AddPropertyPage: React.FC = () => {
   // Step 4 – Property Images
   const [propertyImages, setPropertyImages] = useState<ImageEntry[]>([]);
 
-  // ── Fetch owner id ──
+  // ── Fetch owner id (auto-create if approved but missing) ──
   useEffect(() => {
     const fetchOwner = async () => {
       if (!user?.id || !token) return;
@@ -105,12 +105,30 @@ const AddPropertyPage: React.FC = () => {
         if (res.ok) {
           const data = await res.json();
           setOwnerId(data?.data?.id || null);
+        } else if (res.status === 404 && user.pgOwnerVerified) {
+          // Owner approved but PropertyOwner record not yet created — auto-create
+          const registerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              user_id: user.id,
+              owner_name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email,
+              email: user.email,
+              phone: user.phone || '',
+              owner_type: 'individual',
+            }),
+          });
+          if (registerRes.ok) {
+            const regData = await registerRes.json();
+            setOwnerId(regData?.data?.id || null);
+          }
         }
       } catch { /* ignore */ }
       setLoadingOwner(false);
     };
     fetchOwner();
-  }, [user?.id, token]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, user?.pgOwnerVerified, token]);
 
   // ── Fetch amenities ──
   useEffect(() => {
@@ -247,8 +265,18 @@ const AddPropertyPage: React.FC = () => {
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
           body: JSON.stringify({ images: base64Images }),
         });
+        if (!uploadRes.ok) {
+          setError('Failed to upload property images. Please try with smaller or fewer images.');
+          setSaving(false);
+          return;
+        }
         const uploadData = await uploadRes.json();
-        if (uploadData.success) uploadedPropertyImages = uploadData.data.images;
+        if (!uploadData.success) {
+          setError(uploadData.message || 'Failed to upload property images.');
+          setSaving(false);
+          return;
+        }
+        uploadedPropertyImages = uploadData.data.images;
       }
 
       // 2. Calculate pricing from rooms
@@ -309,6 +337,7 @@ const AddPropertyPage: React.FC = () => {
       const propertyId = propData.data?.id;
 
       // 4. Create rooms
+      let roomErrors: string[] = [];
       for (const room of rooms) {
         // Upload room images first
         let roomImageUrls: string[] = [];
@@ -320,36 +349,52 @@ const AddPropertyPage: React.FC = () => {
               caption: img.caption,
             }))
           );
-          const roomUploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({ images: base64Imgs }),
-          });
-          const roomUploadData = await roomUploadRes.json();
-          if (roomUploadData.success) {
-            roomImageUrls = roomUploadData.data.images.map((img: any) => img.url);
-          }
+          try {
+            const roomUploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify({ images: base64Imgs }),
+            });
+            if (roomUploadRes.ok) {
+              const roomUploadData = await roomUploadRes.json();
+              if (roomUploadData.success) {
+                roomImageUrls = roomUploadData.data.images.map((img: any) => img.url);
+              }
+            }
+          } catch { /* continue without room images */ }
         }
 
         // Create N rooms of this type
         for (let i = 0; i < room.count; i++) {
-          await fetch(`${API_BASE_URL}/api/v1/accommodation/rooms`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({
-              property_id: propertyId,
-              room_number: `${room.room_type.toUpperCase()}-${i + 1}`,
-              room_type: room.room_type,
-              total_beds: ROOM_TYPE_LABELS[room.room_type].beds,
-              available_beds: ROOM_TYPE_LABELS[room.room_type].beds,
-              rent_per_bed: room.rent_per_bed,
-              is_ac: room.is_ac,
-              is_attached_bathroom: room.is_attached_bathroom,
-              is_furnished: room.is_furnished,
-              images: roomImageUrls,
-            }),
-          });
+          try {
+            const roomRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/rooms`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+              body: JSON.stringify({
+                property_id: propertyId,
+                room_number: `${room.room_type.toUpperCase()}-${i + 1}`,
+                room_type: room.room_type,
+                total_beds: ROOM_TYPE_LABELS[room.room_type].beds,
+                available_beds: ROOM_TYPE_LABELS[room.room_type].beds,
+                rent_per_bed: room.rent_per_bed,
+                is_ac: room.is_ac,
+                is_attached_bathroom: room.is_attached_bathroom,
+                is_furnished: room.is_furnished,
+                images: roomImageUrls,
+              }),
+            });
+            if (!roomRes.ok) {
+              const errData = await roomRes.json().catch(() => null);
+              roomErrors.push(`${room.room_type} room ${i + 1}: ${errData?.message || 'creation failed'}`);
+            }
+          } catch {
+            roomErrors.push(`${room.room_type} room ${i + 1}: network error`);
+          }
         }
+      }
+
+      if (roomErrors.length > 0) {
+        console.warn('Some rooms failed to create:', roomErrors);
       }
 
       // 5. Link property images (save image records for the property)
@@ -463,6 +508,7 @@ const AddPropertyPage: React.FC = () => {
             images={propertyImages}
             addImages={(files) => addImages(files, 'property')}
             removeImage={(idx) => removeImage('property', idx)}
+            updateImageType={(idx, type) => setPropertyImages(prev => prev.map((img, i) => i === idx ? { ...img, type } : img))}
           />
         )}
       </div>
@@ -893,7 +939,8 @@ const StepImages: React.FC<{
   images: ImageEntry[];
   addImages: (files: FileList) => void;
   removeImage: (idx: number) => void;
-}> = ({ images, addImages, removeImage }) => {
+  updateImageType: (idx: number, type: string) => void;
+}> = ({ images, addImages, removeImage, updateImageType }) => {
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
@@ -920,9 +967,8 @@ const StepImages: React.FC<{
             <select
               value={img.type}
               onChange={e => {
-                // update type in place
-                const updated = [...images];
-                updated[idx] = { ...updated[idx], type: e.target.value };
+                const newType = e.target.value;
+                updateImageType(idx, newType);
               }}
               title="Image type"
               className="absolute bottom-2 left-2 right-2 text-xs bg-white/90 dark:bg-gray-800/90 rounded px-2 py-1 border-0"
