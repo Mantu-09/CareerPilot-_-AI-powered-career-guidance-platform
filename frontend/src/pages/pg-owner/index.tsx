@@ -477,13 +477,16 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
             <div className="flex-1 min-w-0">
               <p className="font-medium text-gray-900 dark:text-white truncate">{user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
               <p className="text-sm text-gray-500 truncate">{user?.email || ''}</p>
-              <button
-                onClick={() => logout()}
-                className="mt-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors"
-              >
-                Sign Out
-              </button>
             </div>
+            <button
+              onClick={() => logout()}
+              className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+              title="Sign Out"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </button>
           </div>
         </div>
       </aside>
