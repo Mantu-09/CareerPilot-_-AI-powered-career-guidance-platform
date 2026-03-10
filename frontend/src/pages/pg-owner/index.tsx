@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
 import PGOwnerOnboarding from './PGOwnerOnboarding';
 import PropertyEditPage from './PropertyEditPage';
 
@@ -53,195 +54,274 @@ const MenuIcon = () => (
 
 // Dashboard Page
 const OwnerDashboard: React.FC = () => {
-  const stats = [
-    { label: 'Total Properties', value: '3', change: '+1 this month', color: 'bg-blue-500' },
-    { label: 'Active Inquiries', value: '12', change: '5 new today', color: 'bg-green-500' },
-    { label: 'Total Bookings', value: '45', change: '+8 this month', color: 'bg-purple-500' },
-    { label: 'Avg Rating', value: '4.5', change: '★★★★☆', color: 'bg-yellow-500' },
-  ];
+  const { user, token } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [ownerId, setOwnerId] = useState<string | null>(null);
+  const [dashboard, setDashboard] = useState<any>(null);
+  const [properties, setProperties] = useState<any[]>([]);
 
-  const recentInquiries = [
-    { id: 1, name: 'Rohit Kumar', property: 'Green Valley PG', date: '2 hours ago', status: 'new' },
-    { id: 2, name: 'Priya Singh', property: 'Green Valley PG', date: '5 hours ago', status: 'replied' },
-    { id: 3, name: 'Amit Sharma', property: 'Sunshine Hostel', date: '1 day ago', status: 'new' },
-  ];
+  const fetchOwnerData = useCallback(async () => {
+    if (!user?.id || !token) return;
+    setLoading(true);
+    try {
+      // First get owner ID from user ID
+      const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (ownerRes.ok) {
+        const ownerData = await ownerRes.json();
+        const id = ownerData?.data?.id;
+        if (id) {
+          setOwnerId(id);
+          // Fetch dashboard stats
+          const dashRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${id}/dashboard`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (dashRes.ok) {
+            const dashData = await dashRes.json();
+            setDashboard(dashData?.data);
+          }
+          // Fetch properties
+          const propRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${id}/properties`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (propRes.ok) {
+            const propData = await propRes.json();
+            setProperties(propData?.data?.properties || []);
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Failed to fetch dashboard data:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [user?.id, token]);
+
+  useEffect(() => { fetchOwnerData(); }, [fetchOwnerData]);
+
+  const stats = dashboard?.stats || {};
 
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Dashboard</h1>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        {stats.map((stat, idx) => (
-          <motion.div
-            key={stat.label}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: idx * 0.1 }}
-            className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700"
-          >
-            <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center mb-4`}>
-              <span className="text-white text-xl">📊</span>
-            </div>
-            <p className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
-            <p className="text-gray-500">{stat.label}</p>
-            <p className="text-sm text-green-600 mt-1">{stat.change}</p>
-          </motion.div>
-        ))}
-      </div>
-
-      {/* Recent Activity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Recent Inquiries</h2>
-          <div className="space-y-4">
-            {recentInquiries.map((inquiry) => (
-              <div key={inquiry.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                <div>
-                  <p className="font-medium text-gray-900 dark:text-white">{inquiry.name}</p>
-                  <p className="text-sm text-gray-500">{inquiry.property}</p>
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      ) : (
+        <>
+          {/* Stats Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            {[
+              { label: 'Total Properties', value: stats.total_properties || 0, sub: `${stats.active_properties || 0} active`, color: 'bg-blue-500', icon: '🏠' },
+              { label: 'Total Inquiries', value: stats.total_inquiries || 0, sub: `${stats.total_views || 0} views`, color: 'bg-green-500', icon: '💬' },
+              { label: 'Total Bookings', value: stats.total_bookings || 0, sub: `${stats.available_beds || 0} beds free`, color: 'bg-purple-500', icon: '📋' },
+              { label: 'Avg Rating', value: dashboard?.owner?.rating || '—', sub: dashboard?.owner?.total_reviews ? `${dashboard.owner.total_reviews} reviews` : 'No reviews yet', color: 'bg-yellow-500', icon: '⭐' },
+            ].map((stat, idx) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700"
+              >
+                <div className={`w-10 h-10 ${stat.color} rounded-lg flex items-center justify-center mb-4`}>
+                  <span className="text-white text-xl">{stat.icon}</span>
                 </div>
-                <div className="text-right">
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                    inquiry.status === 'new' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'
-                  }`}>
-                    {inquiry.status}
-                  </span>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{inquiry.date}</p>
-                </div>
-              </div>
+                <p className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
+                <p className="text-gray-500">{stat.label}</p>
+                <p className="text-sm text-gray-400 mt-1">{stat.sub}</p>
+              </motion.div>
             ))}
           </div>
-          <Link to="/pg-owner/inquiries" className="block text-center text-indigo-600 font-medium mt-4 hover:underline">
-            View All Inquiries →
-          </Link>
-        </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
-          <div className="space-y-3">
-            <Link
-              to="/pg-owner/properties/new"
-              className="flex items-center gap-3 p-4 bg-indigo-50 rounded-lg hover:bg-indigo-100 transition-colors"
-            >
-              <span className="text-2xl">➕</span>
-              <div>
-                <p className="font-medium text-indigo-700">Add New Property</p>
-                <p className="text-sm text-indigo-600">List your PG or Hostel</p>
+          {/* Properties + Quick Actions */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">My Properties</h2>
+              {properties.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-gray-400 mb-4">No properties listed yet</p>
+                  <Link to="/pg-owner/properties" className="text-indigo-600 font-medium hover:underline">
+                    + Add your first property
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {properties.slice(0, 3).map((prop: any) => (
+                    <Link key={prop.id} to={`/pg-owner/properties/${prop.id}/edit`} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">{prop.property_name}</p>
+                        <p className="text-sm text-gray-500">{prop.city} • {prop.available_beds || 0} beds available</p>
+                      </div>
+                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                        prop.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'
+                      }`}>{prop.status}</span>
+                    </Link>
+                  ))}
+                  {properties.length > 3 && (
+                    <Link to="/pg-owner/properties" className="block text-center text-indigo-600 font-medium mt-2 hover:underline">
+                      View All Properties →
+                    </Link>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
+              <div className="space-y-3">
+                <Link
+                  to="/pg-owner/properties"
+                  className="flex items-center gap-3 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/30 transition-colors"
+                >
+                  <span className="text-2xl">➕</span>
+                  <div>
+                    <p className="font-medium text-indigo-700 dark:text-indigo-300">Add New Property</p>
+                    <p className="text-sm text-indigo-600 dark:text-indigo-400">List your PG or Hostel</p>
+                  </div>
+                </Link>
+                <Link
+                  to="/pg-owner/inquiries"
+                  className="flex items-center gap-3 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg hover:bg-green-100 dark:hover:bg-green-900/30 transition-colors"
+                >
+                  <span className="text-2xl">💬</span>
+                  <div>
+                    <p className="font-medium text-green-700 dark:text-green-300">View Inquiries</p>
+                    <p className="text-sm text-green-600 dark:text-green-400">Check student messages</p>
+                  </div>
+                </Link>
+                <Link
+                  to="/pg-owner/settings"
+                  className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                >
+                  <span className="text-2xl">⚙️</span>
+                  <div>
+                    <p className="font-medium text-gray-700 dark:text-gray-300">Profile Settings</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Update your information</p>
+                  </div>
+                </Link>
               </div>
-            </Link>
-            <Link
-              to="/pg-owner/inquiries"
-              className="flex items-center gap-3 p-4 bg-green-50 rounded-lg hover:bg-green-100 transition-colors"
-            >
-              <span className="text-2xl">💬</span>
-              <div>
-                <p className="font-medium text-green-700">Respond to Inquiries</p>
-                <p className="text-sm text-green-600">5 pending responses</p>
-              </div>
-            </Link>
-            <Link
-              to="/pg-owner/settings"
-              className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
-            >
-              <span className="text-2xl">⚙️</span>
-              <div>
-                <p className="font-medium text-gray-700 dark:text-gray-300">Profile Settings</p>
-                <p className="text-sm text-gray-600">Update your information</p>
-              </div>
-            </Link>
+            </div>
           </div>
-        </div>
-      </div>
+        </>
+      )}
     </div>
   );
 };
 
 // Properties List Page
 const OwnerProperties: React.FC = () => {
-  const properties = [
-    {
-      id: '1',
-      name: 'Green Valley PG for Boys',
-      type: 'PG',
-      locality: 'Vijay Nagar',
-      city: 'Delhi',
-      status: 'active',
-      views: 1250,
-      inquiries: 45,
-      availableBeds: 12
-    },
-    {
-      id: '2',
-      name: 'Sunshine Hostel',
-      type: 'Hostel',
-      locality: 'Koramangala',
-      city: 'Bangalore',
-      status: 'active',
-      views: 890,
-      inquiries: 28,
-      availableBeds: 8
+  const { user, token } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [properties, setProperties] = useState<any[]>([]);
+
+  const fetchProperties = useCallback(async () => {
+    if (!user?.id || !token) return;
+    setLoading(true);
+    try {
+      const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (ownerRes.ok) {
+        const ownerData = await ownerRes.json();
+        const ownerId = ownerData?.data?.id;
+        if (ownerId) {
+          const propRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${ownerId}/properties`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (propRes.ok) {
+            const propData = await propRes.json();
+            setProperties(propData?.data?.properties || []);
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Failed to fetch properties:', err);
+    } finally {
+      setLoading(false);
     }
-  ];
+  }, [user?.id, token]);
+
+  useEffect(() => { fetchProperties(); }, [fetchProperties]);
 
   return (
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Properties</h1>
-        <Link
-          to="/pg-owner/properties/new"
-          className="px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700"
-        >
-          + Add Property
-        </Link>
       </div>
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Property</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Location</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Status</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Views</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Inquiries</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-            {properties.map((property) => (
-              <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
-                <td className="px-6 py-4">
-                  <div>
-                    <p className="font-medium text-gray-900 dark:text-white">{property.name}</p>
-                    <p className="text-sm text-gray-500">{property.type} • {property.availableBeds} beds available</p>
-                  </div>
-                </td>
-                <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{property.locality}, {property.city}</td>
-                <td className="px-6 py-4">
-                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                    property.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
-                  }`}>
-                    {property.status}
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-gray-600">{property.views}</td>
-                <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{property.inquiries}</td>
-                <td className="px-6 py-4">
-                  <div className="flex gap-2">
-                    <Link to={`/pg-owner/properties/${property.id}/edit`} className="text-indigo-600 hover:underline text-sm">
-                      Edit
-                    </Link>
-                    <Link to={`/accommodation/${property.id}`} target="_blank" className="text-gray-600 dark:text-gray-300 hover:underline text-sm">
-                      View
-                    </Link>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      ) : properties.length === 0 ? (
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+          <div className="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">🏠</span>
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Properties Yet</h3>
+          <p className="text-gray-500 dark:text-gray-400 mb-6">You haven't listed any properties. Your properties will appear here once added by admin.</p>
+        </div>
+      ) : (
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full">
+              <thead className="bg-gray-50 dark:bg-gray-900">
+                <tr>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Property</th>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Location</th>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Status</th>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Rent Range</th>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Beds</th>
+                  <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
+                {properties.map((property: any) => (
+                  <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <td className="px-6 py-4">
+                      <div>
+                        <p className="font-medium text-gray-900 dark:text-white">{property.property_name}</p>
+                        <p className="text-sm text-gray-500">{property.property_type}</p>
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{property.city}, {property.state}</td>
+                    <td className="px-6 py-4">
+                      <span className={`px-2 py-1 text-xs font-medium rounded-full ${
+                        property.status === 'active' ? 'bg-green-100 text-green-700' :
+                        property.status === 'draft' ? 'bg-yellow-100 text-yellow-700' :
+                        'bg-gray-100 text-gray-600'
+                      }`}>
+                        {property.status}
+                      </span>
+                      {property.is_verified && <span className="ml-1 text-green-500" title="Verified">✓</span>}
+                    </td>
+                    <td className="px-6 py-4 text-gray-600 dark:text-gray-300">
+                      ₹{property.min_rent?.toLocaleString() || 0} - ₹{property.max_rent?.toLocaleString() || 0}
+                    </td>
+                    <td className="px-6 py-4 text-gray-600 dark:text-gray-300">
+                      {property.available_beds || 0} / {property.total_beds || 0}
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex gap-2">
+                        <Link to={`/pg-owner/properties/${property.id}/edit`} className="text-indigo-600 hover:underline text-sm">
+                          Edit
+                        </Link>
+                        <Link to={`/accommodation/${property.id}`} target="_blank" className="text-gray-600 dark:text-gray-300 hover:underline text-sm">
+                          View
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
@@ -304,49 +384,33 @@ const OwnerInquiries: React.FC = () => {
 
 // Bookings Page
 const OwnerBookings: React.FC = () => {
-  const [bookings, setBookings] = useState<any[]>([]);
-  
-  useEffect(() => {
-    // TODO: Fetch bookings from API
-    setBookings([]);
-  }, []);
-
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Bookings</h1>
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
-        <table className="w-full">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Booking ID</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Tenant</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Property / Room</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Move-in Date</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Rent</th>
-              <th className="px-6 py-4 text-left text-sm font-medium text-gray-500 dark:text-gray-400">Status</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
-            {bookings.map((booking) => (
-              <tr key={booking.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 font-medium text-indigo-600">{booking.id}</td>
-                <td className="px-6 py-4 text-gray-900 dark:text-white">{booking.tenant}</td>
-                <td className="px-6 py-4">
-                  <p className="text-gray-900 dark:text-white">{booking.property}</p>
-                  <p className="text-sm text-gray-500">{booking.room}</p>
-                </td>
-                <td className="px-6 py-4 text-gray-600">{booking.moveIn}</td>
-                <td className="px-6 py-4 font-semibold text-gray-900 dark:text-white">₹{booking.rent.toLocaleString()}</td>
-                <td className="px-6 py-4">
-                  <span className="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">
-                    {booking.status}
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+        <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span className="text-3xl">📋</span>
+        </div>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Bookings Yet</h3>
+        <p className="text-gray-500 dark:text-gray-400">When students book rooms at your properties, they'll appear here.</p>
+      </div>
+    </div>
+  );
+};
+
+// Reviews Page
+const OwnerReviews: React.FC = () => {
+  return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Reviews</h1>
+
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+        <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+          <span className="text-3xl">⭐</span>
+        </div>
+        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Reviews Yet</h3>
+        <p className="text-gray-500 dark:text-gray-400">When students review your properties, they'll appear here.</p>
       </div>
     </div>
   );
@@ -354,45 +418,157 @@ const OwnerBookings: React.FC = () => {
 
 // Settings Page
 const OwnerSettings: React.FC = () => {
-  const { user } = useAuth();
-  
+  const { user, token } = useAuth();
+  const [saving, setSaving] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [form, setForm] = useState({
+    firstName: user?.firstName || '',
+    lastName: user?.lastName || '',
+    phone: user?.phone || '',
+    email: user?.email || '',
+    bio: '',
+  });
+
+  useEffect(() => {
+    const fetchProfile = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/profile`, {
+          headers: { 'Authorization': `Bearer ${token}` },
+        });
+        const data = await res.json();
+        if (data.success && data.data?.profile) {
+          const p = data.data.profile;
+          setForm(f => ({
+            ...f,
+            firstName: p.firstName || f.firstName,
+            lastName: p.lastName || f.lastName,
+            phone: p.phone || f.phone,
+            bio: p.bio || '',
+          }));
+        }
+      } catch { /* use defaults from auth */ }
+      setLoading(false);
+    };
+    fetchProfile();
+  }, [token]);
+
+  const handleSave = async () => {
+    setSaving(true);
+    setMessage(null);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/profile`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          firstName: form.firstName,
+          lastName: form.lastName,
+          phone: form.phone,
+          bio: form.bio,
+        }),
+      });
+      const data = await response.json();
+      if (data.success) {
+        setMessage({ type: 'success', text: 'Profile updated successfully!' });
+      } else if (response.status === 404) {
+        // Profile doesn't exist yet, create it
+        const createRes = await fetch(`${API_BASE_URL}/api/v1/profile`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            firstName: form.firstName,
+            lastName: form.lastName,
+            phone: form.phone,
+            bio: form.bio,
+          }),
+        });
+        const createData = await createRes.json();
+        if (createData.success) {
+          setMessage({ type: 'success', text: 'Profile saved successfully!' });
+        } else {
+          setMessage({ type: 'error', text: createData.message || 'Failed to save profile' });
+        }
+      } else {
+        setMessage({ type: 'error', text: data.message || 'Failed to update profile' });
+      }
+    } catch {
+      setMessage({ type: 'error', text: 'Network error. Please try again.' });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="p-6 flex justify-center items-center min-h-[200px]">
+        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Settings</h1>
 
       <div className="max-w-2xl space-y-6">
+        {message && (
+          <div className={`p-4 rounded-lg text-sm font-medium ${
+            message.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'
+          }`}>
+            {message.text}
+          </div>
+        )}
+
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Profile Information</h2>
           <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Owner Name</label>
-              <input type="text" defaultValue={user?.firstName ? `${user.firstName} ${user.lastName || ''}` : ''} placeholder="Enter your name" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">First Name</label>
+                <input type="text" value={form.firstName} onChange={e => setForm(f => ({ ...f, firstName: e.target.value }))} placeholder="First name" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Last Name</label>
+                <input type="text" value={form.lastName} onChange={e => setForm(f => ({ ...f, lastName: e.target.value }))} placeholder="Last name" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+              </div>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
-              <input type="tel" defaultValue={user?.phone || ''} placeholder="10-digit mobile number" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg" />
+              <input type="tel" value={form.phone} onChange={e => setForm(f => ({ ...f, phone: e.target.value }))} placeholder="10-digit mobile number" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email</label>
-              <input type="email" defaultValue={user?.email || ''} placeholder="your@email.com" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg" />
+              <input type="email" value={form.email} disabled placeholder="your@email.com" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg bg-gray-50 dark:bg-gray-900 text-gray-500 cursor-not-allowed" />
+              <p className="text-xs text-gray-400 mt-1">Email cannot be changed</p>
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bio</label>
-              <textarea rows={3} defaultValue={''} placeholder="Tell us about yourself" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg" />
+              <textarea rows={3} value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))} placeholder="Tell us about yourself" className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
             </div>
-            <button className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700">
-              Save Changes
+            <button
+              onClick={handleSave}
+              disabled={saving}
+              className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2"
+            >
+              {saving && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+              {saving ? 'Saving...' : 'Save Changes'}
             </button>
           </div>
         </div>
 
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Verification Status</h2>
-          <div className="flex items-center gap-3 p-4 bg-green-50 rounded-lg">
+          <div className="flex items-center gap-3 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
             <span className="text-2xl">✅</span>
             <div>
-              <p className="font-medium text-green-700">Verified Owner</p>
-              <p className="text-sm text-green-600">Your identity and documents have been verified</p>
+              <p className="font-medium text-green-700 dark:text-green-300">Verified Owner</p>
+              <p className="text-sm text-green-600 dark:text-green-400">Your identity and property have been verified</p>
             </div>
           </div>
         </div>
@@ -607,7 +783,7 @@ const PGOwnerLayout: React.FC = () => {
             <Route path="/properties/:propertyId/edit" element={<PropertyEditPage />} />
             <Route path="/inquiries" element={<OwnerInquiries />} />
             <Route path="/bookings" element={<OwnerBookings />} />
-            <Route path="/reviews" element={<OwnerBookings />} />
+            <Route path="/reviews" element={<OwnerReviews />} />
             <Route path="/settings" element={<OwnerSettings />} />
             <Route path="/onboarding" element={<PGOwnerOnboarding />} />
           </Routes>
