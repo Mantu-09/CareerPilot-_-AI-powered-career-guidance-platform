@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 import PGOwnerOnboarding from './PGOwnerOnboarding';
 import PropertyEditPage from './PropertyEditPage';
+import AddPropertyPage from './AddPropertyPage';
 
 // Icons
 const DashboardIcon = () => (
@@ -144,7 +145,7 @@ const OwnerDashboard: React.FC = () => {
               {properties.length === 0 ? (
                 <div className="text-center py-8">
                   <p className="text-gray-400 mb-4">No properties listed yet</p>
-                  <Link to="/pg-owner/properties" className="text-indigo-600 font-medium hover:underline">
+                  <Link to="/pg-owner/properties/new" className="text-indigo-600 font-medium hover:underline">
                     + Add your first property
                   </Link>
                 </div>
@@ -174,7 +175,7 @@ const OwnerDashboard: React.FC = () => {
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
               <div className="space-y-3">
                 <Link
-                  to="/pg-owner/properties"
+                  to="/pg-owner/properties/new"
                   className="flex items-center gap-3 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/30 transition-colors"
                 >
                   <span className="text-2xl">➕</span>
@@ -251,6 +252,9 @@ const OwnerProperties: React.FC = () => {
     <div className="p-6">
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">My Properties</h1>
+        <Link to="/pg-owner/properties/new" className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 flex items-center gap-2">
+          <span>+</span> Add Property
+        </Link>
       </div>
 
       {loading ? (
@@ -780,6 +784,7 @@ const PGOwnerLayout: React.FC = () => {
           <Routes>
             <Route path="/" element={<OwnerDashboard />} />
             <Route path="/properties" element={<OwnerProperties />} />
+            <Route path="/properties/new" element={<AddPropertyPage />} />
             <Route path="/properties/:propertyId/edit" element={<PropertyEditPage />} />
             <Route path="/inquiries" element={<OwnerInquiries />} />
             <Route path="/bookings" element={<OwnerBookings />} />
