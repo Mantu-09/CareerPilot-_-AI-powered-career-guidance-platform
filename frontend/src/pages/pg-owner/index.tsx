@@ -468,7 +468,7 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
           ))}
         </nav>
 
-        {/* User Info */}
+        {/* User Info + Sign Out */}
         <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 dark:border-gray-700">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold">
@@ -477,14 +477,14 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
             <div className="flex-1 min-w-0">
               <p className="font-medium text-gray-900 dark:text-white truncate">{user?.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
               <p className="text-sm text-gray-500 truncate">{user?.email || ''}</p>
+              <button
+                onClick={() => logout()}
+                className="mt-1 text-red-600 hover:text-red-700 text-sm font-medium transition-colors"
+              >
+                Sign Out
+              </button>
             </div>
           </div>
-          <button
-            onClick={() => logout()}
-            className="mt-3 w-full px-4 py-2 text-red-600 hover:bg-red-50 rounded-lg text-sm font-medium transition-colors"
-          >
-            Sign Out
-          </button>
         </div>
       </aside>
     </>
