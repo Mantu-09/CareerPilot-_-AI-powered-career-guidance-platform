@@ -331,21 +331,40 @@ export const submitVerification = async (req: Request, res: Response) => {
 };
 
 /**
- * Get owner by user ID
+ * Get owner by user ID (auto-creates if not found)
  */
 export const getOwnerByUserId = async (req: Request, res: Response) => {
   try {
     const { userId } = req.params;
 
-    const owner = await PropertyOwner.findOne({
+    let owner = await PropertyOwner.findOne({
       where: { user_id: userId }
     });
 
     if (!owner) {
-      return res.status(404).json({
-        success: false,
-        message: 'Owner profile not found for this user'
-      });
+      // Auto-create a PropertyOwner record if user info is provided via query params
+      const { name, email, phone } = req.query;
+      if (name || email) {
+        try {
+          owner = await PropertyOwner.create({
+            user_id: userId,
+            owner_name: (name as string) || (email as string) || 'Owner',
+            email: (email as string) || '',
+            phone: (phone as string) || '0000000000',
+            owner_type: 'individual',
+          });
+        } catch (createError: any) {
+          // If creation fails (e.g. duplicate), try to find by user_id again
+          owner = await PropertyOwner.findOne({ where: { user_id: userId } });
+        }
+      }
+
+      if (!owner) {
+        return res.status(404).json({
+          success: false,
+          message: 'Owner profile not found for this user'
+        });
+      }
     }
 
     res.json({

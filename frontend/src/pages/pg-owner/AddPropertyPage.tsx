@@ -99,29 +99,16 @@ const AddPropertyPage: React.FC = () => {
     const fetchOwner = async () => {
       if (!user?.id || !token) return;
       try {
-        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+        const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
+        const params = user.pgOwnerVerified
+          ? `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`
+          : '';
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.ok) {
           const data = await res.json();
           setOwnerId(data?.data?.id || null);
-        } else if (res.status === 404 && user.pgOwnerVerified) {
-          // Owner approved but PropertyOwner record not yet created — auto-create
-          const registerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/register`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({
-              user_id: user.id,
-              owner_name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email,
-              email: user.email,
-              phone: user.phone || '',
-              owner_type: 'individual',
-            }),
-          });
-          if (registerRes.ok) {
-            const regData = await registerRes.json();
-            setOwnerId(regData?.data?.id || null);
-          }
         }
       } catch { /* ignore */ }
       setLoadingOwner(false);
