@@ -66,9 +66,31 @@ const OwnerDashboard: React.FC = () => {
     setLoading(true);
     try {
       // First get owner ID from user ID
-      const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+      let ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
+
+      // Auto-create PropertyOwner if approved but record missing
+      if (ownerRes.status === 404 && user.pgOwnerVerified) {
+        const registerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({
+            user_id: user.id,
+            owner_name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email,
+            email: user.email,
+            phone: user.phone || '',
+            owner_type: 'individual',
+          }),
+        });
+        if (registerRes.ok) {
+          // Re-fetch to get the full owner record
+          ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+        }
+      }
+
       if (ownerRes.ok) {
         const ownerData = await ownerRes.json();
         const id = ownerData?.data?.id;
@@ -223,9 +245,30 @@ const OwnerProperties: React.FC = () => {
     if (!user?.id || !token) return;
     setLoading(true);
     try {
-      const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+      let ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
+
+      // Auto-create PropertyOwner if approved but record missing
+      if (ownerRes.status === 404 && user.pgOwnerVerified) {
+        const registerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+          body: JSON.stringify({
+            user_id: user.id,
+            owner_name: [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email,
+            email: user.email,
+            phone: user.phone || '',
+            owner_type: 'individual',
+          }),
+        });
+        if (registerRes.ok) {
+          ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+        }
+      }
+
       if (ownerRes.ok) {
         const ownerData = await ownerRes.json();
         const ownerId = ownerData?.data?.id;
