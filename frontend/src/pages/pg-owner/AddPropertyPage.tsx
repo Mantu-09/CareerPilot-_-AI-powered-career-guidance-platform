@@ -1,0 +1,975 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import { API_BASE_URL } from '../../config/apiBaseUrl';
+
+// ───── Types ─────
+interface RoomEntry {
+  room_type: 'single' | 'sharing_2' | 'sharing_3' | 'sharing_4' | 'dormitory';
+  count: number;
+  rent_per_bed: number;
+  is_ac: boolean;
+  is_attached_bathroom: boolean;
+  is_furnished: boolean;
+  images: ImageEntry[];
+}
+
+interface ImageEntry {
+  file: File;
+  preview: string;
+  type: string;
+  caption: string;
+}
+
+interface AmenityItem {
+  id: number;
+  name: string;
+  display_name: string;
+  icon: string;
+  category: string;
+}
+
+const ROOM_TYPE_LABELS: Record<string, { label: string; beds: number; icon: string }> = {
+  single: { label: 'Single Room', beds: 1, icon: '🛏️' },
+  sharing_2: { label: 'Double Sharing', beds: 2, icon: '🛏️🛏️' },
+  sharing_3: { label: 'Triple Sharing', beds: 3, icon: '👥' },
+  sharing_4: { label: 'Four Sharing', beds: 4, icon: '👨‍👩‍👦‍👦' },
+  dormitory: { label: 'Dormitory (6 beds)', beds: 6, icon: '🏢' },
+};
+
+const STEPS = ['Basic Details', 'Rooms & Pricing', 'Amenities & Rules', 'Property Images'];
+
+const AMENITY_CATEGORY_ICONS: Record<string, string> = {
+  basic: '⚡', comfort: '🛋️', security: '🔒', food: '🍽️',
+  study: '📚', entertainment: '🎮', parking: '🅿️', other: '📦',
+};
+
+// ───── Component ─────
+const AddPropertyPage: React.FC = () => {
+  const { user, token } = useAuth();
+  const navigate = useNavigate();
+  const [step, setStep] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [ownerId, setOwnerId] = useState<string | null>(null);
+  const [loadingOwner, setLoadingOwner] = useState(true);
+
+  // Step 1 – Basic Details
+  const [basic, setBasic] = useState({
+    property_name: '',
+    property_type: 'pg' as string,
+    gender_preference: 'coed' as string,
+    description: '',
+    address_line1: '',
+    locality: '',
+    city: '',
+    state: '',
+    pincode: '',
+    landmark: '',
+  });
+
+  // Step 2 – Rooms
+  const [rooms, setRooms] = useState<RoomEntry[]>([
+    { room_type: 'single', count: 1, rent_per_bed: 0, is_ac: false, is_attached_bathroom: false, is_furnished: false, images: [] },
+  ]);
+
+  // Step 3 – Amenities + Rules
+  const [amenityList, setAmenityList] = useState<Record<string, AmenityItem[]>>({});
+  const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
+  const [rules, setRules] = useState({
+    food_available: false,
+    food_type: 'veg',
+    meals_provided: { breakfast: false, lunch: false, dinner: false },
+    food_charges: 0,
+    gate_closing_time: '22:00',
+    visitor_allowed: true,
+    opposite_gender_allowed: false,
+    security_deposit: 0,
+    notice_period_days: 30,
+    electricity_charges: 'extra' as string,
+    water_charges: 'included' as string,
+    maintenance_charges: 0,
+  });
+
+  // Step 4 – Property Images
+  const [propertyImages, setPropertyImages] = useState<ImageEntry[]>([]);
+
+  // ── Fetch owner id ──
+  useEffect(() => {
+    const fetchOwner = async () => {
+      if (!user?.id || !token) return;
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setOwnerId(data?.data?.id || null);
+        }
+      } catch { /* ignore */ }
+      setLoadingOwner(false);
+    };
+    fetchOwner();
+  }, [user?.id, token]);
+
+  // ── Fetch amenities ──
+  useEffect(() => {
+    const fetchAmenities = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/amenities`);
+        if (res.ok) {
+          const data = await res.json();
+          setAmenityList(data?.data?.grouped || {});
+        }
+      } catch { /* ignore */ }
+    };
+    fetchAmenities();
+  }, []);
+
+  // ── Cleanup image previews on unmount ──
+  useEffect(() => {
+    return () => {
+      propertyImages.forEach(i => URL.revokeObjectURL(i.preview));
+      rooms.forEach(r => r.images.forEach(i => URL.revokeObjectURL(i.preview)));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ── Room helpers ──
+  const addRoom = () => {
+    setRooms(prev => [
+      ...prev,
+      { room_type: 'single', count: 1, rent_per_bed: 0, is_ac: false, is_attached_bathroom: false, is_furnished: false, images: [] },
+    ]);
+  };
+
+  const updateRoom = (idx: number, field: string, value: any) => {
+    setRooms(prev => prev.map((r, i) => (i === idx ? { ...r, [field]: value } : r)));
+  };
+
+  const removeRoom = (idx: number) => {
+    if (rooms.length <= 1) return;
+    setRooms(prev => prev.filter((_, i) => i !== idx));
+  };
+
+  // ── Image helpers ──
+  const addImages = (files: FileList, target: 'property' | number) => {
+    const entries: ImageEntry[] = Array.from(files).map(file => ({
+      file,
+      preview: URL.createObjectURL(file),
+      type: target === 'property' ? 'exterior' : 'room',
+      caption: '',
+    }));
+    if (target === 'property') {
+      setPropertyImages(prev => [...prev, ...entries]);
+    } else {
+      setRooms(prev =>
+        prev.map((r, i) => (i === target ? { ...r, images: [...r.images, ...entries] } : r))
+      );
+    }
+  };
+
+  const removeImage = (target: 'property' | number, imgIdx: number) => {
+    if (target === 'property') {
+      setPropertyImages(prev => {
+        URL.revokeObjectURL(prev[imgIdx].preview);
+        return prev.filter((_, i) => i !== imgIdx);
+      });
+    } else {
+      setRooms(prev =>
+        prev.map((r, i) => {
+          if (i !== target) return r;
+          URL.revokeObjectURL(r.images[imgIdx].preview);
+          return { ...r, images: r.images.filter((_, j) => j !== imgIdx) };
+        })
+      );
+    }
+  };
+
+  // ── Validation ──
+  const validateStep = (): string | null => {
+    if (step === 0) {
+      if (!basic.property_name.trim()) return 'Property name is required';
+      if (!basic.address_line1.trim()) return 'Address is required';
+      if (!basic.city.trim()) return 'City is required';
+      if (!basic.state.trim()) return 'State is required';
+      if (!basic.pincode.trim()) return 'Pincode is required';
+    }
+    if (step === 1) {
+      for (let i = 0; i < rooms.length; i++) {
+        if (!rooms[i].rent_per_bed || rooms[i].rent_per_bed <= 0) return `Room ${i + 1}: Rent per bed is required`;
+        if (!rooms[i].count || rooms[i].count <= 0) return `Room ${i + 1}: Number of rooms must be at least 1`;
+      }
+    }
+    return null;
+  };
+
+  const nextStep = () => {
+    const err = validateStep();
+    if (err) { setError(err); return; }
+    setError('');
+    setStep(s => Math.min(s + 1, STEPS.length - 1));
+  };
+
+  const prevStep = () => { setError(''); setStep(s => Math.max(s - 1, 0)); };
+
+  // ── Convert File → base64 ──
+  const fileToBase64 = (file: File): Promise<string> =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  // ── Submit ──
+  const handleSubmit = async () => {
+    const err = validateStep();
+    if (err) { setError(err); return; }
+    if (!ownerId) { setError('Owner profile not found. Please complete onboarding first.'); return; }
+
+    setSaving(true);
+    setError('');
+
+    try {
+      // 1. Upload property images
+      let uploadedPropertyImages: { url: string; type: string; caption: string }[] = [];
+      if (propertyImages.length > 0) {
+        const base64Images = await Promise.all(
+          propertyImages.map(async img => ({
+            url: await fileToBase64(img.file),
+            type: img.type,
+            caption: img.caption,
+          }))
+        );
+        const uploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({ images: base64Images }),
+        });
+        const uploadData = await uploadRes.json();
+        if (uploadData.success) uploadedPropertyImages = uploadData.data.images;
+      }
+
+      // 2. Calculate pricing from rooms
+      const rents = rooms.map(r => r.rent_per_bed);
+      const minRent = Math.min(...rents);
+      const maxRent = Math.max(...rents);
+      const totalRooms = rooms.reduce((sum, r) => sum + r.count, 0);
+      const totalBeds = rooms.reduce((sum, r) => sum + r.count * ROOM_TYPE_LABELS[r.room_type].beds, 0);
+
+      // 3. Create property
+      const propertyBody = {
+        owner_id: ownerId,
+        property_name: basic.property_name,
+        property_type: basic.property_type,
+        gender_preference: basic.gender_preference,
+        description: basic.description,
+        address_line1: basic.address_line1,
+        locality: basic.locality,
+        city: basic.city,
+        state: basic.state,
+        pincode: basic.pincode,
+        landmark: basic.landmark,
+        min_rent: minRent,
+        max_rent: maxRent,
+        total_rooms: totalRooms,
+        available_rooms: totalRooms,
+        total_beds: totalBeds,
+        available_beds: totalBeds,
+        total_floors: 1,
+        security_deposit: rules.security_deposit,
+        maintenance_charges: rules.maintenance_charges,
+        electricity_charges: rules.electricity_charges,
+        water_charges: rules.water_charges,
+        notice_period_days: rules.notice_period_days,
+        gate_closing_time: rules.gate_closing_time ? `${rules.gate_closing_time}:00` : undefined,
+        visitor_allowed: rules.visitor_allowed,
+        opposite_gender_allowed: rules.opposite_gender_allowed,
+        food_available: rules.food_available,
+        food_type: rules.food_type,
+        meals_provided: rules.food_available ? rules.meals_provided : undefined,
+        food_charges: rules.food_available ? rules.food_charges : 0,
+        amenities: selectedAmenities,
+      };
+
+      const propRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(propertyBody),
+      });
+      const propData = await propRes.json();
+
+      if (!propData.success) {
+        setError(propData.message || 'Failed to create property');
+        setSaving(false);
+        return;
+      }
+
+      const propertyId = propData.data?.id;
+
+      // 4. Create rooms
+      for (const room of rooms) {
+        // Upload room images first
+        let roomImageUrls: string[] = [];
+        if (room.images.length > 0) {
+          const base64Imgs = await Promise.all(
+            room.images.map(async img => ({
+              url: await fileToBase64(img.file),
+              type: 'room',
+              caption: img.caption,
+            }))
+          );
+          const roomUploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ images: base64Imgs }),
+          });
+          const roomUploadData = await roomUploadRes.json();
+          if (roomUploadData.success) {
+            roomImageUrls = roomUploadData.data.images.map((img: any) => img.url);
+          }
+        }
+
+        // Create N rooms of this type
+        for (let i = 0; i < room.count; i++) {
+          await fetch(`${API_BASE_URL}/api/v1/accommodation/rooms`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              property_id: propertyId,
+              room_number: `${room.room_type.toUpperCase()}-${i + 1}`,
+              room_type: room.room_type,
+              total_beds: ROOM_TYPE_LABELS[room.room_type].beds,
+              available_beds: ROOM_TYPE_LABELS[room.room_type].beds,
+              rent_per_bed: room.rent_per_bed,
+              is_ac: room.is_ac,
+              is_attached_bathroom: room.is_attached_bathroom,
+              is_furnished: room.is_furnished,
+              images: roomImageUrls,
+            }),
+          });
+        }
+      }
+
+      // 5. Link property images (save image records for the property)
+      if (uploadedPropertyImages.length > 0) {
+        // The property images need to be saved as PropertyImage records
+        // Check if there's an endpoint for that, otherwise they're already uploaded
+        // For now the uploaded URLs can be stored via the property update
+        await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            highlights: uploadedPropertyImages.map(img => img.url),
+          }),
+        });
+      }
+
+      // Success – redirect
+      navigate('/pg-owner/properties');
+    } catch (err: any) {
+      setError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // ── Loading state ──
+  if (loadingOwner) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px]">
+        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!ownerId) {
+    return (
+      <div className="p-6 max-w-2xl mx-auto text-center">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12">
+          <span className="text-5xl mb-4 block">🚫</span>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Owner Profile Not Found</h2>
+          <p className="text-gray-500 dark:text-gray-400 mb-6">Please complete your PG Owner onboarding before adding a property.</p>
+          <Link to="/pg-owner/onboarding" className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">
+            Complete Onboarding
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="p-6 max-w-4xl mx-auto">
+      {/* Header */}
+      <div className="flex items-center gap-4 mb-6">
+        <Link to="/pg-owner/properties" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+          <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+        </Link>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Add New Property</h1>
+      </div>
+
+      {/* Stepper */}
+      <div className="flex items-center gap-2 mb-8 overflow-x-auto pb-2">
+        {STEPS.map((label, i) => (
+          <React.Fragment key={label}>
+            {i > 0 && <div className={`flex-shrink-0 h-0.5 w-8 ${i <= step ? 'bg-indigo-600' : 'bg-gray-300 dark:bg-gray-600'}`} />}
+            <button
+              onClick={() => { if (i < step) setStep(i); }}
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
+                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
+              }`}
+            >
+              <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
+                i === step ? 'bg-white text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:bg-gray-600 dark:text-gray-300'
+              }`}>{i < step ? '✓' : i + 1}</span>
+              {label}
+            </button>
+          </React.Fragment>
+        ))}
+      </div>
+
+      {/* Error */}
+      {error && (
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-sm font-medium">
+          {error}
+        </div>
+      )}
+
+      {/* Step Content */}
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        {step === 0 && <StepBasicDetails basic={basic} setBasic={setBasic} />}
+        {step === 1 && (
+          <StepRooms
+            rooms={rooms}
+            updateRoom={updateRoom}
+            addRoom={addRoom}
+            removeRoom={removeRoom}
+            addImages={addImages}
+            removeImage={removeImage}
+          />
+        )}
+        {step === 2 && (
+          <StepAmenities
+            amenityList={amenityList}
+            selectedAmenities={selectedAmenities}
+            setSelectedAmenities={setSelectedAmenities}
+            rules={rules}
+            setRules={setRules}
+          />
+        )}
+        {step === 3 && (
+          <StepImages
+            images={propertyImages}
+            addImages={(files) => addImages(files, 'property')}
+            removeImage={(idx) => removeImage('property', idx)}
+          />
+        )}
+      </div>
+
+      {/* Navigation */}
+      <div className="flex items-center justify-between mt-6">
+        <button
+          onClick={prevStep}
+          disabled={step === 0}
+          className="px-6 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 font-medium"
+        >
+          ← Back
+        </button>
+
+        {step < STEPS.length - 1 ? (
+          <button onClick={nextStep} className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium">
+            Next →
+          </button>
+        ) : (
+          <button
+            onClick={handleSubmit}
+            disabled={saving}
+            className="px-8 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 font-medium flex items-center gap-2"
+          >
+            {saving && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+            {saving ? 'Creating Property...' : '✓ Create Property'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════
+// STEP 1 – Basic Details
+// ═══════════════════════════════════════
+const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = ({ basic, setBasic }) => {
+  const set = (field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
+    setBasic((prev: any) => ({ ...prev, [field]: e.target.value }));
+
+  return (
+    <div className="space-y-6">
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Property Information</h2>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Property Name *</label>
+        <input type="text" value={basic.property_name} onChange={set('property_name')} placeholder="e.g. Sunrise PG for Boys" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Property Type</label>
+          <select value={basic.property_type} onChange={set('property_type')} title="Property Type" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+            <option value="pg">PG (Paying Guest)</option>
+            <option value="hostel">Hostel</option>
+            <option value="apartment">Apartment</option>
+            <option value="flat">Flat</option>
+            <option value="room">Room</option>
+            <option value="shared_room">Shared Room</option>
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender Preference</label>
+          <select value={basic.gender_preference} onChange={set('gender_preference')} title="Gender Preference" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+            <option value="male">Boys Only</option>
+            <option value="female">Girls Only</option>
+            <option value="coed">Co-Ed (Both)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
+        <textarea rows={3} value={basic.description} onChange={set('description')} placeholder="Describe your property, facilities, and surrounding area..." className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Address</h2>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address Line 1 *</label>
+        <input type="text" value={basic.address_line1} onChange={set('address_line1')} placeholder="House/Building number, Street name" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Locality / Area</label>
+          <input type="text" value={basic.locality} onChange={set('locality')} placeholder="e.g. Koramangala" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Landmark</label>
+          <input type="text" value={basic.landmark} onChange={set('landmark')} placeholder="Near any famous place" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City *</label>
+          <input type="text" value={basic.city} onChange={set('city')} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State *</label>
+          <input type="text" value={basic.state} onChange={set('state')} placeholder="e.g. Karnataka" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pincode *</label>
+          <input type="text" value={basic.pincode} onChange={set('pincode')} placeholder="6-digit pincode" maxLength={6} className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════
+// STEP 2 – Rooms & Pricing
+// ═══════════════════════════════════════
+const StepRooms: React.FC<{
+  rooms: RoomEntry[];
+  updateRoom: (idx: number, field: string, value: any) => void;
+  addRoom: () => void;
+  removeRoom: (idx: number) => void;
+  addImages: (files: FileList, target: number) => void;
+  removeImage: (target: number, imgIdx: number) => void;
+}> = ({ rooms, updateRoom, addRoom, removeRoom, addImages, removeImage }) => {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Room Configuration</h2>
+        <button onClick={addRoom} className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700">
+          + Add Room Type
+        </button>
+      </div>
+      <p className="text-sm text-gray-500 dark:text-gray-400">Define the types of rooms available, pricing, and upload photos for each.</p>
+
+      {rooms.map((room, idx) => (
+        <RoomCard
+          key={idx}
+          room={room}
+          index={idx}
+          total={rooms.length}
+          updateRoom={updateRoom}
+          removeRoom={removeRoom}
+          addImages={addImages}
+          removeImage={removeImage}
+        />
+      ))}
+    </div>
+  );
+};
+
+const RoomCard: React.FC<{
+  room: RoomEntry;
+  index: number;
+  total: number;
+  updateRoom: (idx: number, field: string, value: any) => void;
+  removeRoom: (idx: number) => void;
+  addImages: (files: FileList, target: number) => void;
+  removeImage: (target: number, imgIdx: number) => void;
+}> = ({ room, index, total, updateRoom, removeRoom, addImages, removeImage }) => {
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 space-y-4 bg-gray-50 dark:bg-gray-900/50">
+      <div className="flex items-center justify-between">
+        <h3 className="font-semibold text-gray-900 dark:text-white">
+          {ROOM_TYPE_LABELS[room.room_type]?.icon} Room Type {index + 1}
+        </h3>
+        {total > 1 && (
+          <button onClick={() => removeRoom(index)} className="text-red-500 hover:text-red-700 text-sm font-medium">
+            Remove
+          </button>
+        )}
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Room Type *</label>
+          <select
+            value={room.room_type}
+            onChange={e => updateRoom(index, 'room_type', e.target.value)}
+            title="Room Type"
+            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+          >
+            {Object.entries(ROOM_TYPE_LABELS).map(([val, { label }]) => (
+              <option key={val} value={val}>{label}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Number of Rooms *</label>
+          <input
+            type="number" min={1} value={room.count}
+            onChange={e => updateRoom(index, 'count', parseInt(e.target.value) || 1)}
+            placeholder="How many rooms of this type"
+            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+          />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Rent/Bed (₹/month) *</label>
+          <input
+            type="number" min={0} value={room.rent_per_bed || ''}
+            onChange={e => updateRoom(index, 'rent_per_bed', parseInt(e.target.value) || 0)}
+            placeholder="e.g. 5000"
+            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+          />
+        </div>
+      </div>
+
+      {/* Amenity toggles */}
+      <div className="flex flex-wrap gap-3">
+        {[
+          { key: 'is_ac', label: '❄️ AC' },
+          { key: 'is_attached_bathroom', label: '🚿 Attached Bathroom' },
+          { key: 'is_furnished', label: '🛋️ Furnished' },
+        ].map(({ key, label }) => (
+          <label key={key} className="flex items-center gap-2 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={(room as any)[key]}
+              onChange={e => updateRoom(index, key, e.target.checked)}
+              className="w-4 h-4 text-indigo-600 rounded border-gray-300"
+            />
+            <span className="text-sm text-gray-700 dark:text-gray-300">{label}</span>
+          </label>
+        ))}
+      </div>
+
+      {/* Room Images */}
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Room Photos</label>
+        <div className="flex flex-wrap gap-3">
+          {room.images.map((img, imgIdx) => (
+            <div key={imgIdx} className="relative w-24 h-24 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-600 group">
+              <img src={img.preview} alt="Room" className="w-full h-full object-cover" />
+              <button
+                onClick={() => removeImage(index, imgIdx)}
+                className="absolute top-1 right-1 w-5 h-5 bg-red-600 text-white rounded-full text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center"
+              >×</button>
+            </div>
+          ))}
+          <button
+            onClick={() => fileRef.current?.click()}
+            className="w-24 h-24 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-colors"
+          >
+            <span className="text-2xl">+</span>
+            <span className="text-xs">Photo</span>
+          </button>
+          <input
+            ref={fileRef}
+            type="file"
+            multiple
+            accept="image/*"
+            className="hidden"
+            title="Upload room photos"
+            onChange={e => e.target.files && addImages(e.target.files, index)}
+          />
+        </div>
+      </div>
+
+      {/* Summary */}
+      <div className="text-sm text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 rounded-lg p-3">
+        {room.count} room{room.count > 1 ? 's' : ''} × {ROOM_TYPE_LABELS[room.room_type].beds} bed{ROOM_TYPE_LABELS[room.room_type].beds > 1 ? 's' : ''} = <strong className="text-gray-900 dark:text-white">{room.count * ROOM_TYPE_LABELS[room.room_type].beds} total beds</strong> at ₹{room.rent_per_bed.toLocaleString()}/bed/month
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════
+// STEP 3 – Amenities & Rules
+// ═══════════════════════════════════════
+const StepAmenities: React.FC<{
+  amenityList: Record<string, AmenityItem[]>;
+  selectedAmenities: number[];
+  setSelectedAmenities: React.Dispatch<React.SetStateAction<number[]>>;
+  rules: any;
+  setRules: (fn: any) => void;
+}> = ({ amenityList, selectedAmenities, setSelectedAmenities, rules, setRules }) => {
+  const toggleAmenity = (id: number) => {
+    setSelectedAmenities(prev => prev.includes(id) ? prev.filter(a => a !== id) : [...prev, id]);
+  };
+
+  const setRule = (field: string, value: any) => setRules((prev: any) => ({ ...prev, [field]: value }));
+
+  return (
+    <div className="space-y-8">
+      {/* Amenities */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Amenities</h2>
+        {Object.keys(amenityList).length === 0 ? (
+          <p className="text-gray-500 text-sm">Loading amenities...</p>
+        ) : (
+          <div className="space-y-5">
+            {Object.entries(amenityList).map(([category, items]) => (
+              <div key={category}>
+                <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-2">
+                  {AMENITY_CATEGORY_ICONS[category] || '📦'} {category}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {items.map(amenity => (
+                    <button
+                      key={amenity.id}
+                      onClick={() => toggleAmenity(amenity.id)}
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                        selectedAmenities.includes(amenity.id)
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-indigo-400'
+                      }`}
+                    >
+                      {amenity.display_name || amenity.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+
+      {/* Food */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Food & Meals</h2>
+        <label className="flex items-center gap-3 mb-4 cursor-pointer">
+          <input type="checkbox" checked={rules.food_available} onChange={e => setRule('food_available', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+          <span className="text-gray-700 dark:text-gray-300 font-medium">Food / Meals Available</span>
+        </label>
+        {rules.food_available && (
+          <div className="ml-7 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Food Type</label>
+                <select value={rules.food_type} onChange={e => setRule('food_type', e.target.value)} title="Food Type" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+                  <option value="veg">Vegetarian</option>
+                  <option value="non_veg">Non-Vegetarian</option>
+                  <option value="both">Both</option>
+                  <option value="jain">Jain</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Monthly Food Charges (₹)</label>
+                <input type="number" min={0} value={rules.food_charges || ''} onChange={e => setRule('food_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 3000" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-4">
+              {['breakfast', 'lunch', 'dinner'].map(meal => (
+                <label key={meal} className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={rules.meals_provided[meal]}
+                    onChange={e => setRule('meals_provided', { ...rules.meals_provided, [meal]: e.target.checked })}
+                    className="w-4 h-4 text-indigo-600 rounded"
+                  />
+                  <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">{meal}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+
+      {/* Charges */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Charges & Deposits</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Security Deposit (₹)</label>
+            <input type="number" min={0} value={rules.security_deposit || ''} onChange={e => setRule('security_deposit', parseInt(e.target.value) || 0)} placeholder="e.g. 10000" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Maintenance Charges (₹/month)</label>
+            <input type="number" min={0} value={rules.maintenance_charges || ''} onChange={e => setRule('maintenance_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 500" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Electricity Charges</label>
+            <select value={rules.electricity_charges} onChange={e => setRule('electricity_charges', e.target.value)} title="Electricity Charges" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+              <option value="included">Included in Rent</option>
+              <option value="extra">Extra (As per usage)</option>
+              <option value="fixed">Fixed Amount</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Water Charges</label>
+            <select value={rules.water_charges} onChange={e => setRule('water_charges', e.target.value)} title="Water Charges" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+              <option value="included">Included in Rent</option>
+              <option value="extra">Extra</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+
+      {/* Rules */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Rules & Timings</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gate Closing Time</label>
+            <input type="time" value={rules.gate_closing_time} onChange={e => setRule('gate_closing_time', e.target.value)} title="Gate Closing Time" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notice Period (days)</label>
+            <input type="number" min={0} value={rules.notice_period_days} onChange={e => setRule('notice_period_days', parseInt(e.target.value) || 0)} placeholder="e.g. 30" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-6 mt-4">
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={rules.visitor_allowed} onChange={e => setRule('visitor_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+            <span className="text-sm text-gray-700 dark:text-gray-300">Visitors Allowed</span>
+          </label>
+          <label className="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked={rules.opposite_gender_allowed} onChange={e => setRule('opposite_gender_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+            <span className="text-sm text-gray-700 dark:text-gray-300">Opposite Gender Visitors Allowed</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════
+// STEP 4 – Property Images
+// ═══════════════════════════════════════
+const StepImages: React.FC<{
+  images: ImageEntry[];
+  addImages: (files: FileList) => void;
+  removeImage: (idx: number) => void;
+}> = ({ images, addImages, removeImage }) => {
+  const fileRef = useRef<HTMLInputElement>(null);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-1">Property Photos</h2>
+        <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+          Upload photos of the exterior, common areas, entrance, etc. Room photos can be added in Step 2.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+        {images.map((img, idx) => (
+          <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-gray-200 dark:border-gray-600 group">
+            <img src={img.preview} alt={`Property ${idx + 1}`} className="w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+              <button
+                onClick={() => removeImage(idx)}
+                className="px-3 py-1.5 bg-red-600 text-white rounded-lg text-sm font-medium"
+              >
+                Remove
+              </button>
+            </div>
+            <select
+              value={img.type}
+              onChange={e => {
+                // update type in place
+                const updated = [...images];
+                updated[idx] = { ...updated[idx], type: e.target.value };
+              }}
+              title="Image type"
+              className="absolute bottom-2 left-2 right-2 text-xs bg-white/90 dark:bg-gray-800/90 rounded px-2 py-1 border-0"
+            >
+              <option value="exterior">Exterior</option>
+              <option value="common_area">Common Area</option>
+              <option value="entrance">Entrance</option>
+              <option value="kitchen">Kitchen</option>
+              <option value="bathroom">Bathroom</option>
+              <option value="terrace">Terrace</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        ))}
+
+        {/* Upload button */}
+        <button
+          onClick={() => fileRef.current?.click()}
+          className="aspect-square border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-colors cursor-pointer"
+        >
+          <span className="text-4xl mb-1">📷</span>
+          <span className="text-sm font-medium">Add Photos</span>
+          <span className="text-xs mt-1">JPG, PNG</span>
+        </button>
+        <input
+          ref={fileRef}
+          type="file"
+          multiple
+          accept="image/*"
+          className="hidden"
+          title="Upload property photos"
+          onChange={e => e.target.files && addImages(e.target.files)}
+        />
+      </div>
+
+      {images.length === 0 && (
+        <div className="text-center py-8 text-gray-400">
+          <span className="text-5xl block mb-3">🏠</span>
+          <p>No property photos added yet. Click the button above to upload.</p>
+        </div>
+      )}
+
+      {images.length > 0 && (
+        <p className="text-sm text-gray-500 dark:text-gray-400">{images.length} photo{images.length !== 1 ? 's' : ''} added</p>
+      )}
+    </div>
+  );
+};
+
+export default AddPropertyPage;
