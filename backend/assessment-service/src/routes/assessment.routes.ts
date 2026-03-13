@@ -17,7 +17,8 @@
  * @created 2025-11-13
  */
 
-import { Router } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
+import jwt, { JwtPayload } from 'jsonwebtoken';
 import {
   getAssessmentQuestions,
   startAssessment,
@@ -27,14 +28,44 @@ import {
   getProgress
 } from '../controllers/assessment.controller';
 
-// Import auth middleware from auth-service (will be created)
-// For now, we'll create a placeholder
-const authenticateToken = (req: any, res: any, next: any) => {
-  // TODO: Implement proper JWT authentication
-  // For now, extract user from header or use test user
-  const userId = req.headers['x-user-id'] || 'test-user-123';
-  req.user = { id: userId };
-  next();
+const authenticateToken = async (req: Request, res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return res.status(401).json({ success: false, message: 'Authentication required' });
+  }
+
+  const jwtSecret = process.env.JWT_SECRET;
+  if (!jwtSecret) {
+    return res.status(500).json({ success: false, message: 'Server configuration error' });
+  }
+
+  try {
+    const token = authHeader.slice(7);
+    const decoded = jwt.verify(token, jwtSecret) as JwtPayload & { userId?: string; id?: string };
+    const userId = decoded.userId || decoded.id;
+
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Invalid token payload' });
+    }
+
+    const authServiceUrl = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
+    const sessionResponse = await fetch(`${authServiceUrl}/api/v1/auth/session-status`, {
+      headers: {
+        Authorization: authHeader,
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!sessionResponse.ok) {
+      return res.status(401).json({ success: false, message: 'Session is no longer valid' });
+    }
+
+    (req as any).user = { id: userId };
+    next();
+  } catch {
+    return res.status(401).json({ success: false, message: 'Invalid or expired token' });
+  }
 };
 
 const router = Router();

@@ -27,7 +27,7 @@ dotenv.config();
 
 // ─── Validate critical env vars in production ─────────────────────────────────
 if (process.env.NODE_ENV === 'production') {
-  const required = ['JWT_SECRET', 'DB_PASSWORD', 'CORS_ORIGIN'];
+  const required = ['JWT_SECRET', 'DB_PASSWORD', 'CORS_ORIGIN', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASS', 'EMAIL_FROM'];
   const missing = required.filter(k => !process.env[k]);
   if (missing.length) {
     console.error(`❌ FATAL: Missing required env vars: ${missing.join(', ')}`);
@@ -111,30 +111,53 @@ const ACCOMMODATION_SERVICE_URL = process.env.ACCOMMODATION_SERVICE_URL || 'http
 
 app.use('/api/v1/accommodation', (req: Request, res: Response) => {
   const targetUrl = new URL(ACCOMMODATION_SERVICE_URL);
-  const http = require('http');
+  const proxyTransport = targetUrl.protocol === 'https:' ? require('https') : require('http');
+
+  const hopByHopHeaders = new Set([
+    'connection',
+    'keep-alive',
+    'proxy-authenticate',
+    'proxy-authorization',
+    'te',
+    'trailer',
+    'transfer-encoding',
+    'upgrade',
+  ]);
+
+  const filteredHeaders = Object.fromEntries(
+    Object.entries(req.headers).filter(([headerName]) => !hopByHopHeaders.has(headerName.toLowerCase()))
+  );
 
   const options = {
     hostname: targetUrl.hostname,
-    port: targetUrl.port || 80,
+    port: targetUrl.port || (targetUrl.protocol === 'https:' ? 443 : 80),
     path: req.originalUrl,
     method: req.method,
     headers: {
-      ...req.headers,
-      host: `${targetUrl.hostname}:${targetUrl.port || 80}`,
+      ...filteredHeaders,
+      host: targetUrl.host,
     },
+    timeout: 10000,
   };
 
-  const proxyReq = http.request(options, (proxyRes: any) => {
+  const proxyReq = proxyTransport.request(options, (proxyRes: any) => {
     res.writeHead(proxyRes.statusCode || 500, proxyRes.headers);
     proxyRes.pipe(res, { end: true });
+  });
+
+  proxyReq.on('timeout', () => {
+    proxyReq.destroy(new Error('Accommodation service request timeout'));
   });
 
   proxyReq.on('error', (err: Error) => {
     logger.error('Accommodation proxy error:', err.message);
     if (!res.headersSent) {
-      res.status(502).json({
+      const statusCode = err.message.includes('timeout') ? 504 : 502;
+      res.status(statusCode).json({
         success: false,
-        message: 'Accommodation service unavailable',
+        message: statusCode === 504
+          ? 'Accommodation service timeout'
+          : 'Accommodation service unavailable',
       });
     }
   });

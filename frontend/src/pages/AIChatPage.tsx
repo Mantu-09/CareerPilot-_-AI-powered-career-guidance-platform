@@ -33,6 +33,7 @@ import {
   AISearchResult,
   ENTITY_TYPE_LABELS,
 } from '../services/aiApi';
+import { formatSafeInlineMarkdown } from '../utils/sanitizeHtml';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Message {
@@ -354,12 +355,7 @@ const AIChatPage: React.FC = () => {
           </h3>
         );
 
-      let processed = line
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(
-          /\[([^\]]+)\]\(([^)]+)\)/g,
-          '<a href="$2" class="text-blue-600 hover:underline font-medium">$1</a>',
-        );
+      const processed = formatSafeInlineMarkdown(line);
 
       if (line.startsWith('- ') || line.startsWith('• '))
         return (

@@ -1,6 +1,16 @@
 import Joi from 'joi';
 import { UserRole } from '../types';
 
+const strongPasswordSchema = Joi.string()
+  .min(10)
+  .max(128)
+  .pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/)
+  .messages({
+    'string.min': 'Password must be at least 10 characters long',
+    'string.max': 'Password must be 128 characters or fewer',
+    'string.pattern.base': 'Password must include uppercase, lowercase, number, and special character',
+  });
+
 /**
  * Register Validation Schema
  */
@@ -21,11 +31,9 @@ export const registerSchema = Joi.object({
       'any.required': 'Email is required',
     }),
   
-  password: Joi.string()
-    .min(8)
+  password: strongPasswordSchema
     .required()
     .messages({
-      'string.min': 'Password must be at least 8 characters long',
       'any.required': 'Password is required',
     }),
   
@@ -52,6 +60,32 @@ export const loginSchema = Joi.object({
     }),
   
   password: Joi.string()
+    .required()
+    .messages({
+      'any.required': 'Password is required',
+    }),
+});
+
+export const forgotPasswordSchema = Joi.object({
+  email: Joi.string()
+    .email()
+    .required()
+    .messages({
+      'string.email': 'Please provide a valid email address',
+      'any.required': 'Email is required',
+    }),
+});
+
+export const resetPasswordSchema = Joi.object({
+  token: Joi.string()
+    .trim()
+    .min(32)
+    .required()
+    .messages({
+      'string.min': 'Reset token is invalid',
+      'any.required': 'Reset token is required',
+    }),
+  password: strongPasswordSchema
     .required()
     .messages({
       'any.required': 'Password is required',

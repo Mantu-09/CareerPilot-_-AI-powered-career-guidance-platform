@@ -23,6 +23,21 @@ const resolveImageUrl = (url: string | undefined): string => {
   return `${AUTH_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
+const getInitials = (name: string): string =>
+  name
+    .split(' ')
+    .map((part) => part[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+
+const appendInitialsFallback = (parent: HTMLElement, name: string, textSizeClass: string): void => {
+  const fallback = document.createElement('div');
+  fallback.className = `w-full h-full flex items-center justify-center text-white font-bold ${textSizeClass}`;
+  fallback.textContent = getInitials(name);
+  parent.appendChild(fallback);
+};
+
 // Types
 interface TeacherDetails {
   id: string;
@@ -665,8 +680,9 @@ const TeacherDetailPage: React.FC = () => {
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
-                        target.style.display = 'none';
-                        target.parentElement!.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white font-bold text-4xl">${teacher.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
+                        const parent = target.parentElement;
+                        target.remove();
+                        if (parent) appendInitialsFallback(parent, teacher.name, 'text-4xl');
                       }}
                     />
                   ) : (
@@ -1784,8 +1800,9 @@ const TeacherDetailPage: React.FC = () => {
                             className="w-full h-full object-cover"
                             onError={(e) => {
                               const target = e.target as HTMLImageElement;
-                              target.style.display = 'none';
-                              target.parentElement!.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white font-bold text-sm">${t.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}</div>`;
+                              const parent = target.parentElement;
+                              target.remove();
+                              if (parent) appendInitialsFallback(parent, t.name, 'text-sm');
                             }}
                           />
                         ) : (

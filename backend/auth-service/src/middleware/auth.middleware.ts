@@ -1,5 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
+import User from '../models/User.model';
 import { UserRole } from '../types';
 
 /**
@@ -16,7 +17,7 @@ export interface AuthRequest extends Request {
 /**
  * Authentication Middleware
  */
-export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+export const authenticate = async (req: Request, res: Response, next: NextFunction) => {
   try {
     // Get token from header
     const authHeader = req.headers.authorization;
@@ -40,7 +41,15 @@ export const authenticate = (req: Request, res: Response, next: NextFunction) =>
     const decoded = jwt.verify(
       token,
       jwtSecret
-    ) as { userId: string; role: UserRole; email: string };
+    ) as { userId: string; role: UserRole; email: string; sessionVersion?: number };
+
+    const user = await User.findByPk(decoded.userId);
+    if (!user || decoded.sessionVersion !== user.sessionVersion) {
+      return res.status(401).json({
+        success: false,
+        message: 'Session is no longer valid. Please sign in again.',
+      });
+    }
 
     // Attach user to request
     (req as AuthRequest).user = {
