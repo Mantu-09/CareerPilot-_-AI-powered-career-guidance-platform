@@ -1,5 +1,7 @@
+import crypto from 'crypto';
 import { Request, Response, NextFunction } from 'express';
 import jwt, { SignOptions } from 'jsonwebtoken';
+import { Op } from 'sequelize';
 import User from '../models/User.model';
 import UserProfile from '../models/UserProfile.model';
 import { TeacherApplication, CounselorApplication, PGOwnerApplication } from '../models';
@@ -7,25 +9,33 @@ import { UserRole, UserStatus } from '../types';
 import { logger } from '../utils/logger';
 import { verifyFirebaseToken, isFirebaseConfigured } from '../config/firebase-admin';
 import { ensureConnection } from '../config/database';
+import { canSendEmail, sendPasswordResetEmail } from '../services/email.service';
+
+const PASSWORD_RESET_EXPIRY_MS = 60 * 60 * 1000;
+
+const hashToken = (value: string): string =>
+  crypto.createHash('sha256').update(value).digest('hex');
+
+const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 
 /**
  * Generate JWT Token
  */
-const generateToken = (userId: string, role: UserRole, email: string): string => {
+const generateToken = (userId: string, role: UserRole, email: string, sessionVersion: number): string => {
   const secret = process.env.JWT_SECRET;
   if (!secret) throw new Error('JWT_SECRET environment variable is not set');
   const options: SignOptions = { expiresIn: '7d' };
-  return jwt.sign({ userId, role, email }, secret, options);
+  return jwt.sign({ userId, role, email, sessionVersion }, secret, options);
 };
 
 /**
  * Generate Refresh Token
  */
-const generateRefreshToken = (userId: string): string => {
+const generateRefreshToken = (userId: string, sessionVersion: number): string => {
   const secret = process.env.JWT_REFRESH_SECRET;
   if (!secret) throw new Error('JWT_REFRESH_SECRET environment variable is not set');
   const options: SignOptions = { expiresIn: '30d' };
-  return jwt.sign({ userId }, secret, options);
+  return jwt.sign({ userId, sessionVersion }, secret, options);
 };
 
 /**
@@ -36,6 +46,7 @@ const generateRefreshToken = (userId: string): string => {
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password, phone, role: requestedRole, firstName, lastName } = req.body;
+    const normalizedEmail = normalizeEmail(email);
 
     // Ensure DB connection is alive (handles Render cold-start stale pools)
     await ensureConnection();
@@ -59,7 +70,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
       role = requestedRole;
     } else if (requestedRole && adminRoles.includes(requestedRole)) {
       // Log the attempt and reject
-      logger.warn(`Blocked attempt to register admin account: ${email} tried role: ${requestedRole}`);
+      logger.warn(`Blocked attempt to register admin account: ${normalizedEmail} tried role: ${requestedRole}`);
       return res.status(403).json({
         success: false,
         message: 'Admin accounts cannot be created through registration. Contact platform administrator.',
@@ -67,7 +78,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
     }
 
     // Check if user already exists
-    const existingUser = await User.findOne({ where: { email } });
+    const existingUser = await User.findOne({ where: { email: normalizedEmail } });
     if (existingUser) {
       return res.status(400).json({
         success: false,
@@ -80,7 +91,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 
     // Create new user with safe role
     const user = await User.create({
-      email,
+      email: normalizedEmail,
       password,
       phone: normalizedPhone,
       role,
@@ -100,10 +111,10 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
     }
 
     // Generate tokens
-    const token = generateToken(user.id, user.role, user.email);
-    const refreshToken = generateRefreshToken(user.id);
+    const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
+    const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
-    logger.info(`New user registered: ${email}`);
+    logger.info(`New user registered: ${normalizedEmail}`);
 
     res.status(201).json({
       success: true,
@@ -171,12 +182,13 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 export const login = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body;
+    const normalizedEmail = normalizeEmail(email);
 
     // Ensure DB connection is alive (handles Render cold-start stale pools)
     await ensureConnection();
 
     // Find user by email
-    const user = await User.findOne({ where: { email } });
+    const user = await User.findOne({ where: { email: normalizedEmail } });
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -216,10 +228,10 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
     const userProfile = await UserProfile.findOne({ where: { userId: user.id } });
 
     // Generate tokens
-    const token = generateToken(user.id, user.role, user.email);
-    const refreshToken = generateRefreshToken(user.id);
+    const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
+    const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
-    logger.info(`User logged in: ${email}`);
+    logger.info(`User logged in: ${normalizedEmail}`);
 
     res.json({
       success: true,
@@ -284,14 +296,14 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
     const decoded = jwt.verify(
       token,
       refreshSecret
-    ) as { userId: string };
+    ) as { userId: string; sessionVersion?: number };
 
     // Ensure DB connection is alive
     await ensureConnection();
 
     // Find user
     const user = await User.findByPk(decoded.userId);
-    if (!user) {
+    if (!user || decoded.sessionVersion !== user.sessionVersion) {
       return res.status(401).json({
         success: false,
         message: 'Invalid refresh token',
@@ -299,8 +311,8 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
     }
 
     // Generate new tokens
-    const newToken = generateToken(user.id, user.role, user.email);
-    const newRefreshToken = generateRefreshToken(user.id);
+    const newToken = generateToken(user.id, user.role, user.email, user.sessionVersion);
+    const newRefreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
     res.json({
       success: true,
@@ -408,15 +420,141 @@ export const getProfile = async (req: Request, res: Response, next: NextFunction
 };
 
 /**
- * Logout User (Client-side token removal)
+ * Initiate password reset.
+ * In development, the raw token is returned to make the workflow testable without an email provider.
  */
-export const logout = async (req: Request, res: Response) => {
-  logger.info(`User logged out: ${(req as any).user.userId}`);
-  
+export const forgotPassword = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const normalizedEmail = normalizeEmail(req.body.email);
+    await ensureConnection();
+
+    const user = await User.findOne({ where: { email: normalizedEmail } });
+    const successResponse: Record<string, unknown> = {
+      success: true,
+      message: 'If an account with that email exists, a password reset link has been generated.',
+    };
+
+    if (!user) {
+      return res.json(successResponse);
+    }
+
+    const rawToken = crypto.randomBytes(32).toString('hex');
+    const frontendBaseUrl = process.env.FRONTEND_URL || process.env.CORS_ORIGIN?.split(',')[0]?.trim() || 'http://localhost:3000';
+    const resetUrl = `${frontendBaseUrl}/reset-password?token=${rawToken}`;
+
+    await user.update({
+      passwordResetToken: hashToken(rawToken),
+      passwordResetExpiry: new Date(Date.now() + PASSWORD_RESET_EXPIRY_MS),
+    });
+
+    if (canSendEmail()) {
+      await sendPasswordResetEmail(normalizedEmail, resetUrl);
+    } else if (process.env.NODE_ENV === 'production') {
+      logger.error('Password reset email requested but SMTP is not configured in production');
+    }
+
+    logger.info(`Password reset requested for ${normalizedEmail}`);
+
+    if (process.env.NODE_ENV !== 'production' && !canSendEmail()) {
+      successResponse.data = {
+        devResetToken: rawToken,
+        devResetUrl: resetUrl,
+        expiresInMinutes: PASSWORD_RESET_EXPIRY_MS / 60000,
+      };
+    }
+
+    return res.json(successResponse);
+  } catch (error) {
+    logger.error('Forgot password error:', error);
+    next(error);
+  }
+};
+
+/**
+ * Reset password using a one-time token.
+ */
+export const resetPassword = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const { token, password } = req.body;
+    await ensureConnection();
+
+    const user = await User.findOne({
+      where: {
+        passwordResetToken: hashToken(token),
+        passwordResetExpiry: { [Op.gt]: new Date() },
+      },
+    });
+
+    if (!user) {
+      return res.status(400).json({
+        success: false,
+        message: 'Reset token is invalid or has expired',
+      });
+    }
+
+    user.password = password;
+    user.passwordResetToken = undefined;
+    user.passwordResetExpiry = undefined;
+    user.sessionVersion += 1;
+    await user.save();
+
+    logger.info(`Password reset completed for ${user.email}`);
+
+    res.json({
+      success: true,
+      message: 'Password reset successful. Please sign in with your new password.',
+    });
+  } catch (error) {
+    logger.error('Reset password error:', error);
+    next(error);
+  }
+};
+
+/**
+ * Check whether the current bearer token is still part of an active session.
+ */
+export const getSessionStatus = async (req: Request, res: Response) => {
+  const authUser = (req as any).user;
+
   res.json({
     success: true,
-    message: 'Logged out successfully',
+    data: {
+      userId: authUser.userId,
+      role: authUser.role,
+      email: authUser.email,
+    },
   });
+};
+
+/**
+ * Logout User and invalidate all currently issued tokens for that user.
+ */
+export const logout = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const userId = (req as any).user.userId;
+    await ensureConnection();
+
+    const user = await User.findByPk(userId);
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found',
+      });
+    }
+
+    user.sessionVersion += 1;
+    await user.save();
+
+    logger.info(`User logged out and session invalidated: ${userId}`);
+
+    res.json({
+      success: true,
+      message: 'Logged out successfully',
+    });
+  } catch (error) {
+    logger.error('Logout error:', error);
+    next(error);
+  }
 };
 
 /**
@@ -462,7 +600,8 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     const lastName = nameParts.slice(1).join(' ') || '';
     const phoneFromGoogle = decoded.phone_number || undefined;
 
-    let user = await User.findOne({ where: { email } });
+    const normalizedEmail = normalizeEmail(email);
+    let user = await User.findOne({ where: { email: normalizedEmail } });
     let isNewUser = false;
 
     if (user) {
@@ -487,11 +626,10 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
       isNewUser = true;
 
       // Generate a strong random password (user won't need it — they login via Google)
-      const crypto = require('crypto');
       const randomPassword = crypto.randomBytes(32).toString('hex');
 
       user = await User.create({
-        email,
+        email: normalizedEmail,
         password: randomPassword,
         phone: phoneFromGoogle,
         role: UserRole.STUDENT, // Default role for Google sign-ups
@@ -509,7 +647,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
         avatarUrl: firebasePicture || undefined,
       });
 
-      logger.info(`New user registered via Google: ${email}`);
+      logger.info(`New user registered via Google: ${normalizedEmail}`);
     }
 
     // Get user profile
@@ -521,10 +659,10 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     }
 
     // Generate our JWT tokens
-    const token = generateToken(user.id, user.role as UserRole, user.email);
-    const refreshTokenStr = generateRefreshToken(user.id);
+    const token = generateToken(user.id, user.role as UserRole, user.email, user.sessionVersion);
+    const refreshTokenStr = generateRefreshToken(user.id, user.sessionVersion);
 
-    logger.info(`User signed in via Google: ${email} (${isNewUser ? 'new' : 'existing'})`);
+    logger.info(`User signed in via Google: ${normalizedEmail} (${isNewUser ? 'new' : 'existing'})`);
 
     res.json({
       success: true,

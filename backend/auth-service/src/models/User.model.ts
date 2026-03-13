@@ -19,6 +19,9 @@ interface UserAttributes {
   emailOtpExpiry?: Date;
   phoneOtp?: string;
   phoneOtpExpiry?: Date;
+  passwordResetToken?: string;
+  passwordResetExpiry?: Date;
+  sessionVersion: number;
   teacherVerified?: boolean;
   counselorVerified?: boolean;
   pgOwnerVerified?: boolean;
@@ -27,7 +30,7 @@ interface UserAttributes {
   updatedAt?: Date;
 }
 
-interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'createdAt' | 'updatedAt'> {}
+interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'passwordResetToken' | 'passwordResetExpiry' | 'sessionVersion' | 'createdAt' | 'updatedAt'> {}
 
 /**
  * User Model
@@ -45,6 +48,9 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
   public emailOtpExpiry?: Date;
   public phoneOtp?: string;
   public phoneOtpExpiry?: Date;
+  public passwordResetToken?: string;
+  public passwordResetExpiry?: Date;
+  public sessionVersion!: number;
   public teacherVerified?: boolean;
   public counselorVerified?: boolean;
   public pgOwnerVerified?: boolean;
@@ -80,6 +86,9 @@ class User extends Model<UserAttributes, UserCreationAttributes> implements User
     delete values.emailOtpExpiry;
     delete values.phoneOtp;
     delete values.phoneOtpExpiry;
+    delete values.passwordResetToken;
+    delete values.passwordResetExpiry;
+    delete values.sessionVersion;
     return values;
   }
 }
@@ -146,6 +155,19 @@ User.init(
     phoneOtpExpiry: {
       type: DataTypes.DATE,
       allowNull: true,
+    },
+    passwordResetToken: {
+      type: DataTypes.STRING(128),
+      allowNull: true,
+    },
+    passwordResetExpiry: {
+      type: DataTypes.DATE,
+      allowNull: true,
+    },
+    sessionVersion: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
+      defaultValue: 0,
     },
     teacherVerified: {
       type: DataTypes.BOOLEAN,

@@ -231,11 +231,31 @@ export const MapView: React.FC<MapViewProps> = ({
 
       // Add popup if provided
       if (markerData.popup || markerData.title) {
-        const popupContent = typeof markerData.popup === 'string' 
-          ? markerData.popup 
-          : `<strong>${markerData.title || ''}</strong>${markerData.description ? `<br/>${markerData.description}` : ''}`;
-        
-        const popup = new mapboxgl.Popup({ offset: 25 }).setHTML(popupContent);
+        const popup = new mapboxgl.Popup({ offset: 25 });
+
+        if (typeof markerData.popup === 'string') {
+          popup.setText(markerData.popup);
+        } else {
+          const container = document.createElement('div');
+
+          if (markerData.title) {
+            const strong = document.createElement('strong');
+            strong.textContent = markerData.title;
+            container.appendChild(strong);
+          }
+
+          if (markerData.description) {
+            if (markerData.title) {
+              container.appendChild(document.createElement('br'));
+            }
+            const description = document.createElement('span');
+            description.textContent = markerData.description;
+            container.appendChild(description);
+          }
+
+          popup.setDOMContent(container);
+        }
+
         marker.setPopup(popup);
       }
 
