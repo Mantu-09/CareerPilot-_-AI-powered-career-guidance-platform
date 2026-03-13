@@ -105,6 +105,43 @@ app.use('/api/v1/profile', profileRoutes);
 app.use('/api/v1/upload', uploadRateLimiter(), uploadRoutes);
 app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
 
+// ─── Proxy to microservices ────────────────────────────────────────────────────
+// Forward accommodation requests to the Accommodation Service
+const ACCOMMODATION_SERVICE_URL = process.env.ACCOMMODATION_SERVICE_URL || 'http://localhost:3009';
+
+app.use('/api/v1/accommodation', (req: Request, res: Response) => {
+  const targetUrl = new URL(ACCOMMODATION_SERVICE_URL);
+  const http = require('http');
+
+  const options = {
+    hostname: targetUrl.hostname,
+    port: targetUrl.port || 80,
+    path: req.originalUrl,
+    method: req.method,
+    headers: {
+      ...req.headers,
+      host: `${targetUrl.hostname}:${targetUrl.port || 80}`,
+    },
+  };
+
+  const proxyReq = http.request(options, (proxyRes: any) => {
+    res.writeHead(proxyRes.statusCode || 500, proxyRes.headers);
+    proxyRes.pipe(res, { end: true });
+  });
+
+  proxyReq.on('error', (err: Error) => {
+    logger.error('Accommodation proxy error:', err.message);
+    if (!res.headersSent) {
+      res.status(502).json({
+        success: false,
+        message: 'Accommodation service unavailable',
+      });
+    }
+  });
+
+  req.pipe(proxyReq, { end: true });
+});
+
 // 404 handler
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
