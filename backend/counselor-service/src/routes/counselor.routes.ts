@@ -1,9 +1,69 @@
 import { Router } from 'express';
 import CounselorProfile from '../models/CounselorProfile.model';
 import CounselorReview from '../models/CounselorReview.model';
-import { Op } from 'sequelize';
+import { Op, fn, col } from 'sequelize';
+import jwt, { JwtPayload } from 'jsonwebtoken';
 
 const router = Router();
+
+const getAuthUser = async (authHeader?: string): Promise<{ userId: string } | null> => {
+  if (!authHeader || !authHeader.startsWith('Bearer ')) {
+    return null;
+  }
+
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    return null;
+  }
+
+  try {
+    const token = authHeader.slice(7);
+    const decoded = jwt.verify(token, secret) as JwtPayload & {
+      userId?: string;
+      id?: string;
+    };
+    const userId = decoded.userId || decoded.id;
+
+    if (!userId) {
+      return null;
+    }
+
+    const authServiceUrl = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
+    const sessionResponse = await fetch(`${authServiceUrl}/api/v1/auth/session-status`, {
+      headers: {
+        Authorization: authHeader,
+      },
+      signal: AbortSignal.timeout(5000),
+    });
+
+    if (!sessionResponse.ok) {
+      return null;
+    }
+
+    return { userId };
+  } catch {
+    return null;
+  }
+};
+
+const recalculateCounselorRating = async (counselorId: string) => {
+  const stats = (await CounselorReview.findOne({
+    where: { counselorId },
+    attributes: [
+      [fn('AVG', col('rating')), 'avgRating'],
+      [fn('COUNT', col('id')), 'reviewCount'],
+    ],
+    raw: true,
+  })) as unknown as { avgRating: string | null; reviewCount: string | number | null } | null;
+
+  const avgRating = stats?.avgRating ? parseFloat(stats.avgRating) : 0;
+  const reviewCount = Number(stats?.reviewCount || 0);
+
+  await CounselorProfile.update(
+    { rating: parseFloat(avgRating.toFixed(2)), totalReviews: reviewCount },
+    { where: { [Op.or]: [{ id: counselorId }, { userId: counselorId }] } }
+  );
+};
 
 // Public: Search counselors
 router.get('/search', async (req, res) => {
@@ -187,25 +247,11 @@ router.get('/meta/specializations', async (req, res) => {
 router.post('/:counselorId/book', async (req, res) => {
   try {
     const { counselorId } = req.params;
-    const authHeader = req.headers.authorization;
-    if (!authHeader) {
+    const authUser = await getAuthUser(req.headers.authorization);
+    if (!authUser) {
       return res.status(401).json({ success: false, error: 'Authentication required' });
     }
-
-    const token = authHeader.replace('Bearer ', '');
-    let userId: string;
-    let userName: string = 'Student';
-    let userEmail: string = '';
-    try {
-      const jwt = require('jsonwebtoken');
-      const secret = process.env.JWT_SECRET || 'your-secret-key';
-      const decoded: any = jwt.verify(token, secret);
-      userId = decoded.userId || decoded.id;
-      userName = decoded.name || decoded.email || 'Student';
-      userEmail = decoded.email || '';
-    } catch {
-      return res.status(401).json({ success: false, error: 'Invalid token' });
-    }
+    const { userId } = authUser;
 
     const { date, startTime, endTime, sessionType, notes, appointmentType } = req.body;
     if (!date || !startTime) {
@@ -286,24 +332,11 @@ router.get('/:counselorId/reviews', async (req, res) => {
 router.post('/:counselorId/reviews', async (req, res) => {
   try {
     const { counselorId } = req.params;
-    const authHeader = req.headers.authorization;
-    if (!authHeader) {
+    const authUser = await getAuthUser(req.headers.authorization);
+    if (!authUser) {
       return res.status(401).json({ success: false, error: 'Authentication required' });
     }
-
-    // Decode JWT to get user info
-    const token = authHeader.replace('Bearer ', '');
-    let userId: string;
-    let userName: string = 'Anonymous';
-    try {
-      const jwt = require('jsonwebtoken');
-      const secret = process.env.JWT_SECRET || 'your-secret-key';
-      const decoded: any = jwt.verify(token, secret);
-      userId = decoded.userId || decoded.id;
-      userName = decoded.name || decoded.email || 'Anonymous';
-    } catch {
-      return res.status(401).json({ success: false, error: 'Invalid token' });
-    }
+    const { userId } = authUser;
 
     const { rating, review, title } = req.body;
     if (!rating || !review) {
@@ -324,13 +357,7 @@ router.post('/:counselorId/reviews', async (req, res) => {
       existing.editedAt = new Date();
       await existing.save();
 
-      // Recalculate average rating
-      const allReviews = await CounselorReview.findAll({ where: { counselorId } });
-      const avgRating = allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length;
-      await CounselorProfile.update(
-        { rating: parseFloat(avgRating.toFixed(2)), totalReviews: allReviews.length },
-        { where: { [Op.or]: [{ id: counselorId }, { userId: counselorId }] } }
-      );
+      await recalculateCounselorRating(counselorId);
 
       return res.json({ success: true, data: existing, message: 'Review updated' });
     }
@@ -348,13 +375,7 @@ router.post('/:counselorId/reviews', async (req, res) => {
       status: 'approved',
     });
 
-    // Recalculate average rating
-    const allReviews = await CounselorReview.findAll({ where: { counselorId } });
-    const avgRating = allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length;
-    await CounselorProfile.update(
-      { rating: parseFloat(avgRating.toFixed(2)), totalReviews: allReviews.length },
-      { where: { [Op.or]: [{ id: counselorId }, { userId: counselorId }] } }
-    );
+    await recalculateCounselorRating(counselorId);
 
     res.status(201).json({ success: true, data: newReview, message: 'Review submitted' });
   } catch (error) {
@@ -367,21 +388,11 @@ router.post('/:counselorId/reviews', async (req, res) => {
 router.delete('/:counselorId/reviews', async (req, res) => {
   try {
     const { counselorId } = req.params;
-    const authHeader = req.headers.authorization;
-    if (!authHeader) {
+    const authUser = await getAuthUser(req.headers.authorization);
+    if (!authUser) {
       return res.status(401).json({ success: false, error: 'Authentication required' });
     }
-
-    const token = authHeader.replace('Bearer ', '');
-    let userId: string;
-    try {
-      const jwt = require('jsonwebtoken');
-      const secret = process.env.JWT_SECRET || 'your-secret-key';
-      const decoded: any = jwt.verify(token, secret);
-      userId = decoded.userId || decoded.id;
-    } catch {
-      return res.status(401).json({ success: false, error: 'Invalid token' });
-    }
+    const { userId } = authUser;
 
     const review = await CounselorReview.findOne({
       where: { counselorId, clientId: userId },
@@ -393,15 +404,7 @@ router.delete('/:counselorId/reviews', async (req, res) => {
 
     await review.destroy();
 
-    // Recalculate average rating
-    const allReviews = await CounselorReview.findAll({ where: { counselorId } });
-    const avgRating = allReviews.length > 0
-      ? allReviews.reduce((sum, r) => sum + r.rating, 0) / allReviews.length
-      : 0;
-    await CounselorProfile.update(
-      { rating: parseFloat(avgRating.toFixed(2)), totalReviews: allReviews.length },
-      { where: { [Op.or]: [{ id: counselorId }, { userId: counselorId }] } }
-    );
+    await recalculateCounselorRating(counselorId);
 
     res.json({ success: true, message: 'Review deleted' });
   } catch (error) {

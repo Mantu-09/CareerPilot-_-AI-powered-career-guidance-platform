@@ -1,0 +1,11 @@
+{
+  "generatedAt": "2026-03-13T19:05:58.737Z",
+  "baseUrl": "https://careerpilot-apii.onrender.com",
+  "targetVus": 5,
+  "testDuration": "20s",
+  "results": {
+    "p95Ms": 244.01656499999999,
+    "p99Ms": null,
+    "failedRequestRate": 0.6666666666666666
+  }
+}

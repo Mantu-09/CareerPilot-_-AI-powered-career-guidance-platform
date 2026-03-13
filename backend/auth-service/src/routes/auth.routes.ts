@@ -7,13 +7,16 @@ import {
   getProfile,
   logout,
   googleSignIn,
+  forgotPassword,
+  resetPassword,
+  getSessionStatus,
   submitTeacherApplication,
   submitCounselorApplication,
   submitPGOwnerApplication,
 } from '../controllers/auth.controller';
 import { authenticate } from '../middleware/auth.middleware';
 import { validateRequest } from '../middleware/validation.middleware';
-import { registerSchema, loginSchema } from '../validators/auth.validators';
+import { registerSchema, loginSchema, forgotPasswordSchema, resetPasswordSchema } from '../validators/auth.validators';
 
 const router = Router();
 
@@ -45,6 +48,20 @@ router.post('/login', validateRequest(loginSchema), login);
 router.post('/refresh-token', refreshToken);
 
 /**
+ * @route   POST /api/v1/auth/forgot-password
+ * @desc    Start password reset workflow
+ * @access  Public
+ */
+router.post('/forgot-password', validateRequest(forgotPasswordSchema), forgotPassword);
+
+/**
+ * @route   POST /api/v1/auth/reset-password
+ * @desc    Complete password reset with token
+ * @access  Public
+ */
+router.post('/reset-password', validateRequest(resetPasswordSchema), resetPassword);
+
+/**
  * @route   POST /api/v1/auth/google
  * @desc    Sign in or register with Google (Firebase ID token)
  * @access  Public
@@ -57,6 +74,13 @@ router.post('/google', googleSignIn);
  * @access  Private
  */
 router.get('/profile', authenticate, getProfile);
+
+/**
+ * @route   GET /api/v1/auth/session-status
+ * @desc    Validate that the current session is still active
+ * @access  Private
+ */
+router.get('/session-status', authenticate, getSessionStatus);
 
 /**
  * @route   POST /api/v1/auth/logout

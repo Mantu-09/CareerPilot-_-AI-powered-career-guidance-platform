@@ -1,0 +1,48 @@
+name: load-evidence
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Target auth-service base URL (e.g. https://api.example.com)"
+        required: true
+        type: string
+      target_vus:
+        description: "Target VUs for steady phase"
+        required: false
+        default: "200"
+        type: string
+      test_duration:
+        description: "Steady phase duration (e.g. 10m)"
+        required: false
+        default: "10m"
+        type: string
+
+jobs:
+  run-k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run production evidence test
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+          TARGET_VUS: ${{ inputs.target_vus }}
+          TEST_DURATION: ${{ inputs.test_duration }}
+          AUTH_TOKEN: ${{ secrets.LOAD_TEST_AUTH_TOKEN }}
+        run: |
+          mkdir -p perf/k6/results
+          k6 run perf/k6/production-evidence.js
+
+      - name: Upload load evidence artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: load-evidence-results
+          path: perf/k6/results

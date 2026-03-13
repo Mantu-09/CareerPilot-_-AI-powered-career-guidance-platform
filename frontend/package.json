@@ -34,7 +34,13 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
+    "test:e2e": "playwright test",
+    "test:e2e:ci": "playwright test --reporter=line,html,junit",
+    "test:e2e:report": "playwright show-report",
     "eject": "react-scripts eject"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
   },
   "eslintConfig": {
     "extends": [

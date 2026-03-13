@@ -354,6 +354,7 @@ export const getOwnerByUserId = async (req: Request, res: Response) => {
             owner_type: 'individual',
           });
         } catch (createError: any) {
+          console.error('Auto-create owner failed:', createError);
           // If creation fails (e.g. duplicate), try to find by user_id again
           owner = await PropertyOwner.findOne({ where: { user_id: userId } });
         }

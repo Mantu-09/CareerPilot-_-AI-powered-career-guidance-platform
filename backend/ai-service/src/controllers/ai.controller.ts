@@ -4,11 +4,13 @@ import { generateResponse, generateStreamingResponse } from '../services/gemini'
 import { buildFullPrompt } from '../config/systemPrompt';
 import { EmbeddingSyncService } from '../services/embeddingSync';
 import { query } from '../config/database';
+import { ResponseCache } from '../services/responseCache';
 import axios from 'axios';
 import { config } from '../config';
 import { v4 as uuidv4 } from 'uuid';
 
 const embeddingSync = new EmbeddingSyncService();
+const aiSearchCache = new ResponseCache<any>(30 * 1000, 2000);
 
 // ============================================================
 // 1. PLATFORM-WIDE AI SEARCH (Grok-like)
@@ -36,6 +38,24 @@ export async function aiSearch(req: Request, res: Response) {
       return res.status(400).json({ success: false, message: 'Query is required' });
     }
 
+    const userId = (req as any).userId;
+    const cacheKey = JSON.stringify({
+      searchQuery,
+      entityTypes: entityTypes || [],
+      filters: filters || {},
+      limit: Math.min(limit, config.search.maxLimit),
+      includeAIResponse,
+      userId: userId || null,
+    });
+
+    // Cache only anonymous search responses to avoid cross-user personalization leakage.
+    if (!userId) {
+      const cached = aiSearchCache.get(cacheKey);
+      if (cached) {
+        return res.json(cached);
+      }
+    }
+
     // Step 1: Semantic search across platform
     const searchOptions: SearchOptions = {
       entityTypes: entityTypes || undefined,
@@ -61,7 +81,6 @@ export async function aiSearch(req: Request, res: Response) {
 
       // Fetch user profile if authenticated
       let profileData: string | undefined;
-      const userId = (req as any).userId;
       if (userId) {
         profileData = await fetchUserProfile(userId, req.headers.authorization);
       }
@@ -77,15 +96,9 @@ export async function aiSearch(req: Request, res: Response) {
 
     // Step 3: Log search
     const responseTime = Date.now() - startTime;
-    await logSearch(
-      (req as any).userId || null,
-      searchQuery,
-      entityTypes || [],
-      results,
-      responseTime
-    );
+    await logSearch(userId || null, searchQuery, entityTypes || [], results, responseTime);
 
-    res.json({
+    const payload = {
       success: true,
       data: {
         query: searchQuery,
@@ -102,7 +115,13 @@ export async function aiSearch(req: Request, res: Response) {
         totalResults: results.length,
         responseTimeMs: responseTime,
       },
-    });
+    };
+
+    if (!userId) {
+      aiSearchCache.set(cacheKey, payload);
+    }
+
+    res.json(payload);
   } catch (error: any) {
     console.error('AI search error:', error);
     res.status(500).json({
@@ -453,51 +472,32 @@ async function storeChatSession(
   sources: Array<{ entityType: string; title: string; urlPath: string; similarity: number }>
 ): Promise<void> {
   try {
-    // Check if session exists
-    const existing = await query(
-      'SELECT id, messages, total_messages FROM ai_chat_sessions WHERE id = $1 AND user_id = $2',
-      [sessionId, userId]
-    );
-
     const newMessages = [
       { role: 'user', content: userMessage, timestamp: new Date().toISOString() },
       { role: 'assistant', content: aiResponse, timestamp: new Date().toISOString() },
     ];
 
-    if (existing.rows.length > 0) {
-      // Append to existing session
-      const existingMessages = existing.rows[0].messages || [];
-      const allMessages = [...existingMessages, ...newMessages];
-
-      await query(
-        `UPDATE ai_chat_sessions 
-         SET messages = $1, total_messages = $2, 
-             rag_sources = $3, updated_at = NOW()
-         WHERE id = $4`,
-        [
-          JSON.stringify(allMessages),
-          allMessages.length,
-          JSON.stringify(sources),
-          sessionId,
-        ]
-      );
-    } else {
-      // Create new session
-      const title = userMessage.substring(0, 100);
-      await query(
-        `INSERT INTO ai_chat_sessions 
-          (id, user_id, title, messages, total_messages, rag_sources)
-         VALUES ($1, $2, $3, $4, $5, $6)`,
-        [
-          sessionId,
-          userId,
-          title,
-          JSON.stringify(newMessages),
-          2,
-          JSON.stringify(sources),
-        ]
-      );
-    }
+    // Atomic upsert avoids lost updates under concurrent writes to the same session.
+    await query(
+      `INSERT INTO ai_chat_sessions
+        (id, user_id, title, messages, total_messages, rag_sources)
+       VALUES ($1, $2, $3, $4::jsonb, $5, $6::jsonb)
+       ON CONFLICT (id)
+       DO UPDATE SET
+         messages = COALESCE(ai_chat_sessions.messages, '[]'::jsonb) || EXCLUDED.messages,
+         total_messages = jsonb_array_length(COALESCE(ai_chat_sessions.messages, '[]'::jsonb) || EXCLUDED.messages),
+         rag_sources = EXCLUDED.rag_sources,
+         updated_at = NOW()
+       WHERE ai_chat_sessions.user_id = EXCLUDED.user_id`,
+      [
+        sessionId,
+        userId,
+        userMessage.substring(0, 100),
+        JSON.stringify(newMessages),
+        newMessages.length,
+        JSON.stringify(sources),
+      ]
+    );
   } catch (error) {
     console.error('Error storing chat session:', error);
   }

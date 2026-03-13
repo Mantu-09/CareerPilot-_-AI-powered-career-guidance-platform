@@ -78,7 +78,10 @@ const RegisterPage: React.FC = () => {
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email format';
     if (!formData.password) newErrors.password = 'Password is required';
-    else if (formData.password.length < 8) newErrors.password = 'Must be at least 8 characters';
+    else if (formData.password.length < 10) newErrors.password = 'Must be at least 10 characters';
+    else if (!/[A-Z]/.test(formData.password) || !/[a-z]/.test(formData.password) || !/\d/.test(formData.password) || !/[^A-Za-z0-9]/.test(formData.password)) {
+      newErrors.password = 'Use uppercase, lowercase, number, and special character';
+    }
     if (!formData.agreeTerms) newErrors.agreeTerms = 'You must agree to continue';
 
     setErrors(newErrors);
@@ -130,7 +133,7 @@ const RegisterPage: React.FC = () => {
   const passwordStrength = () => {
     const p = formData.password;
     let s = 0;
-    if (p.length >= 8) s++;
+    if (p.length >= 10) s++;
     if (/[A-Z]/.test(p)) s++;
     if (/[a-z]/.test(p)) s++;
     if (/[0-9]/.test(p)) s++;
@@ -143,6 +146,16 @@ const RegisterPage: React.FC = () => {
     if (s <= 2) return 'bg-red-500';
     if (s <= 3) return 'bg-yellow-500';
     return 'bg-green-500';
+  };
+
+  const getStrengthWidthClass = () => {
+    const s = passwordStrength();
+    if (s <= 0) return 'w-0';
+    if (s === 1) return 'w-[20%]';
+    if (s === 2) return 'w-[40%]';
+    if (s === 3) return 'w-[60%]';
+    if (s === 4) return 'w-[80%]';
+    return 'w-full';
   };
 
   const getStrengthText = () => {
@@ -162,7 +175,7 @@ const RegisterPage: React.FC = () => {
           <div className="absolute bottom-20 right-10 w-60 h-60 bg-pink-400/20 rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-1/3 w-40 h-40 bg-indigo-300/10 rounded-full blur-2xl" />
           {/* Grid pattern overlay */}
-          <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+          <div className="absolute inset-0 opacity-[0.04] bg-[radial-gradient(circle,_white_1px,_transparent_1px)] bg-[length:24px_24px]" />
         </div>
 
         <div className="relative flex flex-col justify-center px-12 xl:px-16 py-12 w-full">
@@ -355,10 +368,7 @@ const RegisterPage: React.FC = () => {
               {formData.password && (
                 <div className="mt-1.5 flex items-center gap-2">
                   <div className="flex-1 h-1 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full ${getStrengthColor()} transition-all duration-300`}
-                      style={{ width: `${(passwordStrength() / 5) * 100}%` }}
-                    />
+                    <div className={`h-full ${getStrengthColor()} ${getStrengthWidthClass()} transition-all duration-300`} />
                   </div>
                   <span className="text-xs text-gray-400">{getStrengthText()}</span>
                 </div>

@@ -6,6 +6,7 @@ import {
   AISearchResponse,
   ENTITY_TYPE_LABELS,
 } from '../../services/aiApi';
+import { formatSafeInlineMarkdown } from '../../utils/sanitizeHtml';
 
 /**
  * AISearchBar — Global AI-powered search component
@@ -344,13 +345,7 @@ const AISearchBar: React.FC<{
  * Convert markdown-like AI response to safe HTML
  */
 function formatAIResponse(text: string): string {
-  return text
-    // Bold
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    // Links: [text](url) → clickable links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-blue-600 hover:underline font-medium">$1</a>')
-    // Line breaks
-    .replace(/\n/g, '<br/>');
+  return formatSafeInlineMarkdown(text).replace(/\n/g, '<br/>');
 }
 
 export default AISearchBar;
