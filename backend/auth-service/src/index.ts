@@ -50,6 +50,9 @@ applySecurityMiddleware(app, {
   rateWindowMinutes: 15,
 });
 
+app.use(express.json({ limit: '5mb' }));
+app.use(express.urlencoded({ extended: true, limit: '5mb' }));
+
 // Request logging (combined format in prod, dev format in dev)
 app.use(morgan(
   process.env.NODE_ENV === 'production' ? 'combined' : 'dev',
