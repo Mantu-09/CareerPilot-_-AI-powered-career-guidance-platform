@@ -674,16 +674,13 @@ const AIChatPage: React.FC = () => {
                     <div className="bg-white dark:bg-gray-800 rounded-2xl px-5 py-4 shadow-soft border border-gray-100 dark:border-gray-700">
                       <div className="flex gap-1">
                         <span
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                          style={{ animationDelay: '0ms' }}
+                          className="typing-dot typing-dot-delay-0"
                         />
                         <span
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                          style={{ animationDelay: '150ms' }}
+                          className="typing-dot typing-dot-delay-150"
                         />
                         <span
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
-                          style={{ animationDelay: '300ms' }}
+                          className="typing-dot typing-dot-delay-300"
                         />
                       </div>
                     </div>
@@ -705,9 +702,8 @@ const AIChatPage: React.FC = () => {
                     onChange={(e) => setInputValue(e.target.value)}
                     onKeyDown={handleKeyPress}
                     placeholder="Ask me anything — I'll search across colleges, careers, jobs, coaching & more..."
-                    className="w-full resize-none rounded-2xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all max-h-32"
+                    className="w-full resize-none rounded-2xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all max-h-32 min-h-12"
                     rows={1}
-                    style={{ minHeight: '48px' }}
                   />
                 </div>
                 <button
