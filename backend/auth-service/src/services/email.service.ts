@@ -6,7 +6,22 @@ const smtpPort = Number(process.env.SMTP_PORT || 587);
 const smtpUser = process.env.SMTP_USER;
 const smtpPass = process.env.SMTP_PASS;
 const smtpSecure = process.env.SMTP_SECURE === 'true';
-const emailFrom = process.env.EMAIL_FROM || 'no-reply@carrierpilot.ai';
+const emailFrom = process.env.EMAIL_FROM || 'CareerPilot <no-reply@carrierpilot.ai>';
+const emailReplyTo = process.env.EMAIL_REPLY_TO || undefined;
+
+const buildFromAddress = (): string | { name: string; address: string } => {
+  const fromName = process.env.EMAIL_FROM_NAME?.trim();
+  const fromAddress = process.env.EMAIL_FROM_ADDRESS?.trim();
+
+  if (fromName && fromAddress) {
+    return {
+      name: fromName,
+      address: fromAddress,
+    };
+  }
+
+  return emailFrom;
+};
 
 const isSmtpConfigured = (): boolean =>
   Boolean(smtpHost && smtpPort && smtpUser && smtpPass);
@@ -39,9 +54,14 @@ export const sendPasswordResetEmail = async (toEmail: string, resetUrl: string):
   const transport = getTransporter();
 
   await transport.sendMail({
-    from: emailFrom,
+    from: buildFromAddress(),
+    replyTo: emailReplyTo,
     to: toEmail,
     subject: 'Reset your CarrierPilot password',
+    headers: {
+      'X-Auto-Response-Suppress': 'OOF, AutoReply',
+      'X-Priority': '3',
+    },
     text: [
       'You requested a password reset for your CarrierPilot account.',
       '',
