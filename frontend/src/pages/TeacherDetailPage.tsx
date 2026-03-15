@@ -1208,8 +1208,7 @@ const TeacherDetailPage: React.FC = () => {
                         title="Teacher Location Map"
                         width="100%"
                         height="350"
-                        style={{ border: 0 }}
-                        loading="lazy"
+                        className="block w-full border-0"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"
                         src={`https://www.google.com/maps/embed/v1/place?key=REDACTED_GCP_API_KEY&q=${encodeURIComponent(`${teacher.city}, ${teacher.state}, India`)}&zoom=13`}
@@ -1355,12 +1354,12 @@ const TeacherDetailPage: React.FC = () => {
                           <div key={item.label} className="flex items-center gap-3">
                             <span className="text-lg">{item.icon}</span>
                             <span className="text-sm text-gray-600 dark:text-gray-300 w-32">{item.label}</span>
-                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                              <div
-                                className="h-full bg-primary-500 rounded-full"
-                                style={{ width: `${(item.value / 5) * 100}%` }}
-                              />
-                            </div>
+                            <progress
+                              className="teacher-rating-progress"
+                              value={item.value}
+                              max={5}
+                              aria-label={`${item.label} rating ${item.value.toFixed(1)} out of 5`}
+                            />
                             <span className="text-sm font-medium text-gray-700 dark:text-gray-300 w-8">{item.value.toFixed(1)}</span>
                           </div>
                         ))}
