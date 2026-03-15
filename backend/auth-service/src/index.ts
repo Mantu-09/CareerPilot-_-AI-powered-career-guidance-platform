@@ -187,6 +187,74 @@ app.use(errorHandler);
       // Convert ENUM columns to VARCHAR (PostgreSQL can't auto-alter ENUMs)
       await sequelize.query(`
         DO $$ BEGIN
+          -- Add auth users columns introduced after initial production deploy
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='email_otp'
+          ) THEN
+            ALTER TABLE users ADD COLUMN email_otp VARCHAR(6);
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='email_otp_expiry'
+          ) THEN
+            ALTER TABLE users ADD COLUMN email_otp_expiry TIMESTAMPTZ;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='phone_otp'
+          ) THEN
+            ALTER TABLE users ADD COLUMN phone_otp VARCHAR(6);
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='phone_otp_expiry'
+          ) THEN
+            ALTER TABLE users ADD COLUMN phone_otp_expiry TIMESTAMPTZ;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='password_reset_token'
+          ) THEN
+            ALTER TABLE users ADD COLUMN password_reset_token VARCHAR(128);
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='password_reset_expiry'
+          ) THEN
+            ALTER TABLE users ADD COLUMN password_reset_expiry TIMESTAMPTZ;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='session_version'
+          ) THEN
+            ALTER TABLE users ADD COLUMN session_version INTEGER NOT NULL DEFAULT 0;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='teacher_verified'
+          ) THEN
+            ALTER TABLE users ADD COLUMN teacher_verified BOOLEAN DEFAULT false;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='counselor_verified'
+          ) THEN
+            ALTER TABLE users ADD COLUMN counselor_verified BOOLEAN DEFAULT false;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='pg_owner_verified'
+          ) THEN
+            ALTER TABLE users ADD COLUMN pg_owner_verified BOOLEAN DEFAULT false;
+          END IF;
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='users' AND column_name='last_login_at'
+          ) THEN
+            ALTER TABLE users ADD COLUMN last_login_at TIMESTAMPTZ;
+          END IF;
+
           -- Convert pg_type from ENUM to VARCHAR if needed
           IF EXISTS (
             SELECT 1 FROM information_schema.columns
