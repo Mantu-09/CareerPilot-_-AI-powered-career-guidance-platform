@@ -57,7 +57,6 @@ const MenuIcon = () => (
 const OwnerDashboard: React.FC = () => {
   const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
-  const [ownerId, setOwnerId] = useState<string | null>(null);
   const [dashboard, setDashboard] = useState<any>(null);
   const [properties, setProperties] = useState<any[]>([]);
 
@@ -65,9 +64,26 @@ const OwnerDashboard: React.FC = () => {
     if (!user?.id || !token) return;
     setLoading(true);
     try {
+      let isPgOwnerVerified = user.pgOwnerVerified === true;
+
+      // Keep verification status fresh so recently approved owners can be resolved.
+      if (!isPgOwnerVerified) {
+        try {
+          const profileRes = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (profileRes.ok) {
+            const profileData = await profileRes.json();
+            isPgOwnerVerified = profileData?.data?.user?.pgOwnerVerified === true;
+          }
+        } catch {
+          // Best-effort refresh only.
+        }
+      }
+
       // Pass user info so backend can auto-create if approved but missing
       const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
-      const params = user.pgOwnerVerified
+      const params = isPgOwnerVerified
         ? `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`
         : '';
       const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
@@ -78,7 +94,6 @@ const OwnerDashboard: React.FC = () => {
         const ownerData = await ownerRes.json();
         const id = ownerData?.data?.id;
         if (id) {
-          setOwnerId(id);
           // Fetch dashboard stats
           const dashRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${id}/dashboard`, {
             headers: { 'Authorization': `Bearer ${token}` }
@@ -102,7 +117,7 @@ const OwnerDashboard: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [user?.id, token]);
+  }, [token, user?.email, user?.firstName, user?.id, user?.lastName, user?.pgOwnerVerified, user?.phone]);
 
   useEffect(() => { fetchOwnerData(); }, [fetchOwnerData]);
 
@@ -228,8 +243,24 @@ const OwnerProperties: React.FC = () => {
     if (!user?.id || !token) return;
     setLoading(true);
     try {
+      let isPgOwnerVerified = user.pgOwnerVerified === true;
+
+      if (!isPgOwnerVerified) {
+        try {
+          const profileRes = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          if (profileRes.ok) {
+            const profileData = await profileRes.json();
+            isPgOwnerVerified = profileData?.data?.user?.pgOwnerVerified === true;
+          }
+        } catch {
+          // Best-effort refresh only.
+        }
+      }
+
       const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
-      const params = user.pgOwnerVerified
+      const params = isPgOwnerVerified
         ? `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`
         : '';
       const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
@@ -254,7 +285,7 @@ const OwnerProperties: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  }, [user?.id, token]);
+  }, [token, user?.email, user?.firstName, user?.id, user?.lastName, user?.pgOwnerVerified, user?.phone]);
 
   useEffect(() => { fetchProperties(); }, [fetchProperties]);
 
