@@ -38,6 +38,8 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: ACCOMMODATION_SERVICE_URL
+        sync: false
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
