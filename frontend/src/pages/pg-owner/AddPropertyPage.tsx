@@ -53,6 +53,7 @@ const AddPropertyPage: React.FC = () => {
   const [error, setError] = useState('');
   const [ownerId, setOwnerId] = useState<string | null>(null);
   const [loadingOwner, setLoadingOwner] = useState(true);
+  const [ownerLookupError, setOwnerLookupError] = useState('');
 
   // Step 1 – Basic Details
   const [basic, setBasic] = useState({
@@ -98,14 +99,44 @@ const AddPropertyPage: React.FC = () => {
   useEffect(() => {
     const fetchOwner = async () => {
       if (!user?.id || !token) return;
+
+      setOwnerLookupError('');
+
       try {
+        let isPgOwnerVerified = user.pgOwnerVerified === true;
+
+        // Use a fresh profile snapshot so recently approved users are not blocked
+        // by stale auth state in local storage.
+        if (!isPgOwnerVerified) {
+          try {
+            const profileRes = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            if (profileRes.ok) {
+              const profileData = await profileRes.json();
+              isPgOwnerVerified = profileData?.data?.user?.pgOwnerVerified === true;
+            }
+          } catch {
+            // Best-effort refresh only; fallback to current auth state.
+          }
+        }
+
         const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
-        const params = user.pgOwnerVerified
+        const params = isPgOwnerVerified
           ? `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`
           : '';
         const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
           headers: { Authorization: `Bearer ${token}` },
         });
+
+        if (!res.ok) {
+          if ([502, 503, 504].includes(res.status)) {
+            setOwnerLookupError('Accommodation service is temporarily unavailable. Please try again in a moment.');
+          }
+          setOwnerId(null);
+          return;
+        }
+
         if (res.ok) {
           const data = await res.json();
           setOwnerId(data?.data?.id || null);
@@ -412,6 +443,25 @@ const AddPropertyPage: React.FC = () => {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (ownerLookupError) {
+    return (
+      <div className="p-6 max-w-2xl mx-auto text-center">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12">
+          <span className="text-5xl mb-4 block">⚠️</span>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Service Temporarily Unavailable</h2>
+          <p className="text-gray-500 dark:text-gray-400 mb-6">{ownerLookupError}</p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 font-medium"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     );
   }
