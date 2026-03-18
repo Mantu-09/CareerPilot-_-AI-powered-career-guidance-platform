@@ -111,8 +111,16 @@ app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
 // ─── Proxy to microservices ────────────────────────────────────────────────────
 // Forward accommodation requests to the Accommodation Service
 const ACCOMMODATION_SERVICE_URL = process.env.ACCOMMODATION_SERVICE_URL || 'http://localhost:3009';
+const HAS_EXPLICIT_ACCOMMODATION_SERVICE_URL = Boolean(process.env.ACCOMMODATION_SERVICE_URL);
 
 app.use('/api/v1/accommodation', (req: Request, res: Response) => {
+  if (process.env.NODE_ENV === 'production' && !HAS_EXPLICIT_ACCOMMODATION_SERVICE_URL) {
+    return res.status(503).json({
+      success: false,
+      message: 'Accommodation service is not configured. Set ACCOMMODATION_SERVICE_URL on auth-service.',
+    });
+  }
+
   const targetUrl = new URL(ACCOMMODATION_SERVICE_URL);
   const proxyTransport = targetUrl.protocol === 'https:' ? require('https') : require('http');
 
