@@ -130,7 +130,7 @@ const AddPropertyPage: React.FC = () => {
         });
 
         if (!res.ok) {
-          if ([502, 503, 504].includes(res.status)) {
+          if ([404, 502, 503, 504].includes(res.status)) {
             setOwnerLookupError('Accommodation service is temporarily unavailable. Please try again in a moment.');
           }
           setOwnerId(null);
@@ -153,10 +153,15 @@ const AddPropertyPage: React.FC = () => {
     const fetchAmenities = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/amenities`);
-        if (res.ok) {
-          const data = await res.json();
-          setAmenityList(data?.data?.grouped || {});
+        if (!res.ok) {
+          if ([404, 502, 503, 504].includes(res.status)) {
+            setError('Accommodation services are currently unavailable. Please retry in a moment.');
+          }
+          return;
         }
+
+        const data = await res.json();
+        setAmenityList(data?.data?.grouped || {});
       } catch { /* ignore */ }
     };
     fetchAmenities();
