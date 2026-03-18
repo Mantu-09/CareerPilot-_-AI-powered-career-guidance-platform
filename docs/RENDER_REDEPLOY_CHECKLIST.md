@@ -39,6 +39,7 @@ Critical auth-service production keys to confirm in Render dashboard:
 - JWT_REFRESH_SECRET
 - CORS_ORIGIN
 - FRONTEND_URL
+- ACCOMMODATION_SERVICE_URL
 - SMTP_HOST
 - SMTP_PORT
 - SMTP_USER
