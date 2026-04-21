@@ -5,6 +5,13 @@ import {
   Zap, Gift, Percent, Clock, Star, ArrowRight
 } from 'lucide-react';
 
+// ============================================================
+// AD_MODE Configuration
+// Set to 'self' to promote CareerPilot's own features (startup phase)
+// Set to 'external' to show third-party sponsor ads (growth phase)
+// ============================================================
+const AD_MODE: 'self' | 'external' = 'self';
+
 // Ad types for different formats
 interface Ad {
   id: string;
@@ -24,8 +31,123 @@ interface Ad {
   rating?: number;
 }
 
-// Sample ads data - Replace with your actual ad data/API
-const sampleAds: Ad[] = [
+// ── Self-Promotion Ads (CareerPilot's own features) ──────────
+const selfPromoAds: Ad[] = [
+  {
+    id: 's1',
+    type: 'featured',
+    title: 'AI Career Guide — Your 24/7 Mentor',
+    description: 'Get instant, personalized career answers powered by AI. Ask anything about courses, exams, or career paths!',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&h=300&fit=crop',
+    ctaText: 'Try AI Guide',
+    ctaLink: '/chatbot',
+    sponsor: 'CareerPilot',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=6366f1&color=fff',
+    bgGradient: 'from-violet-600 via-purple-600 to-indigo-700',
+    badge: 'NEW',
+    rating: 4.9
+  },
+  {
+    id: 's2',
+    type: 'featured',
+    title: 'Find Expert Teachers Near You',
+    description: '500+ verified teachers across all subjects. Personalized learning with qualified mentors.',
+    image: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&h=300&fit=crop',
+    ctaText: 'Find Teachers',
+    ctaLink: '/teachers',
+    sponsor: 'CareerPilot',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=0891b2&color=fff',
+    bgGradient: 'from-blue-600 via-cyan-600 to-teal-500',
+    badge: 'TRENDING',
+    rating: 4.8
+  },
+  {
+    id: 's3',
+    type: 'sponsored',
+    title: 'PG & Hostel Finder — Zero Brokerage',
+    description: 'Verified accommodations near your campus. Browse photos, amenities & book online in minutes!',
+    image: 'https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=600&h=300&fit=crop',
+    ctaText: 'Browse PGs',
+    ctaLink: '/accommodation',
+    sponsor: 'CareerPilot',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=10b981&color=fff',
+    bgGradient: 'from-emerald-500 via-green-600 to-teal-600',
+    badge: 'VERIFIED',
+  },
+  {
+    id: 's4',
+    type: 'promo',
+    title: 'Free Career Assessment Worth ₹999',
+    description: 'Discover your strengths, interests & ideal career path with our AI-powered assessment test.',
+    image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=300&fit=crop',
+    ctaText: 'Start Free Test',
+    ctaLink: '/assessment',
+    sponsor: 'CareerPilot',
+    bgGradient: 'from-orange-500 via-rose-500 to-pink-600',
+    badge: 'FREE',
+    discount: '₹999 Value'
+  },
+  {
+    id: 's5',
+    type: 'banner',
+    title: 'Explore 10,000+ Colleges & Universities',
+    description: 'Compare rankings, fees, placements & reviews. Find the perfect college for your future.',
+    image: 'https://images.unsplash.com/photo-1562774053-701939374585?w=600&h=300&fit=crop',
+    ctaText: 'Explore Colleges',
+    ctaLink: '/colleges',
+    sponsor: 'CareerPilot',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=f59e0b&color=fff',
+    bgGradient: 'from-amber-500 via-orange-600 to-red-600',
+    badge: 'POPULAR',
+    rating: 4.7
+  }
+];
+
+const selfMiniAds: Ad[] = [
+  {
+    id: 'sm1',
+    type: 'banner',
+    title: 'Career Counselors',
+    description: 'Expert career guidance sessions',
+    ctaText: 'Find Counselor',
+    ctaLink: '/counselors',
+    sponsor: 'CareerPilot',
+    bgGradient: 'from-blue-500 to-indigo-600'
+  },
+  {
+    id: 'sm2',
+    type: 'banner',
+    title: 'Study Planner',
+    description: 'AI-powered study schedules',
+    ctaText: 'Plan Now',
+    ctaLink: '/study-planner',
+    sponsor: 'CareerPilot',
+    bgGradient: 'from-purple-500 to-pink-600'
+  },
+  {
+    id: 'sm3',
+    type: 'banner',
+    title: 'Jobs & Internships',
+    description: 'Curated opportunities for you',
+    ctaText: 'Browse Jobs',
+    ctaLink: '/jobs',
+    sponsor: 'CareerPilot',
+    bgGradient: 'from-green-500 to-emerald-600'
+  },
+  {
+    id: 'sm4',
+    type: 'banner',
+    title: 'Roommate Finder',
+    description: 'Find compatible roommates',
+    ctaText: 'Find Match',
+    ctaLink: '/roommate',
+    sponsor: 'CareerPilot',
+    bgGradient: 'from-rose-500 to-red-600'
+  }
+];
+
+// ── External / Third-Party Ads (for future growth phase) ─────
+const externalAds: Ad[] = [
   {
     id: '1',
     type: 'promo',
@@ -96,8 +218,7 @@ const sampleAds: Ad[] = [
   }
 ];
 
-// Mini banner ads for the grid
-const miniAds: Ad[] = [
+const externalMiniAds: Ad[] = [
   {
     id: 'm1',
     type: 'banner',
@@ -140,6 +261,11 @@ const miniAds: Ad[] = [
   }
 ];
 
+// ── Select ads based on mode ─────────────────────────────────
+const sampleAds = AD_MODE === 'self' ? selfPromoAds : externalAds;
+const miniAds = AD_MODE === 'self' ? selfMiniAds : externalMiniAds;
+const isSelfPromo = AD_MODE === 'self';
+
 interface AdBannerProps {
   variant?: 'carousel' | 'featured' | 'grid' | 'sticky' | 'full';
   showClose?: boolean;
@@ -155,7 +281,8 @@ const AdBanner: React.FC<AdBannerProps> = ({
 }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
-  const [isPaused, setIsPaused] = useState(false);  // Auto-rotate carousel
+  const [isPaused, setIsPaused] = useState(false);
+  // Auto-rotate carousel
   useEffect(() => {
     if (!autoPlay || isPaused || variant !== 'carousel') return;
     const timer = setInterval(() => {
@@ -181,7 +308,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
         <div className="absolute top-3 left-3 z-20 flex items-center gap-2">
           <span className="px-2 py-1 bg-black/40 backdrop-blur-sm text-white/80 text-[10px] font-medium rounded-full flex items-center gap-1">
             <Sparkles className="w-3 h-3" />
-            Sponsored
+            {isSelfPromo ? 'Featured' : 'Sponsored'}
           </span>
         </div>
 
@@ -226,6 +353,9 @@ const AdBanner: React.FC<AdBannerProps> = ({
                     {sampleAds[currentIndex].badge === 'LIMITED TIME' && <Clock className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'TRENDING' && <Zap className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'FREE' && <Gift className="w-3 h-3" />}
+                    {sampleAds[currentIndex].badge === 'NEW' && <Sparkles className="w-3 h-3" />}
+                    {sampleAds[currentIndex].badge === 'VERIFIED' && <Star className="w-3 h-3" />}
+                    {sampleAds[currentIndex].badge === 'POPULAR' && <Zap className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge}
                   </span>
                 )}
@@ -235,7 +365,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                   {sampleAds[currentIndex].title}
                 </h3>
 
-                {/* Description - Show on mobile too but shorter */}
+                {/* Description */}
                 <p className="text-white/80 text-xs sm:text-sm mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2">
                   {sampleAds[currentIndex].description}
                 </p>
@@ -273,7 +403,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               </div>
             </div>
 
-            {/* Right Side Image - Hidden on mobile */}
+            {/* Right Side Image */}
             <div className="hidden lg:block absolute right-6 top-1/2 -translate-y-1/2 w-44 h-28 rounded-xl overflow-hidden shadow-2xl">
               {sampleAds[currentIndex].image && (
                 <img 
@@ -294,13 +424,13 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 />
               )}
               <span className="text-white/60 text-[10px] sm:text-xs hidden xs:inline">
-                by {sampleAds[currentIndex].sponsor}
+                {isSelfPromo ? '' : `by ${sampleAds[currentIndex].sponsor}`}
               </span>
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation Arrows - Smaller on mobile */}
+        {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
           className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
@@ -344,9 +474,9 @@ const AdBanner: React.FC<AdBannerProps> = ({
             whileTap={{ scale: 0.98 }}
             className={`relative p-3 sm:p-4 bg-gradient-to-br ${ad.bgGradient} rounded-xl overflow-hidden group min-h-[120px] sm:min-h-[140px] flex flex-col`}
           >
-            {/* Sponsored Label */}
+            {/* Label */}
             <span className="absolute top-2 left-2 px-1.5 py-0.5 bg-black/30 backdrop-blur-sm text-white/70 text-[8px] font-medium rounded-full">
-              Ad
+              {isSelfPromo ? '✨' : 'Ad'}
             </span>
 
             <div className="mt-5 sm:mt-6 flex-1 flex flex-col">
@@ -385,25 +515,43 @@ const AdBanner: React.FC<AdBannerProps> = ({
           {/* Content */}
           <div className="flex-1 text-center md:text-left">
             <span className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 sm:mb-3">
-              <Gift className="w-3 h-3" />
-              SPECIAL OFFER
+              {isSelfPromo ? <Sparkles className="w-3 h-3" /> : <Gift className="w-3 h-3" />}
+              {isSelfPromo ? 'PLATFORM HIGHLIGHT' : 'SPECIAL OFFER'}
             </span>
             <h2 className="text-lg sm:text-2xl md:text-3xl font-bold text-white mb-1 sm:mb-2">{ad.title}</h2>
             <p className="text-white/80 text-xs sm:text-sm mb-3 sm:mb-4">{ad.description}</p>
             
             <div className="flex items-center justify-center md:justify-start gap-3 sm:gap-4 mb-3 sm:mb-4">
-              <div className="text-center">
-                <p className="text-xl sm:text-3xl font-bold text-yellow-300">{ad.discount}</p>
-                <p className="text-white/60 text-[10px] sm:text-xs">Discount</p>
-              </div>
-              <div className="w-px h-8 sm:h-10 bg-white/20" />
-              <div className="text-center">
-                <p className="text-base sm:text-xl font-bold text-white flex items-center gap-1">
-                  <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
-                  {ad.expiresIn}
-                </p>
-                <p className="text-white/60 text-[10px] sm:text-xs">Hurry up!</p>
-              </div>
+              {ad.discount ? (
+                <>
+                  <div className="text-center">
+                    <p className="text-xl sm:text-3xl font-bold text-yellow-300">{ad.discount}</p>
+                    <p className="text-white/60 text-[10px] sm:text-xs">Discount</p>
+                  </div>
+                  <div className="w-px h-8 sm:h-10 bg-white/20" />
+                </>
+              ) : null}
+              {ad.rating ? (
+                <div className="text-center">
+                  <p className="text-base sm:text-xl font-bold text-white flex items-center gap-1">
+                    <Star className="w-3 h-3 sm:w-4 sm:h-4 fill-yellow-400 text-yellow-400" />
+                    {ad.rating} Rating
+                  </p>
+                  <p className="text-white/60 text-[10px] sm:text-xs">User Reviews</p>
+                </div>
+              ) : null}
+              {ad.expiresIn ? (
+                <>
+                  <div className="w-px h-8 sm:h-10 bg-white/20" />
+                  <div className="text-center">
+                    <p className="text-base sm:text-xl font-bold text-white flex items-center gap-1">
+                      <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+                      {ad.expiresIn}
+                    </p>
+                    <p className="text-white/60 text-[10px] sm:text-xs">Hurry up!</p>
+                  </div>
+                </>
+              ) : null}
             </div>
 
             <a
@@ -415,7 +563,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
             </a>
           </div>
 
-          {/* Image - Hidden on small mobile */}
+          {/* Image */}
           <div className="hidden sm:block w-full md:w-72 lg:w-80 h-40 md:h-48 lg:h-56 rounded-xl overflow-hidden shadow-2xl">
             {ad.image && (
               <img 
@@ -427,11 +575,11 @@ const AdBanner: React.FC<AdBannerProps> = ({
           </div>
         </div>
 
-        {/* Sponsored */}
+        {/* Label */}
         <div className="absolute top-3 sm:top-4 left-3 sm:left-4 flex items-center gap-2">
           <span className="px-2 py-0.5 sm:py-1 bg-black/30 backdrop-blur-sm text-white/70 text-[9px] sm:text-[10px] font-medium rounded-full flex items-center gap-1">
             <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-            Sponsored
+            {isSelfPromo ? 'Featured' : 'Sponsored'}
           </span>
         </div>
 
@@ -462,17 +610,19 @@ const AdBanner: React.FC<AdBannerProps> = ({
               NEW
             </span>
             <p className="text-white text-xs sm:text-sm font-medium truncate">
-              <span className="hidden md:inline">🎉 Special Launch Offer: </span>
+              <span className="hidden md:inline">🎉 {isSelfPromo ? 'Discover Your Career Path: ' : 'Special Launch Offer: '}</span>
               <span className="md:hidden">🎉 </span>
-              Get 50% off on premium courses!
+              {isSelfPromo 
+                ? 'Take our free AI-powered Career Assessment now!'
+                : 'Get 50% off on premium courses!'}
             </p>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
-              href="/premium"
+              href={isSelfPromo ? '/assessment' : '/premium'}
               className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 transition-all whitespace-nowrap"
             >
-              Claim Now
+              {isSelfPromo ? 'Start Free' : 'Claim Now'}
             </a>
             {showClose && (
               <button
@@ -502,17 +652,19 @@ const AdBanner: React.FC<AdBannerProps> = ({
           <div className="text-center">
             <span className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-[10px] sm:text-xs font-bold rounded-full mb-3 sm:mb-4">
               <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-              EXCLUSIVE PARTNER OFFERS
+              {isSelfPromo ? 'DISCOVER OUR PLATFORM' : 'EXCLUSIVE PARTNER OFFERS'}
             </span>
             <h2 className="text-xl sm:text-2xl md:text-4xl font-bold text-white mb-2 sm:mb-4">
-              Unlock Your Learning Potential
+              {isSelfPromo ? 'Everything You Need for Career Success' : 'Unlock Your Learning Potential'}
             </h2>
             <p className="text-white/70 text-xs sm:text-sm md:text-base mb-4 sm:mb-6 max-w-2xl mx-auto">
-              Explore exclusive deals from our trusted education partners
+              {isSelfPromo
+                ? 'Explore all the powerful tools CareerPilot offers to guide your journey'
+                : 'Explore exclusive deals from our trusted education partners'}
             </p>
           </div>
 
-          {/* Partner Logos/Ads */}
+          {/* Feature/Partner Cards */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4 mt-4 sm:mt-6">
             {miniAds.map((ad, index) => (
               <motion.a
@@ -534,7 +686,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
           </div>
 
           <p className="text-center text-white/40 text-[10px] sm:text-xs mt-4 sm:mt-6">
-            Sponsored content from our partners
+            {isSelfPromo ? 'Powered by CareerPilot — Your career companion' : 'Sponsored content from our partners'}
           </p>
         </div>
 
