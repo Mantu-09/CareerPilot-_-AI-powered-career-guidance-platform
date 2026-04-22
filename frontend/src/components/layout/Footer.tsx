@@ -172,17 +172,15 @@ const Footer: React.FC = () => {
           </p>
 
           {/* University Trust Badge */}
-          <p className="text-sm text-gray-500">
-            🎓 Developed by students of{' '}
-            <a
-              href="https://www.lpu.in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-gray-400 hover:text-gray-200 transition-colors"
-            >
-              Lovely Professional University
-            </a>
-          </p>
+          <a
+            href="https://www.lpu.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full text-xs text-gray-400 hover:bg-white/10 hover:text-gray-200 transition-all duration-300 group"
+          >
+            <img src="/images/lpu-logo.png" alt="LPU" className="w-4 h-4 rounded-full object-contain flex-shrink-0" />
+            <span>Developed by students of <span className="font-semibold text-gray-300 group-hover:text-white transition-colors">Lovely Professional University</span></span>
+          </a>
 
           {/* Social Links */}
           <div className="flex items-center gap-4">
