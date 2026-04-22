@@ -130,7 +130,7 @@ const HomePage: React.FC = () => {
           <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-4000"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 pb-36 sm:pb-40">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <motion.div
@@ -177,28 +177,22 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* University Trust Badge */}
-              <motion.a
-                href="https://www.lpu.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.5 }}
-                className="mt-6 relative z-30 inline-flex items-center gap-4 px-6 py-3.5 bg-gradient-to-r from-orange-50 via-white to-orange-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 border-2 border-orange-200 dark:border-orange-800 rounded-2xl shadow-lg shadow-orange-100/50 dark:shadow-gray-900/30 hover:shadow-xl hover:shadow-orange-200/60 hover:border-orange-300 transition-all group cursor-pointer"
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+                className="mt-4 relative z-30 text-sm text-gray-400 dark:text-gray-500"
               >
-                <div className="w-12 h-12 rounded-full bg-white border-2 border-orange-200 dark:border-orange-700 flex items-center justify-center flex-shrink-0 overflow-hidden p-0.5 shadow-sm group-hover:scale-105 transition-transform">
-                  <img
-                    src="/images/lpu-logo.png"
-                    alt="Lovely Professional University"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[11px] text-orange-600 dark:text-orange-400 font-bold uppercase tracking-wider leading-none mb-1">⚡ Developed by, Student of </span>
-                  <span className="text-base font-extrabold text-gray-900 dark:text-gray-100 leading-tight whitespace-nowrap group-hover:text-orange-700 dark:group-hover:text-orange-300 transition-colors">Lovely Professional University</span>
-                </div>
-                <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0 ml-1" />
-              </motion.a>
+                🎓 Developed by students of{' '}
+                <a
+                  href="https://www.lpu.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
+                >
+                  Lovely Professional University
+                </a>
+              </motion.p>
             </motion.div>
 
             {/* Right Content - Hero Image/Illustration */}
