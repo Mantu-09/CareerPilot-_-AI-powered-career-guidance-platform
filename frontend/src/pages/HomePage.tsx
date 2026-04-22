@@ -177,22 +177,18 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* University Trust Badge */}
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.6 }}
-                className="mt-4 relative z-30 text-sm text-gray-400 dark:text-gray-500"
+              <motion.a
+                href="https://www.lpu.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.6 }}
+                className="mt-5 relative z-30 inline-flex items-center gap-2.5 px-4 py-2 bg-white/60 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/10 rounded-full text-xs text-gray-500 dark:text-gray-400 hover:bg-white/80 dark:hover:bg-white/15 hover:text-gray-700 dark:hover:text-gray-200 transition-all duration-300 group"
               >
-                🎓 Developed by students of{' '}
-                <a
-                  href="https://www.lpu.in"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors"
-                >
-                  Lovely Professional University
-                </a>
-              </motion.p>
+                <img src="/images/lpu-logo.png" alt="LPU" className="w-5 h-5 rounded-full object-contain flex-shrink-0" />
+                <span>Developed by students of <span className="font-semibold text-gray-600 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Lovely Professional University</span></span>
+              </motion.a>
             </motion.div>
 
             {/* Right Content - Hero Image/Illustration */}
