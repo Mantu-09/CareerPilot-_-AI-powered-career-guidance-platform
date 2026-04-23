@@ -4,40 +4,122 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#3b82f6" />
+    
+    <!-- Primary Meta Tags -->
     <meta
       name="description"
-      content="Web site created using create-react-app"
+      content="CareerPilot - AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, connect with tutors and counselors."
     />
+    <meta name="keywords" content="career guidance, college finder, career counseling, exam preparation, entrance exams, career planning, study guide" />
+    <meta name="author" content="CareerPilot" />
+    <meta name="language" content="English" />
+    <meta name="robots" content="index, follow" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE_HERE" />
+    <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE" />
+    
+    <!-- Geographic Meta Tags for India -->
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CareerPilot - AI Career Guidance for Indian Students" />
+    <meta
+      property="og:description"
+      content="Get personalized career guidance powered by AI. Discover colleges, prepare for exams, find tutors, and plan your future with CareerPilot."
+    />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image-default.png" />
+    <meta property="og:url" content="https://careerpilot.software" />
+    <meta property="og:site_name" content="CareerPilot" />
+    <meta property="og:locale" content="en_IN" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CareerPilot - AI Career Guidance for Indian Students" />
+    <meta name="twitter:description" content="Get personalized career guidance powered by AI. Discover colleges, prepare for exams, find tutors, and plan your future." />
+    <meta name="twitter:image" content="%PUBLIC_URL%/og-image-default.png" />
+    <meta name="twitter:creator" content="@careerpilot_in" />
+    <meta name="twitter:site" content="@careerpilot_in" />
+    
+    <!-- Apple Meta Tags -->
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="CareerPilot" />
+    
+    <!-- Manifest and PWA -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>React App</title>
+    
+    <!-- OpenSearch for browser suggestion plugin -->
+    <link rel="search" type="application/opensearchdescription+xml" title="CareerPilot Search" href="%PUBLIC_URL%/opensearch.xml" />
+    
+    <!-- Canonical URL (will be updated by React Router) -->
+    <link rel="canonical" href="https://careerpilot.software" />
+    
+    <!-- Preconnect to APIs for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    
+    <title>CareerPilot - AI Career Guidance for Indian Students</title>
+    
+    <!-- Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GA_MEASUREMENT_ID');
+    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <noscript>You need to enable JavaScript to run CareerPilot.</noscript>
     <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+    
+    <!-- JSON-LD Organization Schema (will be enhanced by React components) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "CareerPilot",
+      "url": "https://careerpilot.software",
+      "logo": "https://careerpilot.software/logo-square.png",
+      "description": "AI-powered career guidance platform for Indian students",
+      "sameAs": [
+        "https://www.facebook.com/careerpilot",
+        "https://twitter.com/careerpilot_in",
+        "https://www.linkedin.com/company/careerpilot",
+        "https://www.instagram.com/careerpilot_in"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-XXXXXXXXXX",
+        "contactType": "Customer Service",
+        "email": "support@careerpilot.software"
+      }
+    }
+    </script>
+    
+    <!-- WebSite Schema with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CareerPilot",
+      "url": "https://careerpilot.software",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://careerpilot.software?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
   </body>
 </html>

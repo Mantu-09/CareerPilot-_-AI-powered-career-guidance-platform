@@ -1,3 +1,65 @@
-# https://www.robotstxt.org/robotstxt.html
+# CareerPilot robots.txt
+# Optimized crawl directives for public SEO pages and private app areas
+
+# Allow all crawlers by default
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /admin
+Disallow: /teacher
+Disallow: /counselor
+Disallow: /pg-owner
+Disallow: /profile
+Disallow: /settings
+Disallow: /roommate/onboarding
+Disallow: /roommate/search
+Disallow: /roommate/matches
+Disallow: /roommate/my-profile
+Disallow: /roommate/profile
+Disallow: /home-tutors/register
+Disallow: /home-tutors/my-profile
+Disallow: /api/
+Allow: /?search=
+Allow: /sitemap.xml
+
+# Specific rules for Googlebot
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /teacher
+Disallow: /counselor
+Disallow: /pg-owner
+Disallow: /login
+Disallow: /register
+
+# Specific rules for Bingbot
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+Disallow: /teacher
+Disallow: /counselor
+Disallow: /pg-owner
+Disallow: /login
+Disallow: /register
+
+# Block bad bots and scrapers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# Sitemap location
+Sitemap: https://careerpilot.software/sitemap.xml
+Sitemap: https://careerpilot.software/sitemap-colleges.xml
+Sitemap: https://careerpilot.software/sitemap-teachers.xml
+Sitemap: https://careerpilot.software/sitemap-accommodation.xml

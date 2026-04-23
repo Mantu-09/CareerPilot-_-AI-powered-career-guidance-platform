@@ -43,6 +43,57 @@ const app: Application = express();
 // Render.com provides PORT env var; fall back to AUTH_SERVICE_PORT, then 3001
 const PORT = Number(process.env.PORT) || Number(process.env.AUTH_SERVICE_PORT) || 3001;
 
+const SEARCH_SUGGESTION_SEEDS = [
+  'career guidance for students',
+  'career counseling india',
+  'career assessment test',
+  'best colleges in india',
+  'engineering colleges in india',
+  'medical colleges in india',
+  'jee preparation tips',
+  'neet preparation study plan',
+  'previous year question papers',
+  'home tutors near me',
+  'coaching institutes for jee',
+  'student accommodation in india',
+  'pg in delhi for students',
+  'find roommate for students',
+  'internships for students',
+  'study planner for exams',
+  'careerpilot colleges',
+  'careerpilot teachers',
+  'careerpilot papers',
+  'careerpilot ai career guide'
+];
+
+const normalizeSuggestionText = (value: string): string =>
+  value.toLowerCase().replace(/\s+/g, ' ').trim();
+
+const buildSuggestions = (query: string): string[] => {
+  const normalizedQuery = normalizeSuggestionText(query);
+  if (!normalizedQuery) {
+    return SEARCH_SUGGESTION_SEEDS.slice(0, 10);
+  }
+
+  const startsWithMatches = SEARCH_SUGGESTION_SEEDS.filter((term) =>
+    normalizeSuggestionText(term).startsWith(normalizedQuery)
+  );
+
+  const containsMatches = SEARCH_SUGGESTION_SEEDS.filter((term) => {
+    const normalized = normalizeSuggestionText(term);
+    return normalized.includes(normalizedQuery) && !normalized.startsWith(normalizedQuery);
+  });
+
+  const generatedBrandMatches = [
+    `careerpilot ${normalizedQuery}`,
+    `${normalizedQuery} on careerpilot`,
+    `${normalizedQuery} career guidance`
+  ];
+
+  return Array.from(new Set([...startsWithMatches, ...containsMatches, ...generatedBrandMatches]))
+    .slice(0, 10);
+};
+
 // ─── Production Security Middleware ───────────────────────────────────────────
 applySecurityMiddleware(app, {
   bodyLimit: '5mb',         // Reduced from 50mb
@@ -83,6 +134,20 @@ app.get('/health', async (_req: Request, res: Response) => {
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
   });
+});
+
+// OpenSearch suggestions endpoint used by browser search provider integrations
+app.get('/api/search/suggestions', (req: Request, res: Response) => {
+  const query = typeof req.query.q === 'string' ? req.query.q : '';
+  const suggestions = buildSuggestions(query);
+
+  // OpenSearch suggestion response format: [query, [suggestions], [descriptions], [urls]]
+  res.json([
+    query,
+    suggestions,
+    suggestions.map((term) => `Search ${term} on CareerPilot`),
+    suggestions.map((term) => `https://careerpilot.software/?search=${encodeURIComponent(term)}`)
+  ]);
 });
 
 // ─── Auto-reconnect stale DB connections (Render free tier / Supabase pooler) ─

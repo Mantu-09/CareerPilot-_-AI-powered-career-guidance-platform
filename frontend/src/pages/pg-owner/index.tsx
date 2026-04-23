@@ -6,6 +6,7 @@ import { API_BASE_URL } from '../../config/apiBaseUrl';
 import PGOwnerOnboarding from './PGOwnerOnboarding';
 import PropertyEditPage from './PropertyEditPage';
 import AddPropertyPage from './AddPropertyPage';
+import { getSEOMetadata, useSEO } from '../../seo';
 
 // Icons
 const DashboardIcon = () => (
@@ -56,6 +57,8 @@ const MenuIcon = () => (
 // Dashboard Page
 const OwnerDashboard: React.FC = () => {
   const { user, token } = useAuth();
+  const location = useLocation();
+  useSEO(getSEOMetadata(location.pathname));
   const [loading, setLoading] = useState(true);
   const [dashboard, setDashboard] = useState<any>(null);
   const [properties, setProperties] = useState<any[]>([]);

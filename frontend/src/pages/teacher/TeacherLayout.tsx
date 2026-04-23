@@ -41,6 +41,7 @@ import TeacherMaterials from './TeacherMaterials';
 import TeacherOnboarding from './TeacherOnboarding';
 import TeacherBatches from './TeacherBatches';
 import TeacherPromotions from './TeacherPromotions';
+import { getSEOMetadata, useSEO } from '../../seo';
 
 // Teacher roles that can access the portal
 const TEACHER_ROLES = ['teacher', 'teacher_pending', 'counselor'];
@@ -65,6 +66,7 @@ const menuItems = [
 const TeacherLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  useSEO(getSEOMetadata(location.pathname));
   const { user, logout, isAuthenticated } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

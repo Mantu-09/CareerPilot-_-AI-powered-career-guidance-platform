@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams } from 'react-router-dom';
 import { EmptyState } from '../../components/common';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../../seo';
 
 // API Base URL for accommodation service
 
@@ -709,6 +710,7 @@ const FilterSidebar: React.FC<{
 
 // Main Page Component
 const AccommodationSearchPage: React.FC = () => {
+  useSEO(getSEOMetadata('/accommodation'));
   const [searchParams] = useSearchParams();
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);

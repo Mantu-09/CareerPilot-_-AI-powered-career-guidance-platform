@@ -1,59 +1,60 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-import HomePage from './pages/HomePage';
-import TeacherSearchPage from './pages/TeacherSearchPage';
-import TeacherDetailPage from './pages/TeacherDetailPage';
-import CounselorSearchPage from './pages/CounselorSearchPage';
-import CollegesPage from './pages/CollegesPage';
-import StudyPlannerPage from './pages/StudyPlannerPage';
-import AssessmentPage from './pages/AssessmentPage';
-import AboutPage from './pages/AboutPage';
-import ContactPage from './pages/ContactPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import ForgotPasswordPage from './pages/ForgotPasswordPage';
-import ResetPasswordPage from './pages/ResetPasswordPage';
-import AIChatPage from './pages/AIChatPage';
-import ProfilePage from './pages/ProfilePage';
-import ProfileCompletionPage from './pages/ProfileCompletionPage';
-import SettingsPage from './pages/SettingsPage';
-import PapersPage from './pages/PapersPage';
+import SEORouter from './seo/components/SEORouter';
 
-// Accommodation Module
-import { AccommodationSearchPage, PropertyDetailPage } from './pages/accommodation';
+const HomePage = lazy(() => import('./pages/HomePage'));
+const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
+const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
+const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
+const CollegesPage = lazy(() => import('./pages/CollegesPage'));
+const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
+const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+const AIChatPage = lazy(() => import('./pages/AIChatPage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const PapersPage = lazy(() => import('./pages/PapersPage'));
 
-// Roommate Matching (New Separate Feature)
-import RoommateOnboarding from './pages/RoommateOnboarding';
-import RoommateSearch from './pages/RoommateSearch';
-import RoommateMatches from './pages/RoommateMatches';
-import RoommateProfileView from './pages/RoommateProfileView';
+const AccommodationSearchPage = lazy(() =>
+  import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
+);
+const PropertyDetailPage = lazy(() =>
+  import('./pages/accommodation').then((module) => ({ default: module.PropertyDetailPage }))
+);
 
-// Jobs and Internships
-import JobsPage from './pages/JobsPage';
+const RoommateOnboarding = lazy(() => import('./pages/RoommateOnboarding'));
+const RoommateSearch = lazy(() => import('./pages/RoommateSearch'));
+const RoommateMatches = lazy(() => import('./pages/RoommateMatches'));
+const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
+const RoommatesLandingPage = lazy(() => import('./pages/RoommatesLandingPage'));
 
-// Coaching Institutes
-import CoachingPage from './pages/CoachingPage';
+const JobsPage = lazy(() => import('./pages/JobsPage'));
+const CoachingPage = lazy(() => import('./pages/CoachingPage'));
 
-// Home Tutors
-import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
-import HomeTutorOnboarding from './pages/HomeTutorOnboarding';
-import HomeTutorProfilePage from './pages/HomeTutorProfilePage';
+const HomeTutorSearchPage = lazy(() => import('./pages/HomeTutorSearchPage'));
+const HomeTutorOnboarding = lazy(() => import('./pages/HomeTutorOnboarding'));
+const HomeTutorProfilePage = lazy(() => import('./pages/HomeTutorProfilePage'));
 
-// PG Owner Portal
-import { PGOwnerLayout } from './pages/pg-owner';
-
-// Admin Layout (includes its own internal routing)
-import { AdminLayout } from './pages/admin';
-
-// Teacher Portal Layout (includes its own internal routing)
-import { TeacherLayout } from './pages/teacher';
-
-// Counselor Portal Layout (includes its own internal routing)
-import { CounselorLayout } from './pages/counselor';
+const PGOwnerLayout = lazy(() =>
+  import('./pages/pg-owner').then((module) => ({ default: module.PGOwnerLayout }))
+);
+const AdminLayout = lazy(() => import('./pages/admin').then((module) => ({ default: module.AdminLayout })));
+const TeacherLayout = lazy(() =>
+  import('./pages/teacher').then((module) => ({ default: module.TeacherLayout }))
+);
+const CounselorLayout = lazy(() =>
+  import('./pages/counselor').then((module) => ({ default: module.CounselorLayout }))
+);
 
 // Route protection
 import ProtectedRoute from './components/ProtectedRoute';
@@ -101,7 +102,9 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <Router>
-        <Layout>
+          <SEORouter />
+          <Layout>
+          <Suspense fallback={<div className="p-6 text-center text-gray-600 dark:text-gray-300">Loading...</div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
@@ -134,6 +137,7 @@ function App() {
             <Route path="/hostels" element={<AccommodationSearchPage />} />
             
             {/* Find Roommate - Secure Matching System */}
+            <Route path="/roommates" element={<RoommatesLandingPage />} />
             <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
             <Route path="/roommate/search" element={<ProtectedRoute><RoommateSearch /></ProtectedRoute>} />
             <Route path="/roommate/matches" element={<ProtectedRoute><RoommateMatches /></ProtectedRoute>} />
@@ -183,6 +187,7 @@ function App() {
               </ProtectedRoute>
             } />
           </Routes>
+          </Suspense>
           </Layout>
         </Router>
       </AuthProvider>

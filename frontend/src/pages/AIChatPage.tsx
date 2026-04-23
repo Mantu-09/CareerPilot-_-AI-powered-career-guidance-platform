@@ -34,6 +34,7 @@ import {
   ENTITY_TYPE_LABELS,
 } from '../services/aiApi';
 import { formatSafeInlineMarkdown } from '../utils/sanitizeHtml';
+import { getSEOMetadata, useSEO } from '../seo';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Message {
@@ -65,6 +66,7 @@ interface SuggestedPrompt {
 // ─── Component ────────────────────────────────────────────────────────────────
 const AIChatPage: React.FC = () => {
   const [searchParams] = useSearchParams();
+  useSEO(getSEOMetadata('/ai-chat'));
 
   // State
   const [messages, setMessages] = useState<Message[]>([]);
