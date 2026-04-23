@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, getTeacherPageMetadata, useSEO } from '../seo';
 
 const TEACHER_API_URL = process.env.REACT_APP_TEACHER_API_URL || `${API_BASE_URL}/api/v1/teachers`;
 const AUTH_BASE_URL = API_BASE_URL;
@@ -356,6 +357,16 @@ const TeacherDetailPage: React.FC = () => {
   
   // Similar teachers
   const [similarTeachers, setSimilarTeachers] = useState<TeacherDetails[]>([]);
+
+  useSEO(
+    teacher
+      ? getTeacherPageMetadata(
+          teacher.name,
+          (parseJSON(teacher.subjects)?.[0] || teacher.subjects?.split(',')[0] || 'Tutor').trim(),
+          teacher.city || 'India'
+        )
+      : getSEOMetadata('/teachers')
+  );
 
   // Promotions state
   const [promotionData, setPromotionData] = useState<{ promotions: any[]; successStories: any[]; years: number[] }>({ promotions: [], successStories: [], years: [] });

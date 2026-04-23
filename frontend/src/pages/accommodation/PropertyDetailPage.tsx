@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuthGuard } from '../../components/ProtectedRoute';
 import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
+import { getPGPageMetadata, getSEOMetadata, useSEO } from '../../seo';
 
 // Google Maps API Key - Replace with your actual key
 
@@ -486,6 +487,12 @@ const PropertyDetailPage: React.FC = () => {
     amenities: 0,
     food: 0
   });
+
+  useSEO(
+    property
+      ? getPGPageMetadata(property.property_name, property.city || 'India')
+      : getSEOMetadata('/accommodation')
+  );
 
   // Share property handler
   const handleShareProperty = async () => {

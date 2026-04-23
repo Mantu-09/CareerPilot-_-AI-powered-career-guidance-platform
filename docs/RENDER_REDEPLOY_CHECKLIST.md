@@ -10,13 +10,50 @@ Redeploy latest auth-service so these routes exist in production:
 Then run load evidence only after route precheck passes.
 
 ## 1) Predeploy checks (local)
-
 From repo root:
-
 ```powershell
 npm run build -w backend/shared
 npm run build -w backend/auth-service
 ```
+## 1b) Domain cutover plan
+
+
+Use these values for the new custom-domain setup:
+
+- Frontend public domain: `https://careerpilot.software`
+- Backend API domain: `https://api.careerpilot.software`
+- Auth password-reset links: `https://careerpilot.software`
+- Backend CORS allowlist: `https://careerpilot.software,http://localhost:3000`
+
+Safe order:
+
+1. Add `careerpilot.software` to the frontend host provider and confirm the site serves correctly.
+2. Add `api.careerpilot.software` to the backend host provider and confirm the backend health route still responds.
+3. Update the production env vars in the frontend host so `REACT_APP_API_URL` and service URLs point at `https://api.careerpilot.software`.
+4. Update Render env vars for auth-service so `FRONTEND_URL` and `CORS_ORIGIN` stay on `https://careerpilot.software`.
+5. Only after both domains resolve, roll out the production deploy.
+
+If the backend API subdomain is not live yet, keep the existing Render host in production until DNS and hosting are in place.
+
+### Dashboard values
+
+Vercel frontend project:
+- Custom domain: `careerpilot.software`
+- Production env `REACT_APP_API_URL`: `https://api.careerpilot.software`
+- Production env `REACT_APP_AUTH_API_URL`: `https://api.careerpilot.software/api/v1/auth`
+- Production env `REACT_APP_ACCOMMODATION_API_URL`: `https://api.careerpilot.software/api/v1/accommodation`
+- Production env `REACT_APP_COLLEGE_API_URL`: `https://api.careerpilot.software/api/v1/colleges`
+- Production env `REACT_APP_TEACHER_API_URL`: `https://api.careerpilot.software/api/v1/teachers`
+- Production env `REACT_APP_CHATBOT_API_URL`: `https://api.careerpilot.software/api/v1/chat`
+
+Render auth-service:
+- Custom domain or public URL: the existing Render service host until you add a custom backend domain
+- `FRONTEND_URL`: `https://careerpilot.software`
+- `CORS_ORIGIN`: `https://careerpilot.software`
+
+Render other backend services:
+- Keep `CORS_ORIGIN` including `https://careerpilot.software` and the local dev origin as needed
+- Do not change the current Render service host values until the backend custom domain is live and responding
 
 ## 2) Validate Render env keys against blueprint
 

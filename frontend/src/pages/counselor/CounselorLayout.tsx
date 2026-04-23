@@ -37,6 +37,7 @@ import CounselorReviews from './CounselorReviews';
 import CounselorProfile from './CounselorProfile';
 import CounselorSettings from './CounselorSettings';
 import CounselorOnboarding from './CounselorOnboarding';
+import { getSEOMetadata, useSEO } from '../../seo';
 
 // Counselor roles that can access the portal
 const menuItems = [
@@ -57,6 +58,7 @@ const menuItems = [
 const CounselorLayout: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  useSEO(getSEOMetadata(location.pathname));
   const { user, logout } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

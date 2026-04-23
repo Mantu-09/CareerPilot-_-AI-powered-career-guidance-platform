@@ -25,9 +25,11 @@ import {
 import AdBanner from '../components/ads/AdBanner';
 import { useAuth } from '../context/AuthContext';
 import ProfileCompletionPrompt from '../components/profile/ProfileCompletionPrompt';
+import { getSEOMetadata, useSEO } from '../seo';
 
 const HomePage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
+  useSEO(getSEOMetadata('/'));
   
   const features = [
     {

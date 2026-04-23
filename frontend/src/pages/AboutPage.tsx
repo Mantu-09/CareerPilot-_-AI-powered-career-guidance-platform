@@ -15,8 +15,10 @@ import {
   Compass,
   TrendingUp
 } from 'lucide-react';
+import { getSEOMetadata, useSEO } from '../seo';
 
 const AboutPage: React.FC = () => {
+  useSEO(getSEOMetadata('/about'));
   // Team data should come from API or CMS
   const team: { name: string; role: string; image: string; bio: string }[] = [];
 

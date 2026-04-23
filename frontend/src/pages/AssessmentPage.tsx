@@ -16,9 +16,11 @@ import {
   BookOpen,
   Compass
 } from 'lucide-react';
+import { getSEOMetadata, useSEO } from '../seo';
 
 const AssessmentPage: React.FC = () => {
   const [selectedAssessment, setSelectedAssessment] = useState<number | null>(null);
+  useSEO(getSEOMetadata('/assessment'));
 
   const assessments = [
     {

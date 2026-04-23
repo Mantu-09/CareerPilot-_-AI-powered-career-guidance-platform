@@ -21,6 +21,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../seo';
 
 interface Job {
   id: string;
@@ -123,6 +124,16 @@ const JobsPage: React.FC = () => {
     whyInterested: ''
   });
   const [tempSkill, setTempSkill] = useState('');
+
+  useSEO(
+    activeTab === 'applications'
+      ? {
+          ...getSEOMetadata('/jobs'),
+          title: 'My Job Applications - CareerPilot',
+          description: 'Track your student job and internship applications, check status updates, and discover new opportunities.'
+        }
+      : getSEOMetadata('/jobs')
+  );
 
   const fetchJobs = useCallback(async () => {
     try {

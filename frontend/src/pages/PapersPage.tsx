@@ -7,6 +7,7 @@ import papersApi, {
   Paper, 
   SearchParams 
 } from '../services/papersApi';
+import { getSEOMetadata, useSEO } from '../seo';
 
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
@@ -30,6 +31,28 @@ const PapersPage: React.FC = () => {
     page: 1,
     limit: 12,
   });
+
+  useSEO(
+    viewMode === 'school'
+      ? {
+          ...getSEOMetadata('/papers'),
+          title: 'School Board Question Papers - CareerPilot',
+          description: 'Find Class 10, 11, and 12 previous year question papers for CBSE, ICSE, and state boards.'
+        }
+      : viewMode === 'college'
+        ? {
+            ...getSEOMetadata('/papers'),
+            title: 'College Question Papers - CareerPilot',
+            description: 'Browse semester and university question papers for B.Tech, BCA, MBA, MCA, and more.'
+          }
+        : viewMode === 'competitive'
+          ? {
+              ...getSEOMetadata('/papers'),
+              title: 'Competitive Exam Papers - CareerPilot',
+              description: 'Access previous year papers for JEE, NEET, UPSC, SSC, and other competitive exams.'
+            }
+          : getSEOMetadata('/papers')
+  );
 
   const searchPapers = useCallback(async (customFilters?: SearchParams) => {
     setSearchLoading(true);

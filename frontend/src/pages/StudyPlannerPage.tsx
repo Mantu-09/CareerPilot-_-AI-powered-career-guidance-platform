@@ -6,6 +6,7 @@ import {
   Lightbulb, BarChart3,
   Check, X, Save, Play, Pause
 } from 'lucide-react';
+import { getSEOMetadata, useSEO } from '../seo';
 
 interface StudyGoal {
   id: string;
@@ -44,6 +45,7 @@ interface StudySession {
 }
 
 const StudyPlannerPage: React.FC = () => {
+  useSEO(getSEOMetadata('/study-planner'));
   const [goals, setGoals] = useState<StudyGoal[]>([]);
   const [sessions, setSessions] = useState<StudySession[]>([]);
   const [activeTab, setActiveTab] = useState<'goals' | 'schedule' | 'progress' | 'resources'>('goals');
