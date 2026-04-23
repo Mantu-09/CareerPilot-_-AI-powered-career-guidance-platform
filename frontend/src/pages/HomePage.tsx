@@ -184,10 +184,14 @@ const HomePage: React.FC = () => {
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
-                className="mt-5 relative z-30 inline-flex items-center gap-2.5 px-4 py-2 bg-white/60 dark:bg-white/10 backdrop-blur-sm border border-gray-200/60 dark:border-white/10 rounded-full text-xs text-gray-500 dark:text-gray-400 hover:bg-white/80 dark:hover:bg-white/15 hover:text-gray-700 dark:hover:text-gray-200 transition-all duration-300 group"
+                className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
               >
-                <img src="/images/lpu-logo.png" alt="LPU" className="w-5 h-5 rounded-full object-contain flex-shrink-0" />
-                <span>Developed by students of <span className="font-semibold text-gray-600 dark:text-gray-300 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Lovely Professional University</span></span>
+                <img src="/images/lpu-logo.png" alt="LPU" className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
+                <div className="flex flex-col">
+                  <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>
+                </div>
+                <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 opacity-70" />
               </motion.a>
             </motion.div>
 

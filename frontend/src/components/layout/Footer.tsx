@@ -176,10 +176,13 @@ const Footer: React.FC = () => {
             href="https://www.lpu.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white/5 backdrop-blur-sm border border-white/10 rounded-full text-xs text-gray-400 hover:bg-white/10 hover:text-gray-200 transition-all duration-300 group"
+            className="inline-flex items-center gap-2.5 px-4 py-2 bg-gray-800 border border-gray-700 rounded-2xl hover:border-gray-600 transition-all duration-300 group"
           >
-            <img src="/images/lpu-logo.png" alt="LPU" className="w-4 h-4 rounded-full object-contain flex-shrink-0" />
-            <span>Developed by students of <span className="font-semibold text-gray-300 group-hover:text-white transition-colors">Lovely Professional University</span></span>
+            <img src="/images/lpu-logo.png" alt="LPU" className="w-7 h-7 rounded-full object-contain flex-shrink-0" />
+            <div className="flex flex-col">
+              <span className="text-[9px] text-gray-500 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
+              <span className="text-xs font-semibold text-gray-300 leading-tight group-hover:text-white transition-colors">Lovely Professional University</span>
+            </div>
           </a>
 
           {/* Social Links */}
