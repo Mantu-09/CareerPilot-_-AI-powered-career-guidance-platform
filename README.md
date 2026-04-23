@@ -1,285 +1,259 @@
-# 🚀 CareerPilot - AI-Powered Career Guidance Platform
-
 <div align="center">
 
-![CareerPilot Banner](https://img.shields.io/badge/CareerPilot-AI%20Career%20Guidance-blue?style=for-the-badge&logo=graduation-cap)
+# 🧭 CareerPilot
 
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green?style=flat-square&logo=node.js)](https://nodejs.org/)
-[![React](https://img.shields.io/badge/React-18.3-blue?style=flat-square&logo=react)](https://reactjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-blue?style=flat-square&logo=postgresql)](https://www.postgresql.org/)
-[![License](https://img.shields.io/badge/License-Proprietary-red?style=flat-square)](LICENSE)
+### AI-Powered Career Guidance Platform
 
-**A comprehensive AI-powered platform guiding students from Class 10 to employment with personalized career recommendations, psychometric assessments, and intelligent chatbot support.**
+*Empowering students from Class 10 to employment with personalized career recommendations, psychometric assessments, and intelligent mentorship.*
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Quick Start](#-quick-start) • [Documentation](#-documentation) • [Contributing](#-contributing)
+[![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-careerpilot.software-2563eb?style=for-the-badge)](https://careerpilot.software)
+
+<br/>
+
+[![React](https://img.shields.io/badge/React-18.3-61dafb?style=flat-square&logo=react&logoColor=white)](https://reactjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-18+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169e1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![Vercel](https://img.shields.io/badge/Frontend-Vercel-000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com)
+[![Render](https://img.shields.io/badge/Backend-Render-46e3b7?style=flat-square&logo=render&logoColor=white)](https://render.com)
+[![License](https://img.shields.io/badge/License-Proprietary-ef4444?style=flat-square)](LICENSE)
 
 </div>
 
 ---
 
-## 🆕 Recent Updates
+## 📖 Overview
 
-### February 2026
+**CareerPilot** is a full-stack, microservices-based platform that guides Indian students through every stage of their academic and career journey. It combines AI-powered tools, verified expert networks, and community features into a single, unified experience.
 
-#### 🏠 Home Tuition Finder (NEW)
-A complete marketplace for home tutors where:
-- **Students/Professionals** can register as tutors through a 6-step onboarding wizard
-- **Parents** can search and filter verified tutors by city, subject, class, board, and price
-- **Admins** can approve/reject tutor applications with detailed verification workflow
+> 🎓 *Developed by students of [Lovely Professional University](https://www.lpu.in)*
 
-**Key Features:**
-- Multi-step registration: Personal Info → Tutor Type → Location → Qualifications → Fees & Availability → Profile
-- Advanced search with filters (subject, class, board, tutor type, gender, price range)
-- Contact request system for parents to reach tutors
-- Admin dashboard with pending approvals, statistics, and verification tools
-
-**New Files:**
-- `backend/auth-service/src/controllers/home-tutor.controller.ts`
-- `backend/auth-service/src/routes/home-tutor.routes.ts`
-- `backend/auth-service/src/models/HomeTutor.model.ts`
-- `backend/database/home-tutor-migration.sql`
-- `frontend/src/pages/HomeTutorOnboarding.tsx`
-- `frontend/src/pages/HomeTutorSearchPage.tsx`
-- `frontend/src/pages/admin/HomeTutorApproval.tsx`
-
-#### Other Updates
-- Navbar modernization with Snowflake-style design
-- Teacher profile image display with fallback initials
-- Fixed TypeScript errors across multiple components
-- All 10 backend services running on ports 3001-3010
-
----
-
-### 🏘️ FindPG - PG & Hostel Finder
-Comprehensive accommodation discovery platform for students:
-- **Search** PGs, hostels, flats across India with filters (city, gender, budget, amenities)
-- **Owner Portal** for PG owners to list and manage properties
-- **Booking System** with inquiry management and visit scheduling
-- **Reviews & Ratings** for properties across 7 categories
-- Complete documentation: [docs/ACCOMMODATION_FEATURE.md](docs/ACCOMMODATION_FEATURE.md)
-
-### 🤝 RentMate - Roommate Finder
-Swipe-based matching system to find compatible roommates:
-- **Profile Creation** with lifestyle preferences (sleep schedule, food, smoking/drinking)
-- **Swipe Matching** - Like, Pass, or Super-like potential roommates
-- **Compatibility Scoring** based on preferences and location
-- **Chat System** to connect with matched roommates
-
----
-
-## 📋 Table of Contents
-
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Architecture](#-architecture)
-- [Quick Start](#-quick-start)
-- [Environment Setup](#-environment-setup)
-- [API Documentation](#-api-documentation)
-- [Project Structure](#-project-structure)
-- [Contributing](#-contributing)
-- [License](#-license)
+### 🌐 Live at **[careerpilot.software](https://careerpilot.software)**
 
 ---
 
 ## ✨ Features
 
-### 🎯 Core Features
+### 🎯 Core Platform
 
 | Feature | Description |
-|---------|-------------|
-| 🧠 **AI-Powered Chatbot** | Intelligent career counseling with context-aware responses |
-| 📊 **Psychometric Assessments** | Comprehensive personality and aptitude tests |
-| 🎓 **College Recommendations** | Data-driven college and course suggestions |
-| 👨‍🏫 **Teacher/Tutor Finder** | Find qualified teachers in your area |
-| 🏠 **Home Tuition Finder** | Find verified home tutors, register as tutor to earn |
-| 🏘️ **FindPG - Accommodation** | Find PGs, hostels with verified listings & owner portal |
-| 🤝 **RentMate - Roommate Finder** | Swipe-based matching to find compatible roommates |
-| 📚 **Study Planner** | Personalized study schedules and tracking |
-| 👥 **Counselor Connect** | Connect with professional career counselors |
+|:--------|:------------|
+| 🧠 **AI Career Guide** | GPT-4 powered chatbot with context-aware career counseling and RAG-based knowledge retrieval |
+| 📊 **Psychometric Assessments** | Comprehensive personality, aptitude, and interest tests with instant AI-analyzed results |
+| 🎓 **College Finder** | Search 10,000+ colleges with filters for ranking, fees, location, courses, and cutoffs |
+| 👨‍🏫 **Teacher Directory** | Find verified teachers and tutors with reviews, qualifications, and direct booking |
+| 🏠 **Home Tuition Finder** | Register as a home tutor or find one — with 6-step onboarding and admin verification |
+| 📝 **Previous Year Papers** | Access question papers for competitive exams across multiple boards and universities |
 
-### 🔐 Security Features
+### 🏘️ Student Living
 
-- JWT-based authentication
-- Role-based access control (Student, Teacher, Admin, Counselor)
-- Password hashing with bcrypt
-- Rate limiting on all APIs
-- CORS protection
+| Feature | Description |
+|:--------|:------------|
+| 🔑 **FindPG** | Search PGs, hostels, and flats with owner portal, booking system, reviews & 7-category ratings |
+| 🤝 **RentMate** | Swipe-based roommate matching with compatibility scoring based on lifestyle preferences |
 
-### 🎨 User Experience
+### 📚 Planning & Growth
 
-- Responsive modern UI with Tailwind CSS
-- Dark/Light mode support
-- Real-time notifications
-- Interactive dashboards
+| Feature | Description |
+|:--------|:------------|
+| 📅 **Study Planner** | AI-generated personalized study schedules with progress tracking and reminders |
+| 👥 **Counselor Connect** | Book sessions with professional career counselors — chat, video call, or in-person |
+| 💼 **Jobs & Internships** | Curated job listings and internship opportunities for students and fresh graduates |
 
 ---
 
-## 🛠 Tech Stack
+## 🏗️ Architecture
+
+CareerPilot follows a **microservices architecture** with 11 independent backend services and a React SPA frontend.
+
+```
+                          ┌──────────────────────┐
+                          │   React Frontend     │
+                          │   (Vercel · HTTPS)   │
+                          └──────────┬───────────┘
+                                     │
+                          ┌──────────▼───────────┐
+                          │    API Gateway /      │
+                          │    Auth Service       │
+                          │    (Render · 3001)    │
+                          └──────────┬───────────┘
+                                     │
+          ┌──────────────────────────┼──────────────────────────┐
+          │                          │                          │
+  ┌───────▼───────┐        ┌────────▼────────┐       ┌────────▼────────┐
+  │  Assessment   │        │   College       │       │   Teacher       │
+  │  Service      │        │   Service       │       │   Service       │
+  │  (3002)       │        │  (3004)         │       │  (3003)         │
+  └───────────────┘        └─────────────────┘       └─────────────────┘
+  ┌───────────────┐        ┌─────────────────┐       ┌─────────────────┐
+  │  Chatbot      │        │  Study Planner  │       │  Counselor      │
+  │  Service      │        │  Service        │       │  Service        │
+  │  (3006)       │        │  (3005)         │       │  (3007)         │
+  └───────────────┘        └─────────────────┘       └─────────────────┘
+  ┌───────────────┐        ┌─────────────────┐       ┌─────────────────┐
+  │ Accommodation │        │  Papers         │       │  AI / RAG       │
+  │  Service      │        │  Service        │       │  Service        │
+  │  (3008)       │        │  (3009)         │       │  (3010)         │
+  └───────────────┘        └─────────────────┘       └─────────────────┘
+          │                          │                          │
+          └──────────────────────────┼──────────────────────────┘
+                                     │
+                          ┌──────────▼───────────┐
+                          │  PostgreSQL (Supabase)│
+                          │  + Cloudinary (Media) │
+                          │  + Firebase (Auth)    │
+                          └──────────────────────┘
+```
+
+---
+
+## 🛠️ Tech Stack
+
+<table>
+<tr>
+<td valign="top" width="50%">
 
 ### Frontend
 | Technology | Purpose |
-|------------|---------|
-| React 18 | UI Framework |
-| TypeScript | Type Safety |
-| Tailwind CSS | Styling |
-| Framer Motion | Animations |
-| React Router v7 | Navigation |
-| Axios | HTTP Client |
-| Lucide Icons | Icon Library |
+|:-----------|:--------|
+| React 18 | UI framework |
+| TypeScript | Type safety |
+| Tailwind CSS | Utility-first styling |
+| Framer Motion | Animations & transitions |
+| React Router v7 | Client-side routing |
+| Axios | HTTP client |
+| Lucide React | Icon system |
+
+</td>
+<td valign="top" width="50%">
 
 ### Backend
 | Technology | Purpose |
-|------------|---------|
-| Node.js | Runtime |
-| Express.js | Web Framework |
-| TypeScript | Type Safety |
-| PostgreSQL | Primary Database |
-| SQLite | Development/Testing |
+|:-----------|:--------|
+| Node.js 18+ | Runtime |
+| Express.js | Web framework |
+| TypeScript | Type safety |
+| PostgreSQL | Primary database |
 | Sequelize | ORM |
-| Socket.io | Real-time Communication |
+| Socket.io | Real-time events |
+| JWT + bcrypt | Authentication |
 
-### AI/ML
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### AI / ML
 | Technology | Purpose |
-|------------|---------|
-| OpenAI GPT-4 | Chatbot Intelligence |
-| LangChain | AI Orchestration |
-| Pinecone | Vector Database |
+|:-----------|:--------|
+| OpenAI GPT-4 | Chatbot intelligence |
+| LangChain | AI orchestration |
+| Pinecone | Vector database (RAG) |
+| Supabase | Embeddings storage |
+
+</td>
+<td valign="top">
+
+### Infrastructure
+| Technology | Purpose |
+|:-----------|:--------|
+| Vercel | Frontend hosting |
+| Render | Backend services |
+| Supabase | Managed PostgreSQL |
+| Cloudinary | Image/media CDN |
+| Firebase | OAuth & push notifications |
+| Docker | Containerization |
+| Nginx | Reverse proxy |
+
+</td>
+</tr>
+</table>
 
 ---
 
-## 🏗 Architecture
-
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        Frontend                              │
-│                    (React + TypeScript)                      │
-│                     Port: 3000                               │
-└─────────────────────────┬───────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────────┐
-│                    Backend Services                          │
-├─────────────────────────────────────────────────────────────┤
-│  Auth Service     │  Teacher Service  │  Chatbot Service    │
-│  Port: 3001       │  Port: 3003       │  Port: 3006         │
-├───────────────────┼───────────────────┼─────────────────────┤
-│  Assessment       │  College          │  Study Planner      │
-│  Service          │  Service          │  Service            │
-├───────────────────┼───────────────────┼─────────────────────┤
-│  Contact          │  Counselor        │  Accommodation      │
-│  Service          │  Service          │  Service            │
-└─────────────────────────────────────────────────────────────┘
-                          │
-                          ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      Databases                               │
-│              PostgreSQL / SQLite                             │
-└─────────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🚀 Quick Start
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- **Node.js** >= 18.0.0
-- **npm** >= 9.0.0
-- **PostgreSQL** >= 15 (or use SQLite for development)
-- **Git**
+| Requirement | Version |
+|:------------|:--------|
+| Node.js | ≥ 18.0.0 |
+| npm | ≥ 9.0.0 |
+| PostgreSQL | ≥ 15 (or set `USE_SQLITE=true` for dev) |
+| Git | Latest |
 
-### Installation
+### 1. Clone & Install
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Mantu-09/CareerPilot-_-AI-powered-career-guidance-platform.git
-   cd CareerPilot-_-AI-powered-career-guidance-platform
-   ```
+```bash
+git clone https://github.com/Mantu-09/CareerPilot-_-AI-powered-career-guidance-platform.git
+cd CareerPilot-_-AI-powered-career-guidance-platform
 
-2. **Install dependencies**
-   ```bash
-   # Install root dependencies
-   npm install
+# Install all workspace dependencies
+npm install
+```
 
-   # Install frontend dependencies
-   cd frontend && npm install && cd ..
+### 2. Configure Environment
 
-   # Install backend dependencies
-   cd backend && npm install && cd ..
-   ```
+```bash
+cp backend/.env.example backend/.env
+```
 
-3. **Setup environment variables**
-   ```bash
-   # Copy example env files
-   cp backend/.env.example backend/.env
-   
-   # Edit the .env file with your configuration
-   # Update database credentials, JWT secret, etc.
-   ```
-
-4. **Setup database**
-   ```bash
-   # For PostgreSQL, run the setup script
-   psql -U postgres -f setup-postgres.sql
-   
-   # Or set USE_SQLITE=true in .env for quick setup
-   ```
-
-5. **Start the application**
-   ```bash
-   # Start backend services (PowerShell)
-   .\start-backend.ps1
-   
-   # Or using batch file (Command Prompt)
-   START-BACKEND.bat
-   
-   # Start frontend (in a new terminal)
-   cd frontend && npm start
-   ```
-
-6. **Access the application**
-   - Frontend: http://localhost:3000
-   - Auth API: http://localhost:3001
-   - Teacher API: http://localhost:3003
-   - Chatbot API: http://localhost:3006
-
----
-
-## ⚙️ Environment Setup
-
-### Backend Environment Variables
-
-Create a `.env` file in the `backend/` directory:
+Edit `backend/.env` with your credentials:
 
 ```env
-# Environment
-NODE_ENV=development
-
 # Database
 DB_HOST=localhost
 DB_PORT=5432
-DB_NAME=carrierpilot
+DB_NAME=careerpilot
 DB_USER=your_username
 DB_PASSWORD=your_password
-USE_SQLITE=false
 
-# JWT
-JWT_SECRET=your_super_secret_key
-JWT_EXPIRES_IN=7d
+# Auth
+JWT_SECRET=your_secret_key
+JWT_REFRESH_SECRET=your_refresh_secret
 
 # CORS
 CORS_ORIGIN=http://localhost:3000
+FRONTEND_URL=http://localhost:3000
+
+# AI (optional)
+OPENAI_API_KEY=sk-...
+PINECONE_API_KEY=...
 ```
 
-### Chatbot Service (Optional AI Features)
+### 3. Setup Database
 
-```env
-OPENAI_API_KEY=your_openai_api_key
-PINECONE_API_KEY=your_pinecone_api_key
+```bash
+# PostgreSQL
+psql -U postgres -f setup-postgres.sql
+
+# Or skip this — set USE_SQLITE=true in .env for quick local dev
 ```
 
-> ⚠️ **Security Note**: Never commit `.env` files to version control!
+### 4. Start Development
+
+```powershell
+# PowerShell (recommended)
+.\quick-start.ps1
+
+# Or manually:
+# Terminal 1 — Backend services
+.\start-backend.ps1
+
+# Terminal 2 — Frontend
+cd frontend && npm start
+```
+
+### 5. Open in Browser
+
+| Service | URL |
+|:--------|:----|
+| 🌐 Frontend | http://localhost:3000 |
+| 🔐 Auth API | http://localhost:3001 |
+| 👨‍🏫 Teacher API | http://localhost:3003 |
+| 🎓 College API | http://localhost:3004 |
+| 🤖 Chatbot API | http://localhost:3006 |
+| 🏠 Accommodation API | http://localhost:3008 |
 
 ---
 
@@ -287,197 +261,211 @@ PINECONE_API_KEY=your_pinecone_api_key
 
 ```
 CareerPilot/
-├── 📁 backend/
-│   ├── 📁 accommodation-service/   # Student housing service
-│   ├── 📁 assessment-service/      # Psychometric tests
-│   ├── 📁 auth-service/            # Authentication & authorization
-│   ├── 📁 chatbot-service/         # AI chatbot with LangChain
-│   ├── 📁 college-service/         # College recommendations
-│   ├── 📁 contact-service/         # Contact management
-│   ├── 📁 counselor-service/       # Career counselor platform
-│   ├── 📁 database/                # SQL migrations
-│   ├── 📁 shared/                  # Shared utilities
-│   ├── 📁 study-planner-service/   # Study planning tools
-│   └── 📁 teacher-service/         # Teacher/tutor finder
-├── 📁 frontend/
-│   ├── 📁 public/                  # Static assets
-│   └── 📁 src/
-│       ├── 📁 components/          # React components
-│       ├── 📁 context/             # React context providers
-│       └── 📁 pages/               # Page components
-├── 📁 docs/                        # Documentation
-├── 📄 package.json                 # Root package configuration
-├── 📄 setup-postgres.sql           # Database setup script
-├── 📄 start-backend.ps1            # PowerShell startup script
-└── 📄 START-BACKEND.bat            # Batch startup script
+├── frontend/                      # React SPA
+│   ├── public/                    #   Static assets & images
+│   └── src/
+│       ├── components/            #   Reusable UI components
+│       │   ├── ads/               #     Self-promotion banners
+│       │   ├── layout/            #     Navbar, Footer, Sidebar
+│       │   └── ui/                #     Buttons, Cards, Modals
+│       ├── context/               #   Auth, Theme providers
+│       └── pages/                 #   Route-level page components
+│           ├── accommodation/     #     FindPG pages
+│           ├── admin/             #     Admin dashboard
+│           ├── counselor/         #     Counselor portal
+│           ├── pg-owner/          #     PG owner portal
+│           └── teacher/           #     Teacher portal
+│
+├── backend/
+│   ├── shared/                    # Shared middleware & utilities
+│   ├── auth-service/              # Authentication, users, home tutors
+│   ├── assessment-service/        # Psychometric tests & scoring
+│   ├── college-service/           # College search & recommendations
+│   ├── teacher-service/           # Teacher directory & profiles
+│   ├── chatbot-service/           # AI chatbot (GPT-4 + LangChain)
+│   ├── ai-service/                # RAG embeddings & AI utilities
+│   ├── study-planner-service/     # Study schedules & tracking
+│   ├── counselor-service/         # Counselor booking & sessions
+│   ├── accommodation-service/     # FindPG — properties & bookings
+│   ├── contact-service/           # Contact forms & inquiries
+│   ├── papers-service/            # Previous year question papers
+│   └── database/                  # SQL migrations & seeds
+│
+├── docs/                          # Feature documentation
+├── scripts/                       # Deployment & utility scripts
+├── perf/                          # Load testing (k6)
+├── docker-compose.yml             # Container orchestration
+├── render.yaml                    # Render deployment blueprint
+└── nginx.conf                     # Reverse proxy config
 ```
 
 ---
 
-## 📚 API Documentation
+## 🔐 Security
 
-### Authentication Endpoints
+- **JWT** access + refresh token authentication
+- **Role-based access control** — Student, Teacher, Admin, Counselor, PG Owner
+- **bcrypt** password hashing with salt rounds
+- **Rate limiting** on all public API endpoints
+- **CORS** whitelist enforcement
+- **Helmet.js** security headers
+- **Input validation** with express-validator
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/register` | Register new user |
-| POST | `/api/auth/login` | User login |
-| POST | `/api/auth/logout` | User logout |
-| GET | `/api/auth/profile` | Get user profile |
-| PUT | `/api/auth/profile` | Update profile |
+> See [SECURITY.md](SECURITY.md) for vulnerability reporting.
 
-### Teacher Service Endpoints
+---
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/teachers` | List all teachers |
-| GET | `/api/teachers/:id` | Get teacher details |
-| POST | `/api/teachers` | Register as teacher |
-| PUT | `/api/teachers/:id` | Update teacher profile |
+## 📚 API Reference
 
-### Chatbot Endpoints
+### Authentication
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/chat` | Send message to AI |
-| GET | `/api/chat/history` | Get chat history |
-| WS | `/socket.io` | Real-time chat |
+|:-------|:---------|:------------|
+| `POST` | `/api/v1/auth/register` | Register new user |
+| `POST` | `/api/v1/auth/login` | Login & receive tokens |
+| `POST` | `/api/v1/auth/logout` | Invalidate session |
+| `GET` | `/api/v1/auth/profile` | Get authenticated user profile |
+| `POST` | `/api/v1/auth/forgot-password` | Send password reset email |
+| `POST` | `/api/v1/auth/reset-password` | Reset password with token |
 
-### Home Tutor Endpoints
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/home-tutors/search` | Search verified tutors (public) |
-| GET | `/api/v1/home-tutors/profile/:id` | Get tutor profile (public) |
-| POST | `/api/v1/home-tutors/register` | Register as home tutor |
-| GET | `/api/v1/home-tutors/my-profile` | Get own tutor profile |
-| PUT | `/api/v1/home-tutors/my-profile` | Update tutor profile |
-| POST | `/api/v1/home-tutors/contact` | Send contact request |
-| GET | `/api/v1/home-tutors/admin/all` | Admin: List all tutors |
-| GET | `/api/v1/home-tutors/admin/pending` | Admin: Pending applications |
-| PUT | `/api/v1/home-tutors/admin/:id/verify` | Admin: Approve/reject tutor |
-| GET | `/api/v1/home-tutors/admin/stats` | Admin: Get statistics |
-
-### RentMate - Roommate Finder Endpoints
+### College Service
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/roommate/check` | Check if user has roommate profile |
-| GET | `/api/v1/roommate/search` | Search for potential roommates |
-| GET | `/api/v1/roommate/profile/:id` | Get roommate profile by ID |
-| POST | `/api/v1/roommate/profile` | Create roommate profile |
-| GET | `/api/v1/roommate/my-profile` | Get own roommate profile |
-| PUT | `/api/v1/roommate/my-profile` | Update roommate profile |
-| DELETE | `/api/v1/roommate/my-profile` | Deactivate roommate profile |
-| GET | `/api/v1/roommate/stats` | Get roommate dashboard stats |
-| POST | `/api/v1/roommate/swipe` | Like/Pass/Super-like action |
-| GET | `/api/v1/roommate/matches` | Get matched roommates |
+|:-------|:---------|:------------|
+| `GET` | `/api/v1/colleges` | List colleges with pagination |
+| `GET` | `/api/v1/colleges/:id` | Get college details |
+| `GET` | `/api/v1/colleges/search` | Advanced search with filters |
 
-### FindPG - Accommodation Endpoints
+### Home Tutor Service
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/v1/accommodation/properties` | List properties with pagination |
-| GET | `/api/v1/accommodation/properties/:id` | Get property details |
-| GET | `/api/v1/accommodation/search` | Advanced search with filters |
-| GET | `/api/v1/accommodation/search/suggestions` | Autocomplete suggestions |
-| GET | `/api/v1/accommodation/search/near-college` | Search near a college |
-| POST | `/api/v1/accommodation/owners/register` | Register as PG owner |
-| GET | `/api/v1/accommodation/owners/dashboard` | Owner dashboard stats |
-| POST | `/api/v1/accommodation/bookings` | Create booking |
-| POST | `/api/v1/accommodation/inquiries` | Send property inquiry |
-| POST | `/api/v1/accommodation/wishlist/:id` | Add to wishlist |
-| GET | `/api/v1/accommodation/wishlist` | Get wishlist |
+|:-------|:---------|:------------|
+| `GET` | `/api/v1/home-tutors/search` | Search verified tutors |
+| `POST` | `/api/v1/home-tutors/register` | Register as home tutor |
+| `POST` | `/api/v1/home-tutors/contact` | Send contact request |
+| `PUT` | `/api/v1/home-tutors/admin/:id/verify` | Admin: verify tutor |
 
-> 📖 For complete FindPG documentation, see [docs/ACCOMMODATION_FEATURE.md](docs/ACCOMMODATION_FEATURE.md)
+### Accommodation (FindPG)
 
-> 📖 For complete API documentation, see the [docs/](docs/) folder.
+| Method | Endpoint | Description |
+|:-------|:---------|:------------|
+| `GET` | `/api/v1/accommodation/properties` | List properties |
+| `GET` | `/api/v1/accommodation/search` | Search with filters |
+| `POST` | `/api/v1/accommodation/owners/register` | Register as PG owner |
+| `POST` | `/api/v1/accommodation/bookings` | Create booking |
+
+### Roommate (RentMate)
+
+| Method | Endpoint | Description |
+|:-------|:---------|:------------|
+| `GET` | `/api/v1/roommate/search` | Search potential roommates |
+| `POST` | `/api/v1/roommate/swipe` | Like / Pass / Super-like |
+| `GET` | `/api/v1/roommate/matches` | View matched roommates |
+
+> 📖 Full API docs available in the [docs/](docs/) directory.
+
+---
+
+## 🐳 Docker Deployment
+
+```bash
+# Build all services
+docker-compose build
+
+# Start in detached mode
+docker-compose up -d
+
+# View logs
+docker-compose logs -f
+
+# Stop
+docker-compose down
+```
 
 ---
 
 ## 🧪 Development
 
-### Running Tests
-
 ```bash
-# Run all tests
+# Run tests
 npm test
 
-# Run frontend tests
-cd frontend && npm test
-
-# Run backend tests
-cd backend && npm test
-```
-
-### Code Linting
-
-```bash
-# Lint all files
+# Lint
 npm run lint
 
 # Format code
 npm run format
+
+# Build for production
+npm run build
+
+# Clean install
+npm run clean && npm install
 ```
 
-### Building for Production
+---
 
-```bash
-# Build frontend
-cd frontend && npm run build
+## 🚢 Deployment
 
-# Build backend
-cd backend && npm run build
-```
+| Component | Platform | Domain |
+|:----------|:---------|:-------|
+| Frontend | Vercel | `careerpilot.software` |
+| Backend APIs | Render | `api.careerpilot.software` |
+| Database | Supabase | Managed PostgreSQL |
+| Media | Cloudinary | CDN |
+
+> See [docs/RENDER_REDEPLOY_CHECKLIST.md](docs/RENDER_REDEPLOY_CHECKLIST.md) for the production deployment guide.
 
 ---
 
 ## 🤝 Contributing
 
-We welcome contributions! Please follow these steps:
+We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+```bash
+# 1. Fork the repo
+# 2. Create a feature branch
+git checkout -b feature/your-feature
 
-### Contribution Guidelines
+# 3. Commit changes
+git commit -m "feat: add your feature"
 
-- Follow the existing code style
-- Write meaningful commit messages
-- Add tests for new features
-- Update documentation as needed
+# 4. Push and open a PR
+git push origin feature/your-feature
+```
 
 ---
 
 ## 👥 Team
 
-| Role | Contributor |
-|------|-------------|
-| 👨‍💻 Lead Developer | [@Mantu-09](https://github.com/Mantu-09) |
+| Role | Name | GitHub |
+|:-----|:-----|:-------|
+| Lead Developer | Mantu Kumar | [@Mantu-09](https://github.com/Mantu-09) |
 
 ---
 
 ## 📄 License
 
 This project is **proprietary software**. All rights reserved.
+Unauthorized copying, distribution, or modification is strictly prohibited.
 
 ---
 
 ## 🙏 Acknowledgments
 
-- [OpenAI](https://openai.com/) for GPT-4 API
-- [LangChain](https://langchain.com/) for AI orchestration
-- [React](https://reactjs.org/) team for the amazing framework
-- [Tailwind CSS](https://tailwindcss.com/) for utility-first CSS
+- [OpenAI](https://openai.com/) — GPT-4 API
+- [LangChain](https://langchain.com/) — AI orchestration framework
+- [Lovely Professional University](https://www.lpu.in) — Academic support
+- [React](https://reactjs.org/) — UI framework
+- [Tailwind CSS](https://tailwindcss.com/) — Utility-first CSS
+- [Vercel](https://vercel.com/) & [Render](https://render.com/) — Hosting platforms
 
 ---
 
 <div align="center">
 
-**Made with ❤️ for students worldwide**
+**Built with ❤️ by students of [Lovely Professional University](https://www.lpu.in)**
 
-[⬆ Back to Top](#-careerpilot---ai-powered-career-guidance-platform)
+[⬆ Back to Top](#-careerpilot)
 
 </div>
