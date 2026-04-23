@@ -7,6 +7,7 @@ import {
   TrendingUp, Shield, ExternalLink
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../seo';
 
 const API_BASE = `${API_BASE_URL}/api/v1/coaching`;
 
@@ -132,6 +133,7 @@ const RatingStars: React.FC<{ rating: number; size?: 'sm' | 'md' }> = ({ rating,
 
 // Main Component
 const CoachingPage: React.FC = () => {
+  useSEO(getSEOMetadata('/coaching'));
   const [institutes, setInstitutes] = useState<Coaching[]>([]);
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);

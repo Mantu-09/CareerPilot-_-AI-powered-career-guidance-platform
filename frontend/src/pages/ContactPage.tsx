@@ -15,8 +15,10 @@ import {
   Linkedin,
   Instagram
 } from 'lucide-react';
+import { getSEOMetadata, useSEO } from '../seo';
 
 const ContactPage: React.FC = () => {
+  useSEO(getSEOMetadata('/contact'));
   const [formData, setFormData] = useState({
     name: '',
     email: '',

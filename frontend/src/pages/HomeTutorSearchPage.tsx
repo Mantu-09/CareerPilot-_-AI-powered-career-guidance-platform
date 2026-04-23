@@ -19,6 +19,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../seo';
 
 interface HomeTutor {
   id: string;
@@ -77,6 +78,7 @@ const resolveImageUrl = (imagePath: string | null | undefined): string | null =>
 const HomeTutorSearchPage: React.FC = () => {
   const navigate = useNavigate();
   const { user, token } = useAuth();
+  useSEO(getSEOMetadata('/home-tutors'));
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
   const [loading, setLoading] = useState(true);

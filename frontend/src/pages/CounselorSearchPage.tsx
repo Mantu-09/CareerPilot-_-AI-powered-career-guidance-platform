@@ -29,6 +29,7 @@ import {
   Languages
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../seo';
 
 interface Counselor {
   id: string;
@@ -74,6 +75,7 @@ interface Review {
 
 const CounselorSearchPage: React.FC = () => {
   const { user } = useAuth();
+  useSEO(getSEOMetadata('/counselors'));
   const [counselors, setCounselors] = useState<Counselor[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');

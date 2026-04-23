@@ -1,0 +1,460 @@
+/**
+ * JSON-LD Schema Generators
+ * Complete, copy-paste ready structured data for CareerPilot
+ */
+
+/**
+ * Organization Schema
+ * Identifies CareerPilot as a company/organization
+ */
+export function getOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'CareerPilot',
+    'url': 'https://careerpilot.software',
+    'logo': 'https://careerpilot.software/logo-square.png',
+    'description': 'AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.',
+    'foundingDate': '2023',
+    'areaServed': 'IN',
+    'sameAs': [
+      'https://www.facebook.com/careerpilot',
+      'https://twitter.com/careerpilot_in',
+      'https://www.linkedin.com/company/careerpilot',
+      'https://www.instagram.com/careerpilot_in'
+    ],
+    'contactPoint': {
+      '@type': 'ContactPoint',
+      'telephone': '+91-XXXXXXXXXX',
+      'contactType': 'Customer Service',
+      'email': 'support@careerpilot.software',
+      'areaServed': 'IN',
+      'availableLanguage': 'en'
+    }
+  };
+}
+
+/**
+ * WebSite Schema with SearchAction
+ * Enables Google Sitelinks search box in search results
+ */
+export function getWebsiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    'name': 'CareerPilot',
+    'url': 'https://careerpilot.software',
+    'description': 'AI-powered career guidance platform for Indian students',
+    'potentialAction': {
+      '@type': 'SearchAction',
+      'target': {
+        '@type': 'EntryPoint',
+        'urlTemplate': 'https://careerpilot.software?search={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string'
+    }
+  };
+}
+
+/**
+ * FAQ Schema
+ * Markup for Frequently Asked Questions
+ * Helps content appear in Google's People Also Ask section
+ */
+export function getFAQSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': [
+      {
+        '@type': 'Question',
+        'name': 'What is CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot is an AI-powered career guidance platform designed for Indian students (Class 10 to employment). It provides personalized career recommendations, college finder with 10,000+ options, exam preparation resources, and connections with counselors and tutors.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How does CareerPilot AI Career Guide work?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot\'s AI Career Guide uses GPT-4 technology combined with Retrieval Augmented Generation (RAG) to provide personalized career guidance. Simply ask your career questions, and the AI provides recommendations based on your background, interests, and goals.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can I find my ideal college on CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes! CareerPilot\'s College Finder database includes 10,000+ colleges across India. You can filter by location, courses offered, fees, placement records, and entrance exam cutoffs. Each college profile includes contact information and links to admission portals.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Is CareerPilot assessment test accurate?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot\'s psychometric assessment is AI-powered and based on established career assessment methodologies. It evaluates your skills, interests, and personality to recommend suitable career paths. Results include actionable insights and preparation strategies.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can I find home tutors and coaching institutes on CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse verified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Does CareerPilot help with entrance exam preparation?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes! CareerPilot provides resources for JEE, NEET, CUET, GATE, CAT, and UPSC preparation. Features include previous year question papers, study planners, coaching institute finder, and personalized preparation strategies through the AI Career Guide.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How can I find student accommodation on CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot\'s FindPG feature helps you find verified student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'Can I find roommates on CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'Yes! CareerPilot\'s RentMate feature uses AI-powered matching to connect compatible roommates. Create a profile with your preferences, lifestyle, and budget, and get matched with ideal living partners.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How does the Study Planner help?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot\'s Smart Study Planner creates personalized study schedules based on your exams, subjects, and available time. Track progress, stay motivated, and optimize your preparation with AI-powered insights.'
+        }
+      },
+      {
+        '@type': 'Question',
+        'name': 'How can I talk to a career counselor on CareerPilot?',
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': 'CareerPilot\'s Counselor Connect feature lets you book sessions with certified career counselors. Get expert guidance on college selection, career choices, entrance exam strategies, and personalized roadmaps for your future.'
+        }
+      }
+    ]
+  };
+}
+
+/**
+ * Breadcrumb List Schema
+ * For nested pages like /colleges/Maharashtra/Mumbai/IIT-Bombay
+ */
+export function getBreadcrumbSchema(breadcrumbs: { name: string; url: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    'itemListElement': breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      'position': index + 1,
+      'name': crumb.name,
+      'item': crumb.url
+    }))
+  };
+}
+
+/**
+ * EducationalOrganization Schema
+ * Identifies CareerPilot as an educational platform
+ */
+export function getEducationalOrganizationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOrganization',
+    'name': 'CareerPilot',
+    'url': 'https://careerpilot.software',
+    'logo': 'https://careerpilot.software/logo-square.png',
+    'description': 'AI-powered career guidance and educational resource platform for Indian students',
+    'foundingDate': '2023',
+    'areaServed': [
+      {
+        '@type': 'Country',
+        'name': 'IN'
+      }
+    ],
+    'educationalLevel': [
+      'Class 10',
+      'Class 12',
+      'Undergraduate',
+      'Graduate'
+    ],
+    'sameAs': [
+      'https://www.facebook.com/careerpilot',
+      'https://twitter.com/careerpilot_in',
+      'https://www.linkedin.com/company/careerpilot'
+    ]
+  };
+}
+
+/**
+ * JobPosting Schema
+ * For the Jobs & Internships section
+ */
+export function getJobPostingSchema(jobData: {
+  title: string;
+  description: string;
+  employmentType: 'FULL_TIME' | 'PART_TIME' | 'CONTRACTOR' | 'TEMPORARY' | 'INTERN' | 'SEASONAL';
+  companyName: string;
+  companyUrl: string;
+  jobLocation: string;
+  salary?: number;
+  salaryCurrency?: string;
+  salaryPeriod?: 'YEAR' | 'MONTH' | 'WEEK' | 'DAY' | 'HOUR';
+  postingDate: string;
+  validUntilDate?: string;
+  experienceRequired?: string;
+  educationRequired?: string;
+  skills?: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    'title': jobData.title,
+    'description': jobData.description,
+    'employmentType': jobData.employmentType,
+    'hiringOrganization': {
+      '@type': 'Organization',
+      'name': jobData.companyName,
+      'url': jobData.companyUrl,
+      'logo': jobData.companyUrl + '/logo.png'
+    },
+    'jobLocation': {
+      '@type': 'Place',
+      'address': {
+        '@type': 'PostalAddress',
+        'addressCountry': 'IN',
+        'addressLocality': jobData.jobLocation
+      }
+    },
+    ...(jobData.salary && {
+      'baseSalary': {
+        '@type': 'PriceSpecification',
+        'priceCurrency': jobData.salaryCurrency || 'INR',
+        'price': jobData.salary,
+        'priceValidUntil': jobData.validUntilDate,
+        'pricePeriod': jobData.salaryPeriod || 'YEAR'
+      }
+    }),
+    'datePosted': jobData.postingDate,
+    'validUntil': jobData.validUntilDate || new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString(),
+    ...(jobData.experienceRequired && { 'experienceRequirements': jobData.experienceRequired }),
+    ...(jobData.educationRequired && { 'educationRequirements': jobData.educationRequired }),
+    ...(jobData.skills && { 'applicantLocationRequirements': jobData.skills })
+  };
+}
+
+/**
+ * Course Schema
+ * For the Study Planner and course-related content
+ */
+export function getCourseSchema(courseData: {
+  name: string;
+  description: string;
+  provider: string;
+  duration?: string;
+  difficulty?: 'Beginner' | 'Intermediate' | 'Advanced';
+  instructor?: string;
+  learningOutcomes?: string[];
+  prerequisites?: string[];
+  targetAudience?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    'name': courseData.name,
+    'description': courseData.description,
+    'provider': {
+      '@type': 'Organization',
+      'name': courseData.provider,
+      'url': 'https://careerpilot.software'
+    },
+    ...(courseData.duration && { 'duration': courseData.duration }),
+    ...(courseData.difficulty && { 'educationLevel': courseData.difficulty }),
+    ...(courseData.instructor && { 'instructor': courseData.instructor }),
+    ...(courseData.learningOutcomes && {
+      'learningResource': courseData.learningOutcomes.map(outcome => ({
+        '@type': 'LearningResource',
+        'name': outcome
+      }))
+    }),
+    ...(courseData.prerequisites && {
+      'prerequisites': courseData.prerequisites.join(', ')
+    }),
+    ...(courseData.targetAudience && {
+      'audience': {
+        '@type': 'Audience',
+        'audienceType': courseData.targetAudience
+      }
+    })
+  };
+}
+
+/**
+ * College/EducationalOrganization Schema
+ * For individual college pages
+ */
+export function getCollegeSchema(collegeData: {
+  name: string;
+  url: string;
+  location: string;
+  city: string;
+  state: string;
+  phone?: string;
+  email?: string;
+  logo?: string;
+  established?: string;
+  type?: string; // e.g., 'Engineering', 'Medical', 'Arts'
+  affiliatedBody?: string;
+  courses?: string[];
+  avgFees?: number;
+  placements?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollegeOrUniversity',
+    'name': collegeData.name,
+    'url': collegeData.url,
+    'description': `${collegeData.name} in ${collegeData.city}, ${collegeData.state}. Admission, fees, placements, and more.`,
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': collegeData.location,
+      'addressLocality': collegeData.city,
+      'addressRegion': collegeData.state,
+      'addressCountry': 'IN'
+    },
+    ...(collegeData.phone && { 'telephone': collegeData.phone }),
+    ...(collegeData.email && { 'email': collegeData.email }),
+    ...(collegeData.logo && { 'image': collegeData.logo }),
+    ...(collegeData.established && { 'founded': collegeData.established }),
+    ...(collegeData.type && { 'educationalLevel': collegeData.type }),
+    ...(collegeData.affiliatedBody && { 'accreditationBody': collegeData.affiliatedBody }),
+    ...(collegeData.courses && {
+      'program': collegeData.courses.map(course => ({
+        '@type': 'Program',
+        'name': course
+      }))
+    })
+  };
+}
+
+/**
+ * LocalBusiness Schema
+ * For PG/accommodation and tutoring services
+ */
+export function getLocalBusinessSchema(businessData: {
+  name: string;
+  type: 'PG' | 'Tutor' | 'CoachingCentre';
+  url: string;
+  phone: string;
+  address: string;
+  city: string;
+  state: string;
+  priceRange?: string;
+  rating?: number;
+  reviewCount?: number;
+  image?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    'name': businessData.name,
+    'url': businessData.url,
+    'telephone': businessData.phone,
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': businessData.address,
+      'addressLocality': businessData.city,
+      'addressRegion': businessData.state,
+      'addressCountry': 'IN'
+    },
+    ...(businessData.priceRange && { 'priceRange': businessData.priceRange }),
+    ...(businessData.rating && {
+      'aggregateRating': {
+        '@type': 'AggregateRating',
+        'ratingValue': businessData.rating,
+        'reviewCount': businessData.reviewCount || 0
+      }
+    }),
+    ...(businessData.image && { 'image': businessData.image })
+  };
+}
+
+/**
+ * Person Schema
+ * For teacher/counselor profiles
+ */
+export function getPersonSchema(personData: {
+  name: string;
+  description: string;
+  url: string;
+  expertise?: string[];
+  qualifications?: string[];
+  experience?: string;
+  image?: string;
+  location?: string;
+  phone?: string;
+  email?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    'name': personData.name,
+    'description': personData.description,
+    'url': personData.url,
+    ...(personData.expertise && { 'expertise': personData.expertise }),
+    ...(personData.qualifications && { 'knows': personData.qualifications }),
+    ...(personData.experience && { 'jobTitle': personData.experience }),
+    ...(personData.image && { 'image': personData.image }),
+    ...(personData.location && {
+      'address': {
+        '@type': 'PostalAddress',
+        'addressLocality': personData.location,
+        'addressCountry': 'IN'
+      }
+    }),
+    ...(personData.phone && { 'telephone': personData.phone }),
+    ...(personData.email && { 'email': personData.email })
+  };
+}
+
+/**
+ * AggregateOffer Schema
+ * For service offerings with multiple options
+ */
+export function getAggregateOfferSchema(offerData: {
+  name: string;
+  description: string;
+  priceLow?: number;
+  priceHigh?: number;
+  priceCurrency?: string;
+  availability?: 'InStock' | 'OutOfStock' | 'OnOrder' | 'PreOrder';
+  url?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'AggregateOffer',
+    'name': offerData.name,
+    'description': offerData.description,
+    ...(offerData.priceLow && {
+      'priceLow': offerData.priceLow,
+      'priceHigh': offerData.priceHigh,
+      'priceCurrency': offerData.priceCurrency || 'INR'
+    }),
+    ...(offerData.availability && { 'availability': offerData.availability }),
+    ...(offerData.url && { 'url': offerData.url })
+  };
+}

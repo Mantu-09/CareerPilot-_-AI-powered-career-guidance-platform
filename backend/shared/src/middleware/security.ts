@@ -13,7 +13,7 @@ import hpp from 'hpp';
 
 // Hardcoded production origins — always allowed even if CORS_ORIGIN env is missing
 const PRODUCTION_ORIGINS = [
-  'https://careerpilot-app.vercel.app',
+  'https://careerpilot.software',
 ];
 
 const getAllowedOrigins = (): (string | RegExp)[] => {

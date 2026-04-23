@@ -56,6 +56,7 @@ import InternshipJobManagement from './InternshipJobManagement';
 import CollegeManagement from './CollegeManagement';
 import CoachingManagement from './CoachingManagement';
 import HomeTutorApproval from './HomeTutorApproval';
+import { getSEOMetadata, useSEO } from '../../seo';
 
 // Admin roles that can access the dashboard
 const ADMIN_ROLES = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator', 'admin'];
@@ -94,6 +95,7 @@ const getMenuItems = (role: string) => {
 
 const AdminLayout: React.FC = () => {
   const navigate = useNavigate();
+  useSEO(getSEOMetadata('/admin'));
   const { user, logout, isAuthenticated } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { getSEOMetadata, useSEO } from '../seo';
 
 interface College {
   id: string;
@@ -92,6 +93,7 @@ interface FilterOptions {
 
 const CollegesPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
+  useSEO(getSEOMetadata('/colleges'));
   const [colleges, setColleges] = useState<College[]>([]);
   const [featuredColleges, setFeaturedColleges] = useState<College[]>([]);
   const [savedColleges, setSavedColleges] = useState<string[]>([]);

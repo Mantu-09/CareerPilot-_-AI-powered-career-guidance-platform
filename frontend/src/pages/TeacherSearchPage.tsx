@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import axios from 'axios';
 import { EmptyState } from '../components/common';
+import { getSEOMetadata, useSEO } from '../seo';
 import {
   Search,
   MapPin,
@@ -184,6 +185,16 @@ const TeacherSearchPage: React.FC = () => {
   const [selectedCoachingType, setSelectedCoachingType] = useState('');
   const [selectedInstitute, setSelectedInstitute] = useState<CoachingInstitute | null>(null);
   const [savedInstitutes, setSavedInstitutes] = useState<string[]>([]);
+
+  useSEO(
+    activeTab === 'coaching'
+      ? {
+          ...getSEOMetadata('/coaching'),
+          title: 'Best Coaching Institutes in India - CareerPilot',
+          description: 'Browse coaching institutes for JEE, NEET, UPSC, CAT, SSC, and other competitive exams with filters for city, type, and success rate.'
+        }
+      : getSEOMetadata('/teachers')
+  );
 
   const subjects = [
     'Mathematics', 'Physics', 'Chemistry', 'Biology', 'English',
