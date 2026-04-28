@@ -79,7 +79,7 @@ const HomePage: React.FC = () => {
       title: 'AI Career Guide',
       description: 'Get instant answers to your career questions with our intelligent chatbot assistant.',
       color: 'from-pink-500 to-pink-600',
-      link: '/chatbot'
+      link: '/ai-chat'
     },
   ];
 

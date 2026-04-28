@@ -2,8 +2,7 @@
 <OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
   <ShortName>CareerPilot</ShortName>
   <Description>Search CareerPilot - AI Career Guidance Platform for Indian Students</Description>
-  <Url type="text/html" template="https://careerpilot.software?search={searchTerms}"/>
-  <Url type="application/x-suggestions+json" template="https://careerpilot-apii.onrender.com/api/search/suggestions?q={searchTerms}"/>
+  <Url type="text/html" method="get" template="https://careerpilot.software/colleges?search={searchTerms}"/>
   <Contact>support@careerpilot.software</Contact>
   <Tags>career guidance college finder career counseling education india</Tags>
   <Image height="16" width="16" type="image/x-icon">https://careerpilot.software/favicon.ico</Image>

@@ -16,7 +16,7 @@
     <meta name="language" content="English" />
     <meta name="robots" content="index, follow" />
     <meta name="revisit-after" content="7 days" />
-    <meta name="google-site-verification" content="GOOGLE_VERIFICATION_CODE_HERE" />
+    <meta name="google-site-verification" content="YbF4tqzM25-KqyQExo9KUPZENU0NN_JwLA6HYPdMpEM" />
     <meta name="msvalidate.01" content="BING_VERIFICATION_CODE_HERE" />
     
     <!-- Geographic Meta Tags for India -->
@@ -55,8 +55,7 @@
     <!-- OpenSearch for browser suggestion plugin -->
     <link rel="search" type="application/opensearchdescription+xml" title="CareerPilot Search" href="%PUBLIC_URL%/opensearch.xml" />
     
-    <!-- Canonical URL (will be updated by React Router) -->
-    <link rel="canonical" href="https://careerpilot.software" />
+    <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
     
     <!-- Preconnect to APIs for performance -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,20 +63,27 @@
     
     <!-- Preload critical resources -->
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
     
     <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'GA_MEASUREMENT_ID');
+      gtag('config', 'G-BMRTGJ05V0');
     </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run CareerPilot.</noscript>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        <h1>CareerPilot - AI Career Guidance for Indian Students</h1>
+        <p>CareerPilot is an AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, connect with tutors and counselors.</p>
+        <p>Please enable JavaScript to use the full interactive experience.</p>
+      </div>
+    </noscript>
     <div id="root"></div>
     
     <!-- JSON-LD Organization Schema (will be enhanced by React components) -->
@@ -97,7 +103,7 @@
       ],
       "contactPoint": {
         "@type": "ContactPoint",
-        "telephone": "+91-XXXXXXXXXX",
+        "telephone": "+91-7366832058",
         "contactType": "Customer Service",
         "email": "support@careerpilot.software"
       }
@@ -115,7 +121,7 @@
         "@type": "SearchAction",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://careerpilot.software?search={search_term_string}"
+          "urlTemplate": "https://careerpilot.software/colleges?search={search_term_string}"
         },
         "query-input": "required name=search_term_string"
       }

@@ -35,6 +35,7 @@ import {
 } from '../services/aiApi';
 import { formatSafeInlineMarkdown } from '../utils/sanitizeHtml';
 import { getSEOMetadata, useSEO } from '../seo';
+import { trackAIChatInitiated } from '../utils/analytics';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Message {
@@ -241,6 +242,10 @@ const AIChatPage: React.FC = () => {
   const handleSendMessage = async (messageText?: string) => {
     const text = messageText || inputValue.trim();
     if (!text || isLoading) return;
+
+    if (messages.length === 0) {
+      trackAIChatInitiated(text);
+    }
 
     setShowWelcome(false);
     setInputValue('');

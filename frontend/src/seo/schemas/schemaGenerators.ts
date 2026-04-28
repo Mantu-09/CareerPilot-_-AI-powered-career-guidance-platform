@@ -25,7 +25,7 @@ export function getOrganizationSchema() {
     ],
     'contactPoint': {
       '@type': 'ContactPoint',
-      'telephone': '+91-XXXXXXXXXX',
+      'telephone': '+91-7366832058',
       'contactType': 'Customer Service',
       'email': 'support@careerpilot.software',
       'areaServed': 'IN',
@@ -61,7 +61,23 @@ export function getWebsiteSchema() {
  * Markup for Frequently Asked Questions
  * Helps content appear in Google's People Also Ask section
  */
-export function getFAQSchema() {
+export function getFAQSchema(customFAQs?: { question: string; answer: string }[]) {
+  // If custom FAQs are provided, use those; otherwise use default CareerPilot FAQs
+  if (customFAQs && customFAQs.length > 0) {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      'mainEntity': customFAQs.map(faq => ({
+        '@type': 'Question',
+        'name': faq.question,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': faq.answer
+        }
+      }))
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
