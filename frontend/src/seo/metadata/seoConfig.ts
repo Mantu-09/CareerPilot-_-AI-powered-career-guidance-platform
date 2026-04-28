@@ -25,6 +25,12 @@ export interface SEOMetadata {
   canonicalUrl: string;
   robots?: string;
   schema?: any;
+  onPage?: {
+    h1: string;
+    h2: string[];
+    primaryKeyword: string;
+    lsiKeywords: string[];
+  };
 }
 
 const BASE_URL = process.env.REACT_APP_BASE_URL || 'https://careerpilot.software';
@@ -33,21 +39,27 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 export const SEO_CONFIG: Record<string, SEOMetadata> = {
   // HOME PAGE
   '/': {
-    title: 'CareerPilot - AI Career Guidance for Indian Students',
-    description: 'Get personalized career guidance powered by AI. Discover colleges, prepare for exams (JEE, NEET, CUET), find tutors, and plan your future with CareerPilot.',
+    title: 'CareerPilot | AI Career Guidance for Students',
+    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
     keywords: [
       'career guidance for students',
       'career counseling india',
-      'college finder india',
-      'jee neet preparation',
-      'career planning',
-      'ai career advisor',
-      'career assessment test',
-      'study planner app'
+      'career planning after 12th',
+      'ai career advisor'
     ],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: BASE_URL,
+    onPage: {
+      h1: 'AI-Powered Career Guidance for Indian Students',
+      h2: [
+        'Explore Top Career Paths After Class 10 and 12',
+        'Compare Colleges, Tutors, and Study Tools',
+        'Build Your Personalized Career Roadmap Today'
+      ],
+      primaryKeyword: 'career guidance for students',
+      lsiKeywords: ['career counseling india', 'career planning after 12th', 'ai career advisor']
+    },
     schema: [
       getWebsiteSchema(),
       getOrganizationSchema(),
@@ -58,21 +70,27 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // COLLEGE FINDER PAGE
   '/colleges': {
-    title: 'Find Best Colleges in India - 10,000+ Options',
-    description: 'Search and compare 10,000+ colleges across India. Filter by location, course, fees, and placement records. Get admission requirements, cutoffs, and contact details.',
+    title: 'College Finder India | Compare 10,000+ Colleges',
+    description: 'Search and compare 10,000+ colleges in India by course, fees, location, placements, and admissions.',
     keywords: [
-      'colleges in india',
-      'best engineering colleges',
-      'medical colleges india',
-      'college comparison',
-      'college admission',
-      'college cutoff marks',
-      'college fees',
-      'college placement'
+      'college finder india',
+      'best colleges in india',
+      'college admission guidance',
+      'compare college fees'
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges`,
+    onPage: {
+      h1: 'Find and Compare Colleges Across India',
+      h2: [
+        'Filter Colleges by Course, Location, and Fees',
+        'Check Placements, Cutoffs, and Reviews',
+        'Shortlist and Apply with Confidence'
+      ],
+      primaryKeyword: 'college finder india',
+      lsiKeywords: ['best colleges in india', 'college admission guidance', 'compare college fees']
+    },
     schema: getBreadcrumbSchema([
       { name: 'Home', url: `${BASE_URL}/` },
       { name: 'College Finder', url: `${BASE_URL}/colleges` }
@@ -81,58 +99,87 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // AI CAREER GUIDE / CHATBOT
   '/ai-chat': {
-    title: 'AI Career Guide - Ask Anything About Your Career Path',
-    description: 'Chat with CareerPilot\'s AI-powered career advisor. Get personalized recommendations for careers, colleges, and preparation strategies. Available 24/7.',
+    title: 'AI Career Guide | Personalized Answers 24x7',
+    description: 'Ask career questions and get instant AI guidance on streams, courses, exams, and job paths tailored to your profile.',
     keywords: [
-      'ai career advisor',
-      'career guidance chatbot',
-      'career counseling online',
-      'career recommendations',
-      'career planning tool',
-      'career decision help',
-      'personalized career guidance'
+      'ai career guide',
+      'career chatbot india',
+      'ai career counseling',
+      'personalized career advice'
     ],
     ogImage: `${BASE_URL}/og-image-ai-chat.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/ai-chat`
+    canonicalUrl: `${BASE_URL}/ai-chat`,
+    onPage: {
+      h1: 'Ask the AI Career Guide Anything',
+      h2: [
+        'Get Personalized Career Suggestions in Seconds',
+        'Plan Courses, Exams, and Skill Goals',
+        'Make Better Career Decisions with AI'
+      ],
+      primaryKeyword: 'ai career guide',
+      lsiKeywords: ['career chatbot india', 'ai career counseling', 'personalized career advice']
+    },
+    schema: getFAQSchema([
+      { question: 'What is the CareerPilot AI Career Guide?', answer: 'It is an advanced AI assistant designed to help Indian students find the right courses, colleges, and career paths based on their interests.' },
+      { question: 'How accurate is the AI Career Guide?', answer: 'The AI uses real-time data from Indian education systems, exams like JEE/NEET, and industry trends to provide highly accurate and contextual advice.' },
+      { question: 'Can the AI help me choose between Science and Commerce?', answer: 'Yes! The AI can analyze your strengths and explain the scope, subjects, and future opportunities for both streams to help you decide.' }
+    ])
   },
 
   // PSYCHOMETRIC ASSESSMENT
   '/assessment': {
-    title: 'Career Assessment Test - Discover Your Best Career Path',
-    description: 'Take our AI-powered psychometric assessment to discover your career strengths, interests, and best-fit professions. Get a personalized career roadmap.',
+    title: 'Psychometric Career Test | Discover Best Careers',
+    description: 'Take a psychometric assessment to identify strengths, interests, and career fit with a personalized growth report.',
     keywords: [
-      'career assessment test',
+      'psychometric career assessment',
       'career aptitude test',
-      'personality assessment',
-      'career discovery',
-      'career aptitude quiz',
-      'career strengths test',
-      'interest assessment',
-      'career skills evaluation'
+      'personality career test',
+      'career fit analysis'
     ],
     ogImage: `${BASE_URL}/og-image-assessment.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/assessment`
+    canonicalUrl: `${BASE_URL}/assessment`,
+    onPage: {
+      h1: 'Psychometric Test for Career Clarity',
+      h2: [
+        'Measure Interests, Aptitude, and Personality Fit',
+        'Get a Career Match Report You Can Act On',
+        'Use Results to Build a Real Study Plan'
+      ],
+      primaryKeyword: 'psychometric career assessment',
+      lsiKeywords: ['career aptitude test', 'personality career test', 'career fit analysis']
+    },
+    schema: getFAQSchema([
+      { question: 'What is a psychometric test for students?', answer: 'A psychometric test evaluates a student\'s aptitude, personality, and interests to scientifically recommend the best career paths and courses.' },
+      { question: 'How long does the CareerPilot psychometric test take?', answer: 'The test takes approximately 20-30 minutes and consists of multiple-choice questions designed to understand your unique profile.' },
+      { question: 'Will I get a detailed career report?', answer: 'Yes, immediately after completing the test, you will receive a comprehensive 15+ page report with your top career matches and a roadmap to achieve them.' }
+    ])
   },
 
   // TEACHER DIRECTORY
   '/teachers': {
-    title: 'Find Best Teachers & Coaching Institutes Near You',
-    description: 'Search qualified teachers and coaching institutes in your area. Filter by subject, qualification, experience, and reviews. Connect directly for tuition.',
+    title: 'Teacher Directory | Find Verified Tutors Near You',
+    description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
     keywords: [
-      'teachers near me',
-      'private tuition',
-      'coaching institutes',
-      'online tuition',
-      'find teacher',
-      'home tuition',
-      'tutor search',
-      'best coaching institutes'
+      'teacher directory india',
+      'tutors near me',
+      'private tutor search',
+      'verified home tutors'
     ],
     ogImage: `${BASE_URL}/og-image-teachers.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/teachers`
+    canonicalUrl: `${BASE_URL}/teachers`,
+    onPage: {
+      h1: 'Find Verified Teachers and Tutors Near You',
+      h2: [
+        'Search by Subject, Class, and Location',
+        'Compare Fees, Ratings, and Experience',
+        'Connect with the Right Tutor Faster'
+      ],
+      primaryKeyword: 'teacher directory india',
+      lsiKeywords: ['tutors near me', 'private tutor search', 'verified home tutors']
+    }
   },
 
   '/coaching': {
@@ -155,97 +202,127 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // HOME TUITION FINDER
   '/home-tutors': {
-    title: 'Home Tuition Finder - Certified Tutors Near You',
-    description: 'Find experienced home tutors for all subjects and classes. Browse profiles, compare rates, read reviews, and book online. Available for Class 1-12 and entrance prep.',
+    title: 'Home Tuition Finder | Trusted Tutors in India',
+    description: 'Find trusted home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
     keywords: [
-      'home tuition',
-      'home tutors',
-      'private tuition at home',
-      'tutors near me',
-      'online home tuition',
-      'tuition classes at home',
-      'home teachers',
-      'affordable tuition'
+      'home tuition finder',
+      'home tutors in india',
+      'private home tuition',
+      'tutor booking platform'
     ],
     ogImage: `${BASE_URL}/og-image-home-tutors.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/home-tutors`
+    canonicalUrl: `${BASE_URL}/home-tutors`,
+    onPage: {
+      h1: 'Book Home Tutors for School and Exam Prep',
+      h2: [
+        'Choose Tutors by Board, Subject, and Budget',
+        'Learn from Experienced Verified Teachers',
+        'Improve Scores with Personalized Sessions'
+      ],
+      primaryKeyword: 'home tuition finder',
+      lsiKeywords: ['home tutors in india', 'private home tuition', 'tutor booking platform']
+    }
   },
 
   // PREVIOUS YEAR PAPERS
   '/papers': {
-    title: 'Previous Year Question Papers - Free Download',
-    description: 'Download previous year question papers for JEE, NEET, CUET, GATE, UPSC, CBSE, ICSE and other competitive exams. Prepare effectively with solved solutions.',
+    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
+    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
     keywords: [
       'previous year papers',
-      'question papers',
-      'jee papers',
-      'neet papers',
-      'board exam papers',
-      'solved papers',
-      'practice papers',
-      'exam preparation papers'
+      'jee previous papers',
+      'neet question papers',
+      'cuet past papers'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/papers`
+    canonicalUrl: `${BASE_URL}/papers`,
+    onPage: {
+      h1: 'Previous Year Question Papers for Top Exams',
+      h2: [
+        'Access Papers by Exam, Year, and Subject',
+        'Practice with Real Exam-Level Questions',
+        'Improve Accuracy and Speed with Smart Revision'
+      ],
+      primaryKeyword: 'previous year papers',
+      lsiKeywords: ['jee previous papers', 'neet question papers', 'cuet past papers']
+    }
   },
 
   // FIND PG (ACCOMMODATION)
   '/accommodation': {
-    title: 'Find PG, Hostels & Student Accommodation',
-    description: 'Search verified PG, hostels, and student accommodation. Filter by price, amenities, location, and reviews. Find safe, affordable housing for students.',
+    title: 'FindPG | Student PG and Hostel Search in India',
+    description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
     keywords: [
-      'pg near me',
-      'student accommodation',
-      'hostels for students',
-      'pg for rent',
-      'student housing',
-      'pg in india',
-      'paying guest accommodation',
-      'hostel finder'
+      'student pg finder',
+      'hostels near college',
+      'pg in india for students',
+      'student accommodation search'
     ],
     ogImage: `${BASE_URL}/og-image-accommodation.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/accommodation`
+    canonicalUrl: `${BASE_URL}/accommodation`,
+    onPage: {
+      h1: 'Find Student PGs and Hostels by City',
+      h2: [
+        'Filter by Budget, Amenities, and Distance',
+        'Compare Verified Accommodation Options',
+        'Move Smarter with Student-Friendly Stays'
+      ],
+      primaryKeyword: 'student pg finder',
+      lsiKeywords: ['hostels near college', 'pg in india for students', 'student accommodation search']
+    }
   },
 
   // ROOMMATE MATCHING
   '/roommates': {
-    title: 'Find Roommates - Smart Roommate Matching Platform',
-    description: 'Find compatible roommates based on lifestyle, budget, interests, and preferences. Safe, verified profiles. Get matched with ideal living partners.',
+    title: 'RentMate | Find Compatible Student Roommates',
+    description: 'Match with compatible roommates using lifestyle, budget, and preference filters for safer shared living.',
     keywords: [
-      'find roommate',
-      'roommate search',
-      'roommate matching',
-      'flatmate finder',
-      'co-living platform',
-      'shared accommodation',
-      'roommate community',
-      'find people to live with'
+      'find roommates for students',
+      'roommate matching india',
+      'student flatmate finder',
+      'shared living partner'
     ],
     ogImage: `${BASE_URL}/og-image-roommates.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/roommates`
+    canonicalUrl: `${BASE_URL}/roommates`,
+    onPage: {
+      h1: 'Find Compatible Roommates with RentMate',
+      h2: [
+        'Match by Budget, Lifestyle, and Location',
+        'Connect with Verified Student Profiles',
+        'Find Safer Shared Accommodation Faster'
+      ],
+      primaryKeyword: 'find roommates for students',
+      lsiKeywords: ['roommate matching india', 'student flatmate finder', 'shared living partner']
+    }
   },
 
   // STUDY PLANNER
   '/study-planner': {
-    title: 'Smart Study Planner - Create Personalized Study Schedule',
-    description: 'Plan your studies with AI-powered scheduling. Create custom timetables, track progress, and stay motivated. Perfect for board exams and competitive prep.',
+    title: 'Study Planner | Smart Timetable for Exam Success',
+    description: 'Create a personalized study timetable, track progress, and stay consistent for boards and competitive exams.',
     keywords: [
-      'study planner',
-      'study schedule',
-      'time table maker',
-      'study tracker',
-      'exam preparation planner',
-      'student study app',
-      'homework planner',
-      'revision schedule'
+      'study planner for students',
+      'exam timetable planner',
+      'revision planner',
+      'study schedule app'
     ],
     ogImage: `${BASE_URL}/og-image-study-planner.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/study-planner`,
+    onPage: {
+      h1: 'Smart Study Planner for Better Exam Results',
+      h2: [
+        'Build Daily and Weekly Study Timetables',
+        'Track Targets, Revision, and Consistency',
+        'Stay Exam-Ready with Structured Planning'
+      ],
+      primaryKeyword: 'study planner for students',
+      lsiKeywords: ['exam timetable planner', 'revision planner', 'study schedule app']
+    },
     schema: getCourseSchema({
       name: 'AI Study Planner for Competitive Exams',
       description: 'Build a personalized study schedule for JEE, NEET, CUET, UPSC, and board exams with smart daily planning.',
@@ -256,21 +333,27 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // COUNSELOR CONNECT
   '/counselors': {
-    title: 'Connect with Career Counselors - Expert Guidance Online',
-    description: 'Book sessions with certified career counselors. Get expert guidance on college selection, career choices, and entrance exam preparation strategies.',
+    title: 'Counselor Connect | Book Expert Career Counselors',
+    description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
     keywords: [
-      'career counselor',
-      'career counseling',
-      'career guidance counselor',
-      'online counseling',
-      'college counselor',
-      'career advisor',
-      'professional counseling',
-      'guidance counselor'
+      'career counselor online',
+      'career counseling for students',
+      'education counselor india',
+      'career guidance session'
     ],
     ogImage: `${BASE_URL}/og-image-counselors.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/counselors`
+    canonicalUrl: `${BASE_URL}/counselors`,
+    onPage: {
+      h1: 'Talk to Expert Career Counselors Online',
+      h2: [
+        'Get Guidance for Stream and Course Selection',
+        'Plan College Admissions and Career Goals',
+        'Make Confident Decisions with Expert Support'
+      ],
+      primaryKeyword: 'career counselor online',
+      lsiKeywords: ['career counseling for students', 'education counselor india', 'career guidance session']
+    }
   },
 
   // JOBS & INTERNSHIPS
@@ -329,8 +412,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/login`,
-    robots: 'noindex,nofollow',
-    schema: { robots: 'noindex,nofollow' }
+    robots: 'noindex,nofollow'
   },
 
   // REGISTER PAGE
@@ -351,6 +433,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 export function getSEOMetadata(pathname: string): SEOMetadata {
   const cleanPath = pathname.split('?')[0]; // Remove query params
   const aliasMap: Record<string, string> = {
+    '/chatbot': '/ai-chat',
     '/universities': '/colleges',
     '/pg': '/accommodation',
     '/hostels': '/accommodation',
@@ -360,6 +443,8 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/coaching-institutes': '/coaching'
   };
 
+  // Use the primary/canonical route for both metadata lookup AND canonical URL
+  // This ensures alias routes always point canonical to the primary URL
   const pathForLookup = aliasMap[cleanPath] || cleanPath;
   const portalPrefixes = ['/admin', '/teacher', '/counselor', '/pg-owner'];
   const protectedPrefixes = [

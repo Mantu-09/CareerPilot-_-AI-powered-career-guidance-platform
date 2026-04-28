@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, getTeacherPageMetadata, useSEO } from '../seo';
+import { trackTeacherContacted } from '../utils/analytics';
 
 const TEACHER_API_URL = process.env.REACT_APP_TEACHER_API_URL || `${API_BASE_URL}/api/v1/teachers`;
 const AUTH_BASE_URL = API_BASE_URL;
@@ -192,6 +193,9 @@ const InquiryModal: React.FC<{ teacher: TeacherDetails; onClose: () => void }> =
     
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    // Track event
+    trackTeacherContacted(teacher.id, formData.preferredSubject || 'general');
     
     setSubmitted(true);
     setSubmitting(false);

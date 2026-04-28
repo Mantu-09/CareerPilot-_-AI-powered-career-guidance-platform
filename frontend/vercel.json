@@ -4,7 +4,25 @@
   "buildCommand": "CI=false npm run build",
   "outputDirectory": "build",
   "installCommand": "npm install",
+  "redirects": [
+    { "source": "/universities/:path*", "destination": "/colleges/:path*", "statusCode": 301 },
+    { "source": "/pg/:path*", "destination": "/accommodation/:path*", "statusCode": 301 },
+    { "source": "/hostels", "destination": "/accommodation", "statusCode": 301 },
+    { "source": "/internships", "destination": "/jobs", "statusCode": 301 },
+    { "source": "/careers", "destination": "/jobs", "statusCode": 301 },
+    { "source": "/coaching-institutes", "destination": "/coaching", "statusCode": 301 },
+    { "source": "/home-tuition", "destination": "/home-tutors", "statusCode": 301 },
+    { "source": "/chatbot", "destination": "/ai-chat", "statusCode": 301 }
+  ],
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+    { "source": "/sitemap-colleges.xml", "destination": "/sitemap-colleges.xml" },
+    { "source": "/sitemap-teachers.xml", "destination": "/sitemap-teachers.xml" },
+    { "source": "/sitemap-accommodation.xml", "destination": "/sitemap-accommodation.xml" },
+    { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/opensearch.xml", "destination": "/opensearch.xml" },
+    { "source": "/manifest.json", "destination": "/manifest.json" },
+    { "source": "/favicon.ico", "destination": "/favicon.ico" },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
@@ -12,6 +30,20 @@
       "source": "/static/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*).xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" }
       ]
     },
     {

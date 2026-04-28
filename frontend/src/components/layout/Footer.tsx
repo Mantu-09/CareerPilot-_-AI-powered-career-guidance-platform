@@ -19,22 +19,30 @@ const Footer: React.FC = () => {
   };
 
   const footerLinks = {
-    services: [
-      { name: 'Find Teachers', path: '/teachers' },
-      { name: 'Find Counselors', path: '/counselors' },
-      { name: 'Career Assessment', path: '/assessment' },
-      { name: 'AI Career Guide', path: '/chatbot' },
-      { name: 'Find PG & Rooms', path: '/accommodation' },
+    careerTools: [
+      { name: 'Home', path: '/' },
+      { name: 'AI Career Guide', path: '/ai-chat' },
+      { name: 'Psychometric Assessment', path: '/assessment' },
+      { name: 'Study Planner', path: '/study-planner' },
+      { name: 'Counselor Connect', path: '/counselors' },
     ],
-    company: [
-      { name: 'About Us', path: '/about' },
-      { name: 'Our Team', path: '/team' },
-      { name: 'Careers', path: '/careers' },
-      { name: 'Blog', path: '/blog' },
+    discover: [
+      { name: 'College Finder', path: '/colleges' },
+      { name: 'Teacher Directory', path: '/teachers' },
+      { name: 'Home Tuition Finder', path: '/home-tutors' },
+      { name: 'Previous Year Papers', path: '/papers' },
+      { name: 'Jobs & Internships', path: '/jobs' },
     ],
-    support: [
-      { name: 'Help Center', path: '/help' },
-      { name: 'Contact Us', path: '/contact' },
+    studentLiving: [
+      { name: 'FindPG', path: '/accommodation' },
+      { name: 'RentMate', path: '/roommates' },
+      { name: 'PG in Delhi for Students', path: '/accommodation' },
+      { name: 'PG in Bangalore for Students', path: '/accommodation' },
+      { name: 'Hostels Near Colleges', path: '/hostels' },
+    ],
+    companySupport: [
+      { name: 'About CareerPilot', path: '/about' },
+      { name: 'Contact Support', path: '/contact' },
       { name: 'Privacy Policy', path: '/privacy' },
       { name: 'Terms of Service', path: '/terms' },
     ],
@@ -58,7 +66,7 @@ const Footer: React.FC = () => {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
-        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center space-x-3 mb-6">
@@ -93,9 +101,9 @@ const Footer: React.FC = () => {
 
           {/* Services Links */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Services</h3>
+            <h3 className="text-white font-semibold text-lg mb-6">Career Tools</h3>
             <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
+              {footerLinks.careerTools.map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -110,9 +118,9 @@ const Footer: React.FC = () => {
 
           {/* Company Links */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Company</h3>
+            <h3 className="text-white font-semibold text-lg mb-6">Discover</h3>
             <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
+              {footerLinks.discover.map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -127,9 +135,9 @@ const Footer: React.FC = () => {
 
           {/* Support Links */}
           <div>
-            <h3 className="text-white font-semibold text-lg mb-6">Support</h3>
+            <h3 className="text-white font-semibold text-lg mb-6">Student Living</h3>
             <ul className="space-y-3">
-              {footerLinks.support.map((link) => (
+              {footerLinks.studentLiving.map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -139,6 +147,30 @@ const Footer: React.FC = () => {
                   </Link>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-white font-semibold text-lg mb-6">Company & Support</h3>
+            <ul className="space-y-3">
+              {footerLinks.companySupport.map((link) => (
+                <li key={link.name}>
+                  <Link 
+                    to={link.path}
+                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="/sitemap.xml"
+                  className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                >
+                  XML Sitemap
+                </a>
+              </li>
             </ul>
           </div>
         </div>

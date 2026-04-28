@@ -17,6 +17,7 @@ import {
   Compass
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { trackEvent } from '../utils/analytics';
 
 const AssessmentPage: React.FC = () => {
   const [selectedAssessment, setSelectedAssessment] = useState<number | null>(null);
@@ -239,6 +240,7 @@ const AssessmentPage: React.FC = () => {
 
                   <Link
                     to={`/assessment/start/${assessment.id}`}
+                    onClick={() => trackEvent('assessment_started', { assessment_id: assessment.id, assessment_title: assessment.title })}
                     className={`w-full btn-primary bg-gradient-to-r ${assessment.color} border-none flex items-center justify-center gap-2`}
                   >
                     Start Assessment
