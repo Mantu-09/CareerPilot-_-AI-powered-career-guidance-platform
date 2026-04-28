@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 import {
   Search,
   Filter,
@@ -94,12 +95,11 @@ interface FilterOptions {
 const CollegesPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   useSEO(getSEOMetadata('/colleges'));
+  const navigate = useNavigate();
   const [colleges, setColleges] = useState<College[]>([]);
   const [featuredColleges, setFeaturedColleges] = useState<College[]>([]);
   const [savedColleges, setSavedColleges] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedCollege, setSelectedCollege] = useState<College | null>(null);
-  const [showModal, setShowModal] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [filterOptions, setFilterOptions] = useState<FilterOptions>({ types: [], categories: [], states: [] });
 
@@ -203,17 +203,10 @@ const CollegesPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated]);
 
-  const handleViewCollege = async (collegeId: string) => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/public/${collegeId}`);
-      const data = await response.json();
-      if (data.success) {
-        setSelectedCollege(data.data.college);
-        setShowModal(true);
-      }
-    } catch (error) {
-      console.error('Error fetching college details:', error);
-    }
+  const handleViewCollege = (college: College) => {
+    const stateStr = college.state ? college.state.toLowerCase().replace(/\s+/g, '-') : 'unknown';
+    const cityStr = college.city ? college.city.toLowerCase().replace(/\s+/g, '-') : 'unknown';
+    navigate(`/colleges/${stateStr}/${cityStr}/${college.slug}`);
   };
 
   const handleSaveCollege = async (collegeId: string) => {
@@ -391,7 +384,7 @@ const CollegesPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 overflow-hidden border-2 border-yellow-200 dark:border-yellow-700 hover:shadow-xl transition-shadow cursor-pointer"
-                  onClick={() => handleViewCollege(college.id)}
+                  onClick={() => handleViewCollege(college)}
                 >
                   <div className="h-32 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
                     {college.coverImage && (
@@ -492,7 +485,7 @@ const CollegesPage: React.FC = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05 }}
                     className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 hover:shadow-lg dark:shadow-gray-900/30 transition-shadow cursor-pointer overflow-hidden"
-                    onClick={() => handleViewCollege(college.id)}
+                    onClick={() => handleViewCollege(college)}
                   >
                     <div className="p-5">
                       <div className="flex items-start gap-4">
@@ -610,302 +603,9 @@ const CollegesPage: React.FC = () => {
           )}
         </section>
       </div>
-
-      {/* College Detail Modal */}
-      <AnimatePresence>
-        {showModal && selectedCollege && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
-            onClick={() => setShowModal(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Header */}
-              <div className="relative h-48 bg-gradient-to-r from-blue-600 to-indigo-700">
-                {selectedCollege.coverImage && (
-                  <img
-                    src={selectedCollege.coverImage}
-                    alt=""
-                    className="w-full h-full object-cover"
-                  />
-                )}
-                <button
-                  onClick={() => setShowModal(false)}
-                  className="absolute top-4 right-4 p-2 bg-black/30 hover:bg-black/50 text-white rounded-full transition-colors"
-                >
-                  <X size={20} />
-                </button>
-                <div className="absolute -bottom-10 left-6">
-                  <div className="w-20 h-20 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 flex items-center justify-center p-2">
-                    {selectedCollege.logo ? (
-                      <img src={selectedCollege.logo} alt="" className="w-full h-full object-contain" />
-                    ) : (
-                      <GraduationCap className="h-10 w-10 text-gray-400 dark:text-gray-500" />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Content */}
-              <div className="pt-14 p-6 overflow-y-auto max-h-[calc(90vh-192px)]">
-                <div className="flex items-start justify-between mb-4">
-                  <div>
-                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                      {selectedCollege.name}
-                      {selectedCollege.isVerified && <CheckCircle className="h-6 w-6 text-blue-500" />}
-                    </h2>
-                    <p className="text-gray-500 dark:text-gray-400 flex items-center gap-2 mt-1">
-                      <MapPin size={16} />
-                      {selectedCollege.address}, {selectedCollege.city}, {selectedCollege.state}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => handleSaveCollege(selectedCollege.id)}
-                      className={`p-3 rounded-full transition-colors ${
-                        savedColleges.includes(selectedCollege.id)
-                          ? 'text-red-500 bg-red-50'
-                          : 'text-gray-400 dark:text-gray-500 hover:text-red-500 hover:bg-red-50'
-                      }`}
-                    >
-                      <Heart size={24} className={savedColleges.includes(selectedCollege.id) ? 'fill-current' : ''} />
-                    </button>
-                  </div>
-                </div>
-
-                {/* Badges */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  <span className={`px-3 py-1 rounded-full text-sm font-medium ${getTypeBadge(selectedCollege.type)}`}>
-                    {selectedCollege.type.toUpperCase()}
-                  </span>
-                  <span className="px-3 py-1 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                    {selectedCollege.category.charAt(0).toUpperCase() + selectedCollege.category.slice(1)}
-                  </span>
-                  {selectedCollege.establishedYear && (
-                    <span className="px-3 py-1 rounded-full text-sm font-medium bg-blue-100 text-blue-700 flex items-center gap-1">
-                      <Calendar size={14} /> Est. {selectedCollege.establishedYear}
-                    </span>
-                  )}
-                </div>
-
-                {/* Quick Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                  {selectedCollege.nirfRanking && (
-                    <div className="bg-amber-50 rounded-xl p-4 text-center">
-                      <Award className="h-6 w-6 text-amber-500 mx-auto mb-2" />
-                      <p className="text-2xl font-bold text-amber-700">#{selectedCollege.nirfRanking}</p>
-                      <p className="text-xs text-amber-600">NIRF Ranking</p>
-                    </div>
-                  )}
-                  {selectedCollege.overallRating > 0 && (
-                    <div className="bg-yellow-50 rounded-xl p-4 text-center">
-                      <Star className="h-6 w-6 text-yellow-500 mx-auto mb-2 fill-current" />
-                      <p className="text-2xl font-bold text-yellow-700">{Number(selectedCollege.overallRating || 0).toFixed(1)}</p>
-                      <p className="text-xs text-yellow-600">{selectedCollege.totalReviews} Reviews</p>
-                    </div>
-                  )}
-                  {selectedCollege.placementPercentage && (
-                    <div className="bg-green-50 rounded-xl p-4 text-center">
-                      <Briefcase className="h-6 w-6 text-green-500 mx-auto mb-2" />
-                      <p className="text-2xl font-bold text-green-700">{selectedCollege.placementPercentage}%</p>
-                      <p className="text-xs text-green-600">Placements</p>
-                    </div>
-                  )}
-                  {selectedCollege.averagePackage && (
-                    <div className="bg-blue-50 rounded-xl p-4 text-center">
-                      <DollarSign className="h-6 w-6 text-blue-500 mx-auto mb-2" />
-                      <p className="text-2xl font-bold text-blue-700">{formatCurrency(selectedCollege.averagePackage)}</p>
-                      <p className="text-xs text-blue-600">Avg Package</p>
-                    </div>
-                  )}
-                </div>
-
-                {/* Description */}
-                <div className="mb-6">
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About</h3>
-                  <p className="text-gray-600 dark:text-gray-300">{selectedCollege.description}</p>
-                </div>
-
-                {/* Key Stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                  {selectedCollege.totalStudents && (
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <Users className="h-5 w-5 text-gray-400" />
-                      <div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Students</p>
-                        <p className="font-semibold dark:text-white">{selectedCollege.totalStudents.toLocaleString()}</p>
-                      </div>
-                    </div>
-                  )}
-                  {selectedCollege.totalFaculty && (
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <Users className="h-5 w-5 text-gray-400" />
-                      <div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Faculty</p>
-                        <p className="font-semibold dark:text-white">{selectedCollege.totalFaculty.toLocaleString()}</p>
-                      </div>
-                    </div>
-                  )}
-                  {selectedCollege.campusSizeAcres && (
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <Building2 className="h-5 w-5 text-gray-400" />
-                      <div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Campus</p>
-                        <p className="font-semibold dark:text-white">{selectedCollege.campusSizeAcres} Acres</p>
-                      </div>
-                    </div>
-                  )}
-                  {selectedCollege.numberOfCourses && (
-                    <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                      <BookOpen className="h-5 w-5 text-gray-400" />
-                      <div>
-                        <p className="text-sm text-gray-500 dark:text-gray-400">Courses</p>
-                        <p className="font-semibold dark:text-white">{selectedCollege.numberOfCourses}</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Fees & Packages */}
-                <div className="grid md:grid-cols-2 gap-6 mb-6">
-                  <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Fees</h4>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-500 dark:text-gray-400">Average Fees</span>
-                        <span className="font-medium">{formatCurrency(selectedCollege.averageFees)}</span>
-                      </div>
-                      {selectedCollege.feesRange && (
-                        <div className="flex justify-between">
-                          <span className="text-gray-500 dark:text-gray-400">Fee Range</span>
-                          <span className="font-medium">{selectedCollege.feesRange}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="bg-gray-50 dark:bg-gray-700 rounded-xl p-4">
-                    <h4 className="font-semibold text-gray-900 dark:text-white mb-3">Packages</h4>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-500 dark:text-gray-400">Average Package</span>
-                        <span className="font-medium">{formatCurrency(selectedCollege.averagePackage)}</span>
-                      </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-500 dark:text-gray-400">Highest Package</span>
-                        <span className="font-medium">{formatCurrency(selectedCollege.highestPackage)}</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Facilities */}
-                <div className="mb-6">
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Facilities</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {selectedCollege.hostelAvailable && (
-                      <span className="px-3 py-2 bg-green-100 text-green-700 rounded-lg text-sm flex items-center gap-2">
-                        <Home size={16} /> Hostel
-                      </span>
-                    )}
-                    {selectedCollege.wifiAvailable && (
-                      <span className="px-3 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm flex items-center gap-2">
-                        <Wifi size={16} /> WiFi Campus
-                      </span>
-                    )}
-                    {selectedCollege.sportsAvailable && (
-                      <span className="px-3 py-2 bg-purple-100 text-purple-700 rounded-lg text-sm">
-                        Sports Facilities
-                      </span>
-                    )}
-                    {selectedCollege.scholarshipsAvailable && (
-                      <span className="px-3 py-2 bg-amber-100 text-amber-700 rounded-lg text-sm flex items-center gap-2">
-                        <Award size={16} /> Scholarships Available
-                      </span>
-                    )}
-                    {selectedCollege.libraryBooks && (
-                      <span className="px-3 py-2 bg-indigo-100 text-indigo-700 rounded-lg text-sm flex items-center gap-2">
-                        <BookOpen size={16} /> {selectedCollege.libraryBooks.toLocaleString()}+ Library Books
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                {/* Contact */}
-                <div className="mb-6">
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Contact</h3>
-                  <div className="flex flex-wrap gap-4">
-                    {selectedCollege.email && (
-                      <a
-                        href={`mailto:${selectedCollege.email}`}
-                        className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600"
-                      >
-                        <Mail size={16} /> {selectedCollege.email}
-                      </a>
-                    )}
-                    {selectedCollege.phone && (
-                      <a
-                        href={`tel:${selectedCollege.phone}`}
-                        className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-blue-600"
-                      >
-                        <Phone size={16} /> {selectedCollege.phone}
-                      </a>
-                    )}
-                    {selectedCollege.website && (
-                      <a
-                        href={selectedCollege.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center gap-2 text-blue-600 hover:text-blue-700"
-                      >
-                        <Globe size={16} /> Visit Website <ExternalLink size={14} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-
-                {/* Courses */}
-                {selectedCollege.courses && selectedCollege.courses.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Popular Courses</h3>
-                    <div className="grid gap-3">
-                      {selectedCollege.courses.slice(0, 5).map(course => (
-                        <div key={course.id} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
-                          <div className="flex items-start justify-between">
-                            <div>
-                              <h4 className="font-medium text-gray-900 dark:text-white">{course.name}</h4>
-                              <p className="text-sm text-gray-500 dark:text-gray-400">{course.department} • {course.duration}</p>
-                            </div>
-                            <div className="text-right">
-                              <span className="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs">
-                                {course.level}
-                              </span>
-                              {course.totalFees && (
-                                <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mt-1">
-                                  {formatCurrency(course.totalFees)}
-                                </p>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };
 
 export default CollegesPage;
+

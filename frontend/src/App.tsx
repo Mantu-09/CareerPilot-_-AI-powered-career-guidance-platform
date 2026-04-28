@@ -4,13 +4,19 @@ import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
+import InternalLinksSection from './components/seo/InternalLinksSection';
+import OnPageSEOBlock from './components/seo/OnPageSEOBlock';
 import SEORouter from './seo/components/SEORouter';
+import ProtectedRoute from './components/ProtectedRoute';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
+const TeacherCategoryPage = lazy(() => import('./pages/TeacherCategoryPage'));
 const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
 const CollegesPage = lazy(() => import('./pages/CollegesPage'));
+const CollegeDetailPage = lazy(() => import('./pages/CollegeDetailPage'));
+const CollegeCategoryPage = lazy(() => import('./pages/CollegeCategoryPage'));
 const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
@@ -19,6 +25,10 @@ const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
 const ResetPasswordPage = lazy(() => import('./pages/ResetPasswordPage'));
+
+// New lazy loaded components
+const AccommodationCategoryPage = lazy(() => import('./pages/AccommodationCategoryPage'));
+
 const AIChatPage = lazy(() => import('./pages/AIChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
@@ -56,8 +66,7 @@ const CounselorLayout = lazy(() =>
   import('./pages/counselor').then((module) => ({ default: module.CounselorLayout }))
 );
 
-// Route protection
-import ProtectedRoute from './components/ProtectedRoute';
+
 
 // Layout component that conditionally shows sidebar and footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -90,8 +99,10 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
+        <OnPageSEOBlock />
         {children}
       </main>
+      <InternalLinksSection />
       {!shouldHideFooter && <Footer />}
     </div>
   );
@@ -109,9 +120,13 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
             <Route path="/teachers/:id" element={<TeacherDetailPage />} />
+            <Route path="/tutors/:subject/:city" element={<TeacherCategoryPage />} />
+            <Route path="/teachers/category/:subject/:city" element={<TeacherCategoryPage />} />
             <Route path="/counselors" element={<CounselorSearchPage />} />
             <Route path="/colleges" element={<CollegesPage />} />
-            <Route path="/universities" element={<CollegesPage />} />
+            <Route path="/colleges/:category/:state" element={<CollegeCategoryPage />} />
+            <Route path="/colleges/:state/:city/:slug" element={<CollegeDetailPage />} />
+
             <Route path="/study-planner" element={<ProtectedRoute><StudyPlannerPage /></ProtectedRoute>} />
             <Route path="/assessment" element={<ProtectedRoute><AssessmentPage /></ProtectedRoute>} />
             <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
@@ -132,9 +147,8 @@ function App() {
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />
             <Route path="/accommodation/:id" element={<PropertyDetailPage />} />
-            <Route path="/pg" element={<AccommodationSearchPage />} />
-            <Route path="/pg/:id" element={<PropertyDetailPage />} />
-            <Route path="/hostels" element={<AccommodationSearchPage />} />
+            <Route path="/accommodation/:city/:locality" element={<AccommodationCategoryPage />} />
+
             
             {/* Find Roommate - Secure Matching System */}
             <Route path="/roommates" element={<RoommatesLandingPage />} />
@@ -146,18 +160,18 @@ function App() {
             
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
-            <Route path="/internships" element={<JobsPage />} />
-            <Route path="/careers" element={<JobsPage />} />
+
+
             
             {/* Coaching Institutes */}
             <Route path="/coaching" element={<CoachingPage />} />
-            <Route path="/coaching-institutes" element={<CoachingPage />} />
+
             
             {/* Home Tutors */}
             <Route path="/home-tutors" element={<HomeTutorSearchPage />} />
             <Route path="/home-tutors/register" element={<ProtectedRoute><HomeTutorOnboarding /></ProtectedRoute>} />
             <Route path="/home-tutors/my-profile" element={<ProtectedRoute><HomeTutorProfilePage /></ProtectedRoute>} />
-            <Route path="/home-tuition" element={<HomeTutorSearchPage />} />
+
             
             {/* Admin Routes - AdminLayout handles its own internal routing */}
             <Route path="/admin/*" element={
