@@ -124,7 +124,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Hero Section */}
-      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" style={{ minHeight: '600px' }}>
         {/* Animated Background Elements */}
         <div className="absolute inset-0 overflow-hidden">
           <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
@@ -188,7 +188,7 @@ const HomePage: React.FC = () => {
                 transition={{ duration: 0.5, delay: 0.6 }}
                 className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
               >
-                <img src="/images/lpu-logo.png" alt="LPU" className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
+                <img src="/images/lpu-logo.png" alt="Lovely Professional University Logo" width={36} height={36} className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
                 <div className="flex flex-col">
                   <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
                   <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>
