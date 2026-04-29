@@ -134,12 +134,8 @@ const HomePage: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            {/* Left Content — CSS animation instead of framer-motion to prevent CLS */}
+            <div className="fade-in-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-6">
                 <Sparkles className="w-4 h-4" />
                 #1 Career Guidance Platform in India
@@ -195,15 +191,10 @@ const HomePage: React.FC = () => {
                 </div>
                 <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 opacity-70" />
               </motion.a>
-            </motion.div>
+            </div>
 
-            {/* Right Content - Hero Image/Illustration */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative z-10"
-            >
+            {/* Right Content - Hero Image/Illustration — CSS animation */}
+            <div className="relative z-10 fade-in-right">
               <div className="relative">
                 <div className="w-full h-96 lg:h-[500px] bg-gradient-to-br from-primary-500 to-accent-600 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
                   <div className="text-center text-white p-8">
@@ -248,7 +239,7 @@ const HomePage: React.FC = () => {
                   <p className="text-sm text-gray-500">Ready to help</p>
                 </div>
               </motion.div>
-            </motion.div>
+            </div>
           </div>
         </div>
 
