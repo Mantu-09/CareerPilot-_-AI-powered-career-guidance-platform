@@ -57,26 +57,57 @@
     
     <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
     
-    <!-- Preconnect to APIs for performance -->
+    <!-- DNS Prefetch + Preconnect for critical third-party domains -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://images.unsplash.com" />
+    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+    <link rel="dns-prefetch" href="https://ui-avatars.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="preconnect" href="https://res.cloudinary.com" />
-    <link rel="preconnect" href="https://www.googletagmanager.com" />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     
-    <!-- Preload critical resources -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <!-- Google Fonts with font-display: swap (prevents FOUT layout shift) -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    
+    <!-- Critical CSS inlined for above-fold rendering (prevents FOUC + reduces CLS) -->
+    <style>
+      /* Critical: prevent CLS from font swap */
+      body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; }
+      #root { min-height: 100vh; }
+      /* Critical: loading spinner for Suspense fallback */
+      .app-loader { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f9fafb; }
+      .app-loader-spinner { width: 40px; height: 40px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spin .6s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      /* Critical: reserve space for sticky ad banner to prevent CLS */
+      .ad-sticky-placeholder { min-height: 40px; }
+      /* Critical: reserve space for hero section */
+      .hero-min-h { min-height: 500px; }
+      @media (min-width: 1024px) { .hero-min-h { min-height: 600px; } }
+      /* Critical: reserve space for ad carousel */
+      .ad-carousel-placeholder { min-height: 200px; }
+      /* Critical: reserve space for ad grid */
+      .ad-grid-placeholder { min-height: 140px; }
+      /* CSS-based fade-in animation (replaces framer-motion initial opacity:0 for above-fold) */
+      .fade-in-up { animation: fadeInUp 0.6s ease-out both; }
+      .fade-in-right { animation: fadeInRight 0.7s ease-out 0.15s both; }
+      @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+      @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
     
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0"></script>
+    <!-- Google Analytics 4 — deferred to not block rendering -->
+    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-BMRTGJ05V0');
+      gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
     </script>
   </head>
   <body>

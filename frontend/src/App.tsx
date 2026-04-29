@@ -116,7 +116,7 @@ function App() {
         <Router>
           <SEORouter />
           <Layout>
-          <Suspense fallback={<div className="p-6 text-center text-gray-600 dark:text-gray-300">Loading...</div>}>
+          <Suspense fallback={<div className="app-loader"><div className="app-loader-spinner" /></div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
