@@ -300,7 +300,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
   if (variant === 'carousel') {
     return (
       <div 
-        className="relative w-full overflow-hidden" style={{ minHeight: '200px' }}
+        className="relative w-full overflow-hidden ad-carousel-placeholder"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -604,10 +604,8 @@ const AdBanner: React.FC<AdBannerProps> = ({
   // Sticky variant - Small sticky banner at top
   if (variant === 'sticky') {
     return (
-      <motion.div
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-1.5 sm:py-2 px-3 sm:px-4"
+      <div
+        className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-1.5 sm:py-2 px-3 sm:px-4 ad-sticky-placeholder"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
@@ -640,7 +638,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
