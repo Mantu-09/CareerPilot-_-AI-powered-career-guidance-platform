@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   Menu, X, ChevronDown, User, LogIn, Bot, LogOut, Settings, Shield,
@@ -7,10 +7,9 @@ import {
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
   Sun, Moon, Search
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
-import AISearchBar from '../ai/AISearchBar';
+const AISearchBar = lazy(() => import('../ai/AISearchBar'));
 
 const isAdminRole = (role: string) => {
   const adminRoles = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'];
@@ -310,9 +309,9 @@ const Navbar: React.FC = () => {
                       <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
                     </button>
                     
-                    <AnimatePresence>
+                    
                       {showUserMenu && (
-                        <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.15 }} className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-slate-100 dark:border-gray-700 overflow-hidden">
+                        <div className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-slate-100 dark:border-gray-700 overflow-hidden">
                           <div className="px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600">
                             <p className="font-semibold text-white">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
                             <p className="text-sm text-white/70 truncate">{user.email}</p>
@@ -363,9 +362,9 @@ const Navbar: React.FC = () => {
                               <span className="text-sm font-medium">Sign Out</span>
                             </button>
                           </div>
-                        </motion.div>
+                        </div>
                       )}
-                    </AnimatePresence>
+                    
                   </div>
                 )}
 
@@ -405,9 +404,9 @@ const Navbar: React.FC = () => {
             <div className="h-1 bg-gradient-to-r from-cyan-400 via-indigo-500 to-purple-600"></div>
           </div>
           {/* Mega Menu Dropdowns */}
-          <AnimatePresence>
+          
             {activeMenu && (
-              <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }} className="absolute left-0 right-0 bg-white dark:bg-gray-900 border-t border-slate-100 dark:border-gray-800 shadow-xl shadow-slate-900/10 dark:shadow-gray-900/50" onMouseEnter={() => handleMenuEnter(activeMenu)} onMouseLeave={handleMenuLeave}>
+              <div className="absolute left-0 right-0 bg-white dark:bg-gray-900 border-t border-slate-100 dark:border-gray-800 shadow-xl shadow-slate-900/10 dark:shadow-gray-900/50" onMouseEnter={() => handleMenuEnter(activeMenu)} onMouseLeave={handleMenuLeave}>
                 <div className="max-w-[1800px] mx-auto px-6 xl:px-10 py-8">
                   <div className="grid grid-cols-12 gap-8">
                     {activeMenu === 'services' && menuConfig.services.sections[0] && (
@@ -460,14 +459,14 @@ const Navbar: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
+          
 
           {/* Mobile Menu */}
-          <AnimatePresence>
+          
             {isOpen && (
-              <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }} className="lg:hidden border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
+              <div className="lg:hidden border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 overflow-hidden">
                 <div className="max-h-[80vh] overflow-y-auto">
                   <div className="p-4 space-y-2">
                     {/* Services Section */}
@@ -476,9 +475,9 @@ const Navbar: React.FC = () => {
                         <span className="font-medium text-slate-800 dark:text-slate-200">Services</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'services' ? 'rotate-180' : ''}`} />
                       </button>
-                      <AnimatePresence>
+                      
                         {mobileSubmenu === 'services' && (
-                          <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
+                          <div className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.services.sections.slice(1).flatMap(s => s.items || []).map((item, idx) => (
                                 <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
@@ -488,9 +487,9 @@ const Navbar: React.FC = () => {
                                 </Link>
                               ))}
                             </div>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
+                      
                     </div>
 
                     {/* Resources Section */}
@@ -499,9 +498,9 @@ const Navbar: React.FC = () => {
                         <span className="font-medium text-slate-800 dark:text-slate-200">Resources</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'resources' ? 'rotate-180' : ''}`} />
                       </button>
-                      <AnimatePresence>
+                      
                         {mobileSubmenu === 'resources' && (
-                          <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
+                          <div className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.resources.sections.flatMap(s => s.items).map((item, idx) => (
                                 <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
@@ -510,9 +509,9 @@ const Navbar: React.FC = () => {
                                 </Link>
                               ))}
                             </div>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
+                      
                     </div>
 
                     {/* Colleges Section */}
@@ -521,9 +520,9 @@ const Navbar: React.FC = () => {
                         <span className="font-medium text-slate-800 dark:text-slate-200">Colleges</span>
                         <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${mobileSubmenu === 'colleges' ? 'rotate-180' : ''}`} />
                       </button>
-                      <AnimatePresence>
+                      
                         {mobileSubmenu === 'colleges' && (
-                          <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }} className="overflow-hidden">
+                          <div className="overflow-hidden">
                             <div className="p-3 grid grid-cols-2 gap-2">
                               {menuConfig.colleges.sections.flatMap(s => s.items).map((item, idx) => (
                                 <Link key={idx} to={item.to} onClick={closeMobileMenu} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg transition-colors ${isActive(item.to) ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400' : 'bg-white dark:bg-gray-800 hover:bg-slate-50 dark:hover:bg-gray-700 text-slate-700 dark:text-slate-200'}`}>
@@ -532,9 +531,9 @@ const Navbar: React.FC = () => {
                                 </Link>
                               ))}
                             </div>
-                          </motion.div>
+                          </div>
                         )}
-                      </AnimatePresence>
+                      
                     </div>
 
                     {/* Quick Links */}
@@ -602,43 +601,35 @@ const Navbar: React.FC = () => {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
+          
         </nav>
       </header>
       {/* Spacer: h-[76px] (72px navbar + 4px accent) for mobile, lg: h-[76px] + h-9 announcement bar = 112px */}
       <div className="h-[76px] lg:h-[112px]" />
 
       {/* AI Search Overlay - Command Palette Style */}
-      <AnimatePresence>
+      
         {isSearchOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm"
+          <div className="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm"
             onClick={() => setIsSearchOpen(false)}
           >
-            <motion.div
-              initial={{ opacity: 0, y: -30, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.96 }}
-              transition={{ type: 'spring', damping: 28, stiffness: 350 }}
-              className="max-w-2xl mx-auto mt-[12vh] px-4"
+            <div className="max-w-2xl mx-auto mt-[12vh] px-4"
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
             >
+              <Suspense fallback={<div className="p-8 text-center text-white">Loading search...</div>}>
               <AISearchBar
                 modal
                 autoFocus
                 onClose={() => setIsSearchOpen(false)}
                 placeholder="Search careers, colleges, teachers, jobs..."
               />
-            </motion.div>
-          </motion.div>
+              </Suspense>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
+      
     </>
   );
 };

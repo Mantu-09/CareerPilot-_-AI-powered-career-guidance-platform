@@ -3,12 +3,14 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import InternalLinksSection from './components/seo/InternalLinksSection';
-import OnPageSEOBlock from './components/seo/OnPageSEOBlock';
 import SEORouter from './seo/components/SEORouter';
 import ProtectedRoute from './components/ProtectedRoute';
 import SoftProtectedRoute from './components/SoftProtectedRoute';
+
+// Below-fold / non-visual components — lazy loaded to reduce initial bundle
+const Footer = lazy(() => import('./components/layout/Footer'));
+const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
+const OnPageSEOBlock = lazy(() => import('./components/seo/OnPageSEOBlock'));
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
@@ -100,11 +102,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
-        <OnPageSEOBlock />
+        <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
         {children}
       </main>
-      <InternalLinksSection />
-      {!shouldHideFooter && <Footer />}
+      <Suspense fallback={null}><InternalLinksSection /></Suspense>
+      {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
     </div>
   );
 };
