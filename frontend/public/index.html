@@ -101,14 +101,8 @@
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
     
-    <!-- Google Analytics 4 — deferred to not block rendering -->
+    <!-- Google Analytics 4 — external script deferred -->
     <script defer src="https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
-    </script>
   </head>
   <body>
     <noscript>
@@ -160,6 +154,17 @@
         "query-input": "required name=search_term_string"
       }
     }
+    </script>
+    
+    <!-- GA4 config — deferred until after full page load to avoid blocking LCP -->
+    <script>
+      window.addEventListener('load', function() {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
+      });
     </script>
   </body>
 </html>
