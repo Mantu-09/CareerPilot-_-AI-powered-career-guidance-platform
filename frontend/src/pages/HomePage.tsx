@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { 
   GraduationCap, 
   Brain, 
@@ -175,14 +174,7 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* University Trust Badge */}
-              <motion.a
-                href="https://www.lpu.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
+              <a href="https://www.lpu.in" target="_blank" rel="noopener noreferrer" className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
               >
                 <img src="/images/lpu-logo.png" alt="Lovely Professional University Logo" width={36} height={36} className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
                 <div className="flex flex-col">
@@ -190,7 +182,7 @@ const HomePage: React.FC = () => {
                   <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>
                 </div>
                 <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 opacity-70" />
-              </motion.a>
+              </a>
             </div>
 
             {/* Right Content - Hero Image/Illustration — CSS animation */}
@@ -198,13 +190,10 @@ const HomePage: React.FC = () => {
               <div className="relative">
                 <div className="w-full h-96 lg:h-[500px] bg-gradient-to-br from-primary-500 to-accent-600 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
                   <div className="text-center text-white p-8">
-                    <motion.div 
-                      animate={{ y: [0, -15, 0] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center"
+                    <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center animate-bounce" style={{ animationDuration: '3s' }}
                     >
                       <GraduationCap className="w-16 h-16" />
-                    </motion.div>
+                    </div>
                     <h3 className="text-2xl font-bold mb-2">Your Future Starts Here</h3>
                     <p className="text-white/80">Discover • Learn • Grow</p>
                   </div>
@@ -212,10 +201,7 @@ const HomePage: React.FC = () => {
               </div>
               
               {/* Floating Cards */}
-              <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
+              <div className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce" style={{ animationDuration: '3s' }}
               >
                 <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
                   <Star className="w-6 h-6 text-green-600" />
@@ -224,12 +210,9 @@ const HomePage: React.FC = () => {
                   <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
                   <p className="text-sm text-gray-500">10k+ Reviews</p>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                animate={{ y: [0, 10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 1 }}
-                className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
+              <div className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce" style={{ animationDuration: '3s', animationDelay: '1s' }}
               >
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
                   <Users className="w-6 h-6 text-blue-600" />
@@ -238,7 +221,7 @@ const HomePage: React.FC = () => {
                   <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
                   <p className="text-sm text-gray-500">Ready to help</p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -256,20 +239,13 @@ const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
+              <div key={stat.label} className="text-center">
                 <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-2xl flex items-center justify-center">
                   <stat.icon className="w-8 h-8 text-primary-600" />
                 </div>
                 <div className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</div>
                 <div className="text-gray-500">{stat.label}</div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -279,28 +255,17 @@ const HomePage: React.FC = () => {
       <section className="py-20 bg-gray-50 dark:bg-gray-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="section-heading">Everything You Need to Succeed</h2>
               <p className="section-subheading">
                 Comprehensive tools and resources to guide your educational and career journey
               </p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
             {features.map((feature, index) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-              >
+              <div key={feature.title}>
                 <Link to={feature.link} className="card-hover group h-full block">
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                     <feature.icon className="w-7 h-7 text-white" />
@@ -315,7 +280,7 @@ const HomePage: React.FC = () => {
                     Learn More <ArrowRight className="w-4 h-4" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -332,17 +297,12 @@ const HomePage: React.FC = () => {
       <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="section-heading">How CareerPilot Works</h2>
               <p className="section-subheading">
                 Three simple steps to start your journey towards career success
               </p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 relative">
@@ -354,14 +314,7 @@ const HomePage: React.FC = () => {
               { step: 2, title: 'Get Matched', description: 'We match you with the perfect mentors and resources based on your profile', icon: HeartHandshake },
               { step: 3, title: 'Achieve Goals', description: 'Work with experts and use our tools to achieve your career aspirations', icon: Target },
             ].map((item, index) => (
-              <motion.div
-                key={item.step}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.2 }}
-                viewport={{ once: true }}
-                className="relative text-center"
-              >
+              <div key={item.step} className="relative text-center">
                 <div className="w-16 h-16 mx-auto mb-6 bg-primary-600 rounded-full flex items-center justify-center text-white text-2xl font-bold relative z-10 shadow-lg dark:shadow-gray-900/30">
                   {item.step}
                 </div>
@@ -370,7 +323,7 @@ const HomePage: React.FC = () => {
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3">{item.title}</h3>
                 <p className="text-gray-600">{item.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -382,27 +335,15 @@ const HomePage: React.FC = () => {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">What Our Users Say</h2>
               <p className="text-xl text-white/80">Real stories from students who transformed their careers</p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={testimonial.name}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl dark:shadow-gray-900/40"
-              >
+              <div key={testimonial.name} className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl dark:shadow-gray-900/40">
                 <div className="flex items-center gap-4 mb-6">
                   <img
                     src={testimonial.image}
@@ -420,7 +361,7 @@ const HomePage: React.FC = () => {
                   ))}
                 </div>
                 <p className="text-gray-600 dark:text-gray-300 italic">"{testimonial.quote}"</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -429,12 +370,7 @@ const HomePage: React.FC = () => {
       {/* CTA Section */}
       <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
+          <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
               Ready to Start Your Journey?
             </h2>
@@ -459,7 +395,7 @@ const HomePage: React.FC = () => {
                 Learn More
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -473,34 +409,21 @@ const HomePage: React.FC = () => {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Meet The Founder</h2>
               <p className="text-xl text-white/70">The vision behind CareerPilot</p>
-            </motion.div>
+            </div>
           </div>
 
           <div className="flex justify-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
-              className="group perspective-1000"
-            >
+            <div className="group perspective-1000">
               {/* Flip Card Container */}
               <div className="relative w-80 h-[420px] transition-transform duration-700 transform-style-preserve-3d group-hover:rotate-y-180">
                 {/* Front Side - Photo */}
                 <div className="absolute inset-0 backface-hidden">
                   <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
                     <img
-                      src="/images/founder.jpg"
-                      alt="Founder & CEO"
-                      className="w-full h-full object-cover"
+                      src="/images/founder.jpg" alt="Mantu Kumar - Founder and CEO of CareerPilot" className="w-full h-full object-cover" loading="lazy" width={320} height={420}
                     />
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
@@ -556,24 +479,18 @@ const HomePage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* Vision Quote */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="mt-16 text-center max-w-3xl mx-auto"
-          >
+          <div className="mt-16 text-center max-w-3xl mx-auto">
             <blockquote className="text-xl md:text-2xl text-white/80 italic leading-relaxed">
               "Every student deserves personalized guidance to unlock their true potential. 
               CareerPilot is my vision to democratize career counseling and make quality 
               education accessible to all."
             </blockquote>
             <p className="mt-4 text-purple-300 font-medium">Mantu Kumar Founder, CareerPilot</p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
