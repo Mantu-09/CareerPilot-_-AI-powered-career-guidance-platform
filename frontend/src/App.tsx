@@ -8,6 +8,7 @@ import InternalLinksSection from './components/seo/InternalLinksSection';
 import OnPageSEOBlock from './components/seo/OnPageSEOBlock';
 import SEORouter from './seo/components/SEORouter';
 import ProtectedRoute from './components/ProtectedRoute';
+import SoftProtectedRoute from './components/SoftProtectedRoute';
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
@@ -127,9 +128,9 @@ function App() {
             <Route path="/colleges/:category/:state" element={<CollegeCategoryPage />} />
             <Route path="/colleges/:state/:city/:slug" element={<CollegeDetailPage />} />
 
-            <Route path="/study-planner" element={<ProtectedRoute><StudyPlannerPage /></ProtectedRoute>} />
-            <Route path="/assessment" element={<ProtectedRoute><AssessmentPage /></ProtectedRoute>} />
-            <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
+            <Route path="/study-planner" element={<SoftProtectedRoute><StudyPlannerPage /></SoftProtectedRoute>} />
+            <Route path="/assessment" element={<SoftProtectedRoute><AssessmentPage /></SoftProtectedRoute>} />
+            <Route path="/ai-chat" element={<SoftProtectedRoute><AIChatPage /></SoftProtectedRoute>} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />
