@@ -300,7 +300,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
   if (variant === 'carousel') {
     return (
       <div 
-        className="relative w-full overflow-hidden"
+        className="relative w-full overflow-hidden" style={{ minHeight: '200px' }}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
@@ -410,6 +410,9 @@ const AdBanner: React.FC<AdBannerProps> = ({
                   src={sampleAds[currentIndex].image} 
                   alt={sampleAds[currentIndex].title}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  width={176}
+                  height={112}
                 />
               )}
             </div>
@@ -421,6 +424,9 @@ const AdBanner: React.FC<AdBannerProps> = ({
                   src={sampleAds[currentIndex].sponsorLogo} 
                   alt={sampleAds[currentIndex].sponsor}
                   className="w-5 h-5 sm:w-6 sm:h-6 rounded-full"
+                  loading="lazy"
+                  width={24}
+                  height={24}
                 />
               )}
               <span className="text-white/60 text-[10px] sm:text-xs hidden xs:inline">
