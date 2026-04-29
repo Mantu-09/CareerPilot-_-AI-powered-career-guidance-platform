@@ -19,6 +19,7 @@
     { "source": "/sitemap-colleges.xml", "destination": "/sitemap-colleges.xml" },
     { "source": "/sitemap-teachers.xml", "destination": "/sitemap-teachers.xml" },
     { "source": "/sitemap-accommodation.xml", "destination": "/sitemap-accommodation.xml" },
+    { "source": "/sitemap-blog.xml", "destination": "/sitemap-blog.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
     { "source": "/opensearch.xml", "destination": "/opensearch.xml" },
     { "source": "/manifest.json", "destination": "/manifest.json" },
