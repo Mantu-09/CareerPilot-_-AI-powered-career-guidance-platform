@@ -1,11 +1,14 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
-import SEORouter from './seo/components/SEORouter';
 import ProtectedRoute from './components/ProtectedRoute';
 import SoftProtectedRoute from './components/SoftProtectedRoute';
+
+// FIX 6: SEORouter lazy-loaded — it eagerly imports seoConfig.ts (24KB) + schemaGenerators.ts (16KB)
+// These are invisible to users (just sets <head> meta tags) so can load after first paint
+const SEORouter = lazy(() => import('./seo/components/SEORouter'));
 
 // Below-fold / non-visual components — lazy loaded to reduce initial bundle
 const Footer = lazy(() => import('./components/layout/Footer'));
@@ -86,6 +89,24 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   
   const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute;
 
+  // Preload likely next pages after 5 seconds of idle time on homepage
+  useEffect(() => {
+    if (location.pathname === '/') {
+      const timer = setTimeout(() => {
+        if ('requestIdleCallback' in window) {
+          (window as any).requestIdleCallback(() => {
+            import('./pages/CollegesPage');
+            import('./pages/AIChatPage');
+          });
+        } else {
+          import('./pages/CollegesPage');
+          import('./pages/AIChatPage');
+        }
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname]);
+
   // For portal layouts (admin, teacher, etc.), render without navbar wrapper
   if (isPortalRoute) {
     return (
@@ -116,7 +137,8 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <Router>
-          <SEORouter />
+          {/* FIX 6: SEORouter lazy-loaded with null fallback — invisible component */}
+          <Suspense fallback={null}><SEORouter /></Suspense>
           <Layout>
           <Suspense fallback={<div className="app-loader"><div className="app-loader-spinner" /></div>}>
           <Routes>
