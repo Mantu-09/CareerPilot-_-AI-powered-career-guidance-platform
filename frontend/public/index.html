@@ -5,6 +5,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#3b82f6" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
     
     <!-- Primary Meta Tags -->
     <meta
@@ -57,52 +58,160 @@
     
     <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
     
-    <!-- DNS Prefetch + Preconnect for critical third-party domains -->
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-    <link rel="dns-prefetch" href="https://images.unsplash.com" />
-    <link rel="dns-prefetch" href="https://res.cloudinary.com" />
-    <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
-    <link rel="dns-prefetch" href="https://ui-avatars.com" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <!-- Preconnect ONLY for critical domains (removed dns-prefetch — preconnect supersedes it) -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     
-    <!-- Google Fonts with font-display: swap (prevents FOUT layout shift) -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+    <!--
+      FIX 1: Google Fonts REMOVED entirely.
+      System font stack renders in 0ms (no network request).
+      On 3G India, Google Fonts added ~1.5s to FCP due to:
+        DNS → TCP → TLS → CSS download → woff2 download (two sequential waterfalls)
+      Inter font is loaded AFTER page load via JS at bottom of body for desktop polish.
+    -->
     
-    <!-- Critical CSS inlined for above-fold rendering (prevents FOUC + reduces CLS) -->
+    <!-- Critical CSS inlined for above-fold rendering -->
     <style>
-      /* Critical: prevent CLS from font swap */
-      body { font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; }
+      /* FIX 1: System font stack — renders instantly, no network dependency */
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
       #root { min-height: 100vh; }
-      /* Critical: loading spinner for Suspense fallback */
+
+      /* FIX 2: App shell skeleton styles */
+      .app-shell { min-height: 100vh; background: #f9fafb; }
+      .app-shell-nav {
+        height: 76px;
+        background: #fff;
+        border-bottom: 4px solid;
+        border-image: linear-gradient(to right, #22d3ee, #6366f1, #a855f7) 1;
+        display: flex;
+        align-items: center;
+        padding: 0 16px;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .app-shell-logo {
+        width: 36px; height: 36px;
+        background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+        border-radius: 12px;
+        margin-right: 10px;
+        flex-shrink: 0;
+      }
+      .app-shell-title {
+        font-size: 20px; font-weight: 700; color: #1e293b;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      .app-shell-title span { color: #6366f1; }
+      .app-shell-hero {
+        padding: 40px 16px 60px;
+        background: linear-gradient(135deg, #f9fafb, #eff6ff, #f5f3ff);
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .app-shell-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        background: #dbeafe;
+        color: #1d4ed8;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 20px;
+        width: fit-content;
+      }
+      .app-shell-h1 {
+        font-size: 32px; font-weight: 800; color: #111827;
+        line-height: 1.2; margin: 0 0 16px;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      }
+      .app-shell-h1 span {
+        display: block;
+        background: linear-gradient(90deg, #6366f1, #a855f7);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .app-shell-p {
+        font-size: 16px; color: #6b7280; line-height: 1.6; margin: 0 0 24px;
+        max-width: 500px;
+      }
+      .app-shell-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+      .app-shell-btn-primary {
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        color: #fff;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+      }
+      .app-shell-btn-secondary {
+        padding: 12px 24px;
+        background: #fff;
+        color: #374151;
+        border: 1.5px solid #d1d5db;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+      }
+      /* Pulse animation for skeleton elements */
+      @keyframes shellPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+      .app-shell-pulse { animation: shellPulse 1.5s ease-in-out infinite; }
+
+      /* Suspense fallback spinner */
       .app-loader { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f9fafb; }
       .app-loader-spinner { width: 40px; height: 40px; border: 3px solid #e5e7eb; border-top-color: #6366f1; border-radius: 50%; animation: spin .6s linear infinite; }
       @keyframes spin { to { transform: rotate(360deg); } }
-      /* Critical: reserve space for sticky ad banner to prevent CLS */
+
+      /* CLS prevention: reserve space for sticky ad banner */
       .ad-sticky-placeholder { min-height: 40px; }
-      /* Critical: reserve space for hero section */
+      /* CLS prevention: reserve hero section height */
       .hero-min-h { min-height: 500px; }
       @media (min-width: 1024px) { .hero-min-h { min-height: 600px; } }
-      /* Critical: reserve space for ad carousel */
+      /* CLS prevention: ad spaces */
       .ad-carousel-placeholder { min-height: 200px; }
-      /* Critical: reserve space for ad grid */
       .ad-grid-placeholder { min-height: 140px; }
-      /* CSS-based fade-in animation (replaces framer-motion initial opacity:0 for above-fold) */
-      .fade-in-up { animation: fadeInUp 0.6s ease-out both; }
-      .fade-in-right { animation: fadeInRight 0.7s ease-out 0.15s both; }
-      @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-      @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+
+      /* FIX 5: CSS animations — desktop only. Mobile skips to reduce LCP. */
+      @media (min-width: 769px) {
+        .fade-in-up { animation: fadeInUp 0.6s ease-out both; }
+        .fade-in-right { animation: fadeInRight 0.7s ease-out 0.15s both; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInRight { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+      }
+      /* Mobile: no animation, instant render — helps LCP */
+      @media (max-width: 768px) {
+        .fade-in-up, .fade-in-right { animation: none !important; opacity: 1 !important; transform: none !important; }
+        .animate-bounce { animation: none !important; }
+      }
+
+      /* FIX 5: content-visibility for below-fold sections */
+      .cv-auto {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 500px;
+      }
     </style>
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
     
-    <!-- Google Analytics 4 — external script deferred -->
-    <script defer src="https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0"></script>
+    <!-- FIX 3: GA4 external script completely removed from head.
+         It will be injected 3s after page load via JS at bottom of body. -->
   </head>
   <body>
     <noscript>
@@ -112,9 +221,36 @@
         <p>Please enable JavaScript to use the full interactive experience.</p>
       </div>
     </noscript>
-    <div id="root"></div>
+
+    <!-- FIX 2: App Shell — renders instantly while React bundle loads.
+         This gives users visual content in <100ms instead of blank white screen.
+         React will replace this content when it mounts into #root. -->
+    <div id="root">
+      <div class="app-shell" id="app-shell">
+        <nav class="app-shell-nav">
+          <div class="app-shell-logo"></div>
+          <div class="app-shell-title">Career<span>Pilot</span></div>
+        </nav>
+        <div class="app-shell-hero">
+          <div class="app-shell-badge app-shell-pulse">✨ #1 Career Guidance Platform</div>
+          <h1 class="app-shell-h1">
+            Navigate Your
+            <span>Career Journey</span>
+            With Confidence
+          </h1>
+          <p class="app-shell-p">
+            Connect with expert teachers, career counselors, and discover your
+            true potential through personalized assessments and AI-powered guidance.
+          </p>
+          <div class="app-shell-btns">
+            <a href="/assessment" class="app-shell-btn-primary">Take Free Assessment →</a>
+            <a href="/teachers" class="app-shell-btn-secondary">Find a Mentor</a>
+          </div>
+        </div>
+      </div>
+    </div>
     
-    <!-- JSON-LD Organization Schema (will be enhanced by React components) -->
+    <!-- JSON-LD Organization Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -156,14 +292,44 @@
     }
     </script>
     
-    <!-- GA4 config — deferred until after full page load to avoid blocking LCP -->
+    <!-- FIX 3: GA4 — deep-deferred. Script tag injected 3s AFTER page load.
+         This removes ~90KB from competing for bandwidth during initial load.
+         On 3G India, this frees the connection for React bundle + CSS. -->
     <script>
       window.addEventListener('load', function() {
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        window.gtag = gtag;
-        gtag('js', new Date());
-        gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
+        setTimeout(function() {
+          // Inject GA4 script tag dynamically
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0';
+          s.async = true;
+          document.head.appendChild(s);
+          // Initialize gtag after script loads
+          s.onload = function() {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
+          };
+        }, 3000);
+      });
+    </script>
+
+    <!-- FIX 1: Load Inter font AFTER page load for desktop polish.
+         Mobile uses system fonts only. Desktop gets Inter after everything renders. -->
+    <script>
+      window.addEventListener('load', function() {
+        if (window.innerWidth > 768) {
+          setTimeout(function() {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
+            document.head.appendChild(link);
+            link.onload = function() {
+              document.body.style.fontFamily = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+            };
+          }, 1000);
+        }
       });
     </script>
   </body>

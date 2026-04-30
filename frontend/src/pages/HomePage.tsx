@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   GraduationCap, 
@@ -21,10 +21,12 @@ import {
   Twitter,
   Mail
 } from 'lucide-react';
-import AdBanner from '../components/ads/AdBanner';
 import { useAuth } from '../context/AuthContext';
-import ProfileCompletionPrompt from '../components/profile/ProfileCompletionPrompt';
 import { getSEOMetadata, useSEO } from '../seo';
+
+// FIX 4: Lazy-load heavy below-fold / conditional components
+const AdBanner = lazy(() => import('../components/ads/AdBanner'));
+const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
 
 const HomePage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
@@ -102,22 +104,30 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-hidden">
-      {/* Sticky Top Ad Banner */}
-      <AdBanner variant="sticky" showClose={true} />
+      {/* Sticky Top Ad Banner — lazy loaded */}
+      <Suspense fallback={<div className="ad-sticky-placeholder" />}>
+        <AdBanner variant="sticky" showClose={true} />
+      </Suspense>
 
       {/* Profile Completion Prompt for logged-in users with incomplete profiles */}
       {isAuthenticated && user?.role === 'student' && (
-        <ProfileCompletionPrompt variant="banner" />
+        <Suspense fallback={null}>
+          <ProfileCompletionPrompt variant="banner" />
+        </Suspense>
       )}
 
       {/* Main Ad Carousel - Top of Page */}
    <section className="bg-gradient-to-b from-slate-50 to-white dark:from-gray-900 dark:to-gray-800 pt-4 pb-0 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          <AdBanner variant="carousel" autoPlay={true} interval={5000} />
+          <Suspense fallback={<div className="ad-carousel-placeholder" />}>
+            <AdBanner variant="carousel" autoPlay={true} interval={5000} />
+          </Suspense>
           
           {/* Mini Ad Grid */}
           <div className="mt-4">
-            <AdBanner variant="grid" showClose={false} />
+            <Suspense fallback={<div className="ad-grid-placeholder" />}>
+              <AdBanner variant="grid" showClose={false} />
+            </Suspense>
           </div>
         </div>
       </section>
@@ -234,8 +244,8 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-white dark:bg-gray-800">
+      {/* Stats Section — FIX 5: content-visibility for below-fold */}
+      <section className="py-16 bg-white dark:bg-gray-800 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
@@ -252,7 +262,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50 dark:bg-gray-900">
+      <section className="py-20 bg-gray-50 dark:bg-gray-900 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div>
@@ -287,14 +297,16 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Featured Ad Section */}
-      <section className="py-8 bg-white dark:bg-gray-800">
+      <section className="py-8 bg-white dark:bg-gray-800 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <AdBanner variant="featured" showClose={true} />
+          <Suspense fallback={null}>
+            <AdBanner variant="featured" showClose={true} />
+          </Suspense>
         </div>
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 bg-white dark:bg-gray-800">
+      <section className="py-20 bg-white dark:bg-gray-800 cv-auto">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <div>
@@ -330,7 +342,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 bg-gradient-to-br from-primary-600 to-accent-600 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-br from-primary-600 to-accent-600 relative overflow-hidden cv-auto">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -368,7 +380,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white dark:bg-gray-800">
+      <section className="py-20 bg-white dark:bg-gray-800 cv-auto">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div>
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
@@ -400,7 +412,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Founder Section */}
-      <section className="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden">
+      <section className="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden cv-auto">
         {/* Background Pattern */}
         <div className="absolute inset-0">
           <div className="absolute top-20 left-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl"></div>
@@ -495,7 +507,9 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Partner Ads Section - Full Width */}
-      <AdBanner variant="full" showClose={true} />
+      <Suspense fallback={null}>
+        <AdBanner variant="full" showClose={true} />
+      </Suspense>
     </div>
   );
 };
