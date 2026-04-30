@@ -1,8 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
-
-/* Mapbox GL CSS */
-@import 'mapbox-gl/dist/mapbox-gl.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -104,7 +99,7 @@
 /* Custom Utilities */
 @layer utilities {
   .text-balance {
-    text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .bg-pattern {
@@ -134,7 +129,6 @@
 
   .scrollbar-hide {
     -ms-overflow-style: none;
-    scrollbar-width: none;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
@@ -143,8 +137,7 @@
 
   /* Thin Scrollbar for Sidebar */
   .scrollbar-thin {
-    scrollbar-width: thin;
-    scrollbar-color: #475569 transparent;
+    -ms-overflow-style: auto;
   }
 
   .scrollbar-thin::-webkit-scrollbar {
@@ -170,6 +163,12 @@
 
   .scrollbar-track-transparent::-webkit-scrollbar-track {
     background: transparent;
+  }
+
+  .cv-auto {
+    content-visibility: auto;
+    contain: layout style paint;
+    contain-intrinsic-size: 1px 900px;
   }
 }
 
@@ -344,4 +343,11 @@
 /* Slow pulse animation */
 .animate-pulse-slow {
   animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (max-width: 768px) {
+  body,
+  .font-display {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
 }

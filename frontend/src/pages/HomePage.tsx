@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getSEOMetadata, useSEO } from '../seo';
+import useIsMobile from '../hooks/useIsMobile';
 
 // FIX 4: Lazy-load heavy below-fold / conditional components
 const AdBanner = lazy(() => import('../components/ads/AdBanner'));
@@ -30,7 +31,9 @@ const ProfileCompletionPrompt = lazy(() => import('../components/profile/Profile
 
 const HomePage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
+  const isMobile = useIsMobile();
   useSEO(getSEOMetadata('/'));
+  const showDesktopOnlySections = !isMobile;
   
   const features = [
     {
@@ -104,10 +107,12 @@ const HomePage: React.FC = () => {
 
   return (
     <div className="overflow-hidden">
-      {/* Sticky Top Ad Banner — lazy loaded */}
-      <Suspense fallback={<div className="ad-sticky-placeholder" />}>
-        <AdBanner variant="sticky" showClose={true} />
-      </Suspense>
+      {/* Sticky Top Ad Banner — desktop only */}
+      {showDesktopOnlySections && (
+        <Suspense fallback={<div className="ad-sticky-placeholder" />}>
+          <AdBanner variant="sticky" showClose={true} />
+        </Suspense>
+      )}
 
       {/* Profile Completion Prompt for logged-in users with incomplete profiles */}
       {isAuthenticated && user?.role === 'student' && (
@@ -116,30 +121,33 @@ const HomePage: React.FC = () => {
         </Suspense>
       )}
 
-      {/* Main Ad Carousel - Top of Page */}
-   <section className="bg-gradient-to-b from-slate-50 to-white dark:from-gray-900 dark:to-gray-800 pt-4 pb-0 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <Suspense fallback={<div className="ad-carousel-placeholder" />}>
-            <AdBanner variant="carousel" autoPlay={true} interval={5000} />
-          </Suspense>
-          
-          {/* Mini Ad Grid */}
-          <div className="mt-4">
-            <Suspense fallback={<div className="ad-grid-placeholder" />}>
-              <AdBanner variant="grid" showClose={false} />
+      {/* Main Ad Carousel - desktop only */}
+      {showDesktopOnlySections && (
+        <section className="bg-gradient-to-b from-slate-50 to-white dark:from-gray-900 dark:to-gray-800 pt-4 pb-0 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto">
+            <Suspense fallback={<div className="ad-carousel-placeholder" />}>
+              <AdBanner variant="carousel" autoPlay={true} interval={5000} />
             </Suspense>
+
+            {/* Mini Ad Grid */}
+            <div className="mt-4">
+              <Suspense fallback={<div className="ad-grid-placeholder" />}>
+                <AdBanner variant="grid" showClose={false} />
+              </Suspense>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Hero Section */}
-      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800" style={{ minHeight: '600px' }}>
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
-          <div className="absolute top-40 right-10 w-72 h-72 bg-accent-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-2000"></div>
-          <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-4000"></div>
-        </div>
+      <section className="relative flex items-center justify-center bg-gradient-to-br from-gray-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 hero-min-h">
+        {showDesktopOnlySections && (
+          <div className="absolute inset-0 overflow-hidden">
+            <div className="absolute top-20 left-10 w-72 h-72 bg-primary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow"></div>
+            <div className="absolute top-40 right-10 w-72 h-72 bg-accent-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-2000"></div>
+            <div className="absolute bottom-20 left-1/3 w-72 h-72 bg-secondary-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse-slow animation-delay-4000"></div>
+          </div>
+        )}
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16 pb-24">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -195,44 +203,42 @@ const HomePage: React.FC = () => {
               </a>
             </div>
 
-            {/* Right Content - Hero Image/Illustration — CSS animation */}
-            <div className="relative z-10 fade-in-right">
-              <div className="relative">
-                <div className="w-full h-96 lg:h-[500px] bg-gradient-to-br from-primary-500 to-accent-600 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
-                  <div className="text-center text-white p-8">
-                    <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center animate-bounce" style={{ animationDuration: '3s' }}
-                    >
-                      <GraduationCap className="w-16 h-16" />
+            {showDesktopOnlySections && (
+              <div className="relative z-10 fade-in-right">
+                <div className="relative">
+                  <div className="w-full h-96 lg:h-[500px] bg-gradient-to-br from-primary-500 to-accent-600 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
+                    <div className="text-center text-white p-8">
+                      <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center animate-bounce-slow">
+                        <GraduationCap className="w-16 h-16" />
+                      </div>
+                      <h3 className="text-2xl font-bold mb-2">Your Future Starts Here</h3>
+                      <p className="text-white/80">Discover • Learn • Grow</p>
                     </div>
-                    <h3 className="text-2xl font-bold mb-2">Your Future Starts Here</h3>
-                    <p className="text-white/80">Discover • Learn • Grow</p>
+                  </div>
+                </div>
+
+                {/* Floating Cards */}
+                <div className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce-slow animation-delay-2000">
+                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <Star className="w-6 h-6 text-green-600" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
+                    <p className="text-sm text-gray-500">10k+ Reviews</p>
+                  </div>
+                </div>
+
+                <div className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce-slow animation-delay-4000">
+                  <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                    <Users className="w-6 h-6 text-blue-600" />
+                  </div>
+                  <div>
+                    <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
+                    <p className="text-sm text-gray-500">Ready to help</p>
                   </div>
                 </div>
               </div>
-              
-              {/* Floating Cards */}
-              <div className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce" style={{ animationDuration: '3s' }}
-              >
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <Star className="w-6 h-6 text-green-600" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
-                  <p className="text-sm text-gray-500">10k+ Reviews</p>
-                </div>
-              </div>
-
-              <div className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20 animate-bounce" style={{ animationDuration: '3s', animationDelay: '1s' }}
-              >
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                  <Users className="w-6 h-6 text-blue-600" />
-                </div>
-                <div>
-                  <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
-                  <p className="text-sm text-gray-500">Ready to help</p>
-                </div>
-              </div>
-            </div>
+            )}
           </div>
         </div>
 
@@ -412,6 +418,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* Founder Section */}
+      {showDesktopOnlySections && (
       <section className="py-20 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 relative overflow-hidden cv-auto">
         {/* Background Pattern */}
         <div className="absolute inset-0">
@@ -505,11 +512,14 @@ const HomePage: React.FC = () => {
           </div>
         </div>
       </section>
+      )}
 
       {/* Partner Ads Section - Full Width */}
-      <Suspense fallback={null}>
-        <AdBanner variant="full" showClose={true} />
-      </Suspense>
+      {showDesktopOnlySections && (
+        <Suspense fallback={null}>
+          <AdBanner variant="full" showClose={true} />
+        </Suspense>
+      )}
     </div>
   );
 };
