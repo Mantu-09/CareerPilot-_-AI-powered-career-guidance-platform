@@ -1,12 +1,15 @@
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Navbar from './components/layout/Navbar';
-import Footer from './components/layout/Footer';
-import InternalLinksSection from './components/seo/InternalLinksSection';
-import OnPageSEOBlock from './components/seo/OnPageSEOBlock';
-import SEORouter from './seo/components/SEORouter';
+import ProtectedRoute from './components/ProtectedRoute';
+
+// Below-fold / non-visual components — lazy loaded to reduce initial bundle
+const SEORouter = lazy(() => import('./seo/components/SEORouter'));
+const Footer = lazy(() => import('./components/layout/Footer'));
+const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
+const OnPageSEOBlock = lazy(() => import('./components/seo/OnPageSEOBlock'));
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
@@ -58,8 +61,6 @@ const CounselorLayout = lazy(() =>
   import('./pages/counselor').then((module) => ({ default: module.CounselorLayout }))
 );
 
-// Route protection
-import ProtectedRoute from './components/ProtectedRoute';
 
 // Layout component that conditionally shows sidebar and footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -75,6 +76,24 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                         location.pathname.startsWith('/pg-owner');
   
   const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute;
+
+  // Preload likely next pages after 5 seconds of idle on homepage
+  useEffect(() => {
+    if (location.pathname === '/') {
+      const timer = setTimeout(() => {
+        if ('requestIdleCallback' in window) {
+          (window as any).requestIdleCallback(() => {
+            import('./pages/CollegesPage');
+            import('./pages/AIChatPage');
+          });
+        } else {
+          import('./pages/CollegesPage');
+          import('./pages/AIChatPage');
+        }
+      }, 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname]);
 
   // For portal layouts (admin, teacher, etc.), render without navbar wrapper
   if (isPortalRoute) {
@@ -92,11 +111,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Navbar />
       <main className="flex-1">
-        <OnPageSEOBlock />
+        <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
         {children}
       </main>
-      <InternalLinksSection />
-      {!shouldHideFooter && <Footer />}
+      <Suspense fallback={null}><InternalLinksSection /></Suspense>
+      {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
     </div>
   );
 };
@@ -106,9 +125,9 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <Router>
-          <SEORouter />
+          <Suspense fallback={null}><SEORouter /></Suspense>
           <Layout>
-          <Suspense fallback={<div className="p-6 text-center text-gray-600 dark:text-gray-300">Loading...</div>}>
+          <Suspense fallback={<div className="app-loader"><div className="app-loader-spinner" /></div>}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
