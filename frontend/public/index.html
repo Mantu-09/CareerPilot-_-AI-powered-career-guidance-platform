@@ -5,6 +5,7 @@
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#3b82f6" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
     
     <!-- Primary Meta Tags -->
     <meta
@@ -52,35 +53,96 @@
     <!-- Manifest and PWA -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     
-    <!-- OpenSearch for browser suggestion plugin -->
+    <!-- OpenSearch -->
     <link rel="search" type="application/opensearchdescription+xml" title="CareerPilot Search" href="%PUBLIC_URL%/opensearch.xml" />
     
-    <!-- Canonical URL (will be updated by React Router) -->
+    <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
     <link rel="canonical" href="https://careerpilot.software" />
     
-    <!-- Preconnect to APIs for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Preconnect to critical domains only -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     
-    <!-- Preload critical resources -->
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <!-- GOOGLE FONTS REMOVED — system font stack loads in 0ms on mobile 3G
+         Inter is loaded AFTER page load via JS for desktop polish only -->
+    
+    <!-- Critical CSS — inlined for instant FCP -->
+    <style>
+      body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh}
+      .app-shell{min-height:100vh;background:#f9fafb}
+      .app-shell-nav{height:76px;background:#fff;border-bottom:4px solid;border-image:linear-gradient(to right,#22d3ee,#6366f1,#a855f7) 1;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:50}
+      .app-shell-logo{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);border-radius:12px;margin-right:10px;flex-shrink:0}
+      .app-shell-title{font-size:20px;font-weight:700;color:#1e293b}
+      .app-shell-title span{color:#6366f1}
+      .app-shell-hero{padding:40px 16px 60px;background:linear-gradient(135deg,#f9fafb,#eff6ff,#f5f3ff);min-height:400px;display:flex;flex-direction:column;justify-content:center}
+      .app-shell-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#dbeafe;color:#1d4ed8;border-radius:9999px;font-size:13px;font-weight:500;margin-bottom:20px;width:fit-content}
+      .app-shell-h1{font-size:32px;font-weight:800;color:#111827;line-height:1.2;margin:0 0 16px}
+      .app-shell-h1 span{display:block;background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .app-shell-p{font-size:16px;color:#6b7280;line-height:1.6;margin:0 0 24px;max-width:500px}
+      .app-shell-btns{display:flex;gap:12px;flex-wrap:wrap}
+      .app-shell-btn-primary{padding:12px 24px;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-radius:12px;font-size:15px;font-weight:600;border:none;text-decoration:none;display:inline-block}
+      .app-shell-btn-secondary{padding:12px 24px;background:#fff;color:#374151;border:1.5px solid #d1d5db;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;display:inline-block}
+      @keyframes shellPulse{0%,100%{opacity:1}50%{opacity:.5}}
+      .app-shell-pulse{animation:shellPulse 1.5s ease-in-out infinite}
+      .app-loader{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f9fafb}
+      .app-loader-spinner{width:40px;height:40px;border:3px solid #e5e7eb;border-top-color:#6366f1;border-radius:50%;animation:spin .6s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .ad-sticky-placeholder{min-height:40px}
+      .hero-min-h{min-height:500px}
+      @media(min-width:1024px){.hero-min-h{min-height:600px}}
+      .ad-carousel-placeholder{min-height:200px}
+      .ad-grid-placeholder{min-height:140px}
+      @media(min-width:769px){
+        .fade-in-up{animation:fadeInUp .6s ease-out both}
+        .fade-in-right{animation:fadeInRight .7s ease-out .15s both}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+      }
+      @media(max-width:768px){
+        .fade-in-up,.fade-in-right{animation:none!important;opacity:1!important;transform:none!important}
+        .animate-bounce{animation:none!important}
+      }
+      .cv-auto{content-visibility:auto;contain-intrinsic-size:auto 500px}
+    </style>
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
-    
-    <!-- Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'GA_MEASUREMENT_ID');
-    </script>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run CareerPilot.</noscript>
-    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        <h1>CareerPilot - AI Career Guidance for Indian Students</h1>
+        <p>Please enable JavaScript to use CareerPilot.</p>
+      </div>
+    </noscript>
+
+    <!-- App Shell — renders instantly while React loads -->
+    <div id="root">
+      <div class="app-shell" id="app-shell">
+        <nav class="app-shell-nav">
+          <div class="app-shell-logo"></div>
+          <div class="app-shell-title">Career<span>Pilot</span></div>
+        </nav>
+        <div class="app-shell-hero">
+          <div class="app-shell-badge app-shell-pulse">✨ #1 Career Guidance Platform</div>
+          <h1 class="app-shell-h1">
+            Navigate Your
+            <span>Career Journey</span>
+            With Confidence
+          </h1>
+          <p class="app-shell-p">
+            Connect with expert teachers, career counselors, and discover your
+            true potential through personalized assessments and AI-powered guidance.
+          </p>
+          <div class="app-shell-btns">
+            <a href="/assessment" class="app-shell-btn-primary">Take Free Assessment →</a>
+            <a href="/teachers" class="app-shell-btn-secondary">Find a Mentor</a>
+          </div>
+        </div>
+      </div>
+    </div>
     
-    <!-- JSON-LD Organization Schema (will be enhanced by React components) -->
+    <!-- JSON-LD Organization Schema -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -120,6 +182,42 @@
         "query-input": "required name=search_term_string"
       }
     }
+    </script>
+    
+    <!-- GA4 — deep-deferred 3s after page load -->
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID';
+          s.async = true;
+          document.head.appendChild(s);
+          s.onload = function() {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'GA_MEASUREMENT_ID', { send_page_view: true });
+          };
+        }, 3000);
+      });
+    </script>
+
+    <!-- Load Inter font AFTER page load for desktop only -->
+    <script>
+      window.addEventListener('load', function() {
+        if (window.innerWidth > 768) {
+          setTimeout(function() {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap';
+            document.head.appendChild(link);
+            link.onload = function() {
+              document.body.style.fontFamily = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+            };
+          }, 1000);
+        }
+      });
     </script>
   </body>
 </html>
