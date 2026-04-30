@@ -102,7 +102,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
           import('./pages/CollegesPage');
           import('./pages/AIChatPage');
         }
-      }, 5000);
+      }, 3000);
       return () => clearTimeout(timer);
     }
   }, [location.pathname]);
@@ -133,6 +133,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 };
 
 function App() {
+  useEffect(() => {
+    const appShell = document.getElementById('app-shell');
+
+    if (appShell) {
+      appShell.style.display = 'none';
+    }
+  }, []);
+
   return (
     <ThemeProvider>
       <AuthProvider>

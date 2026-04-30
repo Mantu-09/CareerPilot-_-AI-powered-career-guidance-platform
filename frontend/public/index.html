@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#3b82f6" />
     <meta http-equiv="x-dns-prefetch-control" content="on" />
     
     <!-- Primary Meta Tags -->
@@ -58,17 +57,10 @@
     
     <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
     
-    <!-- Preconnect ONLY for critical domains (removed dns-prefetch — preconnect supersedes it) -->
+    <!-- Preconnect ONLY for critical domains -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
-    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
     
-    <!--
-      FIX 1: Google Fonts REMOVED entirely.
-      System font stack renders in 0ms (no network request).
-      On 3G India, Google Fonts added ~1.5s to FCP due to:
-        DNS → TCP → TLS → CSS download → woff2 download (two sequential waterfalls)
-      Inter font is loaded AFTER page load via JS at bottom of body for desktop polish.
-    -->
+    <!-- System font stack renders in 0ms (no network request). -->
     
     <!-- Critical CSS inlined for above-fold rendering -->
     <style>
@@ -199,6 +191,7 @@
       @media (max-width: 768px) {
         .fade-in-up, .fade-in-right { animation: none !important; opacity: 1 !important; transform: none !important; }
         .animate-bounce { animation: none !important; }
+        .font-display { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important; }
       }
 
       /* FIX 5: content-visibility for below-fold sections */
@@ -315,22 +308,5 @@
       });
     </script>
 
-    <!-- FIX 1: Load Inter font AFTER page load for desktop polish.
-         Mobile uses system fonts only. Desktop gets Inter after everything renders. -->
-    <script>
-      window.addEventListener('load', function() {
-        if (window.innerWidth > 768) {
-          setTimeout(function() {
-            var link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';
-            document.head.appendChild(link);
-            link.onload = function() {
-              document.body.style.fontFamily = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
-            };
-          }, 1000);
-        }
-      });
-    </script>
   </body>
 </html>
