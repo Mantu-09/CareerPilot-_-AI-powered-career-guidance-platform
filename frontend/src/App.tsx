@@ -78,19 +78,16 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute;
 
   // Hide the app shell overlay AFTER React has actually rendered
-  // useEffect fires after DOM commit, double rAF ensures paint is complete
+  // useEffect fires after DOM commit, rAF ensures paint is complete
   useEffect(() => {
     const shell = document.getElementById('app-shell');
     if (shell) {
-      // Double rAF: first one fires at next frame, second ensures paint is done
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          shell.classList.add('hidden');
-          setTimeout(() => shell.remove(), 400);
-        });
+        shell.classList.add('hidden');
+        shell.remove();
       });
     }
-  }, []); // Only on initial mount
+  }, []);
 
   // Preload likely next pages after 5 seconds of idle on homepage
   useEffect(() => {
