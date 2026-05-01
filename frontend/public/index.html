@@ -83,6 +83,13 @@
       .app-shell-btns{display:flex;gap:12px;flex-wrap:wrap}
       .app-shell-btn-primary{padding:12px 24px;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-radius:12px;font-size:15px;font-weight:600;border:none;text-decoration:none;display:inline-block}
       .app-shell-btn-secondary{padding:12px 24px;background:#fff;color:#374151;border:1.5px solid #d1d5db;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;display:inline-block}
+      .app-shell-illustration{width:100%;height:384px;background:linear-gradient(135deg,#6366f1,#8b5cf6);border-radius:24px;display:flex;align-items:center;justify-content:center;margin-top:32px;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+      .app-shell-illustration-inner{text-align:center;color:#fff;padding:32px}
+      .app-shell-illustration-icon{width:128px;height:128px;margin:0 auto 24px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center}
+      .app-shell-illustration-icon svg{width:64px;height:64px}
+      .app-shell-illustration h3{font-size:24px;font-weight:700;margin:0 0 8px}
+      .app-shell-illustration p{color:rgba(255,255,255,.8);margin:0;font-size:16px}
+      @media(min-width:1024px){.app-shell-hero{flex-direction:row;align-items:center;gap:48px;padding:60px 32px}.app-shell-hero>div{flex:1}.app-shell-illustration{height:500px;margin-top:0}}
       @keyframes shellPulse{0%,100%{opacity:1}50%{opacity:.5}}
       .app-shell-pulse{animation:shellPulse 1.5s ease-in-out infinite}
       .app-loader{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f9fafb}
@@ -137,6 +144,16 @@
           <div class="app-shell-btns">
             <a href="/assessment" class="app-shell-btn-primary">Take Free Assessment →</a>
             <a href="/teachers" class="app-shell-btn-secondary">Find a Mentor</a>
+          </div>
+        </div>
+        <!-- Hero Illustration — renders as LCP element instantly -->
+        <div class="app-shell-illustration">
+          <div class="app-shell-illustration-inner">
+            <div class="app-shell-illustration-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
+            </div>
+            <h3>Your Future Starts Here</h3>
+            <p>Discover • Learn • Grow</p>
           </div>
         </div>
       </div>
