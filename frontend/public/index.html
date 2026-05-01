@@ -70,7 +70,8 @@
     <style>
       body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
       #root{min-height:100vh}
-      .app-shell{min-height:100vh;background:#f9fafb}
+      .app-shell{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:#f9fafb;transition:opacity .3s ease-out;overflow:auto}
+      .app-shell.hidden{opacity:0;pointer-events:none}
       .app-shell-nav{height:76px;background:#fff;border-bottom:4px solid;border-image:linear-gradient(to right,#22d3ee,#6366f1,#a855f7) 1;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:50}
       .app-shell-logo{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);border-radius:12px;margin-right:10px;flex-shrink:0}
       .app-shell-title{font-size:20px;font-weight:700;color:#1e293b}
@@ -123,14 +124,16 @@
       </div>
     </noscript>
 
-    <!-- App Shell — renders instantly while React loads -->
-    <div id="root">
-      <div class="app-shell" id="app-shell">
-        <nav class="app-shell-nav">
-          <div class="app-shell-logo"></div>
-          <div class="app-shell-title">Career<span>Pilot</span></div>
-        </nav>
-        <div class="app-shell-hero">
+    <!-- App Shell — renders OUTSIDE #root so React can't destroy it.
+         Stays visible as an overlay until React renders, then fades out.
+         This prevents LCP from resetting when React hydrates. -->
+    <div class="app-shell" id="app-shell">
+      <nav class="app-shell-nav">
+        <div class="app-shell-logo"></div>
+        <div class="app-shell-title">Career<span>Pilot</span></div>
+      </nav>
+      <div class="app-shell-hero">
+        <div>
           <div class="app-shell-badge app-shell-pulse">✨ #1 Career Guidance Platform</div>
           <h1 class="app-shell-h1">
             Navigate Your
@@ -158,6 +161,9 @@
         </div>
       </div>
     </div>
+
+    <!-- React mounts here — app shell overlay hides once this has content -->
+    <div id="root"></div>
     
     <!-- JSON-LD Organization Schema -->
     <script type="application/ld+json">
