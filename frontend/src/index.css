@@ -1,7 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
-
-/* Mapbox GL CSS */
-@import 'mapbox-gl/dist/mapbox-gl.css';
+/* Google Fonts REMOVED — was causing 1.5-2s FCP waterfall on mobile 3G.
+   System fonts used on mobile. Inter loaded post-paint on desktop via index.html JS.
+   Mapbox CSS removed from global bundle — load it in map components only. */
 
 @tailwind base;
 @tailwind components;
