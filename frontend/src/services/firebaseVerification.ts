@@ -1,29 +1,23 @@
 /**
- * Firebase Verification Service
- * ─────────────────────────────
+ * Firebase Verification Service (Lazy-loaded)
+ * ─────────────────────────────────────────────
  * Handles email verification link + phone OTP via Firebase Auth.
  * All Firebase operations happen client-side, then we send the
  * resulting ID token to our backend for server-side verification.
+ *
+ * Firebase SDK is now dynamically imported — only loaded when
+ * verification operations are triggered by user action.
  *
  * Flow:
  *   Email:  sendEmailVerification() → user clicks link → reload → getIdToken() → POST /firebase-email
  *   Phone:  sendPhoneOtp() → user enters code → confirmOtp() → getIdToken() → POST /firebase-phone
  */
 
-import {
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
-  sendEmailVerification,
-  signInWithPhoneNumber,
-  reload,
-  ConfirmationResult,
-  UserCredential,
-} from 'firebase/auth';
-import { auth, createRecaptchaVerifier } from '../config/firebase';
+import { getFirebaseAuth, createRecaptchaVerifier } from '../config/firebase';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
 // ─── State ───────────────────────────────────────────────────────────────────
-let phoneConfirmationResult: ConfirmationResult | null = null;
+let phoneConfirmationResult: any = null;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -37,6 +31,9 @@ const getAuthToken = () => localStorage.getItem('authToken');
  */
 export const ensureFirebaseUser = async (email: string, password?: string): Promise<void> => {
   try {
+    const { auth } = await getFirebaseAuth();
+    const { signInWithEmailAndPassword, createUserWithEmailAndPassword } = await import('firebase/auth');
+
     if (auth.currentUser) return; // Already signed in
 
     // Try signing in first (user may already exist in Firebase)
@@ -84,6 +81,9 @@ function generateTempPassword(email: string): string {
 export const sendFirebaseEmailVerification = async (email: string): Promise<{ success: boolean; message: string }> => {
   try {
     await ensureFirebaseUser(email);
+    const { auth } = await getFirebaseAuth();
+    const { sendEmailVerification } = await import('firebase/auth');
+
     const fbUser = auth.currentUser;
     if (!fbUser) throw new Error('Firebase user not available');
 
@@ -117,6 +117,9 @@ export const sendFirebaseEmailVerification = async (email: string): Promise<{ su
  */
 export const checkAndSyncEmailVerification = async (): Promise<boolean> => {
   try {
+    const { auth } = await getFirebaseAuth();
+    const { reload } = await import('firebase/auth');
+
     const fbUser = auth.currentUser;
     if (!fbUser) return false;
 
@@ -160,6 +163,9 @@ export const sendFirebasePhoneOtp = async (
   recaptchaContainerId = 'recaptcha-container'
 ): Promise<{ success: boolean; message: string }> => {
   try {
+    const { auth } = await getFirebaseAuth();
+    const { signInWithPhoneNumber } = await import('firebase/auth');
+
     // Ensure phone number has country code
     let formattedPhone = phoneNumber.trim();
     if (!formattedPhone.startsWith('+')) {
@@ -167,7 +173,7 @@ export const sendFirebasePhoneOtp = async (
       formattedPhone = formattedPhone.startsWith('91') ? `+${formattedPhone}` : `+91${formattedPhone}`;
     }
 
-    const verifier = createRecaptchaVerifier(recaptchaContainerId);
+    const verifier = await createRecaptchaVerifier(recaptchaContainerId);
     phoneConfirmationResult = await signInWithPhoneNumber(auth, formattedPhone, verifier);
 
     return { success: true, message: `OTP sent to ${formattedPhone}` };
@@ -201,7 +207,7 @@ export const verifyFirebasePhoneOtp = async (
       return { success: false, message: 'No OTP was sent. Please request a new one.' };
     }
 
-    const result: UserCredential = await phoneConfirmationResult.confirm(otpCode);
+    const result = await phoneConfirmationResult.confirm(otpCode);
 
     // Get the ID token and sync to backend
     const idToken = await result.user.getIdToken(true);

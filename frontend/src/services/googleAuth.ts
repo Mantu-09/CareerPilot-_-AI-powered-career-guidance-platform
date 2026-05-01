@@ -2,6 +2,7 @@
  * Google Sign-In Service
  * ──────────────────────
  * Handles "Sign in with Google" via Firebase Auth.
+ * Firebase SDK is loaded lazily — only when user triggers sign-in.
  *
  * Flow (redirect-based — avoids popup-blocker issues):
  *   1. User clicks "Sign in with Google"
@@ -13,8 +14,7 @@
  *   7. App stores JWT like normal login
  */
 
-import { signInWithPopup, signInWithRedirect, getRedirectResult, UserCredential } from 'firebase/auth';
-import { auth, googleProvider } from '../config/firebase';
+import { getFirebaseAuth, getGoogleProvider } from '../config/firebase';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
 export interface GoogleLoginResult {
@@ -32,7 +32,7 @@ export interface GoogleLoginResult {
 /**
  * Exchange a Firebase UserCredential for our backend JWT.
  */
-async function exchangeFirebaseCredential(credential: UserCredential): Promise<GoogleLoginResult> {
+async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginResult> {
   const firebaseUser = credential.user;
   const idToken = await firebaseUser.getIdToken(true);
 
@@ -62,9 +62,15 @@ async function exchangeFirebaseCredential(credential: UserCredential): Promise<G
 /**
  * Trigger Google Sign-In.
  * Tries popup first; falls back to redirect if the popup is blocked / closed.
+ * Firebase SDK is loaded lazily on first call.
  */
 export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
   try {
+    // Dynamically load Firebase Auth modules
+    const { auth } = await getFirebaseAuth();
+    const googleProvider = await getGoogleProvider();
+    const { signInWithPopup, signInWithRedirect } = await import('firebase/auth');
+
     // Try popup first — gives instant result without page reload
     const result = await signInWithPopup(auth, googleProvider);
     return await exchangeFirebaseCredential(result);
@@ -78,6 +84,10 @@ export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
       err.code === 'auth/cancelled-popup-request'
     ) {
       try {
+        const { auth } = await getFirebaseAuth();
+        const googleProvider = await getGoogleProvider();
+        const { signInWithRedirect } = await import('firebase/auth');
+
         // Set flag so AuthContext knows a redirect is in progress
         sessionStorage.setItem('google_auth_redirect', 'true');
         await signInWithRedirect(auth, googleProvider);
@@ -100,6 +110,7 @@ export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
 /**
  * Called on app mount to check if the user is returning from a Google redirect.
  * Returns null if no redirect result is pending.
+ * Only loads Firebase if a redirect was actually in progress.
  */
 export const handleGoogleRedirectResult = async (): Promise<GoogleLoginResult | null> => {
   try {
@@ -108,6 +119,10 @@ export const handleGoogleRedirectResult = async (): Promise<GoogleLoginResult | 
     if (!pending) return null;
 
     sessionStorage.removeItem('google_auth_redirect');
+
+    // Only load Firebase if we actually have a pending redirect
+    const { auth } = await getFirebaseAuth();
+    const { getRedirectResult } = await import('firebase/auth');
 
     const result = await getRedirectResult(auth);
     if (!result) return null;
