@@ -2,8 +2,10 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import Navbar from './components/layout/Navbar';
-import ProtectedRoute from './components/ProtectedRoute';
+
+// Navbar is 44KB — lazy load it since app shell nav covers the initial view
+const Navbar = lazy(() => import('./components/layout/Navbar'));
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
 
 // Below-fold / non-visual components — lazy loaded to reduce initial bundle
 const SEORouter = lazy(() => import('./seo/components/SEORouter'));
@@ -109,7 +111,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // For main app, use the horizontal navbar layout
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <Navbar />
+      <Suspense fallback={null}><Navbar /></Suspense>
       <main className="flex-1">
         <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
         {children}
