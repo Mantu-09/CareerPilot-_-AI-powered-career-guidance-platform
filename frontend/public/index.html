@@ -164,7 +164,32 @@
 
     <!-- React mounts here — app shell overlay hides once this has content -->
     <div id="root"></div>
-    
+
+    <!-- Shell removal: waits for React to render REAL content, not just a spinner -->
+    <script>
+    (function(){
+      var shell=document.getElementById('app-shell');
+      if(!shell)return;
+      var root=document.getElementById('root');
+      var done=false;
+      function hide(){
+        if(done)return;
+        done=true;
+        shell.style.display='none';
+        try{shell.remove();}catch(e){}
+        observer.disconnect();
+      }
+      var observer=new MutationObserver(function(){
+        // Only hide when React has rendered actual page structure
+        if(root.querySelector('nav')||root.querySelector('section')||root.querySelector('h1')||root.querySelector('main')){
+          hide();
+        }
+      });
+      observer.observe(root,{childList:true,subtree:true});
+      // Fallback: hide after 12s no matter what
+      setTimeout(hide,12000);
+    })();
+    </script>
     <!-- JSON-LD Organization Schema -->
     <script type="application/ld+json">
     {
