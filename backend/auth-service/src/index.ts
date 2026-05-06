@@ -177,7 +177,7 @@ app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
 // Forward accommodation requests to the Accommodation Service
 const DEFAULT_ACCOMMODATION_SERVICE_URL =
   process.env.NODE_ENV === 'production'
-    ? 'https://careerpilot-accommodation-service.onrender.com'
+    ? 'https://careerpilot-ai-powered-career-guidance.onrender.com'
     : 'http://localhost:3009';
 const ACCOMMODATION_SERVICE_URL = process.env.ACCOMMODATION_SERVICE_URL || DEFAULT_ACCOMMODATION_SERVICE_URL;
 
