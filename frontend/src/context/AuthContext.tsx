@@ -283,6 +283,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           
           return { success: true };
         } else {
+          // If server is temporarily unavailable and we have retries left, wait and retry
+          if (response.status === 503 && attempt < retries) {
+            console.warn(`Registration got 503, retrying in 2s (attempt ${attempt + 1}/${retries})...`);
+            await new Promise(resolve => setTimeout(resolve, 2000));
+            continue;
+          }
           return { success: false, error: data.message || 'Registration failed' };
         }
       } catch (error: any) {
@@ -323,6 +329,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         scheduleTokenRefresh();
         return { success: true, isNewUser };
+      }
+
+      // Handle 503 / service unavailable from backend
+      if (result.error && result.error.includes('temporarily unavailable')) {
+        return { success: false, error: 'Server is waking up. Please wait a moment and try again.' };
       }
 
       return { success: false, error: result.error || 'Google sign-in failed' };
