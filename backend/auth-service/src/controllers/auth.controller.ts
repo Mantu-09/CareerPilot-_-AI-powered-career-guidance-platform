@@ -582,6 +582,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     }
 
     // Verify the Firebase ID token
+    logger.info('[GoogleSignIn] Verifying Firebase ID token...');
     const decoded = await verifyFirebaseToken(idToken);
     if (!decoded) {
       return res.status(401).json({ success: false, message: 'Invalid or expired Google sign-in token' });
@@ -601,11 +602,18 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     const phoneFromGoogle = decoded.phone_number || undefined;
 
     const normalizedEmail = normalizeEmail(email);
+    logger.info(`[GoogleSignIn] Firebase token verified for: ${normalizedEmail}`);
+
+    // Ensure DB connection is alive (handles Render cold-start stale pools)
+    await ensureConnection();
+    logger.info('[GoogleSignIn] DB connection confirmed');
+
     let user = await User.findOne({ where: { email: normalizedEmail } });
     let isNewUser = false;
 
     if (user) {
       // ── Existing user: check account status ──
+      logger.info(`[GoogleSignIn] Existing user found: ${user.id}`);
       if (user.status === UserStatus.SUSPENDED) {
         return res.status(403).json({
           success: false,
@@ -624,6 +632,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     } else {
       // ── New user: auto-register ──
       isNewUser = true;
+      logger.info(`[GoogleSignIn] Creating new user for: ${normalizedEmail}`);
 
       // Generate a strong random password (user won't need it — they login via Google)
       const randomPassword = crypto.randomBytes(32).toString('hex');
@@ -637,6 +646,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
         emailVerified: true, // Google already verified the email
         phoneVerified: false,
       });
+      logger.info(`[GoogleSignIn] User row created in public.users: ${user.id}`);
 
       // Create profile with Google info
       await UserProfile.create({
@@ -646,6 +656,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
         country: 'India',
         avatarUrl: firebasePicture || undefined,
       });
+      logger.info(`[GoogleSignIn] UserProfile row created for: ${user.id}`);
 
       logger.info(`New user registered via Google: ${normalizedEmail}`);
     }
@@ -679,7 +690,36 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
       },
     });
   } catch (error: any) {
-    logger.error('Google sign-in error:', error);
+    logger.error('[GoogleSignIn] Error:', error.message || error);
+    logger.error('[GoogleSignIn] Error details:', JSON.stringify(error.errors || [], null, 2));
+
+    // Handle database connection / timeout errors with a user-friendly message
+    const isConnectionError =
+      error.name === 'SequelizeConnectionError' ||
+      error.name === 'SequelizeConnectionAcquireTimeoutError' ||
+      error.name === 'SequelizeConnectionRefusedError' ||
+      error.name === 'SequelizeHostNotFoundError' ||
+      error.name === 'SequelizeConnectionTimedOutError' ||
+      (error.message && error.message.includes('timeout'));
+
+    if (isConnectionError) {
+      return res.status(503).json({
+        success: false,
+        message: 'Service is temporarily unavailable. Please try again in a moment.',
+      });
+    }
+
+    // Handle unique constraint errors (race condition: user created between check and insert)
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      const field = error.errors?.[0]?.path || 'field';
+      logger.warn(`[GoogleSignIn] Unique constraint violation on ${field} — retrying as login`);
+      // User was likely created in a concurrent request; treat as existing user
+      return res.status(409).json({
+        success: false,
+        message: 'Account already exists. Please try signing in again.',
+      });
+    }
+
     next(error);
   }
 };
