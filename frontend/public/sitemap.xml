@@ -6,7 +6,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://careerpilot.software/</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -14,31 +14,19 @@
   <!-- College Finder -->
   <url>
     <loc>https://careerpilot.software/colleges</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   
-  <!-- AI Career Guide / Chatbot -->
-  <url>
-    <loc>https://careerpilot.software/ai-chat</loc>
-    <lastmod>2026-04-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <!-- Psychometric Assessment -->
-  <url>
-    <loc>https://careerpilot.software/assessment</loc>
-    <lastmod>2026-04-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- AI Career Guide / Chatbot (behind login - indexing handled by landing page) -->
+  <!-- Removed: /ai-chat and /assessment are ProtectedRoutes that redirect to /login -->
+
   
   <!-- Teacher Directory -->
   <url>
     <loc>https://careerpilot.software/teachers</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -46,7 +34,7 @@
   <!-- Home Tuition Finder -->
   <url>
     <loc>https://careerpilot.software/home-tutors</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -54,7 +42,7 @@
   <!-- Previous Year Papers -->
   <url>
     <loc>https://careerpilot.software/papers</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -62,7 +50,7 @@
   <!-- Find PG / Accommodation -->
   <url>
     <loc>https://careerpilot.software/accommodation</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -70,23 +58,18 @@
   <!-- Roommate Matching -->
   <url>
     <loc>https://careerpilot.software/roommates</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   
-  <!-- Study Planner -->
-  <url>
-    <loc>https://careerpilot.software/study-planner</loc>
-    <lastmod>2026-04-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
+  <!-- Study Planner (behind login - removed from sitemap) -->
+
   
   <!-- Counselor Connect -->
   <url>
     <loc>https://careerpilot.software/counselors</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -94,7 +77,7 @@
   <!-- Jobs & Internships -->
   <url>
     <loc>https://careerpilot.software/jobs</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -102,7 +85,7 @@
   <!-- Coaching Institutes -->
   <url>
     <loc>https://careerpilot.software/coaching</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -110,7 +93,7 @@
   <!-- About Page -->
   <url>
     <loc>https://careerpilot.software/about</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -118,7 +101,7 @@
   <!-- Contact Page -->
   <url>
     <loc>https://careerpilot.software/contact</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -128,7 +111,7 @@
   <!-- Example blog entries would follow this pattern:
   <url>
     <loc>https://careerpilot.software/blog/career-after-12th-science</loc>
-    <lastmod>2026-04-23</lastmod>
+    <lastmod>2026-05-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

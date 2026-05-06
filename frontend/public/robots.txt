@@ -9,8 +9,8 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 Disallow: /admin
-Disallow: /teacher
-Disallow: /counselor
+Disallow: /teacher/
+Disallow: /counselor/
 Disallow: /pg-owner
 Disallow: /profile
 Disallow: /settings
@@ -29,8 +29,8 @@ Allow: /sitemap.xml
 User-agent: Googlebot
 Allow: /
 Disallow: /admin
-Disallow: /teacher
-Disallow: /counselor
+Disallow: /teacher/
+Disallow: /counselor/
 Disallow: /pg-owner
 Disallow: /login
 Disallow: /register
@@ -39,8 +39,8 @@ Disallow: /register
 User-agent: Bingbot
 Allow: /
 Disallow: /admin
-Disallow: /teacher
-Disallow: /counselor
+Disallow: /teacher/
+Disallow: /counselor/
 Disallow: /pg-owner
 Disallow: /login
 Disallow: /register
