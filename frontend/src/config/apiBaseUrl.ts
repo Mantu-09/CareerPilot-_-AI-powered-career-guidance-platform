@@ -1,5 +1,4 @@
 const LOCAL_API_BASE_URL = 'http://localhost:3001';
-// Use Render URL directly — api.careerpilot.software SSL is broken
 const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
 
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
