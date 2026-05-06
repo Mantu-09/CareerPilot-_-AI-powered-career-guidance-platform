@@ -4,7 +4,7 @@ dotenv.config();
 
 export const config = {
   // Server
-  port: Number(process.env.ACCOMMODATION_SERVICE_PORT) || 3009,
+  port: Number(process.env.PORT) || Number(process.env.ACCOMMODATION_SERVICE_PORT) || 3009,
   nodeEnv: process.env.NODE_ENV || 'development',
   
   // Database
