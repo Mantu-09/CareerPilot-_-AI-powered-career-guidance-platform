@@ -599,10 +599,75 @@ const JobsPage: React.FC = () => {
                     <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
                   </div>
                 ) : jobs.length === 0 ? (
-                  <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
-                    <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 mb-4" size={64} />
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No jobs found</h3>
-                    <p className="text-gray-600 dark:text-gray-400">Try adjusting your search or filters</p>
+                  <div className="space-y-8">
+                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
+                      <Briefcase className="mx-auto text-indigo-300 dark:text-indigo-600 mb-4" size={64} />
+                      <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                        {search || filterType || filterLocation || filterExperience
+                          ? 'No matching jobs found'
+                          : 'New opportunities coming soon'}
+                      </h3>
+                      <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md mx-auto">
+                        {search || filterType || filterLocation || filterExperience
+                          ? 'Try adjusting your search criteria or removing filters to see more opportunities.'
+                          : 'We\'re actively partnering with top companies to bring you the best career opportunities. Check back soon!'}
+                      </p>
+                      {(search || filterType || filterLocation || filterExperience) && (
+                        <button
+                          onClick={() => { setSearch(''); setFilterType(''); setFilterLocation(''); setFilterExperience(''); }}
+                          className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+                        >
+                          Clear All Filters
+                        </button>
+                      )}
+                    </div>
+
+                    {/* SEO-rich content: Job categories — prevents Google soft 404 */}
+                    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
+                      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                        Popular Job Categories on CareerPilot
+                      </h2>
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {[
+                          { icon: '💻', title: 'Software Development', desc: 'Full-stack, frontend, backend, mobile development' },
+                          { icon: '📊', title: 'Data Science & Analytics', desc: 'ML, AI, data engineering, business analytics' },
+                          { icon: '🎨', title: 'Design & Creative', desc: 'UI/UX, graphic design, product design' },
+                          { icon: '📱', title: 'Digital Marketing', desc: 'SEO, social media, content marketing, PPC' },
+                          { icon: '🏗️', title: 'Engineering', desc: 'Mechanical, civil, electrical engineering' },
+                          { icon: '📋', title: 'Management & Operations', desc: 'Project management, HR, operations' },
+                        ].map((cat, i) => (
+                          <div key={i} className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <span className="text-2xl mb-2 block">{cat.icon}</span>
+                            <h3 className="font-semibold text-gray-900 dark:text-white text-sm">{cat.title}</h3>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{cat.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-800 rounded-xl p-8">
+                      <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
+                        Career Tips for Students
+                      </h2>
+                      <ul className="space-y-3 text-gray-700 dark:text-gray-300">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
+                          <span>Build a strong portfolio showcasing your projects and skills</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
+                          <span>Network with professionals through LinkedIn and industry events</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
+                          <span>Start with internships to gain hands-on industry experience</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
+                          <span>Keep learning — certifications and online courses boost your profile</span>
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-4">

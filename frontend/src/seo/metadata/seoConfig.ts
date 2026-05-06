@@ -446,7 +446,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
   // Use the primary/canonical route for both metadata lookup AND canonical URL
   // This ensures alias routes always point canonical to the primary URL
   const pathForLookup = aliasMap[cleanPath] || cleanPath;
-  const portalPrefixes = ['/admin', '/teacher', '/counselor', '/pg-owner'];
+  const portalPrefixes = ['/admin', '/teacher/', '/counselor/', '/pg-owner'];
   const protectedPrefixes = [
     '/profile',
     '/settings',
