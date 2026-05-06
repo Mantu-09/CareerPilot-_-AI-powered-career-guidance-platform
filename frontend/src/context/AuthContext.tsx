@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
-import { signInWithGoogle, handleGoogleRedirectResult } from '../services/googleAuth';
+// googleAuth is loaded dynamically — only when user clicks 'Sign in with Google'
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface User {
@@ -132,8 +132,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   useEffect(() => {
     const initAuth = async () => {
       // 1. Check if we're returning from a Google redirect sign-in
-      try {
-        const redirectResult = await handleGoogleRedirectResult();
+      // Only load googleAuth if there's an actual pending redirect
+      if (sessionStorage.getItem('google_auth_redirect')) {
+        try {
+          const { handleGoogleRedirectResult } = await import('../services/googleAuth');
+          const redirectResult = await handleGoogleRedirectResult();
         if (redirectResult?.success && redirectResult.data) {
           const { token: authToken, user: userData, refreshToken: rToken } = redirectResult.data;
           setToken(authToken);
@@ -150,10 +153,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           setIsLoading(false);
           return;
         }
-      } catch (err) {
-        console.error('Google redirect handling failed:', err);
+        } catch (err) {
+          console.error('Google redirect handling failed:', err);
+        }
       }
-
       // 2. Fall back to checking stored auth
       const storedToken = normalizeToken(localStorage.getItem('authToken'));
       const storedUser = localStorage.getItem('authUser');
@@ -300,6 +303,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const googleLogin = async (): Promise<{ success: boolean; error?: string; isNewUser?: boolean }> => {
     try {
+      const { signInWithGoogle } = await import('../services/googleAuth');
       const result = await signInWithGoogle();
 
       // If redirecting, the page will navigate away — no result yet
