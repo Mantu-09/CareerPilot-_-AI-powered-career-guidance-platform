@@ -71,7 +71,7 @@ const Footer: React.FC = () => {
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center space-x-3 mb-6">
               <img
-                src="/logo192.png"
+                src="/cp-logo.png"
                 alt="CareerPilot"
                 className="w-12 h-12 rounded-xl"
               />

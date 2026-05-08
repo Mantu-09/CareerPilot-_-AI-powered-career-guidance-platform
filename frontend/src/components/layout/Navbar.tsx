@@ -201,7 +201,7 @@ const Navbar: React.FC = () => {
                   {/* Logo */}
                   <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0 mr-6 xl:mr-10">
                     <img
-                      src="/logo192.png"
+                      src="/cp-logo.png"
                       alt="CareerPilot"
                       className="w-9 h-9 rounded-xl shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300"
                     />
