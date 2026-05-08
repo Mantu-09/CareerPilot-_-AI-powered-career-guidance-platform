@@ -70,9 +70,11 @@ const Footer: React.FC = () => {
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center space-x-3 mb-6">
-              <div className="w-12 h-12 bg-gradient-to-br from-primary-500 to-accent-500 rounded-xl flex items-center justify-center">
-                <span className="text-white font-bold text-2xl">C</span>
-              </div>
+              <img
+                src="/logo192.png"
+                alt="CareerPilot"
+                className="w-12 h-12 rounded-xl"
+              />
               <span className="text-2xl font-display font-bold text-white">
                 CareerPilot
               </span>
