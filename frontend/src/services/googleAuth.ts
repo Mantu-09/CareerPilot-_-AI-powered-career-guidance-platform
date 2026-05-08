@@ -1,20 +1,6 @@
 /**
- * Google Sign-In Service
- * ──────────────────────
- * Uses Firebase popup flow with the default firebaseapp.com authDomain.
- *
- * The COOP "window.closed" console warnings are HARMLESS —
- * Firebase v12 uses postMessage internally to communicate the auth
- * result back from the popup, not window.closed polling.
- * The warnings appear but DO NOT prevent sign-in from completing.
- *
- * Flow:
- *   1. User clicks "Sign in with Google"
- *   2. Popup opens → user picks Google account
- *   3. Firebase returns credential via postMessage
- *   4. We force-refresh the Firebase ID token
- *   5. POST /api/v1/auth/google → backend verifies, returns JWT
- *   6. App stores JWT like normal login
+ * Google Sign-In Service — DEBUG VERSION
+ * Shows exact error details in UI to diagnose the issue.
  */
 
 import { getFirebaseAuth, getGoogleProvider } from '../config/firebase';
@@ -31,21 +17,23 @@ export interface GoogleLoginResult {
   };
 }
 
-/**
- * Exchange a Firebase UserCredential for our backend JWT.
- */
 async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginResult> {
   const firebaseUser = credential.user;
-  // Force-refresh to get a guaranteed-fresh token
+  console.log('[GoogleAuth] Step 3: Got Firebase user, getting ID token...');
   const idToken = await firebaseUser.getIdToken(true);
+  console.log('[GoogleAuth] Step 4: Got ID token, sending to backend...');
 
-  const response = await fetch(`${API_BASE_URL}/api/v1/auth/google`, {
+  const url = `${API_BASE_URL}/api/v1/auth/google`;
+  console.log('[GoogleAuth] Backend URL:', url);
+
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ idToken }),
   });
 
   const data = await response.json();
+  console.log('[GoogleAuth] Step 5: Backend response:', response.status, data.success, data.message);
 
   if (response.ok && data.success) {
     return {
@@ -59,46 +47,51 @@ async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginR
     };
   }
 
-  return { success: false, error: data.message || 'Google sign-in failed on server' };
+  return { success: false, error: `Backend error (${response.status}): ${data.message || 'Unknown'}` };
 }
 
-/**
- * Sign in with Google via popup.
- */
 export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
   try {
+    console.log('[GoogleAuth] Step 1: Loading Firebase...');
     const { auth } = await getFirebaseAuth();
     const googleProvider = await getGoogleProvider();
     const { signInWithPopup } = await import('firebase/auth');
 
+    console.log('[GoogleAuth] Step 2: Opening popup...');
+    console.log('[GoogleAuth] authDomain:', (auth as any).config?.authDomain);
+    
     const result = await signInWithPopup(auth, googleProvider);
+    console.log('[GoogleAuth] Step 2b: Popup returned, user:', result.user?.email);
+    
     return await exchangeFirebaseCredential(result);
   } catch (err: any) {
-    if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/user-cancelled' || err.code === 'auth/cancelled-popup-request') {
+    const code = err.code || 'NO_CODE';
+    const msg = err.message || 'NO_MESSAGE';
+    
+    // Log the FULL error for debugging
+    console.error('[GoogleAuth] FULL ERROR:', { code, message: msg, err });
+
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/user-cancelled' || code === 'auth/cancelled-popup-request') {
       return { success: false, error: '' };
     }
 
-    if (err.code === 'auth/popup-blocked') {
-      return { success: false, error: 'Popup blocked by browser. Please allow popups for this site and try again.' };
+    if (code === 'auth/popup-blocked') {
+      return { success: false, error: 'Popup blocked by browser. Please allow popups for this site.' };
     }
 
-    if (err.code === 'auth/unauthorized-domain') {
-      return { success: false, error: 'Google sign-in is temporarily unavailable. Please use email/password.' };
+    if (code === 'auth/unauthorized-domain') {
+      return { success: false, error: `Domain not authorized: ${window.location.hostname}. Add it in Firebase Console > Auth > Settings > Authorized domains.` };
     }
 
-    if (err.code === 'auth/network-request-failed') {
-      return { success: false, error: 'Network error. Please check your internet connection.' };
+    if (code === 'auth/network-request-failed') {
+      return { success: false, error: 'Network error. Check your internet connection.' };
     }
 
-    console.error('Google sign-in error:', err.code, err.message);
-    return { success: false, error: 'Google sign-in failed. Please try again.' };
+    // SHOW THE REAL ERROR instead of hiding it
+    return { success: false, error: `[DEBUG] Firebase error: ${code} — ${msg}` };
   }
 };
 
-/**
- * Handle redirect result — kept for backward compatibility.
- * Not used in the current popup flow.
- */
 export const handleGoogleRedirectResult = async (): Promise<GoogleLoginResult | null> => {
   return null;
 };
