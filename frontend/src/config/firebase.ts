@@ -12,7 +12,10 @@
 
 const firebaseConfig = {
   apiKey:            process.env.REACT_APP_FIREBASE_API_KEY            || '',
-  authDomain:        process.env.REACT_APP_FIREBASE_AUTH_DOMAIN        || '',
+  // MUST be the Firebase default domain — NOT the custom domain.
+  // Google OAuth only has firebaseapp.com/__/auth/handler as a registered redirect URI.
+  // Using any other domain causes "redirect_uri_mismatch" (Error 400).
+  authDomain:        'careerpilot-b61af.firebaseapp.com',
   projectId:         process.env.REACT_APP_FIREBASE_PROJECT_ID         || '',
   storageBucket:     process.env.REACT_APP_FIREBASE_STORAGE_BUCKET     || '',
   messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID || '',
