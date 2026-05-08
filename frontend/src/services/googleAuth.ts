@@ -1,20 +1,19 @@
 /**
  * Google Sign-In Service
  * ──────────────────────
- * Uses popup flow with same-origin authDomain (no COOP issues).
+ * Uses Firebase popup flow with the default firebaseapp.com authDomain.
  *
- * HOW IT WORKS:
- *   - authDomain is set to careerpilot.software (our domain)
- *   - Vercel proxies /__/auth/* to Firebase's auth handler
- *   - This makes the popup same-origin → no COOP blocking
- *   - Firebase popup works perfectly
+ * The COOP "window.closed" console warnings are HARMLESS —
+ * Firebase v12 uses postMessage internally to communicate the auth
+ * result back from the popup, not window.closed polling.
+ * The warnings appear but DO NOT prevent sign-in from completing.
  *
  * Flow:
  *   1. User clicks "Sign in with Google"
- *   2. Popup opens (same-origin, no COOP issues)
- *   3. User picks Google account → popup returns credential
+ *   2. Popup opens → user picks Google account
+ *   3. Firebase returns credential via postMessage
  *   4. We force-refresh the Firebase ID token
- *   5. POST /api/v1/auth/google → backend verifies, returns our JWT
+ *   5. POST /api/v1/auth/google → backend verifies, returns JWT
  *   6. App stores JWT like normal login
  */
 
@@ -24,7 +23,6 @@ import { API_BASE_URL } from '../config/apiBaseUrl';
 export interface GoogleLoginResult {
   success: boolean;
   error?: string;
-  redirecting?: boolean;
   data?: {
     token: string;
     refreshToken: string;
@@ -65,7 +63,7 @@ async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginR
 }
 
 /**
- * Trigger Google Sign-In via popup (same-origin, no COOP issues).
+ * Sign in with Google via popup.
  */
 export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
   try {
@@ -76,67 +74,33 @@ export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
     const result = await signInWithPopup(auth, googleProvider);
     return await exchangeFirebaseCredential(result);
   } catch (err: any) {
-    // Domain not authorized in Firebase Console
-    if (
-      err.code === 'auth/unauthorized-domain' ||
-      err.code === 'auth/operation-not-supported-in-this-environment'
-    ) {
-      console.error('Google sign-in blocked:', err.code);
-      return {
-        success: false,
-        error: 'Google sign-in is temporarily unavailable. Please use email/password.',
-      };
-    }
-
-    if (err.code === 'auth/internal-error') {
-      return { success: false, error: 'Google sign-in encountered an error. Please try again.' };
-    }
-
-    // User closed the popup — not an error, just cancelled
-    if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/user-cancelled') {
-      return { success: false, error: '' };
-    }
-
-    if (err.code === 'auth/cancelled-popup-request') {
+    if (err.code === 'auth/popup-closed-by-user' || err.code === 'auth/user-cancelled' || err.code === 'auth/cancelled-popup-request') {
       return { success: false, error: '' };
     }
 
     if (err.code === 'auth/popup-blocked') {
-      return { success: false, error: 'Popup was blocked by your browser. Please allow popups for this site.' };
+      return { success: false, error: 'Popup blocked by browser. Please allow popups for this site and try again.' };
+    }
+
+    if (err.code === 'auth/unauthorized-domain') {
+      return { success: false, error: 'Google sign-in is temporarily unavailable. Please use email/password.' };
     }
 
     if (err.code === 'auth/network-request-failed') {
       return { success: false, error: 'Network error. Please check your internet connection.' };
     }
 
-    console.error('Google sign-in error:', err);
-    return { success: false, error: err.message || 'Google sign-in failed' };
+    console.error('Google sign-in error:', err.code, err.message);
+    return { success: false, error: 'Google sign-in failed. Please try again.' };
   }
 };
 
 /**
- * Handle redirect result (kept for backward compatibility).
- * With the same-origin popup approach, this is rarely needed.
+ * Handle redirect result — kept for backward compatibility.
+ * Not used in the current popup flow.
  */
 export const handleGoogleRedirectResult = async (): Promise<GoogleLoginResult | null> => {
-  try {
-    const pending = sessionStorage.getItem('google_auth_redirect');
-    if (!pending) return null;
-
-    sessionStorage.removeItem('google_auth_redirect');
-
-    const { auth } = await getFirebaseAuth();
-    const { getRedirectResult } = await import('firebase/auth');
-
-    const result = await getRedirectResult(auth);
-    if (!result) return null;
-
-    return await exchangeFirebaseCredential(result);
-  } catch (err: any) {
-    console.error('Google redirect result error:', err);
-    sessionStorage.removeItem('google_auth_redirect');
-    return { success: false, error: err.message || 'Google sign-in failed after redirect' };
-  }
+  return null;
 };
 
 const googleAuthService = { signInWithGoogle, handleGoogleRedirectResult };

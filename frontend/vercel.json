@@ -15,8 +15,6 @@
     { "source": "/chatbot", "destination": "/ai-chat", "statusCode": 301 }
   ],
   "rewrites": [
-    { "source": "/__/auth/:path*", "destination": "https://careerpilot-b61af.firebaseapp.com/__/auth/:path*" },
-    { "source": "/__/firebase/:path*", "destination": "https://careerpilot-b61af.firebaseapp.com/__/firebase/:path*" },
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
     { "source": "/sitemap-colleges.xml", "destination": "/sitemap-colleges.xml" },
     { "source": "/sitemap-teachers.xml", "destination": "/sitemap-teachers.xml" },
@@ -65,17 +63,10 @@
       ]
     },
     {
-      "source": "/__/:path*",
-      "headers": [
-        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
-      ]
-    },
-    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "X-XSS-Protection", "value": "1; mode=block" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
