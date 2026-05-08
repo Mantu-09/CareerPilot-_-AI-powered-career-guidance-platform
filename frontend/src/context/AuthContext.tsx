@@ -312,11 +312,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const { signInWithGoogle } = await import('../services/googleAuth');
       const result = await signInWithGoogle();
 
-      // If redirecting, the page will navigate away — no result yet
-      if (result.redirecting) {
-        return { success: false, error: 'Redirecting to Google...' };
-      }
-
       if (result.success && result.data) {
         const { token: authToken, user: userData, isNewUser, refreshToken: rToken } = result.data;
 
