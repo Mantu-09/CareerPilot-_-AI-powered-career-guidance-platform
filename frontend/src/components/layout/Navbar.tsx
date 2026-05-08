@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   Menu, X, ChevronDown, User, LogIn, Bot, LogOut, Settings, Shield,
-  GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare, ArrowRight, Rocket, Star, FileText, Briefcase,
+  GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare, ArrowRight, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
   Sun, Moon, Search
@@ -200,9 +200,11 @@ const Navbar: React.FC = () => {
                 <div className="flex items-center min-w-0 flex-1">
                   {/* Logo */}
                   <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0 mr-6 xl:mr-10">
-                    <div className="w-9 h-9 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300">
-                      <Rocket className="w-5 h-5 text-white" />
-                    </div>
+                    <img
+                      src="/logo192.png"
+                      alt="CareerPilot"
+                      className="w-9 h-9 rounded-xl shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300"
+                    />
                     <span className="text-xl font-bold tracking-tight">
                       <span className="text-slate-900 dark:text-white">Career</span>
                       <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Pilot</span>
