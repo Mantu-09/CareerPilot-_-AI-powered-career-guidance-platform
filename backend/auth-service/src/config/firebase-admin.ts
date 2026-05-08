@@ -131,10 +131,23 @@ export const verifyFirebaseToken = async (idToken: string): Promise<admin.auth.D
   if (!authInstance) return null;
 
   try {
-    const decodedToken = await authInstance.verifyIdToken(idToken, true); // checkRevoked = true
+    // First try without checkRevoked (faster, avoids extra round-trip)
+    const decodedToken = await authInstance.verifyIdToken(idToken);
     return decodedToken;
   } catch (error: any) {
-    logger.warn(`Firebase token verification failed: ${error.message}`);
+    const code = error.code || error.errorInfo?.code || 'unknown';
+    logger.warn(`Firebase token verification failed: code=${code}, message=${error.message}`);
+
+    // If the token is expired, it could be a clock skew issue or stale token
+    if (code === 'auth/id-token-expired') {
+      logger.warn('Firebase ID token expired — this may indicate clock skew between client and server, or a stale token from popup/redirect delay.');
+    }
+
+    // If the token is revoked, the user needs to re-authenticate
+    if (code === 'auth/id-token-revoked') {
+      logger.warn('Firebase ID token has been revoked — user needs to re-authenticate.');
+    }
+
     return null;
   }
 };

@@ -575,17 +575,23 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     }
 
     if (!isFirebaseConfigured()) {
+      logger.error('[GoogleSignIn] FIREBASE ADMIN NOT CONFIGURED — FIREBASE_SERVICE_ACCOUNT_BASE64 or FIREBASE_SERVICE_ACCOUNT_PATH is missing or invalid.');
       return res.status(503).json({
         success: false,
-        message: 'Google Sign-In is not available. Firebase is not configured on the server.',
+        message: 'Google Sign-In is temporarily unavailable. Please try again later or use email/password.',
       });
     }
 
     // Verify the Firebase ID token
-    logger.info('[GoogleSignIn] Verifying Firebase ID token...');
+    const tokenPreview = idToken.substring(0, 20) + '...';
+    logger.info(`[GoogleSignIn] Verifying Firebase ID token (starts with: ${tokenPreview})`);
     const decoded = await verifyFirebaseToken(idToken);
     if (!decoded) {
-      return res.status(401).json({ success: false, message: 'Invalid or expired Google sign-in token' });
+      logger.error(`[GoogleSignIn] Token verification returned null for token starting with: ${tokenPreview}`);
+      return res.status(401).json({
+        success: false,
+        message: 'Google sign-in verification failed. Please try signing in again.',
+      });
     }
 
     const email = decoded.email;

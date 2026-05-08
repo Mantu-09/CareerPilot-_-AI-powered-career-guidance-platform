@@ -1,10 +1,15 @@
 /**
  * Google Sign-In Service
  * ──────────────────────
- * Handles "Sign in with Google" via Firebase Auth.
+ * Handles "Sign in with Google" via Firebase Auth using redirect flow.
  * Firebase SDK is loaded lazily — only when user triggers sign-in.
  *
- * Flow (redirect-based — avoids popup-blocker issues):
+ * WHY REDIRECT-ONLY (no popup):
+ *   - Popup is blocked by Cross-Origin-Opener-Policy (COOP) headers
+ *   - Popup is blocked by mobile browsers and popup blockers
+ *   - Redirect is universally reliable across all browsers/devices
+ *
+ * Flow:
  *   1. User clicks "Sign in with Google"
  *   2. Page redirects to Google → user picks account
  *   3. Google redirects back to the app
@@ -34,6 +39,7 @@ export interface GoogleLoginResult {
  */
 async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginResult> {
   const firebaseUser = credential.user;
+  // Force-refresh the ID token to get a fresh one (avoids "expired token" errors)
   const idToken = await firebaseUser.getIdToken(true);
 
   const response = await fetch(`${API_BASE_URL}/api/v1/auth/google`, {
@@ -60,49 +66,52 @@ async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginR
 }
 
 /**
- * Trigger Google Sign-In.
- * Tries popup first; falls back to redirect if the popup is blocked / closed.
+ * Trigger Google Sign-In using redirect flow.
+ * Avoids popup issues (COOP, popup blockers, mobile incompatibility).
  * Firebase SDK is loaded lazily on first call.
  */
 export const signInWithGoogle = async (): Promise<GoogleLoginResult> => {
   try {
-    // Dynamically load Firebase Auth modules
     const { auth } = await getFirebaseAuth();
     const googleProvider = await getGoogleProvider();
-    const { signInWithPopup, signInWithRedirect } = await import('firebase/auth');
+    const { signInWithRedirect } = await import('firebase/auth');
 
-    // Try popup first — gives instant result without page reload
-    const result = await signInWithPopup(auth, googleProvider);
-    return await exchangeFirebaseCredential(result);
+    // Set flag so AuthContext knows a redirect is in progress
+    sessionStorage.setItem('google_auth_redirect', 'true');
+    await signInWithRedirect(auth, googleProvider);
+
+    // Page will navigate away — this return is only reached in edge cases
+    return { success: false, redirecting: true };
   } catch (err: any) {
-    console.warn('Google popup sign-in failed, falling back to redirect:', err.code);
+    // Clean up the redirect flag on error
+    sessionStorage.removeItem('google_auth_redirect');
 
-    // Popup blocked / closed / cancelled → fall back to redirect
+    // Domain not authorized in Firebase Console
     if (
-      err.code === 'auth/popup-closed-by-user' ||
-      err.code === 'auth/popup-blocked' ||
-      err.code === 'auth/cancelled-popup-request'
+      err.code === 'auth/unauthorized-domain' ||
+      err.code === 'auth/operation-not-supported-in-this-environment'
     ) {
-      try {
-        const { auth } = await getFirebaseAuth();
-        const googleProvider = await getGoogleProvider();
-        const { signInWithRedirect } = await import('firebase/auth');
+      console.error('Google sign-in blocked: domain not authorized in Firebase Console.', err.code);
+      return {
+        success: false,
+        error: 'Google sign-in is temporarily unavailable. Please try again later or use email/password to sign in.',
+      };
+    }
 
-        // Set flag so AuthContext knows a redirect is in progress
-        sessionStorage.setItem('google_auth_redirect', 'true');
-        await signInWithRedirect(auth, googleProvider);
-        // Page will navigate away — this return is only reached in edge cases
-        return { success: false, redirecting: true };
-      } catch (redirectErr: any) {
-        console.error('Google redirect sign-in also failed:', redirectErr);
-        return { success: false, error: redirectErr.message || 'Google sign-in failed' };
-      }
+    // Internal Firebase error
+    if (err.code === 'auth/internal-error') {
+      console.error('Firebase internal error during Google sign-in:', err);
+      return {
+        success: false,
+        error: 'Google sign-in encountered an error. Please try again.',
+      };
     }
 
     if (err.code === 'auth/network-request-failed') {
       return { success: false, error: 'Network error. Please check your internet connection.' };
     }
 
+    console.error('Google sign-in error:', err);
     return { success: false, error: err.message || 'Google sign-in failed' };
   }
 };

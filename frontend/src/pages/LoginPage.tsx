@@ -201,6 +201,7 @@ const LoginPage: React.FC = () => {
                       value={formData.email}
                       onChange={handleChange}
                       required
+                      autoComplete="email"
                       className="input-field pl-12"
                       placeholder="you@example.com"
                     />
@@ -220,6 +221,7 @@ const LoginPage: React.FC = () => {
                       onChange={handleChange}
                       required
                       minLength={6}
+                      autoComplete="current-password"
                       className="input-field pl-12 pr-12"
                       placeholder="••••••••"
                     />
