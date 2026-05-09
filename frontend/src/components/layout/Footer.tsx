@@ -73,7 +73,7 @@ const Footer: React.FC = () => {
               <img
                 src="/cp-brand.png"
                 alt="CareerPilot"
-                className="w-12 h-12 rounded-xl"
+                className="w-14 h-14 rounded-xl"
               />
               <span className="text-2xl font-display font-bold text-white">
                 CareerPilot
