@@ -42,6 +42,13 @@
       ]
     },
     {
+      "source": "/favicon.ico",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=3600, s-maxage=86400" },
+        { "key": "Content-Type", "value": "image/x-icon" }
+      ]
+    },
+    {
       "source": "/:path*.(png|jpg|jpeg|webp|svg|ico)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=2592000" },
