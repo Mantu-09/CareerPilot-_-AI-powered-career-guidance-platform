@@ -201,7 +201,7 @@ const Navbar: React.FC = () => {
                   {/* Logo */}
                   <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0 mr-6 xl:mr-10">
                     <img
-                      src="/cp-logo.png"
+                      src="/cp-brand.png"
                       alt="CareerPilot"
                       className="w-9 h-9 rounded-xl shadow-lg dark:shadow-gray-900/30 shadow-purple-500/25 group-hover:shadow-purple-500/40 transition-all duration-300"
                     />
@@ -258,7 +258,7 @@ const Navbar: React.FC = () => {
                 onClick={() => setIsSearchOpen(true)}
                 className="hidden lg:flex items-center gap-2.5 px-4 py-2 bg-slate-50 dark:bg-slate-800/80 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/70 rounded-xl text-slate-400 dark:text-slate-500 hover:text-indigo-500 dark:hover:text-indigo-400 transition-all duration-300 group cursor-pointer flex-shrink-0 shadow-sm hover:shadow-md hover:shadow-indigo-500/10"
               >
-                <img src="/cp-logo.png" alt="" className="w-5 h-5 rounded-md flex-shrink-0 group-hover:shadow-lg dark:shadow-gray-900/30 group-hover:shadow-indigo-500/30 transition-all duration-300" />
+                <img src="/cp-brand.png" alt="" className="w-5 h-5 rounded-md flex-shrink-0 group-hover:shadow-lg dark:shadow-gray-900/30 group-hover:shadow-indigo-500/30 transition-all duration-300" />
                 <span className="text-sm text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors">AI Search</span>
                 <kbd className="hidden xl:inline-flex px-1.5 py-0.5 text-[10px] font-medium bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-md text-slate-400 dark:text-slate-500 group-hover:border-indigo-200 dark:group-hover:border-indigo-600 transition-colors ml-1">Ctrl+K</kbd>
               </button>
