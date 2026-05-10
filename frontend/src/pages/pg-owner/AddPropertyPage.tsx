@@ -67,6 +67,16 @@ const AddPropertyPage: React.FC = () => {
     state: '',
     pincode: '',
     landmark: '',
+    // Owner details
+    owner_name: '',
+    owner_phone: '',
+    experience_years: '',
+    // Nearby places
+    nearby_colleges: '',
+    nearby_metro: '',
+    nearby_bus_stand: '',
+    nearby_railway: '',
+    google_maps_link: '',
   });
 
   // Step 2 – Rooms
@@ -231,6 +241,9 @@ const AddPropertyPage: React.FC = () => {
   const validateStep = (): string | null => {
     if (step === 0) {
       if (!basic.property_name.trim()) return 'Property name is required';
+      if (!basic.owner_name.trim()) return 'Owner name is required';
+      if (!basic.owner_phone.trim()) return 'Contact number is required';
+      if (basic.owner_phone.trim().length < 10) return 'Please enter a valid 10-digit phone number';
       if (!basic.address_line1.trim()) return 'Address is required';
       if (!basic.city.trim()) return 'City is required';
       if (!basic.state.trim()) return 'State is required';
@@ -273,6 +286,21 @@ const AddPropertyPage: React.FC = () => {
     setError('');
 
     try {
+      // 0. Update owner profile with name, phone, experience
+      if (basic.owner_name || basic.owner_phone) {
+        try {
+          await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${ownerId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              owner_name: basic.owner_name || undefined,
+              phone: basic.owner_phone || undefined,
+              bio: basic.experience_years ? `${basic.experience_years} years of experience in PG management` : undefined,
+            }),
+          });
+        } catch { /* best-effort owner update */ }
+      }
+
       // 1. Upload property images
       let uploadedPropertyImages: { url: string; type: string; caption: string }[] = [];
       if (propertyImages.length > 0) {
@@ -310,6 +338,11 @@ const AddPropertyPage: React.FC = () => {
       const totalBeds = rooms.reduce((sum, r) => sum + r.count * ROOM_TYPE_LABELS[r.room_type].beds, 0);
 
       // 3. Create property
+      // Build nearby_colleges JSON array
+      const nearbyColleges = basic.nearby_colleges.trim()
+        ? basic.nearby_colleges.split(',').map(c => c.trim()).filter(Boolean)
+        : undefined;
+
       const propertyBody = {
         owner_id: ownerId,
         property_name: basic.property_name,
@@ -322,6 +355,12 @@ const AddPropertyPage: React.FC = () => {
         state: basic.state,
         pincode: basic.pincode,
         landmark: basic.landmark,
+        // Nearby places
+        nearby_colleges: nearbyColleges,
+        nearby_metro: basic.nearby_metro || undefined,
+        nearby_bus_stand: basic.nearby_bus_stand || undefined,
+        nearby_railway: basic.nearby_railway || undefined,
+        google_maps_link: basic.google_maps_link || undefined,
         min_rent: minRent,
         max_rent: maxRent,
         total_rooms: totalRooms,
@@ -628,7 +667,25 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
       </div>
 
       <hr className="border-gray-200 dark:border-gray-700" />
-      <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Address</h2>
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">👤 Owner Details</h2>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Owner Name *</label>
+          <input type="text" value={basic.owner_name} onChange={set('owner_name')} placeholder="e.g. Raushan Kumar" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contact Number *</label>
+          <input type="tel" value={basic.owner_phone} onChange={set('owner_phone')} placeholder="e.g. 9876543210" maxLength={10} className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience (Years)</label>
+          <input type="number" min={0} max={50} value={basic.experience_years} onChange={set('experience_years')} placeholder="e.g. 5" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        </div>
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">📍 Address</h2>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address Line 1 *</label>
@@ -659,6 +716,36 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pincode *</label>
           <input type="text" value={basic.pincode} onChange={set('pincode')} placeholder="6-digit pincode" maxLength={6} className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
+      </div>
+
+      <hr className="border-gray-200 dark:border-gray-700" />
+      <h2 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">🗺️ Nearby Places & Distances</h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400">Help students know how far your PG is from important places. This builds trust and helps them decide!</p>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearby Universities / Colleges</label>
+        <input type="text" value={basic.nearby_colleges} onChange={set('nearby_colleges')} placeholder="e.g. LPU - 2km, CT University - 5km (comma separated)" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <p className="text-xs text-gray-400 mt-1">Separate multiple entries with commas</p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Metro Station</label>
+          <input type="text" value={basic.nearby_metro} onChange={set('nearby_metro')} placeholder="e.g. Phagwara Metro - 1km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Bus Stand</label>
+          <input type="text" value={basic.nearby_bus_stand} onChange={set('nearby_bus_stand')} placeholder="e.g. Phagwara Bus Stand - 3km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+        <div>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Railway Station</label>
+          <input type="text" value={basic.nearby_railway} onChange={set('nearby_railway')} placeholder="e.g. Phagwara Jn - 4km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Google Maps Link</label>
+        <input type="url" value={basic.google_maps_link} onChange={set('google_maps_link')} placeholder="Paste your Google Maps location link" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
     </div>
   );
