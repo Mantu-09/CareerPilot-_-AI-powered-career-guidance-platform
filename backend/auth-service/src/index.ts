@@ -204,6 +204,16 @@ app.use('/api/v1/accommodation', (req: Request, res: Response) => {
     Object.entries(req.headers).filter(([headerName]) => !hopByHopHeaders.has(headerName.toLowerCase()))
   );
 
+  // Re-serialize the body that express.json() already consumed from the stream.
+  // Without this, req.pipe() sends an empty body for POST/PUT/PATCH requests.
+  let bodyBuffer: Buffer | undefined;
+  if (req.body && Object.keys(req.body).length > 0 && ['POST', 'PUT', 'PATCH'].includes(req.method)) {
+    const bodyStr = JSON.stringify(req.body);
+    bodyBuffer = Buffer.from(bodyStr, 'utf-8');
+    filteredHeaders['content-type'] = 'application/json';
+    filteredHeaders['content-length'] = String(bodyBuffer.length);
+  }
+
   const options = {
     hostname: targetUrl.hostname,
     port: targetUrl.port || (targetUrl.protocol === 'https:' ? 443 : 80),
@@ -213,7 +223,8 @@ app.use('/api/v1/accommodation', (req: Request, res: Response) => {
       ...filteredHeaders,
       host: targetUrl.host,
     },
-    timeout: 10000,
+    // Render free-tier cold-starts can take 30-60s; 10s was too aggressive
+    timeout: 60000,
   };
 
   const proxyReq = proxyTransport.request(options, (proxyRes: any) => {
@@ -232,13 +243,18 @@ app.use('/api/v1/accommodation', (req: Request, res: Response) => {
       res.status(statusCode).json({
         success: false,
         message: statusCode === 504
-          ? 'Accommodation service timeout'
+          ? 'Accommodation service timeout — please retry in a moment'
           : 'Accommodation service unavailable',
       });
     }
   });
 
-  req.pipe(proxyReq, { end: true });
+  // Write the re-serialized body for mutating requests; pipe for GET/DELETE
+  if (bodyBuffer) {
+    proxyReq.end(bodyBuffer);
+  } else {
+    req.pipe(proxyReq, { end: true });
+  }
 });
 
 // 404 handler
