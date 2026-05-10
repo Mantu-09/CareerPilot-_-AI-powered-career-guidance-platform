@@ -793,9 +793,9 @@ const PropertyDetailPage: React.FC = () => {
   }
 
   const genderBadge = {
-    male: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Boys Only' },
-    female: { bg: 'bg-pink-100', text: 'text-pink-700', label: 'Girls Only' },
-    coed: { bg: 'bg-purple-100', text: 'text-purple-700', label: 'Co-ed' },
+    male: { bg: 'bg-blue-100 dark:bg-blue-900/30', text: 'text-blue-700 dark:text-blue-300', label: 'Boys Only' },
+    female: { bg: 'bg-pink-100 dark:bg-pink-900/30', text: 'text-pink-700 dark:text-pink-300', label: 'Girls Only' },
+    coed: { bg: 'bg-purple-100 dark:bg-purple-900/30', text: 'text-purple-700 dark:text-purple-300', label: 'Co-ed' },
   };
 
   const propertyTypeLabel: { [key: string]: string } = {
@@ -815,9 +815,9 @@ const PropertyDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Breadcrumb */}
-      <div className="bg-white dark:bg-gray-800 border-b">
+      <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 py-3">
           <nav className="flex items-center gap-2 text-sm">
             <Link to="/" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">Home</Link>
