@@ -534,7 +534,7 @@ const PropertyDetailPage: React.FC = () => {
     if (!id) return;
     setReviewsLoading(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/reviews/property/${id}`);
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/property/${id}`);
       const data = await response.json();
       if (data.success) {
         // Map API response to Review interface
@@ -584,7 +584,7 @@ const PropertyDetailPage: React.FC = () => {
 
     setReviewSubmitting(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/reviews`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -628,7 +628,7 @@ const PropertyDetailPage: React.FC = () => {
 
     setDeletingReviewId(reviewId);
     try {
-      const response = await fetch(`${API_BASE_URL}/reviews/${reviewId}`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/${reviewId}`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json'
@@ -667,7 +667,7 @@ const PropertyDetailPage: React.FC = () => {
     const fetchProperty = async () => {
       setLoading(true);
       try {
-        const response = await fetch(`${API_BASE_URL}/properties/${id}`);
+        const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${id}`);
         const data = await response.json();
         if (data.success) {
           const prop = data.data.property;
