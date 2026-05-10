@@ -77,6 +77,7 @@ const AddPropertyPage: React.FC = () => {
     nearby_bus_stand: '',
     nearby_railway: '',
     google_maps_link: '',
+    custom_nearby: '[]',
   });
 
   // Step 2 – Rooms
@@ -340,8 +341,19 @@ const AddPropertyPage: React.FC = () => {
       // 3. Create property
       // Build nearby_colleges JSON array
       const nearbyColleges = basic.nearby_colleges.trim()
-        ? basic.nearby_colleges.split(',').map(c => c.trim()).filter(Boolean)
-        : undefined;
+        ? basic.nearby_colleges.split(',').map((c: string) => c.trim()).filter(Boolean)
+        : [];
+
+      // Build custom nearby places and merge into highlights/description
+      let customNearbyEntries: { place: string; distance: string }[] = [];
+      try { customNearbyEntries = JSON.parse(basic.custom_nearby || '[]'); } catch { /* ignore */ }
+      const customNearbyFormatted = customNearbyEntries
+        .filter(e => e.place.trim())
+        .map(e => `${e.place.trim()}${e.distance.trim() ? ' - ' + e.distance.trim() : ''}`);
+      
+      // Add custom nearby to nearby_colleges array for storage
+      const allNearby = [...nearbyColleges, ...customNearbyFormatted];
+      const nearbyCollegesFinal = allNearby.length > 0 ? allNearby : undefined;
 
       const propertyBody = {
         owner_id: ownerId,
@@ -356,7 +368,7 @@ const AddPropertyPage: React.FC = () => {
         pincode: basic.pincode,
         landmark: basic.landmark,
         // Nearby places
-        nearby_colleges: nearbyColleges,
+        nearby_colleges: nearbyCollegesFinal,
         nearby_metro: basic.nearby_metro || undefined,
         nearby_bus_stand: basic.nearby_bus_stand || undefined,
         nearby_railway: basic.nearby_railway || undefined,
@@ -747,6 +759,80 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Google Maps Link</label>
         <input type="url" value={basic.google_maps_link} onChange={set('google_maps_link')} placeholder="Paste your Google Maps location link" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
+
+      {/* Custom Nearby Places */}
+      <CustomNearbyPlaces basic={basic} setBasic={setBasic} />
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════
+// Custom Nearby Places Sub-component
+// ═══════════════════════════════════════
+const CustomNearbyPlaces: React.FC<{ basic: any; setBasic: (fn: any) => void }> = ({ basic, setBasic }) => {
+  const entries: { place: string; distance: string }[] = (() => {
+    try { return JSON.parse(basic.custom_nearby || '[]'); } catch { return []; }
+  })();
+
+  const updateEntries = (newEntries: { place: string; distance: string }[]) => {
+    setBasic((prev: any) => ({ ...prev, custom_nearby: JSON.stringify(newEntries) }));
+  };
+
+  const addEntry = () => {
+    updateEntries([...entries, { place: '', distance: '' }]);
+  };
+
+  const removeEntry = (idx: number) => {
+    updateEntries(entries.filter((_, i) => i !== idx));
+  };
+
+  const updateEntry = (idx: number, field: 'place' | 'distance', value: string) => {
+    updateEntries(entries.map((e, i) => i === idx ? { ...e, [field]: value } : e));
+  };
+
+  return (
+    <div className="mt-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
+          📌 Other Nearby Places
+        </label>
+        <button
+          type="button"
+          onClick={addEntry}
+          className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition"
+        >
+          + Add Place
+        </button>
+      </div>
+      {entries.length === 0 && (
+        <p className="text-xs text-gray-400 dark:text-gray-500">No custom places added. Click "Add Place" to add places like Hospital, Market, Shopping Mall, etc.</p>
+      )}
+      {entries.map((entry, idx) => (
+        <div key={idx} className="flex items-center gap-3">
+          <input
+            type="text"
+            value={entry.place}
+            onChange={e => updateEntry(idx, 'place', e.target.value)}
+            placeholder="e.g. City Hospital, D-Mart, Park"
+            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+          />
+          <input
+            type="text"
+            value={entry.distance}
+            onChange={e => updateEntry(idx, 'distance', e.target.value)}
+            placeholder="e.g. 500m, 2km"
+            className="w-28 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+          />
+          <button
+            type="button"
+            onClick={() => removeEntry(idx)}
+            className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition"
+            title="Remove"
+          >
+            ✕
+          </button>
+        </div>
+      ))}
     </div>
   );
 };
