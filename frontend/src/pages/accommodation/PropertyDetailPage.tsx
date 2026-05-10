@@ -10,18 +10,21 @@ import { getPGPageMetadata, getSEOMetadata, useSEO } from '../../seo';
 // Google Maps API Key - Replace with your actual key
 
 
-// Backend root URL for serving static files like uploaded images
-const BACKEND_URL = API_BASE_URL;
+// Accommodation service URL for serving static uploaded images
+const ACCOMMODATION_BACKEND_URL =
+  window.location.hostname === 'localhost'
+    ? 'http://localhost:3009'
+    : 'https://careerpilot-ai-powered-career-guidance.onrender.com';
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
   if (!url) return '';
-  // If already a full URL, return as is
+  // If already a full URL (Cloudinary, etc.), return as is
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  // If relative path, prepend backend URL (not the API URL)
-  return `${BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+  // If relative path, prepend accommodation service URL (where uploads are stored)
+  return `${ACCOMMODATION_BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
 // Types
@@ -683,10 +686,61 @@ const PropertyDetailPage: React.FC = () => {
             }
             return field;
           };
+
+          const parsedHighlights = parseJsonField(prop.highlights) || [];
+
+          // Build images array: use PropertyImage records if available,
+          // otherwise fall back to URLs stored in highlights + room.images
+          let imageList = prop.images || [];
+          if (imageList.length === 0) {
+            const fallbackImages: { id: string; image_url: string; image_type: string; is_primary: boolean }[] = [];
+
+            // Property photos stored in highlights field
+            const highlightUrls = Array.isArray(parsedHighlights) ? parsedHighlights : [];
+            highlightUrls.forEach((url: string, idx: number) => {
+              if (typeof url === 'string' && (url.startsWith('/') || url.startsWith('http'))) {
+                fallbackImages.push({
+                  id: `highlight-${idx}`,
+                  image_url: url,
+                  image_type: 'property',
+                  is_primary: idx === 0
+                });
+              }
+            });
+
+            // Room photos stored in each room's images field
+            const rooms = prop.rooms || [];
+            rooms.forEach((room: any, rIdx: number) => {
+              const roomImgs = parseJsonField(room.images) || [];
+              if (Array.isArray(roomImgs)) {
+                roomImgs.forEach((url: string, iIdx: number) => {
+                  if (typeof url === 'string' && (url.startsWith('/') || url.startsWith('http'))) {
+                    // Avoid duplicating URLs already added from highlights
+                    if (!fallbackImages.some(fi => fi.image_url === url)) {
+                      fallbackImages.push({
+                        id: `room-${rIdx}-${iIdx}`,
+                        image_url: url,
+                        image_type: 'room',
+                        is_primary: fallbackImages.length === 0
+                      });
+                    }
+                  }
+                });
+              }
+            });
+
+            imageList = fallbackImages;
+          }
+
+          // Only treat highlights as text badges if they aren't image URLs
+          const textHighlights = Array.isArray(parsedHighlights)
+            ? parsedHighlights.filter((h: string) => typeof h === 'string' && !h.startsWith('/') && !h.startsWith('http'))
+            : [];
           
           setProperty({
             ...prop,
-            highlights: parseJsonField(prop.highlights) || [],
+            images: imageList,
+            highlights: textHighlights,
             nearby_colleges: parseJsonField(prop.nearby_colleges) || [],
             meals_provided: parseJsonField(prop.meals_provided) || null,
             room_types: parseJsonField(prop.room_types) || null

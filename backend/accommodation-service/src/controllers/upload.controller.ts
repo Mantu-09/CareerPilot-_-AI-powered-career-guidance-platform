@@ -1,18 +1,70 @@
 import { Request, Response } from 'express';
-import fs from 'fs';
-import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
+import { v2 as cloudinary } from 'cloudinary';
+import { Readable } from 'stream';
 
-const UPLOADS_DIR = path.join(__dirname, '../../uploads/properties');
+// Lazy Cloudinary configuration
+let cloudinaryConfigured = false;
+function ensureCloudinaryConfigured() {
+  if (!cloudinaryConfigured) {
+    cloudinary.config({
+      cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+      api_key: process.env.CLOUDINARY_API_KEY,
+      api_secret: process.env.CLOUDINARY_API_SECRET,
+      secure: true
+    });
+    cloudinaryConfigured = true;
+  }
+}
 
-// Ensure uploads directory exists
-if (!fs.existsSync(UPLOADS_DIR)) {
-  fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+/**
+ * Upload a single base64 image to Cloudinary
+ */
+async function uploadToCloudinary(
+  base64Data: string,
+  folder: string
+): Promise<{ success: boolean; url?: string; error?: string }> {
+  ensureCloudinaryConfigured();
+
+  return new Promise((resolve) => {
+    // Remove data URL prefix if present
+    const rawBase64 = base64Data.replace(/^data:image\/\w+;base64,/, '');
+    const buffer = Buffer.from(rawBase64, 'base64');
+
+    const uploadStream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        resource_type: 'image',
+        transformation: [
+          { quality: 'auto:good' },
+          { fetch_format: 'auto' }
+        ],
+        allowed_formats: ['jpg', 'jpeg', 'png', 'gif', 'webp'],
+      },
+      (error, result) => {
+        if (error) {
+          console.error('Cloudinary upload error:', error.message);
+          resolve({ success: false, error: error.message });
+        } else if (result) {
+          resolve({ success: true, url: result.secure_url });
+        } else {
+          resolve({ success: false, error: 'Unknown upload error' });
+        }
+      }
+    );
+
+    const readableStream = new Readable({
+      read() {
+        this.push(buffer);
+        this.push(null);
+      }
+    });
+    readableStream.pipe(uploadStream);
+  });
 }
 
 /**
  * Upload property images (base64)
- * Accepts array of base64 images and saves them locally
+ * Accepts array of base64 images and uploads them to Cloudinary
  */
 export const uploadPropertyImages = async (req: Request, res: Response) => {
   try {
@@ -33,31 +85,25 @@ export const uploadPropertyImages = async (req: Request, res: Response) => {
       const imageType = img.type || 'room';
       const caption = img.caption || '';
 
-      // Check if it's a base64 string
       if (typeof base64Data === 'string' && base64Data.startsWith('data:image')) {
-        // Extract the base64 content
-        const matches = base64Data.match(/^data:image\/(\w+);base64,(.+)$/);
-        
-        if (matches) {
-          const ext = matches[1] === 'jpeg' ? 'jpg' : matches[1];
-          const data = matches[2];
-          const filename = `${uuidv4()}.${ext}`;
-          const filepath = path.join(UPLOADS_DIR, filename);
+        // Upload base64 image to Cloudinary
+        const result = await uploadToCloudinary(
+          base64Data,
+          'careerpilot/accommodations'
+        );
 
-          // Save file
-          fs.writeFileSync(filepath, data, 'base64');
-          console.log('Saved image:', filename);
-
+        if (result.success && result.url) {
+          console.log('Uploaded to Cloudinary:', result.url.substring(0, 60));
           uploadedImages.push({
-            url: `/uploads/properties/${filename}`,
+            url: result.url,
             type: imageType,
             caption: caption
           });
         } else {
-          console.log('Invalid base64 format for image');
+          console.error('Cloudinary upload failed:', result.error);
         }
       } else if (typeof base64Data === 'string' && base64Data.startsWith('http')) {
-        // It's already a URL, keep it as is
+        // Already a URL, keep it as is
         console.log('Image already URL:', base64Data.substring(0, 50));
         uploadedImages.push({
           url: base64Data,

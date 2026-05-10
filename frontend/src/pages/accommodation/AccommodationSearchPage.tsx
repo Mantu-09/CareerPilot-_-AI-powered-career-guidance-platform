@@ -7,16 +7,21 @@ import { getSEOMetadata, useSEO } from '../../seo';
 
 // API Base URL for accommodation service
 
+// Accommodation service URL for serving static uploaded images
+const ACCOMMODATION_BACKEND_URL =
+  window.location.hostname === 'localhost'
+    ? 'http://localhost:3009'
+    : 'https://careerpilot-ai-powered-career-guidance.onrender.com';
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
   if (!url) return '';
-  // If already a full URL, return as is
+  // If already a full URL (Cloudinary, etc.), return as is
   if (url.startsWith('http://') || url.startsWith('https://')) {
     return url;
   }
-  // If relative path, prepend backend URL
-  return `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`;
+  // If relative path, prepend accommodation service URL (where uploads are stored)
+  return `${ACCOMMODATION_BACKEND_URL}${url.startsWith('/') ? '' : '/'}${url}`;
 };
 
 // Types
@@ -136,8 +141,25 @@ const popularCities = [
 const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> = ({ property, viewMode }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
 
-  const rawImageUrl = property.images?.find(img => img.is_primary)?.image_url || 
+  // Build image URL: prefer PropertyImage records, fall back to highlights field
+  let rawImageUrl = property.images?.find(img => img.is_primary)?.image_url || 
                        property.images?.[0]?.image_url;
+  
+  // If no PropertyImage records, extract first image from highlights (stores uploaded photo URLs)
+  if (!rawImageUrl && property.highlights) {
+    try {
+      const parsed = typeof property.highlights === 'string'
+        ? JSON.parse(property.highlights)
+        : property.highlights;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        const firstUrl = parsed[0];
+        if (typeof firstUrl === 'string' && (firstUrl.startsWith('/') || firstUrl.startsWith('http'))) {
+          rawImageUrl = firstUrl;
+        }
+      }
+    } catch { /* not valid JSON, ignore */ }
+  }
+
   const primaryImage = rawImageUrl ? resolveImageUrl(rawImageUrl) : 
                        'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800';
 
