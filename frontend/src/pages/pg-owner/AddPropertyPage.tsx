@@ -1007,22 +1007,80 @@ const StepAmenities: React.FC<{
 
   const setRule = (field: string, value: any) => setRules((prev: any) => ({ ...prev, [field]: value }));
 
+  // Fallback amenities when DB table is empty
+  const FALLBACK_AMENITIES: Record<string, AmenityItem[]> = {
+    basic: [
+      { id: 1001, name: 'wifi', display_name: 'WiFi / Internet', icon: 'wifi', category: 'basic' },
+      { id: 1002, name: 'power_backup', display_name: 'Power Backup', icon: 'zap', category: 'basic' },
+      { id: 1003, name: 'water_supply', display_name: '24x7 Water Supply', icon: 'droplet', category: 'basic' },
+      { id: 1004, name: 'geyser', display_name: 'Geyser / Hot Water', icon: 'thermometer', category: 'basic' },
+      { id: 1005, name: 'washing_machine', display_name: 'Washing Machine', icon: 'shirt', category: 'basic' },
+      { id: 1006, name: 'iron', display_name: 'Iron / Ironing Board', icon: 'iron', category: 'basic' },
+      { id: 1007, name: 'ro_water', display_name: 'RO Drinking Water', icon: 'glass-water', category: 'basic' },
+    ],
+    comfort: [
+      { id: 1010, name: 'ac', display_name: 'Air Conditioning', icon: 'snowflake', category: 'comfort' },
+      { id: 1011, name: 'fan', display_name: 'Ceiling Fan', icon: 'fan', category: 'comfort' },
+      { id: 1012, name: 'cooler', display_name: 'Air Cooler', icon: 'wind', category: 'comfort' },
+      { id: 1013, name: 'attached_bathroom', display_name: 'Attached Bathroom', icon: 'bath', category: 'comfort' },
+      { id: 1014, name: 'furnished', display_name: 'Fully Furnished', icon: 'sofa', category: 'comfort' },
+      { id: 1015, name: 'wardrobe', display_name: 'Wardrobe / Almirah', icon: 'archive', category: 'comfort' },
+      { id: 1016, name: 'study_table', display_name: 'Study Table & Chair', icon: 'square', category: 'comfort' },
+      { id: 1017, name: 'bed_with_mattress', display_name: 'Bed with Mattress', icon: 'bed', category: 'comfort' },
+      { id: 1020, name: 'balcony', display_name: 'Balcony', icon: 'door-open', category: 'comfort' },
+    ],
+    security: [
+      { id: 1021, name: 'cctv', display_name: 'CCTV Surveillance', icon: 'camera', category: 'security' },
+      { id: 1022, name: 'security_guard', display_name: 'Security Guard', icon: 'shield', category: 'security' },
+      { id: 1023, name: 'biometric', display_name: 'Biometric Entry', icon: 'fingerprint', category: 'security' },
+      { id: 1024, name: 'fire_safety', display_name: 'Fire Safety', icon: 'flame', category: 'security' },
+    ],
+    food: [
+      { id: 1026, name: 'mess_facility', display_name: 'Mess / Dining', icon: 'utensils', category: 'food' },
+      { id: 1027, name: 'kitchen_access', display_name: 'Kitchen Access', icon: 'chef-hat', category: 'food' },
+      { id: 1028, name: 'tiffin_service', display_name: 'Tiffin Service', icon: 'box', category: 'food' },
+      { id: 1029, name: 'refrigerator', display_name: 'Refrigerator', icon: 'refrigerator', category: 'food' },
+    ],
+    study: [
+      { id: 1032, name: 'study_room', display_name: 'Study Room', icon: 'book', category: 'study' },
+      { id: 1033, name: 'library', display_name: 'Library', icon: 'library', category: 'study' },
+    ],
+    entertainment: [
+      { id: 1035, name: 'tv', display_name: 'TV / Common Room', icon: 'tv', category: 'entertainment' },
+      { id: 1036, name: 'gym', display_name: 'Gym / Fitness', icon: 'dumbbell', category: 'entertainment' },
+      { id: 1037, name: 'indoor_games', display_name: 'Indoor Games', icon: 'gamepad', category: 'entertainment' },
+      { id: 1038, name: 'terrace', display_name: 'Terrace Access', icon: 'mountain', category: 'entertainment' },
+    ],
+    parking: [
+      { id: 1039, name: 'two_wheeler_parking', display_name: 'Two Wheeler Parking', icon: 'bike', category: 'parking' },
+      { id: 1040, name: 'four_wheeler_parking', display_name: 'Car Parking', icon: 'car', category: 'parking' },
+    ],
+    other: [
+      { id: 1042, name: 'housekeeping', display_name: 'Housekeeping', icon: 'sparkles', category: 'other' },
+      { id: 1043, name: 'laundry', display_name: 'Laundry Service', icon: 'shirt', category: 'other' },
+      { id: 1044, name: 'elevator', display_name: 'Elevator / Lift', icon: 'arrow-up-down', category: 'other' },
+    ],
+  };
+
+  // Use API amenities if available, otherwise use fallback
+  const displayAmenities = Object.keys(amenityList).length > 0 ? amenityList : FALLBACK_AMENITIES;
+
   return (
     <div className="space-y-8">
       {/* Amenities */}
       <div>
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Amenities</h2>
-        {Object.keys(amenityList).length === 0 ? (
+        {Object.keys(displayAmenities).length === 0 ? (
           <p className="text-gray-500 text-sm">Loading amenities...</p>
         ) : (
           <div className="space-y-5">
-            {Object.entries(amenityList).map(([category, items]) => (
+            {Object.entries(displayAmenities).map(([category, items]) => (
               <div key={category}>
                 <h3 className="text-sm font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wide mb-2">
                   {AMENITY_CATEGORY_ICONS[category] || '📦'} {category}
                 </h3>
                 <div className="flex flex-wrap gap-2">
-                  {items.map(amenity => (
+                  {(items as AmenityItem[]).map(amenity => (
                     <button
                       key={amenity.id}
                       onClick={() => toggleAmenity(amenity.id)}
