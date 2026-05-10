@@ -61,7 +61,27 @@ const PropertyEditPage: React.FC = () => {
       const data = await response.json();
       
       if (data.success) {
-        setProperty(data.data.property);
+        const p = data.data.property;
+        // Map API field names to form field names
+        setProperty({
+          id: p.id,
+          name: p.property_name || '',
+          property_type: p.property_type || 'pg',
+          accommodation_type: p.gender_preference || 'boys',
+          description: p.description || '',
+          address: p.address_line1 || '',
+          locality: p.locality || '',
+          city: p.city || '',
+          state: p.state || '',
+          pincode: p.pincode || '',
+          total_beds: p.total_beds || 0,
+          available_beds: p.available_beds || 0,
+          price_min: parseFloat(p.min_rent) || 0,
+          price_max: parseFloat(p.max_rent) || 0,
+          is_verified: p.is_verified || false,
+          status: p.status || 'active',
+          amenities: p.amenities?.map((a: any) => a.name) || []
+        });
       } else {
         setError(data.message || 'Failed to load property');
       }
@@ -234,7 +254,7 @@ const PropertyEditPage: React.FC = () => {
                     name="name"
                     value={property.name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Enter property name"
                   />
                 </div>
@@ -246,7 +266,7 @@ const PropertyEditPage: React.FC = () => {
                     name="property_type"
                     value={property.property_type}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     title="Property Type"
                   >
                     <option value="pg">PG</option>
@@ -266,7 +286,7 @@ const PropertyEditPage: React.FC = () => {
                   value={property.description || ''}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   placeholder="Describe your property..."
                 />
               </div>
@@ -281,7 +301,7 @@ const PropertyEditPage: React.FC = () => {
                     name="address"
                     value={property.address || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Full address"
                   />
                 </div>
@@ -294,7 +314,7 @@ const PropertyEditPage: React.FC = () => {
                     name="locality"
                     value={property.locality || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Area/Locality"
                   />
                 </div>
@@ -310,7 +330,7 @@ const PropertyEditPage: React.FC = () => {
                     name="city"
                     value={property.city || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="City"
                   />
                 </div>
@@ -323,7 +343,7 @@ const PropertyEditPage: React.FC = () => {
                     name="state"
                     value={property.state || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="State"
                   />
                 </div>
@@ -336,7 +356,7 @@ const PropertyEditPage: React.FC = () => {
                     name="pincode"
                     value={property.pincode || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="6-digit pincode"
                   />
                 </div>
@@ -350,7 +370,7 @@ const PropertyEditPage: React.FC = () => {
                   name="accommodation_type"
                   value={property.accommodation_type || 'boys'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   title="Accommodation Type"
                 >
                   <option value="boys">Boys Only</option>
@@ -387,7 +407,7 @@ const PropertyEditPage: React.FC = () => {
                     name="price_min"
                     value={property.price_min || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="e.g., 5000"
                   />
                 </div>
@@ -400,7 +420,7 @@ const PropertyEditPage: React.FC = () => {
                     name="price_max"
                     value={property.price_max || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="e.g., 15000"
                   />
                 </div>
@@ -431,7 +451,7 @@ const PropertyEditPage: React.FC = () => {
                   name="status"
                   value={property.status || 'active'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   title="Property Status"
                 >
                   <option value="active">Active - Visible to students</option>
