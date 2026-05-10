@@ -483,7 +483,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
           {ROOM_TYPES.filter(type => roomsByType[type.value]).map(type => (
             <div key={type.value} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
               {/* Type Header */}
-              <div className="bg-gray-50 px-4 py-3 border-b">
+              <div className="bg-gray-50 dark:bg-gray-900 px-4 py-3 border-b dark:border-gray-700">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="text-2xl">{type.icon}</span>
