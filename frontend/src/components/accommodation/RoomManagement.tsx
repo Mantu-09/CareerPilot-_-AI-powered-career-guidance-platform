@@ -308,7 +308,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.room_name || ''}
                     onChange={e => setFormData(prev => ({ ...prev, room_name: e.target.value }))}
                     placeholder="e.g., Room 101, Deluxe Room"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -318,7 +318,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                   <select
                     value={formData.floor_number}
                     onChange={e => setFormData(prev => ({ ...prev, floor_number: parseInt(e.target.value) }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     title="Floor Number"
                   >
                     <option value={0}>Ground Floor</option>
@@ -336,7 +336,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.room_size_sqft || ''}
                     onChange={e => setFormData(prev => ({ ...prev, room_size_sqft: parseInt(e.target.value) || undefined }))}
                     placeholder="e.g., 150"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -357,7 +357,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       total_beds: parseInt(e.target.value) || 1,
                       available_beds: Math.min(prev.available_beds, parseInt(e.target.value) || 1)
                     }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="1"
                   />
                 </div>
@@ -371,7 +371,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     max={formData.total_beds}
                     value={formData.available_beds}
                     onChange={e => setFormData(prev => ({ ...prev, available_beds: parseInt(e.target.value) || 0 }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="0"
                   />
                 </div>
@@ -385,7 +385,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.rent_per_bed || ''}
                     onChange={e => setFormData(prev => ({ ...prev, rent_per_bed: parseInt(e.target.value) || 0 }))}
                     placeholder="e.g., 5000"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     required
                   />
                 </div>
@@ -399,7 +399,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.rent_per_room || ''}
                     onChange={e => setFormData(prev => ({ ...prev, rent_per_room: parseInt(e.target.value) || undefined }))}
                     placeholder="Optional"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
