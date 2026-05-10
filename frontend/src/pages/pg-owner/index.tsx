@@ -567,7 +567,7 @@ const OwnerSettings: React.FC = () => {
       <div className="max-w-2xl space-y-6">
         {message && (
           <div className={`p-4 rounded-lg text-sm font-medium ${
-            message.type === 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'
+            message.type === 'success' ? 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800'
           }`}>
             {message.text}
           </div>
@@ -682,8 +682,8 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
               onClick={onClose}
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive(item.path)
-                  ? 'bg-indigo-50 text-indigo-700'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100'
+                  ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
               }`}
             >
               <item.icon />
@@ -747,7 +747,7 @@ const PGOwnerLayout: React.FC = () => {
               </svg>
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Under Review</h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
               Your PG owner application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
             </p>
             <Link
@@ -772,7 +772,7 @@ const PGOwnerLayout: React.FC = () => {
               </svg>
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Not Approved</h2>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 dark:text-gray-300 mb-6">
               Unfortunately, your PG owner application was not approved. Please contact our support team for more information.
             </p>
             <div className="flex gap-3 justify-center">

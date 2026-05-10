@@ -938,7 +938,7 @@ const PropertyDetailPage: React.FC = () => {
                 >
                   {/* Highlights */}
                   {property.highlights && property.highlights.length > 0 && (
-                    <div className="bg-indigo-50 rounded-xl p-6">
+                    <div className="bg-indigo-50 dark:bg-indigo-900/20 rounded-xl p-6">
                       <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Highlights</h3>
                       <div className="flex flex-wrap gap-3">
                         {property.highlights.map((highlight, idx) => (
@@ -1011,18 +1011,18 @@ const PropertyDetailPage: React.FC = () => {
 
                   {/* Food */}
                   {property.food_available && (
-                    <div className="bg-orange-50 rounded-xl p-6">
+                    <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-6">
                       <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                         <span className="text-2xl">🍽️</span> Food Details
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">Food Type</p>
-                          <p className="font-medium capitalize">{property.food_type === 'both' ? 'Veg & Non-Veg' : property.food_type}</p>
+                          <p className="font-medium capitalize text-gray-900 dark:text-white">{property.food_type === 'both' ? 'Veg & Non-Veg' : property.food_type}</p>
                         </div>
                         <div>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">Monthly Charges</p>
-                          <p className="font-medium">₹{property.food_charges?.toLocaleString()}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">₹{property.food_charges?.toLocaleString()}</p>
                         </div>
                         {property.meals_provided && (
                           <div className="col-span-2">
@@ -1164,7 +1164,7 @@ const PropertyDetailPage: React.FC = () => {
                                       key={room.id} 
                                       className={`flex items-center justify-between p-4 rounded-xl border ${
                                         room.available_beds > 0 
-                                          ? 'bg-green-50 border-green-200' 
+                                          ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' 
                                           : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 opacity-60'
                                       }`}
                                     >
@@ -1790,11 +1790,11 @@ const PropertyDetailPage: React.FC = () => {
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
-                              <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
+                              <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
                                 <svg className="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20">
                                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
-                                <span className="font-semibold text-green-700">{review.overall_rating || review.rating}</span>
+                                <span className="font-semibold text-green-700 dark:text-green-400">{review.overall_rating || review.rating}</span>
                               </div>
                               {/* Delete button - only show for review owner */}
                               {isAuthenticated && user && review.student_id === user.id && (
@@ -1945,9 +1945,9 @@ const PropertyDetailPage: React.FC = () => {
               )}
 
               {/* Safety Tips */}
-              <div className="bg-yellow-50 rounded-xl p-4 border border-yellow-200">
-                <h4 className="font-semibold text-yellow-800 mb-2">🔒 Safety Tips</h4>
-                <ul className="text-yellow-700 text-sm space-y-1">
+              <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-800">
+                <h4 className="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">🔒 Safety Tips</h4>
+                <ul className="text-yellow-700 dark:text-yellow-400 text-sm space-y-1">
                   <li>• Visit the property before making any payment</li>
                   <li>• Verify documents and ownership</li>
                   <li>• Get a proper rent agreement</li>
