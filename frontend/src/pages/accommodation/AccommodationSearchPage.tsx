@@ -248,9 +248,9 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
               </p>
             </div>
             {(property.rating && property.rating > 0) ? (
-              <div className="flex items-center gap-1 bg-green-50 px-2 py-1 rounded">
+              <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
                 <span className="text-yellow-500"><StarIcon /></span>
-                <span className="font-semibold text-green-700">{property.rating.toFixed(1)}</span>
+                <span className="font-semibold text-green-700 dark:text-green-400">{property.rating.toFixed(1)}</span>
                 <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
               </div>
             ) : (
@@ -370,9 +370,9 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
         {/* Rating Display */}
         <div className="flex items-center gap-2 mb-3">
           {(property.rating && property.rating > 0) ? (
-            <div className="flex items-center gap-1 bg-green-50 px-2 py-0.5 rounded">
+            <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-0.5 rounded">
               <span className="text-yellow-500"><StarIcon /></span>
-              <span className="font-semibold text-green-700 text-sm">{property.rating.toFixed(1)}</span>
+              <span className="font-semibold text-green-700 dark:text-green-400 text-sm">{property.rating.toFixed(1)}</span>
               <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
             </div>
           ) : (
