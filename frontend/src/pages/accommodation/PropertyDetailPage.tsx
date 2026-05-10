@@ -851,7 +851,7 @@ const PropertyDetailPage: React.FC = () => {
                 </span>
               )}
               {property.is_featured && (
-                <span className="px-3 py-1 bg-yellow-100 text-yellow-700 text-sm font-medium rounded-full">
+                <span className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-sm font-medium rounded-full">
                   ⭐ Featured
                 </span>
               )}
@@ -859,16 +859,16 @@ const PropertyDetailPage: React.FC = () => {
 
             <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{property.property_name}</h1>
             
-            <p className="text-gray-600 flex items-center gap-2 mb-4">
+            <p className="text-gray-600 dark:text-gray-300 flex items-center gap-2 mb-4">
               <MapPinIcon />
               {property.address_line1}, {property.locality}, {property.city}, {property.state} - {property.pincode}
             </p>
 
             {property.rating > 0 && (
               <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1 bg-green-100 px-3 py-1 rounded-lg">
+                <div className="flex items-center gap-1 bg-green-100 dark:bg-green-900/20 px-3 py-1 rounded-lg">
                   <span className="text-yellow-500"><StarIcon /></span>
-                  <span className="font-bold text-green-700">{property.rating}</span>
+                  <span className="font-bold text-green-700 dark:text-green-400">{property.rating}</span>
                 </div>
                 <span className="text-gray-500 dark:text-gray-400">({property.total_reviews} reviews)</span>
               </div>
@@ -953,7 +953,7 @@ const PropertyDetailPage: React.FC = () => {
                   {/* Description */}
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-3">About this Property</h3>
-                    <p className="text-gray-600 leading-relaxed">{property.description}</p>
+                    <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{property.description}</p>
                   </div>
 
                   {/* Quick Info */}
@@ -987,7 +987,7 @@ const PropertyDetailPage: React.FC = () => {
                         <div className="flex items-center gap-3">
                           <span className="text-2xl">🚪</span>
                           <div>
-                            <p className="font-medium">Gate Closing Time</p>
+                            <p className="font-medium text-gray-900 dark:text-white">Gate Closing Time</p>
                             <p className="text-gray-500 dark:text-gray-400 text-sm">{property.gate_closing_time}</p>
                           </div>
                         </div>
@@ -995,14 +995,14 @@ const PropertyDetailPage: React.FC = () => {
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{property.visitor_allowed ? '✅' : '❌'}</span>
                         <div>
-                          <p className="font-medium">Visitors</p>
+                            <p className="font-medium text-gray-900 dark:text-white">Visitors</p>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">{property.visitor_allowed ? property.visitor_timing || 'Allowed' : 'Not Allowed'}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
                         <span className="text-2xl">{property.opposite_gender_allowed ? '✅' : '❌'}</span>
                         <div>
-                          <p className="font-medium">Opposite Gender</p>
+                            <p className="font-medium text-gray-900 dark:text-white">Opposite Gender</p>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">{property.opposite_gender_allowed ? 'Allowed in common areas' : 'Not Allowed'}</p>
                         </div>
                       </div>
@@ -1546,14 +1546,14 @@ const PropertyDetailPage: React.FC = () => {
                     {property.nearby_metro && (
                       <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
                         <p className="text-gray-500 dark:text-gray-400 text-sm">Nearest Metro</p>
-                        <p className="font-medium">{property.nearby_metro}</p>
+                        <p className="font-medium text-gray-900 dark:text-white">{property.nearby_metro}</p>
                         <p className="text-indigo-600">{property.metro_distance_km} km away</p>
                       </div>
                     )}
                     {property.nearby_railway && (
                       <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
                         <p className="text-gray-500 dark:text-gray-400 text-sm">Nearest Railway Station</p>
-                        <p className="font-medium">{property.nearby_railway}</p>
+                        <p className="font-medium text-gray-900 dark:text-white">{property.nearby_railway}</p>
                         <p className="text-indigo-600">{property.railway_distance_km} km away</p>
                       </div>
                     )}
@@ -1864,17 +1864,17 @@ const PropertyDetailPage: React.FC = () => {
                 <div className="space-y-3 mb-6 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">Security Deposit</span>
-                    <span className="font-medium">₹{property.security_deposit?.toLocaleString()}</span>
+                    <span className="font-medium text-gray-900 dark:text-white">₹{property.security_deposit?.toLocaleString()}</span>
                   </div>
                   {property.maintenance_charges > 0 && (
                     <div className="flex justify-between">
                       <span className="text-gray-500 dark:text-gray-400">Maintenance</span>
-                      <span className="font-medium">₹{property.maintenance_charges}/month</span>
+                      <span className="font-medium text-gray-900 dark:text-white">₹{property.maintenance_charges}/month</span>
                     </div>
                   )}
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">Electricity</span>
-                    <span className="font-medium capitalize">{property.electricity_charges}</span>
+                    <span className="font-medium capitalize text-gray-900 dark:text-white">{property.electricity_charges}</span>
                   </div>
                 </div>
 
@@ -1927,7 +1927,7 @@ const PropertyDetailPage: React.FC = () => {
                   {property.owner.rating > 0 && (
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-yellow-500"><StarIcon /></span>
-                      <span className="font-medium">{property.owner.rating}</span>
+                      <span className="font-medium text-gray-900 dark:text-white">{property.owner.rating}</span>
                       <span className="text-gray-400 dark:text-gray-500">({property.owner.total_reviews} reviews)</span>
                     </div>
                   )}
