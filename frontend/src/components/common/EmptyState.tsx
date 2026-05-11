@@ -47,7 +47,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 rounded-3xl border border-indigo-100 shadow-lg dark:shadow-gray-900/30"
+        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30"
       >
         {/* Animated Icon */}
         <motion.div
@@ -157,7 +157,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
             <span>Building...</span>
             <span>Almost there!</span>
           </div>
-          <div className="h-2 bg-gray-200 rounded-full overflow-hidden">
+          <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: '75%' }}
@@ -178,7 +178,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         animate={{ opacity: 1, y: 0 }}
         className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
       >
-        <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
           {icon || <Search className="w-10 h-10 text-gray-400" />}
         </div>
         
@@ -220,7 +220,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       animate={{ opacity: 1, y: 0 }}
       className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
     >
-      <div className="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+      <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
         {icon || <Search className="w-10 h-10 text-gray-400" />}
       </div>
       
