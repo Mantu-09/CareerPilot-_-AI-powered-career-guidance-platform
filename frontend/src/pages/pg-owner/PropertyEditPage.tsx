@@ -57,6 +57,8 @@ const PropertyEditPage: React.FC = () => {
   const [deletingPhoto, setDeletingPhoto] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [retrying, setRetrying] = useState(false);
+
   useEffect(() => {
     if (propertyId) {
       fetchProperty();
@@ -64,15 +66,42 @@ const PropertyEditPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [propertyId]);
 
-  const fetchProperty = async () => {
+  const safeFetch = async (url: string, options?: RequestInit) => {
+    const res = await fetch(url, options);
+    const text = await res.text();
     try {
-      setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`);
-      const data = await response.json();
+      return JSON.parse(text);
+    } catch {
+      // Render returned HTML (502 cold-start page)
+      if (res.status === 502 || text.includes('<!DOCTYPE')) {
+        throw new Error('SERVICE_WAKING');
+      }
+      throw new Error(`Invalid response: ${text.substring(0, 100)}`);
+    }
+  };
+
+  const fetchProperty = async (isRetry = false) => {
+    try {
+      if (isRetry) setRetrying(true); else setLoading(true);
+      setError(null);
+
+      // Try up to 3 times with increasing delays for cold-start
+      let data: any = null;
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          data = await safeFetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`);
+          break;
+        } catch (e: any) {
+          if (e.message === 'SERVICE_WAKING' && attempt < 3) {
+            await new Promise(r => setTimeout(r, attempt * 5000));
+            continue;
+          }
+          throw e;
+        }
+      }
       
-      if (data.success) {
+      if (data?.success) {
         const p = data.data.property;
-        // Map API field names to form field names
         setProperty({
           id: p.id,
           name: p.property_name || '',
@@ -99,13 +128,18 @@ const PropertyEditPage: React.FC = () => {
           })()
         });
       } else {
-        setError(data.message || 'Failed to load property');
+        setError(data?.message || 'Failed to load property');
       }
-    } catch (err) {
+    } catch (err: any) {
       console.error('Error fetching property:', err);
-      setError('Failed to load property');
+      if (err.message === 'SERVICE_WAKING') {
+        setError('Server is starting up. Please click "Retry" or wait a moment.');
+      } else {
+        setError('Failed to load property. The server may be temporarily unavailable.');
+      }
     } finally {
       setLoading(false);
+      setRetrying(false);
     }
   };
 
@@ -258,11 +292,27 @@ const PropertyEditPage: React.FC = () => {
       <div className="p-6">
         <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-xl">
           <AlertCircle className="w-12 h-12 mx-auto text-red-500 mb-4" />
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Property Not Found</h2>
-          <p className="text-gray-500 mt-2">The property you're looking for doesn't exist.</p>
-          <Link to="/pg-owner/properties" className="mt-4 inline-block text-indigo-600 hover:underline">
-            ← Back to Properties
-          </Link>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
+            {error ? 'Unable to Load Property' : 'Property Not Found'}
+          </h2>
+          <p className="text-gray-500 dark:text-gray-400 mt-2">
+            {error || "The property you're looking for doesn't exist."}
+          </p>
+          <div className="mt-4 flex items-center justify-center gap-3">
+            {error && (
+              <button
+                onClick={() => fetchProperty(true)}
+                disabled={retrying}
+                className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50"
+              >
+                {retrying ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
+                {retrying ? 'Retrying...' : 'Retry'}
+              </button>
+            )}
+            <Link to="/pg-owner/properties" className="inline-block text-indigo-600 hover:underline">
+              ← Back to Properties
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -671,7 +671,9 @@ const PropertyDetailPage: React.FC = () => {
       setLoading(true);
       try {
         const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${id}`);
-        const data = await response.json();
+        const text = await response.text();
+        let data: any;
+        try { data = JSON.parse(text); } catch { data = { success: false }; }
         if (data.success) {
           const prop = data.data.property;
           // Parse JSON string fields
