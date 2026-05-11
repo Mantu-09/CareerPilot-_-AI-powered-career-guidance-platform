@@ -162,7 +162,7 @@ const CounselorLayout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex">
       {/* Sidebar - Desktop */}
       <aside
         className={`fixed lg:static inset-y-0 left-0 z-50 flex flex-col bg-white dark:bg-gray-800 shadow-xl dark:shadow-gray-900/40 transition-all duration-300 ${
