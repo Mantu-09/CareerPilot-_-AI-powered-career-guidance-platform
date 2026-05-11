@@ -452,6 +452,24 @@ app.use(errorHandler);
     const server = app.listen(PORT, '0.0.0.0', () => {
       logger.info(`🚀 Auth Service running on port ${PORT}`);
       logger.info(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
+
+      // ─── Keep-alive: Prevent Render free tier from sleeping ─────────
+      if (process.env.NODE_ENV === 'production') {
+        const KEEP_ALIVE_INTERVAL = 14 * 60 * 1000; // 14 minutes
+        const selfUrl = process.env.RENDER_EXTERNAL_URL || `https://careerpilot-apii.onrender.com`;
+        const accommUrl = process.env.ACCOMMODATION_SERVICE_URL || 'https://careerpilot-ai-powered-career-guidance.onrender.com';
+
+        setInterval(() => {
+          const https = require('https');
+          // Ping self
+          https.get(`${selfUrl}/health`, () => {}).on('error', () => {});
+          // Ping accommodation service to keep it awake too
+          https.get(`${accommUrl}/health`, () => {}).on('error', () => {});
+          logger.info('🏓 Keep-alive ping sent');
+        }, KEEP_ALIVE_INTERVAL);
+
+        logger.info(`⏰ Keep-alive pinger active (every ${KEEP_ALIVE_INTERVAL / 60000}min)`);
+      }
     });
 
     setupGracefulShutdown(server, 'auth-service');
