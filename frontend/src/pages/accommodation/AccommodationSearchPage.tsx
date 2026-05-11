@@ -777,7 +777,9 @@ const AccommodationSearchPage: React.FC = () => {
       params.set('page', currentPage.toString());
 
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search?${params}`);
-      const data = await response.json();
+      const text = await response.text();
+      let data: any;
+      try { data = JSON.parse(text); } catch { data = { success: false }; }
       
       if (data.success) {
         setProperties(data.data.properties || []);
@@ -800,7 +802,9 @@ const AccommodationSearchPage: React.FC = () => {
     }
     try {
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search/suggestions?query=${query}`);
-      const data = await response.json();
+      const text = await response.text();
+      let data: any;
+      try { data = JSON.parse(text); } catch { data = { success: false }; }
       if (data.success) {
         setSuggestions(data.data?.suggestions?.map((s: any) => s.text) || []);
       }
