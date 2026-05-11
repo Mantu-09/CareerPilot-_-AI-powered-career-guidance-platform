@@ -111,29 +111,56 @@ export const getProperties = async (req: Request, res: Response) => {
     // Featured properties first
     order.unshift(['is_featured', 'DESC']);
 
-    const { count, rows: properties } = await Property.findAndCountAll({
-      where,
-      include,
-      order,
-      limit: Math.min(Number(limit), 100),
-      offset,
-      distinct: true
-    });
+    let count = 0;
+    let properties: any[] = [];
 
-    // Get average ratings for properties
+    try {
+      const result = await Property.findAndCountAll({
+        where,
+        include,
+        order,
+        limit: Math.min(Number(limit), 100),
+        offset,
+        distinct: true
+      });
+      count = result.count;
+      properties = result.rows;
+    } catch (queryError: any) {
+      console.warn('Search query with amenities failed, retrying without:', queryError.message);
+      // Fallback: remove amenities include
+      const fallbackInclude = include.filter((inc: any) => inc.as !== 'amenities');
+      const result = await Property.findAndCountAll({
+        where,
+        include: fallbackInclude,
+        order,
+        limit: Math.min(Number(limit), 100),
+        offset,
+        distinct: true
+      });
+      count = result.count;
+      properties = result.rows;
+    }
+
+    // Get average ratings for properties (non-critical, wrap in try/catch)
     const propertyIds = properties.map(p => p.id);
-    const reviewStats = await PropertyReview.findAll({
-      where: { property_id: { [Op.in]: propertyIds }, is_approved: true },
-      attributes: [
-        'property_id',
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('overall_rating')), 'avg_rating'],
-        [Property.sequelize!.fn('COUNT', Property.sequelize!.col('id')), 'review_count']
-      ],
-      group: ['property_id'],
-      raw: true
-    }) as any[];
-
-    const reviewStatsMap = new Map(reviewStats.map(r => [r.property_id, r]));
+    let reviewStatsMap = new Map();
+    try {
+      if (propertyIds.length > 0) {
+        const reviewStats = await PropertyReview.findAll({
+          where: { property_id: { [Op.in]: propertyIds }, is_approved: true },
+          attributes: [
+            'property_id',
+            [Property.sequelize!.fn('AVG', Property.sequelize!.col('overall_rating')), 'avg_rating'],
+            [Property.sequelize!.fn('COUNT', Property.sequelize!.col('id')), 'review_count']
+          ],
+          group: ['property_id'],
+          raw: true
+        }) as any[];
+        reviewStatsMap = new Map(reviewStats.map(r => [r.property_id, r]));
+      }
+    } catch (reviewError: any) {
+      console.warn('Review stats fetch failed:', reviewError.message);
+    }
 
     const propertiesWithRating = properties.map(property => {
       const stats = reviewStatsMap.get(property.id) || { avg_rating: 0, review_count: 0 };
@@ -183,35 +210,64 @@ export const getPropertyById = async (req: Request, res: Response) => {
     }
     where.status = 'active';
 
-    const property = await Property.findOne({
-      where,
-      include: [
-        {
-          model: PropertyOwner,
-          as: 'owner',
-          attributes: ['id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
-                       'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
-                       'profile_image', 'bio', 'languages']
-        },
-        {
-          model: Room,
-          as: 'rooms',
-          where: { is_available: true },
-          required: false,
-          order: [['rent_per_bed', 'ASC']]
-        },
-        {
-          model: PropertyImage,
-          as: 'images',
-          order: [['display_order', 'ASC']]
-        },
-        {
-          model: Amenity,
-          as: 'amenities',
-          through: { attributes: [] }
-        }
-      ]
-    });
+    let property: any = null;
+
+    // Try full query with associations
+    try {
+      property = await Property.findOne({
+        where,
+        include: [
+          {
+            model: PropertyOwner,
+            as: 'owner',
+            attributes: ['id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+                         'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
+                         'profile_image', 'bio', 'languages']
+          },
+          {
+            model: Room,
+            as: 'rooms',
+            where: { is_available: true },
+            required: false,
+            order: [['rent_per_bed', 'ASC']]
+          },
+          {
+            model: PropertyImage,
+            as: 'images',
+            order: [['display_order', 'ASC']]
+          },
+          {
+            model: Amenity,
+            as: 'amenities',
+            through: { attributes: [] }
+          }
+        ]
+      });
+    } catch (includeError: any) {
+      console.warn('Property query with includes failed, trying simple query:', includeError.message);
+      // Fallback: fetch property without associations that might be missing
+      property = await Property.findOne({
+        where,
+        include: [
+          {
+            model: PropertyOwner,
+            as: 'owner',
+            attributes: ['id', 'owner_name', 'phone', 'whatsapp_number', 'email', 'is_verified', 
+                         'rating', 'total_reviews', 'response_rate', 'response_time_hours', 
+                         'profile_image', 'bio', 'languages']
+          },
+          {
+            model: Room,
+            as: 'rooms',
+            required: false,
+          },
+          {
+            model: PropertyImage,
+            as: 'images',
+          }
+        ]
+      });
+    }
 
     if (!property) {
       return res.status(404).json({
@@ -220,30 +276,36 @@ export const getPropertyById = async (req: Request, res: Response) => {
       });
     }
 
-    // Increment view count
-    await property.increment('views_count');
+    // Increment view count (non-blocking, don't fail if this errors)
+    property.increment('views_count').catch((e: any) => console.warn('View count increment failed:', e.message));
 
-    // Get reviews
-    const reviews = await PropertyReview.findAll({
-      where: { property_id: property.id, is_approved: true },
-      order: [['created_at', 'DESC']],
-      limit: 10
-    });
+    // Get reviews (wrapped in try/catch so it doesn't crash the endpoint)
+    let reviews: any[] = [];
+    let ratingStats: any = null;
+    try {
+      reviews = await PropertyReview.findAll({
+        where: { property_id: property.id, is_approved: true },
+        order: [['created_at', 'DESC']],
+        limit: 10
+      });
 
-    // Calculate rating stats
-    const ratingStats = await PropertyReview.findOne({
-      where: { property_id: property.id, is_approved: true },
-      attributes: [
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('overall_rating')), 'avg_rating'],
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('cleanliness_rating')), 'avg_cleanliness'],
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('food_rating')), 'avg_food'],
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('location_rating')), 'avg_location'],
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('value_rating')), 'avg_value'],
-        [Property.sequelize!.fn('AVG', Property.sequelize!.col('safety_rating')), 'avg_safety'],
-        [Property.sequelize!.fn('COUNT', Property.sequelize!.col('id')), 'total_reviews']
-      ],
-      raw: true
-    }) as any;
+      // Calculate rating stats
+      ratingStats = await PropertyReview.findOne({
+        where: { property_id: property.id, is_approved: true },
+        attributes: [
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('overall_rating')), 'avg_rating'],
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('cleanliness_rating')), 'avg_cleanliness'],
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('food_rating')), 'avg_food'],
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('location_rating')), 'avg_location'],
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('value_rating')), 'avg_value'],
+          [Property.sequelize!.fn('AVG', Property.sequelize!.col('safety_rating')), 'avg_safety'],
+          [Property.sequelize!.fn('COUNT', Property.sequelize!.col('id')), 'total_reviews']
+        ],
+        raw: true
+      }) as any;
+    } catch (reviewError: any) {
+      console.warn('Reviews/ratings fetch failed:', reviewError.message);
+    }
 
     res.json({
       success: true,
