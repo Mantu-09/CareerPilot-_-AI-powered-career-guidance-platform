@@ -168,6 +168,10 @@ services:
         sync: false
       - key: CORS_ORIGIN
         sync: false
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: PORT
+        value: "3009"
 
   - type: web
     name: careerpilot-ai-service
