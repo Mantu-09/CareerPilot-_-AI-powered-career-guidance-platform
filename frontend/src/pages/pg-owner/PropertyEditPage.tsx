@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
   Save,
@@ -10,7 +10,13 @@ import {
   Bed,
   Loader2,
   AlertCircle,
-  CheckCircle
+  CheckCircle,
+  Camera,
+  Trash2,
+  Upload,
+  X,
+  ImagePlus,
+  RefreshCw
 } from 'lucide-react';
 import RoomManagement from '../../components/accommodation/RoomManagement';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
@@ -35,6 +41,7 @@ interface Property {
   is_verified: boolean;
   status: string;
   amenities: string[];
+  photos: string[];
 }
 
 const PropertyEditPage: React.FC = () => {
@@ -45,7 +52,10 @@ const PropertyEditPage: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'details' | 'rooms' | 'pricing'>('details');
+  const [activeTab, setActiveTab] = useState<'details' | 'photos' | 'rooms' | 'pricing'>('details');
+  const [uploadingPhotos, setUploadingPhotos] = useState(false);
+  const [deletingPhoto, setDeletingPhoto] = useState<number | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (propertyId) {
@@ -80,7 +90,13 @@ const PropertyEditPage: React.FC = () => {
           price_max: parseFloat(p.max_rent) || 0,
           is_verified: p.is_verified || false,
           status: p.status || 'active',
-          amenities: p.amenities?.map((a: any) => a.name) || []
+          amenities: p.amenities?.map((a: any) => a.name) || [],
+          photos: (() => {
+            try {
+              const h = typeof p.highlights === 'string' ? JSON.parse(p.highlights) : p.highlights;
+              return Array.isArray(h) ? h.filter((u: string) => typeof u === 'string' && u.startsWith('http')) : [];
+            } catch { return []; }
+          })()
         });
       } else {
         setError(data.message || 'Failed to load property');
@@ -131,6 +147,104 @@ const PropertyEditPage: React.FC = () => {
     }
   };
 
+  // ─── Photo Handlers ──────────────────────────────────────────────────
+  const savePhotos = async (newPhotos: string[]) => {
+    try {
+      const token = localStorage.getItem('authToken');
+      await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ highlights: newPhotos })
+      });
+      setProperty(prev => prev ? { ...prev, photos: newPhotos } : null);
+    } catch (err) {
+      console.error('Error saving photos:', err);
+      throw err;
+    }
+  };
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || !property) return;
+    setUploadingPhotos(true);
+    setError(null);
+    try {
+      const base64Images: { url: string; type: string }[] = [];
+      for (const file of Array.from(files)) {
+        const reader = new FileReader();
+        const base64 = await new Promise<string>((resolve) => {
+          reader.onload = () => resolve(reader.result as string);
+          reader.readAsDataURL(file);
+        });
+        base64Images.push({ url: base64, type: 'property' });
+      }
+      const uploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ images: base64Images })
+      });
+      const uploadData = await uploadRes.json();
+      if (uploadData.success) {
+        const newUrls = uploadData.data.images.map((img: any) => img.url);
+        const updated = [...property.photos, ...newUrls];
+        await savePhotos(updated);
+        setSuccess(`${newUrls.length} photo(s) uploaded!`);
+        setTimeout(() => setSuccess(null), 3000);
+      } else {
+        setError(uploadData.message || 'Upload failed');
+      }
+    } catch (err) {
+      setError('Failed to upload photos');
+    } finally {
+      setUploadingPhotos(false);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleDeletePhoto = async (index: number) => {
+    if (!property) return;
+    setDeletingPhoto(index);
+    try {
+      const updated = property.photos.filter((_, i) => i !== index);
+      await savePhotos(updated);
+      setSuccess('Photo removed!');
+      setTimeout(() => setSuccess(null), 2000);
+    } catch {
+      setError('Failed to remove photo');
+    } finally {
+      setDeletingPhoto(null);
+    }
+  };
+
+  const handleReplacePhoto = async (index: number, file: File) => {
+    if (!property) return;
+    setDeletingPhoto(index);
+    try {
+      const reader = new FileReader();
+      const base64 = await new Promise<string>((resolve) => {
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+      const uploadRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/upload/images`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ images: [{ url: base64, type: 'property' }] })
+      });
+      const uploadData = await uploadRes.json();
+      if (uploadData.success && uploadData.data.images[0]) {
+        const updated = [...property.photos];
+        updated[index] = uploadData.data.images[0].url;
+        await savePhotos(updated);
+        setSuccess('Photo replaced!');
+        setTimeout(() => setSuccess(null), 2000);
+      }
+    } catch {
+      setError('Failed to replace photo');
+    } finally {
+      setDeletingPhoto(null);
+    }
+  };
+
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center min-h-[50vh]">
@@ -156,6 +270,7 @@ const PropertyEditPage: React.FC = () => {
 
   const tabs = [
     { id: 'details', label: 'Property Details', icon: Building2 },
+    { id: 'photos', label: 'Photos', icon: Camera },
     { id: 'rooms', label: 'Room Management', icon: Bed },
     { id: 'pricing', label: 'Pricing & Settings', icon: Users }
   ];
@@ -377,6 +492,122 @@ const PropertyEditPage: React.FC = () => {
                   <option value="girls">Girls Only</option>
                   <option value="co-ed">Co-Ed</option>
                 </select>
+              </div>
+            </div>
+          )}
+
+          {/* Photos Tab */}
+          {activeTab === 'photos' && (
+            <div className="space-y-6">
+              {/* Upload Area */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Property Photos</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                    {property.photos.length} photo{property.photos.length !== 1 ? 's' : ''} uploaded. Upload high-quality images to attract tenants.
+                  </p>
+                </div>
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploadingPhotos}
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 transition-colors"
+                >
+                  {uploadingPhotos ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+                  {uploadingPhotos ? 'Uploading...' : 'Add Photos'}
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  multiple
+                  onChange={handlePhotoUpload}
+                  className="hidden"
+                />
+              </div>
+
+              {/* Photo Grid */}
+              {property.photos.length > 0 ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                  {property.photos.map((url, index) => (
+                    <motion.div
+                      key={`${url}-${index}`}
+                      layout
+                      initial={{ opacity: 0, scale: 0.9 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      className="relative group rounded-xl overflow-hidden border-2 border-gray-200 dark:border-gray-700 aspect-[4/3]"
+                    >
+                      <img src={url} alt={`Property photo ${index + 1}`} className="w-full h-full object-cover" />
+
+                      {/* Overlay with actions */}
+                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
+                        {/* Replace button */}
+                        <label className="p-2 bg-white/90 rounded-lg cursor-pointer hover:bg-white transition-colors" title="Replace photo">
+                          <RefreshCw className="w-5 h-5 text-indigo-600" />
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) handleReplacePhoto(index, file);
+                            }}
+                          />
+                        </label>
+                        {/* Delete button */}
+                        <button
+                          onClick={() => handleDeletePhoto(index)}
+                          className="p-2 bg-red-500/90 rounded-lg hover:bg-red-600 transition-colors"
+                          title="Delete photo"
+                        >
+                          <Trash2 className="w-5 h-5 text-white" />
+                        </button>
+                      </div>
+
+                      {/* Loading overlay */}
+                      {deletingPhoto === index && (
+                        <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                          <Loader2 className="w-6 h-6 text-white animate-spin" />
+                        </div>
+                      )}
+
+                      {/* Photo number badge */}
+                      <div className="absolute top-2 left-2 px-2 py-0.5 bg-black/60 text-white text-xs rounded-md">
+                        {index + 1}
+                      </div>
+                    </motion.div>
+                  ))}
+
+                  {/* Add more card */}
+                  <button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingPhotos}
+                    className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 aspect-[4/3] hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 transition-colors"
+                  >
+                    <Upload className="w-8 h-8 text-gray-400" />
+                    <span className="text-sm text-gray-500 dark:text-gray-400">Add More</span>
+                  </button>
+                </div>
+              ) : (
+                /* Empty State */
+                <button
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={uploadingPhotos}
+                  className="w-full py-16 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/30 dark:hover:bg-indigo-900/10 transition-all flex flex-col items-center gap-3"
+                >
+                  <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                    <Camera className="w-8 h-8 text-gray-400" />
+                  </div>
+                  <div className="text-center">
+                    <p className="font-medium text-gray-700 dark:text-gray-300">No photos uploaded yet</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Click to upload property photos (JPG, PNG, WebP)</p>
+                  </div>
+                </button>
+              )}
+
+              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+                <p className="text-sm text-blue-700 dark:text-blue-300">
+                  💡 <strong>Tips:</strong> Upload clear, well-lit photos. Show rooms, bathrooms, common areas, and the building exterior. Hover over any photo to replace or delete it.
+                </p>
               </div>
             </div>
           )}
