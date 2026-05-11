@@ -88,6 +88,18 @@ const startServer = async () => {
     await connectDatabase();
     const server = app.listen(PORT, '0.0.0.0', () => {
       console.log(`🏠 Accommodation Service running on port ${PORT} [${config.nodeEnv}]`);
+
+      // ─── Keep-alive: Prevent Render free tier from sleeping ─────────
+      if (config.nodeEnv === 'production') {
+        const KEEP_ALIVE_INTERVAL = 14 * 60 * 1000; // 14 minutes
+        const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://careerpilot-ai-powered-career-guidance.onrender.com';
+        setInterval(() => {
+          const https = require('https');
+          https.get(`${selfUrl}/health`, () => {}).on('error', () => {});
+          console.log('🏓 Keep-alive ping sent');
+        }, KEEP_ALIVE_INTERVAL);
+        console.log(`⏰ Keep-alive pinger active (every 14min)`);
+      }
     });
 
     // Graceful shutdown
