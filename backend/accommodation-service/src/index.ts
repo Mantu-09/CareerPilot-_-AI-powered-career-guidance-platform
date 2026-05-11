@@ -98,8 +98,8 @@ const startServer = async () => {
     };
     process.on('SIGTERM', () => shutdown('SIGTERM'));
     process.on('SIGINT', () => shutdown('SIGINT'));
-    process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
-    process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });
+    process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); });
+    process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); });
   } catch (error) {
     console.error('❌ Failed to start Accommodation Service:', error);
     process.exit(1);

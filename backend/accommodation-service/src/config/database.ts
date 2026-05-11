@@ -18,8 +18,8 @@ const postgresConfig: Options = {
   password: process.env.DB_PASSWORD || 'mantu3503',
   logging: isProduction ? false : console.log,
   pool: {
-    max: 20,
-    min: 5,
+    max: isProduction ? 5 : 10,
+    min: 1,
     acquire: 60000,
     idle: 10000
   },
@@ -30,8 +30,9 @@ const postgresConfig: Options = {
   },
   dialectOptions: (isProduction || process.env.DB_SSL === 'true') ? {
     ssl: {
-      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
-    }
+      rejectUnauthorized: false
+    },
+    connectTimeout: 30000
   } : {}
 };
 
