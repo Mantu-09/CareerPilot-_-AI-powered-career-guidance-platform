@@ -1194,7 +1194,7 @@ const PropertyDetailPage: React.FC = () => {
                                         }`}>
                                           {room.available_beds > 0 
                                             ? `${Math.min(room.available_beds, bedsPerRoom)}/${bedsPerRoom} available` 
-                                            : 'Full'}
+                                            : 'Booked'}
                                         </p>
                                       </div>
                                     </div>
