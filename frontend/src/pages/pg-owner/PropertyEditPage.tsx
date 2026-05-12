@@ -130,7 +130,7 @@ const PropertyEditPage: React.FC = () => {
               return Array.isArray(h) ? h.filter((u: string) => typeof u === 'string' && u.startsWith('http')) : [];
             } catch { return []; }
           })(),
-          gate_closing_time: p.gate_closing_time || '',
+          gate_closing_time: p.gate_closing_time ? p.gate_closing_time.substring(0, 5) : '',
           visitor_allowed: p.visitor_allowed || false,
           visitor_timing: p.visitor_timing || '',
           opposite_gender_allowed: p.opposite_gender_allowed || false,

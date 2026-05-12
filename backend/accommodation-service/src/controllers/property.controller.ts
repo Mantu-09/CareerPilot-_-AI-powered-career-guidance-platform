@@ -502,6 +502,13 @@ export const updateProperty = async (req: Request, res: Response) => {
       updateData.meals_provided = JSON.stringify(updateData.meals_provided);
     }
 
+    if (updateData.gate_closing_time === '') {
+      updateData.gate_closing_time = null;
+    }
+    if (updateData.visitor_timing === '') {
+      updateData.visitor_timing = null;
+    }
+
     await property.update(updateData);
 
     // Update amenities if provided
