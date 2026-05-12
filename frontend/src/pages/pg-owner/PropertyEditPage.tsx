@@ -42,6 +42,10 @@ interface Property {
   status: string;
   amenities: string[];
   photos: string[];
+  gate_closing_time: string;
+  visitor_allowed: boolean;
+  visitor_timing: string;
+  opposite_gender_allowed: boolean;
 }
 
 const PropertyEditPage: React.FC = () => {
@@ -125,7 +129,11 @@ const PropertyEditPage: React.FC = () => {
               const h = typeof p.highlights === 'string' ? JSON.parse(p.highlights) : p.highlights;
               return Array.isArray(h) ? h.filter((u: string) => typeof u === 'string' && u.startsWith('http')) : [];
             } catch { return []; }
-          })()
+          })(),
+          gate_closing_time: p.gate_closing_time || '',
+          visitor_allowed: p.visitor_allowed || false,
+          visitor_timing: p.visitor_timing || '',
+          opposite_gender_allowed: p.opposite_gender_allowed || false,
         });
       } else {
         setError(data?.message || 'Failed to load property');
@@ -144,7 +152,9 @@ const PropertyEditPage: React.FC = () => {
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
+    const target = e.target;
+    const name = target.name;
+    const value = target.type === 'checkbox' ? (target as HTMLInputElement).checked : target.value;
     setProperty(prev => prev ? { ...prev, [name]: value } : null);
   };
 
@@ -542,6 +552,73 @@ const PropertyEditPage: React.FC = () => {
                   <option value="girls">Girls Only</option>
                   <option value="co-ed">Co-Ed</option>
                 </select>
+              </div>
+
+              {/* House Rules Section */}
+              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 space-y-6">
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">House Rules</h3>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                      Gate Closing Time
+                    </label>
+                    <input
+                      type="time"
+                      name="gate_closing_time"
+                      value={property.gate_closing_time}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      placeholder="e.g. 22:00"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-3 cursor-pointer mt-7">
+                      <input
+                        type="checkbox"
+                        name="opposite_gender_allowed"
+                        checked={property.opposite_gender_allowed}
+                        onChange={handleInputChange}
+                        className="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      />
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                        Allow Opposite Gender (in common areas)
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                  <label className="flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      name="visitor_allowed"
+                      checked={property.visitor_allowed}
+                      onChange={handleInputChange}
+                      className="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                    />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      Visitors Allowed
+                    </span>
+                  </label>
+
+                  {property.visitor_allowed && (
+                    <div className="pl-8 transition-all">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                        Visitor Timings
+                      </label>
+                      <input
+                        type="text"
+                        name="visitor_timing"
+                        value={property.visitor_timing}
+                        onChange={handleInputChange}
+                        className="w-full md:w-1/2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        placeholder="e.g., 10:00 AM to 8:00 PM"
+                      />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
