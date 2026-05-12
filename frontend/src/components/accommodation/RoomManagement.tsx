@@ -10,7 +10,12 @@ import {
   DoorOpen,
   Snowflake,
   Sofa,
-  Bath
+  Bath,
+  CheckCircle,
+  XCircle,
+  Wrench,
+  ChevronDown,
+  Loader2
 } from 'lucide-react';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 
@@ -31,7 +36,14 @@ interface Room {
   is_balcony: boolean;
   is_ac: boolean;
   is_furnished: boolean;
+  is_available?: boolean;
 }
+
+const ROOM_STATUSES = [
+  { value: 'available', label: 'Available', icon: CheckCircle, color: 'text-green-600', bg: 'bg-green-100 dark:bg-green-900/40', textColor: 'text-green-700 dark:text-green-300' },
+  { value: 'booked', label: 'Fully Booked', icon: XCircle, color: 'text-red-600', bg: 'bg-red-100 dark:bg-red-900/40', textColor: 'text-red-700 dark:text-red-300' },
+  { value: 'maintenance', label: 'Under Maintenance', icon: Wrench, color: 'text-amber-600', bg: 'bg-amber-100 dark:bg-amber-900/40', textColor: 'text-amber-700 dark:text-amber-300' },
+];
 
 interface RoomManagementProps {
   propertyId: string;
@@ -54,6 +66,8 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
   const [editingRoom, setEditingRoom] = useState<Room | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [statusMenuOpen, setStatusMenuOpen] = useState<string | null>(null);
+  const [updatingStatus, setUpdatingStatus] = useState<string | null>(null);
 
   const emptyRoom: Room = {
     room_number: '',
@@ -183,6 +197,42 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
     setEditingRoom(null);
     setFormData(emptyRoom);
     setError(null);
+  };
+
+  const handleStatusChange = async (room: Room, status: string) => {
+    if (!room.id) return;
+    setUpdatingStatus(room.id);
+    setStatusMenuOpen(null);
+    try {
+      const updateData: any = { ...room, property_id: propertyId };
+      if (status === 'available') {
+        updateData.is_available = true;
+        updateData.available_beds = room.total_beds;
+      } else if (status === 'booked') {
+        updateData.is_available = true;
+        updateData.available_beds = 0;
+      } else {
+        updateData.is_available = false;
+        updateData.available_beds = 0;
+      }
+      const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/rooms/${room.id}`, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updateData)
+      });
+      const data = await res.json();
+      if (data.success) {
+        setSuccessMessage(`Room marked as "${ROOM_STATUSES.find(s => s.value === status)?.label}"!`);
+        setTimeout(() => setSuccessMessage(null), 3000);
+        fetchRooms();
+      } else { setError(data.message || 'Failed to update'); }
+    } catch { setError('Failed to update room status'); }
+    finally { setUpdatingStatus(null); }
+  };
+
+  const getRoomStatus = (room: Room): string => {
+    if (room.is_available === false) return 'maintenance';
+    if (room.available_beds === 0) return 'booked';
+    return 'available';
   };
 
   // Group rooms by type for display
@@ -504,17 +554,30 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
               {/* Rooms */}
               <div className="divide-y">
                 {roomsByType[type.value].map(room => (
-                  <div key={room.id} className="p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <div key={room.id} className={`p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 ${room.is_available === false ? 'opacity-60' : ''}`}>
                     <div className="flex items-center gap-4">
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                        room.available_beds > 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                        getRoomStatus(room) === 'available' ? 'bg-green-100 text-green-700' :
+                        getRoomStatus(room) === 'booked' ? 'bg-red-100 text-red-700' :
+                        'bg-amber-100 text-amber-700'
                       }`}>
                         <Bed className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">
-                          {room.room_name || `Room ${room.room_number || ''}`}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-medium text-gray-900 dark:text-white">
+                            {room.room_name || `Room ${room.room_number || ''}`}
+                          </p>
+                          {(() => {
+                            const st = ROOM_STATUSES.find(s => s.value === getRoomStatus(room))!;
+                            return (
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${st.bg} ${st.textColor}`}>
+                                <st.icon className="w-3 h-3" />
+                                {st.label}
+                              </span>
+                            );
+                          })()}
+                        </div>
                         <p className="text-sm text-gray-500">
                           Floor {room.floor_number} • {room.available_beds}/{room.total_beds} beds available
                           {room.is_ac && ' • AC'}
@@ -523,12 +586,45 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2">
                       <span className="font-semibold text-gray-900 dark:text-white">
                         ₹{room.rent_per_bed.toLocaleString()}/bed
                       </span>
                       {!readOnly && (
                         <>
+                          {/* Status Dropdown */}
+                          <div className="relative">
+                            <button
+                              onClick={() => setStatusMenuOpen(statusMenuOpen === room.id ? null : room.id!)}
+                              disabled={updatingStatus === room.id}
+                              className={`flex items-center gap-1 px-2 py-1.5 text-xs font-medium rounded-lg border transition ${
+                                getRoomStatus(room) === 'available' ? 'border-green-300 dark:border-green-700 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30' :
+                                getRoomStatus(room) === 'booked' ? 'border-red-300 dark:border-red-700 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30' :
+                                'border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30'
+                              }`}
+                              title="Change room status"
+                            >
+                              {updatingStatus === room.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <ChevronDown className="w-3 h-3" />}
+                              Status
+                            </button>
+                            {statusMenuOpen === room.id && (
+                              <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 py-1">
+                                {ROOM_STATUSES.map(st => (
+                                  <button
+                                    key={st.value}
+                                    onClick={() => handleStatusChange(room, st.value)}
+                                    className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition ${
+                                      getRoomStatus(room) === st.value ? 'font-semibold' : ''
+                                    }`}
+                                  >
+                                    <st.icon className={`w-4 h-4 ${st.color}`} />
+                                    <span className="text-gray-700 dark:text-gray-300">{st.label}</span>
+                                    {getRoomStatus(room) === st.value && <CheckCircle className="w-3 h-3 ml-auto text-indigo-600" />}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+                          </div>
                           <button
                             onClick={() => startEdit(room)}
                             className="p-2 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
