@@ -990,7 +990,7 @@ const PropertyDetailPage: React.FC = () => {
                           <span className="text-2xl">🚪</span>
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">Gate Closing Time</p>
-                            <p className="text-gray-500 dark:text-gray-400 text-sm">{property.gate_closing_time}</p>
+                            <p className="text-gray-500 dark:text-gray-400 text-sm">{property.gate_closing_time.substring(0, 5)}</p>
                           </div>
                         </div>
                       )}
