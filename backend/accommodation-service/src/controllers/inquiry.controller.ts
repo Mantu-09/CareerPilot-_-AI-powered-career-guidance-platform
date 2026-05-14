@@ -586,6 +586,56 @@ export const respondToReview = async (req: Request, res: Response) => {
 };
 
 /**
+ * Update review (only by review owner)
+ */
+export const updateReview = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const {
+      student_id,
+      overall_rating,
+      cleanliness_rating,
+      location_rating,
+      value_rating,
+      safety_rating,
+      amenities_rating,
+      food_rating,
+      review_text,
+    } = req.body;
+
+    if (!student_id) {
+      return res.status(400).json({ success: false, message: 'Student ID is required' });
+    }
+
+    const review = await PropertyReview.findByPk(id);
+    if (!review) {
+      return res.status(404).json({ success: false, message: 'Review not found' });
+    }
+
+    // Only the reviewer can edit their own review
+    if (review.student_id !== student_id) {
+      return res.status(403).json({ success: false, message: 'You are not authorized to edit this review' });
+    }
+
+    await review.update({
+      overall_rating: overall_rating ?? review.overall_rating,
+      cleanliness_rating: cleanliness_rating ?? review.cleanliness_rating,
+      location_rating: location_rating ?? review.location_rating,
+      value_rating: value_rating ?? review.value_rating,
+      safety_rating: safety_rating ?? review.safety_rating,
+      amenities_rating: amenities_rating ?? review.amenities_rating,
+      food_rating: food_rating ?? review.food_rating,
+      review_text: review_text ?? review.review_text,
+    });
+
+    res.json({ success: true, message: 'Review updated successfully', data: review });
+  } catch (error) {
+    console.error('Error updating review:', error);
+    res.status(500).json({ success: false, message: 'Failed to update review' });
+  }
+};
+
+/**
  * Delete review (only by review owner)
  */
 export const deleteReview = async (req: Request, res: Response) => {
