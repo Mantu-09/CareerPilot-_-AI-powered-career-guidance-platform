@@ -236,11 +236,13 @@ const OwnerDashboard: React.FC = () => {
   );
 };
 
-// Properties List Page
 const OwnerProperties: React.FC = () => {
   const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
   const [properties, setProperties] = useState<any[]>([]);
+  const [deleteConfirm, setDeleteConfirm] = useState<{ id: string; name: string } | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const fetchProperties = useCallback(async () => {
     if (!user?.id || !token) return;
@@ -291,6 +293,33 @@ const OwnerProperties: React.FC = () => {
   }, [token, user?.email, user?.firstName, user?.id, user?.lastName, user?.pgOwnerVerified, user?.phone]);
 
   useEffect(() => { fetchProperties(); }, [fetchProperties]);
+
+  const handleDeleteProperty = async () => {
+    if (!deleteConfirm || !token) return;
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${deleteConfirm.id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const text = await res.text();
+      let data: any;
+      try { data = JSON.parse(text); } catch { data = null; }
+
+      if (res.ok && data?.success) {
+        setProperties(prev => prev.filter(p => p.id !== deleteConfirm.id));
+        setDeleteConfirm(null);
+      } else {
+        setDeleteError(data?.message || 'Failed to delete property. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error deleting property:', err);
+      setDeleteError('Server error. Please try again later.');
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   return (
     <div className="p-6">
@@ -354,13 +383,19 @@ const OwnerProperties: React.FC = () => {
                       {property.available_beds || 0} / {property.total_beds || 0}
                     </td>
                     <td className="px-6 py-4">
-                      <div className="flex gap-2">
+                      <div className="flex items-center gap-2">
                         <Link to={`/pg-owner/properties/${property.id}/edit`} className="text-indigo-600 hover:underline text-sm">
                           Edit
                         </Link>
                         <Link to={`/accommodation/${property.id}`} target="_blank" className="text-gray-600 dark:text-gray-300 hover:underline text-sm">
                           View
                         </Link>
+                        <button
+                          onClick={() => setDeleteConfirm({ id: property.id, name: property.property_name })}
+                          className="text-red-500 hover:text-red-700 hover:underline text-sm transition-colors"
+                        >
+                          Delete
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -370,6 +405,81 @@ const OwnerProperties: React.FC = () => {
           </div>
         </div>
       )}
+
+      {/* Delete Confirmation Modal */}
+      <AnimatePresence>
+        {deleteConfirm && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+            onClick={() => !deleting && setDeleteConfirm(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-md w-full p-6 border border-gray-200 dark:border-gray-700"
+            >
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center flex-shrink-0">
+                  <svg className="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Delete Property</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">This action cannot be undone</p>
+                </div>
+              </div>
+
+              <p className="text-gray-700 dark:text-gray-300 mb-2">
+                Are you sure you want to delete <strong className="text-gray-900 dark:text-white">"{deleteConfirm.name}"</strong>?
+              </p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
+                This will remove the property from public listings (Find PG). It will no longer be visible to students or tenants searching for accommodation.
+              </p>
+
+              {deleteError && (
+                <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-sm text-red-700 dark:text-red-400">
+                  {deleteError}
+                </div>
+              )}
+
+              <div className="flex gap-3 justify-end">
+                <button
+                  onClick={() => { setDeleteConfirm(null); setDeleteError(null); }}
+                  disabled={deleting}
+                  className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  onClick={handleDeleteProperty}
+                  disabled={deleting}
+                  className="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-700 rounded-lg transition-colors flex items-center gap-2 disabled:opacity-50"
+                >
+                  {deleting ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      Deleting...
+                    </>
+                  ) : (
+                    <>
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                      Delete Property
+                    </>
+                  )}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
