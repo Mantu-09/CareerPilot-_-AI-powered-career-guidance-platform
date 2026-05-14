@@ -481,6 +481,8 @@ const PropertyDetailPage: React.FC = () => {
   const [showReviewForm, setShowReviewForm] = useState(false);
   const [reviewSubmitting, setReviewSubmitting] = useState(false);
   const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
+  const [editingReview, setEditingReview] = useState<{ id: string; rating: number; comment: string; cleanliness: number; location: number; value: number; amenities: number; food: number } | null>(null);
+  const [editSubmitting, setEditSubmitting] = useState(false);
   const [newReview, setNewReview] = useState({
     rating: 0,
     comment: '',
@@ -653,6 +655,59 @@ const PropertyDetailPage: React.FC = () => {
       alert('Failed to delete review. Please try again.');
     } finally {
       setDeletingReviewId(null);
+    }
+  };
+
+  // Start editing a review - pre-populate form with existing values
+  const handleStartEdit = (review: Review) => {
+    setEditingReview({
+      id: review.id,
+      rating: review.overall_rating || review.rating || 0,
+      comment: review.review_text || review.comment || '',
+      cleanliness: review.categories?.cleanliness || 0,
+      location: review.categories?.location || 0,
+      value: review.categories?.value || 0,
+      amenities: review.categories?.amenities || 0,
+      food: review.categories?.food || 0,
+    });
+    setShowReviewForm(false); // close write-new form if open
+  };
+
+  // Submit edited review
+  const handleUpdateReview = async () => {
+    if (!isAuthenticated || !user || !editingReview) return;
+    if (editingReview.rating === 0 || !editingReview.comment.trim()) return;
+
+    setEditSubmitting(true);
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/reviews/${editingReview.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          student_id: user.id,
+          overall_rating: editingReview.rating,
+          cleanliness_rating: editingReview.cleanliness || undefined,
+          location_rating: editingReview.location || undefined,
+          value_rating: editingReview.value || undefined,
+          amenities_rating: editingReview.amenities || undefined,
+          food_rating: editingReview.food || undefined,
+          review_text: editingReview.comment,
+        }),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        // Refresh reviews list
+        await fetchReviews();
+        setEditingReview(null);
+      } else {
+        alert(data.message || 'Failed to update review');
+      }
+    } catch (error) {
+      console.error('Error updating review:', error);
+      alert('Failed to update review. Please try again.');
+    } finally {
+      setEditSubmitting(false);
     }
   };
 
@@ -1881,32 +1936,45 @@ const PropertyDetailPage: React.FC = () => {
                                 </p>
                               </div>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1">
                               <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded">
                                 <svg className="w-4 h-4 text-yellow-400 fill-yellow-400" viewBox="0 0 20 20">
                                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                                 </svg>
                                 <span className="font-semibold text-green-700 dark:text-green-400">{review.overall_rating || review.rating}</span>
                               </div>
-                              {/* Delete button - only show for review owner */}
+                              {/* Edit & Delete — only visible to review author */}
                               {isAuthenticated && user && review.student_id === user.id && (
-                                <button
-                                  onClick={() => handleDeleteReview(review.id)}
-                                  disabled={deletingReviewId === review.id}
-                                  className="p-1.5 text-red-600 hover:bg-red-50 rounded-lg transition-colors disabled:opacity-50"
-                                  title="Delete your review"
-                                >
-                                  {deletingReviewId === review.id ? (
-                                    <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
-                                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                                    </svg>
-                                  ) : (
+                                <div className="flex items-center gap-1 ml-1">
+                                  {/* Edit button */}
+                                  <button
+                                    onClick={() => editingReview?.id === review.id ? setEditingReview(null) : handleStartEdit(review)}
+                                    className={`p-1.5 rounded-lg transition-colors ${editingReview?.id === review.id ? 'bg-indigo-100 text-indigo-600' : 'text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'}`}
+                                    title="Edit your review"
+                                  >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                                     </svg>
-                                  )}
-                                </button>
+                                  </button>
+                                  {/* Delete button */}
+                                  <button
+                                    onClick={() => handleDeleteReview(review.id)}
+                                    disabled={deletingReviewId === review.id}
+                                    className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50"
+                                    title="Delete your review"
+                                  >
+                                    {deletingReviewId === review.id ? (
+                                      <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                                      </svg>
+                                    ) : (
+                                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                      </svg>
+                                    )}
+                                  </button>
+                                </div>
                               )}
                             </div>
                           </div>
@@ -1919,6 +1987,90 @@ const PropertyDetailPage: React.FC = () => {
                               Helpful ({review.helpful_count})
                             </button>
                           </div>
+
+                          {/* Inline Edit Form */}
+                          <AnimatePresence>
+                            {editingReview?.id === review.id && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: 'auto' }}
+                                exit={{ opacity: 0, height: 0 }}
+                                className="mt-4 pt-4 border-t border-indigo-100 dark:border-indigo-900/30 overflow-hidden"
+                              >
+                                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">✏️ Edit Your Review</p>
+
+                                {/* Overall Rating */}
+                                <div className="mb-4">
+                                  <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Overall Rating *</label>
+                                  <div className="flex items-center gap-1">
+                                    {[1,2,3,4,5].map(star => (
+                                      <button key={star} type="button" onClick={() => setEditingReview({ ...editingReview, rating: star })} className="p-0.5">
+                                        <svg className={`w-7 h-7 ${star <= editingReview.rating ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} viewBox="0 0 20 20">
+                                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                        </svg>
+                                      </button>
+                                    ))}
+                                    <span className="ml-2 text-sm text-gray-500 dark:text-gray-400">
+                                      {['','Poor','Fair','Good','Very Good','Excellent'][editingReview.rating]}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                {/* Category Ratings */}
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+                                  {[
+                                    { key: 'cleanliness', label: 'Cleanliness', icon: '🧹' },
+                                    { key: 'location', label: 'Location', icon: '📍' },
+                                    { key: 'value', label: 'Value', icon: '💰' },
+                                    { key: 'amenities', label: 'Amenities', icon: '🛋️' },
+                                  ].map((cat) => (
+                                    <div key={cat.key} className="text-center">
+                                      <span className="text-lg">{cat.icon}</span>
+                                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{cat.label}</p>
+                                      <div className="flex justify-center gap-0.5">
+                                        {[1,2,3,4,5].map(star => (
+                                          <button key={star} type="button" onClick={() => setEditingReview({ ...editingReview, [cat.key]: star })} className="p-0.5">
+                                            <svg className={`w-3.5 h-3.5 ${star <= (editingReview[cat.key as keyof typeof editingReview] as number) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'}`} viewBox="0 0 20 20">
+                                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                                            </svg>
+                                          </button>
+                                        ))}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+
+                                {/* Comment */}
+                                <textarea
+                                  value={editingReview.comment}
+                                  onChange={(e) => setEditingReview({ ...editingReview, comment: e.target.value })}
+                                  rows={3}
+                                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none dark:bg-gray-900 dark:text-white mb-3"
+                                  placeholder="Update your experience..."
+                                />
+
+                                <div className="flex items-center justify-end gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditingReview(null)}
+                                    className="px-4 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800"
+                                  >
+                                    Cancel
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={editingReview.rating === 0 || !editingReview.comment.trim() || editSubmitting}
+                                    onClick={handleUpdateReview}
+                                    className="px-5 py-1.5 text-sm bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center gap-2"
+                                  >
+                                    {editSubmitting ? (
+                                      <><svg className="animate-spin w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"/><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>Saving...</>
+                                    ) : 'Save Changes'}
+                                  </button>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
                         </div>
                       ))}
                     </div>
