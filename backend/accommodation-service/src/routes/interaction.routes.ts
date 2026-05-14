@@ -26,6 +26,7 @@ router.post('/reviews', inquiryController.createReview);
 router.get('/reviews/property/:propertyId', inquiryController.getPropertyReviews);
 router.get('/reviews/user/:studentId', inquiryController.getUserReviews);
 router.delete('/reviews/:id', inquiryController.deleteReview);
+router.put('/reviews/:id', inquiryController.updateReview);
 router.post('/reviews/:id/helpful', inquiryController.markReviewHelpful);
 router.post('/reviews/:id/respond', inquiryController.respondToReview);
 
