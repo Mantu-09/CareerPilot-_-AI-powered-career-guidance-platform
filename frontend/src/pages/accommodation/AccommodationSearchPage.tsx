@@ -1206,6 +1206,8 @@ const AccommodationSearchPage: React.FC = () => {
             </div>
           </section>
         )}
+      </div>
+
       {/* Auth Required Modal */}
       <AnimatePresence>
         {showAuthModal && (
