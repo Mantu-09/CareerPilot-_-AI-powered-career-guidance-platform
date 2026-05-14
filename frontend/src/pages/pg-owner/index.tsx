@@ -559,17 +559,181 @@ const OwnerBookings: React.FC = () => {
 
 // Reviews Page
 const OwnerReviews: React.FC = () => {
+  const { user, token } = useAuth();
+  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      if (!user?.id || !token) return;
+      setLoading(true);
+      setError(null);
+      try {
+        // Step 1: Get owner record
+        const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
+        const params = `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`;
+        const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!ownerRes.ok) { setLoading(false); return; }
+        const ownerData = await ownerRes.json();
+        const ownerId = ownerData?.data?.id;
+        if (!ownerId) { setLoading(false); return; }
+
+        // Step 2: Get all properties for this owner
+        const propRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/${ownerId}/properties`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!propRes.ok) { setLoading(false); return; }
+        const propData = await propRes.json();
+        const properties: any[] = propData?.data?.properties || [];
+
+        if (properties.length === 0) { setLoading(false); return; }
+
+        // Step 3: Fetch reviews for each property in parallel
+        const reviewArrays = await Promise.all(
+          properties.map(async (prop: any) => {
+            try {
+              const text = await fetch(
+                `${API_BASE_URL}/api/v1/accommodation/reviews/property/${prop.id}?limit=50`,
+                { headers: { 'Authorization': `Bearer ${token}` } }
+              ).then(r => r.text());
+              const data = JSON.parse(text);
+              const propReviews = data?.data?.reviews || [];
+              return propReviews.map((r: any) => ({ ...r, property_name: prop.property_name, property_id: prop.id }));
+            } catch { return []; }
+          })
+        );
+
+        const allReviews = reviewArrays.flat().sort(
+          (a: any, b: any) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+        );
+        setReviews(allReviews);
+      } catch (err) {
+        console.error('Error fetching owner reviews:', err);
+        setError('Failed to load reviews. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchReviews();
+  }, [user?.id, user?.firstName, user?.lastName, user?.email, user?.phone, token]);
+
+  const avgRating = reviews.length > 0
+    ? (reviews.reduce((sum, r) => sum + (r.overall_rating || 0), 0) / reviews.length).toFixed(1)
+    : '0.0';
+
+  const renderStars = (rating: number) => (
+    <div className="flex items-center gap-0.5">
+      {[1, 2, 3, 4, 5].map(s => (
+        <svg key={s} className={`w-4 h-4 ${s <= Math.round(rating) ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Reviews</h1>
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
-        <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-          <span className="text-3xl">⭐</span>
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Reviews Yet</h3>
-        <p className="text-gray-500 dark:text-gray-400">When students review your properties, they'll appear here.</p>
-      </div>
+      ) : error ? (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
+          {error}
+        </div>
+      ) : reviews.length === 0 ? (
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+          <div className="w-16 h-16 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">⭐</span>
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Reviews Yet</h3>
+          <p className="text-gray-500 dark:text-gray-400">When students review your properties, they'll appear here.</p>
+        </div>
+      ) : (
+        <>
+          {/* Summary Card */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5 text-center">
+              <p className="text-4xl font-bold text-indigo-600 mb-1">{avgRating}</p>
+              {renderStars(parseFloat(avgRating))}
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Average Rating</p>
+            </div>
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5 text-center">
+              <p className="text-4xl font-bold text-indigo-600 mb-1">{reviews.length}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-5">Total Reviews</p>
+            </div>
+            <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5 text-center">
+              <p className="text-4xl font-bold text-indigo-600 mb-1">
+                {reviews.filter(r => r.overall_rating >= 4).length}
+              </p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 mt-5">Positive Reviews (4★+)</p>
+            </div>
+          </div>
+
+          {/* Reviews List */}
+          <div className="space-y-4">
+            {reviews.map((review: any) => (
+              <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
+                <div className="flex items-start justify-between gap-4 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center text-indigo-600 dark:text-indigo-300 font-bold text-sm flex-shrink-0">
+                      {(review.review_title || 'S')?.charAt(0)?.toUpperCase()}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900 dark:text-white text-sm">
+                        {review.review_title || 'Anonymous Student'}
+                      </p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {review.property_name} · {review.created_at ? new Date(review.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded-lg flex-shrink-0">
+                    <svg className="w-4 h-4 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span className="font-bold text-yellow-700 dark:text-yellow-400 text-sm">{review.overall_rating}</span>
+                  </div>
+                </div>
+
+                {review.review_text && (
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-3">{review.review_text}</p>
+                )}
+
+                {/* Sub-ratings */}
+                {(review.cleanliness_rating || review.location_rating || review.value_rating || review.amenities_rating) && (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3">
+                    {[
+                      { label: 'Cleanliness', val: review.cleanliness_rating },
+                      { label: 'Location', val: review.location_rating },
+                      { label: 'Value', val: review.value_rating },
+                      { label: 'Amenities', val: review.amenities_rating },
+                    ].filter(x => x.val).map(({ label, val }) => (
+                      <div key={label} className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2 text-center">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{label}</p>
+                        <p className="font-semibold text-gray-900 dark:text-white text-sm">{val} ⭐</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {/* Owner response (if any) */}
+                {review.owner_response && (
+                  <div className="mt-3 bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-400 rounded-r-lg p-3">
+                    <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Your Response</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{review.owner_response}</p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 };
