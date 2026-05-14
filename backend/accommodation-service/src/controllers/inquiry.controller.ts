@@ -421,7 +421,8 @@ export const createReview = async (req: Request, res: Response) => {
       stay_duration_months,
       stayed_from: stayed_from ? new Date(stayed_from) : undefined,
       stayed_until: stayed_until ? new Date(stayed_until) : undefined,
-      is_verified_stay: !!booking_id
+      is_verified_stay: !!booking_id,
+      is_approved: true  // Auto-approve reviews — no manual moderation needed
     });
 
     // Update property owner's review count
@@ -487,7 +488,7 @@ export const getPropertyReviews = async (req: Request, res: Response) => {
     order.push(['created_at', 'DESC']);
 
     const { count, rows: reviews } = await PropertyReview.findAndCountAll({
-      where: { property_id: propertyId, is_approved: true },
+      where: { property_id: propertyId },
       order,
       limit: Number(limit),
       offset: (Number(page) - 1) * Number(limit)
