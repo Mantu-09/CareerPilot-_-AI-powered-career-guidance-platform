@@ -779,6 +779,96 @@ const PropertyDetailPage: React.FC = () => {
     );
   }
 
+  // Auth gate — unauthenticated users must log in to view property details
+  if (!isAuthenticated) {
+    const redirectTo = encodeURIComponent(`/accommodation/${id}`);
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-indigo-50/30 to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center px-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-md w-full"
+        >
+          {/* Card */}
+          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
+            {/* Gradient header */}
+            <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 p-10 text-center relative overflow-hidden">
+              <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+              <div className="relative">
+                <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                  <span className="text-4xl">🔒</span>
+                </div>
+                <h1 className="text-2xl font-bold text-white mb-2">Members Only</h1>
+                <p className="text-indigo-200 text-sm leading-relaxed">
+                  Create a free account to view full property details, contact PG owners and find your perfect home.
+                </p>
+              </div>
+            </div>
+
+            {/* Benefits list */}
+            <div className="p-6">
+              <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">What you unlock</p>
+              <div className="space-y-3 mb-6">
+                {[
+                  { icon: '🖼️', title: 'Full photo gallery', desc: 'See every room & common area' },
+                  { icon: '📞', title: 'Owner contact details', desc: 'Call or WhatsApp directly' },
+                  { icon: '💬', title: 'Send inquiries', desc: 'Ask questions & book visits' },
+                  { icon: '📋', title: 'Pricing & availability', desc: 'Real-time room status' },
+                  { icon: '❤️', title: 'Wishlist & compare', desc: 'Save and shortlist PGs' },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50">
+                    <span className="text-xl flex-shrink-0">{item.icon}</span>
+                    <div>
+                      <p className="text-sm font-semibold text-gray-900 dark:text-white">{item.title}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{item.desc}</p>
+                    </div>
+                    <svg className="w-4 h-4 text-green-500 ml-auto flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                ))}
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="space-y-3">
+                <Link
+                  to={`/register?redirectTo=${redirectTo}`}
+                  className="w-full block text-center py-3.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all duration-200 shadow-lg shadow-indigo-200 dark:shadow-none"
+                >
+                  Create Free Account →
+                </Link>
+                <Link
+                  to={`/login?redirectTo=${redirectTo}`}
+                  className="w-full block text-center py-3.5 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                >
+                  Already have an account? Login
+                </Link>
+              </div>
+
+              <div className="mt-4 flex items-center justify-center gap-1 text-xs text-gray-400 dark:text-gray-500">
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Free · No spam · Unsubscribe anytime
+              </div>
+            </div>
+          </div>
+
+          {/* Back link */}
+          <div className="text-center mt-6">
+            <Link to="/accommodation" className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline flex items-center justify-center gap-1">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Back to Find PG
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
   if (!property) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">

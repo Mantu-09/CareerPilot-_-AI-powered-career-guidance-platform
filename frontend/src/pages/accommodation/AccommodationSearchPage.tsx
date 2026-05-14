@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { EmptyState } from '../../components/common';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../../seo';
+import { useAuth } from '../../context/AuthContext';
 
 // API Base URL for accommodation service
 
@@ -138,7 +139,8 @@ const popularCities = [
 ];
 
 // Property Card Component
-const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> = ({ property, viewMode }) => {
+const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; onAuthRequired: () => void }> = ({ property, viewMode, onAuthRequired }) => {
+  const { isAuthenticated } = useAuth();
   const [isWishlisted, setIsWishlisted] = useState(false);
 
   // Build image URL: prefer PropertyImage records, fall back to highlights field
@@ -279,12 +281,21 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
                 {property.available_beds} beds available
               </p>
             </div>
-            <Link
-              to={`/accommodation/${property.slug || property.id}`}
-              className="px-5 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
-            >
-              View Details
-            </Link>
+            {isAuthenticated ? (
+              <Link
+                to={`/accommodation/${property.slug || property.id}`}
+                className="px-5 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+              >
+                View Details
+              </Link>
+            ) : (
+              <button
+                onClick={onAuthRequired}
+                className="px-5 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+              >
+                View Details
+              </button>
+            )}
           </div>
         </div>
       </motion.div>
@@ -401,12 +412,21 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list' }> 
             </p>
             <span className="text-xs text-gray-500 dark:text-gray-400">{property.available_beds} beds left</span>
           </div>
-          <Link
-            to={`/accommodation/${property.slug || property.id}`}
-            className="w-full block text-center px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors text-sm"
-          >
-            View Details
-          </Link>
+          {isAuthenticated ? (
+            <Link
+              to={`/accommodation/${property.slug || property.id}`}
+              className="w-full block text-center px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors text-sm"
+            >
+              View Details
+            </Link>
+          ) : (
+            <button
+              onClick={onAuthRequired}
+              className="w-full block text-center px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors text-sm"
+            >
+              View Details
+            </button>
+          )}
         </div>
       </div>
     </motion.div>
@@ -733,6 +753,8 @@ const FilterSidebar: React.FC<{
 // Main Page Component
 const AccommodationSearchPage: React.FC = () => {
   useSEO(getSEOMetadata('/accommodation'));
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const [properties, setProperties] = useState<Property[]>([]);
   const [loading, setLoading] = useState(true);
@@ -743,6 +765,7 @@ const AccommodationSearchPage: React.FC = () => {
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [totalResults, setTotalResults] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
+  const [showAuthModal, setShowAuthModal] = useState(false);
 
   const [filters, setFilters] = useState<SearchFilters>({
     city: searchParams.get('city') || '',
@@ -1081,7 +1104,7 @@ const AccommodationSearchPage: React.FC = () => {
                   : 'space-y-4'
                 }>
                   {properties.map((property) => (
-                    <PropertyCard key={property.id} property={property} viewMode={viewMode} />
+                    <PropertyCard key={property.id} property={property} viewMode={viewMode} onAuthRequired={() => setShowAuthModal(true)} />
                   ))}
                 </div>
 
@@ -1183,7 +1206,86 @@ const AccommodationSearchPage: React.FC = () => {
             </div>
           </section>
         )}
-      </div>
+      {/* Auth Required Modal */}
+      <AnimatePresence>
+        {showAuthModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+            onClick={() => setShowAuthModal(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.9, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.9, opacity: 0, y: 20 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-gray-200 dark:border-gray-700"
+            >
+              {/* Header with gradient */}
+              <div className="relative bg-gradient-to-br from-indigo-600 to-purple-700 p-8 text-center">
+                <button
+                  onClick={() => setShowAuthModal(false)}
+                  className="absolute top-4 right-4 text-white/70 hover:text-white transition-colors"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <span className="text-3xl">🏠</span>
+                </div>
+                <h2 className="text-xl font-bold text-white mb-1">Unlock Full Details</h2>
+                <p className="text-indigo-200 text-sm">Sign in to view property details, contact owners & book your PG</p>
+              </div>
+
+              {/* Body */}
+              <div className="p-6">
+                <div className="space-y-3 mb-6">
+                  {[
+                    { icon: '📋', text: 'Full property details & room photos' },
+                    { icon: '📞', text: 'Owner contact information' },
+                    { icon: '💬', text: 'Send inquiries & book visits' },
+                    { icon: '❤️', text: 'Save properties to wishlist' },
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-center gap-3">
+                      <span className="text-lg">{item.icon}</span>
+                      <span className="text-sm text-gray-700 dark:text-gray-300">{item.text}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="space-y-3">
+                  <button
+                    onClick={() => {
+                      setShowAuthModal(false);
+                      navigate(`/login?redirectTo=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+                    }}
+                    className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition-colors"
+                  >
+                    Login to View Details
+                  </button>
+                  <button
+                    onClick={() => {
+                      setShowAuthModal(false);
+                      navigate(`/register?redirectTo=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+                    }}
+                    className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                  >
+                    Create Free Account
+                  </button>
+                </div>
+
+                <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-4">
+                  Free to join · 1,000+ PGs listed · Trusted by students
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
