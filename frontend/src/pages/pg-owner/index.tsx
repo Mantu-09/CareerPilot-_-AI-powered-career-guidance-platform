@@ -748,17 +748,212 @@ const OwnerInquiries: React.FC = () => {
 
 // Bookings Page
 const OwnerBookings: React.FC = () => {
+  const { user, token } = useAuth();
+  const [bookings, setBookings] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [updatingId, setUpdatingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchBookings = async () => {
+      if (!user?.id || !token) return;
+      setLoading(true);
+      setError(null);
+      try {
+        // Step 1: resolve owner record
+        const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
+        const params = `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`;
+        const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!ownerRes.ok) { setLoading(false); return; }
+        const ownerData = await ownerRes.json();
+        const ownerId = ownerData?.data?.id;
+        if (!ownerId) { setLoading(false); return; }
+
+        // Step 2: fetch bookings for this owner
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/bookings/owner/${ownerId}?limit=50`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) { setLoading(false); return; }
+        const data = await res.json();
+        setBookings(data?.data?.bookings || []);
+      } catch (err) {
+        console.error('Error fetching bookings:', err);
+        setError('Failed to load bookings. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBookings();
+  }, [user?.id, user?.firstName, user?.lastName, user?.email, user?.phone, token]);
+
+  const handleUpdateStatus = async (bookingId: string, status: string) => {
+    setUpdatingId(bookingId);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/bookings/${bookingId}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ booking_status: status })
+      });
+      if (res.ok) {
+        setBookings(prev => prev.map(b => b.id === bookingId ? { ...b, booking_status: status } : b));
+      }
+    } catch (err) {
+      console.error('Error updating booking:', err);
+    } finally {
+      setUpdatingId(null);
+    }
+  };
+
+  const statusColors: Record<string, string> = {
+    pending:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+    confirmed: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+    active:    'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+    completed: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400',
+    cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+    rejected:  'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+  };
+
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Bookings</h1>
 
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
-        <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-          <span className="text-3xl">📋</span>
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
-        <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Bookings Yet</h3>
-        <p className="text-gray-500 dark:text-gray-400">When students book rooms at your properties, they'll appear here.</p>
-      </div>
+      ) : error ? (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
+          {error}
+        </div>
+      ) : bookings.length === 0 ? (
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+          <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">📋</span>
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Bookings Yet</h3>
+          <p className="text-gray-500 dark:text-gray-400">When students book rooms at your properties, they'll appear here.</p>
+        </div>
+      ) : (
+        <>
+          {/* Summary bar */}
+          <div className="flex flex-wrap items-center gap-4 mb-5 text-sm">
+            <span className="font-medium text-gray-700 dark:text-gray-300">{bookings.length} total</span>
+            {['pending','confirmed','active','completed','cancelled'].map(s => {
+              const count = bookings.filter(b => b.booking_status === s).length;
+              if (count === 0) return null;
+              return (
+                <span key={s} className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[s]}`}>
+                  {count} {s}
+                </span>
+              );
+            })}
+          </div>
+
+          <div className="space-y-4">
+            {bookings.map((booking: any) => {
+              const propertyName = booking.property?.property_name || 'Property';
+              const city = booking.property?.city || '';
+
+              return (
+                <div key={booking.id} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
+                  {/* Header */}
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div>
+                      <div className="flex items-center gap-2 flex-wrap mb-1">
+                        <p className="font-semibold text-gray-900 dark:text-white text-sm">
+                          Booking #{booking.booking_number}
+                        </p>
+                        <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[booking.booking_status] || 'bg-gray-100 text-gray-600'}`}>
+                          {booking.booking_status?.charAt(0).toUpperCase() + booking.booking_status?.slice(1)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        📍 {propertyName}{city ? `, ${city}` : ''} · Booked {booking.created_at ? new Date(booking.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
+                      </p>
+                    </div>
+                    <div className="text-right flex-shrink-0">
+                      <p className="font-bold text-indigo-600 text-lg">₹{Number(booking.monthly_rent).toLocaleString()}</p>
+                      <p className="text-xs text-gray-400">/ month</p>
+                    </div>
+                  </div>
+
+                  {/* Booking details grid */}
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
+                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2.5">
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Check-in</p>
+                      <p className="text-sm font-medium text-gray-800 dark:text-white">
+                        {booking.check_in_date ? new Date(booking.check_in_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
+                      </p>
+                    </div>
+                    {booking.occupancy_type && (
+                      <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2.5">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">Room Type</p>
+                        <p className="text-sm font-medium text-gray-800 dark:text-white capitalize">
+                          {booking.occupancy_type.replace(/_/g, ' ')}
+                        </p>
+                      </div>
+                    )}
+                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2.5">
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Security Deposit</p>
+                      <p className="text-sm font-medium text-gray-800 dark:text-white">
+                        ₹{Number(booking.security_deposit || 0).toLocaleString()}
+                      </p>
+                    </div>
+                    <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2.5">
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Payment</p>
+                      <p className={`text-sm font-medium ${booking.payment_status === 'paid' ? 'text-green-600' : 'text-amber-600'}`}>
+                        {booking.payment_status?.charAt(0).toUpperCase() + booking.payment_status?.slice(1)}
+                      </p>
+                    </div>
+                    {booking.student_notes && (
+                      <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2.5 col-span-2">
+                        <p className="text-xs text-gray-500 dark:text-gray-400">Student Note</p>
+                        <p className="text-sm text-gray-700 dark:text-gray-200">{booking.student_notes}</p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Owner actions for pending bookings */}
+                  {booking.booking_status === 'pending' && (
+                    <div className="flex items-center gap-2 pt-3 border-t border-gray-100 dark:border-gray-700">
+                      <span className="text-xs text-gray-500 dark:text-gray-400 mr-auto">Awaiting your approval</span>
+                      <button
+                        onClick={() => handleUpdateStatus(booking.id, 'confirmed')}
+                        disabled={updatingId === booking.id}
+                        className="px-4 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 text-xs font-medium disabled:opacity-50"
+                      >
+                        {updatingId === booking.id ? '...' : '✅ Confirm'}
+                      </button>
+                      <button
+                        onClick={() => handleUpdateStatus(booking.id, 'rejected')}
+                        disabled={updatingId === booking.id}
+                        className="px-4 py-1.5 bg-red-500 text-white rounded-lg hover:bg-red-600 text-xs font-medium disabled:opacity-50"
+                      >
+                        ❌ Reject
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Mark as completed for active bookings */}
+                  {booking.booking_status === 'active' && (
+                    <div className="flex items-center justify-end pt-3 border-t border-gray-100 dark:border-gray-700">
+                      <button
+                        onClick={() => handleUpdateStatus(booking.id, 'completed')}
+                        disabled={updatingId === booking.id}
+                        className="px-4 py-1.5 bg-gray-600 text-white rounded-lg hover:bg-gray-700 text-xs font-medium disabled:opacity-50"
+                      >
+                        {updatingId === booking.id ? '...' : '🏁 Mark Completed'}
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 };
