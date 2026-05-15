@@ -366,10 +366,21 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
         >
           <div className="text-6xl mb-4">✅</div>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Inquiry Sent!</h3>
-          <p className="text-gray-600 mb-6">The property owner will contact you shortly.</p>
-          <button onClick={onClose} className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
-            Close
-          </button>
+          <p className="text-gray-600 dark:text-gray-400 mb-2">The property owner will contact you shortly.</p>
+          <p className="text-sm text-indigo-600 dark:text-indigo-400 mb-6">
+            You can track owner responses in <strong>My Inquiries</strong>.
+          </p>
+          <div className="flex flex-col gap-3">
+            <a
+              href="/accommodation/my-inquiries"
+              className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 flex items-center justify-center gap-2"
+            >
+              📬 View My Inquiries
+            </a>
+            <button onClick={onClose} className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+              Close
+            </button>
+          </div>
         </motion.div>
       </motion.div>
     );

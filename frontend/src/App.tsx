@@ -38,6 +38,7 @@ const AccommodationSearchPage = lazy(() =>
 const PropertyDetailPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.PropertyDetailPage }))
 );
+const MyInquiriesPage = lazy(() => import('./pages/accommodation/MyInquiriesPage'));
 
 const RoommateOnboarding = lazy(() => import('./pages/RoommateOnboarding'));
 const RoommateSearch = lazy(() => import('./pages/RoommateSearch'));
@@ -156,6 +157,7 @@ function App() {
             
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />
+            <Route path="/accommodation/my-inquiries" element={<ProtectedRoute><MyInquiriesPage /></ProtectedRoute>} />
             <Route path="/accommodation/:id" element={<PropertyDetailPage />} />
             <Route path="/pg" element={<AccommodationSearchPage />} />
             <Route path="/pg/:id" element={<PropertyDetailPage />} />
