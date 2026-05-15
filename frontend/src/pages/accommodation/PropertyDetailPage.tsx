@@ -295,26 +295,59 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
 
 // Inquiry Form Modal
 const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }> = ({ property, onClose }) => {
+  const { user } = useAuth();
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
+    name: user ? `${user.firstName || ''} ${user.lastName || ''}`.trim() : '',
+    phone: user?.phone || '',
+    email: user?.email || '',
     message: '',
     preferredMoveIn: '',
     roomType: ''
   });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1000));
-    
-    setSubmitted(true);
-    setSubmitting(false);
+    setSubmitError(null);
+
+    try {
+      const payload: any = {
+        property_id: property.id,
+        guest_name: formData.name,
+        guest_email: formData.email || undefined,
+        guest_phone: formData.phone,
+        message: formData.message || `Interested in ${formData.roomType || 'a room'} at ${property.property_name}. Preferred move-in: ${formData.preferredMoveIn || 'flexible'}.`,
+        inquiry_type: 'information',
+        source: 'website',
+      };
+
+      // Attach student_id if logged in
+      if (user?.id) payload.student_id = user.id;
+
+      // Attach preferred visit date if provided
+      if (formData.preferredMoveIn) payload.preferred_visit_date = formData.preferredMoveIn;
+
+      const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/inquiries`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setSubmitted(true);
+      } else {
+        setSubmitError(data.message || 'Failed to send inquiry. Please try again.');
+      }
+    } catch (err) {
+      console.error('Error submitting inquiry:', err);
+      setSubmitError('Network error. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (submitted) {
@@ -456,6 +489,9 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               'Send Inquiry'
             )}
           </button>
+          {submitError && (
+            <p className="text-red-600 text-sm text-center mt-2">{submitError}</p>
+          )}
         </form>
       </motion.div>
     </motion.div>
