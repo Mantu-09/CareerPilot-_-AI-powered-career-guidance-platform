@@ -200,6 +200,27 @@ export const respondToInquiry = async (req: Request, res: Response) => {
   }
 };
 
+/**
+ * Delete inquiry (owner deletes from their dashboard)
+ */
+export const deleteInquiry = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    const inquiry = await PropertyInquiry.findByPk(id);
+    if (!inquiry) {
+      return res.status(404).json({ success: false, message: 'Inquiry not found' });
+    }
+
+    await inquiry.destroy();
+
+    res.json({ success: true, message: 'Inquiry deleted successfully' });
+  } catch (error) {
+    console.error('Error deleting inquiry:', error);
+    res.status(500).json({ success: false, message: 'Failed to delete inquiry' });
+  }
+};
+
 // ============================================
 // WISHLIST CONTROLLERS
 // ============================================
