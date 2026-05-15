@@ -10,6 +10,7 @@ router.post('/inquiries', inquiryController.createInquiry);
 router.get('/inquiries/student/:studentId', inquiryController.getStudentInquiries);
 router.get('/inquiries/owner/:ownerId', inquiryController.getOwnerInquiries);
 router.post('/inquiries/:id/respond', inquiryController.respondToInquiry);
+router.delete('/inquiries/:id', inquiryController.deleteInquiry);
 
 // ============================================
 // WISHLIST ROUTES
