@@ -486,55 +486,261 @@ const OwnerProperties: React.FC = () => {
 
 // Inquiries Page
 const OwnerInquiries: React.FC = () => {
+  const { user, token } = useAuth();
   const [inquiries, setInquiries] = useState<any[]>([]);
-  
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [respondingId, setRespondingId] = useState<string | null>(null);
+  const [responseText, setResponseText] = useState('');
+  const [activeResponseId, setActiveResponseId] = useState<string | null>(null);
+
   useEffect(() => {
-    // TODO: Fetch inquiries from API
-    // fetchInquiries();
-    setInquiries([]);
-  }, []);
+    const fetchInquiries = async () => {
+      if (!user?.id || !token) return;
+      setLoading(true);
+      setError(null);
+      try {
+        // Step 1: resolve owner record
+        const ownerName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email || '';
+        const params = `?name=${encodeURIComponent(ownerName)}&email=${encodeURIComponent(user.email || '')}&phone=${encodeURIComponent(user.phone || '')}`;
+        const ownerRes = await fetch(`${API_BASE_URL}/api/v1/accommodation/owners/user/${user.id}${params}`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!ownerRes.ok) { setLoading(false); return; }
+        const ownerData = await ownerRes.json();
+        const ownerId = ownerData?.data?.id;
+        if (!ownerId) { setLoading(false); return; }
+
+        // Step 2: fetch inquiries for this owner
+        const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/inquiries/owner/${ownerId}?limit=50`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) { setLoading(false); return; }
+        const data = await res.json();
+        setInquiries(data?.data?.inquiries || []);
+      } catch (err) {
+        console.error('Error fetching inquiries:', err);
+        setError('Failed to load inquiries. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchInquiries();
+  }, [user?.id, user?.firstName, user?.lastName, user?.email, user?.phone, token]);
+
+  const handleMarkResponded = async (inquiryId: string) => {
+    if (!activeResponseId) {
+      setActiveResponseId(inquiryId);
+      setResponseText('');
+      return;
+    }
+    setRespondingId(inquiryId);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/accommodation/inquiries/${inquiryId}/respond`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ owner_response: responseText, status: 'responded' })
+      });
+      if (res.ok) {
+        setInquiries(prev => prev.map(i => i.id === inquiryId ? { ...i, status: 'responded', owner_response: responseText } : i));
+        setActiveResponseId(null);
+        setResponseText('');
+      }
+    } catch (err) {
+      console.error('Error responding to inquiry:', err);
+    } finally {
+      setRespondingId(null);
+    }
+  };
+
+  const statusColors: Record<string, string> = {
+    pending: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
+    responded: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
+    scheduled: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+    completed: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400',
+    cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+  };
+
+  const typeLabels: Record<string, string> = {
+    visit_request: '🏠 Visit Request',
+    booking: '📋 Booking',
+    information: '💬 Information',
+    callback: '📞 Callback',
+  };
 
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Inquiries</h1>
 
-      {inquiries.length === 0 ? (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-8 text-center">
-          <p className="text-gray-500 dark:text-gray-400">No inquiries yet. Your property inquiries will appear here.</p>
+      {loading ? (
+        <div className="flex items-center justify-center py-20">
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        </div>
+      ) : error ? (
+        <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
+          {error}
+        </div>
+      ) : inquiries.length === 0 ? (
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+          <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">💬</span>
+          </div>
+          <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Inquiries Yet</h3>
+          <p className="text-gray-500 dark:text-gray-400">When students send queries about your properties, they'll appear here.</p>
         </div>
       ) : (
-      <div className="space-y-4">
-        {inquiries.map((inquiry) => (
-          <div key={inquiry.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
-            <div className="flex items-start justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <h3 className="font-semibold text-gray-900 dark:text-white">{inquiry.name}</h3>
-                  <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
-                    inquiry.status === 'new' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'
-                  }`}>
-                    {inquiry.status}
-                  </span>
-                </div>
-                <p className="text-sm text-gray-500 mb-2">📍 {inquiry.property}</p>
-                <p className="text-gray-700 dark:text-gray-300">{inquiry.message}</p>
-              </div>
-              <span className="text-sm text-gray-400">{inquiry.date}</span>
-            </div>
-            <div className="mt-4 flex gap-3">
-              <a href={`tel:${inquiry.phone}`} className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 text-sm font-medium">
-                📞 Call
-              </a>
-              <a href={`https://wa.me/91${inquiry.phone}`} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#25D366] text-white rounded-lg hover:bg-[#1fb855] text-sm font-medium">
-                💬 WhatsApp
-              </a>
-              <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium">
-                Mark as Responded
-              </button>
-            </div>
+        <>
+          {/* Summary bar */}
+          <div className="flex items-center gap-4 mb-5 text-sm">
+            <span className="font-medium text-gray-700 dark:text-gray-300">{inquiries.length} total</span>
+            <span className="text-amber-600 dark:text-amber-400 font-medium">
+              {inquiries.filter(i => i.status === 'pending').length} pending
+            </span>
+            <span className="text-green-600 dark:text-green-400 font-medium">
+              {inquiries.filter(i => i.status === 'responded').length} responded
+            </span>
           </div>
-        ))}
-      </div>
+
+          <div className="space-y-4">
+            {inquiries.map((inquiry: any) => {
+              const name = inquiry.guest_name || 'Unknown Student';
+              const phone = inquiry.guest_phone || '';
+              const email = inquiry.guest_email || '';
+              const property = inquiry.property?.property_name || 'Property';
+              const city = inquiry.property?.city || '';
+              const initial = name.charAt(0).toUpperCase();
+
+              return (
+                <div key={inquiry.id} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-5">
+                  {/* Header row */}
+                  <div className="flex items-start justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center text-indigo-600 dark:text-indigo-300 font-bold text-sm flex-shrink-0">
+                        {initial}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="font-semibold text-gray-900 dark:text-white text-sm">{name}</p>
+                          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[inquiry.status] || 'bg-gray-100 text-gray-600'}`}>
+                            {inquiry.status?.charAt(0).toUpperCase() + inquiry.status?.slice(1)}
+                          </span>
+                          <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
+                            {typeLabels[inquiry.inquiry_type] || inquiry.inquiry_type}
+                          </span>
+                        </div>
+                        <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                          📍 {property}{city ? `, ${city}` : ''} · {inquiry.created_at ? new Date(inquiry.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Contact details */}
+                  <div className="flex flex-wrap gap-3 mb-3 text-xs">
+                    {phone && (
+                      <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 px-2 py-1 rounded-lg">
+                        📞 {phone}
+                      </span>
+                    )}
+                    {email && (
+                      <span className="flex items-center gap-1 text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-700 px-2 py-1 rounded-lg">
+                        ✉️ {email}
+                      </span>
+                    )}
+                    {inquiry.preferred_visit_date && (
+                      <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded-lg">
+                        📅 Visit: {new Date(inquiry.preferred_visit_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
+                        {inquiry.preferred_time_slot && ` · ${inquiry.preferred_time_slot}`}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Message */}
+                  <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-3 mb-3">
+                    <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">"{inquiry.message}"</p>
+                  </div>
+
+                  {/* Owner response (if already responded) */}
+                  {inquiry.owner_response && (
+                    <div className="bg-indigo-50 dark:bg-indigo-900/20 border-l-4 border-indigo-400 rounded-r-lg p-3 mb-3">
+                      <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-1">Your Response</p>
+                      <p className="text-sm text-gray-700 dark:text-gray-300">{inquiry.owner_response}</p>
+                    </div>
+                  )}
+
+                  {/* Inline response box */}
+                  {activeResponseId === inquiry.id && (
+                    <div className="mb-3">
+                      <textarea
+                        rows={2}
+                        value={responseText}
+                        onChange={e => setResponseText(e.target.value)}
+                        placeholder="Type your response to this inquiry..."
+                        className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 resize-none dark:bg-gray-900 dark:text-white"
+                      />
+                    </div>
+                  )}
+
+                  {/* Action buttons */}
+                  <div className="flex flex-wrap items-center gap-2 mt-2">
+                    {phone && (
+                      <a
+                        href={`tel:${phone}`}
+                        className="px-3 py-1.5 bg-green-600 text-white rounded-lg hover:bg-green-700 text-xs font-medium flex items-center gap-1"
+                      >
+                        📞 Call
+                      </a>
+                    )}
+                    {phone && (
+                      <a
+                        href={`https://wa.me/91${phone.replace(/\D/g, '')}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3 py-1.5 bg-[#25D366] text-white rounded-lg hover:bg-[#1fb855] text-xs font-medium flex items-center gap-1"
+                      >
+                        💬 WhatsApp
+                      </a>
+                    )}
+                    {email && (
+                      <a
+                        href={`mailto:${email}`}
+                        className="px-3 py-1.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 text-xs font-medium flex items-center gap-1"
+                      >
+                        ✉️ Email
+                      </a>
+                    )}
+                    {inquiry.status !== 'responded' && inquiry.status !== 'completed' && (
+                      activeResponseId === inquiry.id ? (
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => handleMarkResponded(inquiry.id)}
+                            disabled={!responseText.trim() || respondingId === inquiry.id}
+                            className="px-3 py-1.5 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-xs font-medium disabled:opacity-50 flex items-center gap-1"
+                          >
+                            {respondingId === inquiry.id ? '...' : '✅ Send Response'}
+                          </button>
+                          <button
+                            onClick={() => { setActiveResponseId(null); setResponseText(''); }}
+                            className="px-3 py-1.5 text-gray-500 dark:text-gray-400 text-xs hover:text-gray-700"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => setActiveResponseId(inquiry.id)}
+                          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-medium"
+                        >
+                          ✍️ Respond
+                        </button>
+                      )
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );
