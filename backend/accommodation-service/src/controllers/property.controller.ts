@@ -264,6 +264,11 @@ export const getPropertyById = async (req: Request, res: Response) => {
           {
             model: PropertyImage,
             as: 'images',
+          },
+          {
+            model: Amenity,
+            as: 'amenities',
+            through: { attributes: [] }
           }
         ]
       });
@@ -512,10 +517,17 @@ export const updateProperty = async (req: Request, res: Response) => {
     await property.update(updateData);
 
     // Update amenities if provided
-    if (updateData.amenities && Array.isArray(updateData.amenities)) {
-      const amenityRecords = await Amenity.findAll({
-        where: { id: { [Op.in]: updateData.amenities } }
-      });
+    if (updateData.amenities && Array.isArray(updateData.amenities) && updateData.amenities.length >= 0) {
+      const amenityValues: string[] = updateData.amenities;
+      // Detect if values look like UUIDs or names
+      const isUUID = amenityValues.length > 0 && amenityValues[0].includes('-') && amenityValues[0].length > 30;
+      const amenityRecords = amenityValues.length > 0
+        ? await Amenity.findAll({
+            where: isUUID
+              ? { id: { [Op.in]: amenityValues } }
+              : { name: { [Op.in]: amenityValues.map((a: string) => a.toLowerCase().replace(/\s+/g, '_')) } }
+          })
+        : [];
       await (property as any).setAmenities(amenityRecords);
     }
 
