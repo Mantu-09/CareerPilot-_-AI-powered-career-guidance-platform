@@ -355,63 +355,82 @@ const PropertyEditPage: React.FC = () => {
     { id: 'pricing', label: 'Pricing & Settings', icon: Users }
   ];
 
-  // Full amenities master list organised by category
+  // Full amenities master list - names MUST match exactly what is in the 'amenities' DB table
   const AMENITY_GROUPS = [
     {
       label: '🛏️ Basic Facilities',
       items: [
-        { name: 'wifi', label: 'Wi-Fi' },
-        { name: 'ac', label: 'Air Conditioning' },
-        { name: 'furnished', label: 'Furnished' },
-        { name: 'washing_machine', label: 'Washing Machine' },
-        { name: 'refrigerator', label: 'Refrigerator' },
-        { name: 'tv', label: 'Television' },
-        { name: 'geyser', label: 'Geyser / Hot Water' },
-        { name: 'inverter', label: 'Inverter / Power Backup' },
-        { name: 'attached_bathroom', label: 'Attached Bathroom' },
-        { name: 'common_bathroom', label: 'Common Bathroom' },
-        { name: 'housekeeping', label: 'Housekeeping' },
-        { name: 'laundry', label: 'Laundry Service' },
+        { name: 'wifi',             label: 'WiFi / Internet' },
+        { name: 'power_backup',     label: 'Power Backup / Inverter' },
+        { name: 'water_supply',     label: '24x7 Water Supply' },
+        { name: 'geyser',           label: 'Geyser / Hot Water' },
+        { name: 'washing_machine',  label: 'Washing Machine' },
+        { name: 'fridge',           label: 'Refrigerator' },
+        { name: 'tv',               label: 'TV' },
+        { name: 'microwave',        label: 'Microwave' },
+        { name: 'iron',             label: 'Iron' },
+        { name: 'housekeeping',     label: 'Housekeeping' },
+        { name: 'laundry_service',  label: 'Laundry Service' },
+        { name: 'lift',             label: 'Lift / Elevator' },
+      ]
+    },
+    {
+      label: '🛋️ Comfort & Furnishing',
+      items: [
+        { name: 'ac',               label: 'Air Conditioning' },
+        { name: 'cooler',           label: 'Air Cooler' },
+        { name: 'fan',              label: 'Ceiling Fan' },
+        { name: 'attached_bathroom',label: 'Attached Bathroom' },
+        { name: 'attached_balcony', label: 'Attached Balcony' },
+        { name: 'furnished',        label: 'Fully Furnished' },
+        { name: 'wardrobe',         label: 'Wardrobe' },
+        { name: 'study_table',      label: 'Study Table & Chair' },
+        { name: 'bed',              label: 'Bed with Mattress' },
       ]
     },
     {
       label: '🍽️ Food & Dining',
       items: [
-        { name: 'meals_included', label: 'Meals Included' },
-        { name: 'kitchen', label: 'Common Kitchen' },
-        { name: 'microwave', label: 'Microwave' },
-        { name: 'water_purifier', label: 'Water Purifier / RO' },
-        { name: 'dining_area', label: 'Dining Area' },
+        { name: 'breakfast',        label: 'Breakfast Included' },
+        { name: 'lunch',            label: 'Lunch Included' },
+        { name: 'dinner',           label: 'Dinner Included' },
+        { name: 'kitchen_access',   label: 'Kitchen Access' },
+        { name: 'mess_facility',    label: 'Mess Facility' },
+        { name: 'ro_water',         label: 'RO Drinking Water' },
       ]
     },
     {
       label: '🔒 Security',
       items: [
-        { name: 'cctv', label: 'CCTV Cameras' },
-        { name: 'security_guard', label: 'Security Guard' },
-        { name: 'biometric', label: 'Biometric Entry' },
-        { name: 'intercom', label: 'Intercom' },
-        { name: 'fire_safety', label: 'Fire Safety' },
+        { name: 'cctv',             label: 'CCTV Surveillance' },
+        { name: 'security_guard',   label: 'Security Guard' },
+        { name: 'biometric_entry',  label: 'Biometric Entry' },
+        { name: 'fire_safety',      label: 'Fire Safety' },
+        { name: 'first_aid',        label: 'First Aid Kit' },
       ]
     },
     {
       label: '📚 Study & Work',
       items: [
-        { name: 'study_room', label: 'Study Room' },
-        { name: 'reading_table', label: 'Reading Table & Chair' },
-        { name: 'library', label: 'Library / Reading Area' },
+        { name: 'study_room',       label: 'Study Room' },
+        { name: 'reading_area',     label: 'Reading Area' },
+        { name: 'library',          label: 'Library' },
+        { name: 'quiet_hours',      label: 'Quiet Hours Policy' },
       ]
     },
     {
       label: '🏃 Recreation & Other',
       items: [
-        { name: 'gym', label: 'Gym / Fitness Area' },
-        { name: 'parking', label: 'Parking (Two-Wheeler)' },
-        { name: 'car_parking', label: 'Car Parking' },
-        { name: 'common_area', label: 'Common Lounge / Hall' },
-        { name: 'terrace', label: 'Terrace / Rooftop' },
-        { name: 'lift', label: 'Lift / Elevator' },
-        { name: 'garden', label: 'Garden / Outdoor Area' },
+        { name: 'gym',                  label: 'Gym / Fitness' },
+        { name: 'indoor_games',         label: 'Indoor Games' },
+        { name: 'common_room',          label: 'Common Room / Lounge' },
+        { name: 'rooftop_access',       label: 'Rooftop / Terrace Access' },
+        { name: 'garden',               label: 'Garden Area' },
+        { name: 'two_wheeler_parking',  label: 'Two-Wheeler Parking' },
+        { name: 'four_wheeler_parking', label: 'Car Parking' },
+        { name: 'covered_parking',      label: 'Covered Parking' },
+        { name: 'wheelchair_access',    label: 'Wheelchair Accessible' },
+        { name: 'pet_friendly',         label: 'Pet Friendly' },
       ]
     },
   ];
