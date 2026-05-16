@@ -1638,14 +1638,21 @@ const PropertyDetailPage: React.FC = () => {
                   exit={{ opacity: 0, y: -10 }}
                 >
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Amenities & Facilities</h3>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    {property.amenities?.map((amenity) => (
-                      <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                        <span className="text-2xl">{amenityIcons[amenity.name] || '✨'}</span>
-                        <span className="text-gray-700 dark:text-gray-300">{amenity.display_name}</span>
-                      </div>
-                    ))}
-                  </div>
+                  {(!property.amenities || property.amenities.length === 0) ? (
+                    <div className="py-10 text-center text-gray-400 dark:text-gray-500">
+                      <span className="text-4xl block mb-2">🏠</span>
+                      <p className="text-sm">No amenities listed yet.</p>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                      {property.amenities.map((amenity) => (
+                        <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <span className="text-2xl">{amenityIcons[amenity.name] || '✨'}</span>
+                          <span className="text-gray-700 dark:text-gray-300 text-sm">{amenity.display_name || amenity.name?.replace(/_/g, ' ')}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </motion.div>
               )}
 
