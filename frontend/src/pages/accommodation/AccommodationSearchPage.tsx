@@ -165,19 +165,28 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
   const primaryImage = rawImageUrl ? resolveImageUrl(rawImageUrl) : 
                        'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800';
 
+  // Normalize gender_preference — DB may store 'boys'/'girls'/'co-ed' or 'male'/'female'/'coed'
+  const normalizeGender = (g: string): 'male' | 'female' | 'coed' => {
+    const map: Record<string, 'male' | 'female' | 'coed'> = {
+      male: 'male', boys: 'male', boy: 'male',
+      female: 'female', girls: 'female', girl: 'female',
+      coed: 'coed', 'co-ed': 'coed', mixed: 'coed', both: 'coed',
+    };
+    return map[String(g || '').toLowerCase()] || 'coed';
+  };
+  const normalizedGender = normalizeGender(property.gender_preference);
+
   const genderBadge = {
     male: { bg: 'bg-blue-100', text: 'text-blue-700', label: 'Boys' },
     female: { bg: 'bg-pink-100', text: 'text-pink-700', label: 'Girls' },
     coed: { bg: 'bg-purple-100', text: 'text-purple-700', label: 'Co-ed' },
   };
 
-  const propertyTypeLabel = {
-    pg: 'PG',
-    hostel: 'Hostel',
-    flat: 'Flat',
-    room: 'Room',
-    apartment: 'Apartment'
+  const propertyTypeLabel: Record<string, string> = {
+    pg: 'PG', hostel: 'Hostel', flat: 'Flat', room: 'Room', apartment: 'Apartment'
   };
+  const minRent = Number(property.min_rent) || 0;
+  const maxRent = Number(property.max_rent) || 0;
 
   if (viewMode === 'list') {
     return (
@@ -214,11 +223,11 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           <div className="flex items-start justify-between">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
-                  {genderBadge[property.gender_preference].label}
+                <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[normalizedGender].bg} ${genderBadge[normalizedGender].text}`}>
+                  {genderBadge[normalizedGender].label}
                 </span>
                 <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded-full">
-                  {propertyTypeLabel[property.property_type]}
+                  {propertyTypeLabel[property.property_type] || property.property_type || 'PG'}
                 </span>
                 {property.is_verified && (
                   <span className="text-green-500 flex items-center gap-1 text-xs">
@@ -271,9 +280,9 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-700">
             <div>
               <p className="text-2xl font-bold text-indigo-600">
-                ₹{property.min_rent.toLocaleString()}
-                {property.max_rent !== property.min_rent && (
-                  <span className="text-lg font-normal text-gray-400"> - ₹{property.max_rent.toLocaleString()}</span>
+                ₹{minRent.toLocaleString()}
+                {maxRent !== minRent && maxRent > 0 && (
+                  <span className="text-lg font-normal text-gray-400"> - ₹{maxRent.toLocaleString()}</span>
                 )}
                 <span className="text-sm font-normal text-gray-500 dark:text-gray-400">/month</span>
               </p>
@@ -333,8 +342,8 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         )}
         <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent p-3">
           <div className="flex items-center gap-2">
-            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[property.gender_preference].bg} ${genderBadge[property.gender_preference].text}`}>
-              {genderBadge[property.gender_preference].label}
+            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${genderBadge[normalizedGender].bg} ${genderBadge[normalizedGender].text}`}>
+              {genderBadge[normalizedGender].label}
             </span>
             {property.food_available && (
               <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-xs font-medium rounded-full">
@@ -407,7 +416,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         <div className="pt-2 border-t border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
             <p className="text-base font-bold text-indigo-600">
-              &#x20B9;{property.min_rent.toLocaleString()}
+              ₹{minRent.toLocaleString()}
               <span className="text-xs font-normal text-gray-500 dark:text-gray-400">/mo</span>
             </p>
             <span className="text-xs text-gray-500 dark:text-gray-400">{property.available_beds} beds left</span>
