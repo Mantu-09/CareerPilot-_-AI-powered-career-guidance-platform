@@ -434,7 +434,7 @@ const HomePage: React.FC = () => {
                     <img
                       src="/images/founder.png"
                       alt="Founder & CEO"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-contain bg-slate-900"
                     />
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
@@ -463,7 +463,7 @@ const HomePage: React.FC = () => {
                     <div className="space-y-3 text-white/90 text-sm">
                       <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
                         <GraduationCap className="w-5 h-5 text-purple-300" />
-                        <span>B.Tech CSE (3 Year Student)</span>
+                        <span>B.Tech CSE Student</span>
                       </div>
                       <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
                         <Award className="w-5 h-5 text-purple-300" />
@@ -471,7 +471,7 @@ const HomePage: React.FC = () => {
                       </div>
                       <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
                         <Target className="w-5 h-5 text-purple-300" />
-                        <span>5+ Years in EdTech</span>
+                        <span>3+ Years in EdTech</span>
                       </div>
                     </div>
                     
