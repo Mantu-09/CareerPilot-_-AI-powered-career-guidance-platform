@@ -2166,7 +2166,7 @@ const PropertyDetailPage: React.FC = () => {
                     </div>
                   )}
 
-                  {property.owner.response_rate && (
+                  {property.owner.response_rate != null && property.owner.response_rate > 0 && (
                     <p className="text-gray-500 dark:text-gray-400 text-sm">
                       Response rate: <span className="font-medium text-green-600">{property.owner.response_rate}%</span>
                     </p>
