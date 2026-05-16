@@ -1,6 +1,10 @@
 const LOCAL_API_BASE_URL = 'http://localhost:3001';
 const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
 
+// Accommodation service runs on a SEPARATE service on Render
+const LOCAL_ACCOM_BASE_URL = 'http://localhost:3009/api/v1/accommodation';
+const PROD_ACCOM_BASE_URL = 'https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/accommodation';
+
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
 const isLocalHost = (host: string): boolean =>
@@ -19,5 +23,14 @@ export const getApiBaseUrl = (): string => {
   return PROD_API_BASE_URL;
 };
 
-export const API_BASE_URL = getApiBaseUrl();
+export const getAccomApiBaseUrl = (): string => {
+  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
+    return LOCAL_ACCOM_BASE_URL;
+  }
+  const envUrl = process.env.REACT_APP_ACCOMMODATION_API_URL?.trim();
+  if (envUrl) return trimTrailingSlash(envUrl);
+  return PROD_ACCOM_BASE_URL;
+};
 
+export const API_BASE_URL = getApiBaseUrl();
+export const ACCOM_API_BASE_URL = getAccomApiBaseUrl();
