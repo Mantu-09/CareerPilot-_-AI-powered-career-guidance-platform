@@ -91,9 +91,10 @@ export const getProperties = async (req: Request, res: Response) => {
       {
         model: PropertyImage,
         as: 'images',
-        attributes: ['id', 'image_url', 'thumbnail_url', 'image_type', 'is_primary'],
-        limit: 5,
-        order: [['display_order', 'ASC']]
+        attributes: ['id', 'image_url', 'thumbnail_url', 'image_type', 'is_primary', 'display_order'],
+        separate: true,
+        order: [['is_primary', 'DESC'], ['display_order', 'ASC']],
+        required: false
       },
       {
         model: Amenity,
