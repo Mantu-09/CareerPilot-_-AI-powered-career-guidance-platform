@@ -514,21 +514,29 @@ export const updateProperty = async (req: Request, res: Response) => {
       updateData.visitor_timing = null;
     }
 
+    // ─── CRITICAL: Extract amenities BEFORE property.update() ──────────────────
+    // Sequelize's .update() will fail if we pass 'amenities' as a DB column
+    // (it doesn't exist on the properties table — it's a junction table relation).
+    const amenityNames: string[] | undefined = Array.isArray(updateData.amenities)
+      ? updateData.amenities
+      : undefined;
+    delete updateData.amenities;   // remove from update payload
+
     await property.update(updateData);
 
-    // Update amenities if provided
-    if (updateData.amenities && Array.isArray(updateData.amenities) && updateData.amenities.length >= 0) {
-      const amenityValues: string[] = updateData.amenities;
-      // Detect if values look like UUIDs or names
-      const isUUID = amenityValues.length > 0 && amenityValues[0].includes('-') && amenityValues[0].length > 30;
-      const amenityRecords = amenityValues.length > 0
-        ? await Amenity.findAll({
-            where: isUUID
-              ? { id: { [Op.in]: amenityValues } }
-              : { name: { [Op.in]: amenityValues.map((a: string) => a.toLowerCase().replace(/\s+/g, '_')) } }
-          })
-        : [];
+    // ─── Update amenities via junction table ────────────────────────────────────
+    if (amenityNames !== undefined) {
+      console.log('[updateProperty] amenityNames received:', amenityNames);
+      let amenityRecords: Amenity[] = [];
+      if (amenityNames.length > 0) {
+        const normalised = amenityNames.map((a: string) => a.toLowerCase().replace(/\s+/g, '_'));
+        amenityRecords = await Amenity.findAll({
+          where: { name: { [Op.in]: normalised } }
+        });
+        console.log(`[updateProperty] Found ${amenityRecords.length} amenity records for names:`, normalised);
+      }
       await (property as any).setAmenities(amenityRecords);
+      console.log('[updateProperty] setAmenities done.');
     }
 
     const updatedProperty = await Property.findByPk(id, {
