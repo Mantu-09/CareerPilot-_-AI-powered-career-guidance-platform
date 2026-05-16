@@ -432,7 +432,7 @@ const HomePage: React.FC = () => {
                 <div className="absolute inset-0 backface-hidden">
                   <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
                     <img
-                      src="/images/founder.jpg"
+                      src="/images/founder.png"
                       alt="Founder & CEO"
                       className="w-full h-full object-cover"
                     />
