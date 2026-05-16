@@ -111,18 +111,23 @@ export const searchProperties = async (req: Request, res: Response) => {
     }
 
     // Build includes
+    // IMPORTANT: Use separate:true for HasMany includes to avoid the Sequelize bug where
+    // limit inside an association + subQuery:false causes the outer LIMIT to be overridden,
+    // returning only 1 row instead of all matching properties.
     const include: any[] = [
       {
         model: PropertyOwner,
         as: 'owner',
-        attributes: ['id', 'owner_name', 'is_verified', 'rating', 'response_rate']
+        attributes: ['id', 'owner_name', 'is_verified', 'rating', 'response_rate'],
+        required: false
       },
       {
         model: PropertyImage,
         as: 'images',
-        attributes: ['id', 'image_url', 'thumbnail_url', 'is_primary'],
-        limit: 3,
-        order: [['is_primary', 'DESC'], ['display_order', 'ASC']]
+        attributes: ['id', 'image_url', 'thumbnail_url', 'is_primary', 'display_order'],
+        separate: true,  // Fetch images in a separate query - FIXES the limit:3 subQuery bug
+        order: [['is_primary', 'DESC'], ['display_order', 'ASC']],
+        required: false
       }
     ];
 
@@ -208,8 +213,7 @@ export const searchProperties = async (req: Request, res: Response) => {
       order,
       limit: Math.min(Number(limit), 100),
       offset,
-      distinct: true,
-      subQuery: false
+      distinct: true
     });
 
     // Calculate distance if coordinates provided
