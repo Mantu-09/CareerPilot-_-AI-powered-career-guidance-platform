@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 // Google Maps embedded via iframe - no JS API needed
@@ -196,57 +196,57 @@ const ChevronRightIcon = () => (
 // Amenity Icon Map
 const amenityIcons: { [key: string]: string } = {
   // Basic
-  wifi:                '📶',
-  power_backup:        '🔌',
-  water_supply:        '💧',
-  geyser:              '🚿',
-  washing_machine:     '🧺',
-  fridge:              '🧊',
-  tv:                  '📺',
-  microwave:           '📦',
-  iron:                '🧲',
-  housekeeping:        '🧹',
-  laundry_service:     '👕',
-  lift:                '🛗',
+  wifi:                'ðŸ“¶',
+  power_backup:        'ðŸ”Œ',
+  water_supply:        'ðŸ’§',
+  geyser:              'ðŸš¿',
+  washing_machine:     'ðŸ§º',
+  fridge:              'ðŸ§Š',
+  tv:                  'ðŸ“º',
+  microwave:           'ðŸ“¦',
+  iron:                'ðŸ§²',
+  housekeeping:        'ðŸ§¹',
+  laundry_service:     'ðŸ‘•',
+  lift:                'ðŸ›—',
   // Comfort & Furnishing
-  ac:                  '❄️',
-  cooler:              '💨',
-  fan:                 '🌀',
-  attached_bathroom:   '🚽',
-  attached_balcony:    '🌅',
-  furnished:           '🛋️',
-  wardrobe:            '🗄️',
-  study_table:         '📐',
-  bed:                 '🛏️',
+  ac:                  'â„ï¸',
+  cooler:              'ðŸ’¨',
+  fan:                 'ðŸŒ€',
+  attached_bathroom:   'ðŸš½',
+  attached_balcony:    'ðŸŒ…',
+  furnished:           'ðŸ›‹ï¸',
+  wardrobe:            'ðŸ—„ï¸',
+  study_table:         'ðŸ“',
+  bed:                 'ðŸ›ï¸',
   // Food
-  breakfast:           '☕',
-  lunch:               '🍱',
-  dinner:              '🍽️',
-  kitchen_access:      '👨‍🍳',
-  mess_facility:       '🥘',
-  ro_water:            '🫗',
+  breakfast:           'â˜•',
+  lunch:               'ðŸ±',
+  dinner:              'ðŸ½ï¸',
+  kitchen_access:      'ðŸ‘¨â€ðŸ³',
+  mess_facility:       'ðŸ¥˜',
+  ro_water:            'ðŸ«—',
   // Security
-  cctv:                '📹',
-  security_guard:      '👮',
-  biometric_entry:     '👆',
-  fire_safety:         '🧯',
-  first_aid:           '🩺',
+  cctv:                'ðŸ“¹',
+  security_guard:      'ðŸ‘®',
+  biometric_entry:     'ðŸ‘†',
+  fire_safety:         'ðŸ§¯',
+  first_aid:           'ðŸ©º',
   // Study
-  study_room:          '📖',
-  reading_area:        '📚',
-  library:             '📕',
-  quiet_hours:         '🔇',
+  study_room:          'ðŸ“–',
+  reading_area:        'ðŸ“š',
+  library:             'ðŸ“•',
+  quiet_hours:         'ðŸ”‡',
   // Recreation
-  gym:                 '🏋️',
-  indoor_games:        '🎮',
-  common_room:         '🛋️',
-  rooftop_access:      '🌇',
-  garden:              '🌿',
-  two_wheeler_parking: '🏍️',
-  four_wheeler_parking:'🚗',
-  covered_parking:     '🏠',
-  wheelchair_access:   '♿',
-  pet_friendly:        '🐾',
+  gym:                 'ðŸ‹ï¸',
+  indoor_games:        'ðŸŽ®',
+  common_room:         'ðŸ›‹ï¸',
+  rooftop_access:      'ðŸŒ‡',
+  garden:              'ðŸŒ¿',
+  two_wheeler_parking: 'ðŸï¸',
+  four_wheeler_parking:'ðŸš—',
+  covered_parking:     'ðŸ ',
+  wheelchair_access:   'â™¿',
+  pet_friendly:        'ðŸ¾',
 };
 
 // Image Gallery Component
@@ -260,7 +260,7 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
   if (!images || images.length === 0) {
     return (
       <div className="aspect-video bg-gray-200 rounded-xl flex items-center justify-center">
-        <span className="text-gray-400 dark:text-gray-500 text-4xl">🏠</span>
+        <span className="text-gray-400 dark:text-gray-500 text-4xl">ðŸ </span>
       </div>
     );
   }
@@ -398,7 +398,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
           className="bg-white dark:bg-gray-800 rounded-2xl p-8 max-w-md w-full text-center"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="text-6xl mb-4">✅</div>
+          <div className="text-6xl mb-4">âœ…</div>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Inquiry Sent!</h3>
           <p className="text-gray-600 dark:text-gray-400 mb-2">The property owner will contact you shortly.</p>
           <p className="text-sm text-indigo-600 dark:text-indigo-400 mb-6">
@@ -409,7 +409,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               href="/accommodation/my-inquiries"
               className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 flex items-center justify-center gap-2"
             >
-              📬 View My Inquiries
+              ðŸ“¬ View My Inquiries
             </a>
             <button onClick={onClose} className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
               Close
@@ -915,7 +915,7 @@ const PropertyDetailPage: React.FC = () => {
     );
   }
 
-  // Auth gate — unauthenticated users must log in to view property details
+  // Auth gate â€” unauthenticated users must log in to view property details
   if (!isAuthenticated) {
     const redirectTo = encodeURIComponent(`/accommodation/${id}`);
     return (
@@ -933,7 +933,7 @@ const PropertyDetailPage: React.FC = () => {
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
               <div className="relative">
                 <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
-                  <span className="text-4xl">🔒</span>
+                  <span className="text-4xl">ðŸ”’</span>
                 </div>
                 <h1 className="text-2xl font-bold text-white mb-2">Members Only</h1>
                 <p className="text-indigo-200 text-sm leading-relaxed">
@@ -947,11 +947,11 @@ const PropertyDetailPage: React.FC = () => {
               <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">What you unlock</p>
               <div className="space-y-3 mb-6">
                 {[
-                  { icon: '🖼️', title: 'Full photo gallery', desc: 'See every room & common area' },
-                  { icon: '📞', title: 'Owner contact details', desc: 'Call or WhatsApp directly' },
-                  { icon: '💬', title: 'Send inquiries', desc: 'Ask questions & book visits' },
-                  { icon: '📋', title: 'Pricing & availability', desc: 'Real-time room status' },
-                  { icon: '❤️', title: 'Wishlist & compare', desc: 'Save and shortlist PGs' },
+                  { icon: 'ðŸ–¼ï¸', title: 'Full photo gallery', desc: 'See every room & common area' },
+                  { icon: 'ðŸ“ž', title: 'Owner contact details', desc: 'Call or WhatsApp directly' },
+                  { icon: 'ðŸ’¬', title: 'Send inquiries', desc: 'Ask questions & book visits' },
+                  { icon: 'ðŸ“‹', title: 'Pricing & availability', desc: 'Real-time room status' },
+                  { icon: 'â¤ï¸', title: 'Wishlist & compare', desc: 'Save and shortlist PGs' },
                 ].map((item, i) => (
                   <div key={i} className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-700/50">
                     <span className="text-xl flex-shrink-0">{item.icon}</span>
@@ -972,7 +972,7 @@ const PropertyDetailPage: React.FC = () => {
                   to={`/register?redirectTo=${redirectTo}`}
                   className="w-full block text-center py-3.5 bg-indigo-600 text-white font-bold rounded-xl hover:bg-indigo-700 transition-all duration-200 shadow-lg shadow-indigo-200 dark:shadow-none"
                 >
-                  Create Free Account →
+                  Create Free Account â†’
                 </Link>
                 <Link
                   to={`/login?redirectTo=${redirectTo}`}
@@ -986,7 +986,7 @@ const PropertyDetailPage: React.FC = () => {
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
-                Free · No spam · Unsubscribe anytime
+                Free Â· No spam Â· Unsubscribe anytime
               </div>
             </div>
           </div>
@@ -1009,7 +1009,7 @@ const PropertyDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-6xl mb-4">😔</div>
+          <div className="text-6xl mb-4">ðŸ˜”</div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Property Not Found</h2>
           <p className="text-gray-600 mb-6">The property you're looking for doesn't exist or has been removed.</p>
           <Link to="/accommodation" className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
@@ -1080,7 +1080,7 @@ const PropertyDetailPage: React.FC = () => {
               )}
               {property.is_featured && (
                 <span className="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-sm font-medium rounded-full">
-                  ⭐ Featured
+                  â­ Featured
                 </span>
               )}
             </div>
@@ -1171,7 +1171,7 @@ const PropertyDetailPage: React.FC = () => {
                       <div className="flex flex-wrap gap-3">
                         {property.highlights.map((highlight, idx) => (
                           <span key={idx} className="px-4 py-2 bg-white dark:bg-gray-800 text-indigo-700 rounded-full text-sm font-medium shadow-sm">
-                            ✨ {highlight}
+                            âœ¨ {highlight}
                           </span>
                         ))}
                       </div>
@@ -1202,7 +1202,7 @@ const PropertyDetailPage: React.FC = () => {
                     </div>
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
                       <p className="text-gray-500 text-sm">Security Deposit</p>
-                      <p className="text-2xl font-bold text-gray-900 dark:text-white">₹{property.security_deposit?.toLocaleString()}</p>
+                      <p className="text-2xl font-bold text-gray-900 dark:text-white">â‚¹{property.security_deposit?.toLocaleString()}</p>
                       <p className="text-gray-400 text-sm">{property.security_deposit_months} month(s)</p>
                     </div>
                   </div>
@@ -1213,7 +1213,7 @@ const PropertyDetailPage: React.FC = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {property.gate_closing_time && (
                         <div className="flex items-center gap-3">
-                          <span className="text-2xl">🚪</span>
+                          <span className="text-2xl">ðŸšª</span>
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">Gate Closing Time</p>
                             <p className="text-gray-500 dark:text-gray-400 text-sm">{property.gate_closing_time.substring(0, 5)}</p>
@@ -1221,14 +1221,14 @@ const PropertyDetailPage: React.FC = () => {
                         </div>
                       )}
                       <div className="flex items-center gap-3">
-                        <span className="text-2xl">{property.visitor_allowed ? '✅' : '❌'}</span>
+                        <span className="text-2xl">{property.visitor_allowed ? 'âœ…' : 'âŒ'}</span>
                         <div>
                             <p className="font-medium text-gray-900 dark:text-white">Visitors</p>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">{property.visitor_allowed ? property.visitor_timing || 'Allowed' : 'Not Allowed'}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-2xl">{property.opposite_gender_allowed ? '✅' : '❌'}</span>
+                        <span className="text-2xl">{property.opposite_gender_allowed ? 'âœ…' : 'âŒ'}</span>
                         <div>
                             <p className="font-medium text-gray-900 dark:text-white">Opposite Gender</p>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">{property.opposite_gender_allowed ? 'Allowed in common areas' : 'Not Allowed'}</p>
@@ -1241,7 +1241,7 @@ const PropertyDetailPage: React.FC = () => {
                   {property.food_available && (
                     <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-6">
                       <h3 className="font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                        <span className="text-2xl">🍽️</span> Food Details
+                        <span className="text-2xl">ðŸ½ï¸</span> Food Details
                       </h3>
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div>
@@ -1250,15 +1250,15 @@ const PropertyDetailPage: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-gray-500 dark:text-gray-400 text-sm">Monthly Charges</p>
-                          <p className="font-medium text-gray-900 dark:text-white">₹{property.food_charges?.toLocaleString()}</p>
+                          <p className="font-medium text-gray-900 dark:text-white">â‚¹{property.food_charges?.toLocaleString()}</p>
                         </div>
                         {property.meals_provided && (
                           <div className="col-span-2">
                             <p className="text-gray-500 dark:text-gray-400 text-sm">Meals Included</p>
                             <div className="flex gap-2 mt-1">
-                              {property.meals_provided.breakfast && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">🌅 Breakfast</span>}
-                              {property.meals_provided.lunch && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">☀️ Lunch</span>}
-                              {property.meals_provided.dinner && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">🌙 Dinner</span>}
+                              {property.meals_provided.breakfast && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">ðŸŒ… Breakfast</span>}
+                              {property.meals_provided.lunch && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">â˜€ï¸ Lunch</span>}
+                              {property.meals_provided.dinner && <span className="px-2 py-1 bg-white dark:bg-gray-800 rounded text-sm">ðŸŒ™ Dinner</span>}
                             </div>
                           </div>
                         )}
@@ -1326,22 +1326,22 @@ const PropertyDetailPage: React.FC = () => {
                                   <div className="flex items-center gap-4">
                                     <div className="w-14 h-14 bg-white dark:bg-gray-800 rounded-xl shadow-sm flex items-center justify-center">
                                       <span className="text-3xl">
-                                        {roomType === 'single' ? '🛏️' : 
-                                         roomType === 'sharing_2' ? '🛏️🛏️' :
-                                         roomType === 'sharing_3' ? '👥' :
-                                         roomType === 'sharing_4' ? '👨‍👩‍👦‍👦' : '🏢'}
+                                        {roomType === 'single' ? 'ðŸ›ï¸' : 
+                                         roomType === 'sharing_2' ? 'ðŸ›ï¸ðŸ›ï¸' :
+                                         roomType === 'sharing_3' ? 'ðŸ‘¥' :
+                                         roomType === 'sharing_4' ? 'ðŸ‘¨â€ðŸ‘©â€ðŸ‘¦â€ðŸ‘¦' : 'ðŸ¢'}
                                       </span>
                                     </div>
                                     <div>
                                       <h4 className="text-xl font-bold text-gray-900 dark:text-white">{roomTypeLabel[roomType]}</h4>
-                                      <p className="text-gray-500">{rooms.length} room(s) • {totalBeds} beds total</p>
+                                      <p className="text-gray-500">{rooms.length} room(s) â€¢ {totalBeds} beds total</p>
                                     </div>
                                   </div>
                                   <div className="text-right">
                                     <p className="text-sm text-gray-500 dark:text-gray-400">Starting from</p>
                                     <p className="text-2xl font-bold text-indigo-600">
-                                      ₹{minRent.toLocaleString()}
-                                      {maxRent > minRent && <span className="text-sm font-normal text-gray-500 dark:text-gray-400"> - ₹{maxRent.toLocaleString()}</span>}
+                                      â‚¹{minRent.toLocaleString()}
+                                      {maxRent > minRent && <span className="text-sm font-normal text-gray-500 dark:text-gray-400"> - â‚¹{maxRent.toLocaleString()}</span>}
                                     </p>
                                     <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
                                   </div>
@@ -1354,11 +1354,11 @@ const PropertyDetailPage: React.FC = () => {
                                       ? 'bg-green-100 text-green-700 border border-green-200' 
                                       : 'bg-red-100 text-red-700 border border-red-200'
                                   }`}>
-                                    {availableBeds > 0 ? `✅ ${availableBeds} bed(s) available` : '❌ No vacancy'}
+                                    {availableBeds > 0 ? `âœ… ${availableBeds} bed(s) available` : 'âŒ No vacancy'}
                                   </span>
                                   {availableBeds > 1 && (
                                     <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
-                                      👥 Good for groups!
+                                      ðŸ‘¥ Good for groups!
                                     </span>
                                   )}
                                 </div>
@@ -1367,17 +1367,17 @@ const PropertyDetailPage: React.FC = () => {
                                 <div className="flex flex-wrap gap-2 mt-4">
                                   {hasAttachedBath && (
                                     <span className="px-3 py-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm shadow-sm">
-                                      🚽 Attached Bathroom
+                                      ðŸš½ Attached Bathroom
                                     </span>
                                   )}
                                   {hasAC && (
                                     <span className="px-3 py-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm shadow-sm">
-                                      ❄️ AC Available
+                                      â„ï¸ AC Available
                                     </span>
                                   )}
                                   {isFurnished && (
                                     <span className="px-3 py-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm shadow-sm">
-                                      🛋️ Furnished
+                                      ðŸ›‹ï¸ Furnished
                                     </span>
                                   )}
                                 </div>
@@ -1407,14 +1407,14 @@ const PropertyDetailPage: React.FC = () => {
                                             {room.room_name || `Room ${idx + 1}`}
                                           </p>
                                           <p className="text-sm text-gray-500 dark:text-gray-400">
-                                            Floor {room.floor_number} • {bedsPerRoom} beds
-                                            {room.is_ac && ' • AC'}
-                                            {room.is_attached_bathroom && ' • Attached Bath'}
+                                            Floor {room.floor_number} â€¢ {bedsPerRoom} beds
+                                            {room.is_ac && ' â€¢ AC'}
+                                            {room.is_attached_bathroom && ' â€¢ Attached Bath'}
                                           </p>
                                         </div>
                                       </div>
                                       <div className="text-right">
-                                        <p className="font-bold text-gray-900 dark:text-white">₹{room.rent_per_bed.toLocaleString()}/month</p>
+                                        <p className="font-bold text-gray-900 dark:text-white">â‚¹{room.rent_per_bed.toLocaleString()}/month</p>
                                         <p className={`text-sm font-medium ${
                                           room.available_beds > 0 ? 'text-green-600' : 'text-red-500'
                                         }`}>
@@ -1450,199 +1450,101 @@ const PropertyDetailPage: React.FC = () => {
                         </div>
                       </div>
                     </>
-                  ) : property.room_types && Object.values(property.room_types).some(rt => rt && rt.total > 0) ? (
+                  ) : property.room_types && Object.values(property.room_types).some((rt: any) => rt && rt.total > 0) ? (
                     <>
-                      {/* Display room_types from admin-added properties */}
-                      <div className="space-y-4">
-                        {/* Single Sharing */}
-                        {property.room_types.single && property.room_types.single.total > 0 && (
-                          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                            <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-14 h-14 bg-blue-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
-                                    🛏️
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white">Single Room</h4>
-                                    <p className="text-gray-500">{property.room_types.single.total} room(s) • Private occupancy</p>
-                                  </div>
-                                </div>
-                                <div className="text-right">
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">Rent</p>
-                                  <p className="text-2xl font-bold text-blue-600">₹{property.room_types.single.rent?.toLocaleString() || 0}</p>
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
-                                </div>
-                              </div>
-                              <div className="mt-4">
-                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                                  property.room_types.single.available > 0 
-                                    ? 'bg-green-100 text-green-700 border border-green-200' 
-                                    : 'bg-red-100 text-red-700 border border-red-200'
-                                }`}>
-                                  {property.room_types.single.available > 0 
-                                    ? `✅ ${property.room_types.single.available} room(s) available` 
-                                    : '❌ No vacancy'}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
+                      {/* Admin-added properties: same rich card UI as PG-owner room records */}
+                      {(() => {
+                        const RT_CONFIG = [
+                          { key: 'single',      label: 'Single',        bedsPerRoom: 1, emoji: 'ðŸ›ï¸'    },
+                          { key: 'doubleShare', label: 'Double Sharing', bedsPerRoom: 2, emoji: 'ðŸ›ï¸ðŸ›ï¸'  },
+                          { key: 'tripleShare', label: 'Triple Sharing', bedsPerRoom: 3, emoji: 'ðŸ‘¥'     },
+                          { key: 'fourShare',   label: 'Four Sharing',  bedsPerRoom: 4, emoji: 'ðŸ‘¨â€ðŸ‘©â€ðŸ‘¦â€ðŸ‘¦'  },
+                          { key: 'dormitory',   label: 'Dormitory',     bedsPerRoom: 6, emoji: 'ðŸ¢'     },
+                        ];
 
-                        {/* Double Sharing */}
-                        {property.room_types.doubleShare && property.room_types.doubleShare.total > 0 && (
-                          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                            <div className="bg-gradient-to-r from-green-50 to-green-100 p-6">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-14 h-14 bg-green-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
-                                    👥
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white">Double Sharing</h4>
-                                    <p className="text-gray-500">{property.room_types.doubleShare.total} room(s) • 2 beds per room</p>
-                                  </div>
-                                </div>
-                                <div className="text-right">
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">Rent per month</p>
-                                  <p className="text-2xl font-bold text-green-600">₹{property.room_types.doubleShare.rent?.toLocaleString() || 0}</p>
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
-                                </div>
-                              </div>
-                              <div className="mt-4">
-                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                                  property.room_types.doubleShare.available > 0 
-                                    ? 'bg-green-100 text-green-700 border border-green-200' 
-                                    : 'bg-red-100 text-red-700 border border-red-200'
-                                }`}>
-                                  {property.room_types.doubleShare.available > 0 
-                                    ? `✅ ${property.room_types.doubleShare.available} room(s) available (${property.room_types.doubleShare.available * 2} beds)` 
-                                    : '❌ No vacancy'}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
+                        return RT_CONFIG
+                          .filter(cfg => {
+                            const rt = (property.room_types as any)?.[cfg.key];
+                            return rt && rt.total > 0;
+                          })
+                          .map(cfg => {
+                            const rt = (property.room_types as any)[cfg.key] as { total: number; available: number; rent: number; bedsPerRoom?: number };
+                            const bpr = cfg.key === 'dormitory' ? (rt.bedsPerRoom || 6) : cfg.bedsPerRoom;
+                            const totalBeds = rt.total * bpr;
+                            const availBeds = rt.available * bpr;
+                            const rent = rt.rent || 0;
+                            const syntheticRooms = Array.from({ length: rt.total }, (_, i) => ({ idx: i, isAvailable: i < rt.available }));
 
-                        {/* Triple Sharing */}
-                        {property.room_types.tripleShare && property.room_types.tripleShare.total > 0 && (
-                          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                            <div className="bg-gradient-to-r from-yellow-50 to-yellow-100 p-6">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-14 h-14 bg-yellow-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
-                                    👨‍👩‍👦
+                            return (
+                              <div key={cfg.key} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
+                                {/* Header â€” identical to PG-owner rich card */}
+                                <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6">
+                                  <div className="flex items-start justify-between">
+                                    <div className="flex items-center gap-4">
+                                      <div className="w-14 h-14 bg-white dark:bg-gray-800 rounded-xl shadow-sm flex items-center justify-center">
+                                        <span className="text-3xl">{cfg.emoji}</span>
+                                      </div>
+                                      <div>
+                                        <h4 className="text-xl font-bold text-gray-900 dark:text-white">{cfg.label}</h4>
+                                        <p className="text-gray-500">{rt.total} room(s) â€¢ {totalBeds} beds total</p>
+                                      </div>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className="text-sm text-gray-500 dark:text-gray-400">Starting from</p>
+                                      <p className="text-2xl font-bold text-indigo-600">â‚¹{rent.toLocaleString()}</p>
+                                      <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
+                                    </div>
                                   </div>
-                                  <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white">Triple Sharing</h4>
-                                    <p className="text-gray-500">{property.room_types.tripleShare.total} room(s) • 3 beds per room</p>
-                                  </div>
-                                </div>
-                                <div className="text-right">
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">Rent per month</p>
-                                  <p className="text-2xl font-bold text-yellow-600">₹{property.room_types.tripleShare.rent?.toLocaleString() || 0}</p>
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
-                                </div>
-                              </div>
-                              <div className="mt-4">
-                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                                  property.room_types.tripleShare.available > 0 
-                                    ? 'bg-green-100 text-green-700 border border-green-200' 
-                                    : 'bg-red-100 text-red-700 border border-red-200'
-                                }`}>
-                                  {property.room_types.tripleShare.available > 0 
-                                    ? `✅ ${property.room_types.tripleShare.available} room(s) available (${property.room_types.tripleShare.available * 3} beds)` 
-                                    : '❌ No vacancy'}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
 
-                        {/* Four Sharing */}
-                        {property.room_types.fourShare && property.room_types.fourShare.total > 0 && (
-                          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                            <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-14 h-14 bg-purple-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
-                                    👨‍👩‍👦‍👦
+                                  {/* Availability badges */}
+                                  <div className="mt-4 flex items-center gap-3">
+                                    <span className={`px-4 py-2 rounded-full text-sm font-semibold ${availBeds > 0 ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'}`}>
+                                      {availBeds > 0 ? `âœ… ${availBeds} bed(s) available` : 'âŒ No vacancy'}
+                                    </span>
+                                    {availBeds > 1 && <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">ðŸ‘¥ Good for groups!</span>}
                                   </div>
-                                  <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white">Four Sharing</h4>
-                                    <p className="text-gray-500">{property.room_types.fourShare.total} room(s) • 4 beds per room</p>
-                                  </div>
-                                </div>
-                                <div className="text-right">
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">Rent per month</p>
-                                  <p className="text-2xl font-bold text-purple-600">₹{property.room_types.fourShare.rent?.toLocaleString() || 0}</p>
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
-                                </div>
-                              </div>
-                              <div className="mt-4">
-                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                                  property.room_types.fourShare.available > 0 
-                                    ? 'bg-green-100 text-green-700 border border-green-200' 
-                                    : 'bg-red-100 text-red-700 border border-red-200'
-                                }`}>
-                                  {property.room_types.fourShare.available > 0 
-                                    ? `✅ ${property.room_types.fourShare.available} room(s) available (${property.room_types.fourShare.available * 4} beds)` 
-                                    : '❌ No vacancy'}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
 
-                        {/* Dormitory */}
-                        {property.room_types.dormitory && property.room_types.dormitory.total > 0 && (
-                          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                            <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-6">
-                              <div className="flex items-start justify-between">
-                                <div className="flex items-center gap-4">
-                                  <div className="w-14 h-14 bg-orange-500 rounded-xl shadow-sm flex items-center justify-center text-2xl">
-                                    🏢
-                                  </div>
-                                  <div>
-                                    <h4 className="text-xl font-bold text-gray-900 dark:text-white">Dormitory</h4>
-                                    <p className="text-gray-500">{property.room_types.dormitory.total} room(s) • {property.room_types.dormitory.bedsPerRoom || 6}+ beds per room</p>
+                                  {/* Feature badges */}
+                                  <div className="flex flex-wrap gap-2 mt-4">
+                                    <span className="px-3 py-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm shadow-sm">ðŸ›‹ï¸ Furnished</span>
+                                    {cfg.bedsPerRoom === 1 && <span className="px-3 py-1 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg text-sm shadow-sm">ðŸš½ Attached Bathroom</span>}
                                   </div>
                                 </div>
-                                <div className="text-right">
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">Rent per month</p>
-                                  <p className="text-2xl font-bold text-orange-600">₹{property.room_types.dormitory.rent?.toLocaleString() || 0}</p>
-                                  <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
+
+                                {/* Individual room rows */}
+                                <div className="p-4">
+                                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Room Details:</p>
+                                  <div className="grid gap-3">
+                                    {syntheticRooms.map(({ idx, isAvailable }) => (
+                                      <div key={idx} className={`flex items-center justify-between p-4 rounded-xl border ${isAvailable ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 opacity-60'}`}>
+                                        <div className="flex items-center gap-3">
+                                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold ${isAvailable ? 'bg-green-500' : 'bg-gray-400'}`}>{idx + 1}</div>
+                                          <div>
+                                            <p className="font-medium text-gray-900 dark:text-white">{cfg.label} Room {idx + 1}</p>
+                                            <p className="text-sm text-gray-500 dark:text-gray-400">Floor 0 â€¢ {bpr} bed{bpr > 1 ? 's' : ''}{cfg.bedsPerRoom === 1 ? ' â€¢ Attached Bath' : ''}</p>
+                                          </div>
+                                        </div>
+                                        <div className="text-right">
+                                          <p className="font-bold text-gray-900 dark:text-white">â‚¹{rent.toLocaleString()}/month</p>
+                                          <p className={`text-sm font-medium ${isAvailable ? 'text-green-600' : 'text-red-500'}`}>{isAvailable ? `${bpr}/${bpr} available` : 'Booked'}</p>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
                                 </div>
                               </div>
-                              <div className="mt-4">
-                                <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
-                                  property.room_types.dormitory.available > 0 
-                                    ? 'bg-green-100 text-green-700 border border-green-200' 
-                                    : 'bg-red-100 text-red-700 border border-red-200'
-                                }`}>
-                                  {property.room_types.dormitory.available > 0 
-                                    ? `✅ ${property.room_types.dormitory.available} room(s) available` 
-                                    : '❌ No vacancy'}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
+                            );
+                          });
+                      })()}
 
                       {/* Group Planning CTA */}
                       <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-6 text-white mt-6">
                         <div className="flex items-center justify-between">
                           <div>
                             <h4 className="text-xl font-bold mb-1">Planning with Friends?</h4>
-                            <p className="text-indigo-100">
-                              Book multiple beds together and save! Contact the owner to discuss group discounts.
-                            </p>
+                            <p className="text-indigo-100">Book multiple beds together and save! Contact the owner to discuss group discounts.</p>
                           </div>
-                          <button
-                            onClick={() => requireAuth(() => setShowInquiryModal(true))}
-                            className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
-                          >
+                          <button onClick={() => requireAuth(() => setShowInquiryModal(true))} className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap">
                             Inquire for Group
                           </button>
                         </div>
@@ -1650,7 +1552,7 @@ const PropertyDetailPage: React.FC = () => {
                     </>
                   ) : (
                     <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                      <span className="text-5xl mb-4 block">🏠</span>
+                      <span className="text-5xl mb-4 block">ðŸ </span>
                       <h4 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Room Details Coming Soon</h4>
                       <p className="text-gray-500 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
                       <button
@@ -1674,14 +1576,14 @@ const PropertyDetailPage: React.FC = () => {
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Amenities & Facilities</h3>
                   {(!property.amenities || property.amenities.length === 0) ? (
                     <div className="py-10 text-center text-gray-400 dark:text-gray-500">
-                      <span className="text-4xl block mb-2">🏠</span>
+                      <span className="text-4xl block mb-2">ðŸ </span>
                       <p className="text-sm">No amenities listed yet.</p>
                     </div>
                   ) : (
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                       {property.amenities.map((amenity) => (
                         <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                          <span className="text-2xl">{amenityIcons[amenity.name] || '✨'}</span>
+                          <span className="text-2xl">{amenityIcons[amenity.name] || 'âœ¨'}</span>
                           <span className="text-gray-700 dark:text-gray-300 text-sm">{amenity.display_name || amenity.name?.replace(/_/g, ' ')}</span>
                         </div>
                       ))}
@@ -1800,7 +1702,7 @@ const PropertyDetailPage: React.FC = () => {
                       <div className="space-y-2">
                         {property.nearby_colleges.map((college, idx) => (
                           <div key={idx} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                            <span className="text-gray-700 dark:text-gray-300">🎓 {college.name}</span>
+                            <span className="text-gray-700 dark:text-gray-300">ðŸŽ“ {college.name}</span>
                             <span className="text-indigo-600 font-medium">
                               {college.distance_km || college.distance || '?'} {college.unit || 'km'}
                             </span>
@@ -1826,7 +1728,7 @@ const PropertyDetailPage: React.FC = () => {
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Reviews & Ratings</h3>
                         <p className="text-gray-600">
-                          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} • Share your experience to help other students
+                          {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} â€¢ Share your experience to help other students
                         </p>
                       </div>
                       <button
@@ -1923,10 +1825,10 @@ const PropertyDetailPage: React.FC = () => {
                         {/* Category Ratings */}
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                           {[
-                            { key: 'cleanliness', label: 'Cleanliness', icon: '🧹' },
-                            { key: 'location', label: 'Location', icon: '📍' },
-                            { key: 'value', label: 'Value', icon: '💰' },
-                            { key: 'amenities', label: 'Amenities', icon: '🛋️' },
+                            { key: 'cleanliness', label: 'Cleanliness', icon: 'ðŸ§¹' },
+                            { key: 'location', label: 'Location', icon: 'ðŸ“' },
+                            { key: 'value', label: 'Value', icon: 'ðŸ’°' },
+                            { key: 'amenities', label: 'Amenities', icon: 'ðŸ›‹ï¸' },
                           ].map((category) => (
                             <div key={category.key} className="text-center">
                               <span className="text-2xl">{category.icon}</span>
@@ -2031,7 +1933,7 @@ const PropertyDetailPage: React.FC = () => {
                                 </svg>
                                 <span className="font-semibold text-green-700 dark:text-green-400">{review.overall_rating || review.rating}</span>
                               </div>
-                              {/* Edit & Delete — only visible to review author */}
+                              {/* Edit & Delete â€” only visible to review author */}
                               {isAuthenticated && user && review.student_id === user.id && (
                                 <div className="flex items-center gap-1 ml-1">
                                   {/* Edit button */}
@@ -2085,7 +1987,7 @@ const PropertyDetailPage: React.FC = () => {
                                 exit={{ opacity: 0, height: 0 }}
                                 className="mt-4 pt-4 border-t border-indigo-100 dark:border-indigo-900/30 overflow-hidden"
                               >
-                                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">✏️ Edit Your Review</p>
+                                <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">âœï¸ Edit Your Review</p>
 
                                 {/* Overall Rating */}
                                 <div className="mb-4">
@@ -2107,10 +2009,10 @@ const PropertyDetailPage: React.FC = () => {
                                 {/* Category Ratings */}
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
                                   {[
-                                    { key: 'cleanliness', label: 'Cleanliness', icon: '🧹' },
-                                    { key: 'location', label: 'Location', icon: '📍' },
-                                    { key: 'value', label: 'Value', icon: '💰' },
-                                    { key: 'amenities', label: 'Amenities', icon: '🛋️' },
+                                    { key: 'cleanliness', label: 'Cleanliness', icon: 'ðŸ§¹' },
+                                    { key: 'location', label: 'Location', icon: 'ðŸ“' },
+                                    { key: 'value', label: 'Value', icon: 'ðŸ’°' },
+                                    { key: 'amenities', label: 'Amenities', icon: 'ðŸ›‹ï¸' },
                                   ].map((cat) => (
                                     <div key={cat.key} className="text-center">
                                       <span className="text-lg">{cat.icon}</span>
@@ -2164,7 +2066,7 @@ const PropertyDetailPage: React.FC = () => {
                     </div>
                   ) : !reviewsLoading ? (
                     <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                      <div className="text-6xl mb-4">📝</div>
+                      <div className="text-6xl mb-4">ðŸ“</div>
                       <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Reviews Yet</h3>
                       <p className="text-gray-500 mb-4">Be the first to share your experience!</p>
                       <button
@@ -2186,9 +2088,9 @@ const PropertyDetailPage: React.FC = () => {
               {/* Price Card */}
               <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-lg dark:shadow-gray-900/30">
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold text-indigo-600">₹{property.min_rent.toLocaleString()}</span>
+                  <span className="text-3xl font-bold text-indigo-600">â‚¹{property.min_rent.toLocaleString()}</span>
                   {property.max_rent !== property.min_rent && (
-                    <span className="text-lg text-gray-400">- ₹{property.max_rent.toLocaleString()}</span>
+                    <span className="text-lg text-gray-400">- â‚¹{property.max_rent.toLocaleString()}</span>
                   )}
                   <span className="text-gray-500 dark:text-gray-400">/month</span>
                 </div>
@@ -2196,12 +2098,12 @@ const PropertyDetailPage: React.FC = () => {
                 <div className="space-y-3 mb-6 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500 dark:text-gray-400">Security Deposit</span>
-                    <span className="font-medium text-gray-900 dark:text-white">₹{property.security_deposit?.toLocaleString()}</span>
+                    <span className="font-medium text-gray-900 dark:text-white">â‚¹{property.security_deposit?.toLocaleString()}</span>
                   </div>
                   {property.maintenance_charges > 0 && (
                     <div className="flex justify-between">
                       <span className="text-gray-500 dark:text-gray-400">Maintenance</span>
-                      <span className="font-medium text-gray-900 dark:text-white">₹{property.maintenance_charges}/month</span>
+                      <span className="font-medium text-gray-900 dark:text-white">â‚¹{property.maintenance_charges}/month</span>
                     </div>
                   )}
                   <div className="flex justify-between">
@@ -2278,12 +2180,12 @@ const PropertyDetailPage: React.FC = () => {
 
               {/* Safety Tips */}
               <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-800">
-                <h4 className="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">🔒 Safety Tips</h4>
+                <h4 className="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">ðŸ”’ Safety Tips</h4>
                 <ul className="text-yellow-700 dark:text-yellow-400 text-sm space-y-1">
-                  <li>• Visit the property before making any payment</li>
-                  <li>• Verify documents and ownership</li>
-                  <li>• Get a proper rent agreement</li>
-                  <li>• Don't share OTP or bank details</li>
+                  <li>â€¢ Visit the property before making any payment</li>
+                  <li>â€¢ Verify documents and ownership</li>
+                  <li>â€¢ Get a proper rent agreement</li>
+                  <li>â€¢ Don't share OTP or bank details</li>
                 </ul>
               </div>
             </div>
