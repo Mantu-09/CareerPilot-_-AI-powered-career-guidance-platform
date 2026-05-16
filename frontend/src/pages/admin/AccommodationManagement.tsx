@@ -21,7 +21,7 @@ import {
   Building2,
   Edit,
 } from 'lucide-react';
-import { API_BASE_URL } from '../../config/apiBaseUrl';
+import { API_BASE_URL, ACCOM_API_BASE_URL } from '../../config/apiBaseUrl';
 
 interface Property {
   id: string;
@@ -268,7 +268,7 @@ const AccommodationManagement: React.FC = () => {
   const fetchProperties = async () => {
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/properties?limit=100`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties?limit=100`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -348,7 +348,7 @@ const AccommodationManagement: React.FC = () => {
   const fetchOwnerApplications = async () => {
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/owners`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/owners`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -376,7 +376,7 @@ const AccommodationManagement: React.FC = () => {
   const fetchStats = async () => {
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/stats`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/stats`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       const data = await response.json();
@@ -420,7 +420,7 @@ const AccommodationManagement: React.FC = () => {
   const handleApproveProperty = async (id: string) => {
     try {
       const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/properties/${id}/approve`, {
+      await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/approve`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -434,7 +434,7 @@ const AccommodationManagement: React.FC = () => {
   const handleRejectProperty = async (id: string) => {
     try {
       const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/properties/${id}/reject`, {
+      await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/reject`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -449,7 +449,7 @@ const AccommodationManagement: React.FC = () => {
   const handleToggleFeatured = async (property: Property) => {
     try {
       const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/properties/${property.id}`, {
+      await fetch(`${ACCOM_API_BASE_URL}/properties/${property.id}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -527,7 +527,7 @@ const AccommodationManagement: React.FC = () => {
     setEditSubmitting(true);
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/properties/${editingProperty.id}/amenities`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}/amenities`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -557,7 +557,7 @@ const AccommodationManagement: React.FC = () => {
     setEditSubmitting(true);
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/properties/${editingProperty.id}/rooms`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}/rooms`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -634,7 +634,7 @@ const AccommodationManagement: React.FC = () => {
     setEditSubmitting(true);
     try {
       const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/admin/properties/${editingProperty.id}`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -719,7 +719,7 @@ const AccommodationManagement: React.FC = () => {
         caption: img.caption
       }));
 
-      const uploadResponse = await fetch(`${API_BASE_URL}/upload/images`, {
+      const uploadResponse = await fetch(`${ACCOM_API_BASE_URL}/upload/images`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -735,7 +735,7 @@ const AccommodationManagement: React.FC = () => {
       }
 
       // Convert local paths to full URLs
-      const backendUrl = API_BASE_URL.replace('/api/v1/accommodation', '');
+      const backendUrl = ACCOM_API_BASE_URL.replace('/api/v1/accommodation', '');
       const uploadedImages = uploadData.data.images.map((img: any) => ({
         url: img.url.startsWith('http') ? img.url : `${backendUrl}${img.url}`,
         type: img.type,
@@ -743,7 +743,7 @@ const AccommodationManagement: React.FC = () => {
       }));
 
       // Now add images to the property
-      const response = await fetch(`${API_BASE_URL}/admin/properties/${editingProperty.id}/images`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}/images`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -949,7 +949,7 @@ const AccommodationManagement: React.FC = () => {
           caption: img.caption
         }));
 
-        const uploadResponse = await fetch(`${API_BASE_URL}/upload/images`, {
+        const uploadResponse = await fetch(`${ACCOM_API_BASE_URL}/upload/images`, {
           method: 'POST',
           headers: {
             'Authorization': `Bearer ${token}`,
@@ -963,7 +963,7 @@ const AccommodationManagement: React.FC = () => {
         
         if (uploadData.success && uploadData.data?.images) {
           // Convert local paths to full URLs
-          const backendUrl = API_BASE_URL.replace('/api/v1/accommodation', '');
+          const backendUrl = ACCOM_API_BASE_URL.replace('/api/v1/accommodation', '');
           uploadedImages = uploadData.data.images.map((img: any) => ({
             url: img.url.startsWith('http') ? img.url : `${backendUrl}${img.url}`,
             type: img.type,
@@ -978,7 +978,7 @@ const AccommodationManagement: React.FC = () => {
       }
       
       // Create property with uploaded image URLs
-      const response = await fetch(`${API_BASE_URL}/admin/properties`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties`, {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`,
