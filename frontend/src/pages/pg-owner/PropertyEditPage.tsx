@@ -56,7 +56,7 @@ const PropertyEditPage: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<'details' | 'photos' | 'rooms' | 'pricing'>('details');
+  const [activeTab, setActiveTab] = useState<'details' | 'amenities' | 'photos' | 'rooms' | 'pricing'>('details');
   const [uploadingPhotos, setUploadingPhotos] = useState(false);
   const [deletingPhoto, setDeletingPhoto] = useState<number | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -166,13 +166,32 @@ const PropertyEditPage: React.FC = () => {
 
     try {
       const token = localStorage.getItem('authToken');
+      // Map frontend state to backend column names
+      const payload: Record<string, any> = {
+        property_name:           property.name,
+        property_type:           property.property_type,
+        gender_preference:       property.accommodation_type,
+        description:             property.description,
+        address_line1:           property.address,
+        locality:                property.locality,
+        city:                    property.city,
+        state:                   property.state,
+        pincode:                 property.pincode,
+        gate_closing_time:       property.gate_closing_time || null,
+        visitor_allowed:         property.visitor_allowed,
+        visitor_timing:          property.visitor_timing || null,
+        opposite_gender_allowed: property.opposite_gender_allowed,
+        // Send amenity names array — backend now handles both names and IDs
+        amenities:               property.amenities,
+      };
+
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify(property)
+        body: JSON.stringify(payload)
       });
 
       const data = await response.json();
@@ -330,10 +349,85 @@ const PropertyEditPage: React.FC = () => {
 
   const tabs = [
     { id: 'details', label: 'Property Details', icon: Building2 },
+    { id: 'amenities', label: 'Amenities', icon: CheckCircle },
     { id: 'photos', label: 'Photos', icon: Camera },
     { id: 'rooms', label: 'Room Management', icon: Bed },
     { id: 'pricing', label: 'Pricing & Settings', icon: Users }
   ];
+
+  // Full amenities master list organised by category
+  const AMENITY_GROUPS = [
+    {
+      label: '🛏️ Basic Facilities',
+      items: [
+        { name: 'wifi', label: 'Wi-Fi' },
+        { name: 'ac', label: 'Air Conditioning' },
+        { name: 'furnished', label: 'Furnished' },
+        { name: 'washing_machine', label: 'Washing Machine' },
+        { name: 'refrigerator', label: 'Refrigerator' },
+        { name: 'tv', label: 'Television' },
+        { name: 'geyser', label: 'Geyser / Hot Water' },
+        { name: 'inverter', label: 'Inverter / Power Backup' },
+        { name: 'attached_bathroom', label: 'Attached Bathroom' },
+        { name: 'common_bathroom', label: 'Common Bathroom' },
+        { name: 'housekeeping', label: 'Housekeeping' },
+        { name: 'laundry', label: 'Laundry Service' },
+      ]
+    },
+    {
+      label: '🍽️ Food & Dining',
+      items: [
+        { name: 'meals_included', label: 'Meals Included' },
+        { name: 'kitchen', label: 'Common Kitchen' },
+        { name: 'microwave', label: 'Microwave' },
+        { name: 'water_purifier', label: 'Water Purifier / RO' },
+        { name: 'dining_area', label: 'Dining Area' },
+      ]
+    },
+    {
+      label: '🔒 Security',
+      items: [
+        { name: 'cctv', label: 'CCTV Cameras' },
+        { name: 'security_guard', label: 'Security Guard' },
+        { name: 'biometric', label: 'Biometric Entry' },
+        { name: 'intercom', label: 'Intercom' },
+        { name: 'fire_safety', label: 'Fire Safety' },
+      ]
+    },
+    {
+      label: '📚 Study & Work',
+      items: [
+        { name: 'study_room', label: 'Study Room' },
+        { name: 'reading_table', label: 'Reading Table & Chair' },
+        { name: 'library', label: 'Library / Reading Area' },
+      ]
+    },
+    {
+      label: '🏃 Recreation & Other',
+      items: [
+        { name: 'gym', label: 'Gym / Fitness Area' },
+        { name: 'parking', label: 'Parking (Two-Wheeler)' },
+        { name: 'car_parking', label: 'Car Parking' },
+        { name: 'common_area', label: 'Common Lounge / Hall' },
+        { name: 'terrace', label: 'Terrace / Rooftop' },
+        { name: 'lift', label: 'Lift / Elevator' },
+        { name: 'garden', label: 'Garden / Outdoor Area' },
+      ]
+    },
+  ];
+
+  const toggleAmenity = (name: string) => {
+    setProperty(prev => {
+      if (!prev) return prev;
+      const has = prev.amenities.includes(name);
+      return {
+        ...prev,
+        amenities: has
+          ? prev.amenities.filter(a => a !== name)
+          : [...prev.amenities, name]
+      };
+    });
+  };
 
   return (
     <div className="p-6">
@@ -620,6 +714,71 @@ const PropertyEditPage: React.FC = () => {
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* ─── Amenities Tab ─────────────────────────────────────── */}
+          {activeTab === 'amenities' && (
+            <div className="space-y-8">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Amenities & Facilities</h3>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
+                    {property.amenities.length} selected — click to toggle
+                  </p>
+                </div>
+                <button
+                  onClick={handleSave}
+                  disabled={saving}
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50 text-sm font-medium"
+                >
+                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                  Save Amenities
+                </button>
+              </div>
+
+              {AMENITY_GROUPS.map(group => (
+                <div key={group.label}>
+                  <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">{group.label}</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map(item => {
+                      const active = property.amenities.includes(item.name);
+                      return (
+                        <button
+                          key={item.name}
+                          type="button"
+                          onClick={() => toggleAmenity(item.name)}
+                          className={`px-3 py-1.5 rounded-full border text-sm font-medium transition-all ${
+                            active
+                              ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600'
+                          }`}
+                        >
+                          {active ? '✓ ' : ''}{item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+
+              {/* Currently selected summary */}
+              {property.amenities.length > 0 && (
+                <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl p-4">
+                  <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-400 mb-2">Selected ({property.amenities.length}):</p>
+                  <div className="flex flex-wrap gap-2">
+                    {property.amenities.map(name => (
+                      <span
+                        key={name}
+                        className="inline-flex items-center gap-1 px-2 py-0.5 bg-indigo-100 dark:bg-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs rounded-full"
+                      >
+                        {name.replace(/_/g, ' ')}
+                        <button onClick={() => toggleAmenity(name)} className="ml-1 hover:text-red-500">&times;</button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
