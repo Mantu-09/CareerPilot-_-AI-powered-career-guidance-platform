@@ -309,7 +309,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
       animate={{ opacity: 1, y: 0 }}
       className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group"
     >
-      <div className="relative h-48">
+      <div className="relative h-36">
         <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         <button
           onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
@@ -345,7 +345,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         </div>
       </div>
 
-      <div className="p-4">
+      <div className="p-3">
         <div className="flex items-start justify-between mb-1">
           <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
             <h3 className="font-semibold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors line-clamp-1">
@@ -373,42 +373,42 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           </p>
         )}
 
-        <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1 mb-2">
+        <p className="text-gray-500 dark:text-gray-400 text-xs flex items-center gap-1 mb-1.5">
           <MapPinIcon />
           {property.locality}, {property.city}
         </p>
 
         {/* Rating Display */}
-        <div className="flex items-center gap-2 mb-3">
+        <div className="flex items-center gap-2 mb-2">
           {(property.rating && property.rating > 0) ? (
             <div className="flex items-center gap-1 bg-green-50 dark:bg-green-900/20 px-2 py-0.5 rounded">
               <span className="text-yellow-500"><StarIcon /></span>
-              <span className="font-semibold text-green-700 dark:text-green-400 text-sm">{property.rating.toFixed(1)}</span>
-              <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0} reviews)</span>
+              <span className="font-semibold text-green-700 dark:text-green-400 text-xs">{property.rating.toFixed(1)}</span>
+              <span className="text-gray-500 dark:text-gray-400 text-xs">({property.review_count || property.total_reviews || 0})</span>
             </div>
           ) : (
             <span className="text-xs text-gray-400 italic">No reviews yet</span>
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1 mb-3">
-          {property.amenities?.slice(0, 3).map((amenity, idx) => (
-            <span key={idx} className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
+        <div className="flex flex-wrap gap-1 mb-2">
+          {property.amenities?.slice(0, 2).map((amenity, idx) => (
+            <span key={idx} className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
               {amenity.display_name}
             </span>
           ))}
-          {property.amenities?.length > 3 && (
-            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
-              +{property.amenities.length - 3} more
+          {property.amenities?.length > 2 && (
+            <span className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
+              +{property.amenities.length - 2} more
             </span>
           )}
         </div>
 
-        <div className="pt-3 border-t border-gray-100 dark:border-gray-700">
-          <div className="flex items-center justify-between mb-3">
-            <p className="text-lg font-bold text-indigo-600">
-              ₹{property.min_rent.toLocaleString()}
-              <span className="text-sm font-normal text-gray-500 dark:text-gray-400">/mo</span>
+        <div className="pt-2 border-t border-gray-100 dark:border-gray-700">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-base font-bold text-indigo-600">
+              &#x20B9;{property.min_rent.toLocaleString()}
+              <span className="text-xs font-normal text-gray-500 dark:text-gray-400">/mo</span>
             </p>
             <span className="text-xs text-gray-500 dark:text-gray-400">{property.available_beds} beds left</span>
           </div>
@@ -504,6 +504,7 @@ const FilterSidebar: React.FC<{
                 { value: 'all', label: 'All', icon: '📋' },
                 { value: 'pg', label: 'PG', icon: '🏢' },
                 { value: 'hostel', label: 'Hostel', icon: '🏨' },
+                { value: 'apartment', label: 'Apartment', icon: '🏙️' },
                 { value: 'flat', label: 'Flat', icon: '🏠' },
                 { value: 'room', label: 'Room', icon: '🚪' },
               ].map((type) => (
@@ -788,16 +789,17 @@ const AccommodationSearchPage: React.FC = () => {
       const params = new URLSearchParams();
       if (filters.city) params.set('city', filters.city);
       if (filters.locality) params.set('locality', filters.locality);
-      if (filters.propertyType !== 'all') params.set('propertyType', filters.propertyType);
+      if (filters.propertyType !== 'all') params.set('property_type', filters.propertyType);
       if (filters.gender !== 'all') params.set('gender', filters.gender);
-      if (filters.minRent) params.set('minRent', filters.minRent.toString());
-      if (filters.maxRent) params.set('maxRent', filters.maxRent.toString());
-      if (filters.roomType !== 'all') params.set('roomType', filters.roomType);
+      if (filters.minRent) params.set('min_rent', filters.minRent.toString());
+      if (filters.maxRent) params.set('max_rent', filters.maxRent.toString());
+      if (filters.roomType !== 'all') params.set('occupancy', filters.roomType);
       if (filters.amenities.length) params.set('amenities', filters.amenities.join(','));
-      if (filters.foodAvailable !== null) params.set('foodAvailable', filters.foodAvailable.toString());
-      if (filters.isVerified) params.set('isVerified', 'true');
-      params.set('sortBy', filters.sortBy);
+      if (filters.foodAvailable !== null) params.set('food_available', filters.foodAvailable.toString());
+      if (filters.isVerified) params.set('verified_only', 'true');
+      params.set('sort_by', filters.sortBy);
       params.set('page', currentPage.toString());
+      params.set('limit', '12');
 
       const response = await fetch(`${API_BASE_URL}/api/v1/accommodation/search?${params}`);
       const text = await response.text();
@@ -1100,7 +1102,7 @@ const AccommodationSearchPage: React.FC = () => {
             ) : properties.length > 0 ? (
               <>
                 <div className={viewMode === 'grid' 
-                  ? 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'
+                  ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3'
                   : 'space-y-4'
                 }>
                   {properties.map((property) => (
