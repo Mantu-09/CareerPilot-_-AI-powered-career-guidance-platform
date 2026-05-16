@@ -229,11 +229,9 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
                 <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs font-medium rounded-full">
                   {propertyTypeLabel[property.property_type] || property.property_type || 'PG'}
                 </span>
-                {property.is_verified && (
-                  <span className="text-green-500 flex items-center gap-1 text-xs">
-                    <VerifiedIcon /> Verified
-                  </span>
-                )}
+                <span className="text-green-500 flex items-center gap-1 text-xs font-medium">
+                  <VerifiedIcon /> Verified
+                </span>
               </div>
               <Link to={`/accommodation/${property.property_slug || property.slug || property.id}`}>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white hover:text-indigo-600 transition-colors">
@@ -355,11 +353,9 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
               {property.property_name}
             </h3>
           </Link>
-          {property.is_verified && (
-            <span className="text-green-500">
-              <VerifiedIcon />
-            </span>
-          )}
+          <span className="text-green-500">
+            <VerifiedIcon />
+          </span>
         </div>
 
         {/* Owner Name */}
