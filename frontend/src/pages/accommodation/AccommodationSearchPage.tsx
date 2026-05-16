@@ -269,13 +269,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
             )}
           </div>
 
-          <div className="flex flex-wrap gap-2 mt-3">
-            {property.amenities?.slice(0, 6).map((amenity, idx) => (
-              <span key={idx} className="px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
-                {amenity.display_name}
-              </span>
-            ))}
-          </div>
+
 
           <div className="mt-auto pt-4 flex items-center justify-between border-t border-gray-100 dark:border-gray-700">
             <div>
@@ -400,18 +394,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           )}
         </div>
 
-        <div className="flex flex-wrap gap-1 mb-2">
-          {property.amenities?.slice(0, 2).map((amenity, idx) => (
-            <span key={idx} className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
-              {amenity.display_name}
-            </span>
-          ))}
-          {property.amenities?.length > 2 && (
-            <span className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
-              +{property.amenities.length - 2} more
-            </span>
-          )}
-        </div>
+
 
         <div className="pt-2 border-t border-gray-100 dark:border-gray-700">
           <div className="flex items-center justify-between mb-2">
