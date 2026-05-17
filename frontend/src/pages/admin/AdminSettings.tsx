@@ -53,7 +53,7 @@ const AdminSettings: React.FC = () => {
     general: {
       siteName: 'CarrierPilot',
       siteUrl: 'https://carrierpilot.com',
-      supportEmail: 'support@carrierpilot.com',
+      supportEmail: 'mantukumar.in09@gmail.com',
       maintenanceMode: false,
       allowRegistration: true,
       defaultRole: 'student'

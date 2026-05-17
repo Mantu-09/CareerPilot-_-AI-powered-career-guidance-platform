@@ -20,14 +20,14 @@ export function getOrganizationSchema() {
     'sameAs': [
       'https://www.facebook.com/careerpilot',
       'https://twitter.com/careerpilot_in',
-      'https://www.linkedin.com/company/careerpilot',
+      'https://www.linkedin.com/in/mantu-kumar2004/',
       'https://www.instagram.com/careerpilot_in'
     ],
     'contactPoint': {
       '@type': 'ContactPoint',
       'telephone': '+91-7366832058',
       'contactType': 'Customer Service',
-      'email': 'support@careerpilot.software',
+      'email': 'mantukumar.in09@gmail.com',
       'areaServed': 'IN',
       'availableLanguage': 'en'
     }
@@ -211,7 +211,7 @@ export function getEducationalOrganizationSchema() {
     'sameAs': [
       'https://www.facebook.com/careerpilot',
       'https://twitter.com/careerpilot_in',
-      'https://www.linkedin.com/company/careerpilot'
+      'https://www.linkedin.com/in/mantu-kumar2004/'
     ]
   };
 }
