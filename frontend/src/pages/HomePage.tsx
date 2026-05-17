@@ -483,7 +483,7 @@ const HomePage: React.FC = () => {
                       <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:contact@carrierpilot.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
                       </button>
                     </div>

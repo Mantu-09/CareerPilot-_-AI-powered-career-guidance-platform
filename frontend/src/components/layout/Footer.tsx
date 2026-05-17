@@ -52,7 +52,7 @@ const Footer: React.FC = () => {
     { icon: Facebook, href: '#', label: 'Facebook' },
     { icon: Twitter, href: '#', label: 'Twitter' },
     { icon: Instagram, href: '#', label: 'Instagram' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
     { icon: Youtube, href: '#', label: 'YouTube' },
   ];
 
@@ -86,17 +86,17 @@ const Footer: React.FC = () => {
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="mailto:contact@careerpilot.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
+              <a href="mailto:mantukumar.in09@gmail.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
                 <Mail className="w-5 h-5" />
-                <span>contact@careerpilot.com</span>
+                <span>mantukumar.in09@gmail.com</span>
               </a>
-              <a href="tel:+911234567890" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
+              <a href="tel:+917366832058" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
                 <Phone className="w-5 h-5" />
-                <span>+91 123 456 7890</span>
+                <span>+91 7366832058</span>
               </a>
               <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500">
                 <MapPin className="w-5 h-5" />
-                <span>New Delhi, India</span>
+                <span>Near Lovely Professional University, Phagwara, Punjab 144411</span>
               </div>
             </div>
           </div>
