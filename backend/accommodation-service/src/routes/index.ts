@@ -7,6 +7,11 @@ import interactionRoutes from './interaction.routes';
 import roommateRoutes from './roommate.routes';
 import roomRoutes from './room.routes';
 import adminRoutes from './admin.routes';
+import connectionRoutes from './connection.routes';
+import discoverRoutes from './discover.routes';
+import chatRoutes from './chat.routes';
+import safetyRoutes from './safety.routes';
+import notificationRoutes from './notification.routes';
 import { Amenity } from '../models';
 
 const router = Router();
@@ -20,6 +25,15 @@ router.use('/bookings', bookingRoutes);
 router.use('/', interactionRoutes); // Inquiries, wishlist, reviews
 router.use('/roommates', roommateRoutes); // RentMate - Roommate Matching
 router.use('/admin', adminRoutes); // Admin routes for managing properties and owners
+
+// ============================================
+// RentMate Enhanced Routes
+// ============================================
+router.use('/connections', connectionRoutes);     // Connection request system
+router.use('/rentmate/discover', discoverRoutes); // Discover/browse profiles
+router.use('/chat', chatRoutes);                  // Chat/DM system
+router.use('/safety', safetyRoutes);              // Block & report
+router.use('/notifications', notificationRoutes); // Notifications
 
 // Amenities route
 router.get('/amenities', async (req, res) => {

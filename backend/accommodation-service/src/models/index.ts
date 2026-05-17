@@ -12,6 +12,16 @@ import RoommateProfile from './RoommateProfile.model';
 import RoommateMatch from './RoommateMatch.model';
 
 // ============================================
+// RentMate Enhanced Models
+// ============================================
+import ConnectionRequest from './ConnectionRequest.model';
+import Conversation from './Conversation.model';
+import Message from './Message.model';
+import UserBlock from './UserBlock.model';
+import UserReport from './UserReport.model';
+import Notification from './Notification.model';
+
+// ============================================
 // Model Associations
 // ============================================
 
@@ -133,6 +143,18 @@ RoommateMatch.belongsTo(RoommateProfile, {
   as: 'matched_profile'
 });
 
+// ============================================
+// Chat Associations
+// ============================================
+Conversation.hasMany(Message, {
+  foreignKey: 'conversation_id',
+  as: 'messages'
+});
+Message.belongsTo(Conversation, {
+  foreignKey: 'conversation_id',
+  as: 'conversation'
+});
+
 // Export all models
 export {
   PropertyOwner,
@@ -146,7 +168,13 @@ export {
   Booking,
   SavedProperty,
   RoommateProfile,
-  RoommateMatch
+  RoommateMatch,
+  ConnectionRequest,
+  Conversation,
+  Message,
+  UserBlock,
+  UserReport,
+  Notification
 };
 
 export default {
@@ -161,5 +189,11 @@ export default {
   Booking,
   SavedProperty,
   RoommateProfile,
-  RoommateMatch
+  RoommateMatch,
+  ConnectionRequest,
+  Conversation,
+  Message,
+  UserBlock,
+  UserReport,
+  Notification
 };
