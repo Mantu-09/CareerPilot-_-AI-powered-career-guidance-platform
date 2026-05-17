@@ -46,6 +46,11 @@ const RoommateMatches = lazy(() => import('./pages/RoommateMatches'));
 const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
 const RoommatesLandingPage = lazy(() => import('./pages/RoommatesLandingPage'));
 
+// RentMate Enhanced Features
+const DiscoverPage = lazy(() => import('./pages/accommodation/DiscoverPage'));
+const ConnectionRequestsPage = lazy(() => import('./pages/accommodation/ConnectionRequestsPage'));
+const ChatPage = lazy(() => import('./pages/accommodation/ChatPage'));
+
 const JobsPage = lazy(() => import('./pages/JobsPage'));
 const CoachingPage = lazy(() => import('./pages/CoachingPage'));
 
@@ -170,6 +175,13 @@ function App() {
             <Route path="/roommate/matches" element={<ProtectedRoute><RoommateMatches /></ProtectedRoute>} />
             <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
+            
+            {/* RentMate Enhanced: Discover, Connections, Chat */}
+            <Route path="/rentmate/discover" element={<ProtectedRoute><DiscoverPage /></ProtectedRoute>} />
+            <Route path="/rentmate/requests" element={<ProtectedRoute><ConnectionRequestsPage /></ProtectedRoute>} />
+            <Route path="/rentmate/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+            <Route path="/rentmate/chat/:convId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+            <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
