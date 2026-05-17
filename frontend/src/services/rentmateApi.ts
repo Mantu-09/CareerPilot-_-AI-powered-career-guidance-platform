@@ -1,0 +1,162 @@
+import { ACCOM_API_BASE_URL } from '../config/apiBaseUrl';
+
+// ============================================
+// RentMate API Utility
+// Wraps fetch with auth headers and base URL
+// ============================================
+
+const getAuthHeaders = (): HeadersInit => {
+  const token = localStorage.getItem('authToken');
+  return {
+    'Content-Type': 'application/json',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+};
+
+const BASE = ACCOM_API_BASE_URL; // e.g. http://localhost:3009/api/v1/accommodation
+
+/**
+ * Generic fetch wrapper with error handling
+ */
+async function apiFetch<T>(path: string, options?: RequestInit): Promise<{ success: boolean; data?: T; message?: string }> {
+  try {
+    const response = await fetch(`${BASE}${path}`, {
+      headers: getAuthHeaders(),
+      ...options,
+    });
+
+    const json = await response.json();
+
+    if (!response.ok) {
+      return { success: false, message: json.message || `Error ${response.status}` };
+    }
+
+    return { success: true, data: json.data, message: json.message };
+  } catch (error: unknown) {
+    const msg = error instanceof Error ? error.message : 'Network error';
+    console.error(`API error: ${path}`, msg);
+    return { success: false, message: msg };
+  }
+}
+
+// ─── Connection Requests ──────────────────────────────────────────────────────
+
+export const connectionApi = {
+  sendRequest: (receiver_id: string, message?: string) =>
+    apiFetch('/connections/request', {
+      method: 'POST',
+      body: JSON.stringify({ receiver_id, message }),
+    }),
+
+  getReceivedRequests: () =>
+    apiFetch('/connections/requests/received'),
+
+  getSentRequests: () =>
+    apiFetch('/connections/requests/sent'),
+
+  acceptRequest: (id: string) =>
+    apiFetch(`/connections/request/${id}/accept`, { method: 'PATCH' }),
+
+  declineRequest: (id: string) =>
+    apiFetch(`/connections/request/${id}/decline`, { method: 'PATCH' }),
+
+  withdrawRequest: (id: string) =>
+    apiFetch(`/connections/request/${id}`, { method: 'DELETE' }),
+
+  getConnections: () =>
+    apiFetch('/connections/list'),
+
+  getConnectionStatus: (userId: string) =>
+    apiFetch(`/connections/status/${userId}`),
+
+  removeConnection: (userId: string) =>
+    apiFetch(`/connections/remove/${userId}`, { method: 'DELETE' }),
+};
+
+// ─── Discover ─────────────────────────────────────────────────────────────────
+
+export const discoverApi = {
+  getProfiles: (params: Record<string, string>) => {
+    const qs = new URLSearchParams(params).toString();
+    return apiFetch(`/rentmate/discover?${qs}`);
+  },
+
+  getPublicProfile: (userId: string) =>
+    apiFetch(`/rentmate/discover/profile/${userId}`),
+};
+
+// ─── Chat ─────────────────────────────────────────────────────────────────────
+
+export const chatApi = {
+  getConversations: () =>
+    apiFetch('/chat/conversations'),
+
+  createConversation: (other_user_id: string) =>
+    apiFetch('/chat/conversations', {
+      method: 'POST',
+      body: JSON.stringify({ other_user_id }),
+    }),
+
+  getMessages: (convId: string, page = 1, limit = 30) =>
+    apiFetch(`/chat/conversations/${convId}/messages?page=${page}&limit=${limit}`),
+
+  sendMessage: (convId: string, content: string, message_type = 'text') =>
+    apiFetch(`/chat/conversations/${convId}/messages`, {
+      method: 'POST',
+      body: JSON.stringify({ content, message_type }),
+    }),
+
+  markAsRead: (convId: string) =>
+    apiFetch(`/chat/conversations/${convId}/read`, { method: 'PATCH' }),
+};
+
+// ─── Safety ───────────────────────────────────────────────────────────────────
+
+export const safetyApi = {
+  blockUser: (userId: string) =>
+    apiFetch(`/safety/block/${userId}`, { method: 'POST' }),
+
+  unblockUser: (userId: string) =>
+    apiFetch(`/safety/block/${userId}`, { method: 'DELETE' }),
+
+  reportUser: (userId: string, reason: string, details?: string) =>
+    apiFetch(`/safety/report/${userId}`, {
+      method: 'POST',
+      body: JSON.stringify({ reason, details }),
+    }),
+
+  getBlockedUsers: () =>
+    apiFetch('/safety/blocked'),
+};
+
+// ─── Notifications ────────────────────────────────────────────────────────────
+
+export const notificationApi = {
+  getNotifications: (page = 1, limit = 20) =>
+    apiFetch(`/notifications?page=${page}&limit=${limit}`),
+
+  getUnreadCount: () =>
+    apiFetch('/notifications/unread-count'),
+
+  markAllRead: () =>
+    apiFetch('/notifications/read-all', { method: 'PATCH' }),
+
+  markRead: (id: string) =>
+    apiFetch(`/notifications/${id}/read`, { method: 'PATCH' }),
+
+  deleteNotification: (id: string) =>
+    apiFetch(`/notifications/${id}`, { method: 'DELETE' }),
+};
+
+// ─── Existing Roommate API ────────────────────────────────────────────────────
+
+export const roommateApi = {
+  getMyProfile: (userId: string) =>
+    apiFetch(`/roommates/profile/me?user_id=${userId}`),
+
+  getProfileById: (id: string, viewerId?: string) =>
+    apiFetch(`/roommates/profile/${id}${viewerId ? `?viewer_id=${viewerId}` : ''}`),
+
+  getMatches: (userId: string, status = 'all') =>
+    apiFetch(`/roommates/matches?user_id=${userId}&status=${status}`),
+};
