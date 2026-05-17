@@ -46,12 +46,12 @@ const AboutPage: React.FC = () => {
   ];
 
   const milestones = [
-    { year: '2019', title: 'Founded', description: 'CarrierPilot was born with a mission to democratize career guidance' },
-    { year: '2020', title: '10K Students', description: 'Helped our first 10,000 students find their career paths' },
-    { year: '2021', title: 'AI Integration', description: 'Launched AI-powered career matching and recommendations' },
-    { year: '2022', title: 'National Recognition', description: 'Awarded "Best EdTech Startup" at India Education Awards' },
-    { year: '2023', title: '100K+ Students', description: 'Crossed 100,000 students milestone across India' },
-    { year: '2024', title: 'Global Expansion', description: 'Expanding to serve students in 10+ countries' }
+    { year: 'Jan 2025', title: '💡 The Idea', description: 'As a B.Tech CSE student at LPU, Mantu Kumar noticed how students around him struggled to choose the right career path — and decided to build a solution from his hostel room.' },
+    { year: 'Mar 2025', title: '🛠️ Development Begins', description: 'Started building CareerPilot solo — designing the UI, writing the backend, setting up the database, and integrating AI features all while managing college coursework.' },
+    { year: 'Jun 2025', title: '🚀 First Launch (Beta)', description: 'Launched the first working version with core features: Teacher Listings, Career Counselor Directory, and the AI Career Guide chatbot.' },
+    { year: 'Aug 2025', title: '🏠 PG & Hostel Finder', description: 'Added the Accommodation module to help students moving to new cities find verified PG and hostel options — a real need seen among LPU peers.' },
+    { year: 'Oct 2025', title: '📚 College Finder & Assessment', description: 'Launched the College Finder and Career Assessment tools, allowing students to explore institutions and understand their own strengths scientifically.' },
+    { year: '2026', title: '🌱 Growing & Improving', description: 'Continuously improving the platform based on real user feedback. Adding more features, fixing bugs, and working towards making CareerPilot the #1 career guidance platform for Indian students.' }
   ];
 
   return (
@@ -92,10 +92,10 @@ const AboutPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: '100K+', label: 'Students Guided', icon: GraduationCap },
-              { value: '500+', label: 'Expert Counselors', icon: Users },
-              { value: '50+', label: 'Cities Covered', icon: Globe },
-              { value: '95%', label: 'Satisfaction Rate', icon: Heart }
+              { value: '2025', label: 'Founded', icon: GraduationCap },
+              { value: '1', label: 'Solo Builder', icon: Users },
+              { value: '6+', label: 'Core Features', icon: Globe },
+              { value: '100%', label: 'Passion-Driven', icon: Heart }
             ].map((stat, index) => (
               <motion.div
                 key={index}
@@ -237,7 +237,7 @@ const AboutPage: React.FC = () => {
               Our Journey
             </h2>
             <p className="text-lg text-gray-600">
-              Key milestones in our mission to transform career guidance
+              A real story — built by one student, for every student
             </p>
           </motion.div>
 
