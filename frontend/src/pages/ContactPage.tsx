@@ -55,17 +55,17 @@ const ContactPage: React.FC = () => {
     {
       icon: Building,
       title: 'Head Office',
-      details: ['CarrierPilot Technologies Pvt. Ltd.', '123, Tech Park Tower', 'Bangalore, Karnataka 560001']
+      details: ['CarrierPilot Technologies Pvt. Ltd.', 'Near Lovely Professional University', 'Phagwara, Punjab 144411']
     },
     {
       icon: Phone,
       title: 'Phone',
-      details: ['+91 80 1234 5678', '+91 98765 43210 (WhatsApp)']
+      details: ['+91 7366832058']
     },
     {
       icon: Mail,
       title: 'Email',
-      details: ['hello@carrierpilot.in', 'support@carrierpilot.in']
+      details: ['mantukumar.in09@gmail.com']
     },
     {
       icon: Clock,
@@ -96,7 +96,7 @@ const ContactPage: React.FC = () => {
   const socialLinks = [
     { icon: Facebook, href: '#', label: 'Facebook' },
     { icon: Twitter, href: '#', label: 'Twitter' },
-    { icon: Linkedin, href: '#', label: 'LinkedIn' },
+    { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
     { icon: Instagram, href: '#', label: 'Instagram' }
   ];
 
@@ -194,7 +194,7 @@ const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={handleChange}
                           className="input-field"
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 7366832058"
                         />
                       </div>
                       <div>
@@ -313,7 +313,7 @@ const ContactPage: React.FC = () => {
               <div className="text-center">
                 <MapPin className="w-12 h-12 mx-auto text-gray-400 mb-4" />
                 <p className="text-gray-500 dark:text-gray-400">Interactive map would be displayed here</p>
-                <p className="text-gray-400 text-sm">Bangalore, Karnataka, India</p>
+                <p className="text-gray-400 text-sm">Phagwara, Punjab, India</p>
               </div>
             </div>
           </div>
@@ -399,8 +399,8 @@ const ContactPage: React.FC = () => {
               <p className="text-gray-600 mb-6">
                 Speak directly with our team for urgent queries
               </p>
-              <a href="tel:+918012345678" className="btn-teal">
-                +91 80 1234 5678
+              <a href="tel:+917366832058" className="btn-teal">
+                +91 7366832058
               </a>
             </motion.div>
           </div>

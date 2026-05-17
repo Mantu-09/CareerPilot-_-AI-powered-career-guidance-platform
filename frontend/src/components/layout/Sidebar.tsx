@@ -536,13 +536,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
       {!isCollapsed && (
         <div className="px-4 py-2">
           <a
-            href="tel:+919876543210"
+            href="tel:+917366832058"
             className="flex items-center gap-3 px-4 py-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-xl hover:bg-emerald-500/20 transition-colors group"
           >
             <Phone className="w-4 h-4 text-emerald-400" />
             <div className="flex-1">
               <p className="text-xs font-medium text-emerald-400">24/7 Support</p>
-              <p className="text-[10px] text-slate-500 dark:text-gray-400">+91 98765 43210</p>
+              <p className="text-[10px] text-slate-500 dark:text-gray-400">+91 7366832058</p>
             </div>
           </a>
         </div>
@@ -1033,13 +1033,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 {/* Support */}
                 <div className="mt-4">
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+917366832058"
                     className="flex items-center gap-3 px-4 py-3 bg-emerald-50 border border-emerald-200 rounded-xl"
                   >
                     <Phone className="w-5 h-5 text-emerald-600" />
                     <div className="flex-1">
                       <p className="text-sm font-medium text-emerald-700">24/7 Support</p>
-                      <p className="text-xs text-emerald-600">+91 98765 43210</p>
+                      <p className="text-xs text-emerald-600">+91 7366832058</p>
                     </div>
                   </a>
                 </div>
