@@ -10,6 +10,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 const AISearchBar = lazy(() => import('../ai/AISearchBar'));
+const NotificationDropdown = lazy(() => import('../rentmate/NotificationDropdown'));
 
 const isAdminRole = (role: string) => {
   const adminRoles = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'];
@@ -278,6 +279,11 @@ const Navbar: React.FC = () => {
                     <Moon className="w-5 h-5 text-slate-600 dark:text-gray-300" />
                   )}
                 </button>
+
+                {/* Notifications Bell */}
+                {isAuthenticated && (
+                  <Suspense fallback={null}><NotificationDropdown /></Suspense>
+                )}
 
                 {/* Sign In - plain text like Snowflake */}
                 {!isAuthenticated && (
