@@ -41,10 +41,7 @@ const PropertyDetailPage = lazy(() =>
 const MyInquiriesPage = lazy(() => import('./pages/accommodation/MyInquiriesPage'));
 
 const RoommateOnboarding = lazy(() => import('./pages/RoommateOnboarding'));
-const RoommateSearch = lazy(() => import('./pages/RoommateSearch'));
-const RoommateMatches = lazy(() => import('./pages/RoommateMatches'));
 const RoommateProfileView = lazy(() => import('./pages/RoommateProfileView'));
-const RoommatesLandingPage = lazy(() => import('./pages/RoommatesLandingPage'));
 
 // RentMate Enhanced Features
 const DiscoverPage = lazy(() => import('./pages/accommodation/DiscoverPage'));
