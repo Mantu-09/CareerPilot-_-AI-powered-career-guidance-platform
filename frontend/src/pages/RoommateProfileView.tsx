@@ -1,112 +1,160 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate, useParams, Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
-  getMyRoommateProfile,
-  getRoommateProfileById,
-  deactivateRoommateProfile,
-  updateRoommateProfile,
-  RoommateProfileResponse,
-} from '../services/roommateApi';
+  ArrowLeft, MapPin, Building2, Moon, Sun, Leaf, Dog, Cigarette, Wine,
+  Shield, MessageSquare, UserPlus, Clock, CheckCircle2, Edit3, User,
+  DollarSign, Briefcase, Heart, Music, Users,
+} from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { discoverApi, connectionApi, chatApi } from '../services/rentmateApi';
+import ConnectionButton from '../components/rentmate/ConnectionButton';
+import RentMateNav from '../components/rentmate/RentMateNav';
+import type { ConnectionRelationship } from '../types/rentmate';
+
+// ============================================
+// RoommateProfileView — Public profile page
+// /rentmate/profile/:id   → other user's profile
+// /rentmate/my-profile    → own profile (no :id)
+// ============================================
 
 const RoommateProfileView: React.FC = () => {
-  const { id } = useParams<{ id: string }>();
+  const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const [profile, setProfile] = useState<RoommateProfileResponse | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string>('');
-  const [isOwnProfile, setIsOwnProfile] = useState<boolean>(false);
-  const [showDeactivateConfirm, setShowDeactivateConfirm] = useState<boolean>(false);
-  const [editingBio, setEditingBio] = useState<boolean>(false);
-  const [bioText, setBioText] = useState<string>('');
-  const [saving, setSaving] = useState<boolean>(false);
 
-  useEffect(() => {
-    if (!user) {
-      navigate('/login');
-      return;
-    }
-    fetchProfile();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  const [profile, setProfile] = useState<any | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [isOwnProfile, setIsOwnProfile] = useState(false);
+  const [connectionStatus, setConnectionStatus] = useState<ConnectionRelationship>('none');
+  const [connectionRequestId, setConnectionRequestId] = useState<string | undefined>();
 
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
       if (id) {
-        // Viewing another user's profile
-        const data = await getRoommateProfileById(id);
-        setProfile(data.profile);
-        setIsOwnProfile(false);
+        // ── Other user's public profile ─────────────────────────────────────
+        // id param is the user_id (UUID from auth-service)
+        const result = await discoverApi.getPublicProfile(id);
+        if (!result.success || !result.data) {
+          setError('Profile not found');
+          setLoading(false);
+          return;
+        }
+        const data = result.data as any;
+        setProfile(data);
+        setIsOwnProfile(user?.id === id);
+
+        // Set connection status from response if present
+        if (data.connection_status) {
+          setConnectionStatus(data.connection_status as ConnectionRelationship);
+          setConnectionRequestId(data.connection_request_id);
+        }
       } else {
-        // Viewing own profile
-        const data = await getMyRoommateProfile();
-        setProfile(data.profile);
-        setBioText(data.profile?.bio || '');
+        // ── Own profile ─────────────────────────────────────────────────────
+        if (!user?.id) { navigate('/login'); return; }
+        const result = await discoverApi.getPublicProfile(user.id);
+        if (!result.success || !result.data) {
+          // No rentmate profile yet — redirect to onboarding
+          navigate('/rentmate/discover', {
+            state: { message: 'Complete your RentMate profile to appear in Discover.' },
+          });
+          return;
+        }
+        setProfile(result.data as any);
         setIsOwnProfile(true);
       }
     } catch (err: any) {
       console.error('Profile fetch error:', err);
-      if (err.message?.includes('not found') || err.message?.includes('Create your')) {
-        navigate('/roommate/onboarding', { state: { message: 'Please create your roommate profile first' } });
-        return;
-      }
       setError(err.message || 'Failed to load profile');
-    } finally {
-      setLoading(false);
     }
-  };
+    setLoading(false);
+  }, [id, user, navigate]);
 
-  const handleDeactivate = async () => {
+  useEffect(() => {
+    if (!user) { navigate('/login'); return; }
+    fetchProfile();
+  }, [fetchProfile, user, navigate]);
+
+  const handleMessage = async () => {
+    if (!profile?.user_id) return;
     try {
-      await deactivateRoommateProfile();
-      navigate('/roommate/search', { state: { message: 'Your roommate profile has been deactivated' } });
-    } catch (err: any) {
-      setError(err.message || 'Failed to deactivate profile');
-    }
+      const result = await chatApi.createConversation(profile.user_id);
+      if (result.success && result.data) {
+        navigate(`/rentmate/chat/${(result.data as any).id}`);
+      }
+    } catch { /* ignore */ }
   };
 
-  const handleSaveBio = async () => {
-    if (bioText.length < 50) {
-      setError('Bio must be at least 50 characters');
-      return;
-    }
-    setSaving(true);
-    try {
-      await updateRoommateProfile({ bio: bioText });
-      setProfile((prev) => (prev ? { ...prev, bio: bioText } : prev));
-      setEditingBio(false);
-      setError('');
-    } catch (err: any) {
-      setError(err.message || 'Failed to update bio');
-    } finally {
-      setSaving(false);
-    }
-  };
+  // ── Helpers to normalise field names (new API is snake_case) ──────────────
+  const get = (snakeKey: string, camelKey?: string) =>
+    profile?.[snakeKey] ?? (camelKey ? profile?.[camelKey] : undefined);
 
+  const displayName  = get('display_name', 'displayName') || 'Unknown';
+  const age          = get('age');
+  const gender       = get('gender');
+  const occupation   = get('occupation');
+  const institution  = get('institution_or_company', 'institutionOrCompany');
+  const bio          = get('bio');
+  const budgetMin    = get('budget_min', 'budgetMin');
+  const budgetMax    = get('budget_max', 'budgetMax');
+  const sleep        = get('sleep_schedule', 'sleepSchedule');
+  const food         = get('food_preference', 'foodPreference');
+  const smoking      = get('smoking');
+  const drinking     = get('drinking');
+  const petFriendly  = get('pet_friendly', 'petFriendly');
+  const hasPets      = get('has_pets', 'hasPets');
+  const personality  = get('personality_type', 'personalityType');
+  const cleanliness  = get('cleanliness_level', 'cleanlinessLevel');
+  const socialLevel  = get('social_level', 'socialLevel');
+  const photoUrl     = get('profile_photo_url', 'profilePhotoUrl');
+  const isVerified   = get('is_verified', 'isVerified');
+  const interests: string[] = (() => {
+    const raw = get('interests');
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    try { return JSON.parse(raw); } catch { return []; }
+  })();
+  const cities: string[] = (() => {
+    const raw = get('preferred_cities', 'preferredCities');
+    if (!raw) return [];
+    if (Array.isArray(raw)) return raw;
+    try { return JSON.parse(raw); } catch { return raw ? [raw] : []; }
+  })();
+  const primaryCity = cities[0] || get('preferred_city', 'preferredCity') || '';
+
+  // ── Loading ────────────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-indigo-600 mx-auto"></div>
-          <p className="mt-4 text-gray-600 dark:text-gray-400 text-lg">Loading profile...</p>
+      <div>
+        <RentMateNav />
+        <div className="flex items-center justify-center py-32">
+          <div className="w-10 h-10 border-4 border-indigo-200 dark:border-indigo-800 border-t-indigo-600 rounded-full animate-spin" />
         </div>
       </div>
     );
   }
 
-  if (!profile) {
+  // ── Error ──────────────────────────────────────────────────────────────────
+  if (error || !profile) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Profile Not Found</h2>
+      <div>
+        <RentMateNav />
+        <div className="max-w-2xl mx-auto px-4 py-20 text-center">
+          <div className="w-20 h-20 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-5">
+            <User size={32} className="text-slate-400" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Profile not found</h2>
+          <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">
+            {error || 'This user doesn\'t have a RentMate profile yet.'}
+          </p>
           <button
-            onClick={() => navigate('/roommate/search')}
-            className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
+            onClick={() => navigate('/rentmate/discover')}
+            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-colors"
           >
-            Back to Search
+            Back to Discover
           </button>
         </div>
       </div>
@@ -114,273 +162,181 @@ const RoommateProfileView: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-gray-900 dark:to-gray-800 py-8 px-4">
-      <div className="max-w-3xl mx-auto">
-        {/* Header */}
-        <div className="flex justify-between items-center mb-6">
-          <button
-            onClick={() => navigate(-1)}
-            className="flex items-center text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-          >
-            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
-            Back
-          </button>
-          {isOwnProfile && (
-            <div className="flex space-x-3">
-              <button
-                onClick={() => navigate('/roommate/search')}
-                className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors text-sm font-medium"
-              >
-                Go to Search
-              </button>
-              <button
-                onClick={() => navigate('/roommate/matches')}
-                className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors text-sm font-medium"
-              >
-                My Matches
-              </button>
-            </div>
-          )}
-        </div>
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
+      <RentMateNav />
 
-        {/* Error */}
-        {error && (
-          <div className="mb-6 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-4 rounded">
-            <p className="text-red-700 dark:text-red-400">{error}</p>
-            <button onClick={() => setError('')} className="text-sm text-red-500 underline mt-1">
-              Dismiss
-            </button>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+        {/* Back */}
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors mb-6 text-sm"
+        >
+          <ArrowLeft size={16} />
+          Back
+        </button>
+
+        {/* Profile card */}
+        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-slate-100 dark:border-gray-700 overflow-hidden">
+
+          {/* Cover / Photo header */}
+          <div className="relative h-40 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500">
+            {photoUrl && (
+              <img src={photoUrl} alt={displayName} className="absolute inset-0 w-full h-full object-cover opacity-30" />
+            )}
           </div>
-        )}
 
-        {/* Profile Card */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden">
-          {/* Profile Photo */}
-          {profile.profilePhotoUrl && (
-            <div className="relative h-72 bg-gray-200 dark:bg-gray-700">
-              <img
-                src={profile.profilePhotoUrl}
-                alt={profile.displayName}
-                className="w-full h-full object-cover"
-              />
-              {profile.isVerified && (
-                <div className="absolute top-4 right-4 bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium flex items-center space-x-1">
-                  <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                    <path
-                      fillRule="evenodd"
-                      d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  <span>Verified</span>
+          {/* Avatar + name row */}
+          <div className="px-6 sm:px-8 pb-6">
+            <div className="flex items-end gap-4 -mt-10 mb-4">
+              {photoUrl ? (
+                <img
+                  src={photoUrl}
+                  alt={displayName}
+                  className="w-20 h-20 rounded-2xl object-cover border-4 border-white dark:border-gray-800 shadow-lg flex-shrink-0"
+                />
+              ) : (
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold border-4 border-white dark:border-gray-800 shadow-lg flex-shrink-0">
+                  {displayName.charAt(0).toUpperCase()}
+                </div>
+              )}
+              <div className="flex-1 min-w-0 pb-1">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white truncate">
+                    {displayName}
+                  </h1>
+                  {isVerified && <Shield size={18} className="text-blue-500 flex-shrink-0" />}
+                  {isOwnProfile && (
+                    <span className="text-[11px] font-bold bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded-full">
+                      Your Profile
+                    </span>
+                  )}
+                </div>
+                <p className="text-slate-500 dark:text-slate-400 text-sm">
+                  {age && `${age} yrs`}{age && gender && ' · '}{gender && gender.replace(/_/g, ' ')}
+                </p>
+              </div>
+            </div>
+
+            {/* Location + institution */}
+            <div className="flex flex-wrap gap-3 mb-5">
+              {primaryCity && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <MapPin size={14} className="text-indigo-400" />
+                  {primaryCity}
+                </span>
+              )}
+              {institution && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300">
+                  <Building2 size={14} className="text-purple-400" />
+                  {institution}
+                </span>
+              )}
+              {occupation && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-slate-600 dark:text-slate-300 capitalize">
+                  <Briefcase size={14} className="text-slate-400" />
+                  {occupation.replace(/_/g, ' ')}
+                </span>
+              )}
+            </div>
+
+            {/* Budget */}
+            {(budgetMin || budgetMax) && (
+              <div className="inline-flex items-center gap-2 bg-emerald-50 dark:bg-emerald-900/20 px-3 py-1.5 rounded-lg mb-5">
+                <DollarSign size={14} className="text-emerald-600 dark:text-emerald-400" />
+                <span className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">
+                  ₹{(budgetMin || 0).toLocaleString('en-IN')} – ₹{(budgetMax || 0).toLocaleString('en-IN')}/mo
+                </span>
+              </div>
+            )}
+
+            {/* Bio */}
+            {bio && (
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-2">About</h3>
+                <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-sm">{bio}</p>
+              </div>
+            )}
+
+            {/* Lifestyle grid */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+              {sleep && (
+                <div className="bg-slate-50 dark:bg-gray-700 rounded-xl p-3 text-center">
+                  {sleep === 'night_owl' ? <Moon size={18} className="mx-auto mb-1 text-indigo-500" /> : <Sun size={18} className="mx-auto mb-1 text-amber-500" />}
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">Schedule</p>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 capitalize">{sleep.replace(/_/g, ' ')}</p>
+                </div>
+              )}
+              {food && (
+                <div className="bg-slate-50 dark:bg-gray-700 rounded-xl p-3 text-center">
+                  <Leaf size={18} className="mx-auto mb-1 text-green-500" />
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">Diet</p>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 capitalize">{food.replace(/_/g, ' ')}</p>
+                </div>
+              )}
+              {smoking !== undefined && (
+                <div className="bg-slate-50 dark:bg-gray-700 rounded-xl p-3 text-center">
+                  <Cigarette size={18} className="mx-auto mb-1 text-slate-400" />
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">Smoking</p>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 capitalize">{smoking === 'never' ? 'Never' : smoking?.replace(/_/g, ' ')}</p>
+                </div>
+              )}
+              {drinking !== undefined && (
+                <div className="bg-slate-50 dark:bg-gray-700 rounded-xl p-3 text-center">
+                  <Wine size={18} className="mx-auto mb-1 text-purple-400" />
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500">Drinking</p>
+                  <p className="text-xs font-semibold text-slate-700 dark:text-slate-200 capitalize">{drinking === 'never' ? 'Never' : drinking?.replace(/_/g, ' ')}</p>
                 </div>
               )}
             </div>
-          )}
 
-          {/* Match Score (only on other profiles) */}
-          {!isOwnProfile && profile.matchScore && (
-            <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 px-6">
-              <div className="flex justify-between items-center">
-                <div className="text-center flex-1">
-                  <p className="text-xs font-medium opacity-80">Overall</p>
-                  <p className="text-2xl font-bold">{profile.matchScore.overall}%</p>
-                </div>
-                <div className="text-center flex-1">
-                  <p className="text-xs font-medium opacity-80">Lifestyle</p>
-                  <p className="text-lg font-semibold">{profile.matchScore.lifestyle}/25</p>
-                </div>
-                <div className="text-center flex-1">
-                  <p className="text-xs font-medium opacity-80">Habits</p>
-                  <p className="text-lg font-semibold">{profile.matchScore.habits}/25</p>
-                </div>
-                <div className="text-center flex-1">
-                  <p className="text-xs font-medium opacity-80">Social</p>
-                  <p className="text-lg font-semibold">{profile.matchScore.social}/25</p>
-                </div>
-                <div className="text-center flex-1">
-                  <p className="text-xs font-medium opacity-80">Preferences</p>
-                  <p className="text-lg font-semibold">{profile.matchScore.preferences}/25</p>
-                </div>
-              </div>
+            {/* Preference tags */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              {petFriendly && (
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-xs font-medium">
+                  <Dog size={12} /> Pet Friendly{hasPets ? ' (Has Pets)' : ''}
+                </span>
+              )}
+              {personality && (
+                <span className="inline-flex items-center gap-1 px-3 py-1.5 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-xs font-medium capitalize">
+                  <Users size={12} /> {personality}
+                </span>
+              )}
             </div>
-          )}
 
-          {/* Profile Header */}
-          <div className="p-8">
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h2 className="text-3xl font-bold text-gray-900 dark:text-white">{profile.displayName}</h2>
-                <p className="text-lg text-gray-600 dark:text-gray-400 mt-1">
-                  {profile.age} years &bull; {profile.gender?.replace(/_/g, ' ')}
-                </p>
-                {isOwnProfile && (
-                  <div className="mt-2 flex items-center space-x-2">
-                    <span
-                      className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                        profile.isVerified
-                          ? 'bg-green-100 text-green-800 dark:bg-green-900/40 dark:text-green-300'
-                          : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/40 dark:text-yellow-300'
-                      }`}
-                    >
-                      {profile.isVerified ? 'Verified' : 'Not Verified'}
-                    </span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">
-                      Trust Score: {profile.trustScore || 0}
-                    </span>
+            {/* Trait bars */}
+            {(cleanliness || socialLevel) && (
+              <div className="mb-6 space-y-3">
+                <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Traits</h3>
+                {cleanliness && (
+                  <div>
+                    <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+                      <span>Cleanliness</span><span>{cleanliness}/5</span>
+                    </div>
+                    <div className="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" style={{ width: `${(cleanliness / 5) * 100}%` }} />
+                    </div>
                   </div>
                 )}
-              </div>
-              <div className="text-right">
-                <p className="text-sm text-gray-500 dark:text-gray-400">Budget</p>
-                <p className="text-lg font-semibold text-indigo-600 dark:text-indigo-400">
-                  ₹{profile.budgetMin?.toLocaleString() || 0} - ₹{profile.budgetMax?.toLocaleString() || 0}
-                </p>
-              </div>
-            </div>
-
-            {/* Location */}
-            <div className="flex items-center text-gray-600 dark:text-gray-400 mb-6">
-              <svg className="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                <path
-                  fillRule="evenodd"
-                  d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
-                  clipRule="evenodd"
-                />
-              </svg>
-              <span>
-                {profile.preferredCity || 'Flexible'}
-                {profile.preferredLocality && `, ${profile.preferredLocality}`}
-              </span>
-            </div>
-
-            {/* Quick Info Grid */}
-            <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-lg">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Occupation</p>
-                <p className="font-semibold text-gray-900 dark:text-white capitalize">
-                  {profile.occupation?.replace(/_/g, ' ') || ''}
-                </p>
-              </div>
-              <div className="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-lg">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Sleep Schedule</p>
-                <p className="font-semibold text-gray-900 dark:text-white capitalize">
-                  {profile.sleepSchedule?.replace(/_/g, ' ') || ''}
-                </p>
-              </div>
-              <div className="bg-green-50 dark:bg-green-900/30 p-4 rounded-lg">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Food Preference</p>
-                <p className="font-semibold text-gray-900 dark:text-white capitalize">
-                  {profile.foodPreference?.replace(/_/g, ' ') || ''}
-                </p>
-              </div>
-              <div className="bg-pink-50 dark:bg-pink-900/30 p-4 rounded-lg">
-                <p className="text-sm text-gray-600 dark:text-gray-400">Personality</p>
-                <p className="font-semibold text-gray-900 dark:text-white capitalize">
-                  {profile.personalityType || ''}
-                </p>
-              </div>
-            </div>
-
-            {/* Habits Tags */}
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Habits & Preferences</h3>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300">
-                  🚭 Smoking: {profile.smoking?.replace(/_/g, ' ') || 'N/A'}
-                </span>
-                <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300">
-                  🍺 Drinking: {profile.drinking?.replace(/_/g, ' ') || 'N/A'}
-                </span>
-                <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300">
-                  🐾 {profile.petFriendly ? 'Pet Friendly' : 'No Pets'}
-                  {profile.hasPets ? ' (Has Pets)' : ''}
-                </span>
-                {profile.workFromHome && (
-                  <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300">
-                    🏠 Works from Home
-                  </span>
+                {socialLevel && (
+                  <div>
+                    <div className="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+                      <span>Social Level</span><span>{socialLevel}/5</span>
+                    </div>
+                    <div className="h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-purple-500 to-pink-400 rounded-full" style={{ width: `${(socialLevel / 5) * 100}%` }} />
+                    </div>
+                  </div>
                 )}
-                {profile.stayDuration && (
-                  <span className="px-3 py-1 bg-gray-100 dark:bg-gray-700 rounded-full text-sm text-gray-700 dark:text-gray-300">
-                    📅 {profile.stayDuration.replace(/_/g, ' ')}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* Trait Bars */}
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Traits</h3>
-              <div className="space-y-3">
-                <div>
-                  <div className="flex justify-between text-sm mb-1 text-gray-700 dark:text-gray-300">
-                    <span>Cleanliness</span>
-                    <span>{profile.cleanlinessLevel || 0}/5</span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div
-                      className="bg-blue-500 h-2 rounded-full transition-all"
-                      style={{ width: `${((profile.cleanlinessLevel || 0) / 5) * 100}%` }}
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-1 text-gray-700 dark:text-gray-300">
-                    <span>Social Level</span>
-                    <span>{profile.socialLevel || 0}/5</span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div
-                      className="bg-purple-500 h-2 rounded-full transition-all"
-                      style={{ width: `${((profile.socialLevel || 0) / 5) * 100}%` }}
-                    ></div>
-                  </div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-sm mb-1 text-gray-700 dark:text-gray-300">
-                    <span>Noise Tolerance</span>
-                    <span>{profile.noiseTolerance || 0}/5</span>
-                  </div>
-                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                    <div
-                      className="bg-green-500 h-2 rounded-full transition-all"
-                      style={{ width: `${((profile.noiseTolerance || 0) / 5) * 100}%` }}
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Languages */}
-            {profile.languages && profile.languages.length > 0 && (
-              <div className="mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Languages</h3>
-                <div className="flex flex-wrap gap-2">
-                  {profile.languages.map((lang, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm"
-                    >
-                      {lang}
-                    </span>
-                  ))}
-                </div>
               </div>
             )}
 
             {/* Interests */}
-            {profile.interests && profile.interests.length > 0 && (
-              <div className="mb-4">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">Interests</h3>
+            {interests.length > 0 && (
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">Interests</h3>
                 <div className="flex flex-wrap gap-2">
-                  {profile.interests.map((interest, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 rounded-full text-sm"
-                    >
+                  {interests.map((interest: string, idx: number) => (
+                    <span key={idx} className="px-3 py-1.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-medium">
                       {interest}
                     </span>
                   ))}
@@ -388,135 +344,76 @@ const RoommateProfileView: React.FC = () => {
               </div>
             )}
 
-            {/* Bio */}
-            <div className="mb-6">
-              <div className="flex justify-between items-center mb-3">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">About</h3>
-                {isOwnProfile && !editingBio && (
-                  <button
-                    onClick={() => setEditingBio(true)}
-                    className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline"
-                  >
-                    Edit Bio
-                  </button>
-                )}
-              </div>
-              {editingBio ? (
-                <div>
-                  <textarea
-                    value={bioText}
-                    onChange={(e) => setBioText(e.target.value)}
-                    rows={4}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
-                  />
-                  <p className="text-sm text-gray-500 mt-1">{bioText.length} characters (min 50)</p>
-                  <div className="flex space-x-2 mt-2">
-                    <button
-                      onClick={handleSaveBio}
-                      disabled={saving}
-                      className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 text-sm disabled:opacity-50"
-                    >
-                      {saving ? 'Saving...' : 'Save'}
-                    </button>
-                    <button
-                      onClick={() => {
-                        setEditingBio(false);
-                        setBioText(profile.bio || '');
-                      }}
-                      className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 text-sm"
-                    >
-                      Cancel
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                  {profile.bio || 'No bio provided yet.'}
-                </p>
-              )}
-            </div>
-
-            {/* Own Profile Stats */}
-            {isOwnProfile && (
-              <div className="border-t border-gray-200 dark:border-gray-700 pt-6 mb-6">
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">Profile Stats</h3>
-                <div className="grid grid-cols-3 gap-4">
-                  <div className="bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
-                      {profile.profileViews || 0}
-                    </p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">Profile Views</p>
-                  </div>
-                  <div className="bg-green-50 dark:bg-green-900/20 p-3 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-green-600 dark:text-green-400">
-                      {profile.matchesCount || 0}
-                    </p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">Matches</p>
-                  </div>
-                  <div className="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-lg text-center">
-                    <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                      {profile.trustScore || 0}
-                    </p>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">Trust Score</p>
-                  </div>
+            {/* Preferred cities */}
+            {cities.length > 1 && (
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-3">Open to living in</h3>
+                <div className="flex flex-wrap gap-2">
+                  {cities.map((city: string, idx: number) => (
+                    <span key={idx} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-full text-xs font-medium">
+                      <MapPin size={11} /> {city}
+                    </span>
+                  ))}
                 </div>
               </div>
             )}
-          </div>
 
-          {/* Own Profile Actions */}
-          {isOwnProfile && (
-            <div className="bg-gray-50 dark:bg-gray-700/50 px-8 py-6">
-              <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-                <div className="flex space-x-3">
-                  <button
-                    onClick={() => navigate('/roommate/search')}
-                    className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+            {/* Action area */}
+            <div className="pt-4 border-t border-slate-100 dark:border-gray-700">
+              {isOwnProfile ? (
+                /* Own profile actions */
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    to="/rentmate/discover"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl text-sm font-medium transition-all shadow-md shadow-indigo-500/25"
                   >
-                    Find Roommates
-                  </button>
-                  <button
-                    onClick={() => navigate('/roommate/matches')}
-                    className="px-6 py-3 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors font-medium"
+                    <Users size={16} />
+                    Discover Roommates
+                  </Link>
+                  <Link
+                    to="/rentmate/matches"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-medium transition-all"
                   >
-                    View Matches
-                  </button>
+                    <Heart size={16} />
+                    My Matches
+                  </Link>
+                  <Link
+                    to="/rentmate/requests"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-all"
+                  >
+                    <UserPlus size={16} />
+                    Requests
+                  </Link>
                 </div>
-                <button
-                  onClick={() => setShowDeactivateConfirm(true)}
-                  className="px-6 py-3 bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 rounded-lg hover:bg-red-200 dark:hover:bg-red-900/50 transition-colors font-medium"
-                >
-                  Deactivate Profile
-                </button>
-              </div>
-
-              {/* Deactivate Confirmation */}
-              {showDeactivateConfirm && (
-                <div className="mt-4 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                  <p className="text-red-700 dark:text-red-400 mb-3 font-medium">
-                    Are you sure you want to deactivate your roommate profile? You won't appear in search results anymore.
-                  </p>
-                  <div className="flex space-x-3">
+              ) : (
+                /* Other user actions */
+                <div className="flex flex-wrap gap-3 items-center">
+                  {connectionStatus === 'connected' && (
                     <button
-                      onClick={handleDeactivate}
-                      className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium"
+                      onClick={handleMessage}
+                      className="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-sm font-medium transition-all shadow-md"
                     >
-                      Yes, Deactivate
+                      <MessageSquare size={16} />
+                      Message
                     </button>
-                    <button
-                      onClick={() => setShowDeactivateConfirm(false)}
-                      className="px-4 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-300 text-sm font-medium"
-                    >
-                      Cancel
-                    </button>
-                  </div>
+                  )}
+                  {profile?.user_id && (
+                    <ConnectionButton
+                      targetUserId={profile.user_id}
+                      status={connectionStatus}
+                      requestId={connectionRequestId}
+                      displayName={displayName}
+                      onStatusChange={(newStatus) => setConnectionStatus(newStatus)}
+                      size="lg"
+                    />
+                  )}
                 </div>
               )}
             </div>
-          )}
+          </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
