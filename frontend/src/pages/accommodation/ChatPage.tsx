@@ -7,6 +7,7 @@ import {
 import { chatApi } from '../../services/rentmateApi';
 import { useAuth } from '../../context/AuthContext';
 import BlockReportMenu from '../../components/rentmate/BlockReportMenu';
+import RentMateNav from '../../components/rentmate/RentMateNav';
 import type { Conversation, ChatMessage } from '../../types/rentmate';
 
 // ============================================
@@ -379,8 +380,11 @@ const ChatPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 py-0 sm:py-6">
-      <div className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm" style={{ height: 'calc(100vh - 120px)' }}>
+    <div>
+      {/* RentMate Sub-Navigation */}
+      <RentMateNav />
+      <div className="max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 pb-6">
+      <div className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm" style={{ height: 'calc(100vh - 180px)' }}>
         <div className="flex h-full">
           {/* Sidebar — hidden on mobile when conversation is open */}
           <div className={`w-full lg:w-96 border-r border-slate-100 dark:border-gray-700 ${selectedConv ? 'hidden lg:block' : 'block'}`}>
@@ -422,6 +426,7 @@ const ChatPage: React.FC = () => {
             )}
           </div>
         </div>
+      </div>
       </div>
     </div>
   );

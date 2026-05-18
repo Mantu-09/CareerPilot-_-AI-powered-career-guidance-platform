@@ -1,7 +1,7 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Building2, Moon, Sun, Leaf, Dog, Cigarette, Wine, Shield } from 'lucide-react';
+import { MapPin, Building2, Moon, Sun, Leaf, Dog, Cigarette, Wine, Shield, ExternalLink } from 'lucide-react';
 import ConnectionButton from './ConnectionButton';
 import BlockReportMenu from './BlockReportMenu';
 import type { DiscoverProfile, ConnectionRelationship } from '../../types/rentmate';
@@ -49,20 +49,22 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
   onStatusChange,
   showBlockReport = true,
 }) => {
+  const navigate = useNavigate();
   const tags = getLifestyleTags(profile);
   const city = profile.preferred_city || (Array.isArray(profile.preferred_cities) ? profile.preferred_cities[0] : '') || '';
   const score = compatibilityScore ?? profile.compatibility_score;
 
   return (
+    // NOTE: No overflow-hidden here — it clips the ConnectionButton withdraw dropdown
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
-      className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 shadow-sm hover:shadow-lg dark:hover:shadow-gray-900/40 transition-all duration-300 overflow-hidden group"
+      className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 shadow-sm hover:shadow-lg dark:hover:shadow-gray-900/40 transition-all duration-300 flex flex-col"
     >
       {/* Card Header */}
-      <div className="p-5">
+      <div className="p-5 flex-1">
         <div className="flex items-start gap-3">
           {/* Avatar */}
           <Link to={`/rentmate/profile/${profile.user_id}`} className="flex-shrink-0">
@@ -101,13 +103,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                 </span>
               )}
             </div>
+
+            {/* City + Institution — always show with fallback */}
             <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-              {city && (
-                <>
-                  <MapPin size={11} className="flex-shrink-0" />
-                  <span className="truncate">{city}</span>
-                </>
-              )}
+              <MapPin size={11} className="flex-shrink-0" />
+              <span className={`truncate ${city ? '' : 'italic text-slate-400 dark:text-slate-500'}`}>
+                {city || 'Location not set'}
+              </span>
               {profile.institution_or_company && (
                 <>
                   <span className="text-slate-300 dark:text-gray-600">·</span>
@@ -116,6 +118,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
                 </>
               )}
             </div>
+
+            {/* Occupation */}
+            {profile.occupation && (
+              <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5 capitalize">
+                {profile.occupation.replace(/_/g, ' ')}
+              </p>
+            )}
           </div>
 
           {/* Block/Report Menu */}
@@ -127,6 +136,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
             />
           )}
         </div>
+
+        {/* Bio preview */}
+        {profile.bio && (
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-3 line-clamp-2 leading-relaxed">
+            {profile.bio}
+          </p>
+        )}
 
         {/* Lifestyle tags */}
         {tags.length > 0 && (
@@ -172,14 +188,24 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
         )}
 
         {/* Budget */}
-        <div className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          ₹{profile.budget_min?.toLocaleString()} – ₹{profile.budget_max?.toLocaleString()}/mo
+        <div className="mt-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+          ₹{profile.budget_min?.toLocaleString('en-IN')} – ₹{profile.budget_max?.toLocaleString('en-IN')}/mo
         </div>
       </div>
 
-      {/* Action Button */}
-      {showConnectionButton && (
-        <div className="px-5 pb-4">
+      {/* Actions */}
+      <div className="px-5 pb-4 flex flex-col gap-2 border-t border-slate-50 dark:border-gray-700/50 pt-3">
+        {/* View Profile — always visible */}
+        <button
+          onClick={() => navigate(`/rentmate/profile/${profile.user_id}`)}
+          className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors"
+        >
+          <ExternalLink size={12} />
+          View Profile
+        </button>
+
+        {/* Connection button */}
+        {showConnectionButton && (
           <ConnectionButton
             targetUserId={profile.user_id}
             status={profile.connection_status || 'none'}
@@ -188,8 +214,8 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
             onStatusChange={(newStatus) => onStatusChange?.(profile.user_id, newStatus)}
             fullWidth
           />
-        </div>
-      )}
+        )}
+      </div>
     </motion.div>
   );
 };
