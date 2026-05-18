@@ -11,6 +11,22 @@ import { emitNotification } from '../utils/socketEmit';
 // ============================================
 
 /**
+ * Safe city parser — handles both JSON arrays and plain strings
+ * DB stores preferred_cities as either '["Delhi"]' or 'Delhi, Punjab'
+ */
+const safeParseCity = (raw?: string | null): string => {
+  if (!raw) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed[0] || '';
+    return String(parsed);
+  } catch {
+    // Plain string — just return the first comma-separated value
+    return raw.split(',')[0].trim();
+  }
+};
+
+/**
  * Send a connection request
  */
 export const sendRequest = async (req: Request, res: Response): Promise<void> => {
@@ -127,7 +143,7 @@ export const getReceivedRequests = async (req: Request, res: Response): Promise<
                 gender: senderProfile.gender,
                 occupation: senderProfile.occupation,
                 institution_or_company: senderProfile.institution_or_company,
-                preferred_city: JSON.parse(senderProfile.preferred_cities || '[]')[0] || '',
+                preferred_city: safeParseCity(senderProfile.preferred_cities),
                 profile_photo_url: senderProfile.profile_photo_url,
                 is_verified: senderProfile.is_verified,
               }
@@ -167,7 +183,7 @@ export const getSentRequests = async (req: Request, res: Response): Promise<void
                 gender: receiverProfile.gender,
                 occupation: receiverProfile.occupation,
                 institution_or_company: receiverProfile.institution_or_company,
-                preferred_city: JSON.parse(receiverProfile.preferred_cities || '[]')[0] || '',
+                preferred_city: safeParseCity(receiverProfile.preferred_cities),
                 profile_photo_url: receiverProfile.profile_photo_url,
                 is_verified: receiverProfile.is_verified,
               }
@@ -327,7 +343,7 @@ export const getConnections = async (req: Request, res: Response): Promise<void>
                 gender: profile.gender,
                 occupation: profile.occupation,
                 institution_or_company: profile.institution_or_company,
-                preferred_city: JSON.parse(profile.preferred_cities || '[]')[0] || '',
+                preferred_city: safeParseCity(profile.preferred_cities),
                 profile_photo_url: profile.profile_photo_url,
                 is_verified: profile.is_verified,
                 bio: profile.bio,
