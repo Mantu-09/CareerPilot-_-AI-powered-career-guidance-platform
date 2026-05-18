@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -168,21 +168,21 @@ function App() {
             <Route path="/pg/:id" element={<PropertyDetailPage />} />
             <Route path="/hostels" element={<AccommodationSearchPage />} />
             
-            {/* Find Roommate - Secure Matching System */}
-            <Route path="/roommates" element={<RoommatesLandingPage />} />
+            {/* Find Roommate - legacy routes redirect to new RentMate Enhanced pages */}
+            <Route path="/roommates" element={<Navigate to="/rentmate/discover" replace />} />
+            <Route path="/roommate/search" element={<Navigate to="/rentmate/discover" replace />} />
+            <Route path="/roommate/matches" element={<Navigate to="/rentmate/requests" replace />} />
             <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
-            <Route path="/roommate/search" element={<ProtectedRoute><RoommateSearch /></ProtectedRoute>} />
-            <Route path="/roommate/matches" element={<ProtectedRoute><RoommateMatches /></ProtectedRoute>} />
             <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
-            
+
             {/* RentMate Enhanced: Discover, Connections, Chat */}
             <Route path="/rentmate/discover" element={<ProtectedRoute><DiscoverPage /></ProtectedRoute>} />
             <Route path="/rentmate/requests" element={<ProtectedRoute><ConnectionRequestsPage /></ProtectedRoute>} />
             <Route path="/rentmate/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
             <Route path="/rentmate/chat/:convId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
             <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
-            
+
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/internships" element={<JobsPage />} />
