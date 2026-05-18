@@ -171,3 +171,32 @@ export const profileApi = {
       body: JSON.stringify(fields),
     }),
 };
+
+// ─── Photo Upload (Cloudinary via accommodation-service) ─────────────────────
+
+/** Convert a File to base64 data URL */
+export const fileToBase64 = (file: File): Promise<string> =>
+  new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+
+export const uploadApi = {
+  uploadProfilePhoto: async (file: File) => {
+    const base64 = await fileToBase64(file);
+    return apiFetch<{ url: string }>('/upload/profile-photo', {
+      method: 'POST',
+      body: JSON.stringify({ image: base64 }),
+    });
+  },
+  uploadCoverPhoto: async (file: File) => {
+    const base64 = await fileToBase64(file);
+    return apiFetch<{ url: string }>('/upload/cover-photo', {
+      method: 'POST',
+      body: JSON.stringify({ image: base64 }),
+    });
+  },
+};
+

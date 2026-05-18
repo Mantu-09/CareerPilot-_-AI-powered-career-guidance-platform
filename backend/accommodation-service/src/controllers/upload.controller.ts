@@ -130,3 +130,109 @@ export const uploadPropertyImages = async (req: Request, res: Response) => {
     });
   }
 };
+
+// ============================================
+// Upload single profile photo → Cloudinary
+// ============================================
+export const uploadProfilePhoto = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { image } = req.body; // base64 data URL
+    if (!image || typeof image !== 'string') {
+      res.status(400).json({ success: false, message: 'image (base64) required' });
+      return;
+    }
+
+    ensureCloudinaryConfigured();
+    const rawBase64 = image.replace(/^data:image\/\w+;base64,/, '');
+    const buffer = Buffer.from(rawBase64, 'base64');
+
+    // 5 MB limit
+    if (buffer.length > 5 * 1024 * 1024) {
+      res.status(413).json({ success: false, message: 'Image too large (max 5 MB)' });
+      return;
+    }
+
+    const result = await new Promise<{ success: boolean; url?: string; error?: string }>((resolve) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: 'careerpilot/rentmate-profiles',
+          resource_type: 'image',
+          transformation: [
+            { width: 400, height: 400, crop: 'fill', gravity: 'face' },
+            { quality: 'auto:good' },
+            { fetch_format: 'auto' },
+          ],
+          allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+        },
+        (error, r) => {
+          if (error) resolve({ success: false, error: error.message });
+          else if (r) resolve({ success: true, url: r.secure_url });
+          else resolve({ success: false, error: 'Unknown error' });
+        }
+      );
+      const readable = new Readable({ read() { this.push(buffer); this.push(null); } });
+      readable.pipe(stream);
+    });
+
+    if (result.success && result.url) {
+      res.json({ success: true, data: { url: result.url } });
+    } else {
+      res.status(500).json({ success: false, message: result.error || 'Upload failed' });
+    }
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// ============================================
+// Upload cover/banner photo → Cloudinary
+// ============================================
+export const uploadCoverPhoto = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { image } = req.body;
+    if (!image || typeof image !== 'string') {
+      res.status(400).json({ success: false, message: 'image (base64) required' });
+      return;
+    }
+
+    ensureCloudinaryConfigured();
+    const rawBase64 = image.replace(/^data:image\/\w+;base64,/, '');
+    const buffer = Buffer.from(rawBase64, 'base64');
+
+    if (buffer.length > 8 * 1024 * 1024) {
+      res.status(413).json({ success: false, message: 'Image too large (max 8 MB)' });
+      return;
+    }
+
+    const result = await new Promise<{ success: boolean; url?: string; error?: string }>((resolve) => {
+      const stream = cloudinary.uploader.upload_stream(
+        {
+          folder: 'careerpilot/rentmate-covers',
+          resource_type: 'image',
+          transformation: [
+            { width: 1200, height: 400, crop: 'fill', gravity: 'auto' },
+            { quality: 'auto:good' },
+            { fetch_format: 'auto' },
+          ],
+          allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
+        },
+        (error, r) => {
+          if (error) resolve({ success: false, error: error.message });
+          else if (r) resolve({ success: true, url: r.secure_url });
+          else resolve({ success: false, error: 'Unknown error' });
+        }
+      );
+      const readable = new Readable({ read() { this.push(buffer); this.push(null); } });
+      readable.pipe(stream);
+    });
+
+    if (result.success && result.url) {
+      res.json({ success: true, data: { url: result.url } });
+    } else {
+      res.status(500).json({ success: false, message: result.error || 'Upload failed' });
+    }
+  } catch (error: any) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+

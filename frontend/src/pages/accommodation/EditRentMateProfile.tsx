@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, Camera, Save, User, MapPin, Briefcase, DollarSign,
   Moon, Sun, Leaf, Cigarette, Wine, Dog, Users, Heart,
-  Plus, X, Check, Loader2, AlertCircle, ChevronDown, Image,
+  Plus, X, Check, Loader2, AlertCircle, ChevronDown, Upload,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { discoverApi, profileApi } from '../../services/rentmateApi';
+import { discoverApi, profileApi, uploadApi } from '../../services/rentmateApi';
 import RentMateNav from '../../components/rentmate/RentMateNav';
 
 // ============================================
@@ -150,33 +150,113 @@ const Toggle: React.FC<{ label: string; desc?: string; value: boolean; onChange:
     </label>
   );
 
-// ── Photo URL input with preview ─────────────────────────────────────────────
-const PhotoInput: React.FC<{ label: string; value: string; onChange: (v: string) => void; placeholder?: string }> =
-  ({ label, value, onChange, placeholder }) => {
-    const [showPreview, setShowPreview] = useState(false);
-    return (
-      <div>
-        <label className={labelCls}>{label}</label>
-        <div className="flex gap-2">
-          <input className={`${inputCls} flex-1`} value={value}
-            onChange={e => { onChange(e.target.value); setShowPreview(false); }}
-            placeholder={placeholder || 'https://example.com/photo.jpg'}
-          />
-          {value && (
-            <button type="button" onClick={() => setShowPreview(v => !v)}
-              className="px-3 py-2 bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-slate-300 rounded-xl text-xs hover:bg-slate-200 transition-colors">
-              Preview
-            </button>
+// ── Photo Upload Zone ────────────────────────────────────────────────────────
+type UploadZoneProps = {
+  label: string;
+  currentUrl: string;
+  onUploaded: (url: string) => void;
+  shape?: 'square' | 'wide';
+  uploadFn: (file: File) => Promise<{ success: boolean; data?: { url: string }; message?: string }>;
+};
+
+const UploadZone: React.FC<UploadZoneProps> = ({ label, currentUrl, onUploaded, shape = 'square', uploadFn }) => {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+  const [dragging, setDragging] = useState(false);
+  const [justDone, setJustDone] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleFile = useCallback(async (file: File) => {
+    if (!file.type.startsWith('image/')) { setError('Please select an image file'); return; }
+    if (file.size > 8 * 1024 * 1024) { setError('File too large (max 8 MB)'); return; }
+    setError(''); setUploading(true);
+    try {
+      const r = await uploadFn(file);
+      if (r.success && r.data?.url) {
+        onUploaded(r.data.url);
+        setJustDone(true);
+        setTimeout(() => setJustDone(false), 2000);
+      } else {
+        setError(r.message || 'Upload failed — check Cloudinary config');
+      }
+    } catch { setError('Network error'); }
+    setUploading(false);
+  }, [uploadFn, onUploaded]);
+
+  const onDrop = useCallback((e: React.DragEvent) => {
+    e.preventDefault(); setDragging(false);
+    const file = e.dataTransfer.files[0];
+    if (file) handleFile(file);
+  }, [handleFile]);
+
+  const isWide = shape === 'wide';
+
+  return (
+    <div>
+      <label className={labelCls}>{label}</label>
+      <div
+        onClick={() => !uploading && inputRef.current?.click()}
+        onDragOver={e => { e.preventDefault(); setDragging(true); }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={onDrop}
+        className={`relative cursor-pointer rounded-2xl border-2 border-dashed transition-all overflow-hidden
+          ${dragging ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20' : 'border-slate-200 dark:border-gray-600 hover:border-indigo-400 dark:hover:border-indigo-500'}
+          ${isWide ? 'h-28 w-full' : 'h-28 w-28'}`}
+      >
+        {/* Current photo preview */}
+        {currentUrl && (
+          <img src={currentUrl} alt="preview"
+            className={`absolute inset-0 w-full h-full object-cover ${isWide ? '' : 'rounded-2xl'}`} />
+        )}
+
+        {/* Overlay */}
+        <div className={`absolute inset-0 flex flex-col items-center justify-center gap-1.5
+          ${ currentUrl ? 'bg-black/40 opacity-0 hover:opacity-100' : 'bg-slate-50 dark:bg-gray-700/50' } transition-opacity`}>
+          {uploading ? (
+            <Loader2 size={22} className="animate-spin text-indigo-500" />
+          ) : justDone ? (
+            <Check size={22} className="text-emerald-400" />
+          ) : (
+            <>
+              <Upload size={20} className="text-slate-400" />
+              <span className="text-[11px] text-slate-400 font-medium text-center px-2">
+                {currentUrl ? 'Click to change' : 'Click or drag & drop'}
+              </span>
+              <span className="text-[10px] text-slate-300">JPG, PNG, WebP</span>
+            </>
           )}
         </div>
-        {showPreview && value && (
-          <img src={value} alt="preview" className="mt-2 h-24 rounded-lg object-cover border border-slate-200 dark:border-gray-600"
-            onError={() => setShowPreview(false)} />
+
+        {/* Uploading overlay */}
+        {uploading && (
+          <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-2xl">
+            <div className="text-center">
+              <Loader2 size={24} className="animate-spin text-white mx-auto mb-1" />
+              <span className="text-xs text-white">Uploading…</span>
+            </div>
+          </div>
         )}
-        <p className="text-[11px] text-slate-400 mt-1">Paste a public image URL (Google Drive public link, Imgur, etc.)</p>
       </div>
-    );
-  };
+
+      {/* Error */}
+      {error && (
+        <p className="mt-1.5 text-xs text-red-500 flex items-center gap-1">
+          <AlertCircle size={11} /> {error}
+        </p>
+      )}
+
+      {/* Current URL badge */}
+      {currentUrl && !error && (
+        <p className="mt-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+          <Check size={11} /> Photo saved to Cloudinary
+        </p>
+      )}
+
+      <input ref={inputRef} type="file" accept="image/jpeg,image/png,image/webp"
+        className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleFile(f); }} />
+    </div>
+  );
+};
 
 // ── Main component ────────────────────────────────────────────────────────────
 const EditRentMateProfile: React.FC = () => {
@@ -317,13 +397,32 @@ const EditRentMateProfile: React.FC = () => {
           {/* ── Photos ──────────────────────────────────────── */}
           <div className={sectionCls}>
             <h2 className={sectionTitle}><Camera size={16} className="text-indigo-500" /> Photos</h2>
-            <div className="space-y-4">
-              <PhotoInput label="Profile Photo URL" value={form.profile_photo_url}
-                onChange={v => set('profile_photo_url', v)}
-                placeholder="https://i.imgur.com/your-photo.jpg" />
-              <PhotoInput label="Cover Photo URL (Banner)" value={form.cover_photo_url}
-                onChange={v => set('cover_photo_url', v)}
-                placeholder="https://i.imgur.com/your-cover.jpg" />
+            <p className="text-xs text-slate-500 dark:text-slate-400 -mt-2 mb-4">
+              Click or drag & drop to upload. Auto-optimized & stored on Cloudinary CDN.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-5">
+              {/* Profile photo — square */}
+              <div className="flex-shrink-0">
+                <UploadZone
+                  label="Profile Photo"
+                  currentUrl={form.profile_photo_url}
+                  shape="square"
+                  uploadFn={uploadApi.uploadProfilePhoto}
+                  onUploaded={url => { set('profile_photo_url', url); }}
+                />
+                <p className="text-[11px] text-slate-400 mt-1.5">400×400 · Max 5 MB</p>
+              </div>
+              {/* Cover photo — wide */}
+              <div className="flex-1 min-w-0">
+                <UploadZone
+                  label="Cover / Banner Photo"
+                  currentUrl={form.cover_photo_url}
+                  shape="wide"
+                  uploadFn={uploadApi.uploadCoverPhoto}
+                  onUploaded={url => { set('cover_photo_url', url); }}
+                />
+                <p className="text-[11px] text-slate-400 mt-1.5">1200×400 · Max 8 MB</p>
+              </div>
             </div>
           </div>
 
