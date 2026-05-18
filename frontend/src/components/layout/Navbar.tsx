@@ -46,7 +46,9 @@ const menuConfig = {
           { to: '/study-planner', icon: Calendar, label: 'Study Planner', description: 'AI-powered study schedules', badge: null },
           { to: '/assessment', icon: ClipboardCheck, label: 'Career Assessment', description: 'Discover your strengths', badge: null },
           { to: '/ai-chat', icon: Bot, label: 'AI Career Guide', description: 'Get instant career advice', badge: 'AI' },
-          { to: '/roommate/search', icon: Users2, label: 'Find Roommate', description: 'Secure roommate matching', badge: 'NEW' },
+          { to: '/rentmate/discover', icon: Users2, label: 'RentMate — Discover', description: 'Browse roommate profiles', badge: 'NEW' },
+          { to: '/rentmate/requests', icon: MessageSquare, label: 'RentMate — Connections', description: 'Manage connection requests', badge: null },
+          { to: '/rentmate/chat', icon: Star, label: 'RentMate — Chat', description: 'Message your matches', badge: null },
         ]
       }
     ]
@@ -184,7 +186,7 @@ const Navbar: React.FC = () => {
                 <Users2 className="w-3.5 h-3.5 animate-pulse" />
               </div>
               <span className="text-slate-300">Looking for a roommate?</span>
-              <Link to="/roommate/search" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
+              <Link to="/rentmate/discover" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
                 Find Roommate <ArrowRight className="w-3 h-3" />
               </Link>
             </div>
@@ -569,12 +571,12 @@ const Navbar: React.FC = () => {
                           <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-yellow-400 text-yellow-900 text-[10px] font-bold rounded-full animate-pulse">HOT</span>
                         </Link>
                         <Link 
-                          to="/roommate/search" 
+                          to="/rentmate/discover" 
                           onClick={closeMobileMenu} 
                           className="relative flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-500 to-cyan-500 text-white rounded-xl font-medium text-sm shadow-lg dark:shadow-gray-900/30 shadow-blue-500/25 hover:shadow-blue-500/40 transition-all"
                         >
                           <Users2 className="w-5 h-5" />
-                          <span>Roommate</span>
+                          <span>RentMate</span>
                           <span className="absolute -top-1 -right-1 px-1.5 py-0.5 bg-green-400 text-green-900 text-[10px] font-bold rounded-full">NEW</span>
                         </Link>
                       </div>
