@@ -178,30 +178,34 @@ const RoommateProfileView: React.FC = () => {
         {/* Profile card */}
         <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-slate-100 dark:border-gray-700 overflow-hidden">
 
-          {/* Cover / Photo header */}
-          <div className="relative h-40 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500">
+          {/* Cover / Photo header — avatar sits at the bottom half-overlapping */}
+          <div className="relative h-36 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500">
             {photoUrl && (
-              <img src={photoUrl} alt={displayName} className="absolute inset-0 w-full h-full object-cover opacity-30" />
+              <img src={photoUrl} alt={displayName} className="absolute inset-0 w-full h-full object-cover opacity-20" />
             )}
-          </div>
-
-          {/* Avatar + name row */}
-          <div className="px-6 sm:px-8 pb-6">
-            <div className="flex items-end gap-4 -mt-10 mb-4">
+            {/* Avatar — anchored to bottom-left, half hanging below the cover */}
+            <div className="absolute -bottom-10 left-6 sm:left-8">
               {photoUrl ? (
                 <img
                   src={photoUrl}
                   alt={displayName}
-                  className="w-20 h-20 rounded-2xl object-cover border-4 border-white dark:border-gray-800 shadow-lg flex-shrink-0"
+                  className="w-20 h-20 rounded-2xl object-cover border-4 border-white dark:border-gray-800 shadow-xl"
                 />
               ) : (
-                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold border-4 border-white dark:border-gray-800 shadow-lg flex-shrink-0">
+                <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold border-4 border-white dark:border-gray-800 shadow-xl">
                   {displayName.charAt(0).toUpperCase()}
                 </div>
               )}
-              <div className="flex-1 min-w-0 pb-1">
+            </div>
+          </div>
+
+          {/* Content — pt-14 clears the half-hanging avatar (80px avatar / 2 = 40px + 16px gap) */}
+          <div className="px-6 sm:px-8 pb-6 pt-14">
+            {/* Name row — fully below cover, no overlap */}
+            <div className="flex items-start justify-between gap-3 mb-1">
+              <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white truncate">
+                  <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
                     {displayName}
                   </h1>
                   {isVerified && <Shield size={18} className="text-blue-500 flex-shrink-0" />}
@@ -211,7 +215,7 @@ const RoommateProfileView: React.FC = () => {
                     </span>
                   )}
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
+                <p className="text-slate-500 dark:text-slate-400 text-sm mt-0.5">
                   {age && `${age} yrs`}{age && gender && ' · '}{gender && gender.replace(/_/g, ' ')}
                 </p>
               </div>
