@@ -407,14 +407,14 @@ npm run clean && npm install
 
 ## 🚢 Deployment
 
+> 📋 **Before deploying any service, read [`docs/RENDER_REDEPLOY_CHECKLIST.md`](docs/RENDER_REDEPLOY_CHECKLIST.md)**
+
 | Component | Platform | Domain |
 |:----------|:---------|:-------|
 | Frontend | Vercel | `careerpilot.software` |
 | Backend APIs | Render | `api.careerpilot.software` |
 | Database | Supabase | Managed PostgreSQL |
 | Media | Cloudinary | CDN |
-
-> See [docs/RENDER_REDEPLOY_CHECKLIST.md](docs/RENDER_REDEPLOY_CHECKLIST.md) for the production deployment guide.
 
 ---
 
