@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { Op } from 'sequelize';
 import { RoommateProfile, RoommateMatch } from '../models';
 import { v4 as uuidv4 } from 'uuid';
+import type { AuthRequest } from '../middleware/auth.middleware';
 
 // ============================================
 // RentMate - Smart Roommate Matching Controller
@@ -861,8 +862,78 @@ export const toggleActiveStatus = async (req: Request, res: Response): Promise<v
   }
 };
 
+// ============================================
+// Secure profile update (JWT auth, user_id from token)
+// ============================================
+export const updateMyProfile = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const profile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!profile) {
+      res.status(404).json({ success: false, message: 'RentMate profile not found. Please create one first.' });
+      return;
+    }
+
+    // Allowlist of editable fields (cannot overwrite trust_score, is_verified, user_id, id)
+    const EDITABLE_FIELDS = [
+      'display_name', 'age', 'gender', 'occupation', 'institution_or_company',
+      'preferred_cities', 'preferred_localities', 'budget_min', 'budget_max',
+      'move_in_date', 'stay_duration',
+      'sleep_schedule', 'wake_up_time', 'sleep_time', 'work_from_home',
+      'cleanliness_level', 'noise_tolerance', 'guest_frequency', 'party_habits',
+      'food_preference', 'cooking_frequency', 'shared_groceries',
+      'smoking', 'drinking',
+      'has_pets', 'pet_type', 'pet_friendly',
+      'personality_type', 'social_level',
+      'study_music', 'common_area_usage',
+      'ac_preference', 'room_temperature',
+      'bio', 'interests', 'languages',
+      'profile_photo_url', 'cover_photo_url', 'photos',
+      'is_actively_searching', 'is_profile_complete',
+    ];
+
+    const updates: Record<string, any> = {};
+    for (const field of EDITABLE_FIELDS) {
+      if (field in req.body) {
+        // Serialize arrays to JSON if passed as JS arrays
+        const val = req.body[field];
+        if (Array.isArray(val) && ['preferred_cities', 'preferred_localities', 'interests', 'languages', 'photos'].includes(field)) {
+          updates[field] = JSON.stringify(val);
+        } else {
+          updates[field] = val;
+        }
+      }
+    }
+
+    await profile.update(updates);
+
+    // Return enriched data
+    const data = profile.toJSON() as any;
+    const safeParse = (raw: any): any[] => {
+      if (!raw) return [];
+      if (Array.isArray(raw)) return raw;
+      try { const p = JSON.parse(raw); return Array.isArray(p) ? p : [p]; } catch { return raw ? [raw] : []; }
+    };
+    data.preferred_cities  = safeParse(data.preferred_cities);
+    data.interests         = safeParse(data.interests);
+    data.languages         = safeParse(data.languages);
+    data.preferred_city    = data.preferred_cities[0] || '';
+
+    res.json({ success: true, message: 'Profile updated successfully', data });
+  } catch (error: any) {
+    console.error('updateMyProfile error:', error);
+    res.status(500).json({ success: false, message: 'Failed to update profile', error: error.message });
+  }
+};
+
 export default {
   createOrUpdateProfile,
+  updateMyProfile,
   getMyProfile,
   getProfileById,
   findMatches,

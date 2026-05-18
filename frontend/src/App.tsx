@@ -48,6 +48,7 @@ const DiscoverPage = lazy(() => import('./pages/accommodation/DiscoverPage'));
 const MatchesPage = lazy(() => import('./pages/accommodation/MatchesPage'));
 const ConnectionRequestsPage = lazy(() => import('./pages/accommodation/ConnectionRequestsPage'));
 const ChatPage = lazy(() => import('./pages/accommodation/ChatPage'));
+const EditRentMateProfile = lazy(() => import('./pages/accommodation/EditRentMateProfile'));
 
 const JobsPage = lazy(() => import('./pages/JobsPage'));
 const CoachingPage = lazy(() => import('./pages/CoachingPage'));
@@ -182,6 +183,7 @@ function App() {
             <Route path="/rentmate/chat/:convId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
             <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/rentmate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
+            <Route path="/rentmate/edit-profile" element={<ProtectedRoute><EditRentMateProfile /></ProtectedRoute>} />
 
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />

@@ -160,3 +160,14 @@ export const roommateApi = {
   getMatches: (userId: string, status = 'all') =>
     apiFetch(`/roommates/matches?user_id=${userId}&status=${status}`),
 };
+
+// ─── Profile Edit (secure JWT-based update) ───────────────────────────────────
+
+export const profileApi = {
+  /** Update your own RentMate profile — user_id read from JWT on server */
+  updateMyProfile: (fields: Record<string, any>) =>
+    apiFetch('/roommates/profile/me', {
+      method: 'PATCH',
+      body: JSON.stringify(fields),
+    }),
+};

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import roommateController from '../controllers/roommate.controller';
+import { authenticate } from '../middleware/auth.middleware';
 
 const router = Router();
 
@@ -7,74 +8,37 @@ const router = Router();
 // RentMate - Smart Roommate Matching Routes
 // ============================================
 
-/**
- * @route   POST /api/roommates/profile
- * @desc    Create or update roommate profile
- * @access  Private
- */
+/** POST /profile — Create/upsert profile (legacy onboarding, user_id from body) */
 router.post('/profile', roommateController.createOrUpdateProfile);
 
-/**
- * @route   GET /api/roommates/profile/me
- * @desc    Get current user's roommate profile
- * @access  Private
- */
+/** PATCH /profile/me — Secure update using JWT (user_id from token) */
+router.patch('/profile/me', authenticate, roommateController.updateMyProfile);
+
+/** GET /profile/me — Get own profile */
 router.get('/profile/me', roommateController.getMyProfile);
 
-/**
- * @route   GET /api/roommates/profile/:id
- * @desc    Get roommate profile by ID (with privacy filters)
- * @access  Private
- */
+/** GET /profile/:id — Get profile by ID */
 router.get('/profile/:id', roommateController.getProfileById);
 
-/**
- * @route   GET /api/roommates/matches/find
- * @desc    Find compatible roommates based on profile
- * @access  Private
- */
+/** GET /matches/find — Find compatible roommates */
 router.get('/matches/find', roommateController.findMatches);
 
-/**
- * @route   POST /api/roommates/matches/action
- * @desc    Like, super-like, pass, or block a profile
- * @access  Private
- */
+/** POST /matches/action — Like/pass/block */
 router.post('/matches/action', roommateController.likeOrPass);
 
-/**
- * @route   GET /api/roommates/matches
- * @desc    Get my matches (mutual likes, pending, connected)
- * @access  Private
- */
+/** GET /matches — Get my matches */
 router.get('/matches', roommateController.getMyMatches);
 
-/**
- * @route   POST /api/roommates/matches/:match_id/share-contact
- * @desc    Share contact details with a mutual match
- * @access  Private
- */
+/** POST /matches/:match_id/share-contact */
 router.post('/matches/:match_id/share-contact', roommateController.shareContact);
 
-/**
- * @route   POST /api/roommates/profile/:profile_id/report
- * @desc    Report a profile for inappropriate behavior
- * @access  Private
- */
+/** POST /profile/:profile_id/report */
 router.post('/profile/:profile_id/report', roommateController.reportProfile);
 
-/**
- * @route   PATCH /api/roommates/privacy
- * @desc    Update privacy settings
- * @access  Private
- */
+/** PATCH /privacy — Update privacy settings */
 router.patch('/privacy', roommateController.updatePrivacySettings);
 
-/**
- * @route   POST /api/roommates/toggle-active
- * @desc    Toggle profile visibility (active/inactive)
- * @access  Private
- */
+/** POST /toggle-active — Toggle profile visibility */
 router.post('/toggle-active', roommateController.toggleActiveStatus);
 
 export default router;
