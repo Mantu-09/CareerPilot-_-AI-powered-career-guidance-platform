@@ -174,13 +174,14 @@ function App() {
             <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
 
-            {/* RentMate Enhanced: Discover, Matches, Connections, Chat */}
+            {/* RentMate Enhanced: Discover, Matches, Connections, Chat, Profiles */}
             <Route path="/rentmate/discover" element={<ProtectedRoute><DiscoverPage /></ProtectedRoute>} />
             <Route path="/rentmate/matches" element={<ProtectedRoute><MatchesPage /></ProtectedRoute>} />
             <Route path="/rentmate/requests" element={<ProtectedRoute><ConnectionRequestsPage /></ProtectedRoute>} />
             <Route path="/rentmate/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
             <Route path="/rentmate/chat/:convId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
             <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
+            <Route path="/rentmate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
 
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />

@@ -173,10 +173,19 @@ export const getPublicProfile = async (req: Request, res: Response): Promise<voi
     }
 
     const data = profile.toJSON() as any;
-    try { data.interests = JSON.parse(data.interests || '[]'); } catch { data.interests = []; }
-    try { data.preferred_cities = JSON.parse(data.preferred_cities || '[]'); } catch { data.preferred_cities = []; }
-    try { data.languages = JSON.parse(data.languages || '[]'); } catch { data.languages = []; }
-    data.preferred_city = data.preferred_cities[0] || '';
+
+    // Safe-parse array fields — DB may store as JSON string, plain string, or already-parsed Array
+    const safeParse = (raw: any, fallback: any[] = []): any[] => {
+      if (!raw) return fallback;
+      if (Array.isArray(raw)) return raw;
+      try { const p = JSON.parse(raw); return Array.isArray(p) ? p : [p]; }
+      catch { return raw ? [raw] : fallback; }
+    };
+
+    data.interests       = safeParse(data.interests);
+    data.preferred_cities = safeParse(data.preferred_cities);
+    data.languages       = safeParse(data.languages);
+    data.preferred_city  = data.preferred_cities[0] || '';
 
     // Connection status
     if (currentUserId && currentUserId !== user_id) {
