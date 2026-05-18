@@ -11,17 +11,22 @@ import { emitNotification } from '../utils/socketEmit';
 // ============================================
 
 /**
- * Safe city parser — handles both JSON arrays and plain strings
- * DB stores preferred_cities as either '["Delhi"]' or 'Delhi, Punjab'
+ * Safe city parser — handles 3 formats Sequelize may return:
+ *   1. Already-parsed JS Array:  ['Delhi', 'Mumbai']  (Sequelize ARRAY type)
+ *   2. JSON string:              '["Delhi","Mumbai"]'
+ *   3. Plain CSV string:         'Phagwara, Punjab'
  */
-const safeParseCity = (raw?: string | null): string => {
+const safeParseCity = (raw?: string | string[] | null): string => {
   if (!raw) return '';
+  // Case 1: Sequelize already parsed it as a JS array
+  if (Array.isArray(raw)) return raw[0] || '';
+  // Case 2 & 3: it's a string — try JSON parse first
   try {
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed)) return parsed[0] || '';
     return String(parsed);
   } catch {
-    // Plain string — just return the first comma-separated value
+    // Case 3: plain CSV string like 'Phagwara, Punjab'
     return raw.split(',')[0].trim();
   }
 };
