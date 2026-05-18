@@ -154,3 +154,112 @@ gh auth login
 gh workflow run load-evidence.yml -f base_url=https://careerpilot-apii.onrender.com -f target_vus=200 -f test_duration=10m
 ```
 
+---
+
+## ⚠️ Incident Record — 2026-05-17: JWT_SECRET missing on accommodation-service
+
+### Symptom
+All RentMate protected endpoints returned **`500 — Server configuration error`**
+immediately after the first production deploy of PR #2.
+
+Affected routes:
+```
+POST /api/v1/accommodation/connections/request           → 500
+GET  /api/v1/accommodation/connections/requests/received → 500
+POST /api/v1/accommodation/chat/conversations            → 500
+POST /api/v1/accommodation/safety/block/:id              → 500
+GET  /api/v1/accommodation/notifications                 → 500
+```
+
+Unaffected: `/health`, `/roommates/profile`, `/listings` (no auth middleware).
+
+### Root cause
+`JWT_SECRET` was **not declared** in the `careerpilot-accommodation-service` block
+in `render.yaml`, so it was never set in the Render dashboard.
+
+**Render never loads `.env` files — they exist only for local development.**
+`process.env.JWT_SECRET` was `undefined` on the live server, causing
+`jsonwebtoken.verify()` to throw synchronously inside the auth middleware,
+before any HTTP response could be written (resulting in 500, not 401/403).
+
+### Why only accommodation-service was affected
+The RentMate feature module (PR #2) introduced JWT verification into
+accommodation-service for the first time via `src/middleware/auth.middleware.ts`.
+All other services already had `JWT_SECRET` in `render.yaml`. The accommodation-service
+block was originally added without it because it didn't verify tokens until now.
+
+### Fix
+1. Added `JWT_SECRET` in Render dashboard → accommodation-service → Environment
+2. Clicked **Save, rebuild, and deploy**
+3. Service restarted (uptime = 31s confirmed fresh deploy)
+4. Updated `render.yaml` to include `- key: JWT_SECRET` / `sync: false`
+
+### Verification after fix
+17/17 production smoke tests passed (register → connect → accept → chat → block → Socket.io).
+
+---
+
+## JWT_SECRET Synchronization Rule
+
+> **Every service that calls `jwt.verify()` MUST have `JWT_SECRET` set in Render.**
+> The value must be **identical** across all services — tokens are issued by
+> `auth-service` and verified everywhere else.
+> **`.env` files are never loaded by Render. Dashboard env vars are the only source.**
+
+| Service | Issues JWTs | Verifies JWTs | Must have `JWT_SECRET` in Render |
+|---------|:-----------:|:-------------:|:--------------------------------:|
+| auth-service | ✅ | ✅ | ✅ |
+| accommodation-service | ❌ | ✅ (RentMate) | ✅ **← was missing, caused incident** |
+| assessment-service | ❌ | ✅ | ✅ |
+| counselor-service | ❌ | ✅ | ✅ |
+| teacher-service | ❌ | ✅ | ✅ |
+| ai-service | ❌ | ✅ | ✅ |
+
+**Checklist when adding JWT auth middleware to any service:**
+- [ ] Add `- key: JWT_SECRET` / `sync: false` to that service's block in `render.yaml`
+- [ ] Set the matching value in Render dashboard before deploying
+- [ ] Confirm the value is identical to auth-service's value (no trailing spaces/newlines)
+
+---
+
+## RentMate-Specific Deploy Steps
+
+Run **in this exact order** when deploying RentMate to a fresh environment:
+
+### Step 1 — SQL migration on Supabase (BEFORE merging)
+```sql
+-- Run: backend/database/rentmate-enhanced-migration.sql
+-- Verify:
+SELECT table_name FROM information_schema.tables
+WHERE table_schema = 'public'
+  AND table_name IN (
+    'connection_requests','conversations','messages',
+    'user_blocks','user_reports','notifications'
+  );
+-- Expected: 6 rows. Stop if any are missing.
+```
+
+### Step 2 — Render env vars for accommodation-service
+```
+JWT_SECRET                  = <exactly matches auth-service value>
+DB_HOST / DB_USER / DB_PASSWORD / DB_NAME = <Supabase values>
+DB_SSL                      = true
+DB_SSL_REJECT_UNAUTHORIZED  = false
+PORT                        = 3009
+CORS_ORIGIN                 = https://careerpilot.software
+NODE_ENV                    = production
+```
+
+### Step 3 — Confirm Render startup logs
+```
+✅ Accommodation Service: Database connected successfully
+📊 Accommodation Service: Models synchronized
+🏠 Accommodation Service running on port 3009 [production]
+⚡ Socket.io real-time notifications active
+```
+
+### Step 4 — Run smoke test
+```powershell
+node backend/test-production-smoke.js
+# Expected: Passed: 17   Failed: 0
+```

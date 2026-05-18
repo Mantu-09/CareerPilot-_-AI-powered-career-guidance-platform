@@ -166,12 +166,24 @@ services:
         sync: false
       - key: DB_PASSWORD
         sync: false
-      - key: CORS_ORIGIN
-        sync: false
+      - key: DB_SSL
+        value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
         value: "false"
       - key: PORT
         value: "3009"
+      - key: CORS_ORIGIN
+        sync: false
+      # ── IMPORTANT: JWT_SECRET must match auth-service exactly ──────────────
+      # accommodation-service verifies JWTs issued by auth-service.
+      # .env files are NOT loaded on Render — this MUST be set here.
+      # Omitting it causes 500 "Server configuration error" on all
+      # RentMate protected endpoints (/connections, /chat, /safety, /notifications).
+      # Incident: 2026-05-17 — fixed by adding via Render dashboard manually.
+      - key: JWT_SECRET
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_BASE64
+        sync: false
 
   - type: web
     name: careerpilot-ai-service
