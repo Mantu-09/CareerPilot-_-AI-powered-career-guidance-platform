@@ -35,10 +35,13 @@ export const discoverProfiles = async (req: Request, res: Response): Promise<voi
     const offset = (pageNum - 1) * limitNum;
 
     // Build where clause
+    // Only require is_actively_searching — is_profile_complete can be null for real users
+    // who onboarded before this flag was added. display_name ensures minimal profile quality.
     const whereClause: any = {
       is_actively_searching: true,
-      is_profile_complete: true,
+      display_name: { [Op.ne]: null },
     };
+
 
     // Exclude current user
     if (userId) {

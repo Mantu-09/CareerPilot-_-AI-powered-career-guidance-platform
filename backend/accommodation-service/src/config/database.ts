@@ -177,6 +177,16 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
         }
       }
 
+      // Add cover_photo_url to roommate_profiles if it doesn't exist
+      try {
+        await sequelize.query(`ALTER TABLE roommate_profiles ADD COLUMN cover_photo_url TEXT;`);
+        console.log('📊 Added cover_photo_url column to roommate_profiles');
+      } catch (e: any) {
+        if (!e.message.includes('duplicate column') && !e.message.includes('already exists')) {
+          console.log('ℹ️ cover_photo_url column may already exist in roommate_profiles');
+        }
+      }
+
       // ─── Auto-seed amenities on every startup ──────────────────────────
       await seedAmenities();
       
