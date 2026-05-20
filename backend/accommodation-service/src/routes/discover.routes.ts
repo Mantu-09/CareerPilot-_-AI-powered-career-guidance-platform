@@ -1,13 +1,15 @@
 import { Router } from 'express';
 import discoverController from '../controllers/discover.controller';
 import { authenticate, optionalAuth } from '../middleware/auth.middleware';
+import { requireRoommateProfile } from '../middleware/requireRoommateProfile';
 
 const router = Router();
 
-// Discover profiles (auth optional — enriches with connection status if logged in)
+// Discover profiles — logged-in users can browse even without a RentMate profile
 router.get('/', optionalAuth, discoverController.discoverProfiles);
 
-// Public profile view (auth optional for basic fields)
-router.get('/profile/:user_id', optionalAuth, discoverController.getPublicProfile);
+// Full profile view — requires a RentMate profile (gated action)
+router.get('/profile/:user_id', authenticate, requireRoommateProfile, discoverController.getPublicProfile);
 
 export default router;
+

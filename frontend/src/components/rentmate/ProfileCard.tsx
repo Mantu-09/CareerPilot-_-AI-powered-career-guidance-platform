@@ -17,6 +17,8 @@ interface ProfileCardProps {
   showConnectionButton?: boolean;
   onStatusChange?: (userId: string, newStatus: ConnectionRelationship) => void;
   showBlockReport?: boolean;
+  /** When set, all action clicks fire this gate callback instead of their real action */
+  onGatedAction?: (action: string) => void;
 }
 
 const lifestyleIcons: Record<string, { icon: React.ReactNode; label: string; color: string }> = {
@@ -48,11 +50,13 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
   showConnectionButton = true,
   onStatusChange,
   showBlockReport = true,
+  onGatedAction,
 }) => {
   const navigate = useNavigate();
   const tags = getLifestyleTags(profile);
   const city = profile.preferred_city || (Array.isArray(profile.preferred_cities) ? profile.preferred_cities[0] : '') || '';
   const score = compatibilityScore ?? profile.compatibility_score;
+  const isGated = !!onGatedAction;
 
   return (
     // NOTE: No overflow-hidden here — it clips the ConnectionButton withdraw dropdown
@@ -195,25 +199,38 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
 
       {/* Actions */}
       <div className="px-5 pb-4 flex flex-col gap-2 border-t border-slate-50 dark:border-gray-700/50 pt-3">
-        {/* View Profile — always visible */}
+        {/* View Profile */}
         <button
-          onClick={() => navigate(`/rentmate/profile/${profile.user_id}`)}
+          onClick={() =>
+            isGated
+              ? onGatedAction('view this profile')
+              : navigate(`/rentmate/profile/${profile.user_id}`)
+          }
           className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors"
         >
           <ExternalLink size={12} />
-          View Profile
+          {isGated ? 'View Profile · Create Profile First' : 'View Profile'}
         </button>
 
         {/* Connection button */}
         {showConnectionButton && (
-          <ConnectionButton
-            targetUserId={profile.user_id}
-            status={profile.connection_status || 'none'}
-            requestId={profile.connection_request_id}
-            displayName={profile.display_name}
-            onStatusChange={(newStatus) => onStatusChange?.(profile.user_id, newStatus)}
-            fullWidth
-          />
+          isGated ? (
+            <button
+              onClick={() => onGatedAction('send a connection request')}
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors border border-dashed border-slate-200 dark:border-slate-700"
+            >
+              🔒 Connect — Create Profile First
+            </button>
+          ) : (
+            <ConnectionButton
+              targetUserId={profile.user_id}
+              status={profile.connection_status || 'none'}
+              requestId={profile.connection_request_id}
+              displayName={profile.display_name}
+              onStatusChange={(newStatus) => onStatusChange?.(profile.user_id, newStatus)}
+              fullWidth
+            />
+          )
         )}
       </div>
     </motion.div>

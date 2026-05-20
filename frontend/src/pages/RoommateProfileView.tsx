@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   ArrowLeft, MapPin, Building2, Moon, Sun, Leaf, Dog, Cigarette, Wine,
   Shield, MessageSquare, UserPlus, Clock, CheckCircle2, Edit3, User,
-  DollarSign, Briefcase, Heart, Music, Users, Camera, Pencil,
+  DollarSign, Briefcase, Heart, Music, Users, Camera, Pencil, Lock, Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { discoverApi, connectionApi, chatApi } from '../services/rentmateApi';
@@ -26,6 +26,7 @@ const RoommateProfileView: React.FC = () => {
   const [profile, setProfile] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [gated, setGated] = useState(false); // 403 = needs RentMate profile
   const [isOwnProfile, setIsOwnProfile] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<ConnectionRelationship>('none');
   const [connectionRequestId, setConnectionRequestId] = useState<string | undefined>();
@@ -33,13 +34,19 @@ const RoommateProfileView: React.FC = () => {
   const fetchProfile = useCallback(async () => {
     setLoading(true);
     setError('');
+    setGated(false);
     try {
       if (id) {
         // ── Other user's public profile ─────────────────────────────────────
         // id param is the user_id (UUID from auth-service)
         const result = await discoverApi.getPublicProfile(id);
         if (!result.success || !result.data) {
-          setError('Profile not found');
+          // 403 = user doesn't have a RentMate profile yet
+          if ((result as any).code === 'RENTMATE_PROFILE_REQUIRED') {
+            setGated(true);
+          } else {
+            setError('Profile not found');
+          }
           setLoading(false);
           return;
         }
@@ -67,8 +74,13 @@ const RoommateProfileView: React.FC = () => {
         setIsOwnProfile(true);
       }
     } catch (err: any) {
-      console.error('Profile fetch error:', err);
-      setError(err.message || 'Failed to load profile');
+      // 403 from backend fetch error
+      if (err?.status === 403 || err?.message?.includes('RentMate profile')) {
+        setGated(true);
+      } else {
+        console.error('Profile fetch error:', err);
+        setError(err.message || 'Failed to load profile');
+      }
     }
     setLoading(false);
   }, [id, user, navigate]);
@@ -77,6 +89,7 @@ const RoommateProfileView: React.FC = () => {
     if (!user) { navigate('/login'); return; }
     fetchProfile();
   }, [fetchProfile, user, navigate]);
+
 
   const handleMessage = async () => {
     if (!profile?.user_id) return;
@@ -137,6 +150,69 @@ const RoommateProfileView: React.FC = () => {
     );
   }
 
+  // ── Gate: user needs a RentMate profile to view this ──────────────────────
+  if (gated) {
+    return (
+      <div>
+        <RentMateNav />
+        <div className="max-w-sm mx-auto px-4 py-16 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-gray-700 overflow-hidden"
+          >
+            {/* Gradient header */}
+            <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 text-center">
+              <div className="relative inline-flex mb-4">
+                <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                  <Lock size={28} className="text-white" />
+                </div>
+                <span className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">
+                  <Sparkles size={12} className="text-yellow-900" />
+                </span>
+              </div>
+              <h2 className="text-xl font-bold text-white mb-1">Profile Access Restricted</h2>
+              <p className="text-white/80 text-sm">
+                Create your RentMate profile to view roommate profiles and connect.
+              </p>
+            </div>
+            {/* Body */}
+            <div className="p-6 space-y-4">
+              <div className="space-y-2.5 text-left">
+                {[
+                  'View detailed roommate profiles',
+                  'Send & receive connection requests',
+                  'Chat with matched roommates',
+                  'Appear in Discover for others to find you',
+                ].map((feat) => (
+                  <div key={feat} className="flex items-center gap-2.5 text-sm text-slate-600 dark:text-slate-300">
+                    <span className="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                      <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                    </span>
+                    {feat}
+                  </div>
+                ))}
+              </div>
+              <button
+                onClick={() => navigate('/rentmate/onboarding')}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold text-sm shadow-lg shadow-indigo-500/30 transition-all flex items-center justify-center gap-2"
+              >
+                <UserPlus size={16} />
+                Create RentMate Profile
+              </button>
+              <button
+                onClick={() => navigate('/rentmate/discover')}
+                className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-gray-700 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+              >
+                Back to Discover
+              </button>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
   // ── Error ──────────────────────────────────────────────────────────────────
   if (error || !profile) {
     return (
@@ -148,7 +224,7 @@ const RoommateProfileView: React.FC = () => {
           </div>
           <h2 className="text-xl font-bold text-slate-800 dark:text-white mb-2">Profile not found</h2>
           <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">
-            {error || 'This user doesn\'t have a RentMate profile yet.'}
+            {error || "This user doesn't have a RentMate profile yet."}
           </p>
           <button
             onClick={() => navigate('/rentmate/discover')}
