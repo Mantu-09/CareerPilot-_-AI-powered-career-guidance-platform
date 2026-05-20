@@ -360,16 +360,28 @@ const EditRentMateProfile: React.FC = () => {
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} ref={topRef}>
       <RentMateNav />
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-20">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-6">
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-xl bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-gray-600 transition-colors">
+          <button onClick={() => navigate(-1)} className="p-2 rounded-xl bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-gray-600 transition-colors flex-shrink-0">
             <ArrowLeft size={18} />
           </button>
-          <div>
+          <div className="flex-1 min-w-0">
             <h1 className="text-xl font-bold text-slate-900 dark:text-white">Edit RentMate Profile</h1>
             <p className="text-xs text-slate-500 dark:text-slate-400">Changes will reflect on your public profile</p>
+          </div>
+          {/* Save / Cancel in header */}
+          <div className="flex gap-2 flex-shrink-0">
+            <button type="button" onClick={() => navigate(-1)}
+              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-700 transition-colors">
+              Cancel
+            </button>
+            <button type="button" onClick={handleSave} disabled={saving}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-semibold shadow-md shadow-indigo-500/25 transition-all disabled:opacity-60">
+              {saving ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+              {saving ? 'Saving…' : 'Save'}
+            </button>
           </div>
         </div>
 
@@ -573,21 +585,17 @@ const EditRentMateProfile: React.FC = () => {
             </div>
           </div>
 
-        </div>
-
-        {/* ── Sticky Save Bar ────────────────────────────────── */}
-        <div className="fixed bottom-0 left-0 right-0 z-50 px-4 pb-4 pt-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur border-t border-slate-200 dark:border-gray-700">
-          <div className="max-w-2xl mx-auto flex gap-3">
-            <button type="button" onClick={() => navigate(-1)}
-              className="flex-1 py-3 rounded-xl border border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-700 transition-colors">
-              Cancel
-            </button>
-            <button type="button" onClick={handleSave} disabled={saving}
-              className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
-              {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
-              {saving ? 'Saving…' : 'Save Profile'}
-            </button>
-          </div>
+        {/* Bottom Save button (secondary — for convenience after scrolling) */}
+        <div className="mt-6 flex gap-3">
+          <button type="button" onClick={() => navigate(-1)}
+            className="flex-1 py-3 rounded-xl border border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-700 transition-colors">
+            Cancel
+          </button>
+          <button type="button" onClick={handleSave} disabled={saving}
+            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 transition-all disabled:opacity-60 flex items-center justify-center gap-2">
+            {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
+            {saving ? 'Saving…' : 'Save Profile'}
+          </button>
         </div>
 
       </div>

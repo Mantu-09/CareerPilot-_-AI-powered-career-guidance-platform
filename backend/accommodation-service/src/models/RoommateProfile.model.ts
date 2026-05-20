@@ -70,6 +70,7 @@ export interface RoommateProfileAttributes {
   
   // Profile Media (Privacy controlled)
   profile_photo_url?: string;
+  cover_photo_url?: string;   // Banner/cover image URL
   photos: string; // JSON array of additional photos
   
   // Verification & Trust
@@ -160,7 +161,9 @@ class RoommateProfile extends Model<RoommateProfileAttributes, RoommateProfileCr
   public languages!: string;
   
   public profile_photo_url?: string;
+  public cover_photo_url?: string;
   public photos!: string;
+
   
   public is_verified!: boolean;
   public verification_type?: 'id_verified' | 'phone_verified' | 'email_verified' | 'institution_verified';
@@ -350,6 +353,10 @@ RoommateProfile.init(
       defaultValue: '[]'
     },
     profile_photo_url: {
+      type: DataTypes.STRING(500),
+      allowNull: true
+    },
+    cover_photo_url: {
       type: DataTypes.STRING(500),
       allowNull: true
     },
