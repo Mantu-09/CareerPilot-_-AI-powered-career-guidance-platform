@@ -585,6 +585,8 @@ const EditRentMateProfile: React.FC = () => {
             </div>
           </div>
 
+        </div>{/* end space-y-4 */}
+
         {/* Bottom Save button (secondary — for convenience after scrolling) */}
         <div className="mt-6 flex gap-3">
           <button type="button" onClick={() => navigate(-1)}
