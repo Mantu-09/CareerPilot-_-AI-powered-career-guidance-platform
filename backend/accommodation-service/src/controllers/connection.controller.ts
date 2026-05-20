@@ -152,7 +152,18 @@ export const getReceivedRequests = async (req: Request, res: Response): Promise<
                 profile_photo_url: senderProfile.profile_photo_url,
                 is_verified: senderProfile.is_verified,
               }
-            : null,
+            : {
+                // Fallback: no RoommateProfile yet, still show the request
+                user_id: r.sender_id,
+                display_name: 'RentMate User',
+                age: null,
+                gender: null,
+                occupation: null,
+                institution_or_company: null,
+                preferred_city: null,
+                profile_photo_url: null,
+                is_verified: false,
+              },
         };
       })
     );

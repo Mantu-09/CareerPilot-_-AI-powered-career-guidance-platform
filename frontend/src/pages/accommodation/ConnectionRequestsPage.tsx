@@ -103,8 +103,14 @@ const ConnectionRequestsPage: React.FC = () => {
 
   // ─── Received Request Card ───────────────────────────────────────────────────
   const renderReceivedCard = (req: any) => {
-    const profile = req.sender;
-    if (!profile) return null;
+    // Always render — use fallback when sender has no RoommateProfile
+    const profile = req.sender || {
+      user_id: req.sender_id,
+      display_name: 'RentMate User',
+      occupation: null,
+      preferred_city: null,
+      profile_photo_url: null,
+    };
     return (
       <motion.div
         key={req.id}
@@ -120,13 +126,18 @@ const ConnectionRequestsPage: React.FC = () => {
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {profile.occupation && <span className="capitalize">{profile.occupation.replace(/_/g, ' ')}</span>}
             {profile.preferred_city && <span> · {profile.preferred_city}</span>}
+            {!profile.occupation && !profile.preferred_city && (
+              <span className="italic text-slate-400">No profile info yet</span>
+            )}
           </p>
           {req.message && (
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 italic truncate">"{req.message}"</p>
           )}
-          <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
-            <ExternalLink size={10} /> View Profile
-          </Link>
+          {profile.user_id && (
+            <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
+              <ExternalLink size={10} /> View Profile
+            </Link>
+          )}
         </div>
         <div className="flex-shrink-0">
           {req.status === 'pending' && (
@@ -143,6 +154,7 @@ const ConnectionRequestsPage: React.FC = () => {
       </motion.div>
     );
   };
+
 
   // ─── Sent Request Card ───────────────────────────────────────────────────────
   const renderSentCard = (req: any) => {
