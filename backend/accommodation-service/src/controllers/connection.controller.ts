@@ -129,8 +129,23 @@ export const sendRequest = async (req: Request, res: Response): Promise<void> =>
       data: request,
     });
   } catch (error: any) {
-    console.error('Error sending connection request:', error);
-    res.status(500).json({ success: false, message: 'Failed to send request', error: error.message });
+    console.error('Error sending connection request:', {
+      name: error.name,
+      message: error.message,
+      parent: error.parent?.message,
+      sql: error.parent?.sql?.substring(0, 200),
+      status: error.status,
+      code: error.parent?.code,
+      constraint: error.parent?.constraint,
+    });
+    // Expose error details temporarily for debugging
+    res.status(500).json({
+      success: false,
+      message: 'Failed to send request',
+      debug_error: error.message,
+      debug_constraint: error.parent?.constraint,
+      debug_code: error.parent?.code,
+    });
   }
 };
 
