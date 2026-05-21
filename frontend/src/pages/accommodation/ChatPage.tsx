@@ -363,7 +363,20 @@ const ChatPage: React.FC = () => {
         // Auto-select if convId provided
         if (convId) {
           const target = data.conversations.find(c => c.id === convId);
-          if (target) setSelectedConv(target);
+          if (target) {
+            setSelectedConv(target);
+          } else {
+            // Conversation just created — may not appear in list yet; poll once more
+            setTimeout(async () => {
+              const retry = await chatApi.getConversations();
+              if (retry.success && retry.data) {
+                const retryData = retry.data as { conversations: Conversation[] };
+                setConversations(retryData.conversations);
+                const found = retryData.conversations.find(c => c.id === convId);
+                if (found) setSelectedConv(found);
+              }
+            }, 1500);
+          }
         }
       }
       setIsLoading(false);

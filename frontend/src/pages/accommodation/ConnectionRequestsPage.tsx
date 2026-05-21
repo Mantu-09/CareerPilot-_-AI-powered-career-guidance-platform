@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { UserPlus, UserCheck, Send, Users, MessageSquare, Clock, CheckCircle2, XCircle, ExternalLink } from 'lucide-react';
+import { UserPlus, UserCheck, Send, Users, MessageSquare, Clock, CheckCircle2, XCircle, ExternalLink, AlertCircle } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import RentMateNav from '../../components/rentmate/RentMateNav';
 import ConnectionButton from '../../components/rentmate/ConnectionButton';
+import BlockReportMenu from '../../components/rentmate/BlockReportMenu';
 import { connectionApi, chatApi } from '../../services/rentmateApi';
 import { useAuth } from '../../context/AuthContext';
 
@@ -22,6 +23,8 @@ const ConnectionRequestsPage: React.FC = () => {
   const [sentRequests, setSentRequests] = useState<any[]>([]);
   const [connections, setConnections] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [chatError, setChatError] = useState<string | null>(null);
+  const [chatLoading, setChatLoading] = useState<string | null>(null); // userId being loaded
 
   const fetchData = useCallback(async () => {
     if (!isAuthenticated) return;
@@ -44,12 +47,22 @@ const ConnectionRequestsPage: React.FC = () => {
   useEffect(() => { fetchData(); }, [fetchData]);
 
   const handleMessage = async (userId: string) => {
+    if (!userId) return;
+    setChatError(null);
+    setChatLoading(userId);
     try {
       const result = await chatApi.createConversation(userId);
       if (result.success && result.data) {
         navigate(`/rentmate/chat/${(result.data as { id: string }).id}`);
+      } else {
+        setChatError(result.message || 'Could not open chat. Please try again.');
+        setTimeout(() => setChatError(null), 4000);
       }
-    } catch { /* ignore */ }
+    } catch {
+      setChatError('Chat unavailable. Please try again later.');
+      setTimeout(() => setChatError(null), 4000);
+    }
+    setChatLoading(null);
   };
 
   const tabs = [
@@ -103,7 +116,6 @@ const ConnectionRequestsPage: React.FC = () => {
 
   // ─── Received Request Card ───────────────────────────────────────────────────
   const renderReceivedCard = (req: any) => {
-    // Always render — use fallback when sender has no RoommateProfile
     const profile = req.sender || {
       user_id: req.sender_id,
       display_name: 'RentMate User',
@@ -209,9 +221,12 @@ const ConnectionRequestsPage: React.FC = () => {
           {req.status === 'accepted' && (
             <button
               onClick={() => handleMessage(req.receiver_id)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all"
+              disabled={chatLoading === req.receiver_id}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
             >
-              <MessageSquare size={13} />
+              {chatLoading === req.receiver_id
+                ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                : <MessageSquare size={13} />}
               Message
             </button>
           )}
@@ -224,6 +239,8 @@ const ConnectionRequestsPage: React.FC = () => {
   const renderConnectionCard = (conn: any) => {
     const profile = conn.connected_user || conn.receiver || conn.sender;
     if (!profile) return null;
+    const userId = profile.user_id;
+
     return (
       <motion.div
         key={conn.id}
@@ -238,17 +255,29 @@ const ConnectionRequestsPage: React.FC = () => {
             {profile.occupation && <span className="capitalize">{profile.occupation.replace(/_/g, ' ')}</span>}
             {profile.preferred_city && <span> · {profile.preferred_city}</span>}
           </p>
-          <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
+          <Link to={`/rentmate/profile/${userId}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
             <ExternalLink size={10} /> View Profile
           </Link>
         </div>
-        <button
-          onClick={() => handleMessage(profile.user_id)}
-          className="flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all"
-        >
-          <MessageSquare size={13} />
-          Message
-        </button>
+        <div className="flex-shrink-0 flex items-center gap-2">
+          <button
+            onClick={() => handleMessage(userId)}
+            disabled={chatLoading === userId}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
+          >
+            {chatLoading === userId
+              ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              : <MessageSquare size={13} />}
+            Message
+          </button>
+          <BlockReportMenu
+            targetUserId={userId}
+            targetName={profile.display_name}
+            isConnected
+            onBlock={() => fetchData()}
+            onRemoveConnection={() => fetchData()}
+          />
+        </div>
       </motion.div>
     );
   };
@@ -258,11 +287,16 @@ const ConnectionRequestsPage: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
     >
-      {/* RentMate Sub-Navigation */}
       <RentMateNav />
 
+      {chatError && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-rose-600 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium">
+          <AlertCircle size={16} />
+          {chatError}
+        </div>
+      )}
+
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-6 pb-12">
-        {/* Page Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">
             Connections
@@ -272,7 +306,6 @@ const ConnectionRequestsPage: React.FC = () => {
           </p>
         </div>
 
-        {/* Tabs */}
         <div className="flex gap-1 bg-slate-100 dark:bg-slate-800 rounded-xl p-1 mb-6">
           {tabs.map((tab) => (
             <button
@@ -299,7 +332,6 @@ const ConnectionRequestsPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Content */}
         {isLoading ? (
           <div className="flex justify-center py-12">
             <div className="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
