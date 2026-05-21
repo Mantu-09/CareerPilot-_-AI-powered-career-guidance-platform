@@ -1,4 +1,4 @@
-// Deploy: 2026-05-21 11:06:23 UTC (fix notification FK)
+// Deploy: 2026-05-21 — gate fixes (FK drop + requireRoommateProfile + receiver check)
 import express, { Application, Request, Response } from 'express';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
@@ -71,12 +71,13 @@ app.get('/health', (_req: Request, res: Response) => {
 app.use('/api/v1/accommodation/upload', uploadRoutes);
 app.use('/api/v1/accommodation', routes);
 
-// Error handling
+// ─── Global Error Handler ────────────────────────────────────────────────────
 app.use((err: any, _req: Request, res: Response, _next: any) => {
-  console.error('Error:', err.message);
+  console.error('Unhandled error:', err.name, '|', err.message, '| constraint:', err.parent?.constraint || 'none');
   res.status(err.status || 500).json({
     success: false,
-    message: isProduction ? 'Internal server error' : err.message,
+    message: 'Internal server error',
+    _debug: err.parent?.constraint || err.parent?.message || err.message,
   });
 });
 
@@ -115,8 +116,6 @@ const startServer = async () => {
       console.log(`🔌 Socket connected: ${socket.id}`);
 
       // ── join:user ────────────────────────────────────────────────────────
-      // Called by useSocket hook immediately after connect.
-      // Joins the personal room and emits current unread count.
       socket.on('join:user', async ({ userId }: { userId: string }) => {
         if (!userId) return;
         socket.join(`user:${userId}`);
@@ -133,9 +132,6 @@ const startServer = async () => {
       });
 
       // ── authenticate ─────────────────────────────────────────────────────
-      // Called by NotificationDropdown with the user's JWT.
-      // Verifies the token, joins the user's personal room,
-      // and immediately emits the current unread count.
       socket.on('authenticate', async (token: string) => {
         try {
           const jwtSecret = process.env.JWT_SECRET || '';
