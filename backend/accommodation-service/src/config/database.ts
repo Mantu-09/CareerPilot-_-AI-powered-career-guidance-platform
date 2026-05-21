@@ -187,22 +187,31 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
         }
       }
 
-      // ─── Drop FK constraints on connection_requests that reference roommate_profiles ───
-      // These DB-level FKs block sending requests when sender/receiver has no RentMate profile.
-      // Application-level middleware (requireRoommateProfile) handles access control instead.
-      const fksToCheck = [
-        'connection_requests_sender_id_fkey',
-        'connection_requests_receiver_id_fkey',
-        'connection_requests_sender_id_roommate_profiles_fkey',
-        'connection_requests_receiver_id_roommate_profiles_fkey',
-      ];
-      for (const fk of fksToCheck) {
-        try {
-          await sequelize.query(`ALTER TABLE connection_requests DROP CONSTRAINT IF EXISTS "${fk}";`);
-          console.log(`✅ Dropped FK constraint: ${fk}`);
-        } catch (e: any) {
-          // Silently ignore — constraint may not exist
+      // ─── Drop ALL FK constraints on connection_requests ───────────────────
+      // DB-level FKs that reference roommate_profiles block sends for non-profiled users.
+      // We dynamically find and drop ALL FKs on this table so we never miss one.
+      try {
+        const fkRows = await sequelize.query(`
+          SELECT tc.constraint_name
+          FROM information_schema.table_constraints AS tc
+          WHERE tc.constraint_type = 'FOREIGN KEY'
+            AND tc.table_name = 'connection_requests'
+        `, { type: 'SELECT' as any }) as any[];
+
+        for (const row of fkRows) {
+          const constraintName = row.constraint_name;
+          try {
+            await sequelize.query(`ALTER TABLE connection_requests DROP CONSTRAINT IF EXISTS "${constraintName}";`);
+            console.log(`✅ Dropped connection_requests FK: ${constraintName}`);
+          } catch (e: any) {
+            console.warn(`⚠️ Could not drop FK ${constraintName}: ${e.message}`);
+          }
         }
+        if (fkRows.length === 0) {
+          console.log('ℹ️ No FK constraints found on connection_requests — table is clean.');
+        }
+      } catch (e: any) {
+        console.warn('⚠️ FK discovery query failed:', e.message);
       }
 
       // ─── Auto-seed amenities on every startup ──────────────────────────
