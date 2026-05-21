@@ -30,17 +30,27 @@ const checkConnection = async (user1: string, user2: string): Promise<boolean> =
 /**
  * List conversations for current user
  */
-/** Safe JSON parse for preferred_cities — handles both '["Mumbai"]' and 'Mumbai' formats */
-const safeParseCity = (raw: string | null | undefined): string => {
-  if (!raw) return '';
-  try {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed[0] || '';
-    return String(parsed);
-  } catch {
-    // Not JSON — it's a plain string value
-    return raw.split(',')[0].trim();
+// Deploy: 2026-05-21 — fix safeParseCity bulletproof + LinkedIn chat UI
+/** Safe parse for preferred_cities field — handles string, JSON array, null, undefined, any type */
+const safeParseCity = (raw: any): string => {
+  if (raw === null || raw === undefined) return '';
+  // If already an array
+  if (Array.isArray(raw)) return String(raw[0] || '');
+  // Force to string first (handles numbers, objects, etc.)
+  const str = String(raw).trim();
+  if (!str || str === 'null' || str === 'undefined') return '';
+  // Try JSON parse (e.g. '["Mumbai","Delhi"]')
+  if (str.startsWith('[') || str.startsWith('{')) {
+    try {
+      const parsed = JSON.parse(str);
+      if (Array.isArray(parsed)) return String(parsed[0] || '');
+      return str;
+    } catch {
+      // Fall through to plain string handling
+    }
   }
+  // Plain string — take first comma-separated value
+  return str.split(',')[0].trim();
 };
 
 /** Enrich a single conversation with other_user info and last message */
