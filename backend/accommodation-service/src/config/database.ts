@@ -187,6 +187,24 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
         }
       }
 
+      // ─── Drop FK constraints on connection_requests that reference roommate_profiles ───
+      // These DB-level FKs block sending requests when sender/receiver has no RentMate profile.
+      // Application-level middleware (requireRoommateProfile) handles access control instead.
+      const fksToCheck = [
+        'connection_requests_sender_id_fkey',
+        'connection_requests_receiver_id_fkey',
+        'connection_requests_sender_id_roommate_profiles_fkey',
+        'connection_requests_receiver_id_roommate_profiles_fkey',
+      ];
+      for (const fk of fksToCheck) {
+        try {
+          await sequelize.query(`ALTER TABLE connection_requests DROP CONSTRAINT IF EXISTS "${fk}";`);
+          console.log(`✅ Dropped FK constraint: ${fk}`);
+        } catch (e: any) {
+          // Silently ignore — constraint may not exist
+        }
+      }
+
       // ─── Auto-seed amenities on every startup ──────────────────────────
       await seedAmenities();
       
