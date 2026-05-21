@@ -30,6 +30,56 @@ const checkConnection = async (user1: string, user2: string): Promise<boolean> =
 /**
  * List conversations for current user
  */
+/** Safe JSON parse for preferred_cities — handles both '["Mumbai"]' and 'Mumbai' formats */
+const safeParseCity = (raw: string | null | undefined): string => {
+  if (!raw) return '';
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) return parsed[0] || '';
+    return String(parsed);
+  } catch {
+    // Not JSON — it's a plain string value
+    return raw.split(',')[0].trim();
+  }
+};
+
+/** Enrich a single conversation with other_user info and last message */
+const enrichConversation = async (conv: any, userId: string) => {
+  const otherUserId = conv.user1_id === userId ? conv.user2_id : conv.user1_id;
+  const otherProfile = await RoommateProfile.findOne({ where: { user_id: otherUserId } });
+  const lastMessage = await Message.findOne({
+    where: { conversation_id: conv.id },
+    order: [['created_at', 'DESC']],
+  });
+  const unreadCount = await Message.count({
+    where: {
+      conversation_id: conv.id,
+      sender_id: { [Op.ne]: userId },
+      is_read: false,
+    },
+  });
+  return {
+    id: conv.id,
+    user1_id: conv.user1_id,
+    user2_id: conv.user2_id,
+    last_message_at: conv.last_message_at,
+    created_at: conv.created_at,
+    other_user: {
+      user_id: otherUserId,
+      display_name: otherProfile?.display_name || 'RentMate User',
+      profile_photo_url: otherProfile?.profile_photo_url || null,
+      is_verified: otherProfile?.is_verified || false,
+      occupation: otherProfile?.occupation || null,
+      preferred_city: safeParseCity(otherProfile?.preferred_cities),
+    },
+    last_message: lastMessage ? lastMessage.toJSON() : null,
+    unread_count: unreadCount,
+  };
+};
+
+/**
+ * List conversations for current user
+ */
 export const listConversations = async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = (req as AuthRequest).user!.userId;
@@ -38,57 +88,40 @@ export const listConversations = async (req: Request, res: Response): Promise<vo
       where: {
         [Op.or]: [{ user1_id: userId }, { user2_id: userId }],
       },
-      order: [['last_message_at', 'DESC NULLS LAST']],
+      order: [['created_at', 'DESC']],
     });
 
-    const enriched = await Promise.all(
-      conversations.map(async (conv) => {
-        const otherUserId = conv.user1_id === userId ? conv.user2_id : conv.user1_id;
-
-        // Get other user's profile
-        const otherProfile = await RoommateProfile.findOne({ where: { user_id: otherUserId } });
-
-        // Get last message
-        const lastMessage = await Message.findOne({
-          where: { conversation_id: conv.id },
-          order: [['created_at', 'DESC']],
-        });
-
-        // Get unread count
-        const unreadCount = await Message.count({
-          where: {
-            conversation_id: conv.id,
-            sender_id: { [Op.ne]: userId },
-            is_read: false,
-          },
-        });
-
-        return {
-          id: conv.id,
-          user1_id: conv.user1_id,
-          user2_id: conv.user2_id,
-          last_message_at: conv.last_message_at,
-          created_at: conv.created_at,
-          other_user: otherProfile
-            ? {
-                user_id: otherUserId,
-                display_name: otherProfile.display_name,
-                profile_photo_url: otherProfile.profile_photo_url,
-                is_verified: otherProfile.is_verified,
-                occupation: otherProfile.occupation,
-                preferred_city: JSON.parse(otherProfile.preferred_cities || '[]')[0] || '',
-              }
-            : null,
-          last_message: lastMessage ? lastMessage.toJSON() : null,
-          unread_count: unreadCount,
-        };
-      })
-    );
+    const enriched = await Promise.all(conversations.map((c) => enrichConversation(c, userId)));
 
     res.json({ success: true, data: { conversations: enriched, total: enriched.length } });
   } catch (error: any) {
     console.error('Error listing conversations:', error);
     res.status(500).json({ success: false, message: 'Failed to list conversations', error: error.message });
+  }
+};
+
+/**
+ * Get a single conversation by ID
+ */
+export const getConversation = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as AuthRequest).user!.userId;
+    const { id } = req.params;
+
+    const conv = await Conversation.findByPk(id);
+    if (!conv) {
+      res.status(404).json({ success: false, message: 'Conversation not found' });
+      return;
+    }
+    if (conv.user1_id !== userId && conv.user2_id !== userId) {
+      res.status(403).json({ success: false, message: 'Not authorized' });
+      return;
+    }
+    const enriched = await enrichConversation(conv, userId);
+    res.json({ success: true, data: enriched });
+  } catch (error: any) {
+    console.error('Error fetching conversation:', error);
+    res.status(500).json({ success: false, message: 'Failed to fetch conversation', error: error.message });
   }
 };
 
@@ -307,6 +340,7 @@ export const markAsRead = async (req: Request, res: Response): Promise<void> => 
 
 export default {
   listConversations,
+  getConversation,
   createConversation,
   getMessages,
   sendMessage,

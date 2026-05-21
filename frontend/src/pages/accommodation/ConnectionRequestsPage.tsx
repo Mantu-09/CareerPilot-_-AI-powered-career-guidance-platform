@@ -46,14 +46,17 @@ const ConnectionRequestsPage: React.FC = () => {
 
   useEffect(() => { fetchData(); }, [fetchData]);
 
-  const handleMessage = async (userId: string) => {
+  const handleMessage = async (userId: string, displayName: string, photoUrl?: string | null) => {
     if (!userId) return;
     setChatError(null);
     setChatLoading(userId);
     try {
       const result = await chatApi.createConversation(userId);
       if (result.success && result.data) {
-        navigate(`/rentmate/chat/${(result.data as { id: string }).id}`);
+        const convId = (result.data as { id: string }).id;
+        navigate(`/rentmate/chat/${convId}`, {
+          state: { otherUserId: userId, otherUserName: displayName, otherUserPhoto: photoUrl || null }
+        });
       } else {
         setChatError(result.message || 'Could not open chat. Please try again.');
         setTimeout(() => setChatError(null), 4000);
@@ -220,7 +223,7 @@ const ConnectionRequestsPage: React.FC = () => {
           )}
           {req.status === 'accepted' && (
             <button
-              onClick={() => handleMessage(req.receiver_id)}
+              onClick={() => handleMessage(req.receiver_id, profile.display_name, profile.profile_photo_url)}
               disabled={chatLoading === req.receiver_id}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
             >
@@ -261,7 +264,7 @@ const ConnectionRequestsPage: React.FC = () => {
         </div>
         <div className="flex-shrink-0 flex items-center gap-2">
           <button
-            onClick={() => handleMessage(userId)}
+            onClick={() => handleMessage(userId, profile.display_name, profile.profile_photo_url)}
             disabled={chatLoading === userId}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
           >

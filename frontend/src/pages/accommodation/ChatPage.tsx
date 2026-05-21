@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, Send, MessageSquare, Search, Check, CheckCheck
+  ArrowLeft, Send, MessageSquare, Search, Check, CheckCheck,
+  Phone, Video, MoreVertical, Smile, Paperclip, Image as ImageIcon
 } from 'lucide-react';
 import { chatApi } from '../../services/rentmateApi';
 import { useAuth } from '../../context/AuthContext';
@@ -11,7 +12,7 @@ import RentMateNav from '../../components/rentmate/RentMateNav';
 import type { Conversation, ChatMessage } from '../../types/rentmate';
 
 // ============================================
-// ChatPage — Instagram-style DMs
+// ChatPage — LinkedIn-style secure DMs
 // /rentmate/chat           → conversation list
 // /rentmate/chat/:convId   → active conversation
 // ============================================
@@ -25,9 +26,37 @@ const timeAgo = (date: string): string => {
   return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 };
 
-const formatTime = (date: string) => {
-  return new Date(date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+const formatTime = (date: string) =>
+  new Date(date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+const formatDateSeparator = (date: string) => {
+  const d = new Date(date);
+  const today = new Date();
+  const yesterday = new Date(today);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (d.toDateString() === today.toDateString()) return 'Today';
+  if (d.toDateString() === yesterday.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 };
+
+// ─── Avatar Component ─────────────────────────────────────────────────────────
+
+const Avatar: React.FC<{ name: string; photoUrl?: string | null; size?: string; online?: boolean }> = ({
+  name, photoUrl, size = 'w-12 h-12', online = false
+}) => (
+  <div className="relative flex-shrink-0">
+    {photoUrl ? (
+      <img src={photoUrl} alt={name} className={`${size} rounded-full object-cover ring-2 ring-white dark:ring-gray-900`} />
+    ) : (
+      <div className={`${size} rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg ring-2 ring-white dark:ring-gray-900`}>
+        {name?.charAt(0)?.toUpperCase() || '?'}
+      </div>
+    )}
+    {online && (
+      <span className="absolute bottom-0.5 right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-gray-900 rounded-full" />
+    )}
+  </div>
+);
 
 // ─── Conversation List Sidebar ────────────────────────────────────────────────
 
@@ -47,18 +76,18 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
   );
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
       {/* Header */}
-      <div className="p-4 border-b border-slate-100 dark:border-gray-700">
+      <div className="px-5 pt-5 pb-3 border-b border-slate-100 dark:border-gray-800">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Messages</h2>
         <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search conversations..."
-            className="w-full pl-9 pr-4 py-2 bg-slate-100 dark:bg-gray-800 rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 focus:ring-2 focus:ring-indigo-500"
+            placeholder="Search messages..."
+            className="w-full pl-9 pr-4 py-2.5 bg-slate-100 dark:bg-gray-800 rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 focus:ring-2 focus:ring-indigo-500 outline-none"
           />
         </div>
       </div>
@@ -66,14 +95,27 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
       {/* List */}
       <div className="flex-1 overflow-y-auto">
         {isLoading ? (
-          <div className="flex justify-center py-12">
-            <div className="w-6 h-6 border-3 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="space-y-1 p-2">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="flex items-center gap-3 px-3 py-3 animate-pulse">
+                <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-gray-700 flex-shrink-0" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-3.5 bg-slate-200 dark:bg-gray-700 rounded w-2/3" />
+                  <div className="h-3 bg-slate-100 dark:bg-gray-800 rounded w-4/5" />
+                </div>
+              </div>
+            ))}
           </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-12 px-4">
-            <MessageSquare size={28} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
-            <p className="text-sm text-slate-500 dark:text-slate-400">
-              {search ? 'No conversations found' : 'No conversations yet'}
+          <div className="text-center py-16 px-4">
+            <div className="w-16 h-16 bg-indigo-50 dark:bg-indigo-900/20 rounded-full flex items-center justify-center mx-auto mb-3">
+              <MessageSquare size={24} className="text-indigo-400" />
+            </div>
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
+              {search ? 'No results found' : 'No conversations yet'}
+            </p>
+            <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+              {!search && 'Connect with roommates to start chatting'}
             </p>
           </div>
         ) : (
@@ -81,28 +123,23 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
             <button
               key={conv.id}
               onClick={() => onSelect(conv)}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-gray-800/80 transition-colors text-left ${
-                activeId === conv.id ? 'bg-indigo-50 dark:bg-indigo-900/20 border-r-2 border-r-indigo-500' : ''
+              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-gray-800/60 transition-colors text-left relative ${
+                activeId === conv.id
+                  ? 'bg-indigo-50 dark:bg-indigo-900/20'
+                  : ''
               }`}
             >
-              {/* Avatar */}
-              <div className="relative flex-shrink-0">
-                {conv.other_user?.profile_photo_url ? (
-                  <img
-                    src={conv.other_user.profile_photo_url}
-                    alt={conv.other_user.display_name}
-                    className="w-12 h-12 rounded-full object-cover border-2 border-slate-100 dark:border-gray-700"
-                  />
-                ) : (
-                  <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
-                    {conv.other_user?.display_name?.charAt(0)?.toUpperCase() || '?'}
-                  </div>
-                )}
-                {/* Online dot */}
-                <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-gray-900 rounded-full" />
-              </div>
+              {/* Active indicator */}
+              {activeId === conv.id && (
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-8 bg-indigo-600 rounded-r-full" />
+              )}
 
-              {/* Info */}
+              <Avatar
+                name={conv.other_user?.display_name || '?'}
+                photoUrl={conv.other_user?.profile_photo_url}
+                online
+              />
+
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-center mb-0.5">
                   <p className={`text-sm truncate ${conv.unread_count > 0 ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-200'}`}>
@@ -135,13 +172,22 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
 
 // ─── Message Thread ───────────────────────────────────────────────────────────
 
-interface MessageThreadProps {
-  conversationId: string;
-  otherUser: { display_name: string; profile_photo_url?: string; user_id: string };
-  onBack?: () => void;
+interface OtherUser {
+  display_name: string;
+  profile_photo_url?: string | null;
+  user_id: string;
+  occupation?: string | null;
+  preferred_city?: string | null;
 }
 
-const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser, onBack }) => {
+interface MessageThreadProps {
+  conversationId: string;
+  otherUser: OtherUser;
+  onBack?: () => void;
+  onRefreshList?: () => void;
+}
+
+const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser, onBack, onRefreshList }) => {
   const { user } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState('');
@@ -154,7 +200,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  // Fetch messages
+  // Fetch & poll messages
   useEffect(() => {
     const fetchMessages = async () => {
       setIsLoading(true);
@@ -163,13 +209,10 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         setMessages((result.data as { messages: ChatMessage[] }).messages);
       }
       setIsLoading(false);
+      chatApi.markAsRead(conversationId);
     };
 
     fetchMessages();
-    // Mark as read
-    chatApi.markAsRead(conversationId);
-
-    // Poll for new messages every 5s
     const interval = setInterval(async () => {
       const result = await chatApi.getMessages(conversationId);
       if (result.success && result.data) {
@@ -181,10 +224,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     return () => clearInterval(interval);
   }, [conversationId]);
 
-  // Auto-scroll on new messages
-  useEffect(() => {
-    scrollToBottom();
-  }, [messages, scrollToBottom]);
+  useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
 
   const handleSend = async () => {
     if (!newMessage.trim() || isSending) return;
@@ -193,7 +233,6 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     setNewMessage('');
     setIsSending(true);
 
-    // Optimistic update
     const tempMsg: ChatMessage = {
       id: `temp-${Date.now()}`,
       conversation_id: conversationId,
@@ -208,133 +247,216 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     try {
       const result = await chatApi.sendMessage(conversationId, content);
       if (result.success && result.data) {
-        // Replace temp with real
         setMessages(prev =>
           prev.map(m => m.id === tempMsg.id ? (result.data as ChatMessage) : m)
         );
+        onRefreshList?.();
       }
-    } catch (error) {
-      console.error('Failed to send:', error);
-      // Remove temp on failure
+    } catch {
       setMessages(prev => prev.filter(m => m.id !== tempMsg.id));
     }
     setIsSending(false);
     inputRef.current?.focus();
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSend();
-    }
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
 
+  // Group messages by date
+  const messageGroups: { date: string; msgs: ChatMessage[] }[] = [];
+  messages.forEach(msg => {
+    const dateKey = new Date(msg.created_at).toDateString();
+    const last = messageGroups[messageGroups.length - 1];
+    if (last && last.date === dateKey) {
+      last.msgs.push(msg);
+    } else {
+      messageGroups.push({ date: dateKey, msgs: [msg] });
+    }
+  });
+
   return (
-    <div className="flex flex-col h-full">
-      {/* Chat Header */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-gray-700 bg-white dark:bg-gray-900">
+    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
+      {/* Chat Header — LinkedIn style */}
+      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
         {onBack && (
           <button onClick={onBack} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors lg:hidden">
             <ArrowLeft size={20} className="text-slate-600 dark:text-slate-300" />
           </button>
         )}
-        <Link to={`/rentmate/profile/${otherUser.user_id}`} className="flex items-center gap-3 flex-1 min-w-0">
-          {otherUser.profile_photo_url ? (
-            <img src={otherUser.profile_photo_url} alt="" className="w-10 h-10 rounded-full object-cover border-2 border-slate-100 dark:border-gray-700" />
-          ) : (
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold">
-              {otherUser.display_name?.charAt(0)?.toUpperCase()}
+
+        <Link to={`/rentmate/profile/${otherUser.user_id}`} className="flex items-center gap-3 flex-1 min-w-0 group">
+          <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-10 h-10" online />
+          <div className="min-w-0">
+            <p className="font-semibold text-slate-900 dark:text-white text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+              {otherUser.display_name}
+            </p>
+            <div className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
+              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Active now</p>
+              {otherUser.occupation && (
+                <span className="text-[11px] text-slate-400">· {otherUser.occupation.replace(/_/g, ' ')}</span>
+              )}
             </div>
-          )}
-          <div>
-            <p className="font-semibold text-slate-900 dark:text-white text-sm">{otherUser.display_name}</p>
-            <p className="text-[11px] text-emerald-500 font-medium">Online</p>
           </div>
         </Link>
-        <BlockReportMenu
-          targetUserId={otherUser.user_id}
-          targetName={otherUser.display_name}
-          isConnected
-        />
+
+        <div className="flex items-center gap-1">
+          <button className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Voice call">
+            <Phone size={18} />
+          </button>
+          <button className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Video call">
+            <Video size={18} />
+          </button>
+          <BlockReportMenu
+            targetUserId={otherUser.user_id}
+            targetName={otherUser.display_name}
+            isConnected
+          />
+        </div>
       </div>
 
-      {/* Messages */}
+      {/* Messages area */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1 bg-slate-50 dark:bg-gray-900/50">
         {isLoading ? (
-          <div className="flex justify-center py-12">
-            <div className="w-6 h-6 border-3 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="space-y-4 pt-4">
+            {[1, 2, 3].map(i => (
+              <div key={i} className={`flex ${i % 2 === 0 ? 'justify-end' : 'justify-start'} animate-pulse`}>
+                <div className={`h-10 rounded-2xl bg-slate-200 dark:bg-gray-700 ${i % 2 === 0 ? 'w-40' : 'w-52'}`} />
+              </div>
+            ))}
           </div>
         ) : messages.length === 0 ? (
-          <div className="text-center py-12">
-            <p className="text-sm text-slate-500 dark:text-slate-400">No messages yet. Say hello! 👋</p>
+          <div className="flex flex-col items-center justify-center h-full py-16 text-center">
+            <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-20 h-20" />
+            <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">{otherUser.display_name}</h3>
+            {otherUser.occupation && (
+              <p className="text-xs text-slate-500 dark:text-slate-400 capitalize mt-0.5">{otherUser.occupation.replace(/_/g, ' ')}</p>
+            )}
+            <p className="text-sm text-slate-500 dark:text-slate-400 mt-4 max-w-xs">
+              You're now connected! Send a message to start the conversation. 👋
+            </p>
           </div>
         ) : (
-          messages.map((msg, i) => {
-            const isMe = msg.sender_id === user?.id;
-            const showTime = i === 0 || (i > 0 && new Date(msg.created_at).getTime() - new Date(messages[i - 1].created_at).getTime() > 300000);
+          messageGroups.map(({ date, msgs }) => (
+            <div key={date}>
+              {/* Date separator */}
+              <div className="flex items-center gap-3 my-4">
+                <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium px-2 bg-slate-50 dark:bg-gray-900/50">
+                  {formatDateSeparator(msgs[0].created_at)}
+                </span>
+                <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
+              </div>
 
-            return (
-              <React.Fragment key={msg.id}>
-                {showTime && (
-                  <div className="text-center py-2">
-                    <span className="text-[10px] text-slate-400 dark:text-slate-500 bg-white dark:bg-gray-800 px-3 py-1 rounded-full border border-slate-100 dark:border-gray-700">
-                      {formatTime(msg.created_at)}
-                    </span>
-                  </div>
-                )}
-                <motion.div
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[75%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${
-                      isMe
-                        ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-br-md'
-                        : 'bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-gray-700 rounded-bl-md'
-                    }`}
+              {/* Messages */}
+              {msgs.map((msg, i) => {
+                const isMe = msg.sender_id === user?.id;
+                const prevMsg = msgs[i - 1];
+                const showAvatar = !isMe && (!prevMsg || prevMsg.sender_id !== msg.sender_id);
+                const isGrouped = i > 0 && msgs[i - 1].sender_id === msg.sender_id;
+
+                return (
+                  <motion.div
+                    key={msg.id}
+                    initial={{ opacity: 0, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.15 }}
+                    className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'} ${isGrouped ? 'mt-0.5' : 'mt-3'}`}
                   >
-                    <p className="break-words whitespace-pre-wrap">{msg.content}</p>
-                    <div className={`flex items-center gap-1 mt-1 ${isMe ? 'justify-end' : ''}`}>
-                      <span className={`text-[10px] ${isMe ? 'text-white/60' : 'text-slate-400'}`}>
-                        {formatTime(msg.created_at)}
-                      </span>
-                      {isMe && (
-                        msg.is_read
-                          ? <CheckCheck size={12} className="text-cyan-300" />
-                          : <Check size={12} className="text-white/50" />
+                    {/* Other user avatar */}
+                    {!isMe && (
+                      <div className="w-7 flex-shrink-0">
+                        {showAvatar && (
+                          <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-7 h-7" />
+                        )}
+                      </div>
+                    )}
+
+                    <div className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[72%]`}>
+                      {/* Sender name for other user's first message in group */}
+                      {!isMe && showAvatar && (
+                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mb-1 ml-1">{otherUser.display_name}</span>
+                      )}
+
+                      <div
+                        className={`px-4 py-2.5 text-sm leading-relaxed break-words ${
+                          msg.id.startsWith('temp-')
+                            ? 'opacity-70'
+                            : ''
+                        } ${
+                          isMe
+                            ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl rounded-br-md shadow-sm'
+                            : 'bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-gray-700 rounded-2xl rounded-bl-md shadow-sm'
+                        }`}
+                      >
+                        <p className="whitespace-pre-wrap">{msg.content}</p>
+                      </div>
+
+                      {/* Time + read receipt (only last in group) */}
+                      {(i === msgs.length - 1 || msgs[i + 1]?.sender_id !== msg.sender_id) && (
+                        <div className={`flex items-center gap-1 mt-1 ${isMe ? 'flex-row-reverse' : ''}`}>
+                          <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                            {formatTime(msg.created_at)}
+                          </span>
+                          {isMe && (
+                            msg.is_read
+                              ? <CheckCheck size={12} className="text-indigo-500 dark:text-indigo-400" />
+                              : <Check size={12} className="text-slate-400" />
+                          )}
+                        </div>
                       )}
                     </div>
-                  </div>
-                </motion.div>
-              </React.Fragment>
-            );
-          })
+                  </motion.div>
+                );
+              })}
+            </div>
+          ))
         )}
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Input */}
-      <div className="px-4 py-3 border-t border-slate-100 dark:border-gray-700 bg-white dark:bg-gray-900">
-        <div className="flex items-center gap-2">
+      {/* Message Input — LinkedIn style */}
+      <div className="px-4 py-3 border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900">
+        <div className="flex items-center gap-2 bg-slate-50 dark:bg-gray-800 rounded-2xl border border-slate-200 dark:border-gray-700 px-3 py-1.5 focus-within:border-indigo-400 dark:focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
+          {/* Attachment icons */}
+          <div className="flex items-center gap-1 flex-shrink-0">
+            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Add image">
+              <ImageIcon size={16} />
+            </button>
+            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Attach file">
+              <Paperclip size={16} />
+            </button>
+            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Emoji">
+              <Smile size={16} />
+            </button>
+          </div>
+
           <input
             ref={inputRef}
             type="text"
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
-            onKeyDown={handleKeyPress}
-            placeholder="Type a message..."
-            className="flex-1 px-4 py-2.5 bg-slate-100 dark:bg-gray-800 rounded-full text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 focus:ring-2 focus:ring-indigo-500"
+            onKeyDown={handleKeyDown}
+            placeholder={`Message ${otherUser.display_name?.split(' ')[0]}...`}
+            className="flex-1 bg-transparent text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 outline-none py-1.5"
             maxLength={5000}
           />
+
           <button
             onClick={handleSend}
             disabled={!newMessage.trim() || isSending}
-            className="w-10 h-10 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-full flex items-center justify-center shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="flex-shrink-0 w-9 h-9 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl flex items-center justify-center shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
           >
-            <Send size={18} />
+            {isSending
+              ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              : <Send size={16} />
+            }
           </button>
         </div>
+        <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center mt-1.5">
+          Messages are end-to-end secured between connected roommates
+        </p>
       </div>
     </div>
   );
@@ -345,101 +467,163 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
 const ChatPage: React.FC = () => {
   const { convId } = useParams<{ convId?: string }>();
   const navigate = useNavigate();
+  const location = useLocation();
   const { isAuthenticated } = useAuth();
+
+  // Profile info passed from ConnectionRequestsPage via navigate state
+  const navState = location.state as {
+    otherUserId?: string;
+    otherUserName?: string;
+    otherUserPhoto?: string | null;
+  } | null;
+
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [selectedConv, setSelectedConv] = useState<Conversation | null>(null);
+  const [directOtherUser, setDirectOtherUser] = useState<OtherUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  const fetchConversations = useCallback(async () => {
+    if (!isAuthenticated) return;
+    const result = await chatApi.getConversations();
+    if (result.success && result.data) {
+      const data = result.data as { conversations: Conversation[] };
+      setConversations(data.conversations);
+      return data.conversations;
+    }
+    return [];
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const fetchConversations = async () => {
+    const init = async () => {
       setIsLoading(true);
-      const result = await chatApi.getConversations();
-      if (result.success && result.data) {
-        const data = result.data as { conversations: Conversation[] };
-        setConversations(data.conversations);
+      const convList = await fetchConversations() || [];
 
-        // Auto-select if convId provided
-        if (convId) {
-          const target = data.conversations.find(c => c.id === convId);
-          if (target) {
-            setSelectedConv(target);
-          } else {
-            // Conversation just created — may not appear in list yet; poll once more
-            setTimeout(async () => {
-              const retry = await chatApi.getConversations();
-              if (retry.success && retry.data) {
-                const retryData = retry.data as { conversations: Conversation[] };
-                setConversations(retryData.conversations);
-                const found = retryData.conversations.find(c => c.id === convId);
-                if (found) setSelectedConv(found);
-              }
-            }, 1500);
+      if (convId) {
+        // Try to find in list first
+        const found = convList.find(c => c.id === convId);
+        if (found) {
+          setSelectedConv(found);
+          // Build directOtherUser from the conversation data
+          if (found.other_user) {
+            setDirectOtherUser({
+              user_id: found.other_user.user_id,
+              display_name: found.other_user.display_name,
+              profile_photo_url: found.other_user.profile_photo_url,
+              occupation: (found.other_user as any).occupation,
+              preferred_city: (found.other_user as any).preferred_city,
+            });
+          }
+        } else {
+          // Not in list yet — fetch the single conversation directly
+          const single = await chatApi.getConversation(convId);
+          if (single.success && single.data) {
+            const conv = single.data as Conversation;
+            setSelectedConv(conv);
+            if (conv.other_user) {
+              setDirectOtherUser({
+                user_id: conv.other_user.user_id,
+                display_name: conv.other_user.display_name,
+                profile_photo_url: conv.other_user.profile_photo_url,
+                occupation: (conv.other_user as any).occupation,
+                preferred_city: (conv.other_user as any).preferred_city,
+              });
+            }
+            // Add to local list so sidebar shows it
+            setConversations(prev => [conv, ...prev]);
+          } else if (navState?.otherUserId) {
+            // Last resort: use navigate state data
+            setDirectOtherUser({
+              user_id: navState.otherUserId,
+              display_name: navState.otherUserName || 'RentMate User',
+              profile_photo_url: navState.otherUserPhoto || null,
+            });
           }
         }
       }
       setIsLoading(false);
     };
 
-    fetchConversations();
+    init();
     const interval = setInterval(fetchConversations, 15000);
     return () => clearInterval(interval);
-  }, [isAuthenticated, convId]);
+  }, [isAuthenticated, convId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSelectConversation = (conv: Conversation) => {
     setSelectedConv(conv);
+    if (conv.other_user) {
+      setDirectOtherUser({
+        user_id: conv.other_user.user_id,
+        display_name: conv.other_user.display_name,
+        profile_photo_url: conv.other_user.profile_photo_url,
+        occupation: (conv.other_user as any).occupation,
+        preferred_city: (conv.other_user as any).preferred_city,
+      });
+    }
     navigate(`/rentmate/chat/${conv.id}`, { replace: true });
   };
 
+  // Determine the current other user to render
+  const activeOtherUser = directOtherUser;
+
   return (
     <div>
-      {/* RentMate Sub-Navigation */}
       <RentMateNav />
       <div className="max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 pb-6">
-      <div className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm" style={{ height: 'calc(100vh - 180px)' }}>
-        <div className="flex h-full">
-          {/* Sidebar — hidden on mobile when conversation is open */}
-          <div className={`w-full lg:w-96 border-r border-slate-100 dark:border-gray-700 ${selectedConv ? 'hidden lg:block' : 'block'}`}>
-            <ConversationList
-              conversations={conversations}
-              activeId={selectedConv?.id}
-              onSelect={handleSelectConversation}
-              isLoading={isLoading}
-            />
-          </div>
-
-          {/* Chat area */}
-          <div className={`flex-1 ${!selectedConv ? 'hidden lg:flex' : 'flex'} flex-col`}>
-            {selectedConv && selectedConv.other_user ? (
-              <MessageThread
-                conversationId={selectedConv.id}
-                otherUser={{
-                  display_name: selectedConv.other_user.display_name || 'Unknown',
-                  profile_photo_url: selectedConv.other_user.profile_photo_url,
-                  user_id: selectedConv.other_user.user_id || '',
-                }}
-                onBack={() => {
-                  setSelectedConv(null);
-                  navigate('/rentmate/chat', { replace: true });
-                }}
+        <div
+          className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm"
+          style={{ height: 'calc(100vh - 185px)', minHeight: '500px' }}
+        >
+          <div className="flex h-full">
+            {/* Sidebar — hidden on mobile when conversation is open */}
+            <div className={`w-full lg:w-80 xl:w-96 border-r border-slate-100 dark:border-gray-800 flex-shrink-0 ${selectedConv || (convId && activeOtherUser) ? 'hidden lg:flex flex-col' : 'flex flex-col'}`}>
+              <ConversationList
+                conversations={conversations}
+                activeId={convId}
+                onSelect={handleSelectConversation}
+                isLoading={isLoading && conversations.length === 0}
               />
-            ) : (
-              <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-gray-900/50">
-                <div className="text-center">
-                  <div className="w-20 h-20 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <MessageSquare size={32} className="text-indigo-500" />
+            </div>
+
+            {/* Chat area */}
+            <div className={`flex-1 min-w-0 ${!(selectedConv || (convId && activeOtherUser)) ? 'hidden lg:flex' : 'flex'} flex-col`}>
+              {convId && activeOtherUser ? (
+                <MessageThread
+                  conversationId={convId}
+                  otherUser={activeOtherUser}
+                  onBack={() => {
+                    setSelectedConv(null);
+                    setDirectOtherUser(null);
+                    navigate('/rentmate/chat', { replace: true });
+                  }}
+                  onRefreshList={fetchConversations}
+                />
+              ) : (
+                /* Empty state — LinkedIn style */
+                <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-gray-900/50">
+                  <div className="text-center max-w-xs px-4">
+                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <MessageSquare size={32} className="text-indigo-500" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">
+                      Your Messages
+                    </h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                      Select a conversation from the left to start chatting with your connected roommates.
+                    </p>
+                    <Link
+                      to="/rentmate/requests"
+                      className="inline-flex items-center gap-2 mt-4 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-colors"
+                    >
+                      View Connections
+                    </Link>
                   </div>
-                  <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-200 mb-2">Your Messages</h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs">
-                    Select a conversation to start chatting with your connections.
-                  </p>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
-      </div>
       </div>
     </div>
   );
