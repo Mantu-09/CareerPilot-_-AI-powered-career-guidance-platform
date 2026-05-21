@@ -91,25 +91,37 @@ export const sendRequest = async (req: Request, res: Response): Promise<void> =>
       return;
     }
 
+    // ── Validate receiver has a RentMate profile ──────────────────────────
+    const receiverProfile = await RoommateProfile.findOne({
+      where: { user_id: receiver_id },
+      attributes: ['id', 'display_name'],
+    });
+    if (!receiverProfile) {
+      res.status(404).json({ success: false, message: 'This user does not have a RentMate profile.' });
+      return;
+    }
+
     const request = await ConnectionRequest.create({
       sender_id: userId,
       receiver_id,
       message: message?.substring(0, 500),
     });
 
-    // Create notification for receiver
-    const senderProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
-    const newNotif = await Notification.create({
-      user_id: receiver_id,
-      type: 'connection:request_received',
-      title: `${senderProfile?.display_name || 'Someone'} wants to connect`,
-      body: message || 'Sent you a connection request.',
-      metadata: JSON.stringify({ sender_id: userId, request_id: request.id }),
-    });
-
-    // Real-time: push notification to receiver instantly
-    const unread = await Notification.count({ where: { user_id: receiver_id, is_read: false } });
-    emitNotification(receiver_id, newNotif, unread);
+    // Create notification for receiver — non-fatal if it fails
+    try {
+      const senderProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+      const newNotif = await Notification.create({
+        user_id: receiver_id,
+        type: 'connection:request_received',
+        title: `${senderProfile?.display_name || 'Someone'} wants to connect`,
+        body: message || 'Sent you a connection request.',
+        metadata: JSON.stringify({ sender_id: userId, request_id: request.id }),
+      });
+      const unread = await Notification.count({ where: { user_id: receiver_id, is_read: false } });
+      emitNotification(receiver_id, newNotif, unread);
+    } catch (notifError: any) {
+      console.warn('Notification creation failed (non-fatal):', notifError.message);
+    }
 
     res.status(201).json({
       success: true,
@@ -121,6 +133,7 @@ export const sendRequest = async (req: Request, res: Response): Promise<void> =>
     res.status(500).json({ success: false, message: 'Failed to send request', error: error.message });
   }
 };
+
 
 /**
  * Get received pending requests
