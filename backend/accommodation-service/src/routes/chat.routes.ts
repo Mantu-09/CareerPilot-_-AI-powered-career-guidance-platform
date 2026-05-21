@@ -10,6 +10,9 @@ router.use(authenticate);
 // List conversations
 router.get('/conversations', chatController.listConversations);
 
+// Get single conversation by ID (for direct navigation after create)
+router.get('/conversations/:id', chatController.getConversation);
+
 // Create/get conversation
 router.post('/conversations', chatController.createConversation);
 

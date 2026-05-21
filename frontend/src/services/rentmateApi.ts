@@ -91,6 +91,9 @@ export const chatApi = {
   getConversations: () =>
     apiFetch('/chat/conversations'),
 
+  getConversation: (convId: string) =>
+    apiFetch(`/chat/conversations/${convId}`),
+
   createConversation: (other_user_id: string) =>
     apiFetch('/chat/conversations', {
       method: 'POST',
