@@ -192,9 +192,13 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  // Tracks the screen Y position of the input bar so the emoji picker
+  // can use position:fixed (avoids being clipped by overflow:hidden parents)
+  const [emojiPickerBottom, setEmojiPickerBottom] = useState(0);
 
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const inputBarRef = useRef<HTMLDivElement>(null);
   const imageInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -472,6 +476,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
 
       {/* ── INPUT BAR — WhatsApp style ── */}
       <div
+        ref={inputBarRef}
         className="flex-none bg-[#1a2332] dark:bg-[#1a2332] border-t border-[#2a3942]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
@@ -479,11 +484,12 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} />
         <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileSelect} />
 
-        {/* Emoji picker */}
+        {/* Emoji picker — position:fixed so overflow:hidden parents don't clip it */}
         {showEmojiPicker && (
           <div
             data-emoji-picker
-            className="absolute bottom-full left-2 mb-2 bg-[#1f2c34] border border-[#2a3942] rounded-2xl shadow-2xl p-3 z-50 w-72"
+            className="fixed left-2 right-2 sm:left-auto sm:w-72 bg-[#1f2c34] border border-[#2a3942] rounded-2xl shadow-2xl p-3 z-[200]"
+            style={{ bottom: emojiPickerBottom }}
           >
             <p className="text-[10px] text-slate-400 font-medium mb-2 px-1">EMOJIS</p>
             <div className="grid grid-cols-10 gap-1">
@@ -504,7 +510,14 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
           {/* Input pill */}
           <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-3 py-2 gap-2 min-h-[44px]">
             <button
-              onClick={() => setShowEmojiPicker(v => !v)}
+              onClick={() => {
+                // Measure input bar position to anchor emoji picker above it
+                if (inputBarRef.current) {
+                  const rect = inputBarRef.current.getBoundingClientRect();
+                  setEmojiPickerBottom(window.innerHeight - rect.top + 4);
+                }
+                setShowEmojiPicker(v => !v);
+              }}
               className={`flex-shrink-0 transition-colors ${showEmojiPicker ? 'text-indigo-400' : 'text-slate-400 hover:text-slate-200'}`}
               type="button"
               title="Emoji"
@@ -585,6 +598,25 @@ const ChatPage: React.FC = () => {
   const [selectedConv, setSelectedConv] = useState<Conversation | null>(null);
   const [directOtherUser, setDirectOtherUser] = useState<OtherUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+
+  // ── visualViewport tracking: gives us the TRUE visible height that shrinks
+  //    when the keyboard opens on Android/iOS, eliminating the dead black gap.
+  const [vpHeight, setVpHeight] = useState(() =>
+    typeof window !== 'undefined'
+      ? (window.visualViewport?.height ?? window.innerHeight)
+      : 600
+  );
+  useEffect(() => {
+    const vp = window.visualViewport;
+    if (!vp) return;
+    const update = () => setVpHeight(vp.height);
+    vp.addEventListener('resize', update);
+    vp.addEventListener('scroll', update);
+    return () => {
+      vp.removeEventListener('resize', update);
+      vp.removeEventListener('scroll', update);
+    };
+  }, []);
 
   const fetchConversations = useCallback(async () => {
     if (!isAuthenticated) return;
@@ -672,17 +704,16 @@ const ChatPage: React.FC = () => {
   const activeOtherUser = directOtherUser;
   const isConversationOpen = !!(convId && activeOtherUser);
 
-  return (
-    /*
-     * Height strategy:
-     *  - 100dvh = full dynamic viewport (shrinks when keyboard opens on mobile)
-     *  - Subtract ~100px for main navbar + trending bar
-     *  - On mobile with conversation open: hide RentMateNav to maximise space
-     */
-    <div className="flex flex-col" style={{ height: 'calc(100dvh - 100px)' }}>
+  // ── Container height = visual viewport height minus the main navbar (trending
+  //    bar ~36px + navbar ~64px = ~100px). Subtract nothing else — flex handles
+  //    RentMateNav naturally.
+  const chatHeight = Math.max(300, vpHeight - 100);
 
-      {/* RentMate tab nav — hide on mobile when conversation is open to save space */}
-      <div className={`flex-none ${isConversationOpen ? 'hidden lg:block' : 'block'}`}>
+  return (
+    <div className="flex flex-col" style={{ height: chatHeight }}>
+
+      {/* RentMate tab nav — ALWAYS visible (user wants Discover/Matches/Requests/Messages accessible) */}
+      <div className="flex-none">
         <RentMateNav />
       </div>
 
