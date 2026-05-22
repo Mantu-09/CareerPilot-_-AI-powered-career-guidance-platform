@@ -1,4 +1,4 @@
-// Deploy: 2026-05-21 — gate fixes (FK drop + requireRoommateProfile + receiver check)
+// Deploy: 2026-05-22 — My Matches mutual endpoint (GET /roommates/matches/my)
 import express, { Application, Request, Response } from 'express';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
