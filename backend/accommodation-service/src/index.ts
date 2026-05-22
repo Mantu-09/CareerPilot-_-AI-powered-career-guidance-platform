@@ -1,4 +1,4 @@
-// Deploy: 2026-05-22 — My Matches mutual endpoint (GET /roommates/matches/my)
+// Deploy: 2026-05-22b — fix: remove overall_score>=40 filter that blocked all matches
 import express, { Application, Request, Response } from 'express';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
