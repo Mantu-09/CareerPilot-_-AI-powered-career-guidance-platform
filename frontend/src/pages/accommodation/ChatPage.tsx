@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useNavigate, useLocation, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft, Send, MessageSquare, Search, Check, CheckCheck,
-  Phone, Video, MoreVertical, Smile, Paperclip, Image as ImageIcon
+  Phone, Video, Smile, Paperclip, Image as ImageIcon, Mic,
 } from 'lucide-react';
 import { chatApi } from '../../services/rentmateApi';
 import { useAuth } from '../../context/AuthContext';
@@ -12,9 +12,7 @@ import RentMateNav from '../../components/rentmate/RentMateNav';
 import type { Conversation, ChatMessage } from '../../types/rentmate';
 
 // ============================================
-// ChatPage — LinkedIn-style secure DMs
-// /rentmate/chat           → conversation list
-// /rentmate/chat/:convId   → active conversation
+// ChatPage — WhatsApp-style premium DMs
 // ============================================
 
 const timeAgo = (date: string): string => {
@@ -39,26 +37,39 @@ const formatDateSeparator = (date: string) => {
   return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 };
 
-// ─── Avatar Component ─────────────────────────────────────────────────────────
+// ─── Emoji List ───────────────────────────────────────────────────────────────
+const EMOJI_LIST = [
+  '😀','😂','😍','🥰','😊','😎','🤔','😅','🙏','👍','❤️','🔥','✨','🎉','💯',
+  '😭','😢','🤣','😜','😏','🥳','😇','🤗','🫡','💪','👏','🙌','✌️','🤝','💬',
+  '📚','🏠','🛋️','🔑','📍','🚀','⭐','💡','📝','🎯',
+];
 
+// ─── Avatar ───────────────────────────────────────────────────────────────────
 const Avatar: React.FC<{ name: string; photoUrl?: string | null; size?: string; online?: boolean }> = ({
-  name, photoUrl, size = 'w-12 h-12', online = false
+  name, photoUrl, size = 'w-10 h-10', online = false,
 }) => (
   <div className="relative flex-shrink-0">
     {photoUrl ? (
-      <img src={photoUrl} alt={name} className={`${size} rounded-full object-cover ring-2 ring-white dark:ring-gray-900`} />
+      <img src={photoUrl} alt={name} className={`${size} rounded-full object-cover`} />
     ) : (
-      <div className={`${size} rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg ring-2 ring-white dark:ring-gray-900`}>
+      <div className={`${size} rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold`}>
         {name?.charAt(0)?.toUpperCase() || '?'}
       </div>
     )}
     {online && (
-      <span className="absolute bottom-0.5 right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-gray-900 rounded-full" />
+      <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-400 border-2 border-[#1a2332] rounded-full" />
     )}
   </div>
 );
 
-// ─── Conversation List Sidebar ────────────────────────────────────────────────
+// ─── Interfaces ───────────────────────────────────────────────────────────────
+interface OtherUser {
+  display_name: string;
+  profile_photo_url?: string | null;
+  user_id: string;
+  occupation?: string | null;
+  preferred_city?: string | null;
+}
 
 interface ConversationListProps {
   conversations: Conversation[];
@@ -67,6 +78,14 @@ interface ConversationListProps {
   isLoading: boolean;
 }
 
+interface MessageThreadProps {
+  conversationId: string;
+  otherUser: OtherUser;
+  onBack: () => void;
+  onRefreshList?: () => void;
+}
+
+// ─── Conversation List Sidebar ────────────────────────────────────────────────
 const ConversationList: React.FC<ConversationListProps> = ({ conversations, activeId, onSelect, isLoading }) => {
   const [search, setSearch] = useState('');
 
@@ -76,9 +95,9 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
   );
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
+    <div className="flex flex-col h-full bg-white dark:bg-[#111b21]">
       {/* Header */}
-      <div className="px-5 pt-5 pb-3 border-b border-slate-100 dark:border-gray-800">
+      <div className="px-5 pt-5 pb-3 border-b border-slate-100 dark:border-[#2a3942]">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Messages</h2>
         <div className="relative">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -87,7 +106,7 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search messages..."
-            className="w-full pl-9 pr-4 py-2.5 bg-slate-100 dark:bg-gray-800 rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 focus:ring-2 focus:ring-indigo-500 outline-none"
+            className="w-full pl-9 pr-4 py-2.5 bg-slate-100 dark:bg-[#2a3942] rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 focus:ring-2 focus:ring-indigo-500 outline-none"
           />
         </div>
       </div>
@@ -98,10 +117,10 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
           <div className="space-y-1 p-2">
             {[1, 2, 3].map(i => (
               <div key={i} className="flex items-center gap-3 px-3 py-3 animate-pulse">
-                <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-gray-700 flex-shrink-0" />
+                <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-[#2a3942] flex-shrink-0" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-3.5 bg-slate-200 dark:bg-gray-700 rounded w-2/3" />
-                  <div className="h-3 bg-slate-100 dark:bg-gray-800 rounded w-4/5" />
+                  <div className="h-3.5 bg-slate-200 dark:bg-[#2a3942] rounded w-2/3" />
+                  <div className="h-3 bg-slate-100 dark:bg-[#1f2c34] rounded w-4/5" />
                 </div>
               </div>
             ))}
@@ -123,23 +142,18 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
             <button
               key={conv.id}
               onClick={() => onSelect(conv)}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-gray-800/60 transition-colors text-left relative ${
-                activeId === conv.id
-                  ? 'bg-indigo-50 dark:bg-indigo-900/20'
-                  : ''
+              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-[#2a3942]/50 transition-colors text-left relative ${
+                activeId === conv.id ? 'bg-indigo-50 dark:bg-[#2a3942]' : ''
               }`}
             >
-              {/* Active indicator */}
               {activeId === conv.id && (
                 <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-8 bg-indigo-600 rounded-r-full" />
               )}
-
               <Avatar
                 name={conv.other_user?.display_name || '?'}
                 photoUrl={conv.other_user?.profile_photo_url}
                 online
               />
-
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-center mb-0.5">
                   <p className={`text-sm truncate ${conv.unread_count > 0 ? 'font-bold text-slate-900 dark:text-white' : 'font-medium text-slate-700 dark:text-slate-200'}`}>
@@ -170,32 +184,7 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
   );
 };
 
-// ─── Message Thread ────────────────────────────────────────────
-// ─── Common emoji set ────────────────────────────────────────────────────────
-const EMOJI_LIST = [
-  '😀','😂','😍','🥰','😊','😎','🤔','😅','🙏','👍','❤️','🔥','✨','🎉','💯',
-  '😭','😢','🤣','😜','😏','🥳','😇','🤗','🫡','💪','👏','🙌','✌️','🤝','💬',
-  '📚','🏠','🛋️','🔑','📍','🚀','⭐','💡','📝','🎯',
-];
-
-
-// ─── Interfaces ──────────────────────────────────────────────────────────────
-
-interface OtherUser {
-  display_name: string;
-  profile_photo_url?: string | null;
-  user_id: string;
-  occupation?: string | null;
-  preferred_city?: string | null;
-}
-
-interface MessageThreadProps {
-  conversationId: string;
-  otherUser: OtherUser;
-  onBack?: () => void;
-  onRefreshList?: () => void;
-}
-
+// ─── Message Thread — WhatsApp Premium Style ──────────────────────────────────
 const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser, onBack, onRefreshList }) => {
   const { user } = useAuth();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -217,26 +206,27 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
 
   // Fetch & poll messages
   useEffect(() => {
+    let mounted = true;
     const fetchMessages = async () => {
       setIsLoading(true);
       const result = await chatApi.getMessages(conversationId);
-      if (result.success && result.data) {
+      if (mounted && result.success && result.data) {
         setMessages((result.data as { messages: ChatMessage[] }).messages);
       }
-      setIsLoading(false);
+      if (mounted) setIsLoading(false);
       chatApi.markAsRead(conversationId);
     };
 
     fetchMessages();
     const interval = setInterval(async () => {
       const result = await chatApi.getMessages(conversationId);
-      if (result.success && result.data) {
+      if (mounted && result.success && result.data) {
         setMessages((result.data as { messages: ChatMessage[] }).messages);
         chatApi.markAsRead(conversationId);
       }
     }, 5000);
 
-    return () => clearInterval(interval);
+    return () => { mounted = false; clearInterval(interval); };
   }, [conversationId]);
 
   useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
@@ -245,8 +235,9 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   useEffect(() => {
     if (!showEmojiPicker) return;
     const handler = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (!target.closest('[data-emoji-picker]')) setShowEmojiPicker(false);
+      if (!(e.target as HTMLElement).closest('[data-emoji-picker]')) {
+        setShowEmojiPicker(false);
+      }
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
@@ -272,16 +263,14 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     try {
       const result = await chatApi.sendMessage(conversationId, text);
       if (result.success && result.data) {
-        setMessages(prev =>
-          prev.map(m => m.id === tempMsg.id ? (result.data as ChatMessage) : m)
-        );
+        setMessages(prev => prev.map(m => m.id === tempMsg.id ? (result.data as ChatMessage) : m));
         onRefreshList?.();
       }
     } catch {
       setMessages(prev => prev.filter(m => m.id !== tempMsg.id));
     }
     setIsSending(false);
-    inputRef.current?.focus();
+    setTimeout(() => inputRef.current?.focus(), 50);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -295,7 +284,6 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
       const end = input.selectionEnd ?? newMessage.length;
       const updated = newMessage.slice(0, start) + emoji + newMessage.slice(end);
       setNewMessage(updated);
-      // Restore cursor after emoji
       setTimeout(() => {
         input.focus();
         input.setSelectionRange(start + emoji.length, start + emoji.length);
@@ -309,17 +297,14 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    // Send file name as message text (backend supports text only for now)
-    const sizeKb = Math.round(file.size / 1024);
-    handleSend(`📷 Image: ${file.name} (${sizeKb}KB)`);
+    handleSend(`📷 Image: ${file.name} (${Math.round(file.size / 1024)}KB)`);
     e.target.value = '';
   };
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const sizeKb = Math.round(file.size / 1024);
-    handleSend(`📎 File: ${file.name} (${sizeKb}KB)`);
+    handleSend(`📎 File: ${file.name} (${Math.round(file.size / 1024)}KB)`);
     e.target.value = '';
   };
 
@@ -328,46 +313,38 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   messages.forEach(msg => {
     const dateKey = new Date(msg.created_at).toDateString();
     const last = messageGroups[messageGroups.length - 1];
-    if (last && last.date === dateKey) {
-      last.msgs.push(msg);
-    } else {
-      messageGroups.push({ date: dateKey, msgs: [msg] });
-    }
+    if (last && last.date === dateKey) last.msgs.push(msg);
+    else messageGroups.push({ date: dateKey, msgs: [msg] });
   });
 
   return (
-    /* ── Outer shell: full height, column flex, overflow hidden so ONLY messages div scrolls ── */
-    <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-gray-900">
+    <div className="flex flex-col h-full overflow-hidden">
 
-      {/* ── STICKY HEADER — flex-none so it never scrolls ── */}
-      <div className="flex-none flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm z-10">
-        {onBack && (
-          <button onClick={onBack} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors lg:hidden">
-            <ArrowLeft size={20} className="text-slate-600 dark:text-slate-300" />
-          </button>
-        )}
+      {/* ── STICKY HEADER ── */}
+      <div className="flex-none flex items-center gap-2.5 px-3 py-2.5 bg-[#1a2332] dark:bg-[#1a2332] border-b border-[#2a3942] z-10 shadow-md">
+        {/* Back — always visible (on mobile goes back to list) */}
+        <button
+          onClick={onBack}
+          className="p-1.5 -ml-1 rounded-full hover:bg-white/10 transition-colors flex-shrink-0"
+        >
+          <ArrowLeft size={21} className="text-white" />
+        </button>
 
-        <Link to={`/rentmate/profile/${otherUser.user_id}`} className="flex items-center gap-3 flex-1 min-w-0 group">
-          <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-10 h-10" online />
+        <Link to={`/rentmate/profile/${otherUser.user_id}`} className="flex items-center gap-2.5 flex-1 min-w-0 group">
+          <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-9 h-9" online />
           <div className="min-w-0">
-            <p className="font-semibold text-slate-900 dark:text-white text-sm group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+            <p className="font-semibold text-white text-sm leading-tight group-hover:text-indigo-300 transition-colors truncate">
               {otherUser.display_name}
             </p>
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0" />
-              <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Active now</p>
-              {otherUser.occupation && (
-                <span className="text-[11px] text-slate-400">· {otherUser.occupation.replace(/_/g, ' ')}</span>
-              )}
-            </div>
+            <p className="text-[11px] text-emerald-400 leading-tight">Active now</p>
           </div>
         </Link>
 
-        <div className="flex items-center gap-1">
-          <button className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Voice call">
+        <div className="flex items-center gap-0.5 flex-shrink-0">
+          <button className="p-2 rounded-full text-slate-300 hover:bg-white/10 transition-colors" title="Voice call">
             <Phone size={18} />
           </button>
-          <button className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Video call">
+          <button className="p-2 rounded-full text-slate-300 hover:bg-white/10 transition-colors" title="Video call">
             <Video size={18} />
           </button>
           <BlockReportMenu
@@ -378,92 +355,113 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         </div>
       </div>
 
-      {/* ── MESSAGES — flex-1 min-h-0 so it fills space and scrolls internally ── */}
+      {/* ── MESSAGES AREA — WhatsApp dark patterned background ── */}
       <div
         ref={messagesContainerRef}
-        className="flex-1 min-h-0 overflow-y-auto px-4 py-4 bg-slate-50 dark:bg-gray-900/50"
+        className="flex-1 min-h-0 overflow-y-auto px-3 py-3"
+        style={{
+          backgroundColor: '#0b141a',
+          backgroundImage: `
+            radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0),
+            radial-gradient(circle at 13px 13px, rgba(255,255,255,0.015) 1px, transparent 0)
+          `,
+          backgroundSize: '24px 24px',
+        }}
       >
         {isLoading ? (
-          <div className="space-y-4 pt-4">
-            {[1, 2, 3].map(i => (
-              <div key={i} className={`flex ${i % 2 === 0 ? 'justify-end' : 'justify-start'} animate-pulse`}>
-                <div className={`h-10 rounded-2xl bg-slate-200 dark:bg-gray-700 ${i % 2 === 0 ? 'w-40' : 'w-52'}`} />
+          <div className="flex flex-col gap-3 pt-4">
+            {[140, 200, 120, 180, 100].map((w, i) => (
+              <div key={i} className={`flex ${i % 2 === 0 ? 'justify-start' : 'justify-end'} animate-pulse`}>
+                <div style={{ width: w }} className="h-10 rounded-2xl bg-white/10" />
               </div>
             ))}
           </div>
         ) : messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full py-8 text-center">
-            <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-20 h-20" />
-            <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">{otherUser.display_name}</h3>
+            <div className="w-16 h-16 rounded-full bg-indigo-500/20 flex items-center justify-center mb-3">
+              <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-16 h-16" />
+            </div>
+            <h3 className="font-semibold text-white mt-2">{otherUser.display_name}</h3>
             {otherUser.occupation && (
-              <p className="text-xs text-slate-500 dark:text-slate-400 capitalize mt-0.5">{otherUser.occupation.replace(/_/g, ' ')}</p>
+              <p className="text-xs text-slate-400 capitalize mt-0.5">{otherUser.occupation.replace(/_/g, ' ')}</p>
             )}
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-4 max-w-xs">
-              You're now connected! Send a message to start the conversation. 👋
+            <p className="text-sm text-slate-400 mt-3 max-w-[240px] leading-relaxed">
+              You're now connected! Say hi 👋
             </p>
           </div>
         ) : (
           messageGroups.map(({ date, msgs }) => (
             <div key={date}>
-              {/* Date separator */}
-              <div className="flex items-center gap-3 my-4">
-                <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
-                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium px-2">
+              {/* Date separator — WhatsApp pill style */}
+              <div className="flex justify-center my-4">
+                <span className="bg-[#1f2c34] text-slate-400 text-[11px] font-medium px-3 py-1 rounded-full shadow-sm">
                   {formatDateSeparator(msgs[0].created_at)}
                 </span>
-                <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
               </div>
 
               {msgs.map((msg, i) => {
                 const isMe = msg.sender_id === user?.id;
                 const prevMsg = msgs[i - 1];
+                const nextMsg = msgs[i + 1];
                 const showAvatar = !isMe && (!prevMsg || prevMsg.sender_id !== msg.sender_id);
                 const isGrouped = i > 0 && msgs[i - 1].sender_id === msg.sender_id;
+                const isLastInGroup = !nextMsg || nextMsg.sender_id !== msg.sender_id;
+                const isTemp = msg.id.startsWith('temp-');
 
                 return (
                   <motion.div
                     key={msg.id}
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 6, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.15 }}
-                    className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'} ${isGrouped ? 'mt-0.5' : 'mt-3'}`}
+                    className={`flex items-end gap-1.5 ${isMe ? 'justify-end' : 'justify-start'} ${isGrouped ? 'mt-0.5' : 'mt-2.5'}`}
                   >
+                    {/* Other user avatar — only on first of group */}
                     {!isMe && (
-                      <div className="w-7 flex-shrink-0">
-                        {showAvatar && (
+                      <div className="w-7 flex-shrink-0 mb-0.5">
+                        {showAvatar ? (
                           <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-7 h-7" />
-                        )}
+                        ) : null}
                       </div>
                     )}
 
-                    <div className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[72%]`}>
+                    <div className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[78%] sm:max-w-[65%]`}>
+                      {/* Name label for other user's first bubble in group */}
                       {!isMe && showAvatar && (
-                        <span className="text-[11px] text-slate-500 dark:text-slate-400 mb-1 ml-1">{otherUser.display_name}</span>
+                        <span className="text-[11px] text-indigo-400 font-medium mb-0.5 ml-1">
+                          {otherUser.display_name}
+                        </span>
                       )}
 
-                      <div className={`px-4 py-2.5 text-sm leading-relaxed break-words ${
-                        msg.id.startsWith('temp-') ? 'opacity-70' : ''
-                      } ${
-                        isMe
-                          ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl rounded-br-md shadow-sm'
-                          : 'bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-gray-700 rounded-2xl rounded-bl-md shadow-sm'
-                      }`}>
+                      {/* Bubble */}
+                      <div
+                        className={`relative px-3 py-2 text-[14px] leading-relaxed break-words shadow-sm ${isTemp ? 'opacity-60' : ''} ${
+                          isMe
+                            ? `bg-[#005c4b] text-white ${isLastInGroup ? 'rounded-2xl rounded-br-[4px]' : 'rounded-2xl'}`
+                            : `bg-[#1f2c34] text-slate-100 ${isLastInGroup ? 'rounded-2xl rounded-bl-[4px]' : 'rounded-2xl'}`
+                        }`}
+                      >
                         <p className="whitespace-pre-wrap">{msg.content}</p>
-                      </div>
 
-                      {(i === msgs.length - 1 || msgs[i + 1]?.sender_id !== msg.sender_id) && (
-                        <div className={`flex items-center gap-1 mt-1 ${isMe ? 'flex-row-reverse' : ''}`}>
-                          <span className="text-[10px] text-slate-400 dark:text-slate-500">
+                        {/* Timestamp + read receipt inside bubble */}
+                        <div className={`flex items-center gap-1 mt-0.5 ${isMe ? 'justify-end' : 'justify-start'}`}>
+                          <span className={`text-[10px] ${isMe ? 'text-emerald-200/70' : 'text-slate-400'}`}>
                             {formatTime(msg.created_at)}
                           </span>
-                          {isMe && (
+                          {isMe && !isTemp && (
                             msg.is_read
-                              ? <CheckCheck size={12} className="text-indigo-500 dark:text-indigo-400" />
-                              : <Check size={12} className="text-slate-400" />
+                              ? <CheckCheck size={13} className="text-sky-400" />
+                              : <Check size={13} className="text-emerald-200/70" />
+                          )}
+                          {isTemp && (
+                            <div className="w-2.5 h-2.5 border-2 border-emerald-200/40 border-t-transparent rounded-full animate-spin" />
                           )}
                         </div>
-                      )}
+                      </div>
                     </div>
+
+                    {/* My side spacer to match avatar width */}
+                    {isMe && <div className="w-1 flex-shrink-0" />}
                   </motion.div>
                 );
               })}
@@ -472,28 +470,20 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         )}
       </div>
 
-      {/* ── STICKY INPUT — flex-none so it never scrolls ── */}
-      <div className="flex-none px-4 py-3 border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 relative">
+      {/* ── INPUT BAR — WhatsApp style ── */}
+      <div
+        className="flex-none bg-[#1a2332] dark:bg-[#1a2332] border-t border-[#2a3942]"
+        style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+      >
         {/* Hidden file inputs */}
-        <input
-          ref={imageInputRef}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={handleImageSelect}
-        />
-        <input
-          ref={fileInputRef}
-          type="file"
-          className="hidden"
-          onChange={handleFileSelect}
-        />
+        <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageSelect} />
+        <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileSelect} />
 
         {/* Emoji picker */}
         {showEmojiPicker && (
           <div
             data-emoji-picker
-            className="absolute bottom-full left-4 mb-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl shadow-xl p-3 z-50 w-72"
+            className="absolute bottom-full left-2 mb-2 bg-[#1f2c34] border border-[#2a3942] rounded-2xl shadow-2xl p-3 z-50 w-72"
           >
             <p className="text-[10px] text-slate-400 font-medium mb-2 px-1">EMOJIS</p>
             <div className="grid grid-cols-10 gap-1">
@@ -501,8 +491,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                 <button
                   key={emoji}
                   onClick={() => handleEmojiClick(emoji)}
-                  className="text-xl hover:bg-slate-100 dark:hover:bg-gray-700 rounded-lg p-1 transition-colors leading-none"
-                  title={emoji}
+                  className="text-xl hover:bg-white/10 rounded-lg p-1 transition-colors leading-none"
                 >
                   {emoji}
                 </button>
@@ -511,75 +500,81 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
           </div>
         )}
 
-        <div className="flex items-center gap-2 bg-slate-50 dark:bg-gray-800 rounded-2xl border border-slate-200 dark:border-gray-700 px-3 py-1.5 focus-within:border-indigo-400 dark:focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
-          {/* Action buttons */}
-          <div className="flex items-center gap-0.5 flex-shrink-0">
-            <button
-              onClick={() => imageInputRef.current?.click()}
-              className="p-1.5 text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors"
-              title="Send image"
-              type="button"
-            >
-              <ImageIcon size={17} />
-            </button>
-            <button
-              onClick={() => fileInputRef.current?.click()}
-              className="p-1.5 text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors"
-              title="Attach file"
-              type="button"
-            >
-              <Paperclip size={17} />
-            </button>
+        <div className="flex items-center gap-2 px-2 py-2">
+          {/* Input pill */}
+          <div className="flex-1 flex items-center bg-[#2a3942] rounded-full px-3 py-2 gap-2 min-h-[44px]">
             <button
               onClick={() => setShowEmojiPicker(v => !v)}
-              className={`p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors ${showEmojiPicker ? 'text-indigo-500' : 'text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400'}`}
-              title="Emoji"
+              className={`flex-shrink-0 transition-colors ${showEmojiPicker ? 'text-indigo-400' : 'text-slate-400 hover:text-slate-200'}`}
               type="button"
+              title="Emoji"
             >
-              <Smile size={17} />
+              <Smile size={22} />
             </button>
+
+            <input
+              ref={inputRef}
+              type="text"
+              value={newMessage}
+              onChange={(e) => setNewMessage(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Message"
+              className="flex-1 bg-transparent text-[15px] text-white placeholder-slate-500 border-0 outline-none"
+              maxLength={5000}
+            />
+
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button
+                onClick={() => imageInputRef.current?.click()}
+                className="text-slate-400 hover:text-slate-200 transition-colors"
+                type="button"
+                title="Image"
+              >
+                <ImageIcon size={20} />
+              </button>
+              <button
+                onClick={() => fileInputRef.current?.click()}
+                className="text-slate-400 hover:text-slate-200 transition-colors"
+                type="button"
+                title="Attach"
+              >
+                <Paperclip size={20} />
+              </button>
+            </div>
           </div>
 
-          <input
-            ref={inputRef}
-            type="text"
-            value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={`Message ${otherUser.display_name?.split(' ')[0]}...`}
-            className="flex-1 bg-transparent text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 border-0 outline-none py-1.5"
-            maxLength={5000}
-          />
-
+          {/* Send/Mic button — large circle, WhatsApp style */}
           <button
             onClick={() => handleSend()}
-            disabled={!newMessage.trim() || isSending}
-            className="flex-shrink-0 w-9 h-9 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl flex items-center justify-center shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            disabled={isSending}
+            className={`flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center shadow-lg transition-all ${
+              newMessage.trim()
+                ? 'bg-indigo-600 hover:bg-indigo-700 scale-100'
+                : 'bg-[#2a3942] hover:bg-[#3a4952] scale-95'
+            }`}
             type="button"
           >
-            {isSending
-              ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              : <Send size={16} />
-            }
+            {isSending ? (
+              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            ) : newMessage.trim() ? (
+              <Send size={18} className="text-white ml-0.5" />
+            ) : (
+              <Mic size={19} className="text-slate-300" />
+            )}
           </button>
         </div>
-        <p className="text-[10px] text-slate-400 dark:text-slate-500 text-center mt-1.5">
-          Messages are end-to-end secured between connected roommates
-        </p>
       </div>
     </div>
   );
 };
 
 // ─── Main ChatPage ────────────────────────────────────────────────────────────
-
 const ChatPage: React.FC = () => {
   const { convId } = useParams<{ convId?: string }>();
   const navigate = useNavigate();
   const location = useLocation();
   const { isAuthenticated } = useAuth();
 
-  // Profile info passed from ConnectionRequestsPage via navigate state
   const navState = location.state as {
     otherUserId?: string;
     otherUserName?: string;
@@ -610,11 +605,9 @@ const ChatPage: React.FC = () => {
       const convList = await fetchConversations() || [];
 
       if (convId) {
-        // Try to find in list first
         const found = convList.find(c => c.id === convId);
         if (found) {
           setSelectedConv(found);
-          // Build directOtherUser from the conversation data
           if (found.other_user) {
             setDirectOtherUser({
               user_id: found.other_user.user_id,
@@ -625,7 +618,6 @@ const ChatPage: React.FC = () => {
             });
           }
         } else {
-          // Not in list yet — fetch the single conversation directly
           const single = await chatApi.getConversation(convId);
           if (single.success && single.data) {
             const conv = single.data as Conversation;
@@ -639,10 +631,8 @@ const ChatPage: React.FC = () => {
                 preferred_city: (conv.other_user as any).preferred_city,
               });
             }
-            // Add to local list so sidebar shows it
             setConversations(prev => [conv, ...prev]);
           } else if (navState?.otherUserId) {
-            // Last resort: use navigate state data
             setDirectOtherUser({
               user_id: navState.otherUserId,
               display_name: navState.otherUserName || 'RentMate User',
@@ -673,23 +663,41 @@ const ChatPage: React.FC = () => {
     navigate(`/rentmate/chat/${conv.id}`, { replace: true });
   };
 
-  // Determine the current other user to render
+  const handleBack = () => {
+    setSelectedConv(null);
+    setDirectOtherUser(null);
+    navigate('/rentmate/chat', { replace: true });
+  };
+
   const activeOtherUser = directOtherUser;
+  const isConversationOpen = !!(convId && activeOtherUser);
 
   return (
-    /* Full viewport minus top bars — footer is hidden on chat routes */
+    /*
+     * Height strategy:
+     *  - 100dvh = full dynamic viewport (shrinks when keyboard opens on mobile)
+     *  - Subtract ~100px for main navbar + trending bar
+     *  - On mobile with conversation open: hide RentMateNav to maximise space
+     */
     <div className="flex flex-col" style={{ height: 'calc(100dvh - 100px)' }}>
-      {/* RentMate tab nav — flex-none */}
-      <div className="flex-none">
+
+      {/* RentMate tab nav — hide on mobile when conversation is open to save space */}
+      <div className={`flex-none ${isConversationOpen ? 'hidden lg:block' : 'block'}`}>
         <RentMateNav />
       </div>
 
-      {/* Chat panel — fills all remaining space */}
+      {/* Chat panel */}
       <div className="flex-1 min-h-0 overflow-hidden px-0 sm:px-4 lg:px-8">
-        <div className="h-full bg-white dark:bg-gray-900 rounded-none sm:rounded-t-2xl border-0 sm:border sm:border-b-0 border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl">
+        <div className="h-full bg-white dark:bg-[#111b21] rounded-none sm:rounded-t-2xl border-0 sm:border sm:border-b-0 border-slate-200 dark:border-[#2a3942] overflow-hidden shadow-sm mx-auto max-w-7xl">
           <div className="flex h-full">
-            {/* Sidebar — hidden on mobile when conversation is open */}
-            <div className={`w-full lg:w-80 xl:w-96 border-r border-slate-100 dark:border-gray-800 flex-shrink-0 ${selectedConv || (convId && activeOtherUser) ? 'hidden lg:flex flex-col' : 'flex flex-col'}`}>
+
+            {/* Sidebar — full width on mobile when no conversation open, hidden when conversation is open */}
+            <div className={`
+              flex-shrink-0 border-r border-slate-100 dark:border-[#2a3942]
+              ${isConversationOpen
+                ? 'hidden lg:flex lg:w-80 xl:w-96 flex-col'
+                : 'flex flex-col w-full lg:w-80 xl:w-96'}
+            `}>
               <ConversationList
                 conversations={conversations}
                 activeId={convId}
@@ -698,31 +706,33 @@ const ChatPage: React.FC = () => {
               />
             </div>
 
-            {/* Chat area — MessageThread handles its own sticky header/input */}
-            <div className={`flex-1 min-w-0 min-h-0 ${!(selectedConv || (convId && activeOtherUser)) ? 'hidden lg:flex' : 'flex'} flex-col`}>
+            {/* Chat area */}
+            <div className={`
+              flex-1 min-w-0 min-h-0 flex-col
+              ${isConversationOpen ? 'flex' : 'hidden lg:flex'}
+            `}>
               {convId && activeOtherUser ? (
                 <MessageThread
                   conversationId={convId}
                   otherUser={activeOtherUser}
-                  onBack={() => {
-                    setSelectedConv(null);
-                    setDirectOtherUser(null);
-                    navigate('/rentmate/chat', { replace: true });
-                  }}
+                  onBack={handleBack}
                   onRefreshList={fetchConversations}
                 />
               ) : (
-                /* Empty state */
-                <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-gray-900/50">
+                /* Desktop empty state */
+                <div className="flex-1 flex items-center justify-center bg-[#0b141a]"
+                  style={{
+                    backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0)',
+                    backgroundSize: '24px 24px',
+                  }}
+                >
                   <div className="text-center max-w-xs px-4">
-                    <div className="w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <MessageSquare size={32} className="text-indigo-500" />
+                    <div className="w-20 h-20 bg-indigo-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <MessageSquare size={32} className="text-indigo-400" />
                     </div>
-                    <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">
-                      Your Messages
-                    </h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-                      Select a conversation from the left to start chatting with your connected roommates.
+                    <h3 className="text-lg font-semibold text-white mb-2">Your Messages</h3>
+                    <p className="text-sm text-slate-400 leading-relaxed">
+                      Select a conversation to start chatting with your connected roommates.
                     </p>
                     <Link
                       to="/rentmate/requests"
@@ -734,6 +744,7 @@ const ChatPage: React.FC = () => {
                 </div>
               )}
             </div>
+
           </div>
         </div>
       </div>
