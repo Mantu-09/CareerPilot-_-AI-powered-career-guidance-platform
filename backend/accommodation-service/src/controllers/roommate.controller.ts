@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+﻿import { Request, Response } from 'express';
 import { Op, literal } from 'sequelize';
 import { RoommateProfile, RoommateMatch, ConnectionRequest } from '../models';
 import { v4 as uuidv4 } from 'uuid';
@@ -384,7 +384,7 @@ export const findMatches = async (req: Request, res: Response): Promise<void> =>
     }
 
     // Get blocked profile IDs
-    // Deploy: 2026-05-22 — fix: remove overall_score>=40 filter that blocked all matches
+    // Deploy: 2026-05-22 â€” fix: remove overall_score>=40 filter that blocked all matches
     const blockedMatches = await RoommateMatch.findAll({
       where: {
         [Op.or]: [
@@ -562,7 +562,7 @@ export const likeOrPass = async (req: Request, res: Response): Promise<void> => 
 
     res.json({
       success: true,
-      message: match.is_mutual ? "It's a match! 🎉" : 
+      message: match.is_mutual ? "It's a match! ðŸŽ‰" : 
                action === 'liked' ? 'Interest sent!' : 'Profile passed',
       data: {
         match_id: match.id,
@@ -854,10 +854,56 @@ export const updateMyProfile = async (req: Request, res: Response): Promise<void
 };
 
 /**
+ * Shared helper: derive up to 3 human-readable shared-trait strings
+ * from two profiles and the score details breakdown.
+ */
+const deriveSharedTraits = (me: any, them: any, details: any): string[] => {
+  const traits: string[] = [];
+  try {
+    if (details.sleep_schedule >= 80 && me.sleep_schedule === them.sleep_schedule) {
+      const labels: Record<string, string> = {
+        early_bird: 'Early risers', night_owl: 'Night owls', flexible: 'Flexible schedule',
+      };
+      traits.push(labels[me.sleep_schedule] || 'Same sleep schedule');
+    }
+    if (details.cleanliness >= 80 && me.cleanliness_level === them.cleanliness_level)
+      traits.push('Same cleanliness level');
+    if (details.food >= 80 && me.food_preference === them.food_preference)
+      traits.push('Same food preference');
+    if (details.smoking >= 80 && me.smoking === them.smoking)
+      traits.push('Same smoking preference');
+    if (details.social_level >= 70 && me.personality_type === them.personality_type)
+      traits.push('Similar personality');
+    const budgetOverlap =
+      me.budget_min <= them.budget_max && them.budget_min <= me.budget_max;
+    if (budgetOverlap) traits.push('Compatible budget');
+  } catch { /* ignore */ }
+  return traits.slice(0, 3);
+};
+
+/** Safe JSON-parse a possibly-stringified array field */
+const safeParse = (raw: any, fallback: any[] = []): any[] => {
+  if (!raw) return fallback;
+  if (Array.isArray(raw)) return raw;
+  try { const p = JSON.parse(raw); return Array.isArray(p) ? p : [p]; } catch { return fallback; }
+};
+
+// ============================================
+// Import ComputedMatch model
+// ============================================
+import ComputedMatch from '../models/ComputedMatch.model';
+
+/**
  * GET /matches/my  (JWT-authenticated)
- * Returns only mutual-liked matches for the current user,
- * sorted by compatibility score DESC then matched_at DESC.
- * Each match includes connection_status from connection_requests table.
+ *
+ * Returns compatibility-engine matches from the computed_matches table.
+ * Falls back to live computation via calculateCompatibility if computed_matches
+ * is empty (e.g. before first recompute-all run).
+ *
+ * Query params:
+ *   sort  â€” 'score' (default) | 'newest' | 'random'
+ *   seed  â€” integer seed for deterministic md5 shuffle (used with sort=random)
+ *   since â€” ISO date: only return matches computed after this date
  */
 export const getMyMatchesMutual = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -867,197 +913,230 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    // 'score' | 'newest' | 'random' — random uses md5 seed shuffle
     const sort = ((req.query.sort as string) || 'score') as 'score' | 'newest' | 'random';
-    // Clamp seed to [0, 999999] to prevent SQL injection through literal()
     const rawSeed = parseInt(req.query.seed as string);
     const seed = isNaN(rawSeed) ? 0 : Math.max(0, Math.min(999999, rawSeed));
-    // since: ISO date — only return matches made after this timestamp
     const since = req.query.since as string | undefined;
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {
-      res.status(404).json({ success: false, message: 'No RentMate profile found' });
+      res.status(404).json({
+        success: false,
+        message: 'No RentMate profile found. Complete your profile first.',
+      });
       return;
     }
 
-    // ── WHERE clause ──────────────────────────────────────────────────────
-    const whereClause: any = {
-      is_mutual: true,
-      status: { [Op.ne]: 'blocked' },
-      // NOTE: No score filter here — early data may have overall_score=0.
-      // Scores are shown/filtered in the UI via card labels (Fair/Good/Great/Excellent).
-      [Op.or]: [
-        { profile_id_1: myProfile.id },
-        { profile_id_2: myProfile.id },
-      ],
-    };
-    // Filter to matches made after a given date (new matches since last refresh)
+    // â”€â”€ WHERE clause â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    const whereClause: any = { profile_id: myProfile.id };
     if (since) {
       const sinceDate = new Date(since);
       if (!isNaN(sinceDate.getTime())) {
-        whereClause.mutual_date = { [Op.gt]: sinceDate };
+        whereClause.computed_at = { [Op.gt]: sinceDate };
       }
     }
 
-    // ── ORDER clause ──────────────────────────────────────────────────────
-    // random: md5(id || seed) — reproducible per seed, different per seed
+    // â”€â”€ ORDER clause â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
     let orderClause: any;
     if (sort === 'random') {
-      orderClause = [[literal(`md5(roommate_matches.id::text || '${seed}'::text)`), 'ASC']];
+      orderClause = [[literal(`md5(computed_matches.id::text || '${seed}'::text)`), 'ASC']];
     } else if (sort === 'newest') {
-      orderClause = [['mutual_date', 'DESC']];
+      orderClause = [['computed_at', 'DESC']];
     } else {
-      orderClause = [['overall_score', 'DESC'], ['mutual_date', 'DESC']];
+      orderClause = [['compatibility_score', 'DESC']];
     }
 
-    // ── Fetch matches ──────────────────────────────────────────────────────
-    const matches = await RoommateMatch.findAll({
+    // â”€â”€ Fetch computed matches â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    let computed = await ComputedMatch.findAll({
       where: whereClause,
-      include: [
-        { model: RoommateProfile, as: 'initiator_profile' },
-        { model: RoommateProfile, as: 'matched_profile' },
-      ],
+      include: [{ model: RoommateProfile, as: 'matched_profile', required: true }],
       order: orderClause,
     });
 
-    console.log(`[getMyMatchesMutual] profile=${myProfile.id} sort=${sort} since=${since || 'none'} → ${matches.length} mutual matches found`);
+    console.log(
+      `[getMyMatchesMutual] profile=${myProfile.id} sort=${sort} since=${since || 'none'} ` +
+      `â†’ ${computed.length} computed matches found`
+    );
 
-    // ── Derive shared traits from compatibility_details ───────────────────
-    const deriveSharedTraits = (me: any, them: any, details: any): string[] => {
-      const traits: string[] = [];
-      try {
-        if (details.sleep_schedule >= 80 && me.sleep_schedule === them.sleep_schedule) {
-          const labels: Record<string, string> = {
-            early_bird: 'Early risers', night_owl: 'Night owls', flexible: 'Flexible schedule',
-          };
-          traits.push(labels[me.sleep_schedule] || 'Same sleep schedule');
-        }
-        if (details.cleanliness >= 80 && me.cleanliness_level === them.cleanliness_level) {
-          traits.push('Same cleanliness level');
-        }
-        if (details.food >= 80 && me.food_preference === them.food_preference) {
-          traits.push('Same food preference');
-        }
-        if (details.smoking >= 80 && me.smoking === them.smoking) {
-          traits.push('Same smoking preference');
-        }
-        if (details.social_level >= 70 && me.personality_type === them.personality_type) {
-          traits.push('Similar personality');
-        }
-        // Budget overlap
-        const budgetOverlap =
-          me.budget_min <= them.budget_max && them.budget_min <= me.budget_max;
-        if (budgetOverlap) traits.push('Compatible budget');
-      } catch {
-        // ignore
-      }
-      return traits.slice(0, 3); // max 3 traits shown
-    };
+    // â”€â”€ Live fallback: if no computed matches exist, compute on-the-fly â”€â”€â”€
+    // This handles the period before recompute-all has been run.
+    if (computed.length === 0 && !since) {
+      console.log('[getMyMatchesMutual] computed_matches empty â€” using live fallback');
 
-    // ── Format and enrich each match ──────────────────────────────────────
-    const safeParse = (raw: any, fallback: any[] = []): any[] => {
-      if (!raw) return fallback;
-      if (Array.isArray(raw)) return raw;
-      try { const p = JSON.parse(raw); return Array.isArray(p) ? p : [p]; } catch { return fallback; }
-    };
+      const blockedMatches = await RoommateMatch.findAll({
+        where: {
+          [Op.or]: [
+            { profile_id_1: myProfile.id, user_1_action: 'blocked' },
+            { profile_id_2: myProfile.id, user_2_action: 'blocked' },
+          ],
+        },
+      });
+      const blockedIds = blockedMatches.map((m) =>
+        m.profile_id_1 === myProfile.id ? m.profile_id_2 : m.profile_id_1
+      );
 
-    const formatted = await Promise.all(
-      matches.map(async (match) => {
-        const isInitiator = match.profile_id_1 === myProfile.id;
-        const otherProfileRaw: any = isInitiator
-          ? (match as any).matched_profile
-          : (match as any).initiator_profile;
+      const potentialProfiles = await RoommateProfile.findAll({
+        where: {
+          id: {
+            [Op.notIn]: blockedIds.length
+              ? [...blockedIds, myProfile.id]
+              : [myProfile.id],
+          },
+          is_actively_searching: true,
+        },
+      });
 
-        if (!otherProfileRaw) return null;
+      // Compute scores and build synthetic computed-match objects
+      const liveMatches = potentialProfiles
+        .map((p) => {
+          const compat = calculateCompatibility(myProfile, p);
+          return { profile: p, compat };
+        })
+        .filter((x) => x.compat.overall > 0)
+        .sort((a, b) =>
+          sort === 'newest' ? 0 : b.compat.overall - a.compat.overall
+        );
 
-        const details = (() => {
-          try { return JSON.parse(match.compatibility_details || '{}'); } catch { return {}; }
-        })();
+      // Build connection status map
+      const allUserIds = liveMatches.map((x) => (x.profile as any).user_id).filter(Boolean);
+      const connections = allUserIds.length
+        ? await ConnectionRequest.findAll({
+            where: {
+              [Op.or]: [
+                { sender_id: userId, receiver_id: { [Op.in]: allUserIds } },
+                { receiver_id: userId, sender_id: { [Op.in]: allUserIds } },
+              ],
+            },
+          })
+        : [];
 
-        // Safe-parse JSON fields on the other profile
-        const othJson = otherProfileRaw.toJSON ? otherProfileRaw.toJSON() : { ...otherProfileRaw };
+      const liveResults = liveMatches.map(({ profile: p, compat }) => {
+        const othJson: any = p.toJSON ? p.toJSON() : { ...p };
         othJson.preferred_cities = safeParse(othJson.preferred_cities);
         othJson.interests = safeParse(othJson.interests);
         othJson.languages = safeParse(othJson.languages);
         othJson.preferred_city = othJson.preferred_cities[0] || '';
-
-        // Connection status between users (not profiles)
-        const otherUserId = othJson.user_id;
-        let connection_status = 'none';
-        let connection_request_id: string | null = null;
-        if (otherUserId) {
-          const conn = await ConnectionRequest.findOne({
-            where: {
-              [Op.or]: [
-                { sender_id: userId, receiver_id: otherUserId },
-                { sender_id: otherUserId, receiver_id: userId },
-              ],
-            },
-          });
-          if (conn) {
-            if (conn.status === 'accepted') connection_status = 'connected';
-            else if (conn.status === 'pending' && conn.sender_id === userId)
-              connection_status = 'pending_sent';
-            else if (conn.status === 'pending' && conn.receiver_id === userId)
-              connection_status = 'pending_received';
-            else connection_status = conn.status;
-            connection_request_id = conn.id;
-          }
-        }
-
-        const shared_traits = deriveSharedTraits(myProfile, otherProfileRaw, details);
-
-        // Hide sensitive fields
         delete othJson.email;
         delete othJson.phone;
 
+        const conn = connections.find(
+          (c) => c.sender_id === othJson.user_id || c.receiver_id === othJson.user_id
+        );
+        let connection_status = 'none';
+        let connection_request_id: string | null = null;
+        if (conn) {
+          connection_request_id = conn.id;
+          if (conn.status === 'accepted') connection_status = 'connected';
+          else if (conn.sender_id === userId) connection_status = 'pending_sent';
+          else connection_status = 'pending_received';
+        }
+
         return {
-          match_id: match.id,
-          matched_at: match.mutual_date || match.updated_at,
-          compatibility_score: match.overall_score,
+          match_id: `live-${p.id}`,
+          matched_at: new Date().toISOString(),
+          compatibility_score: compat.overall,
           compatibility: {
-            overall: match.overall_score,
-            lifestyle: match.lifestyle_score,
-            habits: match.habits_score,
-            social: match.social_score,
-            preferences: match.preferences_score,
-            details,
+            overall: compat.overall,
+            lifestyle: compat.lifestyle,
+            habits: compat.habits,
+            social: compat.social,
+            preferences: compat.preferences,
+            details: compat.details,
           },
-          shared_traits,
-          is_super_like: match.is_super_like,
-          they_super_liked: match.is_super_like && match.super_like_by !== myProfile.id,
-          chat_enabled: match.chat_enabled,
+          shared_traits: deriveSharedTraits(myProfile, p, compat.details),
+          is_super_like: false,
+          they_super_liked: false,
+          chat_enabled: connection_status === 'connected',
+          profile: othJson,
+          connection_status,
+          connection_request_id,
+        };
+      });
+
+      res.json({ success: true, data: { matches: liveResults, total: liveResults.length } });
+      return;
+    }
+
+    // â”€â”€ Build connection status map (batch) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    const matchedUserIds = computed
+      .map((c) => (c as any).matched_profile?.user_id)
+      .filter(Boolean);
+
+    const connections = matchedUserIds.length
+      ? await ConnectionRequest.findAll({
+          where: {
+            [Op.or]: [
+              { sender_id: userId, receiver_id: { [Op.in]: matchedUserIds } },
+              { receiver_id: userId, sender_id: { [Op.in]: matchedUserIds } },
+            ],
+          },
+        })
+      : [];
+
+    // â”€â”€ Format results â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    const results = computed
+      .map((m) => {
+        const profile: any = (m as any).matched_profile;
+        if (!profile) return null;
+
+        const othJson: any = profile.toJSON ? profile.toJSON() : { ...profile };
+        othJson.preferred_cities = safeParse(othJson.preferred_cities);
+        othJson.interests = safeParse(othJson.interests);
+        othJson.languages = safeParse(othJson.languages);
+        othJson.preferred_city = othJson.preferred_cities[0] || '';
+        delete othJson.email;
+        delete othJson.phone;
+
+        const breakdown = (() => {
+          try { return JSON.parse(m.score_breakdown || '{}'); } catch { return {}; }
+        })();
+
+        const conn = connections.find(
+          (c) => c.sender_id === othJson.user_id || c.receiver_id === othJson.user_id
+        );
+        let connection_status = 'none';
+        let connection_request_id: string | null = null;
+        if (conn) {
+          connection_request_id = conn.id;
+          if (conn.status === 'accepted') connection_status = 'connected';
+          else if (conn.sender_id === userId) connection_status = 'pending_sent';
+          else connection_status = 'pending_received';
+        }
+
+        return {
+          match_id: m.id,
+          matched_at: m.computed_at?.toISOString() || new Date().toISOString(),
+          compatibility_score: m.compatibility_score,
+          compatibility: {
+            overall: m.compatibility_score,
+            lifestyle: breakdown.lifestyle ?? 0,
+            habits: breakdown.habits ?? 0,
+            social: breakdown.social ?? 0,
+            preferences: breakdown.preferences ?? 0,
+            details: breakdown.details ?? {},
+          },
+          shared_traits: deriveSharedTraits(myProfile, profile, breakdown.details || {}),
+          is_super_like: false,
+          they_super_liked: false,
+          chat_enabled: connection_status === 'connected',
           profile: othJson,
           connection_status,
           connection_request_id,
         };
       })
-    );
+      .filter(Boolean);
 
-    const results = formatted.filter(Boolean);
-
-    res.json({
-      success: true,
-      data: {
-        matches: results,
-        total: results.length,
-      },
-    });
+    res.json({ success: true, data: { matches: results, total: results.length } });
   } catch (error: any) {
     console.error('getMyMatchesMutual error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to fetch matches',
-      error: error.message,
-    });
+    res.status(500).json({ success: false, message: 'Failed to fetch matches', error: error.message });
   }
 };
 
 /**
  * GET /matches/new-since?since=ISO_DATE  (JWT-authenticated)
- * Returns count of new mutual matches established after the given timestamp.
- * Used by the frontend "X new matches available" nudge banner.
+ * Returns count of new computed matches since the given timestamp.
+ * Used for the frontend nudge banner.
  */
 export const getNewMatchesSince = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -1080,37 +1159,108 @@ export const getNewMatchesSince = async (req: Request, res: Response): Promise<v
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {
-      // No profile → no matches possible
       res.json({ success: true, data: { count: 0, latest_score: 0 } });
       return;
     }
 
-    const newMatches = await RoommateMatch.findAll({
+    const count = await ComputedMatch.count({
       where: {
-        is_mutual: true,
-        status: { [Op.ne]: 'blocked' },
-        overall_score: { [Op.gte]: 40 },
-        mutual_date: { [Op.gt]: sinceDate },
-        [Op.or]: [
-          { profile_id_1: myProfile.id },
-          { profile_id_2: myProfile.id },
-        ],
+        profile_id: myProfile.id,
+        computed_at: { [Op.gt]: sinceDate },
       },
-      attributes: ['id', 'overall_score'],
-      order: [['overall_score', 'DESC']],
     });
 
-    const count = newMatches.length;
-    const latest_score = count > 0 ? newMatches[0].overall_score : 0;
-
-    res.json({ success: true, data: { count, latest_score } });
+    res.json({ success: true, data: { count, latest_score: 0 } });
   } catch (error: any) {
     console.error('getNewMatchesSince error:', error);
-    res.status(500).json({
-      success: false,
-      message: 'Failed to check new matches',
-      error: error.message,
+    res.status(500).json({ success: false, message: 'Failed to check new matches', error: error.message });
+  }
+};
+
+/**
+ * POST /matches/recompute-all  (admin-secret protected)
+ *
+ * Seeds/refreshes the computed_matches table for ALL active profiles.
+ * Run once after deploying to backfill existing users who never got computed rows.
+ * Subsequent new/updated profiles get rows via createOrUpdateProfile hook.
+ *
+ * Header required: x-admin-secret: <ADMIN_SECRET env var>
+ */
+export const recomputeAllMatches = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const secret = process.env.ADMIN_SECRET;
+    if (secret && req.headers['x-admin-secret'] !== secret) {
+      res.status(403).json({ success: false, message: 'Forbidden â€” invalid admin secret' });
+      return;
+    }
+
+    const allProfiles = await RoommateProfile.findAll({
+      where: { is_actively_searching: true },
     });
+
+    if (allProfiles.length < 2) {
+      res.json({
+        success: true,
+        message: 'Not enough active profiles to match',
+        total_match_rows_inserted: 0,
+      });
+      return;
+    }
+
+    console.log(`[recomputeAllMatches] Starting recompute for ${allProfiles.length} profiles...`);
+    let totalInserted = 0;
+
+    for (let i = 0; i < allProfiles.length; i++) {
+      const profileA = allProfiles[i];
+      const scoredRows: any[] = [];
+
+      for (let j = 0; j < allProfiles.length; j++) {
+        if (i === j) continue;
+        const profileB = allProfiles[j];
+
+        const compat = calculateCompatibility(profileA, profileB);
+        if (compat.overall < 1) continue; // skip zero-score pairs
+
+        scoredRows.push({
+          id: uuidv4(),
+          profile_id: profileA.id,
+          matched_profile_id: profileB.id,
+          compatibility_score: compat.overall,
+          score_breakdown: JSON.stringify({
+            lifestyle: compat.lifestyle,
+            habits: compat.habits,
+            social: compat.social,
+            preferences: compat.preferences,
+            details: compat.details,
+          }),
+          is_seen: false,
+          computed_at: new Date(),
+        });
+      }
+
+      if (scoredRows.length > 0) {
+        await ComputedMatch.bulkCreate(scoredRows, {
+          updateOnDuplicate: ['compatibility_score', 'score_breakdown', 'computed_at'],
+        });
+        totalInserted += scoredRows.length;
+      }
+
+      // Small pause every 50 users to avoid DB overload
+      if (i > 0 && i % 50 === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+        console.log(`[recomputeAllMatches] Progress: ${i}/${allProfiles.length} profiles done`);
+      }
+    }
+
+    console.log(`[recomputeAllMatches] Done â€” ${totalInserted} rows inserted/updated`);
+    res.json({
+      success: true,
+      message: `Recomputed matches for ${allProfiles.length} profiles`,
+      total_match_rows_inserted: totalInserted,
+    });
+  } catch (error: any) {
+    console.error('recomputeAllMatches error:', error);
+    res.status(500).json({ success: false, message: 'Failed to recompute matches', error: error.message });
   }
 };
 
@@ -1123,8 +1273,10 @@ export default {
   likeOrPass,
   getMyMatchesMutual,
   getNewMatchesSince,
+  recomputeAllMatches,
   shareContact,
   reportProfile,
   updatePrivacySettings,
   toggleActiveStatus
 };
+
