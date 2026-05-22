@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { Op } from 'sequelize';
-import { RoommateProfile, RoommateMatch } from '../models';
+import { RoommateProfile, RoommateMatch, ConnectionRequest } from '../models';
 import { v4 as uuidv4 } from 'uuid';
 import type { AuthRequest } from '../middleware/auth.middleware';
 
@@ -931,6 +931,182 @@ export const updateMyProfile = async (req: Request, res: Response): Promise<void
   }
 };
 
+/**
+ * GET /matches/my  (JWT-authenticated)
+ * Returns only mutual-liked matches for the current user,
+ * sorted by compatibility score DESC then matched_at DESC.
+ * Each match includes connection_status from connection_requests table.
+ */
+export const getMyMatchesMutual = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const sort = (req.query.sort as string) || 'score'; // 'score' | 'newest'
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      res.status(404).json({ success: false, message: 'No RentMate profile found' });
+      return;
+    }
+
+    // ── Fetch only mutual matches involving this profile ──────────────────
+    const matches = await RoommateMatch.findAll({
+      where: {
+        is_mutual: true,
+        status: { [Op.ne]: 'blocked' },
+        [Op.or]: [
+          { profile_id_1: myProfile.id },
+          { profile_id_2: myProfile.id },
+        ],
+      },
+      include: [
+        { model: RoommateProfile, as: 'initiator_profile' },
+        { model: RoommateProfile, as: 'matched_profile' },
+      ],
+      order:
+        sort === 'newest'
+          ? [['mutual_date', 'DESC']]
+          : [
+              ['overall_score', 'DESC'],
+              ['mutual_date', 'DESC'],
+            ],
+    });
+
+    // ── Derive shared traits from compatibility_details ───────────────────
+    const deriveSharedTraits = (me: any, them: any, details: any): string[] => {
+      const traits: string[] = [];
+      try {
+        if (details.sleep_schedule >= 80 && me.sleep_schedule === them.sleep_schedule) {
+          const labels: Record<string, string> = {
+            early_bird: 'Early risers', night_owl: 'Night owls', flexible: 'Flexible schedule',
+          };
+          traits.push(labels[me.sleep_schedule] || 'Same sleep schedule');
+        }
+        if (details.cleanliness >= 80 && me.cleanliness_level === them.cleanliness_level) {
+          traits.push('Same cleanliness level');
+        }
+        if (details.food >= 80 && me.food_preference === them.food_preference) {
+          traits.push('Same food preference');
+        }
+        if (details.smoking >= 80 && me.smoking === them.smoking) {
+          traits.push('Same smoking preference');
+        }
+        if (details.social_level >= 70 && me.personality_type === them.personality_type) {
+          traits.push('Similar personality');
+        }
+        // Budget overlap
+        const budgetOverlap =
+          me.budget_min <= them.budget_max && them.budget_min <= me.budget_max;
+        if (budgetOverlap) traits.push('Compatible budget');
+      } catch {
+        // ignore
+      }
+      return traits.slice(0, 3); // max 3 traits shown
+    };
+
+    // ── Format and enrich each match ──────────────────────────────────────
+    const safeParse = (raw: any, fallback: any[] = []): any[] => {
+      if (!raw) return fallback;
+      if (Array.isArray(raw)) return raw;
+      try { const p = JSON.parse(raw); return Array.isArray(p) ? p : [p]; } catch { return fallback; }
+    };
+
+    const formatted = await Promise.all(
+      matches.map(async (match) => {
+        const isInitiator = match.profile_id_1 === myProfile.id;
+        const otherProfileRaw: any = isInitiator
+          ? (match as any).matched_profile
+          : (match as any).initiator_profile;
+
+        if (!otherProfileRaw) return null;
+
+        const details = (() => {
+          try { return JSON.parse(match.compatibility_details || '{}'); } catch { return {}; }
+        })();
+
+        // Safe-parse JSON fields on the other profile
+        const othJson = otherProfileRaw.toJSON ? otherProfileRaw.toJSON() : { ...otherProfileRaw };
+        othJson.preferred_cities = safeParse(othJson.preferred_cities);
+        othJson.interests = safeParse(othJson.interests);
+        othJson.languages = safeParse(othJson.languages);
+        othJson.preferred_city = othJson.preferred_cities[0] || '';
+
+        // Connection status between users (not profiles)
+        const otherUserId = othJson.user_id;
+        let connection_status = 'none';
+        let connection_request_id: string | null = null;
+        if (otherUserId) {
+          const conn = await ConnectionRequest.findOne({
+            where: {
+              [Op.or]: [
+                { sender_id: userId, receiver_id: otherUserId },
+                { sender_id: otherUserId, receiver_id: userId },
+              ],
+            },
+          });
+          if (conn) {
+            if (conn.status === 'accepted') connection_status = 'connected';
+            else if (conn.status === 'pending' && conn.sender_id === userId)
+              connection_status = 'pending_sent';
+            else if (conn.status === 'pending' && conn.receiver_id === userId)
+              connection_status = 'pending_received';
+            else connection_status = conn.status;
+            connection_request_id = conn.id;
+          }
+        }
+
+        const shared_traits = deriveSharedTraits(myProfile, otherProfileRaw, details);
+
+        // Hide sensitive fields
+        delete othJson.email;
+        delete othJson.phone;
+
+        return {
+          match_id: match.id,
+          matched_at: match.mutual_date || match.updated_at,
+          compatibility_score: match.overall_score,
+          compatibility: {
+            overall: match.overall_score,
+            lifestyle: match.lifestyle_score,
+            habits: match.habits_score,
+            social: match.social_score,
+            preferences: match.preferences_score,
+            details,
+          },
+          shared_traits,
+          is_super_like: match.is_super_like,
+          they_super_liked: match.is_super_like && match.super_like_by !== myProfile.id,
+          chat_enabled: match.chat_enabled,
+          profile: othJson,
+          connection_status,
+          connection_request_id,
+        };
+      })
+    );
+
+    const results = formatted.filter(Boolean);
+
+    res.json({
+      success: true,
+      data: {
+        matches: results,
+        total: results.length,
+      },
+    });
+  } catch (error: any) {
+    console.error('getMyMatchesMutual error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to fetch matches',
+      error: error.message,
+    });
+  }
+};
+
 export default {
   createOrUpdateProfile,
   updateMyProfile,
@@ -939,6 +1115,7 @@ export default {
   findMatches,
   likeOrPass,
   getMyMatches,
+  getMyMatchesMutual,
   shareContact,
   reportProfile,
   updatePrivacySettings,
