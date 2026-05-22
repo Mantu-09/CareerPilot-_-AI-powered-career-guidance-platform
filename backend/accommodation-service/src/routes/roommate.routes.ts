@@ -32,8 +32,7 @@ router.get('/matches/my', authenticate, roommateController.getMyMatchesMutual);
 /** GET /matches/new-since — JWT-secure: count of new mutual matches since ISO date (nudge polling) */
 router.get('/matches/new-since', authenticate, roommateController.getNewMatchesSince);
 
-/** GET /matches — Get my matches */
-router.get('/matches', roommateController.getMyMatches);
+
 
 /** POST /matches/:match_id/share-contact */
 router.post('/matches/:match_id/share-contact', roommateController.shareContact);
