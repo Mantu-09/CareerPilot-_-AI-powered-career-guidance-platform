@@ -26,6 +26,9 @@ router.get('/matches/find', roommateController.findMatches);
 /** POST /matches/action — Like/pass/block */
 router.post('/matches/action', roommateController.likeOrPass);
 
+/** GET /matches/my — JWT-secure: mutual matches sorted by score (new My Matches section) */
+router.get('/matches/my', authenticate, roommateController.getMyMatchesMutual);
+
 /** GET /matches — Get my matches */
 router.get('/matches', roommateController.getMyMatches);
 

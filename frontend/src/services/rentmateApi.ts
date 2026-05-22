@@ -164,6 +164,18 @@ export const roommateApi = {
     apiFetch(`/roommates/matches?user_id=${userId}&status=${status}`),
 };
 
+// ─── My Matches (mutual swipe-based) ─────────────────────────────────────────
+
+export const matchesApi = {
+  /**
+   * GET /roommates/matches/my
+   * JWT-authenticated. Returns only mutual matches (both users liked each other)
+   * sorted by compatibility score DESC or mutual_date DESC.
+   */
+  getMyMatches: (sort: 'score' | 'newest' = 'score') =>
+    apiFetch(`/roommates/matches/my?sort=${sort}`),
+};
+
 // ─── Profile Edit (secure JWT-based update) ───────────────────────────────────
 
 export const profileApi = {
