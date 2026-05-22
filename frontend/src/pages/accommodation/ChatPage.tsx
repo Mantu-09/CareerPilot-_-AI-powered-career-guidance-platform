@@ -193,11 +193,13 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  const scrollToBottom = useCallback((smooth = false) => {
+    const el = messagesContainerRef.current;
+    if (!el) return;
+    el.scrollTop = smooth ? el.scrollHeight : el.scrollHeight;
   }, []);
 
   // Fetch & poll messages
@@ -316,8 +318,11 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         </div>
       </div>
 
-      {/* Messages area */}
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-1 bg-slate-50 dark:bg-gray-900/50">
+      {/* Messages area — scrolls internally, never scrolls the page */}
+      <div
+        ref={messagesContainerRef}
+        className="flex-1 overflow-y-auto px-4 py-4 space-y-1 bg-slate-50 dark:bg-gray-900/50"
+      >
         {isLoading ? (
           <div className="space-y-4 pt-4">
             {[1, 2, 3].map(i => (
@@ -397,7 +402,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                       {(i === msgs.length - 1 || msgs[i + 1]?.sender_id !== msg.sender_id) && (
                         <div className={`flex items-center gap-1 mt-1 ${isMe ? 'flex-row-reverse' : ''}`}>
                           <span className="text-[10px] text-slate-400 dark:text-slate-500">
-                            {formatTime(msg.created_at)}
+                      {formatTime(msg.created_at)}
                           </span>
                           {isMe && (
                             msg.is_read
@@ -413,7 +418,6 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
             </div>
           ))
         )}
-        <div ref={messagesEndRef} />
       </div>
 
       {/* Message Input — LinkedIn style */}
@@ -568,13 +572,12 @@ const ChatPage: React.FC = () => {
   const activeOtherUser = directOtherUser;
 
   return (
-    <div>
+    <div className="overflow-hidden" style={{ height: 'calc(100dvh - 160px)', minHeight: '500px' }}>
       <RentMateNav />
-      <div className="max-w-7xl mx-auto px-0 sm:px-4 lg:px-8 pb-6">
-        <div
-          className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm"
-          style={{ height: 'calc(100vh - 185px)', minHeight: '500px' }}
-        >
+      <div
+        className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl sm:mx-4 lg:mx-8"
+        style={{ height: 'calc(100dvh - 213px)', minHeight: '460px' }}
+      >
           <div className="flex h-full">
             {/* Sidebar — hidden on mobile when conversation is open */}
             <div className={`w-full lg:w-80 xl:w-96 border-r border-slate-100 dark:border-gray-800 flex-shrink-0 ${selectedConv || (convId && activeOtherUser) ? 'hidden lg:flex flex-col' : 'flex flex-col'}`}>
@@ -625,7 +628,6 @@ const ChatPage: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
   );
 };
 
