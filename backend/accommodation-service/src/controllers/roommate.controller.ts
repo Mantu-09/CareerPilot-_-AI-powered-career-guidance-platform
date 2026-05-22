@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { Op } from 'sequelize';
+import { Op, literal } from 'sequelize';
 import { RoommateProfile, RoommateMatch, ConnectionRequest } from '../models';
 import { v4 as uuidv4 } from 'uuid';
 import type { AuthRequest } from '../middleware/auth.middleware';
@@ -945,7 +945,13 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    const sort = (req.query.sort as string) || 'score'; // 'score' | 'newest'
+    // 'score' | 'newest' | 'random' — random uses md5 seed shuffle
+    const sort = ((req.query.sort as string) || 'score') as 'score' | 'newest' | 'random';
+    // Clamp seed to [0, 999999] to prevent SQL injection through literal()
+    const rawSeed = parseInt(req.query.seed as string);
+    const seed = isNaN(rawSeed) ? 0 : Math.max(0, Math.min(999999, rawSeed));
+    // since: ISO date — only return matches made after this timestamp
+    const since = req.query.since as string | undefined;
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {
@@ -953,27 +959,43 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    // ── Fetch only mutual matches involving this profile ──────────────────
+    // ── WHERE clause ──────────────────────────────────────────────────────
+    const whereClause: any = {
+      is_mutual: true,
+      status: { [Op.ne]: 'blocked' },
+      overall_score: { [Op.gte]: 40 }, // always enforce minimum score
+      [Op.or]: [
+        { profile_id_1: myProfile.id },
+        { profile_id_2: myProfile.id },
+      ],
+    };
+    // Filter to matches made after a given date (new matches since last refresh)
+    if (since) {
+      const sinceDate = new Date(since);
+      if (!isNaN(sinceDate.getTime())) {
+        whereClause.mutual_date = { [Op.gt]: sinceDate };
+      }
+    }
+
+    // ── ORDER clause ──────────────────────────────────────────────────────
+    // random: md5(id || seed) — reproducible per seed, different per seed
+    let orderClause: any;
+    if (sort === 'random') {
+      orderClause = [[literal(`md5(roommate_matches.id::text || '${seed}'::text)`), 'ASC']];
+    } else if (sort === 'newest') {
+      orderClause = [['mutual_date', 'DESC']];
+    } else {
+      orderClause = [['overall_score', 'DESC'], ['mutual_date', 'DESC']];
+    }
+
+    // ── Fetch matches ──────────────────────────────────────────────────────
     const matches = await RoommateMatch.findAll({
-      where: {
-        is_mutual: true,
-        status: { [Op.ne]: 'blocked' },
-        [Op.or]: [
-          { profile_id_1: myProfile.id },
-          { profile_id_2: myProfile.id },
-        ],
-      },
+      where: whereClause,
       include: [
         { model: RoommateProfile, as: 'initiator_profile' },
         { model: RoommateProfile, as: 'matched_profile' },
       ],
-      order:
-        sort === 'newest'
-          ? [['mutual_date', 'DESC']]
-          : [
-              ['overall_score', 'DESC'],
-              ['mutual_date', 'DESC'],
-            ],
+      order: orderClause,
     });
 
     // ── Derive shared traits from compatibility_details ───────────────────
@@ -1107,6 +1129,66 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
   }
 };
 
+/**
+ * GET /matches/new-since?since=ISO_DATE  (JWT-authenticated)
+ * Returns count of new mutual matches established after the given timestamp.
+ * Used by the frontend "X new matches available" nudge banner.
+ */
+export const getNewMatchesSince = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Unauthorized' });
+      return;
+    }
+
+    const since = req.query.since as string;
+    if (!since) {
+      res.status(400).json({ success: false, message: '?since=ISO_DATE is required' });
+      return;
+    }
+    const sinceDate = new Date(since);
+    if (isNaN(sinceDate.getTime())) {
+      res.status(400).json({ success: false, message: 'Invalid ISO date for since' });
+      return;
+    }
+
+    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
+    if (!myProfile) {
+      // No profile → no matches possible
+      res.json({ success: true, data: { count: 0, latest_score: 0 } });
+      return;
+    }
+
+    const newMatches = await RoommateMatch.findAll({
+      where: {
+        is_mutual: true,
+        status: { [Op.ne]: 'blocked' },
+        overall_score: { [Op.gte]: 40 },
+        mutual_date: { [Op.gt]: sinceDate },
+        [Op.or]: [
+          { profile_id_1: myProfile.id },
+          { profile_id_2: myProfile.id },
+        ],
+      },
+      attributes: ['id', 'overall_score'],
+      order: [['overall_score', 'DESC']],
+    });
+
+    const count = newMatches.length;
+    const latest_score = count > 0 ? newMatches[0].overall_score : 0;
+
+    res.json({ success: true, data: { count, latest_score } });
+  } catch (error: any) {
+    console.error('getNewMatchesSince error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Failed to check new matches',
+      error: error.message,
+    });
+  }
+};
+
 export default {
   createOrUpdateProfile,
   updateMyProfile,
@@ -1116,6 +1198,7 @@ export default {
   likeOrPass,
   getMyMatches,
   getMyMatchesMutual,
+  getNewMatchesSince,
   shareContact,
   reportProfile,
   updatePrivacySettings,
