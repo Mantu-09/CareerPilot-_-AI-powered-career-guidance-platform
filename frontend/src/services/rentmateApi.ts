@@ -169,11 +169,23 @@ export const roommateApi = {
 export const matchesApi = {
   /**
    * GET /roommates/matches/my
-   * JWT-authenticated. Returns only mutual matches (both users liked each other)
-   * sorted by compatibility score DESC or mutual_date DESC.
+   * JWT-authenticated. Returns only mutual matches.
+   * sort: 'score' | 'newest' | 'random'
+   * seed: integer [0, 999999] — same seed = same random order (prevents jarring double-click reshuffles)
    */
-  getMyMatches: (sort: 'score' | 'newest' = 'score') =>
-    apiFetch(`/roommates/matches/my?sort=${sort}`),
+  getMyMatches: (sort: 'score' | 'newest' | 'random' = 'score', seed?: number) => {
+    const params = new URLSearchParams({ sort });
+    if (seed !== undefined) params.set('seed', String(seed));
+    return apiFetch(`/roommates/matches/my?${params.toString()}`);
+  },
+
+  /**
+   * GET /roommates/matches/new-since?since=ISO_DATE
+   * Returns { count, latest_score } of new mutual matches since the given date.
+   * Used by the "X new matches available" nudge polling.
+   */
+  getNewSince: (since: string) =>
+    apiFetch(`/roommates/matches/new-since?since=${encodeURIComponent(since)}`),
 };
 
 // ─── Profile Edit (secure JWT-based update) ───────────────────────────────────
