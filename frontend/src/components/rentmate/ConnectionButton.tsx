@@ -1,7 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UserPlus, Clock, Check, MessageSquare, ChevronDown, X } from 'lucide-react';
+import { UserPlus, Clock, Check, MessageSquare, X } from 'lucide-react';
 import { connectionApi, chatApi } from '../../services/rentmateApi';
 import type { ConnectionRelationship } from '../../types/rentmate';
 
@@ -31,7 +31,6 @@ const ConnectionButton: React.FC<ConnectionButtonProps> = ({
 }) => {
   const [currentStatus, setCurrentStatus] = useState<ConnectionRelationship>(status);
   const [isLoading, setIsLoading] = useState(false);
-  const [showDropdown, setShowDropdown] = useState(false);
   const navigate = useNavigate();
 
   const sizeClasses = {
@@ -100,7 +99,6 @@ const ConnectionButton: React.FC<ConnectionButtonProps> = ({
       console.error('Failed to withdraw:', error);
     }
     setIsLoading(false);
-    setShowDropdown(false);
   };
 
   const handleMessage = async () => {
@@ -134,34 +132,38 @@ const ConnectionButton: React.FC<ConnectionButtonProps> = ({
         </motion.button>
       )}
 
-      {/* Pending Sent */}
+      {/* Pending Sent — split layout: badge + withdraw button always visible */}
       {currentStatus === 'pending_sent' && (
         <motion.div
           key="pending-sent"
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="relative"
+          className={`flex items-center gap-2 ${fullWidth ? 'w-full' : ''}`}
         >
-          <button
-            onClick={() => setShowDropdown(!showDropdown)}
-            className={`${baseClasses} bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700`}
+          {/* Request Sent indicator */}
+          <div
+            className={`inline-flex items-center justify-center font-medium rounded-xl ${sizeClasses[size]}
+              bg-amber-500/10 border border-amber-500/30 text-amber-400 flex-1`}
           >
             <Clock size={iconSize[size]} />
             <span>Request Sent</span>
-            <ChevronDown size={12} className={`transition-transform ${showDropdown ? 'rotate-180' : ''}`} />
+          </div>
+
+          {/* Withdraw button — always visible, no dropdown */}
+          <button
+            onClick={handleWithdraw}
+            disabled={isLoading}
+            title="Withdraw request"
+            className={`inline-flex items-center justify-center font-medium rounded-xl transition-all duration-200
+              ${size === 'sm' ? 'px-2.5 py-1.5 text-xs' : size === 'lg' ? 'px-3.5 py-2.5 text-sm' : 'px-3 py-2 text-sm'}
+              bg-rose-500/10 border border-rose-500/30 text-rose-400
+              hover:bg-rose-500/20 hover:border-rose-500/50 hover:text-rose-300
+              disabled:opacity-50 disabled:cursor-not-allowed gap-1.5`}
+          >
+            <X size={iconSize[size]} />
+            <span>{isLoading ? '...' : 'Withdraw'}</span>
           </button>
-          {showDropdown && (
-            <div className="absolute top-full mt-1 right-0 bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-slate-200 dark:border-gray-700 py-1 z-50 min-w-[140px]">
-              <button
-                onClick={handleWithdraw}
-                className="w-full text-left px-4 py-2 text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/20 flex items-center gap-2"
-              >
-                <X size={14} />
-                Withdraw
-              </button>
-            </div>
-          )}
         </motion.div>
       )}
 
