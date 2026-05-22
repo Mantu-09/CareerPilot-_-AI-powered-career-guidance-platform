@@ -677,16 +677,16 @@ const ChatPage: React.FC = () => {
   const activeOtherUser = directOtherUser;
 
   return (
-    /* Fills whatever height the parent Layout gives — no fixed px needed */
-    <div className="flex flex-col" style={{ height: 'calc(100vh - 96px)' }}>
-      {/* RentMate tab nav — flex-none, takes natural height */}
+    /* Full viewport minus top bars — footer is hidden on chat routes */
+    <div className="flex flex-col" style={{ height: 'calc(100dvh - 100px)' }}>
+      {/* RentMate tab nav — flex-none */}
       <div className="flex-none">
         <RentMateNav />
       </div>
 
-      {/* Chat panel — fills remaining space, overflow hidden so inner scroll works */}
-      <div className="flex-1 min-h-0 overflow-hidden px-0 sm:px-4 lg:px-8 pb-2">
-        <div className="h-full bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl">
+      {/* Chat panel — fills all remaining space */}
+      <div className="flex-1 min-h-0 overflow-hidden px-0 sm:px-4 lg:px-8">
+        <div className="h-full bg-white dark:bg-gray-900 rounded-none sm:rounded-t-2xl border-0 sm:border sm:border-b-0 border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl">
           <div className="flex h-full">
             {/* Sidebar — hidden on mobile when conversation is open */}
             <div className={`w-full lg:w-80 xl:w-96 border-r border-slate-100 dark:border-gray-800 flex-shrink-0 ${selectedConv || (convId && activeOtherUser) ? 'hidden lg:flex flex-col' : 'flex flex-col'}`}>
