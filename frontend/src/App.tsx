@@ -81,8 +81,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                         location.pathname === '/counselor' ||
                         location.pathname.startsWith('/counselor/') ||
                         location.pathname.startsWith('/pg-owner');
+
+  // Chat pages get full-screen treatment — no footer (like WhatsApp / LinkedIn)
+  const isChatRoute = location.pathname.startsWith('/rentmate/chat');
   
-  const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute;
+  const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute || isChatRoute;
 
   // Preload likely next pages after 5 seconds of idle on homepage
   useEffect(() => {
