@@ -173,7 +173,7 @@ function App() {
             {/* Find Roommate - legacy routes redirect to new RentMate Enhanced pages */}
             <Route path="/roommates" element={<Navigate to="/rentmate/discover" replace />} />
             <Route path="/roommate/search" element={<Navigate to="/rentmate/discover" replace />} />
-            <Route path="/roommate/matches" element={<Navigate to="/rentmate/requests" replace />} />
+            <Route path="/roommate/matches" element={<Navigate to="/rentmate/matches" replace />} />
             <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
             <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />

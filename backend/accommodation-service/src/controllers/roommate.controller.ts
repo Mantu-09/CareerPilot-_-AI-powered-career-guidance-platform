@@ -583,85 +583,6 @@ export const likeOrPass = async (req: Request, res: Response): Promise<void> => 
 /**
  * Get my matches (mutual likes)
  */
-export const getMyMatches = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const userId = req.query.user_id as string;
-    const { status = 'all' } = req.query;
-
-    const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
-    if (!myProfile) {
-      res.status(404).json({ success: false, message: 'Profile not found' });
-      return;
-    }
-
-    const whereClause: any = {
-      [Op.or]: [
-        { profile_id_1: myProfile.id },
-        { profile_id_2: myProfile.id }
-      ]
-    };
-
-    if (status === 'mutual') {
-      whereClause.is_mutual = true;
-    } else if (status === 'pending') {
-      whereClause.is_mutual = false;
-      whereClause.status = { [Op.ne]: 'blocked' };
-    } else if (status === 'connected') {
-      whereClause.status = 'connected';
-    }
-
-    const matches = await RoommateMatch.findAll({
-      where: whereClause,
-      include: [
-        { model: RoommateProfile, as: 'initiator_profile' },
-        { model: RoommateProfile, as: 'matched_profile' }
-      ],
-      order: [['updated_at', 'DESC']]
-    });
-
-    // Format matches with privacy applied
-    const formattedMatches = matches.map(match => {
-      const isInitiator = match.profile_id_1 === myProfile.id;
-      const otherProfile = isInitiator ? 
-        (match as any).matched_profile : 
-        (match as any).initiator_profile;
-      
-      return {
-        match_id: match.id,
-        status: match.status,
-        is_mutual: match.is_mutual,
-        mutual_date: match.mutual_date,
-        compatibility: {
-          overall: match.overall_score,
-          lifestyle: match.lifestyle_score,
-          habits: match.habits_score,
-          social: match.social_score,
-          preferences: match.preferences_score,
-          details: JSON.parse(match.compatibility_details || '{}')
-        },
-        my_action: isInitiator ? match.user_1_action : match.user_2_action,
-        their_action: isInitiator ? match.user_2_action : match.user_1_action,
-        chat_enabled: match.chat_enabled,
-        contact_shared: match.contact_shared,
-        is_super_like: match.is_super_like,
-        they_super_liked: match.is_super_like && match.super_like_by !== myProfile.id,
-        profile: otherProfile ? 
-          applyPrivacyFilters(otherProfile, myProfile, match.is_mutual) : null
-      };
-    });
-
-    res.json({
-      success: true,
-      data: formattedMatches
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: 'Failed to fetch matches',
-      error: error.message
-    });
-  }
-};
 
 /**
  * Share contact with a match
@@ -1200,7 +1121,6 @@ export default {
   getProfileById,
   findMatches,
   likeOrPass,
-  getMyMatches,
   getMyMatchesMutual,
   getNewMatchesSince,
   shareContact,
