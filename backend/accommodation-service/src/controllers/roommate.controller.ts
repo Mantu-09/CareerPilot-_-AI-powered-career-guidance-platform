@@ -384,6 +384,7 @@ export const findMatches = async (req: Request, res: Response): Promise<void> =>
     }
 
     // Get blocked profile IDs
+    // Deploy: 2026-05-22 — fix: remove overall_score>=40 filter that blocked all matches
     const blockedMatches = await RoommateMatch.findAll({
       where: {
         [Op.or]: [
@@ -963,7 +964,8 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
     const whereClause: any = {
       is_mutual: true,
       status: { [Op.ne]: 'blocked' },
-      overall_score: { [Op.gte]: 40 }, // always enforce minimum score
+      // NOTE: No score filter here — early data may have overall_score=0.
+      // Scores are shown/filtered in the UI via card labels (Fair/Good/Great/Excellent).
       [Op.or]: [
         { profile_id_1: myProfile.id },
         { profile_id_2: myProfile.id },
@@ -997,6 +999,8 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       ],
       order: orderClause,
     });
+
+    console.log(`[getMyMatchesMutual] profile=${myProfile.id} sort=${sort} since=${since || 'none'} → ${matches.length} mutual matches found`);
 
     // ── Derive shared traits from compatibility_details ───────────────────
     const deriveSharedTraits = (me: any, them: any, details: any): string[] => {
