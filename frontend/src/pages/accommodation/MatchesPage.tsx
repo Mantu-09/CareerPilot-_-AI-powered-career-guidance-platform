@@ -137,7 +137,7 @@ const NewMatchesBanner: React.FC<{
         ✨ {count} new match{count !== 1 ? 'es' : ''} available
       </p>
       <p className="text-indigo-200 text-xs mt-0.5">
-        New people liked you back — refresh to see them
+        New compatible roommates found — refresh to see them
       </p>
     </div>
 
@@ -483,29 +483,38 @@ const StoryRing: React.FC<{ match: MyMatch; onMessage: (m: MyMatch) => void }> =
 const EmptyState: React.FC = () => (
   <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
     <div className="relative mb-6">
-      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-rose-500/20 to-purple-600/20
+      <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-600/20
         flex items-center justify-center border border-white/10">
-        <Heart size={36} className="text-rose-400" strokeWidth={1.5} />
+        <Sparkles size={36} className="text-indigo-400" strokeWidth={1.5} />
       </div>
-      <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-indigo-600/80 rounded-full
+      <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-rose-600/80 rounded-full
         flex items-center justify-center shadow-lg">
-        <Sparkles size={14} className="text-white" />
+        <Heart size={14} className="text-white" />
       </div>
     </div>
-    <h3 className="text-xl font-bold text-white mb-2">No mutual matches yet</h3>
-    <p className="text-sm text-slate-400 max-w-[300px] leading-relaxed mb-6">
-      When you and another person both like each other's profiles, they'll appear here
-      as a mutual match with your compatibility score.
+    <h3 className="text-xl font-bold text-white mb-2">No matches found yet</h3>
+    <p className="text-sm text-slate-400 max-w-[320px] leading-relaxed mb-6">
+      Complete your profile with your city, budget, and lifestyle preferences —
+      we'll automatically find your best potential roommates from everyone on the platform.
     </p>
-    <Link to="/rentmate/discover"
-      className="flex items-center gap-2 px-5 py-2.5
-        bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700
-        text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all">
-      <Compass size={16} />
-      Discover Roommates
-    </Link>
-    <p className="text-xs text-slate-600 mt-6 max-w-[260px]">
-      Tip: Complete your profile to get higher compatibility scores
+    <div className="flex flex-col sm:flex-row items-center gap-3">
+      <Link to="/rentmate/discover"
+        className="flex items-center gap-2 px-5 py-2.5
+          bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700
+          text-white text-sm font-semibold rounded-xl shadow-lg shadow-indigo-500/25 transition-all">
+        <Compass size={16} />
+        Discover Roommates
+      </Link>
+      <Link to="/rentmate/profile/edit"
+        className="flex items-center gap-2 px-5 py-2.5
+          bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-500/40
+          text-slate-300 hover:text-white text-sm font-semibold rounded-xl transition-all">
+        <SlidersHorizontal size={16} />
+        Complete My Profile
+      </Link>
+    </div>
+    <p className="text-xs text-slate-600 mt-6 max-w-[280px]">
+      Tip: A fully completed profile gets significantly higher compatibility scores
     </p>
   </div>
 );
@@ -733,9 +742,9 @@ const MatchesPage: React.FC = () => {
                 )}
               </div>
               <p className="text-sm text-slate-400 mt-0.5">
-                People who liked you back · sorted by{' '}
-                {activeSort === 'score' ? 'compatibility' :
-                 activeSort === 'newest' ? 'date' : 'random'}
+                Profiles selected for you based on city, budget & lifestyle ·{' '}
+                {activeSort === 'score' ? 'by compatibility' :
+                 activeSort === 'newest' ? 'by date' : 'randomised'}
               </p>
             </div>
           </div>

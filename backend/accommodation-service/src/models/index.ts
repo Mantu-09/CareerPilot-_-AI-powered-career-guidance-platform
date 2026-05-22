@@ -20,6 +20,7 @@ import Message from './Message.model';
 import UserBlock from './UserBlock.model';
 import UserReport from './UserReport.model';
 import Notification from './Notification.model';
+import ComputedMatch from './ComputedMatch.model';
 
 // ============================================
 // Model Associations
@@ -144,6 +145,19 @@ RoommateMatch.belongsTo(RoommateProfile, {
 });
 
 // ============================================
+// ComputedMatch Associations
+// ============================================
+ComputedMatch.belongsTo(RoommateProfile, {
+  foreignKey: 'matched_profile_id',
+  targetKey: 'id',
+  as: 'matched_profile'
+});
+RoommateProfile.hasMany(ComputedMatch, {
+  foreignKey: 'matched_profile_id',
+  as: 'computed_matches_received'
+});
+
+// ============================================
 // Chat Associations
 // ============================================
 Conversation.hasMany(Message, {
@@ -174,7 +188,8 @@ export {
   Message,
   UserBlock,
   UserReport,
-  Notification
+  Notification,
+  ComputedMatch
 };
 
 export default {
@@ -195,5 +210,6 @@ export default {
   Message,
   UserBlock,
   UserReport,
-  Notification
+  Notification,
+  ComputedMatch
 };

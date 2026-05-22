@@ -32,6 +32,8 @@ router.get('/matches/my', authenticate, roommateController.getMyMatchesMutual);
 /** GET /matches/new-since — JWT-secure: count of new mutual matches since ISO date (nudge polling) */
 router.get('/matches/new-since', authenticate, roommateController.getNewMatchesSince);
 
+/** POST /matches/recompute-all — Admin: seed computed_matches for ALL existing profiles */
+router.post('/matches/recompute-all', roommateController.recomputeAllMatches);
 
 
 /** POST /matches/:match_id/share-contact */
