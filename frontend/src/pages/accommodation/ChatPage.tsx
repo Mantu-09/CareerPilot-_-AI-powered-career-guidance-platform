@@ -170,7 +170,16 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
   );
 };
 
-// ─── Message Thread ───────────────────────────────────────────────────────────
+// ─── Message Thread ────────────────────────────────────────────
+// ─── Common emoji set ────────────────────────────────────────────────────────
+const EMOJI_LIST = [
+  '😀','😂','😍','🥰','😊','😎','🤔','😅','🙏','👍','❤️','🔥','✨','🎉','💯',
+  '😭','😢','🤣','😜','😏','🥳','😇','🤗','🫡','💪','👏','🙌','✌️','🤝','💬',
+  '📚','🏠','🛋️','🔑','📍','🚀','⭐','💡','📝','🎯',
+];
+
+
+// ─── Interfaces ──────────────────────────────────────────────────────────────
 
 interface OtherUser {
   display_name: string;
@@ -193,13 +202,17 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+
   const messagesContainerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const scrollToBottom = useCallback((smooth = false) => {
+  const scrollToBottom = useCallback(() => {
     const el = messagesContainerRef.current;
     if (!el) return;
-    el.scrollTop = smooth ? el.scrollHeight : el.scrollHeight;
+    el.scrollTop = el.scrollHeight;
   }, []);
 
   // Fetch & poll messages
@@ -228,10 +241,20 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
 
   useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
 
-  const handleSend = async () => {
-    if (!newMessage.trim() || isSending) return;
+  // Close emoji picker on outside click
+  useEffect(() => {
+    if (!showEmojiPicker) return;
+    const handler = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target.closest('[data-emoji-picker]')) setShowEmojiPicker(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, [showEmojiPicker]);
 
-    const content = newMessage.trim();
+  const handleSend = async (content?: string) => {
+    const text = (content ?? newMessage).trim();
+    if (!text || isSending) return;
     setNewMessage('');
     setIsSending(true);
 
@@ -239,7 +262,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
       id: `temp-${Date.now()}`,
       conversation_id: conversationId,
       sender_id: user?.id || '',
-      content,
+      content: text,
       message_type: 'text',
       is_read: false,
       created_at: new Date().toISOString(),
@@ -247,7 +270,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     setMessages(prev => [...prev, tempMsg]);
 
     try {
-      const result = await chatApi.sendMessage(conversationId, content);
+      const result = await chatApi.sendMessage(conversationId, text);
       if (result.success && result.data) {
         setMessages(prev =>
           prev.map(m => m.id === tempMsg.id ? (result.data as ChatMessage) : m)
@@ -265,6 +288,41 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
   };
 
+  const handleEmojiClick = (emoji: string) => {
+    const input = inputRef.current;
+    if (input) {
+      const start = input.selectionStart ?? newMessage.length;
+      const end = input.selectionEnd ?? newMessage.length;
+      const updated = newMessage.slice(0, start) + emoji + newMessage.slice(end);
+      setNewMessage(updated);
+      // Restore cursor after emoji
+      setTimeout(() => {
+        input.focus();
+        input.setSelectionRange(start + emoji.length, start + emoji.length);
+      }, 0);
+    } else {
+      setNewMessage(prev => prev + emoji);
+    }
+    setShowEmojiPicker(false);
+  };
+
+  const handleImageSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    // Send file name as message text (backend supports text only for now)
+    const sizeKb = Math.round(file.size / 1024);
+    handleSend(`📷 Image: ${file.name} (${sizeKb}KB)`);
+    e.target.value = '';
+  };
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const sizeKb = Math.round(file.size / 1024);
+    handleSend(`📎 File: ${file.name} (${sizeKb}KB)`);
+    e.target.value = '';
+  };
+
   // Group messages by date
   const messageGroups: { date: string; msgs: ChatMessage[] }[] = [];
   messages.forEach(msg => {
@@ -278,9 +336,11 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
   });
 
   return (
-    <div className="flex flex-col h-full bg-white dark:bg-gray-900">
-      {/* Chat Header — LinkedIn style */}
-      <div className="flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm">
+    /* ── Outer shell: full height, column flex, overflow hidden so ONLY messages div scrolls ── */
+    <div className="flex flex-col h-full overflow-hidden bg-white dark:bg-gray-900">
+
+      {/* ── STICKY HEADER — flex-none so it never scrolls ── */}
+      <div className="flex-none flex items-center gap-3 px-4 py-3 border-b border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-sm z-10">
         {onBack && (
           <button onClick={onBack} className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors lg:hidden">
             <ArrowLeft size={20} className="text-slate-600 dark:text-slate-300" />
@@ -318,10 +378,10 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         </div>
       </div>
 
-      {/* Messages area — scrolls internally, never scrolls the page */}
+      {/* ── MESSAGES — flex-1 min-h-0 so it fills space and scrolls internally ── */}
       <div
         ref={messagesContainerRef}
-        className="flex-1 overflow-y-auto px-4 py-4 space-y-1 bg-slate-50 dark:bg-gray-900/50"
+        className="flex-1 min-h-0 overflow-y-auto px-4 py-4 bg-slate-50 dark:bg-gray-900/50"
       >
         {isLoading ? (
           <div className="space-y-4 pt-4">
@@ -332,7 +392,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
             ))}
           </div>
         ) : messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center h-full py-16 text-center">
+          <div className="flex flex-col items-center justify-center h-full py-8 text-center">
             <Avatar name={otherUser.display_name} photoUrl={otherUser.profile_photo_url} size="w-20 h-20" />
             <h3 className="mt-4 font-semibold text-slate-900 dark:text-white">{otherUser.display_name}</h3>
             {otherUser.occupation && (
@@ -348,13 +408,12 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
               {/* Date separator */}
               <div className="flex items-center gap-3 my-4">
                 <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
-                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium px-2 bg-slate-50 dark:bg-gray-900/50">
+                <span className="text-[11px] text-slate-400 dark:text-slate-500 font-medium px-2">
                   {formatDateSeparator(msgs[0].created_at)}
                 </span>
                 <div className="flex-1 h-px bg-slate-200 dark:bg-gray-700" />
               </div>
 
-              {/* Messages */}
               {msgs.map((msg, i) => {
                 const isMe = msg.sender_id === user?.id;
                 const prevMsg = msgs[i - 1];
@@ -369,7 +428,6 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                     transition={{ duration: 0.15 }}
                     className={`flex items-end gap-2 ${isMe ? 'justify-end' : 'justify-start'} ${isGrouped ? 'mt-0.5' : 'mt-3'}`}
                   >
-                    {/* Other user avatar */}
                     {!isMe && (
                       <div className="w-7 flex-shrink-0">
                         {showAvatar && (
@@ -379,30 +437,24 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                     )}
 
                     <div className={`flex flex-col ${isMe ? 'items-end' : 'items-start'} max-w-[72%]`}>
-                      {/* Sender name for other user's first message in group */}
                       {!isMe && showAvatar && (
                         <span className="text-[11px] text-slate-500 dark:text-slate-400 mb-1 ml-1">{otherUser.display_name}</span>
                       )}
 
-                      <div
-                        className={`px-4 py-2.5 text-sm leading-relaxed break-words ${
-                          msg.id.startsWith('temp-')
-                            ? 'opacity-70'
-                            : ''
-                        } ${
-                          isMe
-                            ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl rounded-br-md shadow-sm'
-                            : 'bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-gray-700 rounded-2xl rounded-bl-md shadow-sm'
-                        }`}
-                      >
+                      <div className={`px-4 py-2.5 text-sm leading-relaxed break-words ${
+                        msg.id.startsWith('temp-') ? 'opacity-70' : ''
+                      } ${
+                        isMe
+                          ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-2xl rounded-br-md shadow-sm'
+                          : 'bg-white dark:bg-gray-800 text-slate-800 dark:text-slate-200 border border-slate-100 dark:border-gray-700 rounded-2xl rounded-bl-md shadow-sm'
+                      }`}>
                         <p className="whitespace-pre-wrap">{msg.content}</p>
                       </div>
 
-                      {/* Time + read receipt (only last in group) */}
                       {(i === msgs.length - 1 || msgs[i + 1]?.sender_id !== msg.sender_id) && (
                         <div className={`flex items-center gap-1 mt-1 ${isMe ? 'flex-row-reverse' : ''}`}>
                           <span className="text-[10px] text-slate-400 dark:text-slate-500">
-                      {formatTime(msg.created_at)}
+                            {formatTime(msg.created_at)}
                           </span>
                           {isMe && (
                             msg.is_read
@@ -420,19 +472,71 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         )}
       </div>
 
-      {/* Message Input — LinkedIn style */}
-      <div className="px-4 py-3 border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900">
+      {/* ── STICKY INPUT — flex-none so it never scrolls ── */}
+      <div className="flex-none px-4 py-3 border-t border-slate-100 dark:border-gray-800 bg-white dark:bg-gray-900 relative">
+        {/* Hidden file inputs */}
+        <input
+          ref={imageInputRef}
+          type="file"
+          accept="image/*"
+          className="hidden"
+          onChange={handleImageSelect}
+        />
+        <input
+          ref={fileInputRef}
+          type="file"
+          className="hidden"
+          onChange={handleFileSelect}
+        />
+
+        {/* Emoji picker */}
+        {showEmojiPicker && (
+          <div
+            data-emoji-picker
+            className="absolute bottom-full left-4 mb-2 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl shadow-xl p-3 z-50 w-72"
+          >
+            <p className="text-[10px] text-slate-400 font-medium mb-2 px-1">EMOJIS</p>
+            <div className="grid grid-cols-10 gap-1">
+              {EMOJI_LIST.map((emoji) => (
+                <button
+                  key={emoji}
+                  onClick={() => handleEmojiClick(emoji)}
+                  className="text-xl hover:bg-slate-100 dark:hover:bg-gray-700 rounded-lg p-1 transition-colors leading-none"
+                  title={emoji}
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="flex items-center gap-2 bg-slate-50 dark:bg-gray-800 rounded-2xl border border-slate-200 dark:border-gray-700 px-3 py-1.5 focus-within:border-indigo-400 dark:focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-500/20 transition-all">
-          {/* Attachment icons */}
-          <div className="flex items-center gap-1 flex-shrink-0">
-            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Add image">
-              <ImageIcon size={16} />
+          {/* Action buttons */}
+          <div className="flex items-center gap-0.5 flex-shrink-0">
+            <button
+              onClick={() => imageInputRef.current?.click()}
+              className="p-1.5 text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors"
+              title="Send image"
+              type="button"
+            >
+              <ImageIcon size={17} />
             </button>
-            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Attach file">
-              <Paperclip size={16} />
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              className="p-1.5 text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors"
+              title="Attach file"
+              type="button"
+            >
+              <Paperclip size={17} />
             </button>
-            <button className="p-1.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors" title="Emoji">
-              <Smile size={16} />
+            <button
+              onClick={() => setShowEmojiPicker(v => !v)}
+              className={`p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-gray-700 transition-colors ${showEmojiPicker ? 'text-indigo-500' : 'text-slate-400 hover:text-indigo-500 dark:hover:text-indigo-400'}`}
+              title="Emoji"
+              type="button"
+            >
+              <Smile size={17} />
             </button>
           </div>
 
@@ -448,9 +552,10 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
           />
 
           <button
-            onClick={handleSend}
+            onClick={() => handleSend()}
             disabled={!newMessage.trim() || isSending}
             className="flex-shrink-0 w-9 h-9 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white rounded-xl flex items-center justify-center shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+            type="button"
           >
             {isSending
               ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -572,12 +677,16 @@ const ChatPage: React.FC = () => {
   const activeOtherUser = directOtherUser;
 
   return (
-    <div className="overflow-hidden" style={{ height: 'calc(100dvh - 160px)', minHeight: '500px' }}>
-      <RentMateNav />
-      <div
-        className="bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl sm:mx-4 lg:mx-8"
-        style={{ height: 'calc(100dvh - 213px)', minHeight: '460px' }}
-      >
+    /* Fills whatever height the parent Layout gives — no fixed px needed */
+    <div className="flex flex-col" style={{ height: 'calc(100vh - 96px)' }}>
+      {/* RentMate tab nav — flex-none, takes natural height */}
+      <div className="flex-none">
+        <RentMateNav />
+      </div>
+
+      {/* Chat panel — fills remaining space, overflow hidden so inner scroll works */}
+      <div className="flex-1 min-h-0 overflow-hidden px-0 sm:px-4 lg:px-8 pb-2">
+        <div className="h-full bg-white dark:bg-gray-900 rounded-none sm:rounded-2xl border-0 sm:border border-slate-200 dark:border-gray-700 overflow-hidden shadow-sm mx-auto max-w-7xl">
           <div className="flex h-full">
             {/* Sidebar — hidden on mobile when conversation is open */}
             <div className={`w-full lg:w-80 xl:w-96 border-r border-slate-100 dark:border-gray-800 flex-shrink-0 ${selectedConv || (convId && activeOtherUser) ? 'hidden lg:flex flex-col' : 'flex flex-col'}`}>
@@ -589,8 +698,8 @@ const ChatPage: React.FC = () => {
               />
             </div>
 
-            {/* Chat area */}
-            <div className={`flex-1 min-w-0 ${!(selectedConv || (convId && activeOtherUser)) ? 'hidden lg:flex' : 'flex'} flex-col`}>
+            {/* Chat area — MessageThread handles its own sticky header/input */}
+            <div className={`flex-1 min-w-0 min-h-0 ${!(selectedConv || (convId && activeOtherUser)) ? 'hidden lg:flex' : 'flex'} flex-col`}>
               {convId && activeOtherUser ? (
                 <MessageThread
                   conversationId={convId}
@@ -603,7 +712,7 @@ const ChatPage: React.FC = () => {
                   onRefreshList={fetchConversations}
                 />
               ) : (
-                /* Empty state — LinkedIn style */
+                /* Empty state */
                 <div className="flex-1 flex items-center justify-center bg-slate-50 dark:bg-gray-900/50">
                   <div className="text-center max-w-xs px-4">
                     <div className="w-20 h-20 bg-gradient-to-br from-indigo-100 to-purple-100 dark:from-indigo-900/30 dark:to-purple-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -628,6 +737,7 @@ const ChatPage: React.FC = () => {
           </div>
         </div>
       </div>
+    </div>
   );
 };
 
