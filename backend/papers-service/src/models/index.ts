@@ -6,8 +6,14 @@ import Paper from './Paper.model';
 import PaperDownload from './PaperDownload.model';
 import SavedPaper from './SavedPaper.model';
 import PaperRating from './PaperRating.model';
+import PaperQuestion from './PaperQuestion.model';
+import ExamAttempt from './ExamAttempt.model';
+import PaperBookmark from './PaperBookmark.model';
+import PaperRequest from './PaperRequest.model';
 
+// ============================================================
 // Define Associations
+// ============================================================
 
 // Category -> ExamType (One-to-Many)
 PaperCategory.hasMany(ExamType, {
@@ -89,6 +95,36 @@ PaperRating.belongsTo(Paper, {
   as: 'paper',
 });
 
+// Paper -> PaperQuestion (One-to-Many)
+Paper.hasMany(PaperQuestion, {
+  foreignKey: 'paperId',
+  as: 'questions',
+});
+PaperQuestion.belongsTo(Paper, {
+  foreignKey: 'paperId',
+  as: 'paper',
+});
+
+// Paper -> ExamAttempt (One-to-Many)
+Paper.hasMany(ExamAttempt, {
+  foreignKey: 'paperId',
+  as: 'attempts',
+});
+ExamAttempt.belongsTo(Paper, {
+  foreignKey: 'paperId',
+  as: 'paper',
+});
+
+// Paper -> PaperBookmark (One-to-Many)
+Paper.hasMany(PaperBookmark, {
+  foreignKey: 'paperId',
+  as: 'bookmarks',
+});
+PaperBookmark.belongsTo(Paper, {
+  foreignKey: 'paperId',
+  as: 'paper',
+});
+
 export {
   PaperCategory,
   Board,
@@ -98,6 +134,10 @@ export {
   PaperDownload,
   SavedPaper,
   PaperRating,
+  PaperQuestion,
+  ExamAttempt,
+  PaperBookmark,
+  PaperRequest,
 };
 
 export default {
@@ -109,4 +149,8 @@ export default {
   PaperDownload,
   SavedPaper,
   PaperRating,
+  PaperQuestion,
+  ExamAttempt,
+  PaperBookmark,
+  PaperRequest,
 };

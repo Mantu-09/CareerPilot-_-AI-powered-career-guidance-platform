@@ -111,6 +111,7 @@ CareerPilot follows a **microservices architecture** with 11 independent backend
 
 <table>
 <tr>
+
 <td valign="top" width="50%">
 
 ### Frontend
