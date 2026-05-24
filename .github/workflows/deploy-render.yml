@@ -1,0 +1,62 @@
+name: Deploy to Render
+
+on:
+  push:
+    branches: [main, master]
+
+jobs:
+  # ── Trigger Render deploys via webhook ──────────────────────────────────────
+  deploy:
+    name: Trigger Render Deploys
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy all services via Render API
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+        run: |
+          set -e
+
+          echo "📡 Deploying CareerPilot services to Render..."
+
+          # Helper function to deploy a service by name via Render API
+          deploy_service() {
+            local SERVICE_NAME="$1"
+            echo "  → Deploying $SERVICE_NAME..."
+
+            # Find the service ID by name
+            SERVICE_ID=$(curl -sf \
+              -H "Authorization: Bearer $RENDER_API_KEY" \
+              "https://api.render.com/v1/services?name=$SERVICE_NAME&limit=1" \
+              | jq -r '.[] | .service.id // empty' | head -1)
+
+            if [ -z "$SERVICE_ID" ]; then
+              echo "    ⚠️  Service '$SERVICE_NAME' not found on Render (may need to be created via dashboard)"
+              return 0
+            fi
+
+            # Trigger a manual deploy
+            RESPONSE=$(curl -sf -X POST \
+              -H "Authorization: Bearer $RENDER_API_KEY" \
+              -H "Content-Type: application/json" \
+              "https://api.render.com/v1/services/$SERVICE_ID/deploys" \
+              -d '{"clearCache":"do_not_clear"}')
+
+            DEPLOY_ID=$(echo "$RESPONSE" | jq -r '.id // "unknown"')
+            echo "    ✅ Deploy triggered: $DEPLOY_ID"
+          }
+
+          # Deploy all backend services
+          deploy_service "careerpilot-auth-service"
+          deploy_service "careerpilot-assessment-service"
+          deploy_service "careerpilot-counselor-service"
+          deploy_service "careerpilot-teacher-service"
+          deploy_service "careerpilot-accommodation-service"
+          deploy_service "careerpilot-ai-service"
+          deploy_service "careerpilot-study-groups-service"
+
+          echo ""
+          echo "🚀 All deploy requests sent!"
+          echo "Monitor at: https://dashboard.render.com"
