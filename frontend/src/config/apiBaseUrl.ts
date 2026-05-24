@@ -5,6 +5,10 @@ const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
 const LOCAL_ACCOM_BASE_URL = 'http://localhost:3009/api/v1/accommodation';
 const PROD_ACCOM_BASE_URL = 'https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/accommodation';
 
+// Papers service runs on a SEPARATE service on Render
+const LOCAL_PAPERS_BASE_URL = 'http://localhost:3012/api';
+const PROD_PAPERS_BASE_URL = 'https://careerpilot-papers-service.onrender.com/api';
+
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
 const isLocalHost = (host: string): boolean =>
@@ -32,5 +36,15 @@ export const getAccomApiBaseUrl = (): string => {
   return PROD_ACCOM_BASE_URL;
 };
 
+export const getPapersApiBaseUrl = (): string => {
+  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
+    return LOCAL_PAPERS_BASE_URL;
+  }
+  const envUrl = process.env.REACT_APP_PAPERS_API_URL?.trim();
+  if (envUrl) return trimTrailingSlash(envUrl);
+  return PROD_PAPERS_BASE_URL;
+};
+
 export const API_BASE_URL = getApiBaseUrl();
 export const ACCOM_API_BASE_URL = getAccomApiBaseUrl();
+export const PAPERS_API_BASE_URL = getPapersApiBaseUrl();

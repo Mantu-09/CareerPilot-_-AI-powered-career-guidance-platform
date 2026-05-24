@@ -1,5 +1,5 @@
 const LOCAL_GROUPS_URL = 'http://localhost:3014';
-const PROD_GROUPS_URL = process.env.REACT_APP_STUDY_GROUPS_API_URL || 'https://careerpilot-study-groups.onrender.com';
+const PROD_GROUPS_URL = process.env.REACT_APP_STUDY_GROUPS_API_URL || 'https://careerpilot-study-groups-service.onrender.com';
 
 export function getStudyGroupsApiUrl(): string {
   if (typeof window !== 'undefined' && (

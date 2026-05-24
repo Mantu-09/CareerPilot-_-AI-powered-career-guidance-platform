@@ -62,6 +62,60 @@ services:
         sync: false
 
   - type: web
+    name: careerpilot-papers-service
+    runtime: node
+    region: singapore
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build -w backend/papers-service
+    startCommand: node backend/papers-service/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PAPERS_SERVICE_PORT
+        value: "3012"
+      - key: PORT
+        value: "3012"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      # JWT_SECRET must match auth-service — protects exam endpoints
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASSWORD
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+
+  - type: web
     name: careerpilot-assessment-service
     runtime: node
     region: singapore
@@ -268,6 +322,8 @@ services:
       - key: REACT_APP_API_URL
         sync: false
       - key: REACT_APP_AI_API_URL
+        sync: false
+      - key: REACT_APP_PAPERS_API_URL
         sync: false
       - key: REACT_APP_STUDY_GROUPS_API_URL
         sync: false

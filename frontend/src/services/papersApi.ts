@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { API_BASE_URL } from '../config/apiBaseUrl';
+import { PAPERS_API_BASE_URL } from '../config/apiBaseUrl';
 
-const PAPERS_API_URL = process.env.REACT_APP_PAPERS_API_URL || `${API_BASE_URL}/api`;
+const PAPERS_API_URL = process.env.REACT_APP_PAPERS_API_URL || PAPERS_API_BASE_URL;
 
 const api = axios.create({
   baseURL: PAPERS_API_URL,
