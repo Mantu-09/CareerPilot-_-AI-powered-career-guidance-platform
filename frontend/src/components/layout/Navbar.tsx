@@ -5,7 +5,7 @@ import {
   GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare, ArrowRight, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
-  Sun, Moon, Search
+  Sun, Moon, Search, BarChart2
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -353,6 +353,10 @@ const Navbar: React.FC = () => {
                               <User className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">My Profile</span>
                             </Link>
+                            <Link to="/dashboard" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                              <BarChart2 className="w-4 h-4 text-blue-400" />
+                              <span className="text-sm">My Dashboard</span>
+                            </Link>
                             <Link to="/rentmate/my-profile" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors">
                               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                               <span className="text-sm font-medium">My RentMate Profile</span>
@@ -601,6 +605,7 @@ const Navbar: React.FC = () => {
                           {user.role === 'counselor' && <Link to="/counselor" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 text-white rounded-xl font-medium text-sm"><Users className="w-4 h-4" />Counselor Portal</Link>}
                           {user.role === 'pg_owner' && <Link to="/pg-owner" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-500 text-white rounded-xl font-medium text-sm"><Building2 className="w-4 h-4" />PG Owner Portal</Link>}
                           <Link to="/profile" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-xl text-slate-700 dark:text-slate-200 font-medium text-sm"><User className="w-4 h-4" />Profile</Link>
+                          <Link to="/dashboard" onClick={closeMobileMenu} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-xl font-medium text-sm border border-blue-200 dark:border-blue-700"><BarChart2 className="w-4 h-4" />Dashboard</Link>
                           <button onClick={() => { logout(); navigate('/'); closeMobileMenu(); }} className="flex items-center justify-center gap-2 px-4 py-2.5 bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 rounded-xl font-medium text-sm"><LogOut className="w-4 h-4" />Sign Out</button>
                           {user.role === 'student' && <Link to="/home-tutors/register" onClick={closeMobileMenu} className="col-span-2 flex items-center justify-center gap-2 px-4 py-2.5 bg-teal-600 text-white rounded-xl font-medium text-sm"><BookOpen className="w-4 h-4" />Become a Tutor</Link>}
                         </div>
