@@ -20,6 +20,7 @@ import homeTutorRoutes from './routes/home-tutor.routes';
 import profileRoutes from './routes/profile.routes';
 import uploadRoutes from './routes/upload.routes';
 import verificationRoutes from './routes/verification.routes';
+import dashboardRoutes from './routes/dashboard.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize, ensureConnection } from './config/database';
 
@@ -172,6 +173,7 @@ app.use('/api/v1/home-tutors', homeTutorRoutes);
 app.use('/api/v1/profile', profileRoutes);
 app.use('/api/v1/upload', uploadRateLimiter(), uploadRoutes);
 app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
+app.use('/api/v1/dashboard', dashboardRoutes);
 
 // ─── Proxy to microservices ────────────────────────────────────────────────────
 // Forward accommodation requests to the Accommodation Service
@@ -445,8 +447,51 @@ app.use(errorHandler);
       logger.warn('⚠️ Migration queries skipped:', migrationErr.message);
     }
 
-    // Sync database tables
+    // Sync database tables (includes new dashboard models)
     await sequelize.sync();
+    // Ensure dashboard tables exist
+    try {
+      await sequelize.query(`
+        CREATE TABLE IF NOT EXISTS study_streaks (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          user_id UUID NOT NULL UNIQUE,
+          current_streak INTEGER DEFAULT 0,
+          longest_streak INTEGER DEFAULT 0,
+          last_active_date DATE,
+          total_active_days INTEGER DEFAULT 0,
+          created_at TIMESTAMPTZ DEFAULT NOW(),
+          updated_at TIMESTAMPTZ DEFAULT NOW()
+        );
+        CREATE TABLE IF NOT EXISTS daily_activity_logs (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          user_id UUID NOT NULL,
+          activity_date DATE NOT NULL,
+          activity_type VARCHAR(50) NOT NULL,
+          activity_ref_id UUID,
+          metadata JSONB,
+          created_at TIMESTAMPTZ DEFAULT NOW()
+        );
+        CREATE UNIQUE INDEX IF NOT EXISTS daily_activity_logs_unique
+          ON daily_activity_logs(user_id, activity_date, activity_type, COALESCE(activity_ref_id, '00000000-0000-0000-0000-000000000000'));
+        CREATE TABLE IF NOT EXISTS subject_performance (
+          id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+          user_id UUID NOT NULL,
+          subject VARCHAR(100) NOT NULL,
+          total_attempts INTEGER DEFAULT 0,
+          total_correct INTEGER DEFAULT 0,
+          total_wrong INTEGER DEFAULT 0,
+          total_unattempted INTEGER DEFAULT 0,
+          average_score FLOAT DEFAULT 0,
+          best_score FLOAT DEFAULT 0,
+          last_attempted_at TIMESTAMPTZ,
+          updated_at TIMESTAMPTZ DEFAULT NOW(),
+          UNIQUE(user_id, subject)
+        );
+      `);
+      logger.info('✅ Dashboard tables ensured');
+    } catch (dashErr: any) {
+      logger.warn('⚠️ Dashboard table creation skipped:', dashErr.message);
+    }
     logger.info('✅ Database tables synced');
 
     const server = app.listen(PORT, '0.0.0.0', () => {

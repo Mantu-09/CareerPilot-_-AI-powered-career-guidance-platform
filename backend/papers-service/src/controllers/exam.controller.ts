@@ -4,6 +4,7 @@ import { Op } from 'sequelize';
 import { Paper, PaperQuestion, ExamAttempt, PaperCategory, Subject } from '../models';
 import { logger } from '../utils/logger';
 import { v4 as uuidv4 } from 'uuid';
+import { sendResultEmail } from '../services/email.service';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -39,6 +40,72 @@ function sanitizeQuestion(q: PaperQuestion) {
   delete data.explanationEn;
   delete data.explanationHi;
   return data;
+}
+
+/** Generate a PDF result card and return as a Buffer (for email attachment). */
+async function generatePdfBuffer(
+  attempt: ExamAttempt,
+  paper: any,
+  user: any,
+  percentage: number,
+): Promise<Buffer> {
+  return new Promise((resolve, reject) => {
+    const doc = new PDFDocument({ margin: 50, size: 'A4' });
+    const chunks: Buffer[] = [];
+    doc.on('data', (c: Buffer) => chunks.push(c));
+    doc.on('end', () => resolve(Buffer.concat(chunks)));
+    doc.on('error', reject);
+
+    const grade = getGrade(percentage);
+    const W = 595.28;
+    const L = 50;
+    const CW = W - 100;
+
+    doc.rect(0, 0, W, 110).fill('#1e293b');
+    doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(26)
+      .text('CareerPilot', L, 28, { width: CW, align: 'center' });
+    doc.fillColor('#94a3b8').font('Helvetica').fontSize(12)
+      .text('Practice Exam Result Card', L, 60, { width: CW, align: 'center' });
+    doc.fillColor('#64748b').fontSize(10)
+      .text(`Generated: ${new Date().toLocaleDateString('en-IN')}`, L, 82, { width: CW, align: 'center' });
+
+    const bT = 126;
+    doc.rect(L, bT, CW, 60).fill('#f8fafc');
+    doc.fillColor('#1e293b').font('Helvetica-Bold').fontSize(10).text('Student', L + 14, bT + 10);
+    doc.fillColor('#475569').font('Helvetica').fontSize(10)
+      .text(`Email: ${user?.email || 'N/A'}`, L + 14, bT + 24)
+      .text(`Paper: ${paper?.title || 'N/A'} (${paper?.year || ''})`, L + 14, bT + 38);
+
+    const sT = bT + 76;
+    doc.rect(L, sT, CW, 80).fill('#1e293b');
+    doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(32)
+      .text(`${attempt.score}`, L + 16, sT + 16);
+    doc.fillColor('#94a3b8').font('Helvetica').fontSize(14)
+      .text(`/ ${attempt.totalMarks}`, L + 80, sT + 28);
+    doc.fillColor('#f1f5f9').font('Helvetica-Bold').fontSize(20)
+      .text(`${percentage}% — Grade ${grade}`, L + 140, sT + 24, { width: CW - 140, align: 'right' });
+
+    const stT = sT + 96;
+    const sW = CW / 4;
+    [
+      { label: 'Correct', val: String(attempt.correctCount), color: '#22c55e' },
+      { label: 'Wrong', val: String(attempt.wrongCount), color: '#ef4444' },
+      { label: 'Unattempted', val: String(attempt.unattemptedCount), color: '#94a3b8' },
+      { label: 'Time', val: attempt.totalTimeSeconds ? formatSeconds(attempt.totalTimeSeconds) : 'N/A', color: '#3b82f6' },
+    ].forEach((s, i) => {
+      const x = L + i * sW;
+      doc.rect(x, stT, sW - 4, 56).fill('#f8fafc');
+      doc.fillColor(s.color).font('Helvetica-Bold').fontSize(18)
+        .text(s.val, x + 4, stT + 8, { width: sW - 12, align: 'center' });
+      doc.fillColor('#64748b').font('Helvetica').fontSize(9)
+        .text(s.label, x + 4, stT + 34, { width: sW - 12, align: 'center' });
+    });
+
+    doc.fillColor('#94a3b8').font('Helvetica').fontSize(9)
+      .text(`Attempt ID: ${attempt.id}`, L, 780, { width: CW, align: 'center' });
+
+    doc.end();
+  });
 }
 
 // ─── Controller ───────────────────────────────────────────────────────────────
@@ -319,6 +386,40 @@ export class ExamController {
       });
 
       const percentage = attempt.totalMarks > 0 ? (score / attempt.totalMarks) * 100 : 0;
+
+      // ── Fire-and-forget email (non-blocking) ──────────────────────────────
+      const userForEmail = (req as any).user;
+      setImmediate(async () => {
+        try {
+          const paperForEmail = await Paper.findByPk(attempt.paperId, {
+            include: [
+              { model: PaperCategory, as: 'category', attributes: ['name'] },
+            ],
+          });
+          const pdfBuf = await generatePdfBuffer(attempt, paperForEmail, userForEmail, Math.round(percentage * 100) / 100);
+          const sent = await sendResultEmail({
+            to: userForEmail?.email || '',
+            studentName: userForEmail?.name || userForEmail?.email?.split('@')[0] || 'Student',
+            paperTitle: (paperForEmail as any)?.title || 'Practice Exam',
+            paperYear: (paperForEmail as any)?.year || new Date().getFullYear(),
+            score,
+            totalMarks: attempt.totalMarks,
+            percentage: Math.round(percentage * 100) / 100,
+            timeTaken: formatSeconds(totalTimeSeconds),
+            correctCount,
+            wrongCount,
+            unattemptedCount,
+            attemptId: attempt.id,
+            pdfBuffer: pdfBuf,
+            sectionScores,
+          });
+          if (sent) {
+            await attempt.update({ emailSent: true } as any);
+          }
+        } catch (emailErr) {
+          logger.error('[email] Error in background email send:', emailErr);
+        }
+      });
 
       return res.json({
         success: true,

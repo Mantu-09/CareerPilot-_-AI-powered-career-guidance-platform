@@ -34,6 +34,10 @@ const PapersPage = lazy(() => import('./pages/PapersPage'));
 const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const StudyGroupCreatePage = lazy(() => import('./pages/StudyGroupCreatePage'));
+const StudyGroupJoinPage = lazy(() => import('./pages/StudyGroupJoinPage'));
+const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
 
 const AccommodationSearchPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
@@ -164,9 +168,17 @@ function App() {
             
             {/* Previous Year Papers Routes */}
             <Route path="/papers" element={<PapersPage />} />
+            <Route path="/papers/group/create" element={<ProtectedRoute><StudyGroupCreatePage /></ProtectedRoute>} />
+            <Route path="/papers/group/:id" element={<ProtectedRoute><StudyGroupLobbyPage /></ProtectedRoute>} />
             <Route path="/papers/exam/:attemptId" element={<ProtectedRoute><ExamPage /></ProtectedRoute>} />
             <Route path="/papers/exam/:attemptId/result" element={<ProtectedRoute><ExamResultPage /></ProtectedRoute>} />
             <Route path="/papers/:category" element={<PapersCategoryPage />} />
+
+            {/* Student Progress Dashboard */}
+            <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+
+            {/* Study Groups — Join via invite code (public) */}
+            <Route path="/join/:inviteCode" element={<StudyGroupJoinPage />} />
             
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />
