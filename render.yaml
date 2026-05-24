@@ -218,6 +218,46 @@ services:
       - key: GROQ_API_KEY
         sync: false
 
+  - type: web
+    name: careerpilot-study-groups-service
+    runtime: node
+    region: singapore
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build -w backend/study-groups-service
+    startCommand: node backend/study-groups-service/dist/index.js
+    healthCheckPath: /health
+    # Socket.io requires persistent connections — enable HTTP/WS keep-alive
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: STUDY_GROUPS_SERVICE_PORT
+        value: "3014"
+      - key: PORT
+        value: "3014"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      # JWT_SECRET must match auth-service exactly — JWTs issued by auth-service
+      # are verified here. Omitting causes 401 on all protected group endpoints.
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+
   - type: static
     name: careerpilot-frontend
     rootDir: frontend
@@ -228,6 +268,8 @@ services:
       - key: REACT_APP_API_URL
         sync: false
       - key: REACT_APP_AI_API_URL
+        sync: false
+      - key: REACT_APP_STUDY_GROUPS_API_URL
         sync: false
       - key: REACT_APP_FIREBASE_API_KEY
         sync: false

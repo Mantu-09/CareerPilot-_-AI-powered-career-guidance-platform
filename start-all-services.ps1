@@ -58,7 +58,8 @@ $services = @(
     @{ Name = "Teacher Service";       Dir = "teacher-service";        Port = 3010 },
     @{ Name = "Chatbot Service";       Dir = "chatbot-service";        Port = 3011 },
     @{ Name = "Papers Service";        Dir = "papers-service";         Port = 3012 },
-    @{ Name = "AI Service";            Dir = "ai-service";             Port = 3013 }
+    @{ Name = "AI Service";            Dir = "ai-service";             Port = 3013 },
+    @{ Name = "Study Groups Service";   Dir = "study-groups-service";   Port = 3014 }
 )
 
 function Test-PortInUse {
@@ -69,7 +70,7 @@ function Test-PortInUse {
 
 # ── Start backend services ──
 Write-Host ""
-Write-Host "Starting 11 backend services..." -ForegroundColor Cyan
+Write-Host "Starting 12 backend services..." -ForegroundColor Cyan
 Write-Host ""
 
 foreach ($svc in $services) {

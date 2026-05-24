@@ -41,6 +41,7 @@ RUN cd backend/chatbot-service && npx tsc --skipLibCheck || true
 RUN cd backend/papers-service && npx tsc --skipLibCheck || true
 RUN cd backend/study-planner-service && npx tsc --skipLibCheck || true
 RUN cd backend/assessment-service && npx tsc --skipLibCheck || true
+RUN cd backend/study-groups-service && npx tsc --skipLibCheck || true
 
 # Stage 2: Production image
 FROM node:20-alpine AS production
@@ -80,6 +81,7 @@ COPY --from=builder /app/backend/chatbot-service/dist backend/chatbot-service/di
 COPY --from=builder /app/backend/papers-service/dist backend/papers-service/dist
 COPY --from=builder /app/backend/study-planner-service/dist backend/study-planner-service/dist
 COPY --from=builder /app/backend/assessment-service/dist backend/assessment-service/dist
+COPY --from=builder /app/backend/study-groups-service/dist backend/study-groups-service/dist
 
 # Create log directories
 RUN mkdir -p backend/auth-service/logs backend/teacher-service/logs \
@@ -94,6 +96,6 @@ HEALTHCHECK --interval=30s --timeout=10s --start-period=40s --retries=3 \
 
 ENV NODE_ENV=production
 
-EXPOSE 3001 3003 3004 3005 3007 3008 3009 3010 3011
+EXPOSE 3001 3003 3004 3005 3007 3008 3009 3010 3011 3012 3013 3014
 
 CMD ["node", "backend/auth-service/dist/index.js"]

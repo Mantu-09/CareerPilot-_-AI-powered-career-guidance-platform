@@ -16,6 +16,7 @@
     "backend/papers-service",
     "backend/study-planner-service",
     "backend/ai-service",
+    "backend/study-groups-service",
     "frontend"
   ],
   "scripts": {
@@ -39,6 +40,7 @@
     "start:chatbot": "cd backend/chatbot-service && NODE_ENV=production node dist/index.js",
     "start:assessment": "cd backend/assessment-service && NODE_ENV=production node dist/index.js",
     "start:ai": "cd backend/ai-service && NODE_ENV=production node dist/index.js",
+    "start:study-groups": "cd backend/study-groups-service && NODE_ENV=production node dist/index.js",
     "sync:embeddings": "cd backend/ai-service && npx ts-node src/scripts/syncEmbeddings.ts",
     "docker:build": "docker-compose build",
     "docker:up": "docker-compose up -d",
