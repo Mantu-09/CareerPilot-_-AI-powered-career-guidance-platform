@@ -1,0 +1,809 @@
+import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  Filter, X, Download, BookOpen, Bookmark, BookmarkCheck,
+  ChevronLeft, ChevronRight, Search, SlidersHorizontal,
+  Star, Clock, FileText, Award, TrendingDown, CheckCircle,
+  PlayCircle, Globe, Languages, AlertCircle, Loader2, ArrowLeft,
+  BarChart2, Eye
+} from 'lucide-react';
+import papersApi, { Paper, Board, Subject } from '../services/papersApi';
+import examApi from '../services/examApi';
+
+// ─── Category Config ──────────────────────────────────────────────────────────
+const CATEGORY_CONFIG: Record<string, {
+  title: string; emoji: string; slug: string;
+  gradient: string; accent: string; description: string; color: string;
+}> = {
+  school: {
+    title: 'School Board Exams', emoji: '🎓', slug: 'school',
+    gradient: 'from-blue-600 via-indigo-600 to-violet-700',
+    accent: 'blue', color: '#4f46e5',
+    description: 'Previous year papers for Class 10, 11 & 12 from CBSE, ICSE & State Boards',
+  },
+  college: {
+    title: 'College & University', emoji: '🏛️', slug: 'college',
+    gradient: 'from-purple-600 via-fuchsia-500 to-pink-600',
+    accent: 'purple', color: '#9333ea',
+    description: 'Semester papers for B.Tech, BCA, MBA, MCA and more from top universities',
+  },
+  competitive: {
+    title: 'Competitive Exams', emoji: '🏆', slug: 'competitive',
+    gradient: 'from-orange-500 via-red-500 to-rose-600',
+    accent: 'orange', color: '#f97316',
+    description: 'JEE, NEET, UPSC, SSC, Banking exams — ace every competitive exam',
+  },
+};
+
+// ─── Difficulty badge ─────────────────────────────────────────────────────────
+const DifficultyBadge: React.FC<{ difficulty?: string }> = ({ difficulty }) => {
+  if (!difficulty) return null;
+  const map: Record<string, string> = {
+    easy: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+    medium: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+    hard: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+  };
+  return (
+    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 text-gray-600'}`}>
+      {difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
+    </span>
+  );
+};
+
+// ─── Skeleton Card ────────────────────────────────────────────────────────────
+const SkeletonCard = () => (
+  <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 animate-pulse">
+    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
+    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4" />
+    <div className="flex gap-2 mb-4">
+      <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-16" />
+      <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-20" />
+    </div>
+    <div className="flex gap-2">
+      <div className="h-9 bg-gray-200 dark:bg-gray-700 rounded-lg flex-1" />
+      <div className="h-9 bg-gray-200 dark:bg-gray-700 rounded-lg flex-1" />
+    </div>
+  </div>
+);
+
+// ─── Paper Card ───────────────────────────────────────────────────────────────
+interface PaperCardProps {
+  paper: Paper;
+  category: string;
+  bookmarked: boolean;
+  onBookmark: (id: string) => void;
+  onDownload: (paper: Paper) => void;
+  onPractice: (paper: Paper) => void;
+  onViewDetail: (paper: Paper) => void;
+}
+
+const PaperCard: React.FC<PaperCardProps> = ({
+  paper, category, bookmarked, onBookmark, onDownload, onPractice, onViewDetail
+}) => {
+  const accentMap: Record<string, string> = {
+    school: 'border-blue-200 dark:border-blue-800 hover:border-blue-400 dark:hover:border-blue-500',
+    college: 'border-purple-200 dark:border-purple-800 hover:border-purple-400 dark:hover:border-purple-500',
+    competitive: 'border-orange-200 dark:border-orange-800 hover:border-orange-400 dark:hover:border-orange-500',
+  };
+  const accentBtn: Record<string, string> = {
+    school: 'bg-blue-600 hover:bg-blue-700',
+    college: 'bg-purple-600 hover:bg-purple-700',
+    competitive: 'bg-orange-600 hover:bg-orange-700',
+  };
+  const accentOutline: Record<string, string> = {
+    school: 'border-blue-500 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950',
+    college: 'border-purple-500 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950',
+    competitive: 'border-orange-500 text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950',
+  };
+
+  return (
+    <motion.div
+      layout
+      className={`bg-white dark:bg-gray-800 rounded-2xl border-2 ${accentMap[category] || 'border-gray-200 dark:border-gray-700'} transition-all duration-300 hover:shadow-xl dark:hover:shadow-gray-900/50 hover:-translate-y-1 flex flex-col overflow-hidden group`}
+    >
+      {/* Card Header */}
+      <div className="p-5 flex-1 cursor-pointer" onClick={() => onViewDetail(paper)}>
+        <div className="flex items-start justify-between gap-2 mb-3">
+          <h3 className="font-bold text-gray-900 dark:text-white text-sm leading-snug line-clamp-2 flex-1">
+            {paper.title}
+          </h3>
+          <button
+            id={`bookmark-${paper.id}`}
+            onClick={(e) => { e.stopPropagation(); onBookmark(paper.id); }}
+            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${bookmarked ? 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400' : 'text-gray-400 hover:text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'}`}
+            title={bookmarked ? 'Remove bookmark' : 'Bookmark paper'}
+          >
+            {bookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+          </button>
+        </div>
+
+        {/* Badges row 1 */}
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          <span className="px-2 py-0.5 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-semibold">
+            {paper.year}
+          </span>
+          {paper.subject?.name && (
+            <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-xs">
+              {paper.subject.name}
+            </span>
+          )}
+          {paper.board?.shortName && (
+            <span className="px-2 py-0.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-full text-xs">
+              {paper.board.shortName}
+            </span>
+          )}
+          {paper.classLevel && (
+            <span className="px-2 py-0.5 bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 rounded-full text-xs">
+              Class {paper.classLevel}
+            </span>
+          )}
+        </div>
+
+        {/* Badges row 2 */}
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          <DifficultyBadge difficulty={paper.difficulty} />
+          {paper.hasSolution && (
+            <span className="px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 rounded-full text-xs font-medium flex items-center gap-1">
+              <CheckCircle size={10} /> Solutions
+            </span>
+          )}
+          {(paper as any).hasDigitalExam && (
+            <span className="px-2 py-0.5 bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 rounded-full text-xs font-medium flex items-center gap-1">
+              <PlayCircle size={10} /> Practice
+            </span>
+          )}
+          {/* Language badges */}
+          <span className="px-2 py-0.5 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full text-xs">🇬🇧 EN</span>
+          {(paper as any).languageHiUrl && (
+            <span className="px-2 py-0.5 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-full text-xs">🇮🇳 HI</span>
+          )}
+        </div>
+
+        {/* Download count */}
+        <div className="flex items-center gap-1 text-gray-400 dark:text-gray-500 text-xs">
+          <Download size={11} />
+          <span>{paper.downloadCount.toLocaleString()} downloads</span>
+          {paper.totalMarks && (
+            <>
+              <span className="mx-1">·</span>
+              <Award size={11} />
+              <span>{paper.totalMarks} marks</span>
+            </>
+          )}
+          {(paper as any).durationMinutes && (
+            <>
+              <span className="mx-1">·</span>
+              <Clock size={11} />
+              <span>{(paper as any).durationMinutes}m</span>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Card Actions */}
+      <div className="px-5 pb-5 flex gap-2">
+        <button
+          id={`download-${paper.id}`}
+          onClick={() => onDownload(paper)}
+          className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl text-white text-sm font-medium transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}
+        >
+          <Download size={14} /> Download
+        </button>
+        {(paper as any).hasDigitalExam && (
+          <button
+            id={`practice-${paper.id}`}
+            onClick={() => onPractice(paper)}
+            className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl border-2 text-sm font-medium transition-all ${accentOutline[category] || 'border-indigo-500 text-indigo-600'}`}
+          >
+            <PlayCircle size={14} /> Practice
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+};
+
+// ─── Paper Detail Modal ───────────────────────────────────────────────────────
+interface DetailModalProps {
+  paper: Paper | null;
+  category: string;
+  onClose: () => void;
+  onDownload: (paper: Paper) => void;
+  onPractice: (paper: Paper) => void;
+}
+
+const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose, onDownload, onPractice }) => {
+  const [lang, setLang] = useState<'en' | 'hi'>('en');
+  if (!paper) return null;
+
+  const accentBtn: Record<string, string> = {
+    school: 'bg-blue-600 hover:bg-blue-700',
+    college: 'bg-purple-600 hover:bg-purple-700',
+    competitive: 'bg-orange-600 hover:bg-orange-700',
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <motion.div
+        initial={{ scale: 0.92, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        exit={{ scale: 0.92, opacity: 0, y: 20 }}
+        transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+        className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal header */}
+        <div className={`bg-gradient-to-r ${CATEGORY_CONFIG[category]?.gradient || 'from-indigo-600 to-purple-600'} p-6 rounded-t-3xl relative`}>
+          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
+            <X size={16} />
+          </button>
+          <div className="text-white">
+            <div className="flex flex-wrap gap-2 mb-3">
+              <span className="px-3 py-1 bg-white/20 rounded-full text-sm">{paper.year}</span>
+              {paper.subject?.name && <span className="px-3 py-1 bg-white/20 rounded-full text-sm">{paper.subject.name}</span>}
+            </div>
+            <h2 className="text-xl font-bold leading-tight">{paper.title}</h2>
+            {paper.description && <p className="text-white/80 text-sm mt-2">{paper.description}</p>}
+          </div>
+        </div>
+
+        <div className="p-6 space-y-6">
+          {/* Metadata grid */}
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { label: 'Year', value: paper.year },
+              { label: 'Subject', value: paper.subject?.name || '—' },
+              { label: 'Board / Exam', value: paper.board?.name || paper.examType?.name || '—' },
+              { label: 'Class', value: paper.classLevel ? `Class ${paper.classLevel}` : '—' },
+              { label: 'Total Marks', value: paper.totalMarks || '—' },
+              { label: 'Duration', value: (paper as any).durationMinutes ? `${(paper as any).durationMinutes} min` : '—' },
+              { label: 'Difficulty', value: paper.difficulty || '—' },
+              { label: 'Downloads', value: paper.downloadCount.toLocaleString() },
+            ].map(({ label, value }) => (
+              <div key={label} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+                <div className="text-xs text-gray-500 dark:text-gray-400 mb-0.5">{label}</div>
+                <div className="text-sm font-semibold text-gray-800 dark:text-gray-100">{String(value)}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Download Section */}
+          <div>
+            <h3 className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-3 flex items-center gap-2">
+              <Download size={14} /> Download Paper
+            </h3>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={() => onDownload(paper)} className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-white text-sm font-medium transition-all ${accentBtn[category] || 'bg-indigo-600 hover:bg-indigo-700'}`}>
+                🇬🇧 Download English
+              </button>
+              {(paper as any).languageHiUrl && (
+                <button onClick={() => onDownload({ ...paper, fileUrl: (paper as any).languageHiUrl })} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-medium transition-all">
+                  🇮🇳 Download Hindi
+                </button>
+              )}
+              {paper.hasSolution && (
+                <button onClick={() => window.open((paper as any).solutionEnUrl || paper.solutionUrl || '#', '_blank')} className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium transition-all">
+                  <CheckCircle size={14} /> Solutions (EN)
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Practice Section */}
+          {(paper as any).hasDigitalExam && (
+            <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 rounded-2xl p-5">
+              <h3 className="text-sm font-bold text-violet-800 dark:text-violet-300 mb-3 flex items-center gap-2">
+                <PlayCircle size={14} /> Practice Exam
+              </h3>
+              <div className="grid grid-cols-3 gap-3 mb-4 text-center">
+                <div>
+                  <div className="text-lg font-bold text-violet-700 dark:text-violet-300">—</div>
+                  <div className="text-xs text-gray-500">Questions</div>
+                </div>
+                <div>
+                  <div className="text-lg font-bold text-violet-700 dark:text-violet-300">{paper.totalMarks || '—'}</div>
+                  <div className="text-xs text-gray-500">Total Marks</div>
+                </div>
+                <div>
+                  <div className="text-lg font-bold text-violet-700 dark:text-violet-300">{(paper as any).durationMinutes ? `${(paper as any).durationMinutes}m` : '—'}</div>
+                  <div className="text-xs text-gray-500">Duration</div>
+                </div>
+              </div>
+              <div className="flex gap-3 mb-3">
+                <span className="text-sm text-gray-600 dark:text-gray-400 self-center">Language:</span>
+                <div className="flex gap-2">
+                  {(['en', 'hi'] as const).map((l) => (
+                    <button key={l} onClick={() => setLang(l)} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${lang === l ? 'bg-violet-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600'}`}>
+                      {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <button onClick={() => onPractice(paper)} className="w-full py-3 bg-violet-600 hover:bg-violet-700 text-white rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                <PlayCircle size={16} /> Start Practice Exam
+              </button>
+            </div>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+// ─── Main Page ────────────────────────────────────────────────────────────────
+const PapersCategoryPage: React.FC = () => {
+  const { category = 'school' } = useParams<{ category: string }>();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const config = CATEGORY_CONFIG[category] || CATEGORY_CONFIG.school;
+
+  const [papers, setPapers] = useState<Paper[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [boards, setBoards] = useState<Board[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>([]);
+  const [years, setYears] = useState<number[]>([]);
+  const [totalPapers, setTotalPapers] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
+  const [bookmarks, setBookmarks] = useState<Set<string>>(new Set());
+  const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'year');
+  const [examStarting, setExamStarting] = useState<string | null>(null);
+
+  const LIMIT = 12;
+
+  // Read filters from URL
+  const getFilter = (key: string) => searchParams.get(key) || '';
+  const setFilter = (key: string, value: string) => {
+    const newParams = new URLSearchParams(searchParams);
+    if (value) newParams.set(key, value);
+    else newParams.delete(key);
+    newParams.set('page', '1');
+    setSearchParams(newParams);
+  };
+
+  const activeFilterCount = Array.from(searchParams.entries())
+    .filter(([k]) => !['page', 'sort'].includes(k)).length;
+
+  const clearFilters = () => {
+    const newParams = new URLSearchParams();
+    newParams.set('page', '1');
+    setSearchParams(newParams);
+  };
+
+  // Fetch meta data
+  useEffect(() => {
+    Promise.all([
+      papersApi.getBoards(),
+      papersApi.getSubjects(),
+      papersApi.getAvailableYears(),
+    ]).then(([b, s, y]) => {
+      setBoards(b);
+      setSubjects(s);
+      setYears(y);
+    });
+
+    // Load bookmarks
+    const saved = localStorage.getItem('paper_bookmarks');
+    if (saved) setBookmarks(new Set(JSON.parse(saved)));
+  }, []);
+
+  // Fetch papers
+  const fetchPapers = useCallback(async () => {
+    setLoading(true);
+    try {
+      const params: any = {
+        category,
+        page: Number(searchParams.get('page') || 1),
+        limit: LIMIT,
+        sortBy: searchParams.get('sort') || 'year',
+      };
+      const filterKeys = ['classLevel', 'board', 'subject', 'stream', 'year', 'state', 'semester', 'examType', 'hasSolution'];
+      filterKeys.forEach(k => {
+        const v = searchParams.get(k);
+        if (v) params[k] = k === 'year' || k === 'semester' ? Number(v) : v;
+      });
+      if (searchParams.get('hasDigitalExam')) params.hasDigitalExam = true;
+
+      const result = await papersApi.searchPapers(params);
+      setPapers(result.papers);
+      setTotalPapers(result.pagination.total);
+      setTotalPages(result.pagination.totalPages);
+      setCurrentPage(result.pagination.page);
+    } catch (err) {
+      console.error('Failed to fetch papers:', err);
+    }
+    setLoading(false);
+  }, [category, searchParams]);
+
+  useEffect(() => { fetchPapers(); }, [fetchPapers]);
+
+  const handleBookmark = (paperId: string) => {
+    setBookmarks(prev => {
+      const next = new Set(prev);
+      if (next.has(paperId)) next.delete(paperId);
+      else next.add(paperId);
+      localStorage.setItem('paper_bookmarks', JSON.stringify(Array.from(next)));
+      return next;
+    });
+    papersApi.toggleBookmark?.(paperId).catch(() => {});
+  };
+
+  const handleDownload = async (paper: Paper) => {
+    try {
+      const { downloadUrl } = await papersApi.downloadPaper(paper.id) as any;
+      window.open(downloadUrl, '_blank');
+    } catch {
+      const url = (paper as any).languageEnUrl || paper.fileUrl;
+      if (url) window.open(url, '_blank');
+    }
+  };
+
+  const handlePractice = async (paper: Paper) => {
+    setExamStarting(paper.id);
+    try {
+      const attempt = await examApi.startExam(paper.id, 'en');
+      navigate(`/papers/exam/${attempt.id}`);
+    } catch (err: any) {
+      alert(err?.response?.data?.message || 'Failed to start exam. Please try again.');
+    }
+    setExamStarting(null);
+  };
+
+  const handlePageChange = (page: number) => {
+    const newParams = new URLSearchParams(searchParams);
+    newParams.set('page', String(page));
+    setSearchParams(newParams);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const yearOptions = years.length > 0 ? years : Array.from({ length: 15 }, (_, i) => 2024 - i);
+
+  // ─── Filter Sidebar Content ──────────────────────────────────────────────
+  const FilterSidebar = () => (
+    <div className="space-y-6">
+      {/* Active filter count + clear */}
+      <div className="flex items-center justify-between">
+        <span className="font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+          <Filter size={16} /> Filters
+          {activeFilterCount > 0 && (
+            <span className="w-5 h-5 bg-indigo-600 text-white rounded-full text-xs flex items-center justify-center">{activeFilterCount}</span>
+          )}
+        </span>
+        {activeFilterCount > 0 && (
+          <button onClick={clearFilters} className="text-xs text-red-500 hover:text-red-600 font-medium">Clear all</button>
+        )}
+      </div>
+
+      {/* School-specific filters */}
+      {category === 'school' && (
+        <>
+          {/* Class pills */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Class</label>
+            <div className="flex gap-2 flex-wrap">
+              {['10', '11', '12'].map(cls => (
+                <button key={cls} id={`filter-class-${cls}`}
+                  onClick={() => setFilter('classLevel', getFilter('classLevel') === cls ? '' : cls)}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${getFilter('classLevel') === cls ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
+                >Class {cls}</button>
+              ))}
+            </div>
+          </div>
+
+          {/* Stream pills */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Stream</label>
+            <div className="flex gap-2 flex-wrap">
+              {[['science', 'Science'], ['commerce', 'Commerce'], ['arts', 'Arts']].map(([val, label]) => (
+                <button key={val} id={`filter-stream-${val}`}
+                  onClick={() => setFilter('stream', getFilter('stream') === val ? '' : val)}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${getFilter('stream') === val ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
+                >{label}</button>
+              ))}
+            </div>
+          </div>
+
+          {/* Board dropdown */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Board</label>
+            <select id="filter-board" value={getFilter('board')} onChange={e => setFilter('board', e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="">All Boards</option>
+              {boards.filter(b => b.type === 'central' || b.type === 'state').map(b => (
+                <option key={b.id} value={b.slug}>{b.shortName}</option>
+              ))}
+            </select>
+          </div>
+        </>
+      )}
+
+      {/* College-specific filters */}
+      {category === 'college' && (
+        <>
+          <div>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Course</label>
+            <select id="filter-course" value={getFilter('examType')} onChange={e => setFilter('examType', e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+              <option value="">All Courses</option>
+              {['btech', 'bca', 'mba', 'mca', 'bsc', 'bcom', 'ba'].map(c => (
+                <option key={c} value={c}>{c.toUpperCase()}</option>
+              ))}
+            </select>
+          </div>
+          {/* Semester pills */}
+          <div>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Semester</label>
+            <div className="flex gap-1.5 flex-wrap">
+              {[1,2,3,4,5,6,7,8].map(sem => (
+                <button key={sem} id={`filter-sem-${sem}`}
+                  onClick={() => setFilter('semester', getFilter('semester') === String(sem) ? '' : String(sem))}
+                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-all border ${getFilter('semester') === String(sem) ? 'bg-purple-600 border-purple-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-purple-400'}`}
+                >{sem}</button>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Competitive-specific filters */}
+      {category === 'competitive' && (
+        <div>
+          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Exam</label>
+          <select id="filter-exam" value={getFilter('examType')} onChange={e => setFilter('examType', e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+            <option value="">All Exams</option>
+            <optgroup label="Engineering">
+              <option value="jee-main">JEE Main</option>
+              <option value="jee-advanced">JEE Advanced</option>
+              <option value="gate">GATE</option>
+            </optgroup>
+            <optgroup label="Medical">
+              <option value="neet-ug">NEET UG</option>
+            </optgroup>
+            <optgroup label="Government">
+              <option value="ssc-cgl">SSC CGL</option>
+              <option value="upsc-prelims">UPSC Prelims</option>
+              <option value="ibps-po">IBPS PO</option>
+              <option value="rrb-ntpc">RRB NTPC</option>
+            </optgroup>
+            <optgroup label="Management">
+              <option value="cat">CAT</option>
+            </optgroup>
+          </select>
+        </div>
+      )}
+
+      {/* Common filters */}
+      <div>
+        <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Subject</label>
+        <select id="filter-subject" value={getFilter('subject')} onChange={e => setFilter('subject', e.target.value)}
+          className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+          <option value="">All Subjects</option>
+          {subjects.map(s => <option key={s.id} value={s.slug}>{s.name}</option>)}
+        </select>
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Year</label>
+        <select id="filter-year" value={getFilter('year')} onChange={e => setFilter('year', e.target.value)}
+          className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+          <option value="">All Years</option>
+          {yearOptions.map(y => <option key={y} value={y}>{y}</option>)}
+        </select>
+      </div>
+
+      {/* Toggle filters */}
+      <div className="space-y-3">
+        {[
+          { key: 'hasSolution', label: 'With Solutions', icon: CheckCircle },
+          ...(category !== 'college' ? [{ key: 'hasDigitalExam', label: 'Practice Available', icon: PlayCircle }] : []),
+        ].map(({ key, label, icon: Icon }) => (
+          <label key={key} className="flex items-center justify-between cursor-pointer group">
+            <span className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+              <Icon size={14} className="text-gray-400" /> {label}
+            </span>
+            <div
+              onClick={() => setFilter(key, getFilter(key) ? '' : 'true')}
+              className={`w-10 h-5 rounded-full transition-all relative cursor-pointer ${getFilter(key) ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-600'}`}
+            >
+              <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${getFilter(key) ? 'left-5' : 'left-0.5'}`} />
+            </div>
+          </label>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      {/* Hero Banner */}
+      <div className={`bg-gradient-to-r ${config.gradient} relative overflow-hidden`}>
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute -top-20 -right-20 w-96 h-96 bg-white rounded-full" />
+          <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-white rounded-full" />
+        </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10">
+          <button onClick={() => navigate('/papers')} className="flex items-center gap-1.5 text-white/80 hover:text-white mb-4 text-sm transition-colors">
+            <ArrowLeft size={16} /> Back to Papers
+          </button>
+          <div className="flex items-center gap-3 mb-2">
+            <span className="text-4xl">{config.emoji}</span>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-white">{config.title}</h1>
+          </div>
+          <p className="text-white/80 text-lg max-w-2xl">{config.description}</p>
+          <div className="mt-4 flex items-center gap-4">
+            <div className="bg-white/20 rounded-xl px-4 py-2 text-white font-semibold">
+              {totalPapers.toLocaleString()} papers found
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        <div className="flex gap-8">
+          {/* Sidebar — desktop */}
+          <aside className="hidden lg:block w-72 flex-shrink-0">
+            <div className="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <FilterSidebar />
+            </div>
+          </aside>
+
+          {/* Main content */}
+          <div className="flex-1 min-w-0">
+            {/* Sort + filter toggle */}
+            <div className="flex items-center justify-between mb-6 gap-4">
+              <div className="text-sm text-gray-600 dark:text-gray-400">
+                {loading ? 'Loading...' : `Showing ${papers.length} of ${totalPapers} papers`}
+              </div>
+              <div className="flex items-center gap-3">
+                <select
+                  value={sortBy}
+                  onChange={e => { setSortBy(e.target.value); setFilter('sort', e.target.value); }}
+                  className="px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500"
+                >
+                  <option value="year">Newest First</option>
+                  <option value="downloads">Most Downloaded</option>
+                  <option value="recent">Recently Added</option>
+                </select>
+                <button
+                  onClick={() => setSidebarOpen(true)}
+                  className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300"
+                >
+                  <SlidersHorizontal size={16} />
+                  Filters {activeFilterCount > 0 && <span className="bg-indigo-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">{activeFilterCount}</span>}
+                </button>
+              </div>
+            </div>
+
+            {/* Papers Grid */}
+            {loading ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                {Array(6).fill(0).map((_, i) => <SkeletonCard key={i} />)}
+              </div>
+            ) : papers.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-24 text-center">
+                <FileText size={48} className="text-gray-300 dark:text-gray-600 mb-4" />
+                <h3 className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-2">No papers found</h3>
+                <p className="text-gray-500 dark:text-gray-400 mb-6">Try adjusting your filters to see more results</p>
+                <button onClick={clearFilters} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition-all">
+                  Clear Filters
+                </button>
+              </div>
+            ) : (
+              <motion.div
+                className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5"
+                initial="hidden"
+                animate="visible"
+                variants={{ visible: { transition: { staggerChildren: 0.05 } } }}
+              >
+                {papers.map((paper) => (
+                  <motion.div
+                    key={paper.id}
+                    variants={{
+                      hidden: { opacity: 0, y: 20 },
+                      visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 200, damping: 20 } }
+                    }}
+                  >
+                    <PaperCard
+                      paper={paper}
+                      category={category}
+                      bookmarked={bookmarks.has(paper.id)}
+                      onBookmark={handleBookmark}
+                      onDownload={handleDownload}
+                      onPractice={handlePractice}
+                      onViewDetail={setSelectedPaper}
+                    />
+                    {examStarting === paper.id && (
+                      <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center">
+                        <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 flex flex-col items-center gap-4">
+                          <Loader2 className="animate-spin text-indigo-600" size={32} />
+                          <p className="font-semibold text-gray-800 dark:text-gray-100">Starting exam...</p>
+                        </div>
+                      </div>
+                    )}
+                  </motion.div>
+                ))}
+              </motion.div>
+            )}
+
+            {/* Pagination */}
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2 mt-10">
+                <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}
+                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                  <ChevronLeft size={18} />
+                </button>
+                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                  let page = i + 1;
+                  if (totalPages > 5 && currentPage > 3) page = currentPage - 2 + i;
+                  if (page > totalPages) return null;
+                  return (
+                    <button key={page} onClick={() => handlePageChange(page)}
+                      className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${page === currentPage ? 'bg-indigo-600 text-white shadow-md' : 'border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                      {page}
+                    </button>
+                  );
+                })}
+                <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}
+                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile filter drawer */}
+      <AnimatePresence>
+        {sidebarOpen && (
+          <>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
+            <motion.div
+              initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }}
+              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+              className="fixed inset-y-0 left-0 z-50 w-80 bg-white dark:bg-gray-900 shadow-2xl overflow-y-auto p-6 lg:hidden"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="font-bold text-gray-800 dark:text-gray-100 text-lg">Filters</h2>
+                <button onClick={() => setSidebarOpen(false)} className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
+                  <X size={16} />
+                </button>
+              </div>
+              <FilterSidebar />
+              <button onClick={() => setSidebarOpen(false)}
+                className={`w-full mt-6 py-3 rounded-xl text-white font-semibold bg-gradient-to-r ${config.gradient}`}>
+                Apply Filters
+              </button>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Paper Detail Modal */}
+      <AnimatePresence>
+        {selectedPaper && (
+          <PaperDetailModal
+            paper={selectedPaper}
+            category={category}
+            onClose={() => setSelectedPaper(null)}
+            onDownload={handleDownload}
+            onPractice={handlePractice}
+          />
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default PapersCategoryPage;

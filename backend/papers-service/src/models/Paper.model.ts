@@ -61,13 +61,40 @@ export interface PaperAttributes {
   
   uploadedBy?: string;
   verifiedBy?: string;
-  
+
+  // Multi-language PDF URLs
+  languageEnUrl?: string;
+  languageHiUrl?: string;
+  solutionEnUrl?: string;
+  solutionHiUrl?: string;
+
+  // Digital Exam Support
+  hasDigitalExam?: boolean;
+  durationMinutes?: number;
+  createdBy?: string;
+
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-interface PaperCreationAttributes extends Optional<PaperAttributes, 
-  'id' | 'downloadCount' | 'viewCount' | 'ratingCount' | 'isVerified' | 'isFeatured' | 'isActive' | 'createdAt' | 'updatedAt'> {}
+interface PaperCreationAttributes extends Optional<PaperAttributes,
+  | 'id'
+  | 'downloadCount'
+  | 'viewCount'
+  | 'ratingCount'
+  | 'isVerified'
+  | 'isFeatured'
+  | 'isActive'
+  | 'languageEnUrl'
+  | 'languageHiUrl'
+  | 'solutionEnUrl'
+  | 'solutionHiUrl'
+  | 'hasDigitalExam'
+  | 'durationMinutes'
+  | 'createdBy'
+  | 'createdAt'
+  | 'updatedAt'
+> {}
 
 export class Paper extends Model<PaperAttributes, PaperCreationAttributes> implements PaperAttributes {
   public id!: string;
@@ -118,7 +145,15 @@ export class Paper extends Model<PaperAttributes, PaperCreationAttributes> imple
   
   public uploadedBy?: string;
   public verifiedBy?: string;
-  
+
+  public languageEnUrl?: string;
+  public languageHiUrl?: string;
+  public solutionEnUrl?: string;
+  public solutionHiUrl?: string;
+  public hasDigitalExam?: boolean;
+  public durationMinutes?: number;
+  public createdBy?: string;
+
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 }
@@ -293,6 +328,42 @@ Paper.init(
     verifiedBy: {
       type: DataTypes.UUID,
       allowNull: true,
+    },
+    languageEnUrl: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'language_en_url',
+    },
+    languageHiUrl: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'language_hi_url',
+    },
+    solutionEnUrl: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'solution_en_url',
+    },
+    solutionHiUrl: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'solution_hi_url',
+    },
+    hasDigitalExam: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+      field: 'has_digital_exam',
+    },
+    durationMinutes: {
+      type: DataTypes.INTEGER,
+      allowNull: true,
+      field: 'duration_minutes',
+    },
+    createdBy: {
+      type: DataTypes.UUID,
+      allowNull: true,
+      field: 'created_by',
     },
   },
   {

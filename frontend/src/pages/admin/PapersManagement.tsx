@@ -1,275 +1,87 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import {
-  Search,
-  Plus,
-  Edit,
-  Trash2,
-  Eye,
-  FileText,
-  Download,
-  Upload,
-  X,
-  Save,
-  AlertCircle,
-  Star,
-  TrendingUp,
-  BarChart3,
-  RefreshCw
+  Search, Plus, Edit, Trash2, Eye, FileText, Download,
+  Upload, Star, TrendingUp, BarChart3, RefreshCw, BookOpen,
+  AlertCircle, ToggleLeft, ToggleRight
 } from 'lucide-react';
-import { API_BASE_URL } from '../../config/apiBaseUrl';
-
-interface Paper {
-  id: string;
-  title: string;
-  category: 'school' | 'college' | 'competitive';
-  board: string;
-  subject: string;
-  year: number;
-  classLevel?: string;
-  semester?: number;
-  examType?: string;
-  stream?: string;
-  state?: string;
-  language: string;
-  difficulty: 'easy' | 'medium' | 'hard' | 'expert';
-  hasSolution: boolean;
-  downloadCount: number;
-  rating: number;
-  isVerified: boolean;
-  isFeatured: boolean;
-  status: 'active' | 'inactive' | 'pending';
-  fileUrl?: string;
-  createdAt: string;
-}
-
-interface PaperStats {
-  totalPapers: number;
-  totalDownloads: number;
-  activeUsers: number;
-  pendingApprovals: number;
-  categoryBreakdown: { category: string; count: number }[];
-  topDownloaded: { title: string; downloads: number }[];
-}
-
-
+import papersApi from '../../services/papersApi';
 
 const PapersManagement: React.FC = () => {
-  const [papers, setPapers] = useState<Paper[]>([]);
-  const [stats, setStats] = useState<PaperStats | null>(null);
+  const navigate = useNavigate();
+  const [papers, setPapers] = useState<any[]>([]);
+  const [stats, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [showModal, setShowModal] = useState(false);
-  const [modalMode, setModalMode] = useState<'create' | 'edit' | 'view'>('create');
-  const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
   const [search, setSearch] = useState('');
   const [filterCategory, setFilterCategory] = useState('');
-  const [filterStatus, setFilterStatus] = useState('');
-  const [activeTab, setActiveTab] = useState<'papers' | 'analytics' | 'bulk'>('papers');
-
-  // Form state
-  const [formData, setFormData] = useState<Partial<Paper>>({
-    title: '',
-    category: 'school',
-    board: '',
-    subject: '',
-    year: new Date().getFullYear(),
-    language: 'English',
-    difficulty: 'medium',
-    hasSolution: false,
-    isVerified: false,
-    isFeatured: false,
-    status: 'pending'
-  });
+  const [activeTab, setActiveTab] = useState<'papers' | 'analytics'>('papers');
 
   useEffect(() => {
-    fetchPapers();
-    fetchStats();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    fetchData();
   }, []);
 
-  const fetchPapers = async () => {
+  const fetchData = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/papers?limit=100`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      });
-      const data = await response.json();
-      if (data.success) {
-        setPapers(data.data.papers || []);
-      } else {
-        setEmptyPapers();
-      }
-    } catch (error) {
-      console.error('Failed to fetch papers:', error);
-      setEmptyPapers();
-    } finally {
-      setLoading(false);
+      const [papersRes, statsRes] = await Promise.all([
+        papersApi.searchPapers({ limit: 100 }),
+        papersApi.adminGetStats().catch(() => null),
+      ]);
+      setPapers(papersRes.papers || []);
+      setStats(statsRes);
+    } catch (err) {
+      console.error('Failed to fetch papers data:', err);
+      setPapers([]);
     }
-  };
-
-  const fetchStats = async () => {
-    try {
-      const token = localStorage.getItem('authToken');
-      const response = await fetch(`${API_BASE_URL}/papers/stats`, {
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        }
-      });
-      const data = await response.json();
-      if (data.success) {
-        setStats(data.data);
-      } else {
-        setEmptyStats();
-      }
-    } catch (error) {
-      setEmptyStats();
-    }
-  };
-
-  const setEmptyPapers = () => {
-    setPapers([]);
-  };
-
-  const setEmptyStats = () => {
-    setStats({
-      totalPapers: 0,
-      totalDownloads: 0,
-      activeUsers: 0,
-      pendingApprovals: 0,
-      categoryBreakdown: [],
-      topDownloaded: []
-    });
-  };
-
-  const handleCreate = () => {
-    setFormData({
-      title: '',
-      category: 'school',
-      board: '',
-      subject: '',
-      year: new Date().getFullYear(),
-      language: 'English',
-      difficulty: 'medium',
-      hasSolution: false,
-      isVerified: false,
-      isFeatured: false,
-      status: 'pending'
-    });
-    setModalMode('create');
-    setShowModal(true);
-  };
-
-  const handleEdit = (paper: Paper) => {
-    setSelectedPaper(paper);
-    setFormData(paper);
-    setModalMode('edit');
-    setShowModal(true);
-  };
-
-  const handleView = (paper: Paper) => {
-    setSelectedPaper(paper);
-    setModalMode('view');
-    setShowModal(true);
-  };
-
-  const handleSave = async () => {
-    try {
-      const token = localStorage.getItem('authToken');
-      const url = modalMode === 'create' 
-        ? `${API_BASE_URL}/papers` 
-        : `${API_BASE_URL}/papers/${selectedPaper?.id}`;
-      
-      const response = await fetch(url, {
-        method: modalMode === 'create' ? 'POST' : 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      if (response.ok) {
-        setShowModal(false);
-        fetchPapers();
-      }
-    } catch (error) {
-      console.error('Failed to save paper:', error);
-    }
+    setLoading(false);
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm('Are you sure you want to delete this paper?')) return;
-    
+    if (!window.confirm('Delete this paper? This action cannot be undone.')) return;
     try {
-      const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/papers/${id}`, {
-        method: 'DELETE',
-        headers: {
-          'Authorization': `Bearer ${token}`
-        }
-      });
-      fetchPapers();
-    } catch (error) {
-      console.error('Failed to delete paper:', error);
+      await papersApi.adminDeletePaper(id);
+      setPapers(prev => prev.filter(p => p.id !== id));
+    } catch (err: any) {
+      alert(err?.response?.data?.message || 'Failed to delete paper');
     }
   };
 
-  const handleToggleFeatured = async (paper: Paper) => {
+  const handleToggleStatus = async (paper: any) => {
     try {
-      const token = localStorage.getItem('authToken');
-      await fetch(`${API_BASE_URL}/papers/${paper.id}`, {
-        method: 'PUT',
-        headers: {
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ isFeatured: !paper.isFeatured })
-      });
-      fetchPapers();
-    } catch (error) {
-      console.error('Failed to toggle featured:', error);
+      const result = await papersApi.adminToggleStatus(paper.id);
+      setPapers(prev => prev.map(p => p.id === paper.id ? { ...p, isActive: result.isActive } : p));
+    } catch (err: any) {
+      alert(err?.response?.data?.message || 'Failed to toggle status');
     }
   };
 
-  const filteredPapers = papers.filter(paper => {
-    const matchesSearch = paper.title.toLowerCase().includes(search.toLowerCase()) ||
-                          paper.subject.toLowerCase().includes(search.toLowerCase()) ||
-                          paper.board.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory = !filterCategory || paper.category === filterCategory;
-    const matchesStatus = !filterStatus || paper.status === filterStatus;
-    return matchesSearch && matchesCategory && matchesStatus;
+  const filteredPapers = papers.filter(p => {
+    const matchSearch = !search || p.title.toLowerCase().includes(search.toLowerCase()) ||
+      p.subject?.name?.toLowerCase().includes(search.toLowerCase()) ||
+      p.board?.shortName?.toLowerCase().includes(search.toLowerCase());
+    const matchCat = !filterCategory || p.category?.slug === filterCategory;
+    return matchSearch && matchCat;
   });
 
-  const getCategoryColor = (category: string) => {
-    switch (category) {
-      case 'school': return 'bg-blue-100 text-blue-800';
-      case 'college': return 'bg-purple-100 text-purple-800';
-      case 'competitive': return 'bg-orange-100 text-orange-800';
-      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-    }
-  };
+  const getCatColor = (slug: string) => ({
+    school: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
+    college: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
+    competitive: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300',
+  }[slug] || 'bg-gray-100 text-gray-700');
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'inactive': return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-    }
-  };
+  const statsCards = [
+    { label: 'Total Papers', value: stats?.totalPapers ?? papers.length, color: 'from-blue-500 to-blue-600', icon: FileText },
+    { label: 'Active Papers', value: stats?.activePapers ?? papers.filter(p => p.isActive).length, color: 'from-emerald-500 to-emerald-600', icon: ToggleRight },
+    { label: 'Total Downloads', value: stats?.totalDownloads ?? 0, color: 'from-purple-500 to-purple-600', icon: Download, format: 'K' },
+    { label: 'With Practice Exam', value: stats?.papersWithDigitalExam ?? papers.filter(p => p.hasDigitalExam).length, color: 'from-violet-500 to-violet-600', icon: BookOpen },
+  ];
 
-  if (loading) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
-      </div>
-    );
-  }
+  if (loading) return (
+    <div className="flex items-center justify-center h-96">
+      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600" />
+    </div>
+  );
 
   return (
     <div className="space-y-6">
@@ -277,112 +89,46 @@ const PapersManagement: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">📚 Papers Management</h1>
-          <p className="text-gray-600">Manage previous year question papers across all categories</p>
+          <p className="text-gray-500 text-sm mt-0.5">Manage previous year papers, MCQ exams & bulk imports</p>
         </div>
         <div className="flex gap-3">
-          <button
-            onClick={() => fetchPapers()}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
-          >
-            <RefreshCw className="w-4 h-4" />
-            Refresh
+          <button onClick={fetchData}
+            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+            <RefreshCw className="w-4 h-4" /> Refresh
           </button>
-          <button
-            onClick={handleCreate}
-            className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
-          >
-            <Plus className="w-4 h-4" />
-            Add Paper
+          <button onClick={() => navigate('/admin/papers/new')}
+            className="flex items-center gap-2 px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition-all">
+            <Plus className="w-4 h-4" /> Add Paper
           </button>
         </div>
       </div>
 
-      {/* Stats Cards */}
-      {stats && (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-6 text-white"
-          >
+      {/* Stats */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {statsCards.map(({ label, value, color, icon: Icon, format }) => (
+          <motion.div key={label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            className={`bg-gradient-to-br ${color} rounded-2xl p-5 text-white`}>
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-blue-100">Total Papers</p>
-                <p className="text-3xl font-bold">{stats.totalPapers}</p>
+                <p className="text-white/70 text-sm">{label}</p>
+                <p className="text-3xl font-bold mt-1">
+                  {format === 'K' ? `${((value as number) / 1000).toFixed(0)}K` : (value ?? 0)}
+                </p>
               </div>
-              <FileText className="w-10 h-10 text-blue-200" />
+              <Icon className="w-9 h-9 opacity-30" />
             </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-6 text-white"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-green-100">Total Downloads</p>
-                <p className="text-3xl font-bold">{(stats.totalDownloads / 1000).toFixed(0)}K</p>
-              </div>
-              <Download className="w-10 h-10 text-green-200" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl p-6 text-white"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-purple-100">Active Users</p>
-                <p className="text-3xl font-bold">{(stats.activeUsers / 1000).toFixed(1)}K</p>
-              </div>
-              <TrendingUp className="w-10 h-10 text-purple-200" />
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl p-6 text-white"
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-orange-100">Pending Approvals</p>
-                <p className="text-3xl font-bold">{stats.pendingApprovals}</p>
-              </div>
-              <AlertCircle className="w-10 h-10 text-orange-200" />
-            </div>
-          </motion.div>
-        </div>
-      )}
+        ))}
+      </div>
 
       {/* Tabs */}
-      <div className="border-b border-gray-200 dark:border-gray-700">
-        <div className="flex gap-4">
-          {[
-            { id: 'papers', label: 'All Papers', icon: FileText },
-            { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-            { id: 'bulk', label: 'Bulk Upload', icon: Upload }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
-                activeTab === tab.id
-                  ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
-              }`}
-            >
-              <tab.icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          ))}
-        </div>
+      <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1 w-fit">
+        {[{ id: 'papers', label: 'All Papers', icon: FileText }, { id: 'analytics', label: 'Analytics', icon: BarChart3 }].map(t => (
+          <button key={t.id} onClick={() => setActiveTab(t.id as any)}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold transition-all ${activeTab === t.id ? 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}>
+            <t.icon className="w-4 h-4" /> {t.label}
+          </button>
+        ))}
       </div>
 
       {/* Papers Tab */}
@@ -390,119 +136,81 @@ const PapersManagement: React.FC = () => {
         <>
           {/* Filters */}
           <div className="flex flex-wrap gap-4 items-center">
-            <div className="flex-1 min-w-[300px]">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
-                <input
-                  type="text"
-                  placeholder="Search papers by title, subject, or board..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-                />
-              </div>
+            <div className="relative flex-1 min-w-[280px]">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <input type="text" placeholder="Search by title, subject, board..." value={search} onChange={e => setSearch(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
             </div>
-            <select
-              value={filterCategory}
-              onChange={(e) => setFilterCategory(e.target.value)}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500"
-            >
+            <select value={filterCategory} onChange={e => setFilterCategory(e.target.value)}
+              className="px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500">
               <option value="">All Categories</option>
               <option value="school">School</option>
               <option value="college">College</option>
               <option value="competitive">Competitive</option>
             </select>
-            <select
-              value={filterStatus}
-              onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500"
-            >
-              <option value="">All Status</option>
-              <option value="active">Active</option>
-              <option value="inactive">Inactive</option>
-              <option value="pending">Pending</option>
-            </select>
           </div>
 
-          {/* Papers Table */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
+          {/* Table */}
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700">
                 <tr>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Paper</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Category</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Board</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Year</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Downloads</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Rating</th>
-                  <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Status</th>
-                  <th className="px-4 py-3 text-right text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Actions</th>
+                  {['Paper', 'Category', 'Board', 'Year', 'Downloads', 'Status', 'Actions'].map(h => (
+                    <th key={h} className={`px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider ${h === 'Actions' ? 'text-right' : 'text-left'}`}>{h}</th>
+                  ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                {filteredPapers.map((paper) => (
-                  <tr key={paper.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+              <tbody className="divide-y divide-gray-50 dark:divide-gray-700/50">
+                {filteredPapers.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="px-4 py-16 text-center text-gray-400">
+                      <FileText size={32} className="mx-auto mb-3 opacity-40" />
+                      <p>No papers found. {!search && !filterCategory && 'Add your first paper!'}</p>
+                    </td>
+                  </tr>
+                ) : filteredPapers.map((paper) => (
+                  <tr key={paper.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
-                          <FileText className="w-5 h-5 text-primary-600" />
+                        <div className="w-9 h-9 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center flex-shrink-0">
+                          <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                         </div>
                         <div>
-                          <p className="font-medium text-gray-800 dark:text-gray-100">{paper.title}</p>
-                          <p className="text-sm text-gray-500">{paper.subject}</p>
+                          <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate max-w-xs">{paper.title}</p>
+                          <div className="flex gap-1 mt-0.5">
+                            <p className="text-xs text-gray-400">{paper.subject?.name || ''}</p>
+                            {paper.hasDigitalExam && <span className="text-xs text-violet-500">· ✦ Practice</span>}
+                            {paper.hasSolution && <span className="text-xs text-emerald-500">· ✓ Solutions</span>}
+                          </div>
                         </div>
-                        {paper.isFeatured && (
-                          <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        )}
                       </div>
                     </td>
                     <td className="px-4 py-4">
-                      <span className={`px-2 py-1 text-xs rounded-full ${getCategoryColor(paper.category)}`}>
-                        {paper.category}
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getCatColor(paper.category?.slug || '')}`}>
+                        {paper.category?.name || '—'}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.board}</td>
-                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.year}</td>
-                    <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{paper.downloadCount.toLocaleString()}</td>
+                    <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{paper.board?.shortName || '—'}</td>
+                    <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300 font-medium">{paper.year}</td>
+                    <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{(paper.downloadCount || 0).toLocaleString()}</td>
                     <td className="px-4 py-4">
-                      <div className="flex items-center gap-1">
-                        <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
-                        <span className="text-gray-600 dark:text-gray-300">{paper.rating}</span>
-                      </div>
+                      <button onClick={() => handleToggleStatus(paper)}
+                        className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${paper.isActive ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 hover:bg-emerald-200' : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200'}`}>
+                        {paper.isActive ? 'Active' : 'Inactive'}
+                      </button>
                     </td>
                     <td className="px-4 py-4">
-                      <span className={`px-2 py-1 text-xs rounded-full ${getStatusColor(paper.status)}`}>
-                        {paper.status}
-                      </span>
-                    </td>
-                    <td className="px-4 py-4">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          onClick={() => handleView(paper)}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"
-                          title="View"
-                        >
-                          <Eye className="w-4 h-4" />
-                        </button>
-                        <button
-                          onClick={() => handleEdit(paper)}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded"
-                          title="Edit"
-                        >
+                      <div className="flex items-center justify-end gap-1">
+                        <button onClick={() => navigate(`/admin/papers/${paper.id}/edit`)}
+                          className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 rounded-lg transition-all" title="Edit Paper">
                           <Edit className="w-4 h-4" />
                         </button>
-                        <button
-                          onClick={() => handleToggleFeatured(paper)}
-                          className={`p-1 rounded ${paper.isFeatured ? 'text-yellow-600 bg-yellow-50' : 'text-gray-500 dark:text-gray-400 hover:text-yellow-600 hover:bg-yellow-50'}`}
-                          title="Toggle Featured"
-                        >
-                          <Star className="w-4 h-4" />
+                        <button onClick={() => navigate(`/admin/papers/${paper.id}/questions`)}
+                          className="p-2 text-gray-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-950/30 rounded-lg transition-all" title="Manage Questions">
+                          <BookOpen className="w-4 h-4" />
                         </button>
-                        <button
-                          onClick={() => handleDelete(paper.id)}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
-                          title="Delete"
-                        >
+                        <button onClick={() => handleDelete(paper.id)}
+                          className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-all" title="Delete">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -516,271 +224,51 @@ const PapersManagement: React.FC = () => {
       )}
 
       {/* Analytics Tab */}
-      {activeTab === 'analytics' && stats && (
+      {activeTab === 'analytics' && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {/* Category Breakdown */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Category Breakdown</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-5">Category Breakdown</h3>
             <div className="space-y-4">
-              {stats.categoryBreakdown.map((item, index) => (
-                <div key={index}>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="text-gray-600 dark:text-gray-300">{item.category}</span>
-                    <span className="font-medium">{item.count} papers</span>
+              {[
+                { label: 'School Board', count: papers.filter(p => p.category?.slug === 'school').length, color: 'bg-blue-500' },
+                { label: 'College & University', count: papers.filter(p => p.category?.slug === 'college').length, color: 'bg-purple-500' },
+                { label: 'Competitive Exams', count: papers.filter(p => p.category?.slug === 'competitive').length, color: 'bg-orange-500' },
+              ].map(item => (
+                <div key={item.label}>
+                  <div className="flex justify-between text-sm mb-1.5">
+                    <span className="text-gray-600 dark:text-gray-300">{item.label}</span>
+                    <span className="font-semibold">{item.count} papers</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div
-                      className="bg-primary-600 h-2 rounded-full"
-                      style={{ width: `${(item.count / stats.totalPapers) * 100}%` }}
-                    />
+                  <div className="h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <motion.div className={`h-full ${item.color} rounded-full`}
+                      initial={{ width: 0 }}
+                      animate={{ width: papers.length > 0 ? `${(item.count / papers.length) * 100}%` : '0%' }}
+                      transition={{ duration: 0.8, ease: 'easeOut' }} />
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Top Downloaded */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Top Downloaded Papers</h3>
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+            <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-5">Top Downloads</h3>
             <div className="space-y-3">
-              {stats.topDownloaded.map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-sm font-medium">
-                      {index + 1}
+              {[...papers].sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0)).slice(0, 5).map((p, i) => (
+                <div key={p.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900/50 rounded-xl">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="w-6 h-6 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0">
+                      {i + 1}
                     </span>
-                    <span className="text-gray-700 dark:text-gray-300">{item.title}</span>
+                    <span className="text-sm text-gray-700 dark:text-gray-300 truncate">{p.title}</span>
                   </div>
-                  <span className="text-gray-500">{item.downloads.toLocaleString()} downloads</span>
+                  <span className="text-xs text-gray-500 flex-shrink-0 ml-2">{(p.downloadCount || 0).toLocaleString()}</span>
                 </div>
               ))}
+              {papers.length === 0 && <p className="text-center text-gray-400 py-4 text-sm">No data yet</p>}
             </div>
           </div>
         </div>
       )}
-
-      {/* Bulk Upload Tab */}
-      {activeTab === 'bulk' && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
-          <div className="text-center">
-            <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Upload className="w-8 h-8 text-primary-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Bulk Upload Papers</h3>
-            <p className="text-gray-600 mb-6">Upload multiple papers at once using CSV or Excel file</p>
-            <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-8 hover:border-primary-500 transition-colors">
-              <input type="file" accept=".csv,.xlsx" className="hidden" id="bulk-upload" />
-              <label htmlFor="bulk-upload" className="cursor-pointer">
-                <p className="text-gray-500 dark:text-gray-400 mb-2">Drag and drop your file here, or click to browse</p>
-                <p className="text-sm text-gray-400">Supported formats: CSV, XLSX</p>
-              </label>
-            </div>
-            <button className="mt-6 px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700">
-              Download Template
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Modal */}
-      <AnimatePresence>
-        {showModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
-            onClick={() => setShowModal(false)}
-          >
-            <motion.div
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Modal Header */}
-              <div className="flex items-center justify-between p-6 border-b">
-                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
-                  {modalMode === 'create' ? 'Add New Paper' : modalMode === 'edit' ? 'Edit Paper' : 'Paper Details'}
-                </h2>
-                <button onClick={() => setShowModal(false)} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {/* Modal Body */}
-              <div className="p-6 space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="col-span-2">
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title *</label>
-                    <input
-                      type="text"
-                      value={formData.title || ''}
-                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                      placeholder="e.g., CBSE Class 12 Physics 2024"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category *</label>
-                    <select
-                      value={formData.category || ''}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value as any })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    >
-                      <option value="school">School</option>
-                      <option value="college">College</option>
-                      <option value="competitive">Competitive</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Board *</label>
-                    <input
-                      type="text"
-                      value={formData.board || ''}
-                      onChange={(e) => setFormData({ ...formData, board: e.target.value })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                      placeholder="e.g., CBSE, ICSE, UP Board"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Subject *</label>
-                    <input
-                      type="text"
-                      value={formData.subject || ''}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                      placeholder="e.g., Physics, Mathematics"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Year *</label>
-                    <input
-                      type="number"
-                      value={formData.year || ''}
-                      onChange={(e) => setFormData({ ...formData, year: parseInt(e.target.value) })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Class Level</label>
-                    <select
-                      value={formData.classLevel || ''}
-                      onChange={(e) => setFormData({ ...formData, classLevel: e.target.value })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    >
-                      <option value="">Select Class</option>
-                      <option value="10">Class 10</option>
-                      <option value="11">Class 11</option>
-                      <option value="12">Class 12</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Language</label>
-                    <select
-                      value={formData.language || ''}
-                      onChange={(e) => setFormData({ ...formData, language: e.target.value })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    >
-                      <option value="English">English</option>
-                      <option value="Hindi">Hindi</option>
-                      <option value="Both">Bilingual</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Difficulty</label>
-                    <select
-                      value={formData.difficulty || ''}
-                      onChange={(e) => setFormData({ ...formData, difficulty: e.target.value as any })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    >
-                      <option value="easy">Easy</option>
-                      <option value="medium">Medium</option>
-                      <option value="hard">Hard</option>
-                      <option value="expert">Expert</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Status</label>
-                    <select
-                      value={formData.status || ''}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                      disabled={modalMode === 'view'}
-                      className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary-500 disabled:bg-gray-100 dark:bg-gray-800"
-                    >
-                      <option value="pending">Pending</option>
-                      <option value="active">Active</option>
-                      <option value="inactive">Inactive</option>
-                    </select>
-                  </div>
-                </div>
-                
-                {/* Checkboxes */}
-                <div className="flex flex-wrap gap-4 pt-4">
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={formData.hasSolution || false}
-                      onChange={(e) => setFormData({ ...formData, hasSolution: e.target.checked })}
-                      disabled={modalMode === 'view'}
-                      className="w-4 h-4 text-primary-600"
-                    />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Has Solution</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={formData.isVerified || false}
-                      onChange={(e) => setFormData({ ...formData, isVerified: e.target.checked })}
-                      disabled={modalMode === 'view'}
-                      className="w-4 h-4 text-primary-600"
-                    />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Verified</span>
-                  </label>
-                  <label className="flex items-center gap-2">
-                    <input
-                      type="checkbox"
-                      checked={formData.isFeatured || false}
-                      onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                      disabled={modalMode === 'view'}
-                      className="w-4 h-4 text-primary-600"
-                    />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">Featured</span>
-                  </label>
-                </div>
-              </div>
-
-              {/* Modal Footer */}
-              {modalMode !== 'view' && (
-                <div className="flex justify-end gap-3 p-6 border-t">
-                  <button
-                    onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleSave}
-                    className="px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 flex items-center gap-2"
-                  >
-                    <Save className="w-4 h-4" />
-                    {modalMode === 'create' ? 'Create Paper' : 'Save Changes'}
-                  </button>
-                </div>
-              )}
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </div>
   );
 };

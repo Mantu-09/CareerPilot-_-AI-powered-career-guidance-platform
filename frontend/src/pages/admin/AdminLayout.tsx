@@ -49,6 +49,8 @@ import FinancialManagement from './FinancialManagement';
 import ReportsExport from './ReportsExport';
 import RolePermissionManager from './RolePermissionManager';
 import PapersManagement from './PapersManagement';
+import AdminPaperFormPage from './AdminPaperFormPage';
+import AdminQuestionsPage from './AdminQuestionsPage';
 import AccommodationManagement from './AccommodationManagement';
 import ChatbotManagement from './ChatbotManagement';
 import StudyPlannerManagement from './StudyPlannerManagement';
@@ -284,6 +286,9 @@ const AdminLayout: React.FC = () => {
             <Route path="employees" element={<EmployeeManagement />} />
             <Route path="content" element={<ContentManagement />} />
             <Route path="papers" element={<PapersManagement />} />
+            <Route path="papers/new" element={<AdminPaperFormPage />} />
+            <Route path="papers/:id/edit" element={<AdminPaperFormPage />} />
+            <Route path="papers/:paperId/questions" element={<AdminQuestionsPage />} />
             <Route path="jobs" element={<InternshipJobManagement />} />
             <Route path="colleges" element={<CollegeManagement />} />
             <Route path="coaching" element={<CoachingManagement />} />

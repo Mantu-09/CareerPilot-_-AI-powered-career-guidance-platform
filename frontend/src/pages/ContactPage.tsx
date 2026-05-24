@@ -194,7 +194,7 @@ const ContactPage: React.FC = () => {
                           value={formData.phone}
                           onChange={handleChange}
                           className="input-field"
-                          placeholder="+91 7366832058"
+                          placeholder="+91 98765 43210"
                         />
                       </div>
                       <div>

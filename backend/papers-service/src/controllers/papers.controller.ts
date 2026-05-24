@@ -324,10 +324,11 @@ export class PapersController {
       // Increment download count
       await paper.increment('downloadCount');
 
+      const downloadUrl = (paper as any).languageEnUrl || paper.fileUrl;
       res.json({
         success: true,
         data: {
-          fileUrl: paper.fileUrl,
+          fileUrl: downloadUrl,
           fileName: `${paper.title}.${paper.fileType}`,
         },
       });

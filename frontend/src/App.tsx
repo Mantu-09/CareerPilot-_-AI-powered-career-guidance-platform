@@ -31,6 +31,9 @@ const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const PapersPage = lazy(() => import('./pages/PapersPage'));
+const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
+const ExamPage = lazy(() => import('./pages/ExamPage'));
+const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
 
 const AccommodationSearchPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
@@ -85,6 +88,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Chat pages get full-screen treatment — no footer (like WhatsApp / LinkedIn)
   const isChatRoute = location.pathname.startsWith('/rentmate/chat');
   
+  const isExamRoute = location.pathname.startsWith('/papers/exam');
   const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute || isChatRoute;
 
   // Preload likely next pages after 5 seconds of idle on homepage
@@ -106,7 +110,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   }, [location.pathname]);
 
   // For portal layouts (admin, teacher, etc.), render without navbar wrapper
-  if (isPortalRoute) {
+  if (isPortalRoute || isExamRoute) {
     return (
       <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
         <main className="flex-1">
@@ -160,7 +164,9 @@ function App() {
             
             {/* Previous Year Papers Routes */}
             <Route path="/papers" element={<PapersPage />} />
-            <Route path="/papers/:slug" element={<PapersPage />} />
+            <Route path="/papers/exam/:attemptId" element={<ProtectedRoute><ExamPage /></ProtectedRoute>} />
+            <Route path="/papers/exam/:attemptId/result" element={<ProtectedRoute><ExamResultPage /></ProtectedRoute>} />
+            <Route path="/papers/:category" element={<PapersCategoryPage />} />
             
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />

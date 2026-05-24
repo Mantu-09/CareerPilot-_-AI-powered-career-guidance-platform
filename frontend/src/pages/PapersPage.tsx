@@ -8,6 +8,8 @@ import papersApi, {
   SearchParams 
 } from '../services/papersApi';
 import { getSEOMetadata, useSEO } from '../seo';
+import ExamCalendar from '../components/ExamCalendar';
+import PaperRequestBoard from '../components/PaperRequestBoard';
 
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
@@ -299,6 +301,20 @@ const PapersPage: React.FC = () => {
                 <p className="text-gray-600 dark:text-gray-400">Download papers with solutions and start practicing</p>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* ── Exam Calendar + Paper Request Board ── */}
+        <div className="max-w-6xl mx-auto px-4 py-16">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold text-gray-800 dark:text-white mb-3">More from CareerPilot</h2>
+            <p className="text-gray-500 dark:text-gray-400 max-w-xl mx-auto">
+              Stay on top of upcoming exams and help shape our paper library
+            </p>
+          </div>
+          <div className="grid lg:grid-cols-2 gap-8 items-start">
+            <ExamCalendar defaultCategory="competitive" />
+            <PaperRequestBoard />
           </div>
         </div>
       </div>

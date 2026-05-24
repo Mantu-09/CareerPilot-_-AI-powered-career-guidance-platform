@@ -81,6 +81,7 @@ export interface Paper {
   language: string;
   difficulty: string;
   duration?: string;
+  durationMinutes?: number;
   totalMarks?: number;
   downloadCount: number;
   viewCount: number;
@@ -89,6 +90,12 @@ export interface Paper {
   tags?: string;
   isVerified: boolean;
   isFeatured: boolean;
+  hasDigitalExam?: boolean;
+  languageEnUrl?: string;
+  languageHiUrl?: string;
+  solutionEnUrl?: string;
+  solutionHiUrl?: string;
+  isBookmarked?: boolean;
   category?: PaperCategory;
   examType?: ExamType;
   board?: Board;
@@ -213,6 +220,87 @@ export const papersApi = {
   getStats: async (): Promise<PaperStats> => {
     const response = await api.get('/stats');
     return response.data.data;
+  },
+
+  // Bookmark toggle
+  toggleBookmark: async (paperId: string): Promise<{ bookmarked: boolean }> => {
+    const response = await api.post(`/papers/${paperId}/bookmark`);
+    return response.data;
+  },
+
+  // Get bookmarks
+  getBookmarks: async (): Promise<Paper[]> => {
+    const response = await api.get('/papers/bookmarks');
+    return response.data.data;
+  },
+
+  // Admin: create paper
+  adminCreatePaper: async (data: any): Promise<Paper> => {
+    const response = await api.post('/papers/admin/papers', data);
+    return response.data.data;
+  },
+
+  // Admin: update paper
+  adminUpdatePaper: async (id: string, data: any): Promise<Paper> => {
+    const response = await api.put(`/papers/admin/papers/${id}`, data);
+    return response.data.data;
+  },
+
+  // Admin: delete paper
+  adminDeletePaper: async (id: string): Promise<void> => {
+    await api.delete(`/papers/admin/papers/${id}`);
+  },
+
+  // Admin: toggle status
+  adminToggleStatus: async (id: string): Promise<{ isActive: boolean }> => {
+    const response = await api.put(`/papers/admin/papers/${id}/toggle-status`);
+    return response.data.data;
+  },
+
+  // Admin: get stats
+  adminGetStats: async () => {
+    const response = await api.get('/papers/admin/stats');
+    return response.data.data;
+  },
+
+  // Admin: upload PDF
+  adminUploadPdf: async (file: File, onProgress?: (p: number) => void): Promise<string> => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await api.post('/papers/upload-pdf', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      onUploadProgress: (e) => {
+        if (onProgress && e.total) onProgress(Math.round((e.loaded * 100) / e.total));
+      },
+    });
+    return response.data.data.url;
+  },
+
+  // Admin: add question
+  adminAddQuestion: async (paperId: string, data: any) => {
+    const response = await api.post(`/papers/admin/papers/${paperId}/questions`, data);
+    return response.data.data;
+  },
+
+  // Admin: update question
+  adminUpdateQuestion: async (paperId: string, qId: string, data: any) => {
+    const response = await api.put(`/papers/admin/papers/${paperId}/questions/${qId}`, data);
+    return response.data.data;
+  },
+
+  // Admin: delete question
+  adminDeleteQuestion: async (paperId: string, qId: string) => {
+    await api.delete(`/papers/admin/papers/${paperId}/questions/${qId}`);
+  },
+
+  // Admin: bulk import CSV
+  adminBulkImportQuestions: async (paperId: string, file: File) => {
+    const formData = new FormData();
+    formData.append('file', file);
+    const response = await api.post(`/papers/admin/papers/${paperId}/questions/bulk`, formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return response.data;
   },
 };
 

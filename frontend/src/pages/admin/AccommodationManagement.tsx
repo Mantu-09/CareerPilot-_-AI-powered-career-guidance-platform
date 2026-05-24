@@ -2609,7 +2609,7 @@ const AccommodationManagement: React.FC = () => {
                           type="tel"
                           value={propertyForm.ownerPhone}
                           onChange={(e) => handleFormChange('ownerPhone', e.target.value)}
-                          placeholder="+91 7366832058"
+                          placeholder="+91 98765 43210"
                           className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                         />
                       </div>
@@ -2619,7 +2619,7 @@ const AccommodationManagement: React.FC = () => {
                           type="tel"
                           value={propertyForm.ownerWhatsapp}
                           onChange={(e) => handleFormChange('ownerWhatsapp', e.target.value)}
-                          placeholder="+91 7366832058"
+                          placeholder="+91 98765 43210"
                           className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
                         />
                       </div>
