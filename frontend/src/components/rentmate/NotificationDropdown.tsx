@@ -5,11 +5,11 @@ import { Bell, UserPlus, Check, MessageSquare, Star, CheckCheck } from 'lucide-r
 import { notificationApi } from '../../services/rentmateApi';
 import type { AppNotification } from '../../types/rentmate';
 import { useAuth } from '../../context/AuthContext';
-import useSocket from '../../hooks/useSocket';
 
 // ============================================
 // NotificationDropdown — Bell icon with dropdown
-// Notifications: real-time via Socket.io + initial load via REST
+// Notifications: initial load + periodic refresh via REST
+// (Socket.IO not available on the main API server)
 // ============================================
 
 const typeIcons: Record<string, React.ReactNode> = {
@@ -45,11 +45,7 @@ const getNotificationLink = (notification: AppNotification): string => {
 };
 
 const NotificationDropdown: React.FC = () => {
-  const { isAuthenticated, token, user } = useAuth();
-  // Socket.IO is only supported by the study-groups service.
-  // The main API (careerpilot-apii) is a monolith without Socket.IO,
-  // so we keep enabled:false here to avoid WebSocket spam in console.
-  const { socket, isConnected } = useSocket({ enabled: false });
+  const { isAuthenticated } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -57,53 +53,14 @@ const NotificationDropdown: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const prevCountRef = useRef(0);
 
-  // ── Initial REST load: fetch existing notifications on mount ──────────────
+  // ── Initial REST load + 30s polling ─────────────────────────────────────
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    const fetchInitial = async () => {
+    const fetchCount = async () => {
       const result = await notificationApi.getUnreadCount();
       if (result.success && result.data) {
         const count = (result.data as { unread_count: number }).unread_count;
-        setUnreadCount(count);
-        prevCountRef.current = count;
-      }
-    };
-
-    fetchInitial();
-    // No setInterval — real-time updates come via Socket.io
-  }, [isAuthenticated]);
-
-  // ── Socket.io: real-time notification listeners ───────────────────────────
-  useEffect(() => {
-    if (!socket || !isConnected || !user || !token) return;
-
-    // Authenticate socket so server adds us to `user:{userId}` room
-    // (join:user is already emitted by useSocket hook on connect,
-    //  but authenticate also triggers unread count push from server)
-    socket.emit('authenticate', token);
-
-    // ── notification:new — a new notification arrived ────────────────────
-    const handleNew = (notif: AppNotification) => {
-      setNotifications(prev => {
-        // Avoid duplicates
-        if (prev.some(n => n.id === notif.id)) return prev;
-        return [notif, ...prev];
-      });
-
-      // Increment badge and trigger shake animation
-      setUnreadCount(prev => {
-        const next = prev + 1;
-        prevCountRef.current = next;
-        return next;
-      });
-      setShake(true);
-      setTimeout(() => setShake(false), 1000);
-    };
-
-    // ── notification:unread_count — server-authoritative count sync ───────
-    const handleCount = ({ count }: { count: number }) => {
-      if (count !== prevCountRef.current) {
         if (count > prevCountRef.current) {
           setShake(true);
           setTimeout(() => setShake(false), 1000);
@@ -113,14 +70,10 @@ const NotificationDropdown: React.FC = () => {
       }
     };
 
-    socket.on('notification:new', handleNew);
-    socket.on('notification:unread_count', handleCount);
-
-    return () => {
-      socket.off('notification:new', handleNew);
-      socket.off('notification:unread_count', handleCount);
-    };
-  }, [socket, isConnected, user, token]);
+    fetchCount();
+    const interval = setInterval(fetchCount, 30_000); // poll every 30s
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
 
   // ── Fetch full list when dropdown opens ───────────────────────────────────
   useEffect(() => {
@@ -203,13 +156,6 @@ const NotificationDropdown: React.FC = () => {
             <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-gray-700">
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-slate-900 dark:text-white">Notifications</h3>
-                {/* Socket connection status indicator */}
-                <span
-                  title={isConnected ? 'Real-time active' : 'Connecting...'}
-                  className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${
-                    isConnected ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'
-                  }`}
-                />
               </div>
               {unreadCount > 0 && (
                 <button
