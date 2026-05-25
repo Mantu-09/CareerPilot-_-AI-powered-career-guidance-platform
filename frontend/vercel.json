@@ -3,7 +3,7 @@
   "framework": "create-react-app",
   "buildCommand": "CI=false npm run build",
   "outputDirectory": "build",
-  "installCommand": "npm install",
+  "installCommand": "npm install --legacy-peer-deps",
   "redirects": [
     { "source": "/universities/:path*", "destination": "/colleges/:path*", "statusCode": 301 },
     { "source": "/pg/:path*", "destination": "/accommodation/:path*", "statusCode": 301 },
