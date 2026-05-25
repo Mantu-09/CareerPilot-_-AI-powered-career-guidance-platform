@@ -38,6 +38,8 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const StudyGroupCreatePage = lazy(() => import('./pages/StudyGroupCreatePage'));
 const StudyGroupJoinPage = lazy(() => import('./pages/StudyGroupJoinPage'));
 const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
+const ExamCalendarPage = lazy(() => import('./pages/ExamCalendarPage'));
+const PaperRequestBoardPage = lazy(() => import('./pages/PaperRequestBoardPage'));
 
 const AccommodationSearchPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
@@ -176,6 +178,12 @@ function App() {
 
             {/* Student Progress Dashboard */}
             <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+
+            {/* Exam Calendar — upcoming real exam dates */}
+            <Route path="/exam-calendar" element={<ExamCalendarPage />} />
+
+            {/* Paper Request Board — students upvote papers */}
+            <Route path="/paper-requests" element={<PaperRequestBoardPage />} />
 
             {/* Study Groups — Join via invite code (public) */}
             <Route path="/join/:inviteCode" element={<StudyGroupJoinPage />} />
