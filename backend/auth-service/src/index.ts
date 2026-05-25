@@ -23,6 +23,11 @@ import verificationRoutes from './routes/verification.routes';
 import dashboardRoutes from './routes/dashboard.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize, ensureConnection } from './config/database';
+// Embedded papers + groups (no separate Render services needed)
+import './papers/models';              // registers Sequelize models with shared DB
+import papersRouter from './papers/routes';
+import groupsRouter from './groups/routes';
+import { seedPapersData } from './papers/seed';
 
 dotenv.config();
 
@@ -259,79 +264,11 @@ app.use('/api/v1/accommodation', (req: Request, res: Response) => {
   }
 });
 
-// ─── Proxy to Papers Service ──────────────────────────────────────────────────
-const DEFAULT_PAPERS_SERVICE_URL =
-  process.env.NODE_ENV === 'production'
-    ? 'https://careerpilot-papers-service.onrender.com'
-    : 'http://localhost:3012';
-const PAPERS_SERVICE_URL = process.env.PAPERS_SERVICE_URL || DEFAULT_PAPERS_SERVICE_URL;
-
-function makeProxy(req: Request, res: Response, targetBaseUrl: string, serviceName: string) {
-  const targetUrl = new URL(targetBaseUrl);
-  const proxyTransport = targetUrl.protocol === 'https:' ? require('https') : require('http');
-
-  const hopByHopHeaders = new Set([
-    'connection', 'keep-alive', 'proxy-authenticate', 'proxy-authorization',
-    'te', 'trailer', 'transfer-encoding', 'upgrade',
-  ]);
-
-  const filteredHeaders = Object.fromEntries(
-    Object.entries(req.headers).filter(([h]) => !hopByHopHeaders.has(h.toLowerCase()))
-  );
-
-  let bodyBuffer: Buffer | undefined;
-  if (req.body && Object.keys(req.body).length > 0 && ['POST', 'PUT', 'PATCH'].includes(req.method)) {
-    const bodyStr = JSON.stringify(req.body);
-    bodyBuffer = Buffer.from(bodyStr, 'utf-8');
-    filteredHeaders['content-type'] = 'application/json';
-    filteredHeaders['content-length'] = String(bodyBuffer.length);
-  }
-
-  const options = {
-    hostname: targetUrl.hostname,
-    port: targetUrl.port || (targetUrl.protocol === 'https:' ? 443 : 80),
-    path: req.originalUrl,
-    method: req.method,
-    headers: { ...filteredHeaders, host: targetUrl.host },
-    timeout: 60000,
-  };
-
-  const proxyReq = proxyTransport.request(options, (proxyRes: any) => {
-    res.writeHead(proxyRes.statusCode || 500, proxyRes.headers);
-    proxyRes.pipe(res, { end: true });
-  });
-
-  proxyReq.on('timeout', () => proxyReq.destroy(new Error(`${serviceName} request timeout`)));
-
-  proxyReq.on('error', (err: Error) => {
-    logger.error(`${serviceName} proxy error:`, err.message);
-    if (!res.headersSent) {
-      const statusCode = err.message.includes('timeout') ? 504 : 502;
-      res.status(statusCode).json({
-        success: false,
-        message: statusCode === 504
-          ? `${serviceName} timeout — please retry`
-          : `${serviceName} unavailable`,
-      });
-    }
-  });
-
-  if (bodyBuffer) proxyReq.end(bodyBuffer);
-  else req.pipe(proxyReq, { end: true });
-}
-
-app.use('/api/papers', (req: Request, res: Response) => makeProxy(req, res, PAPERS_SERVICE_URL, 'Papers service'));
-app.use('/api/exam', (req: Request, res: Response) => makeProxy(req, res, PAPERS_SERVICE_URL, 'Papers service'));
-app.use('/api/admin/papers', (req: Request, res: Response) => makeProxy(req, res, PAPERS_SERVICE_URL, 'Papers service'));
-
-// ─── Proxy to Study Groups Service ────────────────────────────────────────────
-const DEFAULT_STUDY_GROUPS_URL =
-  process.env.NODE_ENV === 'production'
-    ? 'https://careerpilot-study-groups-service.onrender.com'
-    : 'http://localhost:3014';
-const STUDY_GROUPS_SERVICE_URL = process.env.STUDY_GROUPS_SERVICE_URL || DEFAULT_STUDY_GROUPS_URL;
-
-app.use('/api/groups', (req: Request, res: Response) => makeProxy(req, res, STUDY_GROUPS_SERVICE_URL, 'Study Groups service'));
+// ─── Embedded Papers & Study Groups (no separate services needed) ─────────────
+// Papers routes: /api/papers/categories, /api/papers/search, /api/papers/exam/*, etc.
+app.use('/api/papers', papersRouter);
+// Study Groups routes: /api/groups/create, /api/groups/join, etc.
+app.use('/api/groups', groupsRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
@@ -566,6 +503,10 @@ app.use(errorHandler);
       logger.warn('⚠️ Dashboard table creation skipped:', dashErr.message);
     }
     logger.info('✅ Database tables synced');
+
+    // Seed papers data (categories, boards, subjects, sample papers)
+    // Non-fatal: server continues even if seed fails
+    await seedPapersData();
 
     const server = app.listen(PORT, '0.0.0.0', () => {
       logger.info(`🚀 Auth Service running on port ${PORT}`);
