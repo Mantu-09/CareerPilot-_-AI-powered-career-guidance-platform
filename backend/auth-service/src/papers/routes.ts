@@ -126,6 +126,19 @@ router.get('/years', async (_req, res) => {
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
 });
 
+// ─── COUNTS BY CATEGORY ───────────────────────────────────────────────────────
+router.get('/counts-by-category', async (_req, res) => {
+  try {
+    const categories = await PaperCategory.findAll({ where: { isActive: true }, attributes: ['id','slug','name'] });
+    const counts: Record<string, number> = {};
+    await Promise.all(categories.map(async (cat: any) => {
+      const count = await Paper.count({ where: { isActive: true, categoryId: cat.id } });
+      counts[cat.slug] = count;
+    }));
+    res.json({ success: true, data: counts });
+  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+});
+
 // ─── SEARCH ───────────────────────────────────────────────────────────────────
 router.get('/search', optionalAuth, async (req, res) => {
   try {

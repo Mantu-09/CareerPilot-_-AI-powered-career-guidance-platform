@@ -15,7 +15,6 @@ import PaperRequestBoard from '../components/PaperRequestBoard';
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
 
 const PapersPage: React.FC = () => {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [categories, setCategories] = useState<PaperCategory[]>([]);
   const [boards, setBoards] = useState<Board[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -27,6 +26,7 @@ const PapersPage: React.FC = () => {
   const [years, setYears] = useState<number[]>([]);
   const [pagination, setPagination] = useState({ currentPage: 1, totalPages: 1, totalItems: 0 });
   const [viewMode, setViewMode] = useState<ViewMode>('home');
+  const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
 
   // Filters
   const [filters, setFilters] = useState<SearchParams>({
@@ -71,18 +71,20 @@ const PapersPage: React.FC = () => {
 
   const loadInitialData = useCallback(async () => {
     try {
-      const [cats, brds, exTypes, subjs, yrs] = await Promise.all([
+      const [cats, brds, exTypes, subjs, yrs, counts] = await Promise.all([
         papersApi.getCategories(),
         papersApi.getBoards(),
         papersApi.getExamTypes(),
         papersApi.getSubjects(),
         papersApi.getAvailableYears(),
+        papersApi.countsByCategory().catch(() => ({} as Record<string, number>)),
       ]);
       setCategories(cats);
       setBoards(brds);
       setExamTypes(exTypes);
       setSubjects(subjs);
       setYears(yrs);
+      setCategoryCounts(counts);
       setLoading(false);
     } catch (error) {
       console.error('Failed to load data:', error);
@@ -198,6 +200,11 @@ const PapersPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </div>
+              {categoryCounts['school'] !== undefined && (
+                <div className="mt-3 text-sm text-blue-500 font-medium">
+                  {categoryCounts['school'].toLocaleString()} papers available
+                </div>
+              )}
             </button>
 
             {/* College & University */}
@@ -223,6 +230,11 @@ const PapersPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </div>
+              {categoryCounts['college'] !== undefined && (
+                <div className="mt-3 text-sm text-purple-500 font-medium">
+                  {categoryCounts['college'].toLocaleString()} papers available
+                </div>
+              )}
             </button>
 
             {/* Competitive Exams */}
@@ -248,6 +260,11 @@ const PapersPage: React.FC = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
               </div>
+              {categoryCounts['competitive'] !== undefined && (
+                <div className="mt-3 text-sm text-orange-500 font-medium">
+                  {categoryCounts['competitive'].toLocaleString()} papers available
+                </div>
+              )}
             </button>
           </div>
         </div>

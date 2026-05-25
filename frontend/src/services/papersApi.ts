@@ -170,9 +170,15 @@ export const papersApi = {
     return response.data.data;
   },
 
-  // Download Paper
-  downloadPaper: async (id: string): Promise<{ downloadUrl: string }> => {
-    const response = await api.post(`/papers/${id}/download`);
+  // Download Paper (tracks download, returns URL)
+  downloadPaper: async (id: string, language: 'en' | 'hi' = 'en'): Promise<{ downloadUrl: string }> => {
+    const response = await api.post(`/papers/${id}/download`, { language });
+    return response.data.data;
+  },
+
+  // Category counts for landing page
+  countsByCategory: async (): Promise<Record<string, number>> => {
+    const response = await api.get('/papers/counts-by-category');
     return response.data.data;
   },
 
