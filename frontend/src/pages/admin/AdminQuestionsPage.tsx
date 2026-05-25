@@ -376,7 +376,7 @@ const AdminQuestionsPage: React.FC = () => {
   };
 
   const handleDelete = async (qId: string) => {
-    if (!paperId || !confirm('Delete this question?')) return;
+    if (!paperId || !window.confirm('Delete this question?')) return;
     try {
       await (papersApi as any).adminDeleteQuestion(paperId, qId);
       setQuestions(prev => prev.filter(q => q.id !== qId));
