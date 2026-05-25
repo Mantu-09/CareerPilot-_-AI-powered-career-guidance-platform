@@ -6,7 +6,8 @@ const PAPERS_API_URL = process.env.REACT_APP_PAPERS_API_URL || PAPERS_API_BASE_U
 const api = axios.create({ baseURL: PAPERS_API_URL });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('token');
+  // App stores token as 'authToken' (set in AuthContext)
+  const token = localStorage.getItem('authToken') || localStorage.getItem('token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -37,7 +38,7 @@ export const examApi = {
   },
 
   downloadResultCard: (attemptId: string) => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('authToken') || localStorage.getItem('token');
     window.open(
       `${PAPERS_API_URL}/papers/exam/attempt/${attemptId}/result/card?token=${token}`,
       '_blank'

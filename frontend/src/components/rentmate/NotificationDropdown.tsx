@@ -46,7 +46,10 @@ const getNotificationLink = (notification: AppNotification): string => {
 
 const NotificationDropdown: React.FC = () => {
   const { isAuthenticated, token, user } = useAuth();
-  const { socket, isConnected } = useSocket();
+  // Socket.IO is only supported by the study-groups service.
+  // The main API (careerpilot-apii) is a monolith without Socket.IO,
+  // so we keep enabled:false here to avoid WebSocket spam in console.
+  const { socket, isConnected } = useSocket({ enabled: false });
   const [isOpen, setIsOpen] = useState(false);
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);

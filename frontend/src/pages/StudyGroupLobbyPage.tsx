@@ -63,6 +63,7 @@ const StudyGroupLobbyPage: React.FC = () => {
 
   const { sendChatMessage } = useSocket({
     groupId: id,
+    enabled: true,  // Only connect on the actual lobby page
     onMemberJoined: (d) => {
       setLeaderboard(prev => {
         if (prev.find(m => m.userId === d.userId)) return prev;
