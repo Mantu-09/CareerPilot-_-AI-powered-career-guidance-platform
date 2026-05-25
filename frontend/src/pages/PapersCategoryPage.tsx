@@ -611,23 +611,44 @@ const PapersCategoryPage: React.FC = () => {
   };
 
   const handleDownload = async (paper: Paper, lang: 'en' | 'hi' = 'en') => {
-    const url = lang === 'hi'
+    const rawUrl = lang === 'hi'
       ? ((paper as any).languageHiUrl || paper.fileUrl)
       : ((paper as any).languageEnUrl || paper.fileUrl);
-    // Track the download asynchronously
+
+    if (!rawUrl) { alert('PDF not available for this paper.'); return; }
+
+    // Track download (fire-and-forget)
     papersApi.downloadPaper(paper.id, lang).catch(() => {});
-    // Trigger browser download
+
+    const filename = `${paper.title.replace(/[^a-z0-9]/gi, '_')}_${paper.year}_${lang === 'en' ? 'English' : 'Hindi'}.pdf`;
+
+    // For Cloudinary URLs, insert fl_attachment flag to force server-side download
+    const getDownloadUrl = (url: string) => {
+      if (url.includes('cloudinary.com') && url.includes('/upload/')) {
+        const clean = filename.replace(/[^a-zA-Z0-9]/g, '_');
+        return url.replace('/upload/', `/upload/fl_attachment:${clean}/`);
+      }
+      return url;
+    };
+
+    const downloadUrl = getDownloadUrl(rawUrl);
+
     try {
+      // fetch + blob = works for cross-origin URLs where <a download> is blocked
+      const response = await fetch(downloadUrl, { mode: 'cors' });
+      if (!response.ok) throw new Error('fetch failed');
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
       const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${paper.title.replace(/[^a-z0-9]/gi, '_')}_${paper.year}.pdf`);
-      link.setAttribute('target', '_blank');
-      link.setAttribute('rel', 'noopener noreferrer');
+      link.href = objectUrl;
+      link.download = filename;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
     } catch {
-      window.open(url, '_blank');
+      // Fallback: open in new tab (better than silent failure)
+      window.open(downloadUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
