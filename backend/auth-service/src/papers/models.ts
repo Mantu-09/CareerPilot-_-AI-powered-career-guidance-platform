@@ -1,9 +1,15 @@
 /**
  * Papers models — defined using auth-service's sequelize instance.
- * Tables are created automatically via sequelize.sync() on startup.
+ *
+ * IMPORTANT: timestamps: false on all models because the production tables
+ * were created by an older papers-service without Sequelize auto-timestamps.
+ * The migration handles created_at/updated_at via DEFAULT NOW() at DB level.
  */
-import { DataTypes, Model, Optional } from 'sequelize';
+import { DataTypes, Model } from 'sequelize';
 import { sequelize } from '../config/database';
+
+// Shared options: no auto-timestamps (avoids "column created_at does not exist" on old tables)
+const baseOpts = { sequelize, underscored: true, timestamps: false } as const;
 
 // ─── PaperCategory ────────────────────────────────────────────────────────────
 export class PaperCategory extends Model {
@@ -23,7 +29,7 @@ PaperCategory.init({
   icon:        { type: DataTypes.STRING(50), defaultValue: '📄' },
   order:       { type: DataTypes.INTEGER, defaultValue: 0 },
   isActive:    { type: DataTypes.BOOLEAN, defaultValue: true },
-}, { sequelize, modelName: 'PaperCategory', tableName: 'paper_categories', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'PaperCategory', tableName: 'paper_categories' });
 
 // ─── Board ────────────────────────────────────────────────────────────────────
 export class Board extends Model {
@@ -43,7 +49,7 @@ Board.init({
   type:      { type: DataTypes.STRING(50) },
   state:     { type: DataTypes.STRING(100) },
   isActive:  { type: DataTypes.BOOLEAN, defaultValue: true },
-}, { sequelize, modelName: 'Board', tableName: 'boards', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'Board', tableName: 'boards' });
 
 // ─── Subject ──────────────────────────────────────────────────────────────────
 export class Subject extends Model {
@@ -63,7 +69,7 @@ Subject.init({
   icon:     { type: DataTypes.STRING(50), defaultValue: '📚' },
   color:    { type: DataTypes.STRING(20), defaultValue: '#6366f1' },
   isActive: { type: DataTypes.BOOLEAN, defaultValue: true },
-}, { sequelize, modelName: 'Subject', tableName: 'subjects', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'Subject', tableName: 'subjects' });
 
 // ─── ExamType ─────────────────────────────────────────────────────────────────
 export class ExamType extends Model {
@@ -85,7 +91,7 @@ ExamType.init({
   duration:    { type: DataTypes.STRING(50) },
   totalMarks:  { type: DataTypes.INTEGER },
   isActive:    { type: DataTypes.BOOLEAN, defaultValue: true },
-}, { sequelize, modelName: 'ExamType', tableName: 'exam_types', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'ExamType', tableName: 'exam_types' });
 
 // ─── Paper ────────────────────────────────────────────────────────────────────
 export class Paper extends Model {
@@ -121,6 +127,7 @@ export class Paper extends Model {
   declare classLevel: string;
   declare stream: string;
   declare tags: string;
+  declare createdAt: Date;
 }
 Paper.init({
   id:              { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
@@ -129,9 +136,9 @@ Paper.init({
   boardId:         { type: DataTypes.UUID, allowNull: true },
   subjectId:       { type: DataTypes.UUID, allowNull: true },
   title:           { type: DataTypes.STRING(500), allowNull: false },
-  slug:            { type: DataTypes.STRING(500), allowNull: false, unique: true },
+  slug:            { type: DataTypes.STRING(500), allowNull: true },
   description:     { type: DataTypes.TEXT },
-  year:            { type: DataTypes.INTEGER, allowNull: false },
+  year:            { type: DataTypes.INTEGER, allowNull: true },
   classLevel:      { type: DataTypes.STRING(20) },
   stream:          { type: DataTypes.STRING(100) },
   semester:        { type: DataTypes.INTEGER },
@@ -161,7 +168,8 @@ Paper.init({
   solutionEnUrl:   { type: DataTypes.STRING(500) },
   solutionHiUrl:   { type: DataTypes.STRING(500) },
   createdBy:       { type: DataTypes.UUID },
-}, { sequelize, modelName: 'Paper', tableName: 'papers', underscored: true, timestamps: true });
+  createdAt:       { type: DataTypes.DATE },
+}, { ...baseOpts, modelName: 'Paper', tableName: 'papers' });
 
 // ─── PaperQuestion ────────────────────────────────────────────────────────────
 export class PaperQuestion extends Model {
@@ -200,7 +208,7 @@ PaperQuestion.init({
   marks:          { type: DataTypes.INTEGER, defaultValue: 1 },
   negativeMarks:  { type: DataTypes.FLOAT, defaultValue: 0 },
   section:        { type: DataTypes.STRING(100) },
-}, { sequelize, modelName: 'PaperQuestion', tableName: 'paper_questions', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'PaperQuestion', tableName: 'paper_questions' });
 
 // ─── ExamAttempt ──────────────────────────────────────────────────────────────
 export class ExamAttempt extends Model {
@@ -236,7 +244,7 @@ ExamAttempt.init({
   unattemptedCount:   { type: DataTypes.INTEGER, defaultValue: 0 },
   sectionScores:      { type: DataTypes.JSONB },
   isCompleted:        { type: DataTypes.BOOLEAN, defaultValue: false },
-}, { sequelize, modelName: 'ExamAttempt', tableName: 'exam_attempts', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'ExamAttempt', tableName: 'exam_attempts' });
 
 // ─── PaperBookmark ────────────────────────────────────────────────────────────
 export class PaperBookmark extends Model {
@@ -248,7 +256,7 @@ PaperBookmark.init({
   id:      { type: DataTypes.UUID, defaultValue: DataTypes.UUIDV4, primaryKey: true },
   userId:  { type: DataTypes.UUID, allowNull: false },
   paperId: { type: DataTypes.UUID, allowNull: false },
-}, { sequelize, modelName: 'PaperBookmark', tableName: 'paper_bookmarks', underscored: true, timestamps: true,
+}, { ...baseOpts, modelName: 'PaperBookmark', tableName: 'paper_bookmarks',
     indexes: [{ unique: true, fields: ['user_id', 'paper_id'] }] });
 
 // ─── PaperRequest (upvote board) ──────────────────────────────────────────────
@@ -281,7 +289,7 @@ PaperRequest.init({
   upvotedBy:      { type: DataTypes.JSONB, defaultValue: [] },
   status:         { type: DataTypes.STRING(50), defaultValue: 'pending' },
   adminNote:      { type: DataTypes.TEXT },
-}, { sequelize, modelName: 'PaperRequest', tableName: 'paper_request_boards', underscored: true, timestamps: true });
+}, { ...baseOpts, modelName: 'PaperRequest', tableName: 'paper_request_boards' });
 
 // ─── Associations ─────────────────────────────────────────────────────────────
 PaperCategory.hasMany(ExamType, { foreignKey: 'categoryId', as: 'examTypes' });
