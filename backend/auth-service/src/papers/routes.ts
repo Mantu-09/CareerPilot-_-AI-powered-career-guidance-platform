@@ -13,6 +13,8 @@ import {
   PaperCategory, Board, Subject, ExamType, Paper,
   PaperQuestion, ExamAttempt, PaperBookmark, PaperRequest,
 } from './models';
+import { logger } from '../utils/logger';
+
 
 const router = Router();
 
@@ -390,16 +392,26 @@ router.post('/exam/:paperId/start', authenticate, examStartLimiter, async (req, 
         isCompleted: false,
       });
     } catch (dbErr: any) {
-      // Provide a clear message if the table doesn't exist yet
+      // Detect DB schema errors: table missing OR column missing
       const msg = dbErr.message || '';
-      if (msg.includes('relation') && msg.includes('does not exist')) {
+      const isSchemaError = msg.includes('does not exist') &&
+        (msg.includes('relation') || msg.includes('column') || msg.includes('table'));
+      if (isSchemaError) {
+        // Trigger migration on-the-fly so next attempt succeeds
+        try {
+          const { runPapersMigration } = await import('./migrate');
+          await runPapersMigration();
+          logger.info('[exam/start] On-the-fly migration completed — please retry');
+        } catch (migErr: any) {
+          logger.error('[exam/start] On-the-fly migration failed:', migErr.message);
+        }
         return res.status(503).json({
           success: false,
-          message: 'Exam system initializing — please retry in 30 seconds. (DB table not ready)',
+          message: 'Exam database is being set up. Please try again in 10 seconds.',
           detail: msg,
         });
       }
-      throw dbErr; // re-throw other DB errors
+      throw dbErr; // re-throw unexpected errors
     }
 
     return res.status(201).json({

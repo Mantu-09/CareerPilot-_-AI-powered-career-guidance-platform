@@ -622,19 +622,32 @@ const PapersCategoryPage: React.FC = () => {
 
     const filename = `${paper.title.replace(/[^a-z0-9]/gi, '_')}_${paper.year}_${lang === 'en' ? 'English' : 'Hindi'}.pdf`;
 
-    // For Cloudinary URLs, insert fl_attachment flag to force server-side download
+    // Detect if URL is cross-origin
+    const isCrossOrigin = (() => {
+      try { return new URL(rawUrl).origin !== window.location.origin; }
+      catch { return true; }
+    })();
+
+    const isCloudinary = rawUrl.includes('cloudinary.com') && rawUrl.includes('/upload/');
+
+    // Cloudinary: insert fl_attachment flag so their server sends Content-Disposition: attachment
     const getDownloadUrl = (url: string) => {
-      if (url.includes('cloudinary.com') && url.includes('/upload/')) {
+      if (isCloudinary) {
         const clean = filename.replace(/[^a-zA-Z0-9]/g, '_');
         return url.replace('/upload/', `/upload/fl_attachment:${clean}/`);
       }
       return url;
     };
-
     const downloadUrl = getDownloadUrl(rawUrl);
 
+    // For non-Cloudinary cross-origin URLs, skip fetch (would CORS-fail) and open directly
+    if (isCrossOrigin && !isCloudinary) {
+      window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    // For same-origin or Cloudinary: fetch → blob → <a download> (actually saves to disk)
     try {
-      // fetch + blob = works for cross-origin URLs where <a download> is blocked
       const response = await fetch(downloadUrl, { mode: 'cors' });
       if (!response.ok) throw new Error('fetch failed');
       const blob = await response.blob();
@@ -647,10 +660,11 @@ const PapersCategoryPage: React.FC = () => {
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(objectUrl), 10_000);
     } catch {
-      // Fallback: open in new tab (better than silent failure)
+      // Final fallback: open in new tab
       window.open(downloadUrl, '_blank', 'noopener,noreferrer');
     }
   };
+
 
   const handleView = (paper: Paper) => {
     const isMobile = window.innerWidth < 768;
