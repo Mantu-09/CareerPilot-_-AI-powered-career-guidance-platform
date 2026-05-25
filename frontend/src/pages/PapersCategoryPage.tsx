@@ -650,10 +650,13 @@ const PapersCategoryPage: React.FC = () => {
     setPracticeStarting(true);
     try {
       const attempt = await examApi.startExam(practiceModalPaper.id, lang);
+      const attemptId = attempt.id || attempt.attemptId;
+      if (!attemptId) throw new Error('No attempt ID returned from server');
       setPracticeModalPaper(null);
-      navigate(`/papers/exam/${attempt.id}`);
+      navigate(`/papers/exam/${attemptId}`);
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'Failed to start exam. Please try again.');
+      const msg = err?.response?.data?.message || err?.message || 'Failed to start exam. Please try again.';
+      alert(msg);
     }
     setPracticeStarting(false);
   };
