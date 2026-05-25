@@ -57,7 +57,7 @@ StudyGroup.init({
   isActive:    { type: DataTypes.BOOLEAN, defaultValue: true },
   startedAt:   { type: DataTypes.DATE },
   status:      { type: DataTypes.STRING(50), defaultValue: 'waiting' },
-}, { sequelize, modelName: 'StudyGroup', tableName: 'study_groups', underscored: true, timestamps: true });
+}, { sequelize, modelName: 'StudyGroup', tableName: 'study_groups', underscored: true, timestamps: false });
 
 // ─── StudyGroupMember Model ───────────────────────────────────────────────────
 class StudyGroupMember extends Model {
@@ -75,7 +75,7 @@ StudyGroupMember.init({
   score:      { type: DataTypes.FLOAT, defaultValue: 0 },
   finishedAt: { type: DataTypes.DATE },
   role:       { type: DataTypes.STRING(50), defaultValue: 'member' },
-}, { sequelize, modelName: 'StudyGroupMember', tableName: 'study_group_members', underscored: true, timestamps: true,
+}, { sequelize, modelName: 'StudyGroupMember', tableName: 'study_group_members', underscored: true, timestamps: false,
      indexes: [{ unique: true, fields: ['group_id', 'user_id'] }] });
 
 // Associations
