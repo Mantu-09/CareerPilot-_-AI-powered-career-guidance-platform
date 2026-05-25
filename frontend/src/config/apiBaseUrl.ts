@@ -5,9 +5,10 @@ const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
 const LOCAL_ACCOM_BASE_URL = 'http://localhost:3009/api/v1/accommodation';
 const PROD_ACCOM_BASE_URL = 'https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/accommodation';
 
-// Papers service runs on a SEPARATE service on Render
+// Papers service — proxied through auth-service (careerpilot-apii.onrender.com)
+// When careerpilot-papers-service is eventually created on Render, set REACT_APP_PAPERS_API_URL
 const LOCAL_PAPERS_BASE_URL = 'http://localhost:3012/api';
-const PROD_PAPERS_BASE_URL = 'https://careerpilot-papers-service.onrender.com/api';
+const PROD_PAPERS_BASE_URL = 'https://careerpilot-apii.onrender.com/api';
 
 const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
