@@ -130,15 +130,26 @@ const PapersPage: React.FC = () => {
 
     const filename = `${paper.title.replace(/[^a-z0-9]/gi, '_')}_${paper.year}_${lang === 'en' ? 'English' : 'Hindi'}.pdf`;
 
-    // Cloudinary: insert fl_attachment to force server-side download header
+    const isCrossOrigin = (() => {
+      try { return new URL(rawUrl).origin !== window.location.origin; }
+      catch { return true; }
+    })();
+    const isCloudinary = rawUrl.includes('cloudinary.com') && rawUrl.includes('/upload/');
+
     const getDownloadUrl = (url: string) => {
-      if (url.includes('cloudinary.com') && url.includes('/upload/')) {
+      if (isCloudinary) {
         const clean = filename.replace(/[^a-zA-Z0-9]/g, '_');
         return url.replace('/upload/', `/upload/fl_attachment:${clean}/`);
       }
       return url;
     };
     const downloadUrl = getDownloadUrl(rawUrl);
+
+    // Non-Cloudinary cross-origin → open in tab (CORS would block fetch)
+    if (isCrossOrigin && !isCloudinary) {
+      window.open(downloadUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
 
     try {
       const response = await fetch(downloadUrl, { mode: 'cors' });
@@ -156,6 +167,7 @@ const PapersPage: React.FC = () => {
       window.open(downloadUrl, '_blank', 'noopener,noreferrer');
     }
   };
+
 
   const [viewPaper, setViewPaper] = useState<Paper | null>(null);
   const [practiceModalPaper, setPracticeModalPaper] = useState<Paper | null>(null);

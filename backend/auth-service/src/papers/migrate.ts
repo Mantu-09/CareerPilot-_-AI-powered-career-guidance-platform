@@ -236,7 +236,7 @@ export async function runPapersMigration(): Promise<void> {
     CREATE TABLE IF NOT EXISTS exam_attempts (
       id                UUID      PRIMARY KEY DEFAULT gen_random_uuid(),
       user_id           UUID      NOT NULL,
-      paper_id          UUID      NOT NULL REFERENCES papers(id) ON DELETE CASCADE,
+      paper_id          UUID      NOT NULL,
       language          VARCHAR(5) DEFAULT 'en',
       started_at        TIMESTAMP  DEFAULT NOW(),
       submitted_at      TIMESTAMP,
@@ -251,6 +251,55 @@ export async function runPapersMigration(): Promise<void> {
       is_completed      BOOLEAN    DEFAULT false,
       created_at        TIMESTAMP  DEFAULT NOW()
     )`, 'create exam_attempts');
+
+  // Patch every column that might be missing from an older exam_attempts schema
+  const examAttemptsCols: [string, string][] = [
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS user_id            UUID`,                    'exam_attempts.user_id'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS paper_id           UUID`,                    'exam_attempts.paper_id'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS language           VARCHAR(5) DEFAULT 'en'`, 'exam_attempts.language'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS started_at         TIMESTAMP  DEFAULT NOW()`,'exam_attempts.started_at'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS submitted_at       TIMESTAMP`,               'exam_attempts.submitted_at'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS total_time_seconds INTEGER`,                 'exam_attempts.total_time_seconds'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS answers            JSONB DEFAULT '{}'`,      'exam_attempts.answers'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS score              FLOAT`,                   'exam_attempts.score'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS total_marks        INTEGER DEFAULT 0`,       'exam_attempts.total_marks'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS correct_count      INTEGER DEFAULT 0`,       'exam_attempts.correct_count'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS wrong_count        INTEGER DEFAULT 0`,       'exam_attempts.wrong_count'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS unattempted_count  INTEGER DEFAULT 0`,       'exam_attempts.unattempted_count'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS section_scores     JSONB`,                   'exam_attempts.section_scores'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS is_completed       BOOLEAN DEFAULT false`,   'exam_attempts.is_completed'],
+    [`ALTER TABLE exam_attempts ADD COLUMN IF NOT EXISTS created_at         TIMESTAMP DEFAULT NOW()`, 'exam_attempts.created_at'],
+  ];
+  for (const [sql, label] of examAttemptsCols) {
+    await safeQuery(sql, label);
+  }
+
+  // Patch paper_questions columns too
+  const paperQuestionsCols: [string, string][] = [
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS paper_id         UUID`,              'paper_questions.paper_id'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS question_number  INTEGER DEFAULT 1`, 'paper_questions.question_number'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS question_text_en TEXT`,              'paper_questions.question_text_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS question_text_hi TEXT`,              'paper_questions.question_text_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_a_en      TEXT`,              'paper_questions.option_a_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_b_en      TEXT`,              'paper_questions.option_b_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_c_en      TEXT`,              'paper_questions.option_c_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_d_en      TEXT`,              'paper_questions.option_d_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_a_hi      TEXT`,              'paper_questions.option_a_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_b_hi      TEXT`,              'paper_questions.option_b_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_c_hi      TEXT`,              'paper_questions.option_c_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS option_d_hi      TEXT`,              'paper_questions.option_d_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS correct_option   CHAR(1)`,           'paper_questions.correct_option'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS explanation_en   TEXT`,              'paper_questions.explanation_en'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS explanation_hi   TEXT`,              'paper_questions.explanation_hi'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS marks            INTEGER DEFAULT 1`, 'paper_questions.marks'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS negative_marks   FLOAT   DEFAULT 0`, 'paper_questions.negative_marks'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS section          VARCHAR(100)`,      'paper_questions.section'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS created_at       TIMESTAMP DEFAULT NOW()`, 'paper_questions.created_at'],
+    [`ALTER TABLE paper_questions ADD COLUMN IF NOT EXISTS updated_at       TIMESTAMP DEFAULT NOW()`, 'paper_questions.updated_at'],
+  ];
+  for (const [sql, label] of paperQuestionsCols) {
+    await safeQuery(sql, label);
+  }
 
   // ── paper_bookmarks ────────────────────────────────────────────────────────
   await safeQuery(`
