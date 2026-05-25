@@ -143,26 +143,28 @@ router.get('/counts-by-category', async (_req, res) => {
 router.get('/search', optionalAuth, async (req, res) => {
   try {
     const { category, examType, board, subject, year, classLevel, stream, language, hasSolution,
-            search, page = 1, limit = 20, sortBy = 'id', sortOrder = 'DESC' } = req.query as any;
+            hasDigitalExam, search, page = 1, limit = 20, sortBy = 'year', sortOrder = 'DESC' } = req.query as any;
     const where: any = { isActive: true };
-    if (search)      where[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { tags: { [Op.iLike]: `%${search}%` } }];
-    if (year)        where.year = Number(year);
-    if (classLevel)  where.classLevel = classLevel;
-    if (stream)      where.stream = stream;
-    if (language)    where.language = language;
-    if (hasSolution) where.hasSolution = hasSolution === 'true';
+    if (search)         where[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { tags: { [Op.iLike]: `%${search}%` } }];
+    if (year)           where.year = Number(year);
+    if (classLevel)     where.classLevel = classLevel;
+    if (stream)         where.stream = stream;
+    if (language)       where.language = language;
+    if (hasSolution === 'true')     where.hasSolution = true;
+    if (hasDigitalExam === 'true')  where.hasDigitalExam = true;
 
+    // Build includes — use required:true when filtering by association so the WHERE applies
     const catInclude: any = { model: PaperCategory, as: 'category', attributes: ['id','name','slug','icon'] };
     const etInclude:  any = { model: ExamType,      as: 'examType', attributes: ['id','name','slug','difficulty'] };
     const bdInclude:  any = { model: Board,          as: 'board',    attributes: ['id','name','slug','shortName','type','state'] };
     const sjInclude:  any = { model: Subject,        as: 'subject',  attributes: ['id','name','slug','icon','color'] };
-    if (category) catInclude.where = { slug: category };
-    if (examType) etInclude.where  = { slug: examType };
-    if (board)    bdInclude.where  = { slug: board };
-    if (subject)  sjInclude.where  = { slug: subject };
+    if (category) { catInclude.where = { slug: category }; catInclude.required = true; }
+    if (examType) { etInclude.where  = { slug: examType };  etInclude.required = true; }
+    if (board)    { bdInclude.where  = { slug: board };     bdInclude.required = true; }
+    if (subject)  { sjInclude.where  = { slug: subject };   sjInclude.required = true; }
 
     const allowedSort = ['year','downloadCount','viewCount','rating','id','title'];
-    const orderField = allowedSort.includes(sortBy) ? sortBy : 'id';
+    const orderField = allowedSort.includes(sortBy) ? sortBy : 'year';
     const offset = (Number(page) - 1) * Number(limit);
 
     const { count, rows } = await Paper.findAndCountAll({
