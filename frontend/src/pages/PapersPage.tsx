@@ -119,19 +119,67 @@ const PapersPage: React.FC = () => {
     setFilters(newFilters);
   };
 
-  const handleDownload = async (paper: Paper) => {
+  const handleDownload = async (paper: Paper, lang: 'en' | 'hi' = 'en') => {
+    const url = lang === 'hi'
+      ? ((paper as any).languageHiUrl || paper.fileUrl)
+      : ((paper as any).languageEnUrl || paper.fileUrl);
+    papersApi.downloadPaper(paper.id, lang).catch(() => {});
     try {
-      const { downloadUrl } = await papersApi.downloadPaper(paper.id);
-      window.open(downloadUrl, '_blank');
-    } catch (error) {
-      alert(`Download started for: ${paper.title}`);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `${paper.title.replace(/[^a-z0-9]/gi, '_')}_${paper.year}.pdf`);
+      link.setAttribute('target', '_blank');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch {
+      window.open(url, '_blank');
     }
   };
+
+  const [viewPaper, setViewPaper] = useState<Paper | null>(null);
+  const [practiceModalPaper, setPracticeModalPaper] = useState<Paper | null>(null);
+  const [practiceStarting, setPracticeStarting] = useState(false);
+  const [downloadOpenId, setDownloadOpenId] = useState<string | null>(null);
+
+  // Close download dropdown on outside click
+  useEffect(() => {
+    if (!downloadOpenId) return;
+    const h = () => setDownloadOpenId(null);
+    document.addEventListener('click', h);
+    return () => document.removeEventListener('click', h);
+  }, [downloadOpenId]);
+
+  const handleView = (paper: Paper) => {
+    if (window.innerWidth < 768) {
+      const url = (paper as any).languageEnUrl || paper.fileUrl;
+      if (url) window.open(url, '_blank');
+    } else {
+      setViewPaper(paper);
+    }
+  };
+
+  const handlePractice = (paper: Paper) => setPracticeModalPaper(paper);
 
   const goBack = () => {
     setViewMode('home');
     setFilters({ page: 1, limit: 12 });
     setPapers([]);
+  };
+
+  const handleStartExam = async (lang: 'en' | 'hi') => {
+    if (!practiceModalPaper) return;
+    setPracticeStarting(true);
+    try {
+      const { default: examApi } = await import('../services/examApi');
+      const attempt = await examApi.startExam(practiceModalPaper.id, lang);
+      setPracticeModalPaper(null);
+      // Navigate to exam page
+      window.location.href = `/papers/exam/${attempt.id}`;
+    } catch (err: any) {
+      alert(err?.response?.data?.message || 'Failed to start exam. Please try again.');
+    }
+    setPracticeStarting(false);
   };
 
   const getDifficultyColor = (difficulty: string) => {
@@ -147,6 +195,21 @@ const PapersPage: React.FC = () => {
   // Get filtered data based on category
   const getSchoolBoards = () => boards.filter(b => b.type === 'central' || b.type === 'state');
   const getCollegeBoards = () => boards.filter(b => b.type === 'university');
+
+  // Modals rendered on top of all category views
+  const Modals = (
+    <>
+      {viewPaper && <ViewPaperModalPP paper={viewPaper} onClose={() => setViewPaper(null)} />}
+      {practiceModalPaper && (
+        <PracticeModalPP
+          paper={practiceModalPaper}
+          onClose={() => setPracticeModalPaper(null)}
+          onStart={handleStartExam}
+          starting={practiceStarting}
+        />
+      )}
+    </>
+  );
 
   if (loading) {
     return (
@@ -341,6 +404,7 @@ const PapersPage: React.FC = () => {
   // CATEGORY VIEW - School Board Exams
   if (viewMode === 'school') {
     return (
+      <>
       <CategoryView
         title="🎓 School Board Exams"
         subtitle="Previous year papers for Class 10, 11 & 12 from all major boards"
@@ -354,6 +418,10 @@ const PapersPage: React.FC = () => {
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
+        onView={handleView}
+        onPractice={handlePractice}
+        downloadOpenId={downloadOpenId}
+        setDownloadOpenId={setDownloadOpenId}
         getDifficultyColor={getDifficultyColor}
       >
         {/* School-specific Filters */}
@@ -575,12 +643,15 @@ const PapersPage: React.FC = () => {
           </button>
         </div>
       </CategoryView>
+      {Modals}
+      </>
     );
   }
 
   // CATEGORY VIEW - College & University
   if (viewMode === 'college') {
     return (
+      <>
       <CategoryView
         title="🏛️ College & University"
         subtitle="Semester papers from top universities across India"
@@ -594,6 +665,10 @@ const PapersPage: React.FC = () => {
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
+        onView={handleView}
+        onPractice={handlePractice}
+        downloadOpenId={downloadOpenId}
+        setDownloadOpenId={setDownloadOpenId}
         getDifficultyColor={getDifficultyColor}
       >
         {/* College-specific Filters */}
@@ -753,12 +828,15 @@ const PapersPage: React.FC = () => {
           </button>
         </div>
       </CategoryView>
+      {Modals}
+      </>
     );
   }
 
   // CATEGORY VIEW - Competitive Exams
   if (viewMode === 'competitive') {
     return (
+      <>
       <CategoryView
         title="🏆 Competitive Exams"
         subtitle="Previous year papers for all major entrance and government exams"
@@ -772,6 +850,10 @@ const PapersPage: React.FC = () => {
         filters={filters}
         setFilters={setFilters}
         onDownload={handleDownload}
+        onView={handleView}
+        onPractice={handlePractice}
+        downloadOpenId={downloadOpenId}
+        setDownloadOpenId={setDownloadOpenId}
         getDifficultyColor={getDifficultyColor}
       >
         {/* Competitive-specific Filters */}
@@ -942,6 +1024,8 @@ const PapersPage: React.FC = () => {
           </button>
         </div>
       </CategoryView>
+      {Modals}
+      </>
     );
   }
 
@@ -961,7 +1045,11 @@ interface CategoryViewProps {
   searchLoading: boolean;
   filters: SearchParams;
   setFilters: React.Dispatch<React.SetStateAction<SearchParams>>;
-  onDownload: (paper: Paper) => void;
+  onDownload: (paper: Paper, lang: 'en' | 'hi') => void;
+  onView: (paper: Paper) => void;
+  onPractice: (paper: Paper) => void;
+  downloadOpenId: string | null;
+  setDownloadOpenId: (id: string | null) => void;
   getDifficultyColor: (difficulty: string) => string;
   children: React.ReactNode;
 }
@@ -979,6 +1067,10 @@ const CategoryView: React.FC<CategoryViewProps> = ({
   filters,
   setFilters,
   onDownload,
+  onView,
+  onPractice,
+  downloadOpenId,
+  setDownloadOpenId,
   getDifficultyColor,
   children,
 }) => {
@@ -1076,6 +1168,10 @@ const CategoryView: React.FC<CategoryViewProps> = ({
                 key={paper.id}
                 paper={paper}
                 onDownload={onDownload}
+                onView={onView}
+                onPractice={onPractice}
+                downloadOpenId={downloadOpenId}
+                setDownloadOpenId={setDownloadOpenId}
                 getDifficultyColor={getDifficultyColor}
               />
             ))}
@@ -1126,15 +1222,24 @@ const CategoryView: React.FC<CategoryViewProps> = ({
   );
 };
 
-// Paper Card Component
+// ─── Paper Card (PapersPage) ─────────────────────────────────────────────────
 interface PaperCardProps {
   paper: Paper;
-  onDownload: (paper: Paper) => void;
+  onDownload: (paper: Paper, lang: 'en' | 'hi') => void;
+  onView: (paper: Paper) => void;
+  onPractice: (paper: Paper) => void;
+  downloadOpenId: string | null;
+  setDownloadOpenId: (id: string | null) => void;
   getDifficultyColor: (difficulty: string) => string;
   featured?: boolean;
 }
 
-const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyColor, featured }) => {
+const PaperCard: React.FC<PaperCardProps> = ({
+  paper, onDownload, onView, onPractice,
+  downloadOpenId, setDownloadOpenId, getDifficultyColor, featured
+}) => {
+  const hasHindi = !!(paper as any).languageHiUrl;
+  const isDropOpen = downloadOpenId === paper.id;
   return (
     <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 overflow-hidden hover:shadow-xl transition-shadow ${featured ? 'ring-2 ring-yellow-400' : ''}`}>
       {featured && (
@@ -1210,25 +1315,156 @@ const PaperCard: React.FC<PaperCardProps> = ({ paper, onDownload, getDifficultyC
           )}
         </div>
 
-        {/* Actions */}
-        <div className="flex gap-2">
-          <button
-            onClick={() => onDownload(paper)}
-            className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center"
-          >
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-            Download
+        {/* Actions — 3 buttons */}
+        <div className="flex gap-2 relative" onClick={(e) => e.stopPropagation()}>
+          {/* VIEW */}
+          <button id={`view-${paper.id}`}
+            onClick={() => onView(paper)}
+            className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg border-2 border-indigo-500 text-indigo-600 dark:text-indigo-400 text-xs font-semibold hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all">
+            <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+            View
           </button>
-          {paper.hasSolution && (
-            <button
-              onClick={() => onDownload(paper)}
-              className="bg-green-100 hover:bg-green-200 text-green-700 py-2 px-4 rounded-lg font-medium transition-colors"
-            >
-              Solution
+          {/* DOWNLOAD dropdown */}
+          <div className="flex-1 relative">
+            <button id={`download-${paper.id}`}
+              onClick={(e) => { e.stopPropagation(); setDownloadOpenId(isDropOpen ? null : paper.id); }}
+              className="w-full flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-all">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              DL {hasHindi && <svg className="w-3 h-3 ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>}
+            </button>
+            {isDropOpen && (
+              <div className="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50">
+                <button onClick={() => { onDownload(paper, 'en'); setDownloadOpenId(null); }}
+                  className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-950/30 text-left transition-colors">
+                  📄 English PDF
+                </button>
+                {hasHindi && (
+                  <button onClick={() => { onDownload(paper, 'hi'); setDownloadOpenId(null); }}
+                    className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-orange-950/30 text-left border-t border-gray-100 dark:border-gray-700 transition-colors">
+                    📄 Hindi PDF
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+          {/* PRACTICE */}
+          {(paper as any).hasDigitalExam ? (
+            <button id={`practice-${paper.id}`}
+              onClick={() => onPractice(paper)}
+              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-xs font-semibold transition-all">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Practice
+            </button>
+          ) : (
+            <button disabled
+              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 text-xs font-semibold opacity-60 cursor-not-allowed">
+              <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              Practice
             </button>
           )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ─── View Paper Modal (PapersPage) ────────────────────────────────────────────
+const ViewPaperModalPP: React.FC<{ paper: Paper | null; onClose: () => void }> = ({ paper, onClose }) => {
+  const [lang, setLang] = useState<'en' | 'hi'>('en');
+  if (!paper) return null;
+  const hasHindi = !!(paper as any).languageHiUrl;
+  const url = lang === 'hi' ? ((paper as any).languageHiUrl || paper.fileUrl) : ((paper as any).languageEnUrl || paper.fileUrl);
+  return (
+    <div className="fixed inset-0 z-[100] flex flex-col bg-black/90">
+      <div className="flex items-center justify-between px-4 py-3 bg-gray-900 flex-shrink-0">
+        <div className="flex-1 min-w-0 mr-3">
+          <p className="text-white font-semibold text-sm truncate">{paper.title}</p>
+          <p className="text-gray-400 text-xs">{paper.year}</p>
+        </div>
+        {hasHindi && (
+          <div className="flex gap-1 mr-3">
+            {(['en', 'hi'] as const).map(l => (
+              <button key={l} onClick={() => setLang(l)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                  lang === l ? 'bg-indigo-600 text-white' : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
+                }`}>
+                {l === 'en' ? '🇬🇧 EN' : '🇮🇳 HI'}
+              </button>
+            ))}
+          </div>
+        )}
+        <button onClick={onClose}
+          className="w-9 h-9 bg-gray-700 hover:bg-red-600 text-white rounded-lg flex items-center justify-center transition-all">
+          ✕
+        </button>
+      </div>
+      <div className="flex-1 overflow-hidden">
+        {url ? (
+          <iframe src={url + '#toolbar=1&navpanes=0'} className="w-full h-full border-0" title={paper.title} />
+        ) : (
+          <div className="flex items-center justify-center h-full text-gray-400">No PDF available</div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+// ─── Practice Modal (PapersPage) ──────────────────────────────────────────────
+const PracticeModalPP: React.FC<{
+  paper: Paper | null;
+  onClose: () => void;
+  onStart: (lang: 'en' | 'hi') => void;
+  starting: boolean;
+}> = ({ paper, onClose, onStart, starting }) => {
+  const [lang, setLang] = useState<'en' | 'hi'>('en');
+  if (!paper) return null;
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60" onClick={onClose}>
+      <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl max-w-md w-full p-7" onClick={e => e.stopPropagation()}>
+        <div className="text-center mb-5">
+          <div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-3">
+            <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
+          </div>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">🎯 Start Practice Exam</h2>
+          <p className="text-gray-500 text-sm mt-1 line-clamp-2">{paper.title}</p>
+        </div>
+        <div className="grid grid-cols-2 gap-3 mb-5">
+          {[
+            { icon: '📊', label: 'Marks', value: paper.totalMarks || '—' },
+            { icon: '⏱️', label: 'Duration', value: (paper as any).durationMinutes ? `${(paper as any).durationMinutes}m` : '—' },
+            { icon: '📈', label: 'Level', value: paper.difficulty || '—' },
+            { icon: '📅', label: 'Year', value: paper.year },
+          ].map(({ icon, label, value }) => (
+            <div key={label} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3 text-center">
+              <div className="text-base mb-0.5">{icon}</div>
+              <div className="text-xs text-gray-500">{label}</div>
+              <div className="font-bold text-gray-800 dark:text-white text-sm">{String(value)}</div>
+            </div>
+          ))}
+        </div>
+        <div className="mb-4">
+          <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">Language</p>
+          <div className="flex gap-2">
+            {(['en', 'hi'] as const).map(l => (
+              <button key={l} onClick={() => setLang(l)}
+                className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
+                  lang === l ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-600'
+                }`}>
+                {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 mb-5 flex items-start gap-2">
+          <span className="text-amber-600 text-sm flex-shrink-0 mt-0.5">⚠️</span>
+          <p className="text-amber-700 text-xs">Once started, the timer cannot be paused.</p>
+        </div>
+        <div className="flex gap-3">
+          <button onClick={onClose} className="flex-1 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold hover:bg-gray-50 transition-all">Cancel</button>
+          <button onClick={() => onStart(lang)} disabled={starting}
+            className="flex-1 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-all">
+            {starting ? '...' : '▶ Start Exam'}
+          </button>
         </div>
       </div>
     </div>
