@@ -499,15 +499,16 @@ app.use(errorHandler);
           UNIQUE(user_id, subject)
         );
       `);
-      logger.info('✅ Dashboard tables ensured');
+    logger.info('✅ Dashboard tables ensured');
     } catch (dashErr: any) {
       logger.warn('⚠️ Dashboard table creation skipped:', dashErr.message);
     }
-    logger.info('✅ Database tables synced');
 
-    // Run papers schema migration BEFORE seeding
-    // Adds missing columns to existing tables (idempotent, non-fatal)
+    // Run papers migration BEFORE announcing sync complete
+    // Adds missing columns to existing tables — each column is independent
     await runPapersMigration();
+
+    logger.info('✅ Database tables synced');
 
     // Seed papers data (categories, boards, subjects, sample papers)
     // Non-fatal: server continues even if seed fails
