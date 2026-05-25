@@ -28,6 +28,7 @@ import './papers/models';              // registers Sequelize models with shared
 import papersRouter from './papers/routes';
 import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
+import { runPapersMigration } from './papers/migrate';
 
 dotenv.config();
 
@@ -503,6 +504,10 @@ app.use(errorHandler);
       logger.warn('⚠️ Dashboard table creation skipped:', dashErr.message);
     }
     logger.info('✅ Database tables synced');
+
+    // Run papers schema migration BEFORE seeding
+    // Adds missing columns to existing tables (idempotent, non-fatal)
+    await runPapersMigration();
 
     // Seed papers data (categories, boards, subjects, sample papers)
     // Non-fatal: server continues even if seed fails
