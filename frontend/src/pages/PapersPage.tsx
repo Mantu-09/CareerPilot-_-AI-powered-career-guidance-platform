@@ -173,11 +173,13 @@ const PapersPage: React.FC = () => {
     try {
       const { default: examApi } = await import('../services/examApi');
       const attempt = await examApi.startExam(practiceModalPaper.id, lang);
+      const attemptId = attempt.id || attempt.attemptId;
+      if (!attemptId) throw new Error('No attempt ID returned from server');
       setPracticeModalPaper(null);
-      // Navigate to exam page
-      window.location.href = `/papers/exam/${attempt.id}`;
+      window.location.href = `/papers/exam/${attemptId}`;
     } catch (err: any) {
-      alert(err?.response?.data?.message || 'Failed to start exam. Please try again.');
+      const msg = err?.response?.data?.message || err?.message || 'Failed to start exam. Please try again.';
+      alert(msg);
     }
     setPracticeStarting(false);
   };
