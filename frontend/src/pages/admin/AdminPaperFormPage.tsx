@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Save, Upload, X, ChevronDown, CheckCircle, AlertCircle,
@@ -119,7 +119,9 @@ const Toggle: React.FC<{ value: boolean; onChange: (v: boolean) => void; label: 
 const AdminPaperFormPage: React.FC = () => {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const [searchParams] = useSearchParams();
   const isEdit = !!id;
+  const presetCategorySlug = searchParams.get('category') || '';
 
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -170,6 +172,11 @@ const AdminPaperFormPage: React.FC = () => {
       setCategories(c);
       setBoards(b);
       setSubjects(s);
+      // Pre-select category from URL ?category=slug
+      if (presetCategorySlug && !isEdit) {
+        const found = c.find((cat: any) => cat.slug === presetCategorySlug);
+        if (found) setField('categoryId', found.id);
+      }
     });
   }, []);
 
