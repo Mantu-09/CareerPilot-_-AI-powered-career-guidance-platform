@@ -271,6 +271,16 @@ app.use('/api/papers', papersRouter);
 // Study Groups routes: /api/groups/create, /api/groups/join, etc.
 app.use('/api/groups', groupsRouter);
 
+// Also mount papers router at /api for paths called without /papers prefix:
+//   papersApi.getBoards()    → GET /api/boards
+//   papersApi.getSubjects()  → GET /api/subjects
+//   papersApi.getCategories()→ GET /api/categories
+//   papersApi.getStats()     → GET /api/stats
+//   papersApi.getExamTypes() → GET /api/exam-types
+// These coexist safely: /api/papers/* is handled by the mount above;
+// /api only handles paths that don't also match /api/papers/*.
+app.use('/api', papersRouter);
+
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
 });
