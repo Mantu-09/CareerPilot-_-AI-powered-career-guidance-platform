@@ -48,14 +48,17 @@ jobs:
             echo "    ✅ Deploy triggered: $DEPLOY_ID"
           }
 
-          # Deploy all backend services
+          # Deploy all backend services — both blueprint names AND actual live names
+          deploy_service "careerpilot-apii"
           deploy_service "careerpilot-auth-service"
           deploy_service "careerpilot-assessment-service"
           deploy_service "careerpilot-counselor-service"
           deploy_service "careerpilot-teacher-service"
           deploy_service "careerpilot-accommodation-service"
+          deploy_service "careerpilot-ai-powered-career-guidance"
           deploy_service "careerpilot-ai-service"
           deploy_service "careerpilot-study-groups-service"
+          deploy_service "careerpilot-papers-service"
 
           echo ""
           echo "🚀 All deploy requests sent!"
