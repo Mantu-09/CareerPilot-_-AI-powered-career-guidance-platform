@@ -354,24 +354,72 @@ router.get('/exam/stats', authenticate, async (req, res) => {
 router.post('/exam/:paperId/start', authenticate, examStartLimiter, async (req, res) => {
   try {
     const userId = (req as any).user.userId;
-    const paper = await Paper.findOne({ where: { id: req.params.paperId, isActive: true } });
-    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
+    const { paperId } = req.params;
+    const language = req.body.language || 'en';
 
+    // 1. Verify paper exists and is active
+    const paper = await Paper.findOne({ where: { id: paperId, isActive: true } });
+    if (!paper) return res.status(404).json({ success: false, message: 'Paper not found or inactive' });
+
+    // 2. Fetch questions (excluding answers)
     const questions = await PaperQuestion.findAll({
-      where: { paperId: req.params.paperId },
-      order: [['questionNumber','ASC']],
-      attributes: { exclude: ['correctOption','explanationEn','explanationHi'] },
+      where: { paperId },
+      order: [['questionNumber', 'ASC']],
+      attributes: { exclude: ['correctOption', 'explanationEn', 'explanationHi'] },
     });
-    if (!questions.length) return res.status(400).json({ success: false, message: 'No questions available for this paper' });
+    if (!questions.length) {
+      return res.status(400).json({
+        success: false,
+        message: 'No MCQ questions available for this paper yet. Check back soon!',
+      });
+    }
 
+    // 3. Create attempt record
     const totalMarks = questions.reduce((sum: number, q: any) => sum + (q.marks || 1), 0);
-    const attempt = await ExamAttempt.create({
-      userId, paperId: req.params.paperId, language: req.body.language || 'en',
-      startedAt: new Date(), answers: {}, totalMarks, isCompleted: false,
-    });
+    let attempt: any;
+    try {
+      attempt = await ExamAttempt.create({
+        userId,
+        paperId,
+        language,
+        startedAt: new Date(),
+        answers: {},
+        totalMarks,
+        isCompleted: false,
+      });
+    } catch (dbErr: any) {
+      // Provide a clear message if the table doesn't exist yet
+      const msg = dbErr.message || '';
+      if (msg.includes('relation') && msg.includes('does not exist')) {
+        return res.status(503).json({
+          success: false,
+          message: 'Exam system initializing — please retry in 30 seconds. (DB table not ready)',
+          detail: msg,
+        });
+      }
+      throw dbErr; // re-throw other DB errors
+    }
 
-    res.status(201).json({ success: true, data: { attemptId: (attempt as any).id, paper: { id: (paper as any).id, title: (paper as any).title, year: (paper as any).year, durationMinutes: (paper as any).durationMinutes, totalMarks }, questions } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+    return res.status(201).json({
+      success: true,
+      data: {
+        id: attempt.id,          // <-- top-level id so frontend can navigate
+        attemptId: attempt.id,
+        paper: {
+          id: (paper as any).id,
+          title: (paper as any).title,
+          year: (paper as any).year,
+          durationMinutes: (paper as any).durationMinutes || 90,
+          totalMarks,
+        },
+        questions,
+        language,
+      },
+    });
+  } catch (e: any) {
+    console.error('[exam/start] 500:', e.message, e.stack?.split('\n').slice(0,3));
+    return res.status(500).json({ success: false, message: e.message || 'Internal server error' });
+  }
 });
 
 router.get('/exam/attempt/:attemptId', authenticate, async (req, res) => {
