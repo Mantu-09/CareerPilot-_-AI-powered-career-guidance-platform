@@ -130,7 +130,7 @@ router.get('/years', async (_req, res) => {
 router.get('/search', optionalAuth, async (req, res) => {
   try {
     const { category, examType, board, subject, year, classLevel, stream, language, hasSolution,
-            search, page = 1, limit = 20, sortBy = 'createdAt', sortOrder = 'DESC' } = req.query as any;
+            search, page = 1, limit = 20, sortBy = 'id', sortOrder = 'DESC' } = req.query as any;
     const where: any = { isActive: true };
     if (search)      where[Op.or] = [{ title: { [Op.iLike]: `%${search}%` } }, { tags: { [Op.iLike]: `%${search}%` } }];
     if (year)        where.year = Number(year);
@@ -148,8 +148,8 @@ router.get('/search', optionalAuth, async (req, res) => {
     if (board)    bdInclude.where  = { slug: board };
     if (subject)  sjInclude.where  = { slug: subject };
 
-    const allowedSort = ['year','downloadCount','viewCount','rating','createdAt','title'];
-    const orderField = allowedSort.includes(sortBy) ? sortBy : 'createdAt';
+    const allowedSort = ['year','downloadCount','viewCount','rating','id','title'];
+    const orderField = allowedSort.includes(sortBy) ? sortBy : 'id';
     const offset = (Number(page) - 1) * Number(limit);
 
     const { count, rows } = await Paper.findAndCountAll({
@@ -165,7 +165,7 @@ router.get('/search', optionalAuth, async (req, res) => {
 router.get('/featured', async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
-    const papers = await Paper.findAll({ where: { isActive: true, isFeatured: true }, include: paperIncludes(), limit, order: [['createdAt','DESC']] });
+    const papers = await Paper.findAll({ where: { isActive: true, isFeatured: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
     res.json({ success: true, data: papers });
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
 });
@@ -190,7 +190,7 @@ router.get('/trending', async (req, res) => {
 router.get('/recent', async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
-    const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['createdAt','DESC']] });
+    const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
     res.json({ success: true, data: papers });
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
 });
@@ -224,7 +224,7 @@ router.get('/admin/stats', authenticate, requireAdmin, async (_req, res) => {
       Paper.count(), Paper.count({ where: { isActive: true } }),
       Paper.sum('downloadCount'),
       Paper.count({ where: { hasDigitalExam: true } }),
-      Paper.findAll({ order: [['createdAt','DESC']], limit: 10, include: paperIncludes() }),
+      Paper.findAll({ order: [['id','DESC']], limit: 10, include: paperIncludes() }),
     ]);
     res.json({ success: true, data: { totalPapers, activePapers, totalDownloads: totalDownloads||0, papersWithDigitalExam: papersWithExam, recentPapers } });
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
@@ -317,7 +317,7 @@ router.get('/exam/history', authenticate, async (req, res) => {
     const limit = Number(req.query.limit || 10);
     const { count, rows } = await ExamAttempt.findAndCountAll({
       where: { userId }, include: [{ model: Paper, as: 'paper', attributes: ['id','title','year','difficulty'], include: paperIncludes() }],
-      order: [['createdAt','DESC']], limit, offset: (page-1)*limit,
+      order: [['id','DESC']], limit, offset: (page-1)*limit,
     });
     res.json({ success: true, data: { attempts: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });
   } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
@@ -453,7 +453,7 @@ router.get('/requests/list', optionalAuth, async (req, res) => {
     const page = Number(req.query.page || 1);
     const limit = Number(req.query.limit || 20);
     const { count, rows } = await PaperRequest.findAndCountAll({
-      order: [['upvoteCount','DESC'],['createdAt','DESC']],
+      order: [['upvoteCount','DESC'],['id','DESC']],
       limit, offset: (page-1)*limit,
     });
     res.json({ success: true, data: { requests: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });

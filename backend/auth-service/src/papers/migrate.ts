@@ -190,6 +190,7 @@ export async function runPapersMigration(): Promise<void> {
     [`ALTER TABLE papers ADD COLUMN IF NOT EXISTS year             INTEGER DEFAULT 2024`,           'papers.year'],
     [`ALTER TABLE papers ADD COLUMN IF NOT EXISTS file_url         TEXT`,                          'papers.file_url'],
     [`ALTER TABLE papers ADD COLUMN IF NOT EXISTS duration         VARCHAR(50)`,                   'papers.duration'],
+    [`ALTER TABLE papers ADD COLUMN IF NOT EXISTS created_at       TIMESTAMP DEFAULT NOW()`,        'papers.created_at'],
     [`ALTER TABLE papers ADD COLUMN IF NOT EXISTS updated_at       TIMESTAMP DEFAULT NOW()`,        'papers.updated_at'],
   ];
   for (const [sql, label] of papersCols) {
