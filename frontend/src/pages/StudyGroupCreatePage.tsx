@@ -35,6 +35,7 @@ const StudyGroupCreatePage: React.FC = () => {
 
   const { sendChatMessage } = useSocket({
     groupId: created?.group?.id,
+    enabled: !!created?.group?.id,  // Only connect after group is created
     onMemberJoined: (data) => {
       setMembers(prev => [...prev, data.name]);
     },
