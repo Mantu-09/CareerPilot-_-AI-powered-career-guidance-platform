@@ -6,10 +6,10 @@ import helmet from 'helmet';
 import compression from 'compression';
 import dotenv from 'dotenv';
 import path from 'path';
+import rateLimit from 'express-rate-limit';
 import { CareerPilotChatbot } from './services/chatbotService';
 import { getSuggestedPrompts, getPromptById, fillPromptTemplate } from './data/promptTemplates';
 import { ChatContext, StudentProfile } from './types';
-import rateLimit from 'express-rate-limit';
 import axios from 'axios';
 
 // Load env from backend root
@@ -142,6 +142,17 @@ app.use(cors({
 }));
 app.use(compression({ level: 6, threshold: 1024 }));
 app.use(express.json({ limit: '1mb' }));
+
+// Security attack detection + auth failure logging (covers XSS, SQLi, path traversal, etc.)
+// Must be imported directly since chatbot-service doesn't use applySecurityMiddleware
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch {
+  console.warn('[chatbot-service] securityLogger not available — skipping');
+}
+
 
 const chatRateLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
