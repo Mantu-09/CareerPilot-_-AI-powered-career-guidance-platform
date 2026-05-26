@@ -19,7 +19,12 @@ import { logger } from '../utils/logger';
 const router = Router();
 
 // ─── Auth Helpers ─────────────────────────────────────────────────────────────
-const JWT_SECRET = process.env.JWT_SECRET || 'careerpilot-jwt-secret-2024';
+// SECURITY: JWT_SECRET MUST be set via environment variable — no fallback allowed.
+if (!process.env.JWT_SECRET) {
+  console.error('[FATAL] JWT_SECRET environment variable is not set. Service cannot start securely.');
+  process.exit(1);
+}
+const JWT_SECRET = process.env.JWT_SECRET;
 
 interface AuthUser { userId: string; role: string; email: string; }
 

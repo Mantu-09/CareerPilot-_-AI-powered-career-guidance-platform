@@ -7,7 +7,13 @@ import { DataTypes, Model, Op } from 'sequelize';
 import { sequelize } from '../config/database';
 import jwt from 'jsonwebtoken';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'careerpilot-jwt-secret-2024';
+// SECURITY: JWT_SECRET MUST be set via environment variable — no fallback.
+// If this throws, set JWT_SECRET in your Render environment variables.
+if (!process.env.JWT_SECRET) {
+  console.error('[FATAL] JWT_SECRET environment variable is not set. Service cannot start securely.');
+  process.exit(1);
+}
+const JWT_SECRET = process.env.JWT_SECRET;
 
 // ─── Auth Middleware ───────────────────────────────────────────────────────────
 const authenticate = (req: Request, res: Response, next: NextFunction) => {

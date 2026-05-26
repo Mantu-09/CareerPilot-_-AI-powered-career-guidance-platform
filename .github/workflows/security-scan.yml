@@ -1,0 +1,90 @@
+name: Security Scan
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: '0 2 * * 1'  # Every Monday at 2am UTC
+
+jobs:
+  # ─── Secret Scanning with Gitleaks ─────────────────────────────────────────
+  gitleaks:
+    name: Secret Scanning (Gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (full history)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # Scan entire git history, not just latest commit
+
+      - name: Run Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}  # Optional: for org-level reporting
+
+  # ─── Dependency Vulnerability Check ────────────────────────────────────────
+  audit-backend:
+    name: Backend Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit backend dependencies
+        working-directory: backend
+        run: npm audit --audit-level=high
+        continue-on-error: true   # Report but don't fail CI for known issues during migration
+
+  audit-frontend:
+    name: Frontend Dependency Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Audit frontend dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high
+        continue-on-error: true
+
+  # ─── Verify No .env Files Committed ────────────────────────────────────────
+  check-env-files:
+    name: Verify No .env Files in Repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check for committed .env files
+        run: |
+          # Fail if any real .env files (not .env.example) are tracked
+          TRACKED_ENV=$(git ls-files | grep '\.env' | grep -v '\.env\.example' | grep -v '\.env\.d\.ts')
+          if [ -n "$TRACKED_ENV" ]; then
+            echo "❌ CRITICAL: The following .env files are tracked by git:"
+            echo "$TRACKED_ENV"
+            echo ""
+            echo "Run: git rm --cached <file> && git commit"
+            exit 1
+          fi
+          echo "✅ No .env files are tracked by git"
+
+      - name: Check for secrets in current HEAD
+        run: |
+          # Quick pattern check on currently tracked files
+          FOUND=$(git grep -l \
+            -e 'CLOUDINARY_API_SECRET\s*=' \
+            -e 'JWT_SECRET\s*=\s*[a-zA-Z0-9!@#]' \
+            -e 'DB_PASSWORD\s*=\s*[a-zA-Z]' \
+            -- ':!*.example' ':!*.md' ':!*.toml' ':!*.yml' \
+            2>/dev/null || true)
+          if [ -n "$FOUND" ]; then
+            echo "⚠️  Potential secrets found in:"
+            echo "$FOUND"
+            echo "Review these files manually."
+            # Note: not failing here to avoid false positives from process.env usage
+          fi

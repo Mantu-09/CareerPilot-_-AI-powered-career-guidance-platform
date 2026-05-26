@@ -1226,7 +1226,7 @@ const TeacherDetailPage: React.FC = () => {
                         className="block w-full border-0"
                         allowFullScreen
                         referrerPolicy="no-referrer-when-downgrade"
-                        src={`https://www.google.com/maps/embed/v1/place?key=REDACTED_GCP_API_KEY&q=${encodeURIComponent(`${teacher.city}, ${teacher.state}, India`)}&zoom=13`}
+                        src={`https://www.google.com/maps/embed/v1/place?key=${process.env.REACT_APP_GOOGLE_MAPS_KEY || ''}&q=${encodeURIComponent(`${teacher.city}, ${teacher.state}, India`)}&zoom=13`}
                       />
                     </div>
 
