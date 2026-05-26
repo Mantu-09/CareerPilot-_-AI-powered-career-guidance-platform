@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -46,6 +46,12 @@ app.use(compression());
 
 // HPP
 app.use(hpp());
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 
 // Rate limiting
 const globalLimiter = rateLimit({
@@ -113,11 +119,11 @@ async function startServer() {
       console.log(`Gemini API: ${config.gemini.apiKey ? 'configured' : 'NOT configured'}`);
       console.log(`Groq API: ${config.groq.apiKey ? 'configured' : 'NOT configured'}`);
       console.log(`Endpoints:`);
-      console.log(`  POST /api/v1/ai/search — Platform-wide AI search`);
-      console.log(`  POST /api/v1/ai/chat — Conversational AI`);
-      console.log(`  POST /api/v1/ai/chat/stream — Streaming AI chat`);
-      console.log(`  GET  /api/v1/ai/similar/:type/:id — Find similar`);
-      console.log(`  POST /api/v1/ai/admin/sync — Trigger embedding sync`);
+      console.log(`  POST /api/v1/ai/search â€” Platform-wide AI search`);
+      console.log(`  POST /api/v1/ai/chat â€” Conversational AI`);
+      console.log(`  POST /api/v1/ai/chat/stream â€” Streaming AI chat`);
+      console.log(`  GET  /api/v1/ai/similar/:type/:id â€” Find similar`);
+      console.log(`  POST /api/v1/ai/admin/sync â€” Trigger embedding sync`);
     });
   } catch (error) {
     console.error('Failed to start AI service:', error);

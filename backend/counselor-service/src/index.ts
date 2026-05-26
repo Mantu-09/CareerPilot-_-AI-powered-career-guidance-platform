@@ -1,4 +1,4 @@
-import express, { Request, Response } from 'express';
+﻿import express, { Request, Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
@@ -25,6 +25,12 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 150, standardHeaders: true, l
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: false, limit: '2mb' }));
 app.use(hpp());
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 
 app.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'healthy', service: 'counselor-service', timestamp: new Date().toISOString(), uptime: process.uptime() });
@@ -40,9 +46,9 @@ app.use((_req: Request, res: Response) => {
 const startServer = async () => {
   try {
     await initDatabase();
-    console.log('✅ Database initialized');
+    console.log('âœ… Database initialized');
     const server = app.listen(PORT, () => {
-      console.log(`🚀 Counselor Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
+      console.log(`ðŸš€ Counselor Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
     });
     const shutdown = (signal: string) => { console.log(`${signal} received`); server.close(() => process.exit(0)); setTimeout(() => process.exit(1), 10000); };
     process.on('SIGTERM', () => shutdown('SIGTERM'));
@@ -50,7 +56,7 @@ const startServer = async () => {
     process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
     process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });
   } catch (error) {
-    console.error('❌ Failed to start server:', error);
+    console.error('âŒ Failed to start server:', error);
     process.exit(1);
   }
 };

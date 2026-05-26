@@ -1,4 +1,4 @@
-import express, { Application, Request, Response } from 'express';
+﻿import express, { Application, Request, Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
@@ -24,6 +24,12 @@ app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 150, standardHeaders: true, l
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: false, limit: '2mb' }));
 app.use(hpp());
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 app.use(morgan(isProduction ? 'combined' : 'dev'));
 
 app.get('/health', (_req: Request, res: Response) => {
@@ -40,7 +46,7 @@ const startServer = async () => {
   try {
     await connectDatabase();
     const server = app.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 College Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
+      console.log(`ðŸš€ College Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
     });
     const shutdown = (signal: string) => { console.log(`${signal} received`); server.close(() => process.exit(0)); setTimeout(() => process.exit(1), 10000); };
     process.on('SIGTERM', () => shutdown('SIGTERM'));
@@ -48,7 +54,7 @@ const startServer = async () => {
     process.on('uncaughtException', (err) => { console.error('UNCAUGHT:', err); process.exit(1); });
     process.on('unhandledRejection', (reason) => { console.error('UNHANDLED:', reason); process.exit(1); });
   } catch (error) {
-    console.error('❌ Failed to start College Service:', error);
+    console.error('âŒ Failed to start College Service:', error);
     process.exit(1);
   }
 };

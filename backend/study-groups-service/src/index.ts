@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import http from 'http';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -14,7 +14,7 @@ import StudyGroupMember from './models/StudyGroupMember.model';
 const app = express();
 const httpServer = http.createServer(app);
 
-// ── Socket.io ─────────────────────────────────────────────────────────────────
+// â”€â”€ Socket.io â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const io = new SocketServer(httpServer, {
   cors: {
     origin: config.corsOrigin.split(',').map(o => o.trim()),
@@ -50,7 +50,7 @@ io.on('connection', (socket) => {
   });
 });
 
-// ── Middleware ─────────────────────────────────────────────────────────────────────────────────
+// â”€â”€ Middleware â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 app.use(helmet({
@@ -68,6 +68,12 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json({ limit: '1mb' }));
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 app.use(rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
@@ -76,22 +82,22 @@ app.use(rateLimit({
   skip: (req) => req.path === '/health',
 }));
 
-// ── Health check ───────────────────────────────────────────────────────────────
+// â”€â”€ Health check â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.get('/health', (_req, res) => {
   res.json({ status: 'healthy', service: 'study-groups-service', timestamp: new Date().toISOString() });
 });
 
-// ── Routes ─────────────────────────────────────────────────────────────────────
+// â”€â”€ Routes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.use('/api/groups', groupsRoutes);
 
 // 404
 app.use((_req, res) => res.status(404).json({ success: false, message: 'Not found' }));
 
-// ── Start ──────────────────────────────────────────────────────────────────────
+// â”€â”€ Start â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function start() {
   try {
     await sequelize.authenticate();
-    console.log('✅ DB connected');
+    console.log('âœ… DB connected');
 
     // Create tables if not exist
     await sequelize.query(`
@@ -123,16 +129,16 @@ async function start() {
         UNIQUE(group_id, user_id)
       );
     `);
-    console.log('✅ Tables ensured');
+    console.log('âœ… Tables ensured');
 
     await sequelize.sync({ alter: false });
 
     httpServer.listen(config.port, '0.0.0.0', () => {
-      console.log(`🚀 Study Groups Service running on port ${config.port}`);
-      console.log(`🔌 Socket.io ready`);
+      console.log(`ðŸš€ Study Groups Service running on port ${config.port}`);
+      console.log(`ðŸ”Œ Socket.io ready`);
     });
   } catch (err) {
-    console.error('❌ Failed to start:', err);
+    console.error('âŒ Failed to start:', err);
     process.exit(1);
   }
 }

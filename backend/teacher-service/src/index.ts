@@ -1,4 +1,4 @@
-import express, { Application, Request, Response } from 'express';
+﻿import express, { Application, Request, Response } from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import compression from 'compression';
@@ -18,7 +18,7 @@ const app: Application = express();
 const PORT = Number(process.env.TEACHER_SERVICE_PORT) || 3010;
 const isProduction = process.env.NODE_ENV === 'production';
 
-// ─── Production Security ──────────────────────────────────────────────────────
+// â”€â”€â”€ Production Security â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
@@ -49,6 +49,12 @@ app.use(rateLimit({
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: false, limit: '2mb' }));
 app.use(hpp());
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 app.use(morgan(isProduction ? 'combined' : 'dev', { stream: morganStream }));
 
 // Health check
@@ -75,21 +81,21 @@ app.use((_req: Request, res: Response) => {
 const startServer = async () => {
   try {
     await sequelize.authenticate();
-    logger.info('✅ Database connected');
+    logger.info('âœ… Database connected');
 
     if (isProduction) {
-      logger.info('📊 Production mode: skipping auto-sync');
+      logger.info('ðŸ“Š Production mode: skipping auto-sync');
     } else {
       try {
         await sequelize.sync({ alter: true });
-        logger.info('✅ Database tables synced (dev)');
+        logger.info('âœ… Database tables synced (dev)');
       } catch (syncError) {
-        logger.warn('⚠️ Database sync issue (non-fatal):', syncError);
+        logger.warn('âš ï¸ Database sync issue (non-fatal):', syncError);
       }
     }
 
     const server = app.listen(PORT, '0.0.0.0', () => {
-      logger.info(`🚀 Teacher Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
+      logger.info(`ðŸš€ Teacher Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
     });
 
     // Graceful shutdown
@@ -103,7 +109,7 @@ const startServer = async () => {
     process.on('uncaughtException', (err) => { logger.error('UNCAUGHT:', err); process.exit(1); });
     process.on('unhandledRejection', (reason) => { logger.error('UNHANDLED:', reason); process.exit(1); });
   } catch (error) {
-    logger.error('❌ Failed to start server:', error);
+    logger.error('âŒ Failed to start server:', error);
     process.exit(1);
   }
 };

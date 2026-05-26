@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Assessment Service - Production-Hardened Server
  */
 import express, { Application, Request, Response, NextFunction } from 'express';
@@ -19,7 +19,7 @@ const app: Application = express();
 const PORT = process.env.ASSESSMENT_SERVICE_PORT || 3003;
 const isProduction = process.env.NODE_ENV === 'production';
 
-// ─── Production Security ──────────────────────────────────────────────────────
+// â”€â”€â”€ Production Security â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
@@ -49,6 +49,12 @@ app.use(rateLimit({
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: false, limit: '5mb' }));
 app.use(hpp());
+// Security: attack pattern detection + auth failure logging
+try {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { securityLogger } = require('../../shared/src/middleware/securityLogger');
+  app.use(securityLogger);
+} catch { /* shared not compiled in this env */ }
 
 app.use(morgan(isProduction ? 'combined' : 'dev', {
   stream: { write: (message: string) => logger.http(message.trim()) },
@@ -73,7 +79,7 @@ app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
 });
 
-// Global error handler — never leak stack traces in production
+// Global error handler â€” never leak stack traces in production
 app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
   logger.error('Unhandled error:', { message: error.message, stack: error.stack });
   res.status(error.status || 500).json({
@@ -82,14 +88,14 @@ app.use((error: any, _req: Request, res: Response, _next: NextFunction) => {
   });
 });
 
-// ─── Start Server ─────────────────────────────────────────────────────────────
+// â”€â”€â”€ Start Server â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const startServer = async () => {
   try {
     await connectDatabase();
     logger.info('MongoDB connected');
 
     const server = app.listen(PORT, () => {
-      logger.info(`🚀 Assessment Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
+      logger.info(`ðŸš€ Assessment Service running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
     });
 
     const shutdown = (signal: string) => {
