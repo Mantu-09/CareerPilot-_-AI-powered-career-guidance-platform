@@ -1,5 +1,6 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import {
   aiSearch,
   AISearchResult,
@@ -253,7 +254,11 @@ const AISearchBar: React.FC<{
                   <span className="text-lg mt-0.5">✨</span>
                   <div className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed prose prose-sm max-w-none dark:prose-invert"
                     dangerouslySetInnerHTML={{
-                      __html: formatAIResponse(results.aiResponse),
+                      __html: DOMPurify.sanitize(formatAIResponse(results.aiResponse), {
+                        ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br', 'ul', 'ol', 'li',
+                                       'code', 'pre', 'span', 'a'],
+                        ALLOWED_ATTR: ['class', 'href', 'target', 'rel'],
+                      }),
                     }}
                   />
                 </div>

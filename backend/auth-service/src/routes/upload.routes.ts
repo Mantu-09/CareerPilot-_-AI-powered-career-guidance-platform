@@ -1,5 +1,6 @@
 import { Router, Request, Response } from 'express';
 import multer from 'multer';
+import path from 'path';
 import {
   uploadImage,
   uploadBase64Image,
@@ -17,20 +18,24 @@ import UserProfile from '../models/UserProfile.model';
 const router = Router();
 
 // Configure multer for memory storage (we'll stream to Cloudinary)
+// SECURITY: Validates both MIME type AND file extension to prevent MIME spoofing.
+const ALLOWED_IMAGE_MIMES = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+const ALLOWED_IMAGE_EXTS = ['.jpg', '.jpeg', '.png', '.gif', '.webp'];
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
     fileSize: 10 * 1024 * 1024, // 10MB max
     files: 5 // Max 5 files at once
   },
-  fileFilter: (req, file, cb) => {
-    // Allow only images
-    const allowedMimes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
-    if (allowedMimes.includes(file.mimetype)) {
-      cb(null, true);
-    } else {
-      cb(new Error('Invalid file type. Only JPEG, PNG, GIF, and WebP are allowed.'));
+  fileFilter: (_req, file, cb) => {
+    const ext = path.extname(file.originalname).toLowerCase();
+    const validMime = ALLOWED_IMAGE_MIMES.includes(file.mimetype);
+    const validExt = ALLOWED_IMAGE_EXTS.includes(ext);
+    if (!validMime || !validExt) {
+      return cb(new Error('Invalid file type. Only JPEG, PNG, GIF, and WebP images are allowed.'));
     }
+    cb(null, true);
   }
 });
 

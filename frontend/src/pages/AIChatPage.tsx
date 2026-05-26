@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
+import DOMPurify from 'dompurify';
 import {
   Send,
   Bot,
@@ -346,6 +347,14 @@ const AIChatPage: React.FC = () => {
   };
 
   // ─── Format Content (markdown-like) ──────────────────────────────────────
+  // SECURITY: formatSafeInlineMarkdown escapes raw input first, then DOMPurify
+  // acts as a final output safety net to strip any remaining injection vectors.
+  const PURIFY_CONFIG: DOMPurify.Config = {
+    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br', 'ul', 'ol', 'li',
+                   'code', 'pre', 'span', 'h1', 'h2', 'h3', 'a'],
+    ALLOWED_ATTR: ['class', 'href', 'target', 'rel'],
+  };
+
   const formatContent = (content: string) => {
     const lines = content.split('\n');
     return lines.map((line, index) => {
@@ -369,7 +378,7 @@ const AIChatPage: React.FC = () => {
           <li
             key={index}
             className="ml-4 text-gray-700 dark:text-gray-300"
-            dangerouslySetInnerHTML={{ __html: processed.replace(/^[-•]\s/, '') }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed.replace(/^[-•]\s/, ''), PURIFY_CONFIG) }}
           />
         );
       if (line.match(/^\d+\.\s/))
@@ -377,7 +386,7 @@ const AIChatPage: React.FC = () => {
           <li
             key={index}
             className="ml-4 text-gray-700 dark:text-gray-300 list-decimal"
-            dangerouslySetInnerHTML={{ __html: processed.replace(/^\d+\.\s/, '') }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed.replace(/^\d+\.\s/, ''), PURIFY_CONFIG) }}
           />
         );
       if (!line.trim()) return <br key={index} />;
@@ -385,7 +394,7 @@ const AIChatPage: React.FC = () => {
         <p
           key={index}
           className="text-gray-700 dark:text-gray-300 my-1"
-          dangerouslySetInnerHTML={{ __html: processed }}
+          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed, PURIFY_CONFIG) }}
         />
       );
     });
