@@ -1,6 +1,13 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
+// SECURITY: Fail fast if JWT_SECRET is not set. No fallback to weak known secrets.
+if (!process.env.JWT_SECRET) {
+  console.error('[FATAL] JWT_SECRET environment variable is not set. Service cannot start securely.');
+  process.exit(1);
+}
+const JWT_SECRET = process.env.JWT_SECRET;
+
 export interface AuthUser {
   userId: string;
   role: string;
@@ -19,7 +26,7 @@ export const authenticateToken = (req: Request, res: Response, next: NextFunctio
   }
 
   try {
-    const secret = process.env.JWT_SECRET || 'careerpilot-jwt-secret-2024';
+    const secret = JWT_SECRET;
     const decoded = jwt.verify(token, secret) as any;
     (req as any).user = {
       userId: decoded.userId || decoded.id || decoded.sub,
@@ -57,7 +64,7 @@ export const optionalAuth = (req: Request, res: Response, next: NextFunction) =>
 
   if (token) {
     try {
-      const secret = process.env.JWT_SECRET || 'careerpilot-jwt-secret-2024';
+      const secret = JWT_SECRET;
       const decoded = jwt.verify(token, secret) as any;
       (req as any).user = {
         userId: decoded.userId || decoded.id || decoded.sub,
