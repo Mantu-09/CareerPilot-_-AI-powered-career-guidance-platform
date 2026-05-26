@@ -8,6 +8,7 @@ import cors from 'cors';
 import compression from 'compression';
 import rateLimit from 'express-rate-limit';
 import hpp from 'hpp';
+import { securityLogger } from './securityLogger';
 
 // ─── CORS Configuration ───────────────────────────────────────────────────────
 
@@ -98,7 +99,7 @@ export const globalRateLimiter = (windowMinutes = 15, maxRequests = 100) =>
 export const authRateLimiter = () =>
   rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
-    max: 50, // 50 attempts per window
+    max: 20, // General auth endpoints: 20 per window
     standardHeaders: true,
     legacyHeaders: false,
     message: {
@@ -106,6 +107,55 @@ export const authRateLimiter = () =>
       message: 'Too many authentication attempts. Please try again after 15 minutes.',
     },
     keyGenerator: (req: Request) =>
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.ip || 'unknown',
+  });
+
+/** Brute-force guard for login specifically — max 5 per 15 min per IP */
+export const loginRateLimiter = () =>
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: 'Too many login attempts. Please try again in 15 minutes.',
+    },
+    keyGenerator: (req: Request) =>
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.ip || 'unknown',
+  });
+
+/** Rate limiter for registration — max 3 per hour per IP */
+export const registerRateLimiter = () =>
+  rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 3,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: 'Too many registration attempts. Please try again in an hour.',
+    },
+    keyGenerator: (req: Request) =>
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.ip || 'unknown',
+  });
+
+/** Rate limiter for password reset — max 3 per hour, keyed by email OR IP */
+export const passwordResetRateLimiter = () =>
+  rateLimit({
+    windowMs: 60 * 60 * 1000,
+    max: 3,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: 'Too many password reset attempts. Please try again in an hour.',
+    },
+    keyGenerator: (req: Request) =>
+      req.body?.email ||
       (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
       req.ip || 'unknown',
   });
@@ -295,4 +345,7 @@ export const applySecurityMiddleware = (
 
   // Input sanitization
   app.use(sanitizeInput);
+
+  // Security attack + auth failure logging
+  app.use(securityLogger);
 };

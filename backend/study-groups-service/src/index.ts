@@ -2,6 +2,7 @@ import express from 'express';
 import http from 'http';
 import cors from 'cors';
 import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
 import { Server as SocketServer } from 'socket.io';
 import { config } from './config/config';
 import sequelize from './config/database';
@@ -49,8 +50,15 @@ io.on('connection', (socket) => {
   });
 });
 
-// ── Middleware ─────────────────────────────────────────────────────────────────
-app.use(helmet({ contentSecurityPolicy: false }));
+// ── Middleware ─────────────────────────────────────────────────────────────────────────────────
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+app.use(helmet({
+  hsts: { maxAge: 31536000, includeSubDomains: true, preload: true },
+  frameguard: { action: 'deny' },
+  noSniff: true,
+  contentSecurityPolicy: config.nodeEnv === 'production' ? undefined : false,
+}));
 app.use(cors({
   origin: (origin, cb) => {
     const allowed = config.corsOrigin.split(',').map(o => o.trim());
@@ -60,6 +68,13 @@ app.use(cors({
   credentials: true,
 }));
 app.use(express.json({ limit: '1mb' }));
+app.use(rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.path === '/health',
+}));
 
 // ── Health check ───────────────────────────────────────────────────────────────
 app.get('/health', (_req, res) => {

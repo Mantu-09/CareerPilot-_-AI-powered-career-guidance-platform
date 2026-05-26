@@ -9,10 +9,36 @@ import { authenticateToken, requireAdmin, optionalAuth } from '../middleware/aut
 
 const router = Router();
 
-// Multer — memory storage for Cloudinary uploads and CSV imports
-const upload = multer({
+import path from 'path';
+
+// ─── File Upload Configs (type-safe, memory-only) ────────────────────────────
+
+/** PDF upload: 10 MB max, PDF MIME type + extension required */
+const pdfUpload = multer({
   storage: multer.memoryStorage(),
-  limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB
+  limits: { fileSize: 10 * 1024 * 1024, files: 1 }, // 10 MB
+  fileFilter: (_req, file, cb) => {
+    const validMime = file.mimetype === 'application/pdf';
+    const validExt = path.extname(file.originalname).toLowerCase() === '.pdf';
+    if (!validMime || !validExt) {
+      return cb(new Error('Only PDF files are allowed (max 10 MB)'));
+    }
+    cb(null, true);
+  },
+});
+
+/** CSV upload: 2 MB max, CSV MIME type + extension required */
+const csvUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 2 * 1024 * 1024, files: 1 }, // 2 MB
+  fileFilter: (_req, file, cb) => {
+    const validMimes = ['text/csv', 'application/csv', 'text/plain'];
+    const validExt = path.extname(file.originalname).toLowerCase() === '.csv';
+    if (!validMimes.includes(file.mimetype) || !validExt) {
+      return cb(new Error('Only CSV files are allowed (max 2 MB)'));
+    }
+    cb(null, true);
+  },
 });
 
 // ─── Rate Limiters ────────────────────────────────────────────────────────────
@@ -56,7 +82,7 @@ router.get('/admin/stats',
 
 router.post('/upload-pdf',
   authenticateToken, requireAdmin,
-  upload.single('file'),
+  pdfUpload.single('file'),
   adminPapersController.uploadPdf.bind(adminPapersController));
 
 router.post('/admin/papers',
@@ -78,7 +104,7 @@ router.put('/admin/papers/:id/toggle-status',
 // Question management — bulk route must come BEFORE /:id/questions/:qId to avoid routing collision
 router.post('/admin/papers/:id/questions/bulk',
   authenticateToken, requireAdmin,
-  upload.single('file'),
+  csvUpload.single('file'),
   adminPapersController.bulkImportQuestions.bind(adminPapersController));
 
 router.post('/admin/papers/:id/questions',
