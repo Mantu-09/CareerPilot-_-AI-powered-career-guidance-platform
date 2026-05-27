@@ -157,6 +157,34 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ])
   },
 
+  '/assessment/take': {
+    title: 'Take Career Assessment | CareerPilot Psychometric Test',
+    description: 'Complete our 4-section psychometric assessment covering RIASEC interests, aptitude, learning style, and work values to discover your ideal career path.',
+    keywords: [
+      'take career assessment',
+      'RIASEC career test online',
+      'aptitude test for students India',
+      'learning style assessment'
+    ],
+    ogImage: `${BASE_URL}/og-image-assessment.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/assessment/take`,
+  },
+
+  '/assessment/results': {
+    title: 'Your Assessment Results | CareerPilot Career DNA',
+    description: 'View your RIASEC radar chart, top career clusters, stream recommendation, aptitude scores, and learning style from your CareerPilot psychometric assessment.',
+    keywords: [
+      'career assessment results',
+      'RIASEC radar chart',
+      'career cluster results',
+      'stream recommendation Class 10'
+    ],
+    ogImage: `${BASE_URL}/og-image-assessment.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/assessment/results`,
+  },
+
   // TEACHER DIRECTORY
   '/teachers': {
     title: 'Teacher Directory | Find Verified Tutors Near You',
