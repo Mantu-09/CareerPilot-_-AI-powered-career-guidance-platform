@@ -8,7 +8,9 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "sync:embeddings": "ts-node src/scripts/syncEmbeddings.ts",
-    "sync:embeddings:force": "ts-node src/scripts/syncEmbeddings.ts --force"
+    "sync:embeddings:force": "ts-node src/scripts/syncEmbeddings.ts --force",
+    "seed:knowledge": "ts-node src/seeds/runSeeds.ts",
+    "seed:knowledge:force": "ts-node src/seeds/runSeeds.ts --force"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",
