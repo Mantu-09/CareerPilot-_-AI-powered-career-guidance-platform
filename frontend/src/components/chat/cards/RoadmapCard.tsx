@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle2, Clock } from 'lucide-react';
+import { CheckCircle2, Clock, CalendarDays, ExternalLink } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 export interface RoadmapStep {
   step: string;
@@ -7,13 +8,45 @@ export interface RoadmapStep {
   action?: string;
 }
 
+export interface StudyPlanDailyTask {
+  day: string;
+  subject: string;
+  topic: string;
+  duration_min: number;
+}
+
+export interface StudyPlanWeek {
+  week: number;
+  theme: string;
+  daily_tasks: StudyPlanDailyTask[];
+}
+
 export interface RoadmapCardProps {
   title: string;
   steps: RoadmapStep[];
+  // Optional fields for AI-generated study plans that can be sent to the Study Planner
+  exam_date?: string;
+  weeks?: StudyPlanWeek[];
 }
 
-const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps }) => {
+const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, weeks }) => {
+  const navigate = useNavigate();
+
   if (!steps || steps.length === 0) return null;
+
+  const hasStudyPlan = Array.isArray(weeks) && weeks.length > 0;
+
+  const openInPlanner = () => {
+    const planData = { title, exam_date, weeks };
+    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(planData))));
+    // Backup in localStorage
+    try {
+      localStorage.setItem('careerpilot_study_plan', JSON.stringify(planData));
+    } catch {
+      // non-fatal
+    }
+    navigate(`/study-planner?plan=${encoded}&tab=ai-plan`);
+  };
 
   return (
     <div className="my-3 rounded-xl border border-violet-200 dark:border-violet-800/60 bg-gradient-to-br from-violet-50 via-white to-purple-50 dark:from-violet-950/40 dark:via-gray-800 dark:to-purple-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
@@ -71,6 +104,18 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps }) => {
             ))}
           </div>
         </div>
+
+        {/* "Open in Study Planner" button — only shown when weekly plan data is present */}
+        {hasStudyPlan && (
+          <button
+            onClick={openInPlanner}
+            className="mt-4 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white text-sm font-semibold transition-all shadow-sm shadow-violet-500/20 hover:shadow-violet-500/40"
+          >
+            <CalendarDays className="w-4 h-4" />
+            Open in Study Planner
+            <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+          </button>
+        )}
       </div>
     </div>
   );

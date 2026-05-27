@@ -502,3 +502,62 @@ async function storeChatSession(
     console.error('Error storing chat session:', error);
   }
 }
+
+// ============================================================
+// 6. SESSION TITLE GENERATION
+// ============================================================
+
+/**
+ * POST /api/v1/ai/generate-title
+ * Generates a short 4-6 word session title from the first user message.
+ * Uses Gemini Flash for speed and cost efficiency.
+ */
+export async function generateSessionTitle(req: Request, res: Response) {
+  const { message } = req.body;
+
+  if (!message || typeof message !== 'string') {
+    return res.status(400).json({ success: false, message: 'message is required' });
+  }
+
+  // Fallback: truncate message if Gemini fails
+  const fallbackTitle = message.trim().slice(0, 40) + (message.trim().length > 40 ? '...' : '');
+
+  try {
+    const { GoogleGenerativeAI } = await import('@google/generative-ai');
+    const { config: appConfig } = await import('../config');
+
+    if (!appConfig.gemini.apiKey) {
+      return res.json({ success: true, data: { title: fallbackTitle } });
+    }
+
+    const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
+    const model = genAI.getGenerativeModel({
+      model: 'gemini-2.0-flash',
+      generationConfig: {
+        maxOutputTokens: 20,
+        temperature: 0.3,
+      },
+    });
+
+    const truncatedMsg = message.trim().slice(0, 200);
+    const prompt = `Generate a concise 4-6 word title for a career guidance conversation that started with this student message: "${truncatedMsg}"\n\nRules:\n- Return ONLY the title text\n- No quotes, no punctuation at the end\n- Start with a capital letter\n- Examples: "JEE Main College Selection Help", "NEET Study Plan 2025", "Career Switch to Software Engineering"\n\nTitle:`;
+
+    const result = await model.generateContent(prompt);
+    let title = result.response.text().trim();
+
+    // Sanitize: remove surrounding quotes if model adds them
+    title = title.replace(/^["']|["']$/g, '').trim();
+
+    // Validate: must be non-empty and reasonable length
+    if (!title || title.length < 3 || title.length > 80) {
+      title = fallbackTitle;
+    }
+
+    return res.json({ success: true, data: { title } });
+  } catch (error: any) {
+    console.error('Session title generation error:', error.message);
+    // Non-fatal — return fallback silently
+    return res.json({ success: true, data: { title: fallbackTitle } });
+  }
+}
+

@@ -226,3 +226,21 @@ export const ENTITY_TYPE_LABELS: Record<string, { label: string; icon: string; c
   counselor: { label: 'Counselor', icon: '🧑‍💼', color: 'indigo' },
   faq: { label: 'FAQ', icon: '❓', color: 'gray' },
 };
+
+/**
+ * Generate a short session title from the user's first message.
+ * Non-fatal: falls back to truncated message text if the API call fails.
+ */
+export async function generateSessionTitle(message: string): Promise<string> {
+  const fallback = message.trim().slice(0, 40) + (message.trim().length > 40 ? '...' : '');
+  try {
+    const response = await aiApi.post('/generate-title', { message: message.slice(0, 200) });
+    const title = response.data?.data?.title;
+    if (title && typeof title === 'string' && title.length >= 3) {
+      return title;
+    }
+    return fallback;
+  } catch {
+    return fallback;
+  }
+}

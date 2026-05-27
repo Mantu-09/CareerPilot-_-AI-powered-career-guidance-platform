@@ -114,6 +114,8 @@ function renderCard(data: CardData, index: number): React.ReactNode | null {
             duration: String(s.duration || ''),
             action: typeof s.action === 'string' ? s.action : undefined,
           })) : []}
+          exam_date={typeof data.exam_date === 'string' ? data.exam_date : undefined}
+          weeks={Array.isArray(data.weeks) ? data.weeks : undefined}
         />
       );
 

@@ -40,6 +40,7 @@ import {
   aiChatStream,
   AISearchResult,
   ENTITY_TYPE_LABELS,
+  generateSessionTitle,
 } from '../services/aiApi';
 import CardRenderer from '../components/chat/CardRenderer';
 import { getSEOMetadata, useSEO } from '../seo';
@@ -217,6 +218,10 @@ const AIChatPage: React.FC = () => {
   const [expandedSources, setExpandedSources] = useState<string | null>(null);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const abortRef = useRef<(() => void) | null>(null);
+  // Track whether the current exchange is the first in a session (for auto-title)
+  const isFirstMessageRef = useRef<boolean>(false);
+  // Store user text at send time so onDone closure can access it
+  const firstUserTextRef = useRef<string>('');
 
   // Refs
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -288,6 +293,15 @@ const AIChatPage: React.FC = () => {
       return updated;
     });
   }, [messages, currentSessionId]);
+
+  // ─── Update session title (called after AI title generation) ─────────────
+  const updateSessionTitle = useCallback((sessionId: string, title: string) => {
+    setSessions((prev) => {
+      const updated = prev.map((s) => (s.id === sessionId ? { ...s, title } : s));
+      saveSessions(updated);
+      return updated;
+    });
+  }, []);
 
   const startNewChat = () => {
     if (messages.length > 0) saveCurrentChat();
@@ -439,6 +453,11 @@ const AIChatPage: React.FC = () => {
 
     if (messages.length === 0) {
       trackAIChatInitiated(text);
+      // Mark this as the first message for auto-title generation
+      isFirstMessageRef.current = true;
+      firstUserTextRef.current = text;
+    } else {
+      isFirstMessageRef.current = false;
     }
 
     setShowWelcome(false);
@@ -492,6 +511,16 @@ const AIChatPage: React.FC = () => {
           setIsLoading(false);
           abortRef.current = null;
           setTimeout(() => inputRef.current?.focus(), 100);
+
+          // Auto-generate session title after first exchange completes
+          if (isFirstMessageRef.current) {
+            isFirstMessageRef.current = false;
+            const capturedSessionId = currentSessionId;
+            const capturedText = firstUserTextRef.current;
+            generateSessionTitle(capturedText).then((generatedTitle) => {
+              updateSessionTitle(capturedSessionId, generatedTitle);
+            });
+          }
         },
         onError: (err: string) => {
           console.error('AI chat error:', err);
