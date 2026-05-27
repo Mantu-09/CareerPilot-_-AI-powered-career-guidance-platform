@@ -1,4 +1,5 @@
 import express, { Application, Request, Response } from 'express';
+import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import path from 'path';
@@ -110,6 +111,7 @@ applySecurityMiddleware(app, {
 
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
+app.use(cookieParser()); // Required to read HttpOnly refresh token cookies
 
 // Request logging (combined format in prod, dev format in dev)
 app.use(morgan(
