@@ -384,6 +384,62 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     })
   },
 
+  // EXAM CALENDAR
+  '/exam-calendar': {
+    title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
+    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
+    keywords: [
+      'exam calendar 2025',
+      'jee main exam dates',
+      'neet 2025 schedule',
+      'cat 2025 registration',
+      'gate 2025 exam date',
+      'entrance exam dates india',
+      'competitive exam schedule 2025'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/exam-calendar`,
+    onPage: {
+      h1: 'Exam Calendar 2025 — All Indian Entrance Exam Dates',
+      h2: [
+        'Engineering Entrance Exams: JEE Main, JEE Advanced, BITSAT, GATE',
+        'Medical Entrance Exams: NEET-UG, AIIMS PG',
+        'Management and Law: CAT, XAT, CLAT, CUET',
+        'Design, Defence, Civil Services, and Banking Exams'
+      ],
+      primaryKeyword: 'exam calendar 2025',
+      lsiKeywords: ['jee main exam dates', 'neet 2025 schedule', 'entrance exam dates india']
+    }
+  },
+
+  // PAPER REQUEST BOARD
+  '/papers/requests': {
+    title: 'Paper Request Board | Vote for Question Papers You Need',
+    description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
+    keywords: [
+      'request question papers',
+      'paper request board',
+      'upvote question paper',
+      'missing exam papers',
+      'jee question paper request',
+      'neet paper request'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/papers/requests`,
+    onPage: {
+      h1: 'Paper Request Board — Vote for the Papers You Need',
+      h2: [
+        'Request Missing Question Papers',
+        'Upvote to Prioritize Most-Needed Papers',
+        'Track Request Status: Pending, In Progress, Fulfilled'
+      ],
+      primaryKeyword: 'request question papers',
+      lsiKeywords: ['paper request board', 'upvote question paper', 'missing exam papers']
+    }
+  },
+
   // ABOUT PAGE
   '/about': {
     title: 'About CareerPilot - Our Mission & Vision',

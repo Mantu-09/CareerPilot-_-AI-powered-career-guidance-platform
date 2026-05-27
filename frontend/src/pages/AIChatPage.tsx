@@ -1,6 +1,11 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
 import DOMPurify from 'dompurify';
 import {
   Send,
@@ -28,13 +33,14 @@ import {
   GraduationCap,
   Building2,
   Briefcase,
+  Square,
+  ChevronRight,
 } from 'lucide-react';
 import {
   aiChatStream,
   AISearchResult,
   ENTITY_TYPE_LABELS,
 } from '../services/aiApi';
-import { formatSafeInlineMarkdown } from '../utils/sanitizeHtml';
 import { getSEOMetadata, useSEO } from '../seo';
 import { trackAIChatInitiated } from '../utils/analytics';
 
@@ -63,7 +69,128 @@ interface SuggestedPrompt {
   id: string;
   text: string;
   icon: React.ReactNode;
+  category: string;
 }
+
+// ─── Markdown Renderer ────────────────────────────────────────────────────────
+// Sanitize href props to prevent javascript: protocol injection
+const safeLinkProps = (href: string | undefined) => {
+  if (!href) return {};
+  const sanitized = DOMPurify.sanitize(href, { ALLOWED_URI_REGEXP: /^(https?|\/)/i });
+  if (!sanitized) return {};
+  const isExternal = sanitized.startsWith('http');
+  return {
+    href: sanitized,
+    ...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {}),
+  };
+};
+
+const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => (
+  <ReactMarkdown
+    remarkPlugins={[remarkGfm]}
+    rehypePlugins={[rehypeRaw]}
+    components={{
+      // Code blocks with syntax highlighting
+      code({ node, className, children, ...props }: any) {
+        const match = /language-(\w+)/.exec(className || '');
+        const inline = !match;
+        return !inline ? (
+          <SyntaxHighlighter
+            style={oneDark as any}
+            language={match[1]}
+            PreTag="div"
+            className="rounded-lg text-sm my-3 overflow-x-auto"
+            {...props}
+          >
+            {String(children).replace(/\n$/, '')}
+          </SyntaxHighlighter>
+        ) : (
+          <code
+            className="bg-gray-100 dark:bg-gray-700 text-pink-600 dark:text-pink-400 px-1.5 py-0.5 rounded text-sm font-mono"
+            {...props}
+          >
+            {children}
+          </code>
+        );
+      },
+      // Tables
+      table: ({ children }) => (
+        <div className="overflow-x-auto my-3">
+          <table className="min-w-full border-collapse border border-gray-200 dark:border-gray-700 rounded-lg text-sm">
+            {children}
+          </table>
+        </div>
+      ),
+      thead: ({ children }) => (
+        <thead className="bg-gray-50 dark:bg-gray-800">{children}</thead>
+      ),
+      th: ({ children }) => (
+        <th className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-left font-semibold text-gray-700 dark:text-gray-300">
+          {children}
+        </th>
+      ),
+      td: ({ children }) => (
+        <td className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-gray-600 dark:text-gray-400">
+          {children}
+        </td>
+      ),
+      // Headings
+      h1: ({ children }) => (
+        <h1 className="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">{children}</h1>
+      ),
+      h2: ({ children }) => (
+        <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mt-4 mb-2">{children}</h2>
+      ),
+      h3: ({ children }) => (
+        <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 mt-3 mb-1">{children}</h3>
+      ),
+      // Links
+      a: ({ href, children }) => {
+        const linkProps = safeLinkProps(href);
+        return (
+          <a
+            {...linkProps}
+            className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+          >
+            {children}
+          </a>
+        );
+      },
+      // Lists
+      ul: ({ children }) => (
+        <ul className="list-disc list-outside ml-5 space-y-1 my-2 text-gray-700 dark:text-gray-300">
+          {children}
+        </ul>
+      ),
+      ol: ({ children }) => (
+        <ol className="list-decimal list-outside ml-5 space-y-1 my-2 text-gray-700 dark:text-gray-300">
+          {children}
+        </ol>
+      ),
+      li: ({ children }) => <li className="leading-relaxed">{children}</li>,
+      // Paragraphs
+      p: ({ children }) => (
+        <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">{children}</p>
+      ),
+      // Block quotes
+      blockquote: ({ children }) => (
+        <blockquote className="border-l-4 border-blue-400 pl-4 my-3 italic text-gray-600 dark:text-gray-400">
+          {children}
+        </blockquote>
+      ),
+      // Horizontal rule
+      hr: () => <hr className="border-gray-200 dark:border-gray-700 my-4" />,
+      // Strong/bold
+      strong: ({ children }) => (
+        <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>
+      ),
+      // Emphasis/italic
+      em: ({ children }) => <em className="italic text-gray-700 dark:text-gray-300">{children}</em>,
+    }}
+  >
+    {content}
+  </ReactMarkdown>
+);
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const AIChatPage: React.FC = () => {
@@ -81,6 +208,7 @@ const AIChatPage: React.FC = () => {
   const [showWelcome, setShowWelcome] = useState(true);
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [expandedSources, setExpandedSources] = useState<string | null>(null);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const abortRef = useRef<(() => void) | null>(null);
 
   // Refs
@@ -161,6 +289,8 @@ const AIChatPage: React.FC = () => {
     setMessages([]);
     setShowWelcome(true);
     setActiveSessionId(null);
+    setMobileSidebarOpen(false);
+    setTimeout(() => inputRef.current?.focus(), 100);
   };
 
   const loadSession = (session: ChatSession) => {
@@ -170,6 +300,7 @@ const AIChatPage: React.FC = () => {
     setMessages(session.messages);
     setShowWelcome(false);
     setActiveSessionId(session.id);
+    setMobileSidebarOpen(false);
   };
 
   const togglePinSession = (sessionId: string, e: React.MouseEvent) => {
@@ -205,20 +336,66 @@ const AIChatPage: React.FC = () => {
     return new Date(date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   };
 
-  // ─── Suggested prompts ─────────────────────────────────────────────────────
+  // ─── Auto-resize textarea ────────────────────────────────────────────────
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setInputValue(e.target.value);
+    // Auto-resize
+    const ta = e.target;
+    ta.style.height = 'auto';
+    ta.style.height = Math.min(ta.scrollHeight, 200) + 'px';
+  };
+
+  const resetTextareaHeight = () => {
+    if (inputRef.current) {
+      inputRef.current.style.height = 'auto';
+    }
+  };
+
+  // ─── Suggested prompts ────────────────────────────────────────────────────
   const suggestedPrompts: SuggestedPrompt[] = [
-    { id: '1', text: "I'm in Class 10, help me choose a stream", icon: <Compass className="w-5 h-5" /> },
-    { id: '2', text: 'Best engineering colleges in India?', icon: <Building2 className="w-5 h-5" /> },
-    { id: '3', text: 'How to prepare for NEET 2025?', icon: <GraduationCap className="w-5 h-5" /> },
-    { id: '4', text: "I'm confused about my career path", icon: <HelpCircle className="w-5 h-5" /> },
-    { id: '5', text: 'Find internships for computer science', icon: <Briefcase className="w-5 h-5" /> },
-    { id: '6', text: 'Compare IIT vs NIT vs BITS', icon: <Award className="w-5 h-5" /> },
+    {
+      id: '1',
+      text: "I'm in Class 10, help me choose a stream",
+      icon: <Compass className="w-5 h-5" />,
+      category: 'Stream Selection',
+    },
+    {
+      id: '2',
+      text: 'Best engineering colleges in India under ₹5L fees?',
+      icon: <Building2 className="w-5 h-5" />,
+      category: 'College Search',
+    },
+    {
+      id: '3',
+      text: 'How to prepare for NEET 2025 in 6 months?',
+      icon: <GraduationCap className="w-5 h-5" />,
+      category: 'Exam Prep',
+    },
+    {
+      id: '4',
+      text: "I'm confused about my career — I like both art and science",
+      icon: <HelpCircle className="w-5 h-5" />,
+      category: 'Career Guidance',
+    },
+    {
+      id: '5',
+      text: 'Find internships for computer science students in Bangalore',
+      icon: <Briefcase className="w-5 h-5" />,
+      category: 'Jobs & Internships',
+    },
+    {
+      id: '6',
+      text: 'Compare IIT vs NIT vs BITS for CS/ECE',
+      icon: <Award className="w-5 h-5" />,
+      category: 'College Comparison',
+    },
   ];
 
-  // ─── Effects ───────────────────────────────────────────────────────────────
+  // ─── Effects ──────────────────────────────────────────────────────────────
   useEffect(() => {
     setCurrentSessionId(`session_${Date.now()}`);
     setSessions(loadSessions());
+    setTimeout(() => inputRef.current?.focus(), 300);
   }, []);
 
   useEffect(() => {
@@ -239,7 +416,16 @@ const AIChatPage: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
-  // ─── Send Message (uses AI service with RAG + streaming) ──────────────────
+  // Close mobile sidebar on resize to desktop
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 768) setMobileSidebarOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // ─── Send Message ─────────────────────────────────────────────────────────
   const handleSendMessage = async (messageText?: string) => {
     const text = messageText || inputValue.trim();
     if (!text || isLoading) return;
@@ -250,6 +436,7 @@ const AIChatPage: React.FC = () => {
 
     setShowWelcome(false);
     setInputValue('');
+    resetTextareaHeight();
 
     const userMessage: Message = {
       id: `msg_${Date.now()}`,
@@ -278,7 +465,7 @@ const AIChatPage: React.FC = () => {
       .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
 
     try {
-      const abort = aiChatStream(text, currentSessionId, history, {
+      const controller = aiChatStream(text, currentSessionId, history, {
         onSources: (sources: AISearchResult[]) => {
           setMessages((prev) =>
             prev.map((msg) => (msg.id === assistantMessageId ? { ...msg, sources } : msg)),
@@ -297,6 +484,7 @@ const AIChatPage: React.FC = () => {
           );
           setIsLoading(false);
           abortRef.current = null;
+          setTimeout(() => inputRef.current?.focus(), 100);
         },
         onError: (err: string) => {
           console.error('AI chat error:', err);
@@ -305,7 +493,9 @@ const AIChatPage: React.FC = () => {
               msg.id === assistantMessageId
                 ? {
                     ...msg,
-                    content: msg.content || 'Sorry, I encountered an error. Please try again.',
+                    content:
+                      msg.content ||
+                      '⚠️ Sorry, I encountered an error. Please try again — or check your internet connection.',
                     isStreaming: false,
                   }
                 : msg,
@@ -315,18 +505,39 @@ const AIChatPage: React.FC = () => {
           abortRef.current = null;
         },
       });
-      abortRef.current = () => abort.abort();
+      abortRef.current = () => controller.abort();
     } catch (err) {
       console.error('Chat stream init error:', err);
       setMessages((prev) =>
         prev.map((msg) =>
           msg.id === assistantMessageId
-            ? { ...msg, content: 'Failed to connect to AI. Please try again.', isStreaming: false }
+            ? {
+                ...msg,
+                content: '⚠️ Failed to connect to CareerPilot AI. Please try again.',
+                isStreaming: false,
+              }
             : msg,
         ),
       );
       setIsLoading(false);
     }
+  };
+
+  const handleStopGeneration = () => {
+    abortRef.current?.();
+    setMessages((prev) =>
+      prev.map((msg) =>
+        msg.isStreaming
+          ? {
+              ...msg,
+              isStreaming: false,
+              content: msg.content + '\n\n*[Response stopped]*',
+            }
+          : msg,
+      ),
+    );
+    setIsLoading(false);
+    abortRef.current = null;
   };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
@@ -346,169 +557,164 @@ const AIChatPage: React.FC = () => {
     setMessages((prev) => prev.map((msg) => (msg.id === messageId ? { ...msg, feedback } : msg)));
   };
 
-  // ─── Format Content (markdown-like) ──────────────────────────────────────
-  // SECURITY: formatSafeInlineMarkdown escapes raw input first, then DOMPurify
-  // acts as a final output safety net to strip any remaining injection vectors.
-  const PURIFY_CONFIG: DOMPurify.Config = {
-    ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br', 'ul', 'ol', 'li',
-                   'code', 'pre', 'span', 'h1', 'h2', 'h3', 'a'],
-    ALLOWED_ATTR: ['class', 'href', 'target', 'rel'],
-  };
+  // ─── Sidebar Component ────────────────────────────────────────────────────
+  const SidebarContent = () => (
+    <>
+      <div className="p-4 border-b dark:border-gray-700 flex-shrink-0">
+        <button
+          id="new-chat-btn"
+          onClick={startNewChat}
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-200 active:scale-[0.98]"
+        >
+          <MessageSquare className="w-5 h-5" />
+          New Chat
+        </button>
+      </div>
 
-  const formatContent = (content: string) => {
-    const lines = content.split('\n');
-    return lines.map((line, index) => {
-      if (line.startsWith('## '))
-        return (
-          <h2 key={index} className="text-xl font-bold text-gray-800 dark:text-gray-100 mt-4 mb-2">
-            {line.replace('## ', '')}
-          </h2>
-        );
-      if (line.startsWith('### '))
-        return (
-          <h3 key={index} className="text-lg font-semibold text-gray-800 dark:text-gray-100 mt-3 mb-2">
-            {line.replace('### ', '')}
+      <div className="flex-1 overflow-y-auto p-4">
+        {/* Pinned */}
+        {sessions.filter((s) => s.isPinned).length > 0 && (
+          <div className="mb-4">
+            <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1 tracking-wider">
+              <Pin className="w-3 h-3" /> Pinned
+            </h3>
+            <div className="space-y-1">
+              {sessions
+                .filter((s) => s.isPinned)
+                .map((session) => (
+                  <SessionItem
+                    key={session.id}
+                    session={session}
+                    isActive={activeSessionId === session.id}
+                    onLoad={loadSession}
+                    onPin={togglePinSession}
+                    onDelete={deleteSession}
+                    formatTimestamp={formatTimestamp}
+                  />
+                ))}
+            </div>
+          </div>
+        )}
+
+        {/* Recent */}
+        <div>
+          <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1 tracking-wider">
+            <Clock className="w-3 h-3" /> Recent Chats
           </h3>
-        );
+          {sessions.filter((s) => !s.isPinned).length === 0 ? (
+            <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-8">
+              No previous chats
+              <br />
+              <span className="text-xs">Start a conversation below</span>
+            </p>
+          ) : (
+            <div className="space-y-1">
+              {sessions
+                .filter((s) => !s.isPinned)
+                .map((session) => (
+                  <SessionItem
+                    key={session.id}
+                    session={session}
+                    isActive={activeSessionId === session.id}
+                    onLoad={loadSession}
+                    onPin={togglePinSession}
+                    onDelete={deleteSession}
+                    formatTimestamp={formatTimestamp}
+                  />
+                ))}
+            </div>
+          )}
+        </div>
+      </div>
 
-      const processed = formatSafeInlineMarkdown(line);
-
-      if (line.startsWith('- ') || line.startsWith('• '))
-        return (
-          <li
-            key={index}
-            className="ml-4 text-gray-700 dark:text-gray-300"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed.replace(/^[-•]\s/, ''), PURIFY_CONFIG) }}
-          />
-        );
-      if (line.match(/^\d+\.\s/))
-        return (
-          <li
-            key={index}
-            className="ml-4 text-gray-700 dark:text-gray-300 list-decimal"
-            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed.replace(/^\d+\.\s/, ''), PURIFY_CONFIG) }}
-          />
-        );
-      if (!line.trim()) return <br key={index} />;
-      return (
-        <p
-          key={index}
-          className="text-gray-700 dark:text-gray-300 my-1"
-          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(processed, PURIFY_CONFIG) }}
-        />
-      );
-    });
-  };
+      <div className="p-4 border-t dark:border-gray-700 flex-shrink-0">
+        <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+          <Brain className="w-5 h-5 text-primary-500" />
+          <span className="font-medium">CareerPilot AI v3.0</span>
+        </div>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Powered by Gemini + RAG</p>
+      </div>
+    </>
+  );
 
   // ─── Render ────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
-      <div className="flex h-[calc(100vh-64px)]">
-        {/* ── Sidebar ─────────────────────────────────────────────────── */}
+      <div className="flex h-[calc(100vh-64px)] relative">
+
+        {/* ── Mobile Sidebar Overlay ───────────────────────────────────── */}
+        <AnimatePresence>
+          {mobileSidebarOpen && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/50 z-30 md:hidden"
+                onClick={() => setMobileSidebarOpen(false)}
+              />
+              <motion.aside
+                initial={{ x: -280 }}
+                animate={{ x: 0 }}
+                exit={{ x: -280 }}
+                transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+                className="fixed left-0 top-0 bottom-0 w-72 z-40 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col md:hidden"
+              >
+                <SidebarContent />
+              </motion.aside>
+            </>
+          )}
+        </AnimatePresence>
+
+        {/* ── Desktop Sidebar ───────────────────────────────────────────── */}
         <AnimatePresence>
           {showSidebar && (
             <motion.aside
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 280, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
-              className="bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden"
+              transition={{ duration: 0.2 }}
+              className="hidden md:flex bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex-col overflow-hidden flex-shrink-0"
             >
-              <div className="p-4 border-b dark:border-gray-700">
-                <button
-                  onClick={startNewChat}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg dark:shadow-gray-900/30 transition-all"
-                >
-                  <MessageSquare className="w-5 h-5" />
-                  New Chat
-                </button>
-              </div>
-
-              <div className="flex-1 overflow-y-auto p-4">
-                {/* Pinned */}
-                {sessions.filter((s) => s.isPinned).length > 0 && (
-                  <div className="mb-4">
-                    <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1">
-                      <Pin className="w-3 h-3" /> Pinned
-                    </h3>
-                    <div className="space-y-1">
-                      {sessions
-                        .filter((s) => s.isPinned)
-                        .map((session) => (
-                          <SessionItem
-                            key={session.id}
-                            session={session}
-                            isActive={activeSessionId === session.id}
-                            onLoad={loadSession}
-                            onPin={togglePinSession}
-                            onDelete={deleteSession}
-                            formatTimestamp={formatTimestamp}
-                          />
-                        ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Recent */}
-                <div>
-                  <h3 className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase mb-3 flex items-center gap-1">
-                    <Clock className="w-3 h-3" /> Recent Chats
-                  </h3>
-                  {sessions.filter((s) => !s.isPinned).length === 0 ? (
-                    <p className="text-sm text-gray-400 dark:text-gray-500 text-center py-4">No previous chats</p>
-                  ) : (
-                    <div className="space-y-1">
-                      {sessions
-                        .filter((s) => !s.isPinned)
-                        .map((session) => (
-                          <SessionItem
-                            key={session.id}
-                            session={session}
-                            isActive={activeSessionId === session.id}
-                            onLoad={loadSession}
-                            onPin={togglePinSession}
-                            onDelete={deleteSession}
-                            formatTimestamp={formatTimestamp}
-                          />
-                        ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="p-4 border-t dark:border-gray-700">
-                <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                  <Brain className="w-5 h-5 text-primary-500" />
-                  <span>CareerPilot AI v3.0</span>
-                </div>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Powered by Gemini + RAG</p>
-              </div>
+              <SidebarContent />
             </motion.aside>
           )}
         </AnimatePresence>
 
-        {/* ── Main Chat ───────────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col">
+        {/* ── Main Chat Area ───────────────────────────────────────────── */}
+        <div className="flex-1 flex flex-col min-w-0">
           {/* Header */}
-          <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 px-4 py-3 flex items-center justify-between">
+          <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 px-4 py-3 flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-3">
+              {/* Mobile menu button */}
               <button
+                id="mobile-sidebar-btn"
+                onClick={() => setMobileSidebarOpen(true)}
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors md:hidden"
+                title="Open chat history"
+              >
+                <PanelLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+              </button>
+              {/* Desktop toggle */}
+              <button
+                id="toggle-sidebar-btn"
                 onClick={() => setShowSidebar(!showSidebar)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors hidden md:block"
                 title={showSidebar ? 'Hide sidebar' : 'Show sidebar'}
               >
                 {showSidebar ? (
-                  <PanelLeftClose className="w-5 h-5" />
+                  <PanelLeftClose className="w-5 h-5 text-gray-600 dark:text-gray-400" />
                 ) : (
-                  <PanelLeft className="w-5 h-5" />
+                  <PanelLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
                 )}
               </button>
               <div className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
                   <Bot className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h1 className="font-semibold text-gray-800 dark:text-white">CareerPilot AI</h1>
-                  <div className="flex items-center gap-1 text-xs text-green-600">
+                  <h1 className="font-semibold text-gray-800 dark:text-white text-base">CareerPilot AI</h1>
+                  <div className="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400">
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                     Online &bull; Searches across all platform data
                   </div>
@@ -518,13 +724,16 @@ const AIChatPage: React.FC = () => {
             <div className="flex items-center gap-2">
               {isLoading && (
                 <button
-                  onClick={() => abortRef.current?.()}
-                  className="px-3 py-1.5 text-xs bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition-colors font-medium"
+                  id="stop-generation-btn"
+                  onClick={handleStopGeneration}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors font-medium border border-red-200 dark:border-red-800"
                 >
+                  <Square className="w-3 h-3 fill-current" />
                   Stop
                 </button>
               )}
               <button
+                id="new-chat-header-btn"
                 onClick={startNewChat}
                 className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
                 title="New chat"
@@ -539,17 +748,18 @@ const AIChatPage: React.FC = () => {
             {showWelcome ? (
               <WelcomeScreen suggestedPrompts={suggestedPrompts} onPromptClick={handleSendMessage} />
             ) : (
-              <div className="max-w-4xl mx-auto px-4 py-6 space-y-6">
+              <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
                 {messages.map((message) => (
                   <motion.div
                     key={message.id}
-                    initial={{ opacity: 0, y: 10 }}
+                    initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`flex gap-4 ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
+                    transition={{ duration: 0.2 }}
+                    className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
                   >
                     {/* Avatar */}
                     <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm ${
                         message.role === 'user'
                           ? 'bg-gradient-to-br from-green-500 to-emerald-600'
                           : 'bg-gradient-to-br from-primary-500 to-blue-600'
@@ -563,42 +773,46 @@ const AIChatPage: React.FC = () => {
                     </div>
 
                     {/* Content */}
-                    <div className={`flex-1 max-w-[80%] ${message.role === 'user' ? 'text-right' : ''}`}>
+                    <div className={`flex-1 ${message.role === 'user' ? 'flex flex-col items-end' : ''}`}>
                       <div
-                        className={`inline-block rounded-2xl px-5 py-4 ${
+                        className={`rounded-2xl px-5 py-4 max-w-[85%] md:max-w-[80%] ${
                           message.role === 'user'
-                            ? 'bg-gradient-to-br from-primary-600 to-blue-600 text-white'
-                            : 'bg-white dark:bg-gray-800 shadow-soft border border-gray-100 dark:border-gray-700'
+                            ? 'bg-gradient-to-br from-primary-600 to-blue-600 text-white shadow-lg shadow-primary-500/20'
+                            : 'bg-white dark:bg-gray-800 shadow-soft border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-200'
                         }`}
                       >
                         {message.role === 'user' ? (
-                          <p className="whitespace-pre-wrap">{message.content}</p>
+                          <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
                         ) : (
-                          <div className="prose prose-sm max-w-none dark:prose-invert">
-                            {formatContent(message.content)}
+                          <div className="prose prose-sm max-w-none dark:prose-invert text-sm leading-relaxed">
+                            {message.content ? (
+                              <MarkdownRenderer content={message.content} />
+                            ) : null}
                             {message.isStreaming && (
-                              <span className="inline-block w-2 h-5 bg-primary-500 animate-pulse ml-1" />
+                              <span className="inline-block w-2 h-4 bg-primary-500 animate-pulse ml-0.5 rounded-sm align-middle" />
                             )}
                           </div>
                         )}
                       </div>
 
-                      {/* Sources (RAG context cards) */}
+                      {/* Sources */}
                       {message.role === 'assistant' &&
                         message.sources &&
                         message.sources.length > 0 && (
-                          <div className="mt-2">
+                          <div className="mt-2 max-w-[85%] md:max-w-[80%]">
                             <button
                               onClick={() =>
                                 setExpandedSources(expandedSources === message.id ? null : message.id)
                               }
-                              className="flex items-center gap-1 text-xs text-blue-600 dark:text-blue-400 hover:underline"
+                              className="flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 hover:underline"
                             >
                               <Search className="w-3 h-3" />
-                              {message.sources.length} sources found
-                              <span className="text-gray-400 dark:text-gray-500">
-                                {expandedSources === message.id ? '▲' : '▼'}
-                              </span>
+                              {message.sources.length} platform sources found
+                              <ChevronRight
+                                className={`w-3 h-3 transition-transform ${
+                                  expandedSources === message.id ? 'rotate-90' : ''
+                                }`}
+                              />
                             </button>
                             <AnimatePresence>
                               {expandedSources === message.id && (
@@ -615,20 +829,20 @@ const AIChatPage: React.FC = () => {
                                         <a
                                           key={i}
                                           href={src.url}
-                                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-colors text-left max-w-xs"
+                                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-colors text-left max-w-xs group"
                                         >
-                                          <span className="text-lg flex-shrink-0">
+                                          <span className="text-base flex-shrink-0">
                                             {meta?.icon || '📄'}
                                           </span>
                                           <div className="min-w-0">
-                                            <p className="text-xs font-medium text-gray-800 dark:text-gray-200 truncate">
+                                            <p className="text-xs font-medium text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">
                                               {src.title}
                                             </p>
                                             <p className="text-[10px] text-gray-500 dark:text-gray-400">
                                               {meta?.label} &bull; {src.relevance}% match
                                             </p>
                                           </div>
-                                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 flex-shrink-0" />
+                                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 flex-shrink-0 group-hover:text-blue-500" />
                                         </a>
                                       );
                                     })}
@@ -640,11 +854,12 @@ const AIChatPage: React.FC = () => {
                         )}
 
                       {/* Actions */}
-                      {message.role === 'assistant' && !message.isStreaming && (
-                        <div className="flex items-center gap-2 mt-2">
+                      {message.role === 'assistant' && !message.isStreaming && message.content && (
+                        <div className="flex items-center gap-1 mt-2">
                           <button
+                            id={`copy-msg-${message.id}`}
                             onClick={() => copyMessage(message.id, message.content)}
-                            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-300"
+                            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                             title="Copy"
                           >
                             {copiedId === message.id ? (
@@ -658,9 +873,9 @@ const AIChatPage: React.FC = () => {
                             className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
                               message.feedback === 'positive'
                                 ? 'text-green-500'
-                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-300'
+                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
                             }`}
-                            title="Good"
+                            title="Good response"
                           >
                             <ThumbsUp className="w-4 h-4" />
                           </button>
@@ -669,35 +884,37 @@ const AIChatPage: React.FC = () => {
                             className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
                               message.feedback === 'negative'
                                 ? 'text-red-500'
-                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-300'
+                                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
                             }`}
-                            title="Bad"
+                            title="Bad response"
                           >
                             <ThumbsDown className="w-4 h-4" />
                           </button>
                         </div>
                       )}
+
+                      {/* Timestamp */}
+                      <p className="text-[10px] text-gray-400 dark:text-gray-600 mt-1 px-1">
+                        {new Date(message.timestamp).toLocaleTimeString('en-IN', {
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
 
-                {/* Typing indicator */}
+                {/* Typing indicator - only when no content yet */}
                 {isLoading && messages[messages.length - 1]?.content === '' && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-4">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center">
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
+                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center shadow-sm">
                       <Bot className="w-5 h-5 text-white" />
                     </div>
                     <div className="bg-white dark:bg-gray-800 rounded-2xl px-5 py-4 shadow-soft border border-gray-100 dark:border-gray-700">
-                      <div className="flex gap-1">
-                        <span
-                          className="typing-dot typing-dot-delay-0"
-                        />
-                        <span
-                          className="typing-dot typing-dot-delay-150"
-                        />
-                        <span
-                          className="typing-dot typing-dot-delay-300"
-                        />
+                      <div className="flex gap-1.5 items-center">
+                        <span className="typing-dot typing-dot-delay-0" />
+                        <span className="typing-dot typing-dot-delay-150" />
+                        <span className="typing-dot typing-dot-delay-300" />
                       </div>
                     </div>
                   </motion.div>
@@ -707,29 +924,34 @@ const AIChatPage: React.FC = () => {
             )}
           </div>
 
-          {/* Input */}
-          <div className="bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4">
-            <div className="max-w-4xl mx-auto">
+          {/* Input Area */}
+          <div className="bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4 flex-shrink-0">
+            <div className="max-w-3xl mx-auto">
               <div className="relative flex items-end gap-3">
                 <div className="flex-1 relative">
                   <textarea
                     ref={inputRef}
+                    id="chat-input"
                     value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
+                    onChange={handleInputChange}
                     onKeyDown={handleKeyPress}
-                    placeholder="Ask me anything — I'll search across colleges, careers, jobs, coaching & more..."
-                    className="w-full resize-none rounded-2xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all max-h-32 min-h-12"
+                    placeholder="Ask me anything about careers, colleges, exams, or your future..."
+                    disabled={isLoading}
+                    className="w-full resize-none rounded-2xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3.5 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent focus:bg-white dark:focus:bg-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm leading-relaxed"
                     rows={1}
+                    style={{ maxHeight: '200px', minHeight: '52px' }}
                   />
                 </div>
                 <button
+                  id="send-message-btn"
                   onClick={() => handleSendMessage()}
                   disabled={!inputValue.trim() || isLoading}
-                  className={`p-3 rounded-xl transition-all ${
+                  className={`p-3.5 rounded-xl transition-all duration-200 flex-shrink-0 ${
                     inputValue.trim() && !isLoading
-                      ? 'bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:shadow-lg dark:shadow-gray-900/30'
+                      ? 'bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:shadow-lg hover:shadow-primary-500/30 active:scale-95'
                       : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
                   }`}
+                  title="Send (Enter)"
                 >
                   {isLoading ? (
                     <Loader2 className="w-5 h-5 animate-spin" />
@@ -738,9 +960,10 @@ const AIChatPage: React.FC = () => {
                   )}
                 </button>
               </div>
-              <p className="text-xs text-gray-400 dark:text-gray-500 text-center mt-3">
-                AI searches across all CareerPilot data — colleges, coaching, careers, jobs, papers,
-                tutors & more. Always verify important info.
+              <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center mt-3">
+                Press <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-500 dark:text-gray-400 font-mono text-[10px]">Enter</kbd> to send &nbsp;·&nbsp;
+                <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-500 dark:text-gray-400 font-mono text-[10px]">Shift+Enter</kbd> for new line &nbsp;·&nbsp;
+                AI searches all CareerPilot data
               </p>
             </div>
           </div>
@@ -761,24 +984,26 @@ const SessionItem: React.FC<{
   formatTimestamp: (d: Date) => string;
 }> = ({ session, isActive, onLoad, onPin, onDelete, formatTimestamp }) => (
   <div
-    className={`group relative w-full text-left p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors cursor-pointer ${
-      isActive ? 'bg-blue-50 dark:bg-blue-900/30 border-l-2 border-blue-500' : ''
+    className={`group relative w-full text-left p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer ${
+      isActive
+        ? 'bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800/50'
+        : 'border border-transparent'
     }`}
     onClick={() => onLoad(session)}
   >
     <div className="flex items-start justify-between gap-2">
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">{session.title}</p>
-        <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{session.lastMessage}</p>
-        <div className="flex items-center gap-1 mt-1 text-xs text-gray-400">
+        <p className="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">{session.lastMessage}</p>
+        <div className="flex items-center gap-1 mt-1.5 text-[10px] text-gray-400 dark:text-gray-500">
           <Clock className="w-3 h-3" />
           {formatTimestamp(session.timestamp)}
         </div>
       </div>
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
         <button
           onClick={(e) => onPin(session.id, e)}
-          className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded transition-colors"
+          className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
           title={session.isPinned ? 'Unpin' : 'Pin'}
         >
           <Pin
@@ -789,7 +1014,7 @@ const SessionItem: React.FC<{
         </button>
         <button
           onClick={(e) => onDelete(session.id, e)}
-          className="p-1 hover:bg-red-100 dark:hover:bg-red-900/30 rounded transition-colors"
+          className="p-1 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg transition-colors"
           title="Delete"
         >
           <Trash2 className="w-3.5 h-3.5 text-red-500" />
@@ -803,9 +1028,9 @@ const WelcomeScreen: React.FC<{
   suggestedPrompts: SuggestedPrompt[];
   onPromptClick: (text: string) => void;
 }> = ({ suggestedPrompts, onPromptClick }) => (
-  <div className="max-w-4xl mx-auto px-4 py-12">
-    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-      <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg dark:shadow-gray-900/30">
+  <div className="max-w-3xl mx-auto px-4 py-10">
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
+      <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary-500/25">
         <Bot className="w-10 h-10 text-white" />
       </div>
       <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-3">
@@ -814,76 +1039,64 @@ const WelcomeScreen: React.FC<{
           CareerPilot AI
         </span>
       </h1>
-      <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-        Your AI-powered career assistant. I search across <strong>all platform data</strong> —
-        colleges, coaching, careers, jobs, papers, tutors & accommodation — and give you answers with
-        direct links.
+      <p className="text-base text-gray-600 dark:text-gray-400 max-w-xl mx-auto leading-relaxed">
+        Your AI career counselor for Indian students — Class 10 to first job.
+        I search across <strong>all platform data</strong> and give you{' '}
+        <strong>personalized guidance</strong> with direct links.
       </p>
     </motion.div>
 
-    <div className="grid md:grid-cols-3 gap-4 mb-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.1 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-700"
-      >
-        <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-xl flex items-center justify-center mb-4">
-          <Search className="w-6 h-6 text-blue-600" />
+    {/* Feature pills */}
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.1 }}
+      className="grid grid-cols-3 gap-3 mb-10"
+    >
+      {[
+        { icon: <Search className="w-5 h-5 text-blue-600" />, bg: 'bg-blue-50 dark:bg-blue-900/20', label: 'Platform-Wide Search', desc: 'Colleges, coaching, jobs, papers, tutors' },
+        { icon: <Sparkles className="w-5 h-5 text-purple-600" />, bg: 'bg-purple-50 dark:bg-purple-900/20', label: 'AI-Powered Guidance', desc: 'Personalized to your profile & goals' },
+        { icon: <Zap className="w-5 h-5 text-green-600" />, bg: 'bg-green-50 dark:bg-green-900/20', label: 'Real-Time Streaming', desc: 'Answers appear token by token' },
+      ].map((f, i) => (
+        <div
+          key={i}
+          className="bg-white dark:bg-gray-800 rounded-2xl p-5 shadow-soft border border-gray-100 dark:border-gray-700"
+        >
+          <div className={`w-10 h-10 ${f.bg} rounded-xl flex items-center justify-center mb-3`}>
+            {f.icon}
+          </div>
+          <h3 className="font-semibold text-gray-800 dark:text-white text-sm mb-1">{f.label}</h3>
+          <p className="text-xs text-gray-500 dark:text-gray-400">{f.desc}</p>
         </div>
-        <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Platform-Wide Search</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          Searches across ALL platform data and returns results with direct links
-        </p>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-700"
-      >
-        <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/30 rounded-xl flex items-center justify-center mb-4">
-          <Sparkles className="w-6 h-6 text-purple-600" />
-        </div>
-        <h3 className="font-semibold text-gray-800 dark:text-white mb-2">AI-Powered Answers</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          Gemini AI understands context and gives personalized career guidance
-        </p>
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-soft border border-gray-100 dark:border-gray-700"
-      >
-        <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-xl flex items-center justify-center mb-4">
-          <Zap className="w-6 h-6 text-green-600" />
-        </div>
-        <h3 className="font-semibold text-gray-800 dark:text-white mb-2">Real-Time Streaming</h3>
-        <p className="text-sm text-gray-600 dark:text-gray-400">
-          See answers appear in real-time with RAG source citations
-        </p>
-      </motion.div>
-    </div>
+      ))}
+    </motion.div>
 
+    {/* Suggested prompts */}
     <div>
-      <h2 className="text-lg font-semibold text-gray-800 dark:text-white mb-4 text-center">
+      <h2 className="text-base font-semibold text-gray-700 dark:text-gray-300 mb-4 text-center">
         Try asking me...
       </h2>
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
-        {suggestedPrompts.map((prompt) => (
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {suggestedPrompts.map((prompt, i) => (
           <motion.button
             key={prompt.id}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            whileHover={{ scale: 1.02 }}
+            transition={{ delay: 0.05 * i }}
+            whileHover={{ scale: 1.02, y: -2 }}
+            whileTap={{ scale: 0.98 }}
             onClick={() => onPromptClick(prompt.text)}
-            className="flex items-center gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-600 hover:shadow-md transition-all text-left"
+            className="flex items-start gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:shadow-md hover:shadow-primary-500/10 transition-all text-left group"
           >
-            <div className="w-10 h-10 bg-primary-50 dark:bg-primary-900/30 rounded-lg flex items-center justify-center text-primary-600">
+            <div className="w-9 h-9 bg-primary-50 dark:bg-primary-900/30 group-hover:bg-primary-100 dark:group-hover:bg-primary-900/50 rounded-lg flex items-center justify-center text-primary-600 flex-shrink-0 transition-colors">
               {prompt.icon}
             </div>
-            <span className="text-sm text-gray-700 dark:text-gray-300">{prompt.text}</span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-primary-600 dark:text-primary-400 mb-0.5">
+                {prompt.category}
+              </p>
+              <p className="text-sm text-gray-700 dark:text-gray-300 leading-snug">{prompt.text}</p>
+            </div>
           </motion.button>
         ))}
       </div>
