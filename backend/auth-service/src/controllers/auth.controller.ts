@@ -16,6 +16,7 @@ const PASSWORD_RESET_EXPIRY_MS = 60 * 60 * 1000;
 const hashToken = (value: string): string =>
   crypto.createHash('sha256').update(value).digest('hex');
 
+
 const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 
 /**
@@ -24,7 +25,7 @@ const normalizeEmail = (email: string): string => email.trim().toLowerCase();
 const generateToken = (userId: string, role: UserRole, email: string, sessionVersion: number): string => {
   const secret = process.env.JWT_SECRET;
   if (!secret) throw new Error('JWT_SECRET environment variable is not set');
-  const options: SignOptions = { expiresIn: '7d' };
+  const options: SignOptions = { expiresIn: '15m' }; // Short-lived — refreshed via HttpOnly cookie
   return jwt.sign({ userId, role, email, sessionVersion }, secret, options);
 };
 
@@ -36,6 +37,32 @@ const generateRefreshToken = (userId: string, sessionVersion: number): string =>
   if (!secret) throw new Error('JWT_REFRESH_SECRET environment variable is not set');
   const options: SignOptions = { expiresIn: '30d' };
   return jwt.sign({ userId, sessionVersion }, secret, options);
+};
+
+/**
+ * Set the refresh token as an HttpOnly cookie.
+ * SameSite=none + Secure=true required for cross-origin (frontend on different domain than backend).
+ */
+const setRefreshCookie = (res: Response, refreshToken: string): void => {
+  res.cookie('refreshToken', refreshToken, {
+    httpOnly: true,                                     // JS cannot read this cookie
+    secure: true,                                       // HTTPS only
+    sameSite: 'none',                                   // Required for cross-origin requests
+    maxAge: 30 * 24 * 60 * 60 * 1000,                  // 30 days
+    path: '/',
+  });
+};
+
+/**
+ * Clear the refresh token cookie on logout.
+ */
+const clearRefreshCookie = (res: Response): void => {
+  res.clearCookie('refreshToken', {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none',
+    path: '/',
+  });
 };
 
 /**
@@ -114,6 +141,9 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
     const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
+    // Set refresh token as HttpOnly cookie — JavaScript cannot access this
+    setRefreshCookie(res, refreshToken);
+
     logger.info(`New user registered: ${normalizedEmail}`);
 
     res.status(201).json({
@@ -125,8 +155,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
           firstName: firstName || '',
           lastName: lastName || '',
         },
-        token,
-        refreshToken,
+        token, // Access token only — refresh token is in HttpOnly cookie
       },
     });
   } catch (error: any) {
@@ -231,6 +260,9 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
     const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
+    // Set refresh token as HttpOnly cookie
+    setRefreshCookie(res, refreshToken);
+
     logger.info(`User logged in: ${normalizedEmail}`);
 
     res.json({
@@ -243,7 +275,6 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
           lastName: userProfile?.lastName || '',
         },
         token,
-        refreshToken,
       },
     });
   } catch (error: any) {
@@ -274,7 +305,8 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
  */
 export const refreshToken = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { refreshToken: token } = req.body;
+    // Read refresh token from HttpOnly cookie (preferred) or body (legacy fallback)
+    const token = req.cookies?.refreshToken || req.body?.refreshToken;
 
     if (!token) {
       return res.status(400).json({
@@ -304,6 +336,7 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
     // Find user
     const user = await User.findByPk(decoded.userId);
     if (!user || decoded.sessionVersion !== user.sessionVersion) {
+      clearRefreshCookie(res);
       return res.status(401).json({
         success: false,
         message: 'Invalid refresh token',
@@ -314,15 +347,18 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
     const newToken = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const newRefreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
+    // Rotate the refresh cookie
+    setRefreshCookie(res, newRefreshToken);
+
     res.json({
       success: true,
       data: {
         token: newToken,
-        refreshToken: newRefreshToken,
       },
     });
   } catch (error) {
     logger.error('Refresh token error:', error);
+    clearRefreshCookie(res);
     res.status(401).json({
       success: false,
       message: 'Invalid or expired refresh token',
@@ -536,14 +572,19 @@ export const logout = async (req: Request, res: Response, next: NextFunction) =>
 
     const user = await User.findByPk(userId);
     if (!user) {
+      clearRefreshCookie(res);
       return res.status(404).json({
         success: false,
         message: 'User not found',
       });
     }
 
+    // Invalidate all tokens by bumping sessionVersion
     user.sessionVersion += 1;
     await user.save();
+
+    // Clear the HttpOnly refresh token cookie
+    clearRefreshCookie(res);
 
     logger.info(`User logged out and session invalidated: ${userId}`);
 
@@ -679,6 +720,9 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
     const token = generateToken(user.id, user.role as UserRole, user.email, user.sessionVersion);
     const refreshTokenStr = generateRefreshToken(user.id, user.sessionVersion);
 
+    // Set refresh token as HttpOnly cookie
+    setRefreshCookie(res, refreshTokenStr);
+
     logger.info(`User signed in via Google: ${normalizedEmail} (${isNewUser ? 'new' : 'existing'})`);
 
     res.json({
@@ -691,7 +735,6 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
           lastName: userProfile?.lastName || lastName,
         },
         token,
-        refreshToken: refreshTokenStr,
         isNewUser,
       },
     });

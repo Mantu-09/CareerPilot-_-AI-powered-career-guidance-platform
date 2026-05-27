@@ -60,7 +60,46 @@ export const corsMiddleware = () =>
 
 export const helmetMiddleware = () =>
   helmet({
-    contentSecurityPolicy: process.env.NODE_ENV === 'production' ? undefined : false,
+    contentSecurityPolicy: process.env.NODE_ENV === 'production'
+      ? {
+          directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: [
+              "'self'",
+              'https://apis.google.com',
+              'https://www.gstatic.com',
+              'https://www.googletagmanager.com',
+            ],
+            styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+            fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+            imgSrc: [
+              "'self'",
+              'data:',
+              'blob:',
+              'https://res.cloudinary.com',
+              'https://lh3.googleusercontent.com',
+              'https://www.googletagmanager.com',
+              'https://api.mapbox.com',
+            ],
+            connectSrc: [
+              "'self'",
+              'https://*.supabase.co',
+              'wss://*.supabase.co',
+              'https://api.openai.com',
+              'https://api.cloudinary.com',
+              'https://api.mapbox.com',
+              'https://events.mapbox.com',
+              'https://identitytoolkit.googleapis.com',
+              'https://securetoken.googleapis.com',
+            ],
+            frameSrc: ["'self'", 'https://www.google.com'],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"],
+            formAction: ["'self'"],
+            upgradeInsecureRequests: [],
+          },
+        }
+      : false,
     crossOriginResourcePolicy: { policy: 'cross-origin' },
     crossOriginEmbedderPolicy: false,
     hsts: {
