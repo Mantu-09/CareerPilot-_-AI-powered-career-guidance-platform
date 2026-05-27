@@ -239,7 +239,7 @@ const AssessmentPage: React.FC = () => {
                   </div>
 
                   <Link
-                    to={`/assessment/start/${assessment.id}`}
+                    to="/assessment/take"
                     onClick={() => trackEvent('assessment_started', { assessment_id: assessment.id, assessment_title: assessment.title })}
                     className={`w-full btn-primary bg-gradient-to-r ${assessment.color} border-none flex items-center justify-center gap-2`}
                   >
@@ -288,9 +288,9 @@ const AssessmentPage: React.FC = () => {
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2">₹999</div>
                 <div className="text-white/60 line-through text-sm mb-4">₹1,499</div>
-                <button className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100">
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100">
                   Get Complete Package
-                </button>
+                </Link>
               </div>
             </div>
           </motion.div>

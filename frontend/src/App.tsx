@@ -20,6 +20,8 @@ const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
 const CollegesPage = lazy(() => import('./pages/CollegesPage'));
 const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
+const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
+const AssessmentResultPage = lazy(() => import('./pages/AssessmentResultPage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
@@ -157,6 +159,8 @@ function App() {
             <Route path="/universities" element={<CollegesPage />} />
             <Route path="/study-planner" element={<ProtectedRoute><StudyPlannerPage /></ProtectedRoute>} />
             <Route path="/assessment" element={<ProtectedRoute><AssessmentPage /></ProtectedRoute>} />
+            <Route path="/assessment/take" element={<ProtectedRoute><TakeAssessmentPage /></ProtectedRoute>} />
+            <Route path="/assessment/results" element={<ProtectedRoute><AssessmentResultPage /></ProtectedRoute>} />
             <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
