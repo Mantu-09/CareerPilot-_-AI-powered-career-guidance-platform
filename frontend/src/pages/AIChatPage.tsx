@@ -41,6 +41,7 @@ import {
   AISearchResult,
   ENTITY_TYPE_LABELS,
 } from '../services/aiApi';
+import CardRenderer from '../components/chat/CardRenderer';
 import { getSEOMetadata, useSEO } from '../seo';
 import { trackAIChatInitiated } from '../utils/analytics';
 
@@ -94,10 +95,16 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => (
       code({ node, className, children, ...props }: any) {
         const match = /language-(\w+)/.exec(className || '');
         const inline = !match;
+
+        // Intercept ```card blocks → render structured AI cards
+        if (match && match[1] === 'card') {
+          return <CardRenderer rawJson={String(children).replace(/\n$/, '')} />;
+        }
+
         return !inline ? (
           <SyntaxHighlighter
             style={oneDark as any}
-            language={match[1]}
+            language={match![1]}
             PreTag="div"
             className="rounded-lg text-sm my-3 overflow-x-auto"
             {...props}
