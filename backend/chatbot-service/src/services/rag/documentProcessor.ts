@@ -1,9 +1,10 @@
-import { RecursiveCharacterTextSplitter } from 'langchain/text_splitter';
+import { RecursiveCharacterTextSplitter } from '@langchain/textsplitters';
 import { OpenAIEmbeddings } from '@langchain/openai';
 import { PineconeStore } from '@langchain/pinecone';
 import { Pinecone } from '@pinecone-database/pinecone';
 import { DocumentMetadata, RAGDocument } from '../../types';
-import { Document } from 'langchain/document';
+import { Document } from '@langchain/core/documents';
+
 
 /**
  * RAG Document Processor
