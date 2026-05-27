@@ -8,6 +8,7 @@ import {
   getSyncStatus,
   getChatHistory,
   getChatSession,
+  generateSessionTitle,
 } from '../controllers/ai.controller';
 
 const router = Router();
@@ -31,6 +32,9 @@ router.post('/chat', aiChat);
 
 // AI Chat with streaming (SSE)
 router.post('/chat/stream', aiChatStream);
+
+// Auto-generate session title from first message (Gemini Flash, fast + cheap)
+router.post('/generate-title', generateSessionTitle);
 
 // Chat history
 router.get('/chat/history', getChatHistory);

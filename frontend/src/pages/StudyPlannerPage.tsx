@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSearchParams, useNavigate } from 'react-router-dom';
 import { 
   Calendar, BookOpen, Target, Clock, Plus, Trash2, Edit3,
   TrendingUp, Award, ChevronRight,
   Lightbulb, BarChart3,
-  Check, X, Save, Play, Pause
+  Check, X, Save, Play, Pause, Bot, Flame, CalendarDays, AlertCircle
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+
 
 interface StudyGoal {
   id: string;
@@ -44,16 +46,46 @@ interface StudySession {
   notes: string;
 }
 
+// ─── AI Study Plan types (from RoadmapCard) ─────────────────────────────────
+interface AIDailyTask {
+  day: string;
+  subject: string;
+  topic: string;
+  duration_min: number;
+}
+
+interface AIStudyWeek {
+  week: number;
+  theme: string;
+  daily_tasks: AIDailyTask[];
+}
+
+interface AIStudyPlan {
+  title: string;
+  exam_date?: string;
+  weeks: AIStudyWeek[];
+}
+
 const StudyPlannerPage: React.FC = () => {
   useSEO(getSEOMetadata('/study-planner'));
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+
   const [goals, setGoals] = useState<StudyGoal[]>([]);
   const [sessions, setSessions] = useState<StudySession[]>([]);
-  const [activeTab, setActiveTab] = useState<'goals' | 'schedule' | 'progress' | 'resources'>('goals');
+  const [activeTab, setActiveTab] = useState<'goals' | 'schedule' | 'progress' | 'resources' | 'ai-plan'>('goals');
   const [showAddGoal, setShowAddGoal] = useState(false);
   const [selectedGoal, setSelectedGoal] = useState<StudyGoal | null>(null);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState(0);
   const [timerGoalId, setTimerGoalId] = useState<string | null>(null);
+
+  // ─── AI Study Plan state ─────────────────────────────────────────────────
+  const [aiPlan, setAiPlan] = useState<AIStudyPlan | null>(null);
+  const [aiPlanError, setAiPlanError] = useState<string | null>(null);
+  const [selectedWeek, setSelectedWeek] = useState<number>(1);
+  const [taskProgress, setTaskProgress] = useState<Record<string, boolean>>({});
+
 
   // Sample study templates
   const studyTemplates = [
@@ -187,6 +219,55 @@ const StudyPlannerPage: React.FC = () => {
     if (savedGoals) setGoals(JSON.parse(savedGoals));
     if (savedSessions) setSessions(JSON.parse(savedSessions));
   }, []);
+
+  // ─── AI Plan: parse from URL ?plan= param or localStorage ─────────────────
+  useEffect(() => {
+    const planParam = searchParams.get('plan');
+    const tabParam = searchParams.get('tab');
+
+    let planData: AIStudyPlan | null = null;
+
+    if (planParam) {
+      try {
+        const decoded = decodeURIComponent(escape(atob(planParam)));
+        planData = JSON.parse(decoded) as AIStudyPlan;
+        if (!planData.weeks || !Array.isArray(planData.weeks)) {
+          throw new Error('Invalid plan structure');
+        }
+        localStorage.setItem('careerpilot_study_plan', JSON.stringify(planData));
+        setAiPlanError(null);
+      } catch {
+        setAiPlanError('Could not read plan from URL. Please try again from the chat.');
+      }
+    } else {
+      try {
+        const stored = localStorage.getItem('careerpilot_study_plan');
+        if (stored) {
+          planData = JSON.parse(stored) as AIStudyPlan;
+        }
+      } catch { /* ignore */ }
+    }
+
+    if (planData) {
+      setAiPlan(planData);
+      setSelectedWeek(planData.weeks[0]?.week ?? 1);
+
+      // Load saved task progress from localStorage
+      const planId = planData.title.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 30);
+      const savedProgress: Record<string, boolean> = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith(`sp_progress_${planId}_`)) {
+          savedProgress[key] = localStorage.getItem(key) === 'true';
+        }
+      }
+      setTaskProgress(savedProgress);
+    }
+
+    if (tabParam === 'ai-plan') {
+      setActiveTab('ai-plan');
+    }
+  }, [searchParams]);
 
   // Save data to localStorage
   useEffect(() => {
@@ -390,7 +471,8 @@ const StudyPlannerPage: React.FC = () => {
               { id: 'goals', label: 'My Goals', icon: Target },
               { id: 'schedule', label: 'Study Templates', icon: Calendar },
               { id: 'progress', label: 'Progress', icon: BarChart3 },
-              { id: 'resources', label: 'Resources', icon: BookOpen }
+              { id: 'resources', label: 'Resources', icon: BookOpen },
+              { id: 'ai-plan', label: aiPlan ? '✨ AI Plan' : 'AI Plan', icon: Bot },
             ].map((tab) => (
               <button
                 key={tab.id}
@@ -806,7 +888,240 @@ const StudyPlannerPage: React.FC = () => {
         )}
       </div>
 
-      {/* Add Custom Goal Modal */}
+      {/* ─── AI Study Plan Tab ─────────────────────────────────────────────── */}
+      {activeTab === 'ai-plan' && (
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          {aiPlanError && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-6 flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300"
+            >
+              <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+              <p className="text-sm">{aiPlanError}</p>
+            </motion.div>
+          )}
+
+          {!aiPlan ? (
+            /* ── State A: No plan ── */
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center py-20 bg-white dark:bg-gray-800 rounded-3xl shadow-soft"
+            >
+              <div className="w-24 h-24 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-violet-100 to-purple-100 dark:from-violet-900/30 dark:to-purple-900/30 flex items-center justify-center">
+                <Bot className="w-12 h-12 text-violet-500" />
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-3">
+                No AI Study Plan Yet
+              </h3>
+              <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto mb-8 leading-relaxed">
+                Ask CareerPilot AI to create a personalised study plan for you. It will appear here with week-by-week daily tasks, progress tracking, and a streak counter.
+              </p>
+              <button
+                onClick={() => navigate('/ai-chat?q=Create+a+3-month+NEET+study+plan+for+me+with+weekly+breakdown+and+daily+tasks')}
+                className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold rounded-xl shadow-lg shadow-violet-500/25 transition-all"
+              >
+                <Bot className="w-5 h-5" />
+                Ask AI for a Study Plan
+              </button>
+            </motion.div>
+          ) : (() => {
+            /* ── State B: Plan loaded ── */
+            const planId = aiPlan.title.toLowerCase().replace(/[^a-z0-9]/g, '_').slice(0, 30);
+
+            const daysRemaining = aiPlan.exam_date
+              ? Math.max(0, Math.ceil((new Date(aiPlan.exam_date).getTime() - Date.now()) / 86_400_000))
+              : null;
+
+            const currentWeekData = aiPlan.weeks.find((w) => w.week === selectedWeek);
+
+            const taskKey = (week: number, day: string, subject: string) =>
+              `sp_progress_${planId}_${week}_${day}_${subject}`;
+
+            const toggleTask = (week: number, day: string, subject: string) => {
+              const key = taskKey(week, day, subject);
+              const newVal = !taskProgress[key];
+              setTaskProgress((prev) => ({ ...prev, [key]: newVal }));
+              try { localStorage.setItem(key, String(newVal)); } catch { /* non-fatal */ }
+            };
+
+            const weekTasks = currentWeekData?.daily_tasks ?? [];
+            const completedCount = weekTasks.filter((t) => taskProgress[taskKey(selectedWeek, t.day, t.subject)]).length;
+
+            // Streak: count total unique days with any completed task
+            const completedKeys = Object.keys(taskProgress).filter((k) => taskProgress[k] && k.startsWith(`sp_progress_${planId}_`));
+            const streakDays = Math.min(new Set(completedKeys.map((k) => k.split('_').slice(3, 5).join('_'))).size, 99);
+
+            return (
+              <div className="space-y-6">
+                {/* Plan Header */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-2xl p-6 text-white shadow-lg shadow-violet-500/20"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+                    <div>
+                      <h2 className="text-2xl font-bold mb-1">{aiPlan.title}</h2>
+                      {aiPlan.exam_date && (
+                        <p className="text-white/80 text-sm flex items-center gap-1.5">
+                          <CalendarDays className="w-4 h-4" />
+                          Exam: {new Date(aiPlan.exam_date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex gap-6">
+                      {daysRemaining !== null && (
+                        <div className="text-center">
+                          <div className="text-3xl font-bold">{daysRemaining}</div>
+                          <div className="text-white/70 text-xs mt-0.5">Days Left</div>
+                        </div>
+                      )}
+                      <div className="text-center">
+                        <div className="text-3xl font-bold flex items-center gap-1">
+                          {streakDays} <Flame className="w-6 h-6 text-orange-300" />
+                        </div>
+                        <div className="text-white/70 text-xs mt-0.5">Weeks Active</div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Week Selector Pills */}
+                <div className="flex gap-2 overflow-x-auto pb-2">
+                  {aiPlan.weeks.map((w) => {
+                    const wTasks = w.daily_tasks ?? [];
+                    const wDone = wTasks.filter((t) => taskProgress[taskKey(w.week, t.day, t.subject)]).length;
+                    const isActive = w.week === selectedWeek;
+                    return (
+                      <button
+                        key={w.week}
+                        onClick={() => setSelectedWeek(w.week)}
+                        className={`flex-shrink-0 px-4 py-2 rounded-xl font-medium text-sm transition-all ${
+                          isActive
+                            ? 'bg-violet-600 text-white shadow-md shadow-violet-500/30'
+                            : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-violet-400 hover:text-violet-600'
+                        }`}
+                      >
+                        Week {w.week}
+                        {wDone > 0 && (
+                          <span className={`ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full ${
+                            isActive ? 'bg-white/20 text-white' : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                          }`}>
+                            {wDone}/{wTasks.length}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Current Week Daily Tasks */}
+                {currentWeekData && (
+                  <motion.div
+                    key={selectedWeek}
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden"
+                  >
+                    {/* Week header */}
+                    <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                      <div>
+                        <h3 className="font-bold text-gray-800 dark:text-gray-100 text-lg">Week {currentWeekData.week}</h3>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{currentWeekData.theme}</p>
+                      </div>
+                      <div className="text-right">
+                        <span className={`text-sm font-semibold ${
+                          completedCount === weekTasks.length && weekTasks.length > 0 ? 'text-green-600' : 'text-violet-600'
+                        }`}>
+                          {completedCount}/{weekTasks.length} tasks
+                        </span>
+                        <div className="mt-1.5 w-28 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-gradient-to-r from-violet-500 to-purple-500 rounded-full transition-all duration-500"
+                            style={{ width: weekTasks.length > 0 ? `${(completedCount / weekTasks.length) * 100}%` : '0%' }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Task rows */}
+                    <div className="divide-y divide-gray-50 dark:divide-gray-700/50">
+                      {weekTasks.length === 0 ? (
+                        <p className="px-6 py-8 text-center text-gray-400 text-sm">No tasks defined for this week.</p>
+                      ) : (
+                        weekTasks.map((task, idx) => {
+                          const key = taskKey(selectedWeek, task.day, task.subject);
+                          const done = !!taskProgress[key];
+                          return (
+                            <motion.div
+                              key={idx}
+                              initial={{ opacity: 0 }}
+                              animate={{ opacity: 1 }}
+                              transition={{ delay: idx * 0.04 }}
+                              className={`flex items-start gap-4 px-6 py-4 transition-colors ${
+                                done ? 'bg-green-50/60 dark:bg-green-900/10' : 'hover:bg-gray-50 dark:hover:bg-gray-700/30'
+                              }`}
+                            >
+                              <button
+                                onClick={() => toggleTask(selectedWeek, task.day, task.subject)}
+                                className={`mt-0.5 w-5 h-5 rounded-md border-2 flex-shrink-0 flex items-center justify-center transition-all ${
+                                  done
+                                    ? 'bg-green-500 border-green-500 shadow-sm shadow-green-500/30'
+                                    : 'border-gray-300 dark:border-gray-600 hover:border-violet-500'
+                                }`}
+                                aria-label={done ? 'Mark incomplete' : 'Mark complete'}
+                              >
+                                {done && <Check className="w-3 h-3 text-white" />}
+                              </button>
+
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className={`text-sm font-bold ${
+                                    done ? 'text-gray-400 line-through' : 'text-gray-800 dark:text-gray-100'
+                                  }`}>
+                                    {task.day}
+                                  </span>
+                                  <span className="text-xs px-2 py-0.5 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-full font-medium">
+                                    {task.subject}
+                                  </span>
+                                </div>
+                                <p className={`text-sm mt-0.5 ${
+                                  done ? 'text-gray-400 line-through' : 'text-gray-600 dark:text-gray-300'
+                                }`}>
+                                  {task.topic}
+                                </p>
+                              </div>
+
+                              <span className="text-xs text-gray-400 dark:text-gray-500 flex items-center gap-1 flex-shrink-0">
+                                <Clock className="w-3 h-3" />
+                                {task.duration_min}m
+                              </span>
+                            </motion.div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Replace plan CTA */}
+                <div className="text-center pt-2">
+                  <button
+                    onClick={() => navigate('/ai-chat?q=Create+a+detailed+study+plan+for+me+with+weekly+tasks')}
+                    className="text-sm text-violet-600 hover:text-violet-700 dark:text-violet-400 font-medium underline underline-offset-2"
+                  >
+                    Ask AI for a new plan
+                  </button>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+
       <AnimatePresence>
         {showAddGoal && (
           <motion.div
