@@ -37,6 +37,8 @@ import {
   ChevronRight,
   Mic,
   MicOff,
+  Trophy,
+  X,
 } from 'lucide-react';
 import {
   aiChatStream,
@@ -45,6 +47,7 @@ import {
   generateSessionTitle,
   fetchStudentProfile,
   saveStudentProfile,
+  InterviewConfig,
 } from '../services/aiApi';
 import CardRenderer from '../components/chat/CardRenderer';
 import { getSEOMetadata, useSEO } from '../seo';
@@ -345,6 +348,29 @@ const AIChatPage: React.FC = () => {
     };
   }, []);
 
+  // ─── Interview Mode ──────────────────────────────────────────────────────────
+  const [showInterviewSetup, setShowInterviewSetup] = useState(false);
+  const [interviewActive, setInterviewActive] = useState(false);
+  const [interviewConfig, setInterviewConfig] = useState<InterviewConfig | null>(null);
+
+  const startInterview = (config: InterviewConfig) => {
+    setInterviewConfig(config);
+    setInterviewActive(true);
+    setShowInterviewSetup(false);
+    // Send the initialisation message — backend generates Q1
+    handleSendMessage('__INTERVIEW_START__', config);
+  };
+
+  const endInterview = () => {
+    setInterviewActive(false);
+    setInterviewConfig(null);
+  };
+
+  // Count AI questions to update banner — detect 'Q\d+.' pattern in last AI message
+  const lastAIContent = messages.filter((m) => m.role === 'assistant').slice(-1)[0]?.content || '';
+  const questionMatch = lastAIContent.match(/Q(\d+)\./g);
+  const latestQNum = questionMatch ? Number(questionMatch[questionMatch.length - 1].replace('Q', '').replace('.', '')) : 0;
+
   // ─── Session Persistence ──────────────────────────────────────────────────
   const loadSessions = (): ChatSession[] => {
     try {
@@ -565,9 +591,16 @@ const AIChatPage: React.FC = () => {
   }, []);
 
   // ─── Send Message ─────────────────────────────────────────────────────────
-  const handleSendMessage = async (messageText?: string) => {
+  const handleSendMessage = async (messageText?: string, ivConfig?: InterviewConfig) => {
     const text = messageText || inputValue.trim();
     if (!text || isLoading) return;
+
+    // Detect stop/exit keywords during interview
+    const exitKeywords = ['stop', 'exit', 'quit', 'end interview', 'cancel interview'];
+    if (interviewActive && exitKeywords.some((k) => text.toLowerCase().includes(k))) {
+      endInterview();
+      return;
+    }
 
     if (messages.length === 0) {
       trackAIChatInitiated(text);
@@ -585,7 +618,7 @@ const AIChatPage: React.FC = () => {
     const userMessage: Message = {
       id: `msg_${Date.now()}`,
       role: 'user',
-      content: text,
+      content: text === '__INTERVIEW_START__' ? '🎤 Starting mock interview...' : text,
       timestamp: new Date(),
     };
 
@@ -609,7 +642,11 @@ const AIChatPage: React.FC = () => {
       .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }));
 
     try {
-      const controller = aiChatStream(text, currentSessionId, history, {
+      // Determine interview context
+      const activeInterviewConfig = ivConfig || (interviewActive ? interviewConfig : null);
+      const isInterviewMessage = !!(ivConfig || interviewActive);
+
+      const controller = aiChatStream(text === '__INTERVIEW_START__' ? `Start the interview` : text, currentSessionId, history, {
         onSources: (sources: AISearchResult[]) => {
           setMessages((prev) =>
             prev.map((msg) => (msg.id === assistantMessageId ? { ...msg, sources } : msg)),
@@ -658,7 +695,10 @@ const AIChatPage: React.FC = () => {
           setIsLoading(false);
           abortRef.current = null;
         },
-      });
+      },
+        isInterviewMessage ? true : undefined,
+        activeInterviewConfig ?? undefined,
+      );
       abortRef.current = () => controller.abort();
     } catch (err) {
       console.error('Chat stream init error:', err);
@@ -897,11 +937,55 @@ const AIChatPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Interview Mode Banner */}
+          <AnimatePresence>
+            {interviewActive && interviewConfig && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                className="flex items-center justify-between px-4 py-2 bg-indigo-600 dark:bg-indigo-700 text-white text-sm"
+              >
+                <div className="flex items-center gap-2">
+                  <Trophy className="w-4 h-4 text-yellow-300 flex-shrink-0" />
+                  <span className="font-semibold">Mock Interview</span>
+                  <span className="text-indigo-200">—</span>
+                  <span className="text-indigo-100 truncate max-w-[200px]">{interviewConfig.target}</span>
+                  {latestQNum > 0 && (
+                    <span className="bg-indigo-500 px-2 py-0.5 rounded-full text-xs font-bold">
+                      Q{latestQNum}/{interviewConfig.questionCount}
+                    </span>
+                  )}
+                </div>
+                <button
+                  onClick={endInterview}
+                  className="flex items-center gap-1 px-2.5 py-1 bg-indigo-500 hover:bg-indigo-400 rounded-lg text-xs font-medium transition-colors flex-shrink-0"
+                >
+                  <X className="w-3 h-3" />
+                  End Interview
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Messages Area */}
           <div className="flex-1 overflow-y-auto">
             {showWelcome ? (
               <>
-                <WelcomeScreen suggestedPrompts={suggestedPrompts} onPromptClick={handleSendMessage} />
+                <WelcomeScreen
+                  suggestedPrompts={suggestedPrompts}
+                  onPromptClick={handleSendMessage}
+                  onInterviewClick={() => setShowInterviewSetup(true)}
+                />
+                {/* Interview Setup Modal */}
+                <AnimatePresence>
+                  {showInterviewSetup && (
+                    <InterviewSetupModal
+                      onStart={startInterview}
+                      onClose={() => setShowInterviewSetup(false)}
+                    />
+                  )}
+                </AnimatePresence>
                 {/* Onboarding Modal — overlays welcome screen */}
                 <AnimatePresence>
                   {showOnboarding && isAuthenticated && (
@@ -1446,10 +1530,150 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({
   </motion.div>
 );
 
+// ─── Interview Setup Modal ────────────────────────────────────────────────────
+
+const INTERVIEW_TYPES = [
+  { value: 'College Admission', label: 'College Admission', emoji: '🎓', desc: 'IIT, NIT, BITS, private college' },
+  { value: 'Campus Placement', label: 'Campus Placement', emoji: '💼', desc: 'TCS, Infosys, Google, startup, etc.' },
+  { value: 'Competitive Exam Viva', label: 'Exam Viva', emoji: '📋', desc: 'UPSC, GATE, medical, law' },
+  { value: 'General HR', label: 'General HR', emoji: '🤝', desc: 'Strengths, goals, situational questions' },
+];
+
+const DURATIONS = [
+  { count: 5, label: 'Short', sub: '5 questions, ~10 min' },
+  { count: 10, label: 'Medium', sub: '10 questions, ~20 min' },
+  { count: 20, label: 'Full', sub: '20 questions, ~40 min' },
+];
+
+const InterviewSetupModal: React.FC<{
+  onStart: (config: InterviewConfig) => void;
+  onClose: () => void;
+}> = ({ onStart, onClose }) => {
+  const [interviewType, setInterviewType] = React.useState('College Admission');
+  const [target, setTarget] = React.useState('');
+  const [questionCount, setQuestionCount] = React.useState(10);
+
+  const placeholders: Record<string, string> = {
+    'College Admission': 'e.g., IIT Delhi CSE, NIT Trichy ECE, BITS Pilani',
+    'Campus Placement': 'e.g., Google SWE, TCS, Infosys, Zepto',
+    'Competitive Exam Viva': 'e.g., UPSC Geography Optional, GATE CS, NEET Biology',
+    'General HR': 'e.g., Software Engineer, Marketing Intern, Analyst',
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4"
+    >
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92, y: 24 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.92, y: 24 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 280 }}
+        className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-lg overflow-hidden"
+      >
+        {/* Header */}
+        <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-5 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+              <Trophy className="w-5 h-5 text-yellow-300" />
+            </div>
+            <div>
+              <h2 className="font-bold text-white text-lg">Mock Interview Setup</h2>
+              <p className="text-indigo-200 text-xs">Configure your practice session</p>
+            </div>
+          </div>
+          <button onClick={onClose} className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors">
+            <X className="w-4 h-4 text-white" />
+          </button>
+        </div>
+
+        <div className="p-6 space-y-5">
+          {/* Interview type */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+              What type of interview?
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {INTERVIEW_TYPES.map((t) => (
+                <button
+                  key={t.value}
+                  onClick={() => setInterviewType(t.value)}
+                  className={`p-3 rounded-xl border-2 text-left transition-all hover:scale-[1.02] active:scale-[0.98] ${
+                    interviewType === t.value
+                      ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
+                      : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800'
+                  }`}
+                >
+                  <span className="text-xl block mb-1">{t.emoji}</span>
+                  <span className="text-sm font-semibold text-gray-800 dark:text-white block">{t.label}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{t.desc}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Target input */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              Specific target <span className="text-gray-400 font-normal">(helps AI tailor questions)</span>
+            </label>
+            <input
+              type="text"
+              value={target}
+              onChange={(e) => setTarget(e.target.value)}
+              placeholder={placeholders[interviewType]}
+              className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm"
+            />
+          </div>
+
+          {/* Duration */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
+              Duration
+            </label>
+            <div className="flex gap-2">
+              {DURATIONS.map((d) => (
+                <button
+                  key={d.count}
+                  onClick={() => setQuestionCount(d.count)}
+                  className={`flex-1 py-2.5 px-3 rounded-xl border-2 transition-all text-center hover:scale-[1.02] active:scale-[0.98] ${
+                    questionCount === d.count
+                      ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/20'
+                      : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800'
+                  }`}
+                >
+                  <span className="text-sm font-bold text-gray-800 dark:text-white block">{d.label}</span>
+                  <span className="text-[10px] text-gray-500 dark:text-gray-400">{d.sub}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Start button */}
+          <motion.button
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={() => onStart({ interviewType, target: target.trim() || interviewType, questionCount })}
+            className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-lg hover:shadow-indigo-500/25 transition-all flex items-center justify-center gap-2"
+          >
+            <Trophy className="w-5 h-5 text-yellow-300" />
+            Start Interview
+          </motion.button>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
 const WelcomeScreen: React.FC<{
   suggestedPrompts: SuggestedPrompt[];
   onPromptClick: (text: string) => void;
-}> = ({ suggestedPrompts, onPromptClick }) => (
+  onInterviewClick: () => void;
+}> = ({ suggestedPrompts, onPromptClick, onInterviewClick }) => (
   <div className="max-w-3xl mx-auto px-4 py-10">
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-10">
       <div className="w-20 h-20 bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-xl shadow-primary-500/25">
@@ -1473,7 +1697,7 @@ const WelcomeScreen: React.FC<{
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.1 }}
-      className="grid grid-cols-3 gap-3 mb-10"
+      className="grid grid-cols-3 gap-3 mb-6"
     >
       {[
         { icon: <Search className="w-5 h-5 text-blue-600" />, bg: 'bg-blue-50 dark:bg-blue-900/20', label: 'Platform-Wide Search', desc: 'Colleges, coaching, jobs, papers, tutors' },
@@ -1491,6 +1715,30 @@ const WelcomeScreen: React.FC<{
           <p className="text-xs text-gray-500 dark:text-gray-400">{f.desc}</p>
         </div>
       ))}
+    </motion.div>
+
+    {/* Mock Interview CTA */}
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.15 }}
+      className="mb-8"
+    >
+      <motion.button
+        whileHover={{ scale: 1.01, y: -2 }}
+        whileTap={{ scale: 0.98 }}
+        onClick={onInterviewClick}
+        className="w-full flex items-center gap-4 p-4 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl shadow-lg shadow-indigo-500/20 hover:shadow-xl hover:shadow-indigo-500/30 transition-all text-white group"
+      >
+        <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-white/30 transition-colors">
+          <Trophy className="w-6 h-6 text-yellow-300" />
+        </div>
+        <div className="text-left">
+          <p className="font-bold text-base">Mock Interview Mode</p>
+          <p className="text-indigo-200 text-sm">Practice for IIT/NIT admissions, placements, UPSC viva & more</p>
+        </div>
+        <ChevronRight className="w-5 h-5 text-indigo-300 ml-auto flex-shrink-0 group-hover:translate-x-1 transition-transform" />
+      </motion.button>
     </motion.div>
 
     {/* Suggested prompts */}

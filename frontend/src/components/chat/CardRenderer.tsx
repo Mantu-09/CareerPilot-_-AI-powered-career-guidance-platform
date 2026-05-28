@@ -3,6 +3,7 @@ import CollegeCard, { CollegeCardProps } from './cards/CollegeCard';
 import TeacherCard, { TeacherCardProps } from './cards/TeacherCard';
 import ExamCard, { ExamCardProps } from './cards/ExamCard';
 import RoadmapCard, { RoadmapCardProps } from './cards/RoadmapCard';
+import InterviewReportCard from './cards/InterviewReportCard';
 
 /**
  * CardRenderer
@@ -116,6 +117,22 @@ function renderCard(data: CardData, index: number): React.ReactNode | null {
           })) : []}
           exam_date={typeof data.exam_date === 'string' ? data.exam_date : undefined}
           weeks={Array.isArray(data.weeks) ? data.weeks : undefined}
+        />
+      );
+
+    case 'interview_report':
+      return (
+        <InterviewReportCard
+          key={`card-${index}`}
+          scores={typeof data.scores === 'object' && data.scores !== null ? {
+            communication: Number((data.scores as any).communication ?? 5),
+            subject_knowledge: Number((data.scores as any).subject_knowledge ?? 5),
+            confidence: Number((data.scores as any).confidence ?? 5),
+            overall: Number((data.scores as any).overall ?? 5),
+          } : { communication: 5, subject_knowledge: 5, confidence: 5, overall: 5 }}
+          strengths={Array.isArray(data.strengths) ? data.strengths.map(String) : []}
+          improvements={Array.isArray(data.improvements) ? data.improvements.map(String) : []}
+          next_steps={Array.isArray(data.next_steps) ? data.next_steps.map(String) : []}
         />
       );
 

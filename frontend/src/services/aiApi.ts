@@ -106,6 +106,12 @@ export async function aiChat(
   return response.data.data;
 }
 
+export interface InterviewConfig {
+  interviewType: string;
+  target: string;
+  questionCount: number;
+}
+
 /**
  * AI Chat with streaming (Server-Sent Events)
  */
@@ -118,7 +124,9 @@ export function aiChatStream(
     onChunk?: (text: string) => void;
     onDone?: (sessionId: string) => void;
     onError?: (error: string) => void;
-  }
+  },
+  interviewMode?: boolean,
+  interviewConfig?: InterviewConfig
 ): AbortController {
   const controller = new AbortController();
 
@@ -130,7 +138,7 @@ export function aiChatStream(
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: JSON.stringify({ message, sessionId, conversationHistory }),
+    body: JSON.stringify({ message, sessionId, conversationHistory, interviewMode, interviewConfig }),
     signal: controller.signal,
   })
     .then(async (response) => {

@@ -225,7 +225,7 @@ export async function aiChat(req: Request, res: Response) {
  */
 export async function aiChatStream(req: Request, res: Response) {
   try {
-    const { message, sessionId, conversationHistory = [] } = req.body;
+    const { message, sessionId, conversationHistory = [], interviewMode, interviewConfig } = req.body;
 
     if (!message) {
       return res.status(400).json({ success: false, message: 'Message is required' });
@@ -238,6 +238,64 @@ export async function aiChatStream(req: Request, res: Response) {
 
     const userId = (req as any).userId;
     const currentSessionId = sessionId || uuidv4();
+
+    // ── INTERVIEW MODE ──────────────────────────────────────────────────────
+    if (interviewMode && interviewConfig) {
+      const { interviewType, target, questionCount } = interviewConfig;
+
+      // No RAG search during interviews — purely conversational
+      res.write(`data: ${JSON.stringify({ type: 'sources', sources: [] })}\n\n`);
+
+      const interviewSystemPrompt = `You are an experienced interviewer conducting a ${interviewType} interview for "${target}".
+
+INTERVIEW RULES:
+1. Ask ONE question at a time. Wait for the student's answer before proceeding.
+2. After each answer, give brief feedback: what was strong, what could be better. Keep feedback under 3 sentences. Then ask the next question.
+3. After exactly ${questionCount} questions total, end with: "Interview complete. Generating your report..."
+   Then output a structured report in this EXACT format on its own line:
+   \`\`\`card
+   {"type":"interview_report","scores":{"communication":7,"subject_knowledge":8,"confidence":6,"overall":7},"strengths":["Clear communication","Good examples"],"improvements":["More specific details","Better structure in answers"],"next_steps":["Practice mock interviews weekly","Read about ${target}","Work on structured responses using STAR method"]}
+   \`\`\`
+4. Be realistic but encouraging. Simulate real interview pressure.
+5. Interview type guidance:
+   - College Admission: ask about motivation, stream choice, future plans, extracurriculars, why this college/program
+   - Campus Placement: ask technical questions relevant to the company/role, then HR questions (strengths, weaknesses, teamwork)
+   - Competitive Exam Viva: ask subject-matter questions from the relevant syllabus, test conceptual clarity
+   - General HR: ask about background, goals, strengths, situation-based questions
+6. Keep questions concise and direct. One question at a time — never ask multiple questions in one turn.
+7. Number your questions (Q1, Q2, etc.) so the student tracks progress.
+8. Language: respond in the same language the student uses (English, Hindi, or Hinglish).
+
+Start the interview now with a warm, brief welcome (2 sentences max) and your first question (Q1).`;
+
+      const historyText = conversationHistory.length > 0
+        ? conversationHistory.slice(-20).map((m: any) => `${m.role === 'user' ? 'Student' : 'Interviewer'}: ${m.content}`).join('\n\n')
+        : undefined;
+
+      const fullPrompt = historyText
+        ? `${interviewSystemPrompt}\n\n**CONVERSATION SO FAR:**\n${historyText}`
+        : interviewSystemPrompt;
+
+      const fullText = await generateStreamingResponse(
+        fullPrompt,
+        message,
+        undefined,
+        (chunk) => {
+          res.write(`data: ${JSON.stringify({ type: 'chunk', text: chunk })}\n\n`);
+        },
+        conversationHistory
+      );
+
+      if (userId) {
+        await storeChatSession(userId, currentSessionId, message, fullText, []);
+      }
+
+      res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
+      res.end();
+      return;
+    }
+
+    // ── NORMAL CAREER GUIDANCE MODE ─────────────────────────────────────────
 
     // Semantic search
     const results = await semanticSearch(message, { limit: 8 });
