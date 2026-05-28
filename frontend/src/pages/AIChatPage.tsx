@@ -35,6 +35,8 @@ import {
   Briefcase,
   Square,
   ChevronRight,
+  Mic,
+  MicOff,
 } from 'lucide-react';
 import {
   aiChatStream,
@@ -281,6 +283,67 @@ const AIChatPage: React.FC = () => {
     setOnboardingSaving(false);
     setShowOnboarding(false);
   };
+
+  // ─── Voice Input ──────────────────────────────────────────────────────────
+  const [isListening, setIsListening] = useState(false);
+  const [voiceLang, setVoiceLang] = useState<'en-IN' | 'hi-IN'>('hi-IN');
+  const recognitionRef = useRef<any>(null);
+
+  const speechSupported = typeof window !== 'undefined' &&
+    ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window);
+
+  const startVoice = useCallback(() => {
+    if (!speechSupported) {
+      alert('Voice input not supported in this browser. Try Chrome.');
+      return;
+    }
+
+    // If already listening, stop
+    if (isListening && recognitionRef.current) {
+      recognitionRef.current.stop();
+      return;
+    }
+
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = voiceLang;
+
+    recognition.onstart = () => setIsListening(true);
+    recognition.onend = () => {
+      setIsListening(false);
+      recognitionRef.current = null;
+    };
+    recognition.onerror = () => {
+      setIsListening(false);
+      recognitionRef.current = null;
+    };
+
+    recognition.onresult = (event: any) => {
+      const transcript = Array.from(event.results)
+        .map((r: any) => r[0].transcript)
+        .join('');
+      setInputValue(transcript);
+      // Auto-resize textarea after voice fills it
+      if (inputRef.current) {
+        inputRef.current.style.height = 'auto';
+        inputRef.current.style.height = Math.min(inputRef.current.scrollHeight, 200) + 'px';
+      }
+    };
+
+    recognitionRef.current = recognition;
+    recognition.start();
+  }, [speechSupported, isListening, voiceLang]);
+
+  // Cleanup recognition on unmount
+  useEffect(() => {
+    return () => {
+      if (recognitionRef.current) {
+        recognitionRef.current.abort();
+      }
+    };
+  }, []);
 
   // ─── Session Persistence ──────────────────────────────────────────────────
   const loadSessions = (): ChatSession[] => {
@@ -1035,7 +1098,7 @@ const AIChatPage: React.FC = () => {
           {/* Input Area */}
           <div className="bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4 flex-shrink-0">
             <div className="max-w-3xl mx-auto">
-              <div className="relative flex items-end gap-3">
+              <div className="relative flex items-end gap-2">
                 <div className="flex-1 relative">
                   <textarea
                     ref={inputRef}
@@ -1043,13 +1106,74 @@ const AIChatPage: React.FC = () => {
                     value={inputValue}
                     onChange={handleInputChange}
                     onKeyDown={handleKeyPress}
-                    placeholder="Ask me anything about careers, colleges, exams, or your future..."
+                    placeholder={isListening ? 'Listening... speak now' : 'Ask me anything about careers, colleges, exams, or your future...'}
                     disabled={isLoading}
-                    className="w-full resize-none rounded-2xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3.5 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent focus:bg-white dark:focus:bg-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm leading-relaxed"
+                    className={`w-full resize-none rounded-2xl border bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3.5 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent focus:bg-white dark:focus:bg-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm leading-relaxed ${
+                      isListening
+                        ? 'border-red-400 dark:border-red-500 ring-2 ring-red-200 dark:ring-red-900/30'
+                        : 'border-gray-200 dark:border-gray-600'
+                    }`}
                     rows={1}
                     style={{ maxHeight: '200px', minHeight: '52px' }}
                   />
                 </div>
+
+                {/* Voice input button */}
+                <div className="flex flex-col items-center gap-1 flex-shrink-0">
+                  <button
+                    id="voice-input-btn"
+                    onClick={startVoice}
+                    disabled={!speechSupported || isLoading}
+                    className={`relative p-3.5 rounded-xl transition-all duration-200 ${
+                      isListening
+                        ? 'bg-red-500 text-white shadow-lg shadow-red-500/30'
+                        : speechSupported && !isLoading
+                          ? 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600 hover:text-gray-700 dark:hover:text-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-700 text-gray-300 dark:text-gray-600 cursor-not-allowed'
+                    }`}
+                    title={!speechSupported ? 'Voice input works best on Chrome' : isListening ? 'Stop listening' : `Voice input (${voiceLang === 'hi-IN' ? 'Hindi' : 'English'})`}
+                  >
+                    {isListening ? (
+                      <>
+                        <MicOff className="w-5 h-5 relative z-10" />
+                        {/* Pulsing ring animation */}
+                        <span className="absolute inset-0 rounded-xl bg-red-400 animate-ping opacity-40" />
+                      </>
+                    ) : (
+                      <Mic className="w-5 h-5" />
+                    )}
+                  </button>
+
+                  {/* Language toggle */}
+                  {speechSupported && (
+                    <div className="flex rounded-lg overflow-hidden border border-gray-200 dark:border-gray-600">
+                      <button
+                        onClick={() => setVoiceLang('en-IN')}
+                        className={`px-1.5 py-0.5 text-[9px] font-bold transition-colors ${
+                          voiceLang === 'en-IN'
+                            ? 'bg-primary-500 text-white'
+                            : 'bg-gray-50 dark:bg-gray-700 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
+                        }`}
+                        title="English voice input"
+                      >
+                        EN
+                      </button>
+                      <button
+                        onClick={() => setVoiceLang('hi-IN')}
+                        className={`px-1.5 py-0.5 text-[9px] font-bold transition-colors ${
+                          voiceLang === 'hi-IN'
+                            ? 'bg-primary-500 text-white'
+                            : 'bg-gray-50 dark:bg-gray-700 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300'
+                        }`}
+                        title="Hindi voice input"
+                      >
+                        HI
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Send button */}
                 <button
                   id="send-message-btn"
                   onClick={() => handleSendMessage()}
@@ -1071,7 +1195,7 @@ const AIChatPage: React.FC = () => {
               <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center mt-3">
                 Press <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-500 dark:text-gray-400 font-mono text-[10px]">Enter</kbd> to send &nbsp;·&nbsp;
                 <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-500 dark:text-gray-400 font-mono text-[10px]">Shift+Enter</kbd> for new line &nbsp;·&nbsp;
-                AI searches all CareerPilot data
+                🎤 Voice supports Hindi &amp; English
               </p>
             </div>
           </div>
