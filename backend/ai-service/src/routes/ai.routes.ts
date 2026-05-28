@@ -9,6 +9,8 @@ import {
   getChatHistory,
   getChatSession,
   generateSessionTitle,
+  getMemories,
+  addMemory,
 } from '../controllers/ai.controller';
 
 const router = Router();
@@ -42,6 +44,10 @@ router.get('/chat/history', getChatHistory);
 // Get specific chat session
 router.get('/chat/session/:sessionId', getChatSession);
 
+// Student memory system
+router.get('/memories', getMemories);
+router.post('/memories', addMemory);
+
 // ============================================================
 // ADMIN ROUTES
 // ============================================================
@@ -53,3 +59,4 @@ router.post('/admin/sync', triggerSync);
 router.get('/admin/sync-status', getSyncStatus);
 
 export default router;
+

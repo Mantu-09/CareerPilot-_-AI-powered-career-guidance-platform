@@ -254,10 +254,16 @@ export async function aiChatStream(req: Request, res: Response) {
     // Send sources first
     res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);
 
-    // Fetch profile
+    // Fetch profile + memories (parallel, non-blocking if one fails)
     let profileData: string | undefined;
+    let memoriesText: string | undefined;
     if (userId) {
-      profileData = await fetchUserProfile(userId, req.headers.authorization);
+      const [profile, memories] = await Promise.all([
+        fetchUserProfile(userId, req.headers.authorization),
+        fetchUserMemories(userId),
+      ]);
+      profileData = profile;
+      memoriesText = memories;
     }
 
     const historyText = conversationHistory.length > 0
@@ -267,6 +273,7 @@ export async function aiChatStream(req: Request, res: Response) {
     const fullPrompt = buildFullPrompt({
       ragContext,
       studentProfile: profileData,
+      studentMemories: memoriesText,
       conversationHistory: historyText,
       searchSources,
     });
@@ -285,6 +292,11 @@ export async function aiChatStream(req: Request, res: Response) {
     // Store session
     if (userId) {
       await storeChatSession(userId, currentSessionId, message, fullText, searchSources);
+
+      // Background: extract and save memory (non-blocking — never delays response)
+      setImmediate(() => {
+        extractAndSaveMemory(userId, message, fullText, currentSessionId).catch(() => {});
+      });
     }
 
     res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
@@ -431,6 +443,65 @@ export async function getChatSession(req: Request, res: Response) {
 }
 
 // ============================================================
+// 7. STUDENT MEMORIES
+// ============================================================
+
+/**
+ * GET /api/v1/ai/memories
+ * Returns last 10 memories for the logged-in user
+ */
+export async function getMemories(req: Request, res: Response) {
+  try {
+    const userId = (req as any).userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+
+    const result = await query(
+      'SELECT id, memory_text, memory_type, session_id, created_at FROM student_memories WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10',
+      [userId]
+    );
+
+    res.json({ success: true, data: result.rows });
+  } catch (error: any) {
+    console.error('Error fetching memories:', error);
+    res.status(500).json({ success: false, message: 'Failed to fetch memories' });
+  }
+}
+
+/**
+ * POST /api/v1/ai/memories
+ * Manually add a memory for the logged-in user
+ */
+export async function addMemory(req: Request, res: Response) {
+  try {
+    const userId = (req as any).userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+
+    const { memoryText, memoryType = 'preference', sessionId } = req.body;
+
+    if (!memoryText || typeof memoryText !== 'string' || memoryText.length > 300) {
+      return res.status(400).json({ success: false, message: 'memoryText is required (max 300 chars)' });
+    }
+
+    const validTypes = ['goal', 'score', 'concern', 'decision', 'preference'];
+    const safeType = validTypes.includes(memoryType) ? memoryType : 'preference';
+
+    const result = await query(
+      'INSERT INTO student_memories (user_id, memory_text, memory_type, session_id) VALUES ($1, $2, $3, $4) RETURNING id, memory_text, memory_type, created_at',
+      [userId, memoryText.trim(), safeType, sessionId || null]
+    );
+
+    res.json({ success: true, data: result.rows[0] });
+  } catch (error: any) {
+    console.error('Error adding memory:', error);
+    res.status(500).json({ success: false, message: 'Failed to add memory' });
+  }
+}
+
+// ============================================================
 // HELPER FUNCTIONS
 // ============================================================
 
@@ -561,3 +632,99 @@ export async function generateSessionTitle(req: Request, res: Response) {
   }
 }
 
+// ============================================================
+// MEMORY HELPERS
+// ============================================================
+
+/**
+ * Fetch the last 5 memories for a user, formatted as a text block for injection into the prompt.
+ */
+async function fetchUserMemories(userId: string): Promise<string | undefined> {
+  try {
+    const result = await query(
+      'SELECT memory_text, memory_type FROM student_memories WHERE user_id = $1 ORDER BY created_at DESC LIMIT 5',
+      [userId]
+    );
+
+    if (result.rows.length === 0) return undefined;
+
+    return result.rows
+      .map((m: any) => `- [${m.memory_type}] ${m.memory_text}`)
+      .join('\n');
+  } catch {
+    // Non-fatal — don't break chat if memories query fails
+    return undefined;
+  }
+}
+
+/**
+ * Background: Extract a single career-relevant insight from the exchange and save it.
+ * Uses Gemini Flash for speed and cost. Completely non-blocking.
+ */
+async function extractAndSaveMemory(
+  userId: string,
+  userMessage: string,
+  aiResponse: string,
+  sessionId: string
+): Promise<void> {
+  try {
+    // Check memory count — cap at 50 per user
+    const countResult = await query(
+      'SELECT COUNT(*)::int AS cnt FROM student_memories WHERE user_id = $1',
+      [userId]
+    );
+    if (countResult.rows[0]?.cnt >= 50) {
+      // Delete oldest to make room
+      await query(
+        'DELETE FROM student_memories WHERE id = (SELECT id FROM student_memories WHERE user_id = $1 ORDER BY created_at ASC LIMIT 1)',
+        [userId]
+      );
+    }
+
+    const { GoogleGenerativeAI } = await import('@google/generative-ai');
+    const { config: appConfig } = await import('../config');
+
+    if (!appConfig.gemini.apiKey) return;
+
+    const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
+    const model = genAI.getGenerativeModel({
+      model: 'gemini-2.0-flash',
+      generationConfig: { maxOutputTokens: 100, temperature: 0.1 },
+    });
+
+    const prompt = `Extract ONE key career-relevant fact the student revealed in this exchange.
+If nothing significant was revealed (e.g., just greetings, generic questions, or the student didn't share personal info): return exactly the word "null"
+If something significant (a goal, score, concern, decision, or preference): return a single JSON object:
+{"type":"goal|score|concern|decision|preference","text":"...(max 60 words, factual, no opinions)"}
+
+Rules:
+- Never include names, phone numbers, emails, or addresses in the text
+- Focus on career-relevant facts: exam targets, scores, subject preferences, city, budget, fears
+- Return ONLY the JSON or the word "null". No other text.
+
+Student said: "${userMessage.slice(0, 500)}"
+AI responded: "${aiResponse.slice(0, 500)}"`;
+
+    const result = await model.generateContent(prompt);
+    const text = result.response.text().trim();
+
+    if (text === 'null' || !text.startsWith('{')) return;
+
+    const parsed = JSON.parse(text);
+    if (!parsed.type || !parsed.text) return;
+
+    const validTypes = ['goal', 'score', 'concern', 'decision', 'preference'];
+    const safeType = validTypes.includes(parsed.type) ? parsed.type : 'preference';
+    const safeText = parsed.text.slice(0, 300);
+
+    await query(
+      'INSERT INTO student_memories (user_id, memory_text, memory_type, session_id) VALUES ($1, $2, $3, $4)',
+      [userId, safeText, safeType, sessionId]
+    );
+
+    console.log(`[Memory] Saved ${safeType} memory for user ${userId.slice(0, 8)}...`);
+  } catch (error) {
+    // Completely non-fatal — memory extraction failure should never affect chat
+    console.error('[Memory] Extraction failed (non-fatal):', (error as Error).message);
+  }
+}

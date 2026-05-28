@@ -58,8 +58,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const forceLogout = useCallback((message?: string) => {
     setUser(null);
     setToken(null);
-    // Clear user data from localStorage (non-sensitive — just UX data)
+    // Clear user data and token from localStorage
     localStorage.removeItem('authUser');
+    localStorage.removeItem('token');
     if (refreshTimerRef.current) {
       clearInterval(refreshTimerRef.current);
       refreshTimerRef.current = null;
@@ -108,6 +109,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
+        localStorage.setItem('token', newToken);
       } else {
         forceLogout('Your session has expired. Please log in again.');
       }
@@ -125,6 +127,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           if (redirectResult?.success && redirectResult.data) {
             const { token: authToken, user: userData } = redirectResult.data;
             setToken(authToken);
+            localStorage.setItem('token', authToken);
             setUser(userData);
             localStorage.setItem('authUser', JSON.stringify(userData));
 
@@ -145,6 +148,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
+        localStorage.setItem('token', newToken);
         // Restore user data from localStorage (non-sensitive UX data)
         const storedUser = localStorage.getItem('authUser');
         if (storedUser) {
@@ -200,8 +204,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (response.ok && data.success) {
         const { token: authToken, user: userData } = data.data;
 
-        // Store access token in memory only (not localStorage)
+        // Store access token in memory and localStorage for API services
         setToken(authToken);
+        localStorage.setItem('token', authToken);
         setUser(userData);
 
         // Store user data in localStorage for UX (non-sensitive — no tokens)
@@ -280,8 +285,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (result.success && result.data) {
         const { token: authToken, user: userData, isNewUser } = result.data;
 
-        // Store access token in memory only
+        // Store access token in memory and localStorage for API services
         setToken(authToken);
+        localStorage.setItem('token', authToken);
         setUser(userData);
         localStorage.setItem('authUser', JSON.stringify(userData));
 
@@ -318,6 +324,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setUser(null);
       setToken(null);
       localStorage.removeItem('authUser');
+      localStorage.removeItem('token');
       if (refreshTimerRef.current) {
         clearInterval(refreshTimerRef.current);
         refreshTimerRef.current = null;
