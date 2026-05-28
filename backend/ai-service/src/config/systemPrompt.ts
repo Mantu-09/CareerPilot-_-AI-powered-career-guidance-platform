@@ -356,6 +356,7 @@ RULES FOR CARD USAGE:
 export function buildFullPrompt(params: {
   ragContext: string;
   studentProfile?: string;
+  studentMemories?: string;
   conversationHistory?: string;
   searchSources?: Array<{ entityType: string; title: string; urlPath: string; similarity: number }>;
 }): string {
@@ -363,6 +364,10 @@ export function buildFullPrompt(params: {
 
   if (params.studentProfile) {
     prompt += `\n\n**STUDENT PROFILE (use this to personalize your response):**\n${params.studentProfile}`;
+  }
+
+  if (params.studentMemories) {
+    prompt += `\n\n**STUDENT MEMORY (things you learned about this student in past conversations — reference these naturally to show you remember them):**\n${params.studentMemories}`;
   }
 
   if (params.ragContext) {
@@ -390,7 +395,8 @@ export function buildFullPrompt(params: {
 - Include platform links from search results in your response
 - If the student seems emotionally distressed, apply Section 5's emotional protocol FIRST
 - End with concrete next steps or a check-in question
-- Format links as markdown: [Display Text](/path)`;
+- Format links as markdown: [Display Text](/path)
+- If student memories exist, naturally weave references to past conversations (e.g., "Last time you mentioned…")`;
 
   return prompt;
 }

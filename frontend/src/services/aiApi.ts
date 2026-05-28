@@ -244,3 +244,59 @@ export async function generateSessionTitle(message: string): Promise<string> {
     return fallback;
   }
 }
+
+// ============================================================
+// Profile & Memory Helpers
+// ============================================================
+
+const AUTH_API_URL = `${API_BASE_URL}/api/v1`;
+
+/**
+ * Fetch the current student's profile (needs auth token in localStorage).
+ * Returns { profile, profileExists, needsOnboarding, completionPercentage }.
+ */
+export async function fetchStudentProfile(): Promise<{
+  profile: any;
+  profileExists: boolean;
+  needsOnboarding: boolean;
+  completionPercentage: number;
+} | null> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+
+    const response = await axios.get(`${AUTH_API_URL}/profile`, {
+      headers: { Authorization: `Bearer ${token}` },
+      timeout: 8000,
+    });
+
+    if (response.data?.success) {
+      return response.data.data;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Create or update the student profile via auth-service.
+ */
+export async function saveStudentProfile(data: Record<string, any>): Promise<boolean> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return false;
+
+    const response = await axios.post(`${AUTH_API_URL}/profile`, data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      timeout: 10000,
+    });
+
+    return response.data?.success === true;
+  } catch {
+    return false;
+  }
+}
