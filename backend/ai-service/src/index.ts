@@ -1,4 +1,4 @@
-﻿import express from 'express';
+import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import compression from 'compression';
@@ -8,6 +8,9 @@ import dotenv from 'dotenv';
 import { config } from './config';
 import { initDatabase, pool } from './config/database';
 import aiRoutes from './routes/ai.routes';
+import { registerCronJobs } from './jobs/deadlineAlerts';
+import { invalidateProfileCache, queueEntitySyncHandler } from './controllers/ai.controller';
+import { embeddingSyncQueue } from './services/embeddingSync';
 
 dotenv.config();
 
@@ -36,7 +39,7 @@ app.use(cors({
       }
     : true,
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE'],
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   maxAge: 86400,
 }));
@@ -46,6 +49,7 @@ app.use(compression());
 
 // HPP
 app.use(hpp());
+
 // Security: attack pattern detection + auth failure logging
 try {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -93,6 +97,19 @@ app.get('/health', (req, res) => {
 // API Routes
 app.use('/api/v1/ai', aiLimiter, aiRoutes);
 
+// Internal service-to-service routes (localhost/internal only — no rate limit, no JWT)
+const internalGuard = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  const ip = req.ip || req.socket.remoteAddress || '';
+  const isLocal = ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1'
+    || ip.startsWith('10.') || ip.startsWith('172.') || ip.startsWith('192.168.');
+  if (!isLocal && isProduction) {
+    return res.status(403).json({ success: false, message: 'Internal endpoint' });
+  }
+  return next();
+};
+app.post('/api/v1/ai/internal/invalidate-profile', internalGuard, invalidateProfileCache);
+app.post('/api/v1/ai/internal/queue-sync', internalGuard, queueEntitySyncHandler);
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ success: false, message: 'Route not found' });
@@ -119,11 +136,20 @@ async function startServer() {
       console.log(`Gemini API: ${config.gemini.apiKey ? 'configured' : 'NOT configured'}`);
       console.log(`Groq API: ${config.groq.apiKey ? 'configured' : 'NOT configured'}`);
       console.log(`Endpoints:`);
-      console.log(`  POST /api/v1/ai/search â€” Platform-wide AI search`);
-      console.log(`  POST /api/v1/ai/chat â€” Conversational AI`);
-      console.log(`  POST /api/v1/ai/chat/stream â€” Streaming AI chat`);
-      console.log(`  GET  /api/v1/ai/similar/:type/:id â€” Find similar`);
-      console.log(`  POST /api/v1/ai/admin/sync â€” Trigger embedding sync`);
+      console.log(`  POST /api/v1/ai/search — Platform-wide AI search`);
+      console.log(`  POST /api/v1/ai/chat — Conversational AI`);
+      console.log(`  POST /api/v1/ai/chat/stream — Streaming AI chat`);
+      console.log(`  GET  /api/v1/ai/similar/:type/:id — Find similar`);
+      console.log(`  POST /api/v1/ai/admin/sync — Trigger embedding sync`);
+      console.log(`  GET  /api/v1/ai/notifications — User notifications`);
+
+      // Register cron jobs (no-op in dev — guard is inside registerCronJobs)
+      registerCronJobs();
+
+      // Start embedding auto-sync queue (production only)
+      if (isProduction) {
+        embeddingSyncQueue.start();
+      }
     });
   } catch (error) {
     console.error('Failed to start AI service:', error);

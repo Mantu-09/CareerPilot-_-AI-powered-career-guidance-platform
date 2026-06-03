@@ -37,6 +37,7 @@ const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const SharedRoadmapPage = lazy(() => import('./pages/SharedRoadmapPage'));
 const StudyGroupCreatePage = lazy(() => import('./pages/StudyGroupCreatePage'));
 const StudyGroupJoinPage = lazy(() => import('./pages/StudyGroupJoinPage'));
 const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
@@ -84,14 +85,15 @@ const CounselorLayout = lazy(() =>
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   const hideFooterRoutes = ['/ai-chat'];
-  
+
   // Check for portal routes (need exact patterns to avoid matching /teachers, /counselors)
   const isPortalRoute = location.pathname.startsWith('/admin') ||
                         location.pathname === '/teacher' ||
                         location.pathname.startsWith('/teacher/') ||
                         location.pathname === '/counselor' ||
                         location.pathname.startsWith('/counselor/') ||
-                        location.pathname.startsWith('/pg-owner');
+                        location.pathname.startsWith('/pg-owner') ||
+                        location.pathname.startsWith('/plan/'); // shared roadmap — own header
 
   // Chat pages get full-screen treatment — no footer (like WhatsApp / LinkedIn)
   const isChatRoute = location.pathname.startsWith('/rentmate/chat');
@@ -162,6 +164,9 @@ function App() {
             <Route path="/assessment/take" element={<ProtectedRoute><TakeAssessmentPage /></ProtectedRoute>} />
             <Route path="/assessment/results" element={<ProtectedRoute><AssessmentResultPage /></ProtectedRoute>} />
             <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
+
+            {/* Public shared roadmap — no auth required */}
+            <Route path="/plan/:shareId" element={<SharedRoadmapPage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/login" element={<LoginPage />} />

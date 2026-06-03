@@ -4,8 +4,18 @@ import UserProfile from '../models/UserProfile.model';
 import { logger } from '../utils/logger';
 import { sequelize } from '../config/database';
 import { QueryTypes } from 'sequelize';
+import axios from 'axios';
 
 const router = Router();
+
+// ── Fire-and-forget: tell ai-service to drop cached profile for this user ──────
+const AI_SERVICE_URL = process.env.AI_SERVICE_URL || 'http://localhost:3013';
+function invalidateAIProfileCache(userId: string): void {
+  axios
+    .post(`${AI_SERVICE_URL}/api/v1/ai/internal/invalidate-profile`, { userId }, { timeout: 2000 })
+    .catch(() => { /* non-fatal — cache TTL will expire naturally in 5 min */ });
+}
+
 
 /**
  * @route   GET /api/v1/profile
@@ -129,6 +139,9 @@ router.post('/', authenticate, async (req, res) => {
         isComplete: profile.profileCompleted
       }
     });
+
+    // Invalidate AI-service profile cache so next chat uses fresh data
+    invalidateAIProfileCache(userId);
   } catch (error: any) {
     logger.error('Error saving profile:', error);
     res.status(500).json({
@@ -202,6 +215,9 @@ router.patch('/', authenticate, async (req, res) => {
         isComplete: profile.profileCompleted
       }
     });
+
+    // Invalidate AI-service profile cache
+    invalidateAIProfileCache(userId);
   } catch (error: any) {
     logger.error('Error updating profile:', error);
     res.status(500).json({
@@ -465,6 +481,9 @@ router.post('/assessment-result', authenticate, async (req, res) => {
         completionPercentage: profile.profileCompletionPercentage
       }
     });
+
+    // Invalidate AI-service profile cache
+    invalidateAIProfileCache(userId);
   } catch (error: any) {
     logger.error('Error saving assessment result:', error);
     res.status(500).json({

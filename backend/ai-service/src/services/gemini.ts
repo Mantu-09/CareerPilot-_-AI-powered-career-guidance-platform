@@ -120,6 +120,7 @@ export async function generateResponse(
 
 /**
  * Generate streaming AI response
+ * Falls back to Groq (non-streaming, chunked) if Gemini streaming fails.
  */
 export async function generateStreamingResponse(
   systemPrompt: string,
@@ -150,18 +151,41 @@ export async function generateStreamingResponse(
   }
   fullPrompt += `\n\n**CURRENT USER MESSAGE:**\n${userMessage}`;
 
-  const result = await model.generateContentStream(fullPrompt);
+  try {
+    // 60-second timeout to prevent indefinite hangs
+    const timeoutSignal = AbortSignal.timeout(60000);
+    const result = await model.generateContentStream(
+      { contents: [{ role: 'user', parts: [{ text: fullPrompt }] }] },
+      { signal: timeoutSignal } as any
+    );
 
-  let fullText = '';
-  for await (const chunk of result.stream) {
-    const text = chunk.text();
-    if (text) {
-      fullText += text;
-      onChunk(text);
+    let fullText = '';
+    for await (const chunk of result.stream) {
+      const text = chunk.text();
+      if (text) {
+        fullText += text;
+        onChunk(text);
+      }
     }
-  }
 
-  return fullText;
+    return fullText;
+  } catch (error: any) {
+    console.error('Gemini streaming error, attempting Groq fallback:', error.message);
+
+    // Fallback to Groq if available — non-streaming, but chunk the output to simulate streaming
+    if (config.groq.apiKey) {
+      const groqResponse = await generateGroqResponse(systemPrompt, userMessage, context, conversationHistory);
+      // Simulate streaming by chunking the Groq response
+      const chunkSize = 20; // ~20 chars at a time for natural streaming feel
+      for (let i = 0; i < groqResponse.length; i += chunkSize) {
+        const chunk = groqResponse.slice(i, i + chunkSize);
+        onChunk(chunk);
+      }
+      return groqResponse;
+    }
+
+    throw error;
+  }
 }
 
 /**

@@ -1,142 +1,282 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
-  RadarChart, Radar, PolarGrid, PolarAngleAxis, PolarRadiusAxis,
-  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer
+  LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from 'recharts';
 import {
-  Flame, BookOpen, Trophy, Target, TrendingUp, TrendingDown,
-  Calendar, Zap, ChevronRight, Star, Clock, Download, Brain,
-  Users, Lightbulb, Award, BarChart2
+  MessageSquare, Flame, Calendar, Trophy, Brain, ArrowLeft,
+  Target, X, Clock, CheckCircle, AlertCircle, Heart, Sparkles,
+  TrendingUp, Zap, RefreshCw, ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { dashboardApi, DashboardSummary, HeatmapData, ScoreTrendPoint } from '../services/dashboardApi';
+import {
+  fetchDashboardStats,
+  deleteMemory,
+  DashboardStats,
+} from '../services/aiApi';
 
-// ── Heatmap level colors ───────────────────────────────────────────────────────
-const HEATMAP_COLORS = ['#1e293b', '#1d4ed8', '#2563eb', '#3b82f6', '#93c5fd'];
+// ─── Helpers ──────────────────────────────────────────────────────────────────
 
-const fadeUp = { hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } };
-const stagger = { show: { transition: { staggerChildren: 0.08 } } };
-
-// ── Streak message ─────────────────────────────────────────────────────────────
-function getStreakMsg(n: number) {
-  if (n >= 100) return { msg: "Legend status! 👑", color: "text-yellow-400" };
-  if (n >= 30) return { msg: "Incredible dedication! 🏆", color: "text-purple-400" };
-  if (n >= 7)  return { msg: "One week strong! 🔥", color: "text-orange-400" };
-  if (n >= 3)  return { msg: "Great start! 🌱", color: "text-green-400" };
-  return { msg: "Start your streak today!", color: "text-slate-400" };
+function timeAgo(iso: string): string {
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff / 60_000);
+  const h = Math.floor(diff / 3_600_000);
+  const d = Math.floor(diff / 86_400_000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  if (h < 24) return `${h}h ago`;
+  if (d === 1) return 'yesterday';
+  if (d < 30) return `${d} days ago`;
+  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
 
-// ── Activity heatmap cell ──────────────────────────────────────────────────────
-const HeatmapGrid: React.FC<{ data: HeatmapData }> = ({ data }) => {
-  const weeks: { date: string; count: number; level: number }[][] = [];
-  for (let i = 0; i < data.grid.length; i += 7) {
-    weeks.push(data.grid.slice(i, i + 7));
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+}
+
+function streakLabel(n: number): { msg: string; color: string } {
+  if (n >= 30) return { msg: 'Unstoppable! 🏆', color: 'text-yellow-400' };
+  if (n >= 7) return { msg: 'One week streak! 🔥', color: 'text-orange-400' };
+  if (n >= 3) return { msg: 'Great start! 🌱', color: 'text-green-400' };
+  if (n >= 1) return { msg: 'Keep it up!', color: 'text-blue-400' };
+  return { msg: 'Start today!', color: 'text-slate-400' };
+}
+
+const MEMORY_TYPE_CONFIG: Record<string, { color: string; bg: string; icon: React.ReactNode; label: string }> = {
+  goal:       { color: 'bg-emerald-500', bg: 'bg-emerald-50 dark:bg-emerald-900/20', icon: <Target className="w-3 h-3" />, label: 'Goal' },
+  decision:   { color: 'bg-blue-500',    bg: 'bg-blue-50 dark:bg-blue-900/20',       icon: <CheckCircle className="w-3 h-3" />, label: 'Decision' },
+  score:      { color: 'bg-amber-500',   bg: 'bg-amber-50 dark:bg-amber-900/20',     icon: <Trophy className="w-3 h-3" />, label: 'Score' },
+  concern:    { color: 'bg-red-500',     bg: 'bg-red-50 dark:bg-red-900/20',         icon: <AlertCircle className="w-3 h-3" />, label: 'Concern' },
+  preference: { color: 'bg-slate-400',   bg: 'bg-slate-50 dark:bg-slate-700/40',     icon: <Heart className="w-3 h-3" />, label: 'Preference' },
+};
+
+const TOPIC_COLORS: Record<string, string> = {
+  goal: '#10b981', decision: '#3b82f6', score: '#f59e0b',
+  concern: '#ef4444', preference: '#94a3b8',
+};
+
+const fadeUp = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
+const stagger = { show: { transition: { staggerChildren: 0.07 } } };
+
+// ─── Stat Card ────────────────────────────────────────────────────────────────
+
+interface StatCardProps {
+  icon: React.ReactNode;
+  label: string;
+  value: string | number;
+  sub?: string;
+  gradient: string;
+  accentColor: string;
+}
+
+const StatCard: React.FC<StatCardProps> = ({ icon, label, value, sub, gradient, accentColor }) => (
+  <motion.div
+    variants={fadeUp}
+    className={`relative overflow-hidden rounded-2xl p-5 ${gradient} shadow-lg`}
+  >
+    <div className="absolute -right-3 -top-3 opacity-15 scale-150">{icon}</div>
+    <div className={`w-10 h-10 rounded-xl ${accentColor} bg-white/20 flex items-center justify-center mb-3`}>
+      {icon}
+    </div>
+    <div className="text-3xl font-black text-white tracking-tight">{value}</div>
+    <div className="text-sm text-white/80 mt-1 font-medium">{label}</div>
+    {sub && <div className="text-xs text-white/60 mt-0.5">{sub}</div>}
+  </motion.div>
+);
+
+// ─── Activity Heatmap ─────────────────────────────────────────────────────────
+
+const ActivityHeatmap: React.FC<{ grid: DashboardStats['activityGrid'] }> = ({ grid }) => {
+  const maxCount = Math.max(...grid.map((d) => d.count), 1);
+  const getLevel = (count: number) => {
+    if (count === 0) return 0;
+    const ratio = count / maxCount;
+    if (ratio <= 0.25) return 1;
+    if (ratio <= 0.5) return 2;
+    if (ratio <= 0.75) return 3;
+    return 4;
+  };
+  const colors = [
+    'bg-slate-200 dark:bg-slate-700',
+    'bg-emerald-200 dark:bg-emerald-800/60',
+    'bg-emerald-300 dark:bg-emerald-700',
+    'bg-emerald-400 dark:bg-emerald-600',
+    'bg-emerald-500 dark:bg-emerald-500',
+  ];
+
+  const today = new Date();
+  const dayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+  const startDay = new Date(today);
+  startDay.setDate(today.getDate() - 29);
+  const startDow = startDay.getDay();
+
+  // Build weeks from grid
+  const weeks: (typeof grid[0] | null)[][] = [];
+  let currentWeek: (typeof grid[0] | null)[] = Array(startDow).fill(null);
+  for (const day of grid) {
+    currentWeek.push(day);
+    if (currentWeek.length === 7) {
+      weeks.push(currentWeek);
+      currentWeek = [];
+    }
   }
-  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  if (currentWeek.length > 0) {
+    while (currentWeek.length < 7) currentWeek.push(null);
+    weeks.push(currentWeek);
+  }
+
+  const totalActiveDays = grid.filter((d) => d.count > 0).length;
 
   return (
-    <div className="overflow-x-auto">
-      <div className="flex gap-[3px]" style={{ minWidth: weeks.length * 14 }}>
+    <div>
+      {/* Day labels */}
+      <div className="flex gap-[5px] mb-1 pl-0">
+        {dayNames.map((d, i) => (
+          <div key={i} className="w-[13px] text-[9px] text-gray-400 dark:text-gray-500 text-center">{d}</div>
+        ))}
+      </div>
+      {/* Grid */}
+      <div className="flex gap-[5px]">
         {weeks.map((week, wi) => (
-          <div key={wi} className="flex flex-col gap-[3px]">
+          <div key={wi} className="flex flex-col gap-[5px]">
             {week.map((day, di) => (
               <div
                 key={di}
-                title={`${day.date}: ${day.count} activities`}
-                className="w-[11px] h-[11px] rounded-[2px] cursor-pointer transition-transform hover:scale-125"
-                style={{ backgroundColor: HEATMAP_COLORS[day.level] }}
+                title={day ? `${day.date}: ${day.count} session${day.count !== 1 ? 's' : ''}` : ''}
+                className={`w-[13px] h-[13px] rounded-[3px] transition-transform hover:scale-125 ${
+                  day ? colors[getLevel(day.count)] : 'bg-transparent'
+                }`}
               />
             ))}
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-1 mt-2">
-        <span className="text-xs text-slate-500">Less</span>
-        {HEATMAP_COLORS.map((c, i) => (
-          <div key={i} className="w-3 h-3 rounded-sm" style={{ backgroundColor: c }} />
+      {/* Legend */}
+      <div className="flex items-center gap-1.5 mt-3">
+        <span className="text-[10px] text-gray-400">Less</span>
+        {colors.map((c, i) => (
+          <div key={i} className={`w-3 h-3 rounded-[3px] ${c}`} />
         ))}
-        <span className="text-xs text-slate-500">More</span>
-        <span className="text-xs text-slate-500 ml-auto">{data.totalActiveDays} active days</span>
+        <span className="text-[10px] text-gray-400">More</span>
+        <span className="text-[10px] text-gray-500 ml-auto">{totalActiveDays} / 30 days active</span>
       </div>
     </div>
   );
 };
 
-// ── Stat Card ──────────────────────────────────────────────────────────────────
-const StatCard: React.FC<{
-  icon: React.ReactNode; label: string; value: string | number;
-  sub?: string; gradient: string; delay?: number;
-}> = ({ icon, label, value, sub, gradient, delay = 0 }) => (
-  <motion.div variants={fadeUp} transition={{ delay }}
-    className={`relative overflow-hidden rounded-2xl p-5 ${gradient} text-white shadow-lg`}>
-    <div className="absolute -right-4 -top-4 opacity-20">{icon}</div>
-    <div className="text-2xl font-bold">{value}</div>
-    <div className="text-sm opacity-80 mt-1">{label}</div>
-    {sub && <div className="text-xs opacity-60 mt-0.5">{sub}</div>}
-    <div className="mt-3 text-white/70">{icon}</div>
-  </motion.div>
-);
+// ─── Memory Timeline Item ─────────────────────────────────────────────────────
 
-// ── Main Dashboard ─────────────────────────────────────────────────────────────
+const MemoryItem: React.FC<{
+  memory: DashboardStats['memories'][0];
+  onDelete: (id: string) => void;
+  isDeleting: boolean;
+}> = ({ memory, onDelete, isDeleting }) => {
+  const cfg = MEMORY_TYPE_CONFIG[memory.memory_type] ?? MEMORY_TYPE_CONFIG.preference;
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, x: -10 }}
+      animate={{ opacity: 1, x: 0 }}
+      exit={{ opacity: 0, x: 10, height: 0 }}
+      className="flex items-start gap-3 group"
+    >
+      {/* Timeline dot */}
+      <div className="flex flex-col items-center flex-shrink-0 pt-1">
+        <div className={`w-3 h-3 rounded-full ${cfg.color} shadow-sm ring-2 ring-white dark:ring-gray-900`} />
+        <div className="w-px flex-1 bg-gray-200 dark:bg-gray-700 mt-1 min-h-[24px]" />
+      </div>
+
+      {/* Content */}
+      <div className={`flex-1 rounded-xl p-3 mb-3 ${cfg.bg} border border-gray-100 dark:border-gray-700/50`}>
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 ${cfg.bg} ${
+              cfg.color.replace('bg-', 'text-')
+            }`}>
+              {cfg.icon}{cfg.label}
+            </span>
+            <p className="text-sm text-gray-800 dark:text-gray-200 leading-relaxed">{memory.memory_text}</p>
+          </div>
+          <button
+            id={`delete-memory-${memory.id}`}
+            onClick={() => onDelete(memory.id)}
+            disabled={isDeleting}
+            className="flex-shrink-0 p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all text-gray-400 hover:text-red-500"
+            title="Delete memory"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+        <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1.5">{timeAgo(memory.created_at)}</p>
+      </div>
+    </motion.div>
+  );
+};
+
+// ─── Main Dashboard ───────────────────────────────────────────────────────────
+
 const DashboardPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const [summary, setSummary] = useState<DashboardSummary | null>(null);
-  const [heatmap, setHeatmap] = useState<HeatmapData | null>(null);
-  const [scoreTrend, setScoreTrend] = useState<ScoreTrendPoint[]>([]);
-  const [recommendations, setRecommendations] = useState<any[]>([]);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [memories, setMemories] = useState<DashboardStats['memories']>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [deletingIds, setDeletingIds] = useState<Set<string>>(new Set());
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-  const firstName = user?.firstName || summary?.student?.name?.split(' ')[0] || 'there';
+  const firstName = user?.firstName || 'there';
 
-  const loadAll = useCallback(async () => {
-    try {
-      setLoading(true);
-      const [summaryRes, heatmapRes, trendRes, recRes] = await Promise.allSettled([
-        dashboardApi.getSummary(),
-        dashboardApi.getHeatmap(),
-        dashboardApi.getScoreTrend(),
-        dashboardApi.getRecommendations(),
-      ]);
-
-      if (summaryRes.status === 'fulfilled') setSummary(summaryRes.value.data.data);
-      if (heatmapRes.status === 'fulfilled') setHeatmap(heatmapRes.value.data.data);
-      if (trendRes.status === 'fulfilled') setScoreTrend(trendRes.value.data.data);
-      if (recRes.status === 'fulfilled') setRecommendations(recRes.value.data.data?.recommendations || []);
-
-      // Log dashboard visit as activity
-      dashboardApi.logActivity('dashboard_visit').catch(() => {});
-    } catch {
-      setError('Failed to load dashboard. Please refresh.');
-    } finally {
-      setLoading(false);
+  const load = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    const data = await fetchDashboardStats();
+    if (data) {
+      setStats(data);
+      setMemories(data.memories);
+    } else {
+      setError('Could not load dashboard. Please try again.');
     }
+    setLoading(false);
   }, []);
 
-  useEffect(() => { loadAll(); }, [loadAll]);
+  useEffect(() => { load(); }, [load]);
 
-  const radarData = summary?.subjects?.map(s => ({
-    subject: s.subject.length > 8 ? s.subject.slice(0, 8) + '…' : s.subject,
-    accuracy: s.accuracy,
-  })) || [];
+  const handleDeleteMemory = async (id: string) => {
+    setDeletingIds((s) => new Set(s).add(id));
+    const ok = await deleteMemory(id);
+    if (ok) {
+      setMemories((prev) => prev.filter((m) => m.id !== id));
+    }
+    setDeletingIds((s) => {
+      const next = new Set(s);
+      next.delete(id);
+      return next;
+    });
+  };
 
-  const trendData = scoreTrend.map((p, i) => ({
-    name: `#${i + 1}`,
-    score: parseFloat(p.percentage),
-    title: p.paperTitle,
-  }));
+  // Interview sessions formatted for LineChart (index-based x-axis)
+  const interviewChartData = (stats?.interviewSessions ?? [])
+    .slice()
+    .reverse()
+    .map((s, i) => ({
+      name: `#${i + 1}`,
+      date: shortDate(s.created_at),
+      messages: s.total_messages,
+      title: s.title || `Interview ${i + 1}`,
+    }));
 
+  const streakInfo = streakLabel(stats?.currentStreak ?? 0);
+
+  // ── Loading ────────────────────────────────────────────────────────────────
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-slate-400">Loading your dashboard…</p>
+          <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-gray-500 dark:text-gray-400">Loading your dashboard…</p>
         </div>
       </div>
     );
@@ -144,312 +284,322 @@ const DashboardPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
-        <div className="text-center text-red-400">{error}</div>
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-red-500 mb-4">{error}</p>
+          <button
+            onClick={load}
+            className="flex items-center gap-2 mx-auto px-4 py-2 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors"
+          >
+            <RefreshCw className="w-4 h-4" /> Retry
+          </button>
+        </div>
       </div>
     );
   }
 
-  const streak = summary?.streak || { current: 0, longest: 0, totalActiveDays: 0 };
-  const papers = summary?.papers || { totalDownloaded: 0, totalPracticed: 0, averageScorePercent: 0, bestScorePercent: 0, examsThisWeek: 0 };
-  const streakInfo = getStreakMsg(streak.current);
-
+  // ── Render ─────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white">
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <motion.div initial="hidden" animate="show" variants={stagger}
-          className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-
-          {/* ── LEFT SIDEBAR ─────────────────────────────────────── */}
-          <div className="lg:col-span-1 flex flex-col gap-4">
-
-            {/* Profile Card */}
-            <motion.div variants={fadeUp}
-              className="bg-gradient-to-b from-slate-800 to-slate-900 rounded-2xl p-5 border border-slate-700 text-center">
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mx-auto flex items-center justify-center text-2xl font-bold mb-3">
-                {firstName[0]?.toUpperCase()}
-              </div>
-              <div className="font-bold text-lg">{summary?.student?.name || firstName}</div>
-              <div className="text-slate-400 text-sm">{user?.email}</div>
-              <div className="text-blue-400 text-xs mt-1 capitalize">{user?.role || 'Student'}</div>
-
-              {/* Profile Completion */}
-              <div className="mt-4">
-                <div className="flex justify-between text-xs text-slate-400 mb-1">
-                  <span>Profile complete</span>
-                  <span>{summary?.student?.profileCompletion || 0}%</span>
-                </div>
-                <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
-                  <motion.div
-                    initial={{ width: 0 }}
-                    animate={{ width: `${summary?.student?.profileCompletion || 0}%` }}
-                    transition={{ duration: 1, ease: 'easeOut' }}
-                    className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
-                  />
-                </div>
-                {(summary?.student?.profileCompletion || 0) < 100 && (
-                  <Link to="/profile" className="text-xs text-blue-400 mt-2 block hover:text-blue-300 transition-colors">
-                    Complete your profile →
-                  </Link>
-                )}
-              </div>
-            </motion.div>
-
-            {/* Streak Card */}
-            <motion.div variants={fadeUp}
-              className="bg-gradient-to-br from-orange-500/10 to-red-500/10 border border-orange-500/20 rounded-2xl p-5">
-              <div className="flex items-center gap-2 mb-3">
-                <Flame className="w-5 h-5 text-orange-400" />
-                <span className="font-semibold text-orange-300">Study Streak</span>
-              </div>
-              <div className="text-4xl font-black text-orange-400">{streak.current}</div>
-              <div className="text-sm text-orange-300/70">day{streak.current !== 1 ? 's' : ''} in a row</div>
-              <div className={`text-xs mt-2 ${streakInfo.color}`}>{streakInfo.msg}</div>
-              <div className="flex gap-4 mt-3 text-xs text-slate-400">
-                <div><span className="text-white font-semibold">{streak.longest}</span> longest</div>
-                <div><span className="text-white font-semibold">{streak.totalActiveDays}</span> total</div>
-              </div>
-            </motion.div>
-
-            {/* Upcoming Exams */}
-            <motion.div variants={fadeUp}
-              className="bg-slate-800/60 border border-slate-700 rounded-2xl p-4">
-              <div className="flex items-center gap-2 mb-3">
-                <Calendar className="w-4 h-4 text-blue-400" />
-                <span className="font-semibold text-sm">Upcoming Exams</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                {(summary?.upcomingExams || []).map((exam, i) => (
-                  <div key={i} className="flex items-center justify-between">
-                    <div className="text-xs text-slate-300 truncate pr-2">{exam.name}</div>
-                    <div className={`text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap ${
-                      exam.daysLeft <= 30 ? 'bg-red-500/20 text-red-400' :
-                      exam.daysLeft <= 90 ? 'bg-orange-500/20 text-orange-400' :
-                      'bg-blue-500/20 text-blue-400'
-                    }`}>
-                      {exam.daysLeft}d
-                    </div>
-                  </div>
-                ))}
-                {(summary?.upcomingExams || []).length === 0 && (
-                  <p className="text-xs text-slate-500">No upcoming exams</p>
-                )}
-              </div>
-            </motion.div>
-
-            {/* Quick Links */}
-            <motion.div variants={fadeUp}
-              className="bg-slate-800/60 border border-slate-700 rounded-2xl p-4">
-              <div className="text-sm font-semibold mb-3 text-slate-300">Quick Links</div>
-              {[
-                { label: 'Practice Papers', icon: <BookOpen className="w-4 h-4" />, to: '/papers', color: 'text-blue-400' },
-                { label: 'AI Career Guide', icon: <Brain className="w-4 h-4" />, to: '/ai-chat', color: 'text-purple-400' },
-                { label: 'Study Planner', icon: <Calendar className="w-4 h-4" />, to: '/study-planner', color: 'text-green-400' },
-                { label: 'Find Counselor', icon: <Users className="w-4 h-4" />, to: '/counselors', color: 'text-orange-400' },
-              ].map(({ label, icon, to, color }) => (
-                <Link key={to} to={to}
-                  className="flex items-center gap-3 py-2 text-sm text-slate-300 hover:text-white transition-colors group">
-                  <span className={color}>{icon}</span>
-                  <span>{label}</span>
-                  <ChevronRight className="w-3 h-3 ml-auto opacity-0 group-hover:opacity-100 transition-opacity" />
-                </Link>
-              ))}
-            </motion.div>
-          </div>
-
-          {/* ── RIGHT MAIN AREA ───────────────────────────────────── */}
-          <div className="lg:col-span-3 flex flex-col gap-6">
-
-            {/* Welcome Banner */}
-            <motion.div variants={fadeUp}
-              className="bg-gradient-to-r from-blue-600 to-purple-700 rounded-2xl p-6 relative overflow-hidden">
-              <div className="absolute inset-0 opacity-10" style={{
-                backgroundImage: 'radial-gradient(circle at 80% 50%, #fff 0%, transparent 60%)'
-              }} />
-              <div className="text-sm text-blue-200 mb-1">{greeting},</div>
-              <h1 className="text-2xl font-bold">{firstName}! 👋</h1>
-              <p className="text-blue-200 mt-1 text-sm">
-                {papers.examsThisWeek > 0
-                  ? `You've practiced ${papers.examsThisWeek} exam${papers.examsThisWeek > 1 ? 's' : ''} this week. Keep going!`
-                  : "Ready to practice today? Pick a paper and get started!"}
-              </p>
-              <Link to="/papers"
-                className="mt-4 inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white text-sm px-4 py-2 rounded-xl transition-colors">
-                <BookOpen className="w-4 h-4" /> Browse Papers
-              </Link>
-            </motion.div>
-
-            {/* 4 Stat Cards */}
-            <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <StatCard icon={<Download className="w-8 h-8" />} label="Papers Downloaded"
-                value={papers.totalDownloaded} gradient="bg-gradient-to-br from-blue-600 to-blue-800" />
-              <StatCard icon={<Target className="w-8 h-8" />} label="Exams Practiced"
-                value={papers.totalPracticed} gradient="bg-gradient-to-br from-purple-600 to-purple-800" />
-              <StatCard icon={<BarChart2 className="w-8 h-8" />} label="Avg. Score"
-                value={`${papers.averageScorePercent}%`} sub="across all exams"
-                gradient="bg-gradient-to-br from-emerald-600 to-teal-800" />
-              <StatCard icon={<Flame className="w-8 h-8" />} label="Day Streak"
-                value={streak.current} sub={`Best: ${streak.longest}`}
-                gradient="bg-gradient-to-br from-orange-600 to-red-700" />
-            </motion.div>
-
-            {/* Charts Row */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-              {/* Radar Chart */}
-              <motion.div variants={fadeUp}
-                className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-                <div className="flex items-center gap-2 mb-4">
-                  <Target className="w-4 h-4 text-purple-400" />
-                  <span className="font-semibold text-sm">Subject Accuracy</span>
-                </div>
-                {radarData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height={220}>
-                    <RadarChart data={radarData}>
-                      <PolarGrid stroke="#334155" />
-                      {/* eslint-disable-next-line @typescript-eslint/ban-ts-comment */}
-                      {/* @ts-ignore recharts type issue with TS5 */}
-                      <PolarAngleAxis dataKey="subject" tick={{ fill: '#94a3b8', fontSize: 11 }} />
-                      {/* @ts-ignore */}
-                      <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 10 }} />
-                      <Radar name="Accuracy" dataKey="accuracy" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.3} />
-                    </RadarChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="h-40 flex items-center justify-center text-slate-500 text-sm">
-                    Attempt some exams to see subject performance
-                  </div>
-                )}
-              </motion.div>
-
-              {/* Score Trend Line Chart */}
-              <motion.div variants={fadeUp}
-                className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-                <div className="flex items-center gap-2 mb-4">
-                  <TrendingUp className="w-4 h-4 text-emerald-400" />
-                  <span className="font-semibold text-sm">Score Trend (last 10)</span>
-                </div>
-                {trendData.length > 0 ? (
-                  <ResponsiveContainer width="100%" height={220}>
-                    <LineChart data={trendData}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
-                      <XAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} />
-                      <YAxis domain={[0, 100]} tick={{ fill: '#64748b', fontSize: 11 }} unit="%" />
-                      <Tooltip
-                        contentStyle={{ background: '#1e293b', border: '1px solid #334155', borderRadius: 8 }}
-                        labelStyle={{ color: '#94a3b8' }}
-                        formatter={(v: any) => [`${v}%`, 'Score']}
-                      />
-                      <Line type="monotone" dataKey="score" stroke="#10b981" strokeWidth={2}
-                        dot={{ fill: '#10b981', r: 4 }} activeDot={{ r: 6 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-                ) : (
-                  <div className="h-40 flex items-center justify-center text-slate-500 text-sm">
-                    Complete exams to see your score trend
-                  </div>
-                )}
-              </motion.div>
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      {/* ── Header ─────────────────────────────────────────────────────────── */}
+      <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 sticky top-0 z-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <button
+              id="dashboard-back-btn"
+              onClick={() => navigate('/ai-chat')}
+              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to Chat
+            </button>
+            <div className="w-px h-5 bg-gray-200 dark:bg-gray-700" />
+            <div className="flex items-center gap-2">
+              <Brain className="w-5 h-5 text-primary-500" />
+              <h1 className="font-bold text-gray-800 dark:text-white">My Progress</h1>
             </div>
+          </div>
+          <button
+            onClick={load}
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400"
+            title="Refresh"
+          >
+            <RefreshCw className="w-4 h-4" />
+          </button>
+        </div>
+      </div>
 
-            {/* Activity Heatmap */}
-            <motion.div variants={fadeUp}
-              className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <Zap className="w-4 h-4 text-yellow-400" />
-                <span className="font-semibold text-sm">Activity Heatmap</span>
-                <span className="text-xs text-slate-500 ml-auto">Last 12 months</span>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <motion.div initial="hidden" animate="show" variants={stagger} className="space-y-8">
+
+          {/* ── Welcome Banner ────────────────────────────────────────────── */}
+          <motion.div
+            variants={fadeUp}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-600 via-blue-600 to-purple-700 p-8 text-white"
+          >
+            <div className="absolute inset-0 opacity-10"
+              style={{ backgroundImage: 'radial-gradient(circle at 70% 50%, #fff 0%, transparent 55%)' }} />
+            <div className="relative z-10">
+              <p className="text-primary-200 text-sm mb-1">{greeting},</p>
+              <h2 className="text-3xl font-black">{firstName}! 👋</h2>
+              <p className="text-primary-200 mt-2 max-w-md">
+                {(stats?.currentStreak ?? 0) > 0
+                  ? `You're on a ${stats!.currentStreak}-day streak! Keep the momentum going.`
+                  : `You've had ${stats?.totalSessions ?? 0} chat sessions so far. Ready to continue?`}
+              </p>
+              <Link
+                to="/ai-chat"
+                id="dashboard-go-chat-btn"
+                className="mt-5 inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm"
+              >
+                <MessageSquare className="w-4 h-4" /> Open AI Chat
+                <ChevronRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* ── SECTION 1: Stat Cards ─────────────────────────────────────── */}
+          <motion.div variants={stagger} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <StatCard
+              icon={<MessageSquare className="w-5 h-5 text-white" />}
+              label="Total Sessions"
+              value={stats?.totalSessions ?? 0}
+              sub={`${stats?.totalMessages ?? 0} messages total`}
+              gradient="bg-gradient-to-br from-blue-500 to-blue-700"
+              accentColor="bg-blue-400/30"
+            />
+            <StatCard
+              icon={<Calendar className="w-5 h-5 text-white" />}
+              label="Days Active"
+              value={stats?.activeDays ?? 0}
+              sub="in the last 30 days"
+              gradient="bg-gradient-to-br from-emerald-500 to-teal-700"
+              accentColor="bg-emerald-400/30"
+            />
+            <StatCard
+              icon={<Flame className="w-5 h-5 text-white" />}
+              label="Current Streak 🔥"
+              value={stats?.currentStreak ?? 0}
+              sub={streakInfo.msg}
+              gradient="bg-gradient-to-br from-orange-500 to-red-600"
+              accentColor="bg-orange-400/30"
+            />
+            <StatCard
+              icon={<Trophy className="w-5 h-5 text-white" />}
+              label="Interviews Done"
+              value={stats?.interviewSessions?.length ?? 0}
+              sub="mock interview sessions"
+              gradient="bg-gradient-to-br from-purple-500 to-purple-800"
+              accentColor="bg-purple-400/30"
+            />
+          </motion.div>
+
+          {/* ── SECTION 2: Charts Row ─────────────────────────────────────── */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+            {/* Interview sessions chart */}
+            <motion.div
+              variants={fadeUp}
+              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+            >
+              <div className="flex items-center gap-2 mb-5">
+                <TrendingUp className="w-5 h-5 text-purple-500" />
+                <div>
+                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">Mock Interview History</h3>
+                  <p className="text-xs text-gray-400 dark:text-gray-500">Messages per session</p>
+                </div>
               </div>
-              {heatmap ? (
-                <HeatmapGrid data={heatmap} />
+
+              {interviewChartData.length > 0 ? (
+                <ResponsiveContainer width="100%" height={200}>
+                  <LineChart data={interviewChartData}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-gray-700" />
+                    <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                    <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} />
+                    <Tooltip
+                      contentStyle={{
+                        background: 'var(--tooltip-bg, #fff)',
+                        border: '1px solid #e2e8f0',
+                        borderRadius: 10,
+                        fontSize: 12,
+                      }}
+                      formatter={(v: any) => [`${v} messages`, 'Length']}
+                      labelFormatter={(label, payload) => payload?.[0]?.payload?.title || label}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="messages"
+                      stroke="#8b5cf6"
+                      strokeWidth={2.5}
+                      dot={{ fill: '#8b5cf6', r: 4 }}
+                      activeDot={{ r: 6 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
               ) : (
-                <div className="h-24 flex items-center justify-center text-slate-500 text-sm">
+                <div className="h-48 flex flex-col items-center justify-center text-center text-gray-400 dark:text-gray-500">
+                  <Trophy className="w-10 h-10 mb-3 opacity-30" />
+                  <p className="text-sm font-medium">No interviews yet</p>
+                  <p className="text-xs mt-1">Complete a mock interview to see your history here</p>
+                  <Link
+                    to="/ai-chat"
+                    className="mt-3 text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
+                  >
+                    Start a mock interview →
+                  </Link>
+                </div>
+              )}
+            </motion.div>
+
+            {/* 30-day activity heatmap */}
+            <motion.div
+              variants={fadeUp}
+              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+            >
+              <div className="flex items-center gap-2 mb-5">
+                <Zap className="w-5 h-5 text-yellow-500" />
+                <div>
+                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">Activity — Last 30 Days</h3>
+                  <p className="text-xs text-gray-400 dark:text-gray-500">Chat sessions per day</p>
+                </div>
+              </div>
+              {stats?.activityGrid && stats.activityGrid.length > 0 ? (
+                <ActivityHeatmap grid={stats.activityGrid} />
+              ) : (
+                <div className="h-48 flex items-center justify-center text-gray-400 dark:text-gray-500 text-sm">
                   No activity data yet
                 </div>
               )}
-            </motion.div>
 
-            {/* Recommended Papers */}
-            {recommendations.length > 0 && (
-              <motion.div variants={fadeUp}
-                className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-                <div className="flex items-center gap-2 mb-4">
-                  <Lightbulb className="w-4 h-4 text-yellow-400" />
-                  <span className="font-semibold text-sm">Recommended for You</span>
-                  {summary?.weakestSubjects?.[0] && (
-                    <span className="text-xs text-slate-500 ml-auto">
-                      Based on: {summary.weakestSubjects.join(', ')}
-                    </span>
-                  )}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  {recommendations.map((p: any) => (
-                    <Link key={p.id} to={`/papers`}
-                      className="bg-slate-900/60 hover:bg-slate-900 border border-slate-700 hover:border-blue-500/50 rounded-xl p-4 transition-all group">
-                      <div className="text-sm font-semibold group-hover:text-blue-400 transition-colors line-clamp-2">{p.title}</div>
-                      <div className="flex gap-2 mt-2 text-xs text-slate-400">
-                        {p.subjectName && <span>{p.subjectName}</span>}
-                        <span>·</span>
-                        <span>{p.year}</span>
-                        {p.hasDigitalExam && (
-                          <span className="ml-auto text-emerald-400 flex items-center gap-1">
-                            <Target className="w-3 h-3" /> Practice
+              {/* Topics distribution */}
+              {(stats?.topicsDiscussed ?? []).length > 0 && (
+                <div className="mt-5 pt-4 border-t dark:border-gray-700">
+                  <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-3 uppercase tracking-wider">Memory Topics</p>
+                  <div className="space-y-2">
+                    {stats!.topicsDiscussed.map((t) => {
+                      const total = stats!.topicsDiscussed.reduce((a, b) => a + b.count, 0);
+                      const pct = total > 0 ? Math.round((t.count / total) * 100) : 0;
+                      const cfg = MEMORY_TYPE_CONFIG[t.type] ?? MEMORY_TYPE_CONFIG.preference;
+                      return (
+                        <div key={t.type} className="flex items-center gap-2">
+                          <span className={`text-xs text-gray-600 dark:text-gray-400 w-20 capitalize flex items-center gap-1`}>
+                            <span className={`w-2 h-2 rounded-full ${cfg.color}`} />
+                            {cfg.label}
                           </span>
-                        )}
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-
-            {/* Recent Activity Feed */}
-            <motion.div variants={fadeUp}
-              className="bg-slate-800/60 border border-slate-700 rounded-2xl p-5">
-              <div className="flex items-center gap-2 mb-4">
-                <Clock className="w-4 h-4 text-blue-400" />
-                <span className="font-semibold text-sm">Recent Activity</span>
-              </div>
-              {(summary?.recentActivity || []).length > 0 ? (
-                <div className="flex flex-col gap-3">
-                  {summary!.recentActivity.map((a, i) => {
-                    const icons: Record<string, React.ReactNode> = {
-                      exam_attempt: <Target className="w-4 h-4 text-purple-400" />,
-                      paper_download: <Download className="w-4 h-4 text-blue-400" />,
-                      chatbot_session: <Brain className="w-4 h-4 text-green-400" />,
-                      assessment: <Award className="w-4 h-4 text-yellow-400" />,
-                      study_plan_task: <Calendar className="w-4 h-4 text-orange-400" />,
-                      dashboard_visit: <Star className="w-4 h-4 text-slate-400" />,
-                    };
-                    const labels: Record<string, string> = {
-                      exam_attempt: 'Attempted an exam',
-                      paper_download: 'Downloaded a paper',
-                      chatbot_session: 'Used AI Career Guide',
-                      assessment: 'Completed assessment',
-                      study_plan_task: 'Completed study task',
-                      dashboard_visit: 'Visited dashboard',
-                    };
-                    return (
-                      <div key={i} className="flex items-center gap-3 text-sm">
-                        <div className="w-8 h-8 bg-slate-700 rounded-full flex items-center justify-center flex-shrink-0">
-                          {icons[a.type] || <Zap className="w-4 h-4 text-slate-400" />}
+                          <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                            <motion.div
+                              initial={{ width: 0 }}
+                              animate={{ width: `${pct}%` }}
+                              transition={{ duration: 0.7, ease: 'easeOut' }}
+                              className="h-full rounded-full"
+                              style={{ backgroundColor: TOPIC_COLORS[t.type] ?? '#94a3b8' }}
+                            />
+                          </div>
+                          <span className="text-xs text-gray-400 w-8 text-right">{t.count}</span>
                         </div>
-                        <div className="flex-1">
-                          <div className="text-slate-200">{labels[a.type] || a.type.replace(/_/g, ' ')}</div>
-                          <div className="text-xs text-slate-500">{a.date}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="text-slate-500 text-sm text-center py-6">
-                  No activity yet. Start by practicing a paper!
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </motion.div>
-
           </div>
+
+          {/* ── Recent Chat Sessions ───────────────────────────────────────── */}
+          {(stats?.recentSessions ?? []).length > 0 && (
+            <motion.div
+              variants={fadeUp}
+              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <Clock className="w-5 h-5 text-blue-500" />
+                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">Recent Conversations</h3>
+                </div>
+                <Link
+                  to="/ai-chat"
+                  className="text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
+                >
+                  Open chat →
+                </Link>
+              </div>
+              <div className="space-y-2">
+                {stats!.recentSessions.map((s) => (
+                  <div
+                    key={s.id}
+                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                  >
+                    <div className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0">
+                      <MessageSquare className="w-4 h-4 text-primary-500" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">
+                        {s.title || 'Untitled session'}
+                      </p>
+                      <p className="text-xs text-gray-400 dark:text-gray-500">
+                        {s.total_messages} messages · {timeAgo(s.created_at)}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+
+          {/* ── SECTION 3: Memory Timeline ─────────────────────────────────── */}
+          <motion.div
+            variants={fadeUp}
+            className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+          >
+            <div className="flex items-start justify-between mb-2">
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary-500" />
+                <div>
+                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">What CareerPilot Knows About You</h3>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                    These insights personalise your guidance. Delete anything you no longer want remembered.
+                  </p>
+                </div>
+              </div>
+              <span className="text-xs bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 px-2 py-1 rounded-full font-medium">
+                {memories.length} memories
+              </span>
+            </div>
+
+            <div className="mt-5">
+              <AnimatePresence>
+                {memories.length > 0 ? (
+                  memories.map((m) => (
+                    <MemoryItem
+                      key={m.id}
+                      memory={m}
+                      onDelete={handleDeleteMemory}
+                      isDeleting={deletingIds.has(m.id)}
+                    />
+                  ))
+                ) : (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="py-12 text-center"
+                  >
+                    <Brain className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+                    <p className="text-sm text-gray-500 dark:text-gray-400">No memories saved yet</p>
+                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 max-w-xs mx-auto">
+                      As you chat, CareerPilot automatically learns your goals, preferences, and scores to give personalised guidance.
+                    </p>
+                    <Link
+                      to="/ai-chat"
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
+                    >
+                      Start chatting to build your profile →
+                    </Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
         </motion.div>
       </div>
     </div>
