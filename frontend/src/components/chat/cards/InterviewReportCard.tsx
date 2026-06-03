@@ -226,6 +226,11 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
           </div>
         )}
 
+        {/* Disclaimer */}
+        <p className="mb-3 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+          ℹ️ This is an AI-generated practice assessment for learning purposes only. Scores do not reflect actual interview performance and should not be used as a professional evaluation.
+        </p>
+
         {/* Action buttons */}
         <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-700">
           <button

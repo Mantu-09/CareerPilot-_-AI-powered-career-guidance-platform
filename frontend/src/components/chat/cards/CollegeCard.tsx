@@ -72,6 +72,11 @@ const CollegeCard: React.FC<CollegeCardProps> = ({
             <ExternalLink className="w-3 h-3" />
           </a>
         )}
+
+        {/* Disclaimer */}
+        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+          ⚠️ Data is approximate and AI-sourced. Fees, rankings, and seats may change — please verify on the official college or NIRF website.
+        </p>
       </div>
     </div>
   );
