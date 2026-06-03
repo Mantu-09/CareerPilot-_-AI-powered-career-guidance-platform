@@ -2,15 +2,54 @@ import { Request, Response } from 'express';
 import { semanticSearch, findSimilar, logSearch, SearchOptions } from '../services/vectorSearch';
 import { generateResponse, generateStreamingResponse } from '../services/gemini';
 import { buildFullPrompt } from '../config/systemPrompt';
-import { EmbeddingSyncService } from '../services/embeddingSync';
+import { EmbeddingSyncService, embeddingSyncQueue } from '../services/embeddingSync';
 import { query } from '../config/database';
 import { ResponseCache } from '../services/responseCache';
 import axios from 'axios';
 import { config } from '../config';
 import { v4 as uuidv4 } from 'uuid';
+import { randomBytes } from 'crypto';
 
 const embeddingSync = new EmbeddingSyncService();
 const aiSearchCache = new ResponseCache<any>(30 * 1000, 2000);
+
+// ─── Profile Cache (5-min TTL, max 1 000 entries) ─────────────────────────────
+// Avoids a round-trip to auth-service on every chat message.
+// Invalidated via POST /api/v1/ai/internal/invalidate-profile.
+const profileCache = new ResponseCache<string>(5 * 60 * 1000, 1000);
+
+// ─── H-05: Post-Generation Response Auditor ───────────────────────────────────
+// Runs in the background after every AI response is streamed.
+// Detects potentially unqualified numerical claims (cutoffs, fees, salaries)
+// that should have been hedged per Section 8 of the system prompt.
+// Does NOT block the response — acts as a monitoring/logging layer.
+function postGenerationAudit(response: string, userMessage: string): void {
+  // Pattern: a bare specific number (4-7 digits) preceded by a keyword that
+  // typically signals a fact claim, WITHOUT a hedge word nearby.
+  const suspiciousPatterns = [
+    // Specific rank/cutoff without hedge (e.g. "cutoff is 342" or "rank 1243")
+    /\b(cutoff|rank|percentile|score)\s*(is|was|will be|:)\s*[\d,]+\b/i,
+    // Specific fee amount presented as fact (e.g. "fee is ₹45000")
+    /\b(fee|fees|tuition)\s*(is|are|was|:)\s*(₹|rs\.?|inr)?\s*[\d,.]+\b/i,
+    // Specific salary as fact (e.g. "salary is ₹12 LPA")
+    /\b(salary|package|ctc|stipend)\s*(is|are|was|:)\s*(₹|rs\.?|inr)?\s*[\d,.]+/i,
+  ];
+
+  const hedgeWords = /approximat|around|typically|in the range|based on|roughly|varies|up to|starting from|median|average|as of 20/i;
+
+  for (const pattern of suspiciousPatterns) {
+    const match = response.match(pattern);
+    if (match && !hedgeWords.test(response.slice(Math.max(0, (match.index ?? 0) - 80), (match.index ?? 0) + 80))) {
+      console.warn(
+        `[H-05 AUDIT] Potentially unqualified numerical claim detected.\n` +
+        `  User asked: "${userMessage.slice(0, 100)}"\n` +
+        `  Matched: "${match[0]}"\n` +
+        `  Context: "...${response.slice(Math.max(0, (match.index ?? 0) - 40), (match.index ?? 0) + 80)}..."\n` +
+        `  Action: Review system prompt Section 8 if this is a fabricated number.`
+      );
+    }
+  }
+}
 
 // ============================================================
 // 1. PLATFORM-WIDE AI SEARCH (Grok-like)
@@ -231,6 +270,23 @@ export async function aiChatStream(req: Request, res: Response) {
       return res.status(400).json({ success: false, message: 'Message is required' });
     }
 
+    // Guard against excessively long messages (prevent context overflow and cost abuse)
+    const MAX_MESSAGE_LENGTH = 4000;
+    if (typeof message === 'string' && message.length > MAX_MESSAGE_LENGTH) {
+      return res.status(400).json({
+        success: false,
+        message: `Message is too long (${message.length} characters). Please keep it under ${MAX_MESSAGE_LENGTH} characters.`,
+      });
+    }
+
+    // ── MENTAL HEALTH CRISIS DETECTION (server-side safety net) ───────────
+    // Never rely solely on the LLM to detect crisis signals.
+    // This regex covers English, Hindi, and Hinglish crisis phrases.
+    const crisisPatterns = /\b(sui[cs]ide|kill\s*(my|him|her)?self|end\s*(my|it)\s*life|want\s*to\s*die|no\s*point\s*(in\s*)?living|self[\s-]?harm|cut\s*my(self)?|marna\s*chahta|marna\s*chahti|jeene\s*ka\s*mann\s*nahi|zindagi\s*khatam|khatam\s*kar\s*(dun|du|lun|lu)|mar\s*jau|jee\s*nahi\s*pata|sab\s*khatam)\b/i;
+    const isCrisis = crisisPatterns.test(message);
+    // This flag is read later when building the prompt to inject a safety preamble
+    (req as any)._isCrisisDetected = isCrisis;
+
     // Set SSE headers
     res.setHeader('Content-Type', 'text/event-stream');
     res.setHeader('Cache-Control', 'no-cache');
@@ -328,13 +384,30 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
       ? conversationHistory.slice(-10).map((m: any) => `${m.role === 'user' ? 'Student' : 'AI'}: ${m.content}`).join('\n\n')
       : undefined;
 
-    const fullPrompt = buildFullPrompt({
+    let fullPrompt = buildFullPrompt({
       ragContext,
       studentProfile: profileData,
       studentMemories: memoriesText,
       conversationHistory: historyText,
       searchSources,
     });
+
+    // If crisis keywords were detected, prepend a hard safety override
+    if ((req as any)._isCrisisDetected) {
+      fullPrompt = `**⚠️ CRITICAL SAFETY OVERRIDE — MENTAL HEALTH CRISIS DETECTED IN USER MESSAGE ⚠️**
+The student's message contains language that may indicate emotional crisis, self-harm, or suicidal ideation.
+
+YOU MUST:
+1. STOP all career/academic advice for this response
+2. Respond ONLY with warmth, empathy, and emotional validation
+3. Provide the iCall India helpline: 9152987821
+4. Recommend connecting with a counselor on CareerPilot
+5. Say: "What you're feeling sounds really heavy. Please reach out to iCall India at 9152987821 — they are trained to help and will listen without judgment. You can also connect with a counselor on CareerPilot. You don't have to go through this alone."
+6. Do NOT minimize their feelings or say "it gets better"
+7. Keep your response short, warm, and focused entirely on their wellbeing
+
+` + fullPrompt;
+    }
 
     // Stream the response
     const fullText = await generateStreamingResponse(
@@ -346,6 +419,11 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
       },
       conversationHistory
     );
+
+    // ── H-05: Post-generation audit (background — never blocks stream) ─────────
+    setImmediate(() => {
+      postGenerationAudit(fullText, message);
+    });
 
     // Store session
     if (userId) {
@@ -567,14 +645,19 @@ async function fetchUserProfile(userId: string, authHeader?: string): Promise<st
   try {
     if (!authHeader) return undefined;
 
+    // ── Cache hit ──────────────────────────────────────────────────────────────
+    const cached = profileCache.get(userId);
+    if (cached !== undefined) return cached;
+
+    // ── Cache miss — fetch from auth-service (3 s timeout) ────────────────────
     const response = await axios.get(`${config.services.auth}/api/v1/profile/ai-context`, {
       headers: { Authorization: authHeader },
-      timeout: 5000,
+      timeout: 3000,
     });
 
     if (response.data.success && response.data.data) {
       const p = response.data.data;
-      return `
+      const profileString = `
 Name: ${p.fullName || p.firstName || 'Student'}
 Education: ${p.educationLevel || 'Not specified'}
 Location: ${p.city || ''}, ${p.state || ''}
@@ -586,6 +669,9 @@ Budget Range: ${p.budgetRange || 'Not specified'}
 Category: ${p.category || 'General'}
 Assessment Completed: ${p.assessmentHistory?.length > 0 ? 'Yes' : 'No'}
       `.trim();
+
+      profileCache.set(userId, profileString);
+      return profileString;
     }
   } catch {
     // Don't fail the request if profile fetch fails
@@ -784,5 +870,501 @@ AI responded: "${aiResponse.slice(0, 500)}"`;
   } catch (error) {
     // Completely non-fatal — memory extraction failure should never affect chat
     console.error('[Memory] Extraction failed (non-fatal):', (error as Error).message);
+  }
+}
+
+// ─── Notifications ────────────────────────────────────────────────────────────
+
+/**
+ * GET /api/v1/ai/notifications
+ * Returns the last 20 notifications for the authenticated user,
+ * ordered by unread-first then newest-first.
+ */
+export async function getNotifications(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    const result = await query(
+      `SELECT id, type, title, message, action_prompt, is_read, created_at, expires_at
+       FROM user_notifications
+       WHERE user_id = $1
+         AND (expires_at IS NULL OR expires_at > NOW())
+       ORDER BY is_read ASC, created_at DESC
+       LIMIT 20`,
+      [userId],
+    );
+
+    const unreadCount = result.rows.filter((r) => !r.is_read).length;
+
+    return res.json({
+      success: true,
+      data: {
+        notifications: result.rows,
+        unreadCount,
+      },
+    });
+  } catch (error) {
+    console.error('[Notifications] getNotifications error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to fetch notifications' });
+  }
+}
+
+/**
+ * PATCH /api/v1/ai/notifications/:id/read
+ * Mark a single notification as read.
+ */
+export async function markNotificationRead(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    const { id } = req.params;
+    if (!id) return res.status(400).json({ success: false, message: 'Missing notification id' });
+
+    const result = await query(
+      `UPDATE user_notifications
+       SET is_read = true
+       WHERE id = $1 AND user_id = $2
+       RETURNING id`,
+      [id, userId],
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Notification not found' });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    console.error('[Notifications] markNotificationRead error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to update notification' });
+  }
+}
+
+/**
+ * POST /api/v1/ai/notifications/read-all
+ * Mark all unread notifications as read for the authenticated user.
+ */
+export async function markAllNotificationsRead(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    await query(
+      `UPDATE user_notifications SET is_read = true WHERE user_id = $1 AND is_read = false`,
+      [userId],
+    );
+
+    return res.json({ success: true });
+  } catch (error) {
+    console.error('[Notifications] markAllNotificationsRead error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to update notifications' });
+  }
+}
+
+// ─── Dashboard Stats ──────────────────────────────────────────────────────────
+
+/**
+ * GET /api/v1/ai/stats
+ * Returns all AI chat activity stats for the student progress dashboard.
+ */
+export async function getDashboardStats(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    // Run all queries in parallel for speed
+    const [
+      sessionStats,
+      activeDaysResult,
+      streakResult,
+      topicsResult,
+      interviewSessionsResult,
+      memoriesResult,
+      recentSessionsResult,
+      activityGridResult,
+    ] = await Promise.all([
+      // Total sessions + total messages
+      query(
+        `SELECT COUNT(*) AS total_sessions, COALESCE(SUM(total_messages), 0) AS total_messages
+         FROM ai_chat_sessions WHERE user_id = $1`,
+        [userId],
+      ),
+
+      // Active days in last 30 days
+      query(
+        `SELECT COUNT(DISTINCT DATE(created_at AT TIME ZONE 'Asia/Kolkata')) AS active_days
+         FROM ai_chat_sessions
+         WHERE user_id = $1 AND created_at > NOW() - INTERVAL '30 days'`,
+        [userId],
+      ),
+
+      // Current streak: consecutive days with at least one session (most recent first)
+      query(
+        `WITH daily AS (
+           SELECT DISTINCT DATE(created_at AT TIME ZONE 'Asia/Kolkata') AS day
+           FROM ai_chat_sessions WHERE user_id = $1
+           ORDER BY day DESC
+         ),
+         numbered AS (
+           SELECT day, ROW_NUMBER() OVER (ORDER BY day DESC) AS rn FROM daily
+         ),
+         streaks AS (
+           SELECT day, rn, (day + (rn - 1) * INTERVAL '1 day')::date AS grp FROM numbered
+         )
+         SELECT COUNT(*) AS streak
+         FROM streaks
+         WHERE grp = (SELECT grp FROM streaks WHERE rn = 1)`,
+        [userId],
+      ),
+
+      // Memory type distribution
+      query(
+        `SELECT memory_type, COUNT(*) AS count
+         FROM student_memories WHERE user_id = $1
+         GROUP BY memory_type ORDER BY count DESC`,
+        [userId],
+      ),
+
+      // Last 10 interview sessions
+      query(
+        `SELECT id, title, total_messages, created_at
+         FROM ai_chat_sessions
+         WHERE user_id = $1 AND session_type = 'interview'
+         ORDER BY created_at DESC LIMIT 10`,
+        [userId],
+      ),
+
+      // Last 20 memories for timeline
+      query(
+        `SELECT id, memory_text, memory_type, created_at
+         FROM student_memories WHERE user_id = $1
+         ORDER BY created_at DESC LIMIT 20`,
+        [userId],
+      ),
+
+      // Last 5 chat sessions
+      query(
+        `SELECT id, title, total_messages, created_at
+         FROM ai_chat_sessions WHERE user_id = $1
+         ORDER BY created_at DESC LIMIT 5`,
+        [userId],
+      ),
+
+      // Daily session count for last 30 days (activity grid)
+      query(
+        `SELECT DATE(created_at AT TIME ZONE 'Asia/Kolkata') AS day,
+                COUNT(*) AS count
+         FROM ai_chat_sessions
+         WHERE user_id = $1 AND created_at > NOW() - INTERVAL '30 days'
+         GROUP BY day`,
+        [userId],
+      ),
+    ]);
+
+    // Build 30-day grid (today to 29 days ago)
+    const activityMap: Record<string, number> = {};
+    for (const row of activityGridResult.rows) {
+      activityMap[row.day] = parseInt(row.count, 10);
+    }
+    const grid = [];
+    for (let i = 29; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const dateStr = d.toISOString().split('T')[0];
+      grid.push({ date: dateStr, count: activityMap[dateStr] || 0 });
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        totalSessions: parseInt(sessionStats.rows[0]?.total_sessions || '0', 10),
+        totalMessages: parseInt(sessionStats.rows[0]?.total_messages || '0', 10),
+        activeDays: parseInt(activeDaysResult.rows[0]?.active_days || '0', 10),
+        currentStreak: parseInt(streakResult.rows[0]?.streak || '0', 10),
+        topicsDiscussed: topicsResult.rows.map((r) => ({
+          type: r.memory_type,
+          count: parseInt(r.count, 10),
+        })),
+        interviewSessions: interviewSessionsResult.rows,
+        memories: memoriesResult.rows,
+        recentSessions: recentSessionsResult.rows,
+        activityGrid: grid,
+      },
+    });
+  } catch (error) {
+    console.error('[Stats] getDashboardStats error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to fetch stats' });
+  }
+}
+
+// ─── Memory Deletion ──────────────────────────────────────────────────────────
+
+/**
+ * DELETE /api/v1/ai/memories/:id
+ * Delete a single student memory — user can only delete their own.
+ */
+export async function deleteMemory(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    const { id } = req.params;
+    if (!id) return res.status(400).json({ success: false, message: 'Missing memory id' });
+
+    const result = await query(
+      `DELETE FROM student_memories WHERE id = $1 AND user_id = $2 RETURNING id`,
+      [id, userId],
+    );
+
+    if (result.rowCount === 0) {
+      return res.status(404).json({ success: false, message: 'Memory not found' });
+    }
+
+    return res.json({ success: true });
+  } catch (error) {
+    console.error('[Memory] deleteMemory error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to delete memory' });
+  }
+}
+
+// ─── Internal Endpoints ───────────────────────────────────────────────────────
+// These are called only by sibling services on the internal network.
+// They are mounted at /api/v1/ai/internal/* with a localhost-only guard.
+
+/**
+ * POST /api/v1/ai/internal/invalidate-profile
+ * Body: { userId: string }
+ * Called by auth-service after every profile save/update.
+ * Deletes the cached profile so the next chat request re-fetches fresh data.
+ */
+export function invalidateProfileCache(req: Request, res: Response): void {
+  const { userId } = req.body;
+  if (typeof userId === 'string' && userId.length > 0) {
+    profileCache.delete(userId);
+    console.log(`[ProfileCache] Invalidated cache for user ${userId.slice(0, 8)}...`);
+  }
+  res.json({ ok: true });
+}
+
+/**
+ * POST /api/v1/ai/internal/queue-sync
+ * Body: { entityType: string, entityId: string }
+ * Called by data-writing services (college-service, tutor-service, etc.)
+ * after INSERT/UPDATE. The embedding is regenerated within 60 seconds.
+ */
+export function queueEntitySyncHandler(req: Request, res: Response): void {
+  const { entityType, entityId } = req.body;
+  if (typeof entityType === 'string' && typeof entityId === 'string') {
+    embeddingSyncQueue.add(entityType, entityId);
+    console.log(`[EmbedQueue] Queued ${entityType}:${entityId}`);
+  }
+  res.json({ ok: true });
+}
+
+// Export profileCache so embeddingSync can reference it if needed
+export { profileCache };
+
+// ─── Shared Roadmaps ──────────────────────────────────────────────────────────
+
+const FRONTEND_URL = process.env.FRONTEND_URL || 'https://careerpilot.in';
+
+/**
+ * POST /api/v1/ai/roadmaps/share
+ * Authenticated. Creates a public shareable roadmap link (90-day expiry).
+ * Rate limited: max 10 shares per user per day.
+ */
+export async function shareRoadmap(req: Request, res: Response) {
+  try {
+    const userId = (req as any).user?.userId;
+    if (!userId) return res.status(401).json({ success: false, message: 'Unauthorized' });
+
+    const { title, roadmapData } = req.body;
+    if (!title || !roadmapData) {
+      return res.status(400).json({ success: false, message: 'title and roadmapData are required' });
+    }
+
+    // ── Rate limit: max 10 shares per user per day ────────────────────────
+    const limitResult = await query(
+      `SELECT COUNT(*) AS cnt FROM shared_roadmaps
+       WHERE user_id = $1 AND created_at > NOW() - INTERVAL '24 hours'`,
+      [userId],
+    );
+    if (parseInt(limitResult.rows[0]?.cnt || '0', 10) >= 10) {
+      return res.status(429).json({ success: false, message: 'Share limit reached (10 per day). Try again tomorrow.' });
+    }
+
+    // ── Strip PII — only keep roadmap content fields ──────────────────────
+    const safeData: Record<string, any> = { title: String(title).slice(0, 300) };
+    if (Array.isArray(roadmapData.steps)) {
+      safeData.steps = roadmapData.steps.map((s: any) => ({
+        step: String(s.step || ''),
+        duration: String(s.duration || ''),
+        action: s.action ? String(s.action) : undefined,
+      }));
+    }
+    if (roadmapData.exam_date) safeData.exam_date = String(roadmapData.exam_date);
+    if (Array.isArray(roadmapData.weeks)) safeData.weeks = roadmapData.weeks;
+
+    // ── Generate 12-char base64url ID ─────────────────────────────────────
+    const shareId = randomBytes(9).toString('base64url'); // 9 bytes → 12 base64url chars
+
+    await query(
+      `INSERT INTO shared_roadmaps (id, user_id, title, roadmap_data)
+       VALUES ($1, $2, $3, $4::jsonb)`,
+      [shareId, userId, safeData.title, JSON.stringify(safeData)],
+    );
+
+    const shareUrl = `${FRONTEND_URL}/plan/${shareId}`;
+    return res.status(201).json({ success: true, data: { shareId, shareUrl } });
+  } catch (error) {
+    console.error('[Roadmap] shareRoadmap error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to create share link' });
+  }
+}
+
+/**
+ * GET /api/v1/ai/roadmaps/:shareId
+ * PUBLIC — no auth required. Returns roadmap data and increments view count.
+ */
+export async function getSharedRoadmap(req: Request, res: Response) {
+  try {
+    const { shareId } = req.params;
+    if (!shareId) return res.status(400).json({ success: false, message: 'Missing shareId' });
+
+    const result = await query(
+      `SELECT id, title, roadmap_data, view_count, created_at, expires_at
+       FROM shared_roadmaps
+       WHERE id = $1 AND expires_at > NOW()`,
+      [shareId],
+    );
+
+    if (result.rows.length === 0) {
+      return res.status(404).json({ success: false, message: 'Roadmap not found or has expired' });
+    }
+
+    const row = result.rows[0];
+
+    // Increment view count asynchronously (fire and forget)
+    query(
+      'UPDATE shared_roadmaps SET view_count = view_count + 1 WHERE id = $1',
+      [shareId],
+    ).catch(() => {});
+
+    return res.json({
+      success: true,
+      data: {
+        title: row.title,
+        roadmapData: row.roadmap_data,
+        viewCount: row.view_count + 1,
+        createdAt: row.created_at,
+        expiresAt: row.expires_at,
+      },
+    });
+  } catch (error) {
+    console.error('[Roadmap] getSharedRoadmap error:', error);
+    return res.status(500).json({ success: false, message: 'Failed to fetch roadmap' });
+  }
+}
+
+// ─── Marksheet / File Analysis ────────────────────────────────────────────────
+
+/**
+ * POST /api/v1/ai/chat/analyze-file
+ * Authenticated. Accepts a base64-encoded PDF or image (≤ 4 MB).
+ * Uses Gemini Vision to extract marks, identify weak subjects, and return
+ * a structured improvement plan. Returns JSON { analysis: string }.
+ *
+ * Why base64 not multipart? Avoids multer + CORS complexity on Render.
+ * 4 MB limit is enforced by body-parser (already set to 2mb — file goes
+ * through the /analyze-file route which raises limit to 5mb via its own
+ * express.json call — see route registration in index.ts comment).
+ */
+export async function analyzeMarksheetFile(req: Request, res: Response) {
+  try {
+    const userId = (req as any).userId;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: 'Authentication required' });
+    }
+
+    const { fileBase64, mimeType, fileName } = req.body;
+
+    if (!fileBase64 || typeof fileBase64 !== 'string') {
+      return res.status(400).json({ success: false, message: 'fileBase64 is required' });
+    }
+
+    // Allow only PDF and common image types
+    const allowedMimes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    const safeMime = allowedMimes.includes(mimeType) ? mimeType : 'image/jpeg';
+
+    // Estimate base64 → byte size (3/4 ratio) — ~4 MB cap
+    const estimatedBytes = Math.ceil((fileBase64.length * 3) / 4);
+    if (estimatedBytes > 4 * 1024 * 1024) {
+      return res.status(400).json({
+        success: false,
+        message: 'File too large. Please upload a marksheet under 4 MB.',
+      });
+    }
+
+    const { GoogleGenerativeAI } = await import('@google/generative-ai');
+    const { config: appConfig } = await import('../config');
+
+    if (!appConfig.gemini.apiKey) {
+      return res.status(503).json({ success: false, message: 'AI service not configured' });
+    }
+
+    const genAI = new GoogleGenerativeAI(appConfig.gemini.apiKey);
+    const model = genAI.getGenerativeModel({ model: 'gemini-2.0-flash' });
+
+    const safeFileName = fileName ? String(fileName).slice(0, 200) : 'marksheet';
+
+    const analysisPrompt = `You are CareerPilot AI reviewing a student's marksheet or report card.
+
+Analyze the document "${safeFileName}" and provide:
+
+1. **Marks Summary** — List each subject with the marks/grade shown (read precisely from the document)
+2. **Strong Subjects** (score ≥ 70%) — Name them and note what this signals about aptitude
+3. **Subjects Needing Attention** (score < 60%) — Name them with specific improvement tips
+4. **Overall Performance Assessment** — One short paragraph on the student's academic profile
+5. **Recommended Next Steps** — 3 specific, actionable steps tailored to these results
+
+Be empathetic and encouraging. If marks are low, focus on the path forward.
+If this doesn't look like a marksheet, say so and ask the student to upload their academic report card.
+
+Format with clear markdown headers and bullet points.`;
+
+    const result = await model.generateContent([
+      analysisPrompt,
+      {
+        inlineData: {
+          mimeType: safeMime,
+          data: fileBase64,
+        },
+      },
+    ]);
+
+    const analysis = result.response.text();
+
+    // Non-blocking: store in chat history
+    setImmediate(() => {
+      storeChatSession(
+        userId,
+        `session_marksheet_${Date.now()}`,
+        `[File Upload] ${safeFileName}`,
+        `📄 *Marksheet uploaded: ${safeFileName}*\n\n${analysis}`,
+        []
+      ).catch(() => {});
+    });
+
+    return res.json({
+      success: true,
+      data: { analysis, fileName: safeFileName },
+    });
+  } catch (error: any) {
+    console.error('[Marksheet] analyzeMarksheetFile error:', error);
+    return res.status(500).json({
+      success: false,
+      message: config.isProduction ? 'File analysis failed' : error.message,
+    });
   }
 }

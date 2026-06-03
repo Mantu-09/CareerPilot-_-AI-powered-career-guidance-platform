@@ -255,17 +255,30 @@ services:
         value: "3013"
       - key: DB_HOST
         sync: false
+      # Use Supabase connection pooler port (6543) — avoids IPv6 issues on Render
       - key: DB_PORT
-        value: "5432"
+        value: "6543"
       - key: DB_NAME
         sync: false
       - key: DB_USER
         sync: false
       - key: DB_PASSWORD
         sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
       - key: CORS_ORIGIN
         sync: false
+      - key: FRONTEND_URL
+        sync: false
       - key: AUTH_SERVICE_URL
+        sync: false
+      # ── CRITICAL: JWT_SECRET must match auth-service exactly ──────────────────
+      # The auth middleware reads JWT_SECRET directly from env.
+      # Without it, ALL authenticated AI Chat requests return HTTP 500.
+      # Incident prevention: learned from accommodation-service (2026-05-17).
+      - key: JWT_SECRET
         sync: false
       - key: GEMINI_API_KEY
         sync: false

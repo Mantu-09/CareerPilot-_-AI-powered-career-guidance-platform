@@ -1,0 +1,92 @@
+/* ============================================================
+   CareerPilot — Print Stylesheet
+   Used by "Export as PDF" via window.print()
+   ============================================================ */
+
+/* In normal (screen) view, hide the print-only header */
+.print-header {
+  display: none;
+}
+
+@media print {
+  /* ── Hide chrome ──────────────────────────────────────────── */
+  .sidebar,
+  .chat-sidebar,
+  [class*="sidebar"],
+  .composer-bar,
+  [class*="composer"],
+  .chat-header,
+  .stop-button,
+  nav,
+  header,
+  footer,
+  .notification-bell,
+  [class*="notification"],
+  [class*="feedback"],
+  [class*="sources-panel"],
+  [class*="interview-banner"],
+  button:not(.print-visible) {
+    display: none !important;
+  }
+
+  /* ── Show print header ────────────────────────────────────── */
+  .print-header {
+    display: block !important;
+    padding: 0 0 16px 0;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #7c3aed;
+  }
+
+  .print-header h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e1b4b;
+    margin: 0 0 4px 0;
+  }
+
+  .print-header p {
+    font-size: 11px;
+    color: #6b7280;
+    margin: 2px 0;
+  }
+
+  /* ── Page setup ───────────────────────────────────────────── */
+  @page {
+    margin: 2cm;
+    size: A4;
+  }
+
+  /* ── Force white background ───────────────────────────────── */
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 12px;
+  }
+
+  /* ── Message bubbles ──────────────────────────────────────── */
+  [class*="message-bubble"],
+  [class*="MessageBubble"],
+  .message-container > div {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+  }
+
+  /* ── Make the messages area fill the page ─────────────────── */
+  .flex-1.overflow-y-auto {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* ── Roadmap cards — keep together ───────────────────────── */
+  [class*="RoadmapCard"],
+  [class*="roadmap"] {
+    break-inside: avoid;
+  }
+}

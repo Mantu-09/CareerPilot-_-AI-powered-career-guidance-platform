@@ -36,4 +36,15 @@ export class ResponseCache<T> {
       expiresAt: Date.now() + this.ttlMs,
     });
   }
+
+  /** Remove a specific entry immediately (e.g. on profile update). */
+  delete(key: string): boolean {
+    return this.store.delete(key);
+  }
+
+  /** Number of currently cached entries (includes expired, use get() to trigger eviction). */
+  get size(): number {
+    return this.store.size;
+  }
 }
+

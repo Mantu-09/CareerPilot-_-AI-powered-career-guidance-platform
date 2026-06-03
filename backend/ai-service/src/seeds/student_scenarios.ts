@@ -239,7 +239,7 @@ Practical advice: If you're genuinely uncertain in Class 11, keep PCM (Physics, 
 This is one of the most common career dilemmas. Here's a complete analysis:
 
 IIM/Top B-schools strongly prefer work experience:
-- IIM Ahmedabad, Bangalore, Calcutta average work experience: 30-36 months
+- IIM Ahmedabad, Bangalore, Calcutta average work experience: 24-30 months (median ~26 months per recent batch data)
 - IIM Ahmedabad: Only ~5% freshers in the class. The rest have 2-5 years of experience.
 - IIM Lucknow, Indore, Kotak: Accept more freshers but experienced candidates still preferred.
 - Reason: MBA case studies, group projects, and networking become far more valuable when you bring real-world perspective.

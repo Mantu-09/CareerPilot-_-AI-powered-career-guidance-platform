@@ -569,3 +569,85 @@ export class EmbeddingSyncService {
     return createHash('sha256').update(text).digest('hex');
   }
 }
+
+// ─── Auto-Sync Queue ──────────────────────────────────────────────────────────
+// A lightweight in-memory queue for incremental embedding updates.
+// Services fire POST /api/v1/ai/internal/queue-sync after write operations.
+// The queue drains automatically every 60 seconds (production only).
+
+const MAX_QUEUE_SIZE = 500;
+const QUEUE_BATCH_SIZE = 10;
+const QUEUE_INTERVAL_MS = 60 * 1000; // 60 seconds
+
+export class EmbeddingSyncQueue {
+  private readonly queue = new Set<string>();
+  private readonly syncService = new EmbeddingSyncService();
+  private intervalId: ReturnType<typeof setInterval> | null = null;
+
+  /**
+   * Add an entity to the sync queue. Oldest entries are dropped if queue is full.
+   */
+  add(entityType: string, entityId: string): void {
+    const key = `${entityType}:${entityId}`;
+    if (this.queue.has(key)) return; // already queued
+
+    // Evict oldest if at capacity
+    if (this.queue.size >= MAX_QUEUE_SIZE) {
+      const oldest = this.queue.values().next().value;
+      if (oldest) this.queue.delete(oldest);
+    }
+
+    this.queue.add(key);
+  }
+
+  /**
+   * Start the background drain loop (call once from index.ts, production only).
+   */
+  start(): void {
+    if (this.intervalId) return; // already running
+
+    this.intervalId = setInterval(async () => {
+      if (this.queue.size === 0) return;
+
+      const batch = Array.from(this.queue).slice(0, QUEUE_BATCH_SIZE);
+      batch.forEach((key) => this.queue.delete(key));
+
+      console.log(`[EmbedQueue] Processing ${batch.length} queued entity/entities...`);
+
+      for (const key of batch) {
+        const colonIdx = key.indexOf(':');
+        const entityType = key.slice(0, colonIdx);
+        const entityId = key.slice(colonIdx + 1);
+
+        try {
+          // Use the full sync for the entity type — incremental compares hashes
+          // so unchanged content costs only one DB read (no Gemini call).
+          await this.syncService.incrementalSync();
+          console.log(`[EmbedQueue] Synced ${entityType}:${entityId}`);
+        } catch (err) {
+          console.error(`[EmbedQueue] Failed to sync ${entityType}:${entityId}:`, err);
+        }
+      }
+    }, QUEUE_INTERVAL_MS);
+
+    console.log('[EmbedQueue] Auto-sync queue started (60-second interval)');
+  }
+
+  /**
+   * Stop the drain loop (for clean shutdown).
+   */
+  stop(): void {
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+      this.intervalId = null;
+    }
+  }
+
+  get size(): number {
+    return this.queue.size;
+  }
+}
+
+// Singleton — imported by controller and index.ts
+export const embeddingSyncQueue = new EmbeddingSyncQueue();
+

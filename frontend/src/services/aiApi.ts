@@ -142,6 +142,29 @@ export function aiChatStream(
     signal: controller.signal,
   })
     .then(async (response) => {
+      // Handle HTTP-level errors BEFORE trying to read SSE stream
+      if (!response.ok) {
+        if (response.status === 429) {
+          callbacks.onError?.('🕐 You\'re sending messages too quickly. Please wait a moment and try again.');
+          return;
+        }
+        if (response.status === 401) {
+          callbacks.onError?.('🔒 Your session has expired. Please log in again to continue.');
+          return;
+        }
+        if (response.status === 400) {
+          try {
+            const errData = await response.json();
+            callbacks.onError?.(errData.message || 'Invalid request. Please try again.');
+          } catch {
+            callbacks.onError?.('Invalid request. Please try again.');
+          }
+          return;
+        }
+        callbacks.onError?.('⚠️ Sorry, something went wrong on our end. Please try again in a moment.');
+        return;
+      }
+
       const reader = response.body?.getReader();
       if (!reader) return;
 
@@ -308,3 +331,189 @@ export async function saveStudentProfile(data: Record<string, any>): Promise<boo
     return false;
   }
 }
+
+// ============================================================
+// Notifications
+// ============================================================
+
+export interface AppNotification {
+  id: string;
+  type: 'deadline_alert' | 're_engagement' | 'study_reminder';
+  title: string;
+  message: string;
+  action_prompt: string | null;
+  is_read: boolean;
+  created_at: string;
+  expires_at: string | null;
+}
+
+/**
+ * Fetch the last 20 notifications for the current user.
+ */
+export async function fetchNotifications(): Promise<{
+  notifications: AppNotification[];
+  unreadCount: number;
+} | null> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+    const response = await aiApi.get('/notifications');
+    if (response.data?.success) return response.data.data;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Mark a single notification as read.
+ */
+export async function markNotificationRead(id: string): Promise<void> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    await aiApi.patch(`/notifications/${id}/read`);
+  } catch {
+    // Non-fatal
+  }
+}
+
+/**
+ * Mark all notifications as read.
+ */
+export async function markAllNotificationsRead(): Promise<void> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+    await aiApi.post('/notifications/read-all');
+  } catch {
+    // Non-fatal
+  }
+}
+
+// ============================================================
+// Dashboard Stats
+// ============================================================
+
+export interface DashboardStats {
+  totalSessions: number;
+  totalMessages: number;
+  activeDays: number;
+  currentStreak: number;
+  topicsDiscussed: Array<{ type: string; count: number }>;
+  interviewSessions: Array<{ id: string; title: string; total_messages: number; created_at: string }>;
+  memories: Array<{ id: string; memory_text: string; memory_type: string; created_at: string }>;
+  recentSessions: Array<{ id: string; title: string; total_messages: number; created_at: string }>;
+  activityGrid: Array<{ date: string; count: number }>;
+}
+
+/**
+ * Fetch all dashboard stats for the current user.
+ */
+export async function fetchDashboardStats(): Promise<DashboardStats | null> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return null;
+    const response = await aiApi.get('/stats');
+    if (response.data?.success) return response.data.data as DashboardStats;
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Delete a single student memory (user can only delete their own).
+ */
+export async function deleteMemory(id: string): Promise<boolean> {
+  try {
+    const token = localStorage.getItem('token');
+    if (!token) return false;
+    await aiApi.delete(`/memories/${id}`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ─── Shared Roadmaps ──────────────────────────────────────────────────────────
+
+export interface ShareRoadmapResponse {
+  shareId: string;
+  shareUrl: string;
+}
+
+export interface SharedRoadmapData {
+  title: string;
+  roadmapData: {
+    title: string;
+    steps: { step: string; duration: string; action?: string }[];
+    exam_date?: string;
+    weeks?: any[];
+  };
+  viewCount: number;
+  createdAt: string;
+  expiresAt: string;
+}
+
+/**
+ * POST /roadmaps/share — creates a 90-day shareable public link.
+ * Authenticated: requires JWT token.
+ */
+export async function shareRoadmap(
+  title: string,
+  roadmapData: Record<string, any>,
+): Promise<ShareRoadmapResponse> {
+  const resp = await aiApi.post('/roadmaps/share', { title, roadmapData });
+  return resp.data.data as ShareRoadmapResponse;
+}
+
+/**
+ * GET /roadmaps/:shareId — public, no auth required.
+ * Uses a plain axios instance (no Authorization header) so the public
+ * shared roadmap page works without a logged-in session.
+ */
+export async function getSharedRoadmap(shareId: string): Promise<SharedRoadmapData> {
+  // publicAiApi reuses the same base URL but has no auth interceptor
+  const publicAiApi = axios.create({ baseURL: AI_API_URL, timeout: 10000 });
+  const resp = await publicAiApi.get(`/roadmaps/${shareId}`);
+  return resp.data.data as SharedRoadmapData;
+}
+// ─── File / Marksheet Analysis ────────────────────────────────────────────────
+
+/**
+ * POST /chat/analyze-file
+ * Accepts a File object (PDF or image ≤ 4 MB), converts it to base64,
+ * and sends it to Gemini Vision for marksheet analysis.
+ * Returns { analysis: string, fileName: string }.
+ */
+export async function analyzeMarksheetFile(file: File): Promise<{
+  analysis: string;
+  fileName: string;
+}> {
+  // Convert File → base64 string using FileReader
+  const base64 = await new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      // result is "data:mime/type;base64,XXXX" — strip the prefix
+      const result = reader.result as string;
+      const base64Data = result.split(',')[1];
+      resolve(base64Data);
+    };
+    reader.onerror = () => reject(new Error('Failed to read file'));
+    reader.readAsDataURL(file);
+  });
+
+  const response = await aiApi.post(
+    '/chat/analyze-file',
+    {
+      fileBase64: base64,
+      mimeType: file.type || 'image/jpeg',
+      fileName: file.name,
+    },
+    { timeout: 60000 }, // Vision analysis can take up to 30–60 s
+  );
+
+  return response.data.data as { analysis: string; fileName: string };
+}
+
