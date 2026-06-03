@@ -17,12 +17,14 @@ const TeacherCard: React.FC<TeacherCardProps> = ({
   booking_link,
 }) => {
   // Build initials from name (first two letters of first two words)
-  const initials = name
+  // Guard against empty name or empty segments to prevent crash
+  const initials = (name || 'T')
     .split(' ')
+    .filter((w) => w.length > 0)
     .slice(0, 2)
     .map((w) => w[0])
     .join('')
-    .toUpperCase();
+    .toUpperCase() || 'T';
 
   // Render star rating (1-5)
   const renderStars = (r: number) => {
@@ -94,6 +96,11 @@ const TeacherCard: React.FC<TeacherCardProps> = ({
             <ExternalLink className="w-3 h-3" />
           </a>
         )}
+
+        {/* Disclaimer */}
+        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+          ⚠️ Teacher information is AI-sourced. Please verify credentials, experience, and availability independently before booking.
+        </p>
       </div>
     </div>
   );

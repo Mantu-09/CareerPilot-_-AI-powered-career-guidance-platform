@@ -113,6 +113,11 @@ const ExamCard: React.FC<ExamCardProps> = ({
             <ExternalLink className="w-3 h-3" />
           </a>
         )}
+
+        {/* Disclaimer */}
+        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+          ⚠️ Dates are approximate. Always verify exam dates and registration deadlines on the official exam body website.
+        </p>
       </div>
     </div>
   );
