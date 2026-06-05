@@ -276,7 +276,9 @@ const PaperRequestBoard: React.FC = () => {
     setLoading(false);
   };
 
-  useEffect(() => { loadRequests(); }, [sort]);
+  useEffect(() => { loadRequests(); },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [sort]);
 
   const handleUpvote = async (id: string) => {
     setUpvotingId(id);

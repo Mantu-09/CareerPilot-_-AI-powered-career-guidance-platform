@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, ExternalLink, ChevronRight, Bell, Clock, Filter } from 'lucide-react';
-import { EXAM_CALENDAR, ExamEvent, daysUntil, getUpcomingExams } from '../data/examCalendar';
+import { Calendar, ExternalLink, ChevronRight, Bell, Clock } from 'lucide-react';
+import { ExamEvent, daysUntil, getUpcomingExams } from '../data/examCalendar';
 
 type CategoryFilter = 'all' | 'competitive' | 'school' | 'college';
 

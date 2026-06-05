@@ -2,8 +2,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, Camera, Save, User, MapPin, Briefcase, DollarSign,
-  Moon, Sun, Leaf, Cigarette, Wine, Dog, Users, Heart,
+  ArrowLeft, Camera, Save, User, MapPin,
+  Moon, Users, Heart,
   Plus, X, Check, Loader2, AlertCircle, ChevronDown, Upload,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';

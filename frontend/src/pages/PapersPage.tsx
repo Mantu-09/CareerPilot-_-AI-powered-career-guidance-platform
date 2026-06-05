@@ -15,6 +15,7 @@ import PaperRequestBoard from '../components/PaperRequestBoard';
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
 
 const PapersPage: React.FC = () => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [categories, setCategories] = useState<PaperCategory[]>([]);
   const [boards, setBoards] = useState<Board[]>([]);
   // eslint-disable-next-line @typescript-eslint/no-unused-vars

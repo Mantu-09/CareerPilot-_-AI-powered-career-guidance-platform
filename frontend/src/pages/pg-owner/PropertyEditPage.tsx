@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowLeft,
   Save,
@@ -14,7 +14,6 @@ import {
   Camera,
   Trash2,
   Upload,
-  X,
   ImagePlus,
   RefreshCw
 } from 'lucide-react';
@@ -841,7 +840,7 @@ const PropertyEditPage: React.FC = () => {
                       animate={{ opacity: 1, scale: 1 }}
                       className="relative group rounded-xl overflow-hidden border-2 border-gray-200 dark:border-gray-700 aspect-[4/3]"
                     >
-                      <img src={url} alt={`Property photo ${index + 1}`} className="w-full h-full object-cover" />
+                      <img src={url} alt={`Property image ${index + 1}`} className="w-full h-full object-cover" />
 
                       {/* Overlay with actions */}
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">

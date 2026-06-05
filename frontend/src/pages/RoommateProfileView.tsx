@@ -3,11 +3,11 @@ import { useNavigate, useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, MapPin, Building2, Moon, Sun, Leaf, Dog, Cigarette, Wine,
-  Shield, MessageSquare, UserPlus, Clock, CheckCircle2, Edit3, User,
-  DollarSign, Briefcase, Heart, Music, Users, Camera, Pencil, Lock, Sparkles,
+  Shield, MessageSquare, UserPlus, User,
+  DollarSign, Briefcase, Heart, Users, Camera, Pencil, Lock, Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { discoverApi, connectionApi, chatApi } from '../services/rentmateApi';
+import { discoverApi, chatApi } from '../services/rentmateApi';
 import ConnectionButton from '../components/rentmate/ConnectionButton';
 import RentMateNav from '../components/rentmate/RentMateNav';
 import type { ConnectionRelationship } from '../types/rentmate';

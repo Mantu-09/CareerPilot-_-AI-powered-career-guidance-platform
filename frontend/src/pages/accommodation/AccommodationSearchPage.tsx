@@ -743,6 +743,7 @@ const FilterSidebar: React.FC<{
 const AccommodationSearchPage: React.FC = () => {
   useSEO(getSEOMetadata('/accommodation'));
   const navigate = useNavigate();
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const [properties, setProperties] = useState<Property[]>([]);

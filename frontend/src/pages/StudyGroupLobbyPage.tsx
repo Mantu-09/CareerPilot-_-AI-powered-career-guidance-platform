@@ -1,9 +1,9 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
-  Trophy, Users, Clock, Send, Crown, Medal, Star,
-  BarChart2, Share2, RefreshCw, ChevronRight
+  Trophy, Users, Send, Crown, Medal, Star,
+  Share2, RefreshCw
 } from 'lucide-react';
 import html2canvas from 'html2canvas';
 import axios from 'axios';

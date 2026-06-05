@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from 'react';
+/* eslint-disable unicode-bom */
+import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Compass, ArrowRight, Eye, AlertCircle, Loader2 } from 'lucide-react';
 import { getSharedRoadmap, SharedRoadmapData } from '../services/aiApi';

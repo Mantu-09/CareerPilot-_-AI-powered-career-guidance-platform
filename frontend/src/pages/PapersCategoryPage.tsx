@@ -517,6 +517,7 @@ const PapersCategoryPage: React.FC = () => {
   const [selectedPaper, setSelectedPaper] = useState<Paper | null>(null);
   const [bookmarks, setBookmarks] = useState<Set<string>>(new Set());
   const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'year');
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [examStarting, setExamStarting] = useState<string | null>(null);
   const [viewPaper, setViewPaper] = useState<Paper | null>(null);
   const [practiceModalPaper, setPracticeModalPaper] = useState<Paper | null>(null);
