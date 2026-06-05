@@ -2,9 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Save, Upload, X, ChevronDown, CheckCircle, AlertCircle,
-  FileText, Globe, Languages, Loader2, ArrowLeft, ExternalLink,
-  ToggleLeft, ToggleRight, BookOpen, Clock, Award, Target
+  Save, Upload, X, CheckCircle, AlertCircle,
+  FileText, Loader2, ArrowLeft, ExternalLink,
+  BookOpen, Clock, Award, Target
 } from 'lucide-react';
 import papersApi from '../../services/papersApi';
 
@@ -123,7 +123,6 @@ const AdminPaperFormPage: React.FC = () => {
   const isEdit = !!id;
   const presetCategorySlug = searchParams.get('category') || '';
 
-  const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [savedPaperId, setSavedPaperId] = useState<string | null>(null);
@@ -163,6 +162,7 @@ const AdminPaperFormPage: React.FC = () => {
 
   const setField = (key: string, value: any) => setForm(f => ({ ...f, [key]: value }));
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     Promise.all([
       papersApi.getCategories(),
@@ -180,6 +180,7 @@ const AdminPaperFormPage: React.FC = () => {
     });
   }, []);
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (form.categoryId) {
       papersApi.getExamTypes(categories.find(c => c.id === form.categoryId)?.slug).then(setExamTypes);

@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Plus, Edit, Trash2, FileText, Download, BookOpen,
-  RefreshCw, ToggleRight, ChevronRight, BarChart3,
-  GraduationCap, Trophy, Building2, X, Search,
-  Eye, ToggleLeft, CheckCircle
+  RefreshCw, ChevronRight, BarChart3,
+  GraduationCap, Trophy, Building2, Search,
+  CheckCircle
 } from 'lucide-react';
 import papersApi from '../../services/papersApi';
 
@@ -58,7 +58,7 @@ const CATS = [
 const PapersManagement: React.FC = () => {
   const navigate = useNavigate();
   const [papers, setPapers] = useState<any[]>([]);
-  const [stats, setStats] = useState<any>(null);
+  const [, setStats] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [activeView, setActiveView] = useState<'overview' | string>('overview');
   const [search, setSearch] = useState('');

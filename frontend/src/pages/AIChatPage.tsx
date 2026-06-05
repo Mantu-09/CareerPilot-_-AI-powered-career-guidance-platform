@@ -4,7 +4,6 @@ import { useSearchParams } from 'react-router-dom';
 import '../styles/print.css';
 import {
   Bot,
-  Loader2,
   PanelLeftClose,
   PanelLeft,
   Square,

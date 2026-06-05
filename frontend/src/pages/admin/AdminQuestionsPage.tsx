@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+
 import {
-  Plus, Upload, Download, Trash2, Edit2, Save, X, Check,
-  AlertCircle, CheckCircle, FileText, ChevronUp, ChevronDown,
-  ArrowLeft, Loader2, Eye
+  Upload, Download, Trash2, Edit2, Save, Check,
+  AlertCircle, CheckCircle, FileText,
+  ArrowLeft, Loader2
 } from 'lucide-react';
 import papersApi from '../../services/papersApi';
 
@@ -364,6 +364,7 @@ const AdminQuestionsPage: React.FC = () => {
     setLoading(false);
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { loadData(); }, [paperId]);
 
   const handleSaved = (q: any) => {

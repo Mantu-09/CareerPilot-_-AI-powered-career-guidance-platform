@@ -595,7 +595,7 @@ const ChatPage: React.FC = () => {
   } | null;
 
   const [conversations, setConversations] = useState<Conversation[]>([]);
-  const [selectedConv, setSelectedConv] = useState<Conversation | null>(null);
+  const [, setSelectedConv] = useState<Conversation | null>(null);
   const [directOtherUser, setDirectOtherUser] = useState<OtherUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 

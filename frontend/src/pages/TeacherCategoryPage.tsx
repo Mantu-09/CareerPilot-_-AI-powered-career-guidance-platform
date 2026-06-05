@@ -13,7 +13,6 @@ import {
 import axios from 'axios';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import SEOHead from '../seo/components/SEOHead';
-import { getTeacherPageMetadata } from '../seo/metadata/seoConfig';
 
 const TEACHER_API_URL = process.env.REACT_APP_TEACHER_API_URL || `${API_BASE_URL}/api/v1/teachers`;
 

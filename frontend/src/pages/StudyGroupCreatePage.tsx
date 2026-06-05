@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Users, Copy, Share2, Trophy, Clock, Globe, Check } from 'lucide-react';
+import { Users, Copy, Share2, Trophy, Clock, Check } from 'lucide-react';
 import axios from 'axios';
 import { QRCodeSVG } from 'qrcode.react';
 import { useAuth } from '../context/AuthContext';
@@ -33,7 +33,8 @@ const StudyGroupCreatePage: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const [members, setMembers] = useState<string[]>([]);
 
-  const { sendChatMessage } = useSocket({
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { sendChatMessage: _sendChatMessage } = useSocket({
     groupId: created?.group?.id,
     enabled: !!created?.group?.id,  // Only connect after group is created
     onMemberJoined: (data) => {

@@ -3,8 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar,
   Clock,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
   Bell,
   Filter,

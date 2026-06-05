@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Users, BookOpen, Clock, Globe, Trophy } from 'lucide-react';
+import { Users, Clock, Globe, Trophy } from 'lucide-react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { STUDY_GROUPS_API_URL } from '../config/studyGroupsApiUrl';
