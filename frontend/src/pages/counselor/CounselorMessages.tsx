@@ -192,7 +192,7 @@ const CounselorMessages: React.FC = () => {
   });
 
   return (
-    <div className="h-[calc(100vh-140px)] flex bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+    <div className="h-[calc(100dvh-140px)] md:h-[calc(100vh-140px)] flex bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
       {/* Conversations Sidebar */}
       <div className="w-80 border-r border-gray-100 dark:border-gray-700 flex flex-col">
         {/* Header */}

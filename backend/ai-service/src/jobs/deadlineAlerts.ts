@@ -12,6 +12,7 @@
 
 import cron from 'node-cron';
 import { pool } from '../config/database';
+import { sendPushToUser } from '../services/pushNotification';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -114,6 +115,18 @@ export async function deadlineAlertJob(): Promise<void> {
           );
 
           console.log(`[DeadlineAlert] Notified user ${userId} about ${exam.exam_name} (${daysUntil} days)`);
+
+          // ── Fire push notification ──────────────────────────────────────
+          sendPushToUser(userId, {
+            title: `⏰ ${exam.exam_name} closes ${timeLabel}`,
+            body: `Registration deadline is ${formattedDate}. Apply before it's too late!`,
+            data: {
+              url: '/ai-chat',
+              actionPrompt: `I need help with ${exam.exam_name} registration — what are the exact steps, required documents, and fee details?`,
+            },
+          }).catch((err) =>
+            console.error(`[DeadlineAlert] Push failed for user ${userId}:`, err)
+          );
         }
       }
     }
@@ -179,6 +192,18 @@ export async function reEngagementJob(): Promise<void> {
       );
 
       console.log(`[ReEngagement] Nudged user ${userId}`);
+
+      // ── Fire push notification ────────────────────────────────────────
+      sendPushToUser(userId, {
+        title: '👋 How is your prep going?',
+        body: "You haven't chatted with CareerPilot AI in a while. I'm here to help!",
+        data: {
+          url: '/ai-chat',
+          actionPrompt: 'I want to give you an update on my exam preparation and get some guidance',
+        },
+      }).catch((err) =>
+        console.error(`[ReEngagement] Push failed for user ${userId}:`, err)
+      );
     }
 
     console.log('[ReEngagement] Done.');
@@ -207,6 +232,14 @@ export async function cleanupJob(): Promise<void> {
           OR (expires_at IS NOT NULL AND expires_at < NOW())`,
     );
     console.log(`[NotifCleanup] Deleted ${result.rowCount} expired notifications.`);
+
+    // Also clean up push subscriptions not updated in 60 days (browser likely unsubscribed)
+    const pushResult = await pool.query(
+      `DELETE FROM push_subscriptions WHERE updated_at < NOW() - INTERVAL '60 days'`,
+    );
+    if ((pushResult.rowCount ?? 0) > 0) {
+      console.log(`[NotifCleanup] Removed ${pushResult.rowCount} stale push subscriptions.`);
+    }
   } catch (err) {
     console.error('[NotifCleanup] Error:', err);
   }

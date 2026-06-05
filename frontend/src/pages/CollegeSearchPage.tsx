@@ -863,7 +863,7 @@ const CollegeSearchPage: React.FC = () => {
                         placeholder="Search by college name, location, or course..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
+                        className="w-full py-3 outline-none text-base text-gray-700 dark:text-gray-300 bg-transparent"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -915,7 +915,7 @@ const CollegeSearchPage: React.FC = () => {
                         placeholder="Search jobs by title, company, or skills..."
                         value={jobSearchQuery}
                         onChange={(e) => setJobSearchQuery(e.target.value)}
-                        className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
+                        className="w-full py-3 outline-none text-base text-gray-700 dark:text-gray-300 bg-transparent"
                       />
                     </div>
                     <div className="flex gap-2">
@@ -1200,7 +1200,7 @@ const CollegeSearchPage: React.FC = () => {
               {/* Mobile Filter Toggle */}
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="lg:hidden w-full mb-4 btn-secondary flex items-center justify-center gap-2"
+                className="lg:hidden w-full mb-4 btn-secondary flex items-center justify-center gap-2 h-11 touch-manipulation"
               >
                 <Filter className="w-5 h-5" />
                 {showFilters ? 'Hide Filters' : 'Show Filters'}
@@ -1244,6 +1244,7 @@ const CollegeSearchPage: React.FC = () => {
                           <img
                             src={college.image}
                             alt={college.name}
+                            loading="lazy"
                             className="w-full h-full object-cover"
                           />
                           <div className="absolute top-3 left-3">

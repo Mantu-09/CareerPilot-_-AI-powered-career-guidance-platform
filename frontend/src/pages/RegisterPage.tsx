@@ -308,7 +308,7 @@ const RegisterPage: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Name + Email row */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-1 uppercase tracking-wider">Full Name</label>
                 <div className="relative">
@@ -379,7 +379,7 @@ const RegisterPage: React.FC = () => {
             {/* Role Selection — Compact pill grid */}
             <div>
               <label className="block text-xs font-semibold text-gray-600 dark:text-gray-400 mb-2 uppercase tracking-wider">I am a</label>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {roleOptions.map(opt => {
                   const Icon = opt.icon;
                   const selected = formData.role === opt.value;

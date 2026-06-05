@@ -57,7 +57,7 @@ const TeacherMessages: React.FC = () => {
   });
 
   return (
-    <div className="h-[calc(100vh-12rem)]">
+    <div className="h-[calc(100dvh-12rem)] md:h-[calc(100vh-12rem)]">
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm h-full flex overflow-hidden">
         {/* Conversations List */}
         <div className={`w-full md:w-80 lg:w-96 border-r border-gray-100 dark:border-gray-700 flex flex-col ${

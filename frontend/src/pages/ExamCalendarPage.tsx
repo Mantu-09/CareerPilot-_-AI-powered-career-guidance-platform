@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface Exam {
   id: string;
   name: string;
@@ -50,7 +50,7 @@ type ExamCategory =
   | 'civil'
   | 'banking';
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const EXAM_DATA: Exam[] = [
   // Engineering
   {
@@ -87,7 +87,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~31.5 Lakh applications',
     website: 'https://jeemain.nta.ac.in',
     color: 'blue',
-    description: 'Second session for JEE Main — best score of both sessions counts',
+    description: 'Second session for JEE Main â€” best score of both sessions counts',
     keyFacts: [
       'Top 2.5L JEE Main qualifiers appear for JEE Advanced',
       'Mandatory for JEE Advanced eligibility',
@@ -107,7 +107,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~17,385 seats across 23 IITs',
     website: 'https://jeeadv.ac.in',
     color: 'blue',
-    description: 'Flagship exam for admission to IITs — one of the hardest exams in the world',
+    description: 'Flagship exam for admission to IITs â€” one of the hardest exams in the world',
     keyFacts: [
       '~1.5L appear, ~15K qualify',
       '2 papers of 3 hours each on same day',
@@ -233,7 +233,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~250+ seats at XLRI Jamshedpur, + 700+ B-schools',
     website: 'https://xatonline.in',
     color: 'orange',
-    description: 'XLRI entrance exam — considered tougher than CAT for its Decision Making section',
+    description: 'XLRI entrance exam â€” considered tougher than CAT for its Decision Making section',
     keyFacts: [
       'Unique Decision Making section',
       '3 hours 30 minutes',
@@ -256,7 +256,7 @@ const EXAM_DATA: Exam[] = [
     description: 'Gateway to all Symbiosis institutes including SIBM Pune and SCMHRD',
     keyFacts: [
       '60 minutes | 60 questions',
-      'Conducted 3 times — best score used',
+      'Conducted 3 times â€” best score used',
       'No essay section',
     ],
   },
@@ -295,7 +295,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~110 BA LLB seats + 70 LLM seats (NLU Delhi)',
     website: 'https://nludelhi.ac.in',
     color: 'purple',
-    description: 'Separate entrance for NLU Delhi — one of India\'s top law schools',
+    description: 'Separate entrance for NLU Delhi â€” one of India\'s top law schools',
     keyFacts: [
       'Conducted independently (not through CLAT)',
       '150 questions | 1.5 hours',
@@ -316,7 +316,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~4000+ seats across 17 NIFT campuses',
     website: 'https://www.nift.ac.in',
     color: 'pink',
-    description: 'National Institute of Fashion Technology entrance — India\'s premier fashion institution',
+    description: 'National Institute of Fashion Technology entrance â€” India\'s premier fashion institution',
     keyFacts: [
       'CAT + GAT papers for Design programs',
       'Situation Test (hands-on) after written exam',
@@ -337,10 +337,10 @@ const EXAM_DATA: Exam[] = [
     seats: '~100 seats across 4 NID campuses (UG)',
     website: 'https://admissions.nid.edu',
     color: 'pink',
-    description: 'National Institute of Design Design Aptitude Test — most creative design exam in India',
+    description: 'National Institute of Design Design Aptitude Test â€” most creative design exam in India',
     keyFacts: [
       'Tests visual thinking, creativity, problem-solving',
-      'Prelims (written) → Mains (studio test)',
+      'Prelims (written) â†’ Mains (studio test)',
       'Programs: Product Design, Textile Design, Communication Design, etc.',
     ],
   },
@@ -357,7 +357,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~225 seats at IIT Bombay, Guwahati, Hyderabad, Jammu',
     website: 'https://www.uceed.iitb.ac.in',
     color: 'pink',
-    description: 'Undergraduate Common Entrance Exam for Design at IITs — for B.Des programs',
+    description: 'Undergraduate Common Entrance Exam for Design at IITs â€” for B.Des programs',
     keyFacts: [
       'Computer-based test: 3 hours',
       'Part A: NAT + MSQ | Part B: Sketching (40 min)',
@@ -374,7 +374,7 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-01-31',
     examDate: '2025-04-13',
     resultDate: '2025-06-30',
-    eligibility: 'Males & Females; Class 12 (PCM for Army/Navy/Air Force); Age 16.5–19.5 yrs',
+    eligibility: 'Males & Females; Class 12 (PCM for Army/Navy/Air Force); Age 16.5â€“19.5 yrs',
     seats: '~400 seats (Army ~208, Navy ~42, Air Force ~120)',
     website: 'https://www.upsc.gov.in',
     color: 'red',
@@ -395,7 +395,7 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-05-27',
     examDate: '2025-09-14',
     resultDate: '2026-01-15',
-    eligibility: 'Graduation degree; Age varies by academy (19–25 yrs)',
+    eligibility: 'Graduation degree; Age varies by academy (19â€“25 yrs)',
     seats: '~350+ seats across IMA, INA, AFA, OTA',
     website: 'https://www.upsc.gov.in',
     color: 'red',
@@ -417,14 +417,14 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-03-14',
     examDate: '2025-05-25',
     resultDate: '2025-07-15',
-    eligibility: 'Graduation (any stream); Age 21–32 (relaxed for reserved categories)',
+    eligibility: 'Graduation (any stream); Age 21â€“32 (relaxed for reserved categories)',
     seats: '~900+ IAS/IPS/IFS/IRS seats annually',
     website: 'https://www.upsc.gov.in',
     color: 'yellow',
     description: 'First stage of the prestigious Civil Services Examination for IAS, IPS, IFS, and allied services',
     keyFacts: [
       '~11 lakh applications, ~4.5L sit, ~10K clear Prelims',
-      'Prelims → Mains → Personality Test (Interview)',
+      'Prelims â†’ Mains â†’ Personality Test (Interview)',
       'Overall success rate: ~0.1%',
       'GS Paper I (200 marks) + CSAT Paper II (qualifying, 200 marks)',
     ],
@@ -439,13 +439,13 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-07-21',
     examDate: '2025-10-01',
     resultDate: '2026-01-15',
-    eligibility: 'Graduation (any discipline); Age 20–30 yrs',
+    eligibility: 'Graduation (any discipline); Age 20â€“30 yrs',
     seats: '~3,500+ PO vacancies in public sector banks',
     website: 'https://www.ibps.in',
     color: 'teal',
     description: 'Common Written Examination for Probationary Officers in nationalized banks',
     keyFacts: [
-      'Prelims → Mains → Interview',
+      'Prelims â†’ Mains â†’ Interview',
       'Validity: 1 year across participating banks',
       '11 Public Sector Banks use IBPS scores',
     ],
@@ -459,13 +459,13 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-09-30',
     examDate: '2025-12-01',
     resultDate: '2026-03-01',
-    eligibility: 'Graduation (any discipline); Age 21–30 yrs',
+    eligibility: 'Graduation (any discipline); Age 21â€“30 yrs',
     seats: '~2000 PO vacancies',
     website: 'https://sbi.co.in/careers',
     color: 'teal',
-    description: 'Probationary Officer recruitment in State Bank of India — India\'s largest bank',
+    description: 'Probationary Officer recruitment in State Bank of India â€” India\'s largest bank',
     keyFacts: [
-      'Prelims → Mains → GD + Interview',
+      'Prelims â†’ Mains â†’ GD + Interview',
       'Most prestigious banking exam in India',
       'SBI sets its own exam independently (not IBPS)',
     ],
@@ -479,13 +479,13 @@ const EXAM_DATA: Exam[] = [
     registrationEnd: '2025-05-25',
     examDate: '2025-09-01',
     resultDate: '2026-01-01',
-    eligibility: 'Graduation (any discipline); Age 18–32 yrs',
+    eligibility: 'Graduation (any discipline); Age 18â€“32 yrs',
     seats: '~10,000+ vacancies in Group B & C posts',
     website: 'https://ssc.gov.in',
     color: 'teal',
-    description: 'Staff Selection Commission Combined Graduate Level — gateway to central government jobs',
+    description: 'Staff Selection Commission Combined Graduate Level â€” gateway to central government jobs',
     keyFacts: [
-      'Tier 1 → Tier 2 (CBT) → Tier 3 (descriptive)',
+      'Tier 1 â†’ Tier 2 (CBT) â†’ Tier 3 (descriptive)',
       'Posts: Inspector, Auditor, Tax Officer, etc.',
       '~30 lakh applications annually',
     ],
@@ -504,12 +504,12 @@ const EXAM_DATA: Exam[] = [
     seats: 'M.Tech admission at IITs/NITs + PSU recruitment',
     website: 'https://gate2025.iitroorkee.ac.in',
     color: 'blue',
-    description: 'Graduate Aptitude Test in Engineering — for M.Tech, PSU jobs, and PhD programs',
+    description: 'Graduate Aptitude Test in Engineering â€” for M.Tech, PSU jobs, and PhD programs',
     keyFacts: [
       '30 disciplines; 3-hour online exam',
       'Valid for 3 years for PSU recruitment',
       'PSUs: NTPC, BHEL, IOCL, ONGC, GAIL, etc.',
-      'GATE score = shortcut to ₹60K+/month PSU jobs',
+      'GATE score = shortcut to â‚¹60K+/month PSU jobs',
     ],
   },
   {
@@ -525,7 +525,7 @@ const EXAM_DATA: Exam[] = [
     seats: '~300+ central universities including DU, JNU, BHU',
     website: 'https://cuet.nta.nic.in',
     color: 'orange',
-    description: 'Common entrance test for all Central University UG admissions — replaces DU entrance',
+    description: 'Common entrance test for all Central University UG admissions â€” replaces DU entrance',
     keyFacts: [
       'Mandatory for 250+ central universities',
       'Domain subjects + General Test + Language',
@@ -559,7 +559,7 @@ const COLOR_MAP: Record<string, { bg: string; border: string; text: string; ligh
   gray: { bg: 'bg-gray-500', border: 'border-gray-200 dark:border-gray-700', text: 'text-gray-700 dark:text-gray-300', light: 'bg-gray-50 dark:bg-gray-800' },
 };
 
-// ─── Utilities ────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 function parseDate(str: string): Date {
   return new Date(str + 'T00:00:00');
 }
@@ -585,7 +585,7 @@ function getCountdownLabel(days: number): { label: string; color: string } {
   return { label: `${days}d left`, color: 'text-gray-500' };
 }
 
-// ─── Component ────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const ExamCalendarPage: React.FC = () => {
   useSEO(getSEOMetadata('/exam-calendar'));
 
@@ -638,7 +638,7 @@ const ExamCalendarPage: React.FC = () => {
               <div>
                 <h1 className="text-3xl font-bold">Exam Calendar 2025</h1>
                 <p className="text-blue-200 text-sm">
-                  All major Indian entrance exams — dates, deadlines, and key facts
+                  All major Indian entrance exams â€” dates, deadlines, and key facts
                 </p>
               </div>
             </div>
@@ -649,7 +649,7 @@ const ExamCalendarPage: React.FC = () => {
                 { label: 'Exams Listed', value: EXAM_DATA.length.toString(), icon: <Award className="w-5 h-5" /> },
                 { label: 'Categories', value: '8', icon: <Filter className="w-5 h-5" /> },
                 { label: 'Upcoming (6mo)', value: EXAM_DATA.filter(e => getDaysUntil(e.examDate) >= 0 && getDaysUntil(e.examDate) <= 180).length.toString(), icon: <Clock className="w-5 h-5" /> },
-                { label: 'Nearest Exam', value: filteredExams.find(e => getDaysUntil(e.examDate) > 0)?.shortName || '—', icon: <Bell className="w-5 h-5" /> },
+                { label: 'Nearest Exam', value: filteredExams.find(e => getDaysUntil(e.examDate) > 0)?.shortName || 'â€”', icon: <Bell className="w-5 h-5" /> },
               ].map((stat, i) => (
                 <motion.div
                   key={i}
@@ -683,7 +683,7 @@ const ExamCalendarPage: React.FC = () => {
                 placeholder="Search exams... (JEE, NEET, CAT, GATE)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
               />
             </div>
             {/* Toggles */}
@@ -702,13 +702,13 @@ const ExamCalendarPage: React.FC = () => {
               <div className="flex rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
                 <button
                   onClick={() => setViewMode('cards')}
-                  className={`px-3 py-2 text-xs font-medium transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
+                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
                 >
                   Cards
                 </button>
                 <button
                   onClick={() => setViewMode('timeline')}
-                  className={`px-3 py-2 text-xs font-medium transition-colors ${viewMode === 'timeline' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
+                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'timeline' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
                 >
                   Timeline
                 </button>
@@ -717,7 +717,7 @@ const ExamCalendarPage: React.FC = () => {
           </div>
 
           {/* Category pills */}
-          <div className="flex flex-wrap gap-2 mt-4">
+          <div className="flex gap-2 mt-4 overflow-x-auto pb-2" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' }}>
             {CATEGORIES.map((cat) => {
               const colors = COLOR_MAP[cat.color] || COLOR_MAP.gray;
               const isActive = selectedCategory === cat.id;
@@ -725,7 +725,7 @@ const ExamCalendarPage: React.FC = () => {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id as ExamCategory | 'all')}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium touch-manipulation transition-all ${
                     isActive
                       ? `${colors.bg} text-white shadow-md`
                       : `${colors.light} ${colors.text} border ${colors.border} hover:shadow-sm`
@@ -749,7 +749,7 @@ const ExamCalendarPage: React.FC = () => {
 
         {/* Cards View */}
         {viewMode === 'cards' && (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <AnimatePresence mode="popLayout">
               {filteredExams.map((exam, i) => {
                 const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
@@ -880,7 +880,7 @@ const ExamCalendarPage: React.FC = () => {
                     {exams.length} exam{exams.length > 1 ? 's' : ''}
                   </span>
                 </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {exams.map((exam) => {
                     const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
                     const daysUntilExam = getDaysUntil(exam.examDate);
@@ -940,7 +940,7 @@ const ExamCalendarPage: React.FC = () => {
                     <div className={`${colors.bg} p-6 text-white relative`}>
                       <button
                         onClick={() => setSelectedExam(null)}
-                        className="absolute top-4 right-4 p-2 bg-white/20 hover:bg-white/30 rounded-lg transition-colors"
+                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors touch-manipulation"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -951,7 +951,7 @@ const ExamCalendarPage: React.FC = () => {
                         <span className={`text-base font-bold ${daysUntilExam <= 30 && daysUntilExam >= 0 ? 'text-yellow-300' : 'text-white'}`}>
                           {countdown.label}
                         </span>
-                        <span className="text-white/60">·</span>
+                        <span className="text-white/60">Â·</span>
                         <span className="text-white/80 text-sm">Exam: {formatDate(exam.examDate)}</span>
                       </div>
                     </div>
@@ -1062,3 +1062,4 @@ const ExamCalendarPage: React.FC = () => {
 };
 
 export default ExamCalendarPage;
+

@@ -248,7 +248,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
                   exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-2 flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}>
                     {message.sources.map((src, i) => {
                       const meta = ENTITY_TYPE_LABELS[src.type];
                       return (
@@ -285,7 +285,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           <button
             id={`copy-msg-${message.id}`}
             onClick={() => onCopy(message.id, message.content)}
-            className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
+            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 touch-manipulation"
             title="Copy"
           >
             {copiedId === message.id ? (
@@ -296,7 +296,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           </button>
           <button
             onClick={() => onFeedback(message.id, 'positive')}
-            className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
+            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
               message.feedback === 'positive'
                 ? 'text-green-500'
                 : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
@@ -307,7 +307,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           </button>
           <button
             onClick={() => onFeedback(message.id, 'negative')}
-            className={`p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors ${
+            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
               message.feedback === 'negative'
                 ? 'text-red-500'
                 : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'

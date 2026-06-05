@@ -75,6 +75,39 @@ router.get('/notifications', requireAuth, getNotifications);
 router.patch('/notifications/:id/read', requireAuth, markNotificationRead);
 router.post('/notifications/read-all', requireAuth, markAllNotificationsRead);
 
+// ── Push subscription management ──────────────────────────────────────────────
+import { saveSubscription, removeSubscription } from '../services/pushNotification';
+
+// POST /api/v1/notifications/subscribe — save a push subscription
+router.post('/notifications/subscribe', requireAuth, async (req: any, res: any) => {
+  try {
+    const { subscription } = req.body;
+    if (!subscription?.endpoint || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
+      return res.status(400).json({ success: false, message: 'Invalid subscription object' });
+    }
+    await saveSubscription(req.user.id, subscription);
+    return res.json({ success: true, message: 'Push subscription saved' });
+  } catch (err: any) {
+    console.error('[Route] /notifications/subscribe error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to save subscription' });
+  }
+});
+
+// DELETE /api/v1/notifications/subscribe — remove a push subscription
+router.delete('/notifications/subscribe', requireAuth, async (req: any, res: any) => {
+  try {
+    const { endpoint } = req.body;
+    if (!endpoint) {
+      return res.status(400).json({ success: false, message: 'endpoint required' });
+    }
+    await removeSubscription(endpoint);
+    return res.json({ success: true, message: 'Push subscription removed' });
+  } catch (err: any) {
+    console.error('[Route] DELETE /notifications/subscribe error:', err);
+    return res.status(500).json({ success: false, message: 'Failed to remove subscription' });
+  }
+});
+
 // Student progress dashboard stats
 router.get('/stats', requireAuth, getDashboardStats);
 

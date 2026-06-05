@@ -805,6 +805,7 @@ const TeacherSearchPage: React.FC = () => {
                             <img
                               src={resolveImageUrl(teacher.cover_image)!}
                               alt={`${teacher.name}'s cover`}
+                              loading="lazy"
                               className="w-full h-full object-cover"
                               onError={(e) => {
                                 const target = e.target as HTMLImageElement;
@@ -831,6 +832,7 @@ const TeacherSearchPage: React.FC = () => {
                               <img
                                 src={resolveImageUrl(teacher.profile_image)!}
                                 alt={teacher.name}
+                                loading="lazy"
                                 className="w-full h-full object-cover"
                                 onError={(e) => {
                                   const target = e.target as HTMLImageElement;

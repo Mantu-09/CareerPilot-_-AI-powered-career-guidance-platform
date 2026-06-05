@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+﻿import React, { useEffect, useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -16,7 +16,7 @@ import {
   DashboardStats,
 } from '../services/aiApi';
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function timeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime();
@@ -36,9 +36,9 @@ function shortDate(iso: string): string {
 }
 
 function streakLabel(n: number): { msg: string; color: string } {
-  if (n >= 30) return { msg: 'Unstoppable! 🏆', color: 'text-yellow-400' };
-  if (n >= 7) return { msg: 'One week streak! 🔥', color: 'text-orange-400' };
-  if (n >= 3) return { msg: 'Great start! 🌱', color: 'text-green-400' };
+  if (n >= 30) return { msg: 'Unstoppable! ðŸ†', color: 'text-yellow-400' };
+  if (n >= 7) return { msg: 'One week streak! ðŸ”¥', color: 'text-orange-400' };
+  if (n >= 3) return { msg: 'Great start! ðŸŒ±', color: 'text-green-400' };
   if (n >= 1) return { msg: 'Keep it up!', color: 'text-blue-400' };
   return { msg: 'Start today!', color: 'text-slate-400' };
 }
@@ -59,7 +59,7 @@ const TOPIC_COLORS: Record<string, string> = {
 const fadeUp = { hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0 } };
 const stagger = { show: { transition: { staggerChildren: 0.07 } } };
 
-// ─── Stat Card ────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Stat Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 interface StatCardProps {
   icon: React.ReactNode;
@@ -85,7 +85,7 @@ const StatCard: React.FC<StatCardProps> = ({ icon, label, value, sub, gradient, 
   </motion.div>
 );
 
-// ─── Activity Heatmap ─────────────────────────────────────────────────────────
+// â”€â”€â”€ Activity Heatmap â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const ActivityHeatmap: React.FC<{ grid: DashboardStats['activityGrid'] }> = ({ grid }) => {
   const maxCount = Math.max(...grid.map((d) => d.count), 1);
@@ -165,7 +165,7 @@ const ActivityHeatmap: React.FC<{ grid: DashboardStats['activityGrid'] }> = ({ g
   );
 };
 
-// ─── Memory Timeline Item ─────────────────────────────────────────────────────
+// â”€â”€â”€ Memory Timeline Item â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const MemoryItem: React.FC<{
   memory: DashboardStats['memories'][0];
@@ -202,10 +202,10 @@ const MemoryItem: React.FC<{
             id={`delete-memory-${memory.id}`}
             onClick={() => onDelete(memory.id)}
             disabled={isDeleting}
-            className="flex-shrink-0 p-1.5 rounded-lg opacity-0 group-hover:opacity-100 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all text-gray-400 hover:text-red-500"
+            className="flex-shrink-0 p-2 rounded-lg md:opacity-0 md:group-hover:opacity-100 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all text-gray-400 hover:text-red-500 touch-manipulation h-11 w-11 flex items-center justify-center"
             title="Delete memory"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
         <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1.5">{timeAgo(memory.created_at)}</p>
@@ -214,7 +214,7 @@ const MemoryItem: React.FC<{
   );
 };
 
-// ─── Main Dashboard ───────────────────────────────────────────────────────────
+// â”€â”€â”€ Main Dashboard â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const DashboardPage: React.FC = () => {
   const { user } = useAuth();
@@ -270,13 +270,13 @@ const DashboardPage: React.FC = () => {
 
   const streakInfo = streakLabel(stats?.currentStreak ?? 0);
 
-  // ── Loading ────────────────────────────────────────────────────────────────
+  // â”€â”€ Loading â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
           <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
-          <p className="text-gray-500 dark:text-gray-400">Loading your dashboard…</p>
+          <p className="text-gray-500 dark:text-gray-400">Loading your dashboardâ€¦</p>
         </div>
       </div>
     );
@@ -289,7 +289,7 @@ const DashboardPage: React.FC = () => {
           <p className="text-red-500 mb-4">{error}</p>
           <button
             onClick={load}
-            className="flex items-center gap-2 mx-auto px-4 py-2 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors"
+            className="flex items-center gap-2 mx-auto px-4 py-2 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors touch-manipulation h-11"
           >
             <RefreshCw className="w-4 h-4" /> Retry
           </button>
@@ -298,17 +298,17 @@ const DashboardPage: React.FC = () => {
     );
   }
 
-  // ── Render ─────────────────────────────────────────────────────────────────
+  // â”€â”€ Render â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* ── Header ─────────────────────────────────────────────────────────── */}
+      {/* â”€â”€ Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 sticky top-0 z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               id="dashboard-back-btn"
               onClick={() => navigate('/ai-chat')}
-              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors p-2 -ml-2 rounded-lg h-11 touch-manipulation"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Chat
@@ -332,7 +332,7 @@ const DashboardPage: React.FC = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <motion.div initial="hidden" animate="show" variants={stagger} className="space-y-8">
 
-          {/* ── Welcome Banner ────────────────────────────────────────────── */}
+          {/* â”€â”€ Welcome Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <motion.div
             variants={fadeUp}
             className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-primary-600 via-blue-600 to-purple-700 p-8 text-white"
@@ -341,7 +341,7 @@ const DashboardPage: React.FC = () => {
               style={{ backgroundImage: 'radial-gradient(circle at 70% 50%, #fff 0%, transparent 55%)' }} />
             <div className="relative z-10">
               <p className="text-primary-200 text-sm mb-1">{greeting},</p>
-              <h2 className="text-3xl font-black">{firstName}! 👋</h2>
+              <h2 className="text-3xl font-black">{firstName}! ðŸ‘‹</h2>
               <p className="text-primary-200 mt-2 max-w-md">
                 {(stats?.currentStreak ?? 0) > 0
                   ? `You're on a ${stats!.currentStreak}-day streak! Keep the momentum going.`
@@ -350,7 +350,7 @@ const DashboardPage: React.FC = () => {
               <Link
                 to="/ai-chat"
                 id="dashboard-go-chat-btn"
-                className="mt-5 inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm"
+                className="mt-5 inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm touch-manipulation"
               >
                 <MessageSquare className="w-4 h-4" /> Open AI Chat
                 <ChevronRight className="w-4 h-4" />
@@ -358,7 +358,7 @@ const DashboardPage: React.FC = () => {
             </div>
           </motion.div>
 
-          {/* ── SECTION 1: Stat Cards ─────────────────────────────────────── */}
+          {/* â”€â”€ SECTION 1: Stat Cards â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <motion.div variants={stagger} className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
               icon={<MessageSquare className="w-5 h-5 text-white" />}
@@ -378,7 +378,7 @@ const DashboardPage: React.FC = () => {
             />
             <StatCard
               icon={<Flame className="w-5 h-5 text-white" />}
-              label="Current Streak 🔥"
+              label="Current Streak ðŸ”¥"
               value={stats?.currentStreak ?? 0}
               sub={streakInfo.msg}
               gradient="bg-gradient-to-br from-orange-500 to-red-600"
@@ -394,7 +394,7 @@ const DashboardPage: React.FC = () => {
             />
           </motion.div>
 
-          {/* ── SECTION 2: Charts Row ─────────────────────────────────────── */}
+          {/* â”€â”€ SECTION 2: Charts Row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
             {/* Interview sessions chart */}
@@ -411,7 +411,7 @@ const DashboardPage: React.FC = () => {
               </div>
 
               {interviewChartData.length > 0 ? (
-                <ResponsiveContainer width="100%" height={200}>
+                <div className="w-full min-h-[200px]"><ResponsiveContainer width="100%" height={200}>
                   <LineChart data={interviewChartData}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" className="dark:stroke-gray-700" />
                     <XAxis dataKey="name" tick={{ fill: '#94a3b8', fontSize: 11 }} />
@@ -435,7 +435,7 @@ const DashboardPage: React.FC = () => {
                       activeDot={{ r: 6 }}
                     />
                   </LineChart>
-                </ResponsiveContainer>
+                </ResponsiveContainer></div>
               ) : (
                 <div className="h-48 flex flex-col items-center justify-center text-center text-gray-400 dark:text-gray-500">
                   <Trophy className="w-10 h-10 mb-3 opacity-30" />
@@ -445,7 +445,7 @@ const DashboardPage: React.FC = () => {
                     to="/ai-chat"
                     className="mt-3 text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
                   >
-                    Start a mock interview →
+                    Start a mock interview â†’
                   </Link>
                 </div>
               )}
@@ -459,7 +459,7 @@ const DashboardPage: React.FC = () => {
               <div className="flex items-center gap-2 mb-5">
                 <Zap className="w-5 h-5 text-yellow-500" />
                 <div>
-                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">Activity — Last 30 Days</h3>
+                  <h3 className="font-bold text-gray-800 dark:text-white text-sm">Activity â€” Last 30 Days</h3>
                   <p className="text-xs text-gray-400 dark:text-gray-500">Chat sessions per day</p>
                 </div>
               </div>
@@ -505,7 +505,7 @@ const DashboardPage: React.FC = () => {
             </motion.div>
           </div>
 
-          {/* ── Recent Chat Sessions ───────────────────────────────────────── */}
+          {/* â”€â”€ Recent Chat Sessions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           {(stats?.recentSessions ?? []).length > 0 && (
             <motion.div
               variants={fadeUp}
@@ -520,7 +520,7 @@ const DashboardPage: React.FC = () => {
                   to="/ai-chat"
                   className="text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
                 >
-                  Open chat →
+                  Open chat â†’
                 </Link>
               </div>
               <div className="space-y-2">
@@ -537,7 +537,7 @@ const DashboardPage: React.FC = () => {
                         {s.title || 'Untitled session'}
                       </p>
                       <p className="text-xs text-gray-400 dark:text-gray-500">
-                        {s.total_messages} messages · {timeAgo(s.created_at)}
+                        {s.total_messages} messages Â· {timeAgo(s.created_at)}
                       </p>
                     </div>
                   </div>
@@ -546,7 +546,7 @@ const DashboardPage: React.FC = () => {
             </motion.div>
           )}
 
-          {/* ── SECTION 3: Memory Timeline ─────────────────────────────────── */}
+          {/* â”€â”€ SECTION 3: Memory Timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <motion.div
             variants={fadeUp}
             className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
@@ -592,7 +592,7 @@ const DashboardPage: React.FC = () => {
                       to="/ai-chat"
                       className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary-600 dark:text-primary-400 hover:underline font-medium"
                     >
-                      Start chatting to build your profile →
+                      Start chatting to build your profile â†’
                     </Link>
                   </motion.div>
                 )}
@@ -607,3 +607,4 @@ const DashboardPage: React.FC = () => {
 };
 
 export default DashboardPage;
+

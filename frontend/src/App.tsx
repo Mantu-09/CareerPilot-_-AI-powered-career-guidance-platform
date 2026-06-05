@@ -2,10 +2,15 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import PageLoader from './components/PageLoader';
+import OfflineIndicator from './components/OfflineIndicator';
+import { Toaster } from 'react-hot-toast';
 
 // Navbar is 44KB — lazy load it since app shell nav covers the initial view
 const Navbar = lazy(() => import('./components/layout/Navbar'));
 const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
+const MobileBottomNav = lazy(() => import('./components/layout/MobileBottomNav'));
+const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 
 // Below-fold / non-visual components — lazy loaded to reduce initial bundle
 const SEORouter = lazy(() => import('./seo/components/SEORouter'));
@@ -81,6 +86,34 @@ const CounselorLayout = lazy(() =>
 );
 
 
+// ── Route prefetch map (6D) ──────────────────────────────────────────────────
+// On hover/touch over bottom-nav or header links we preload the page chunk,
+// making navigation feel instant even on 4G.
+const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
+  '/':              () => import('./pages/HomePage'),
+  '/ai-chat':       () => import('./pages/AIChatPage'),
+  '/exam-calendar': () => import('./pages/ExamCalendarPage'),
+  '/dashboard':     () => import('./pages/DashboardPage'),
+  '/profile':       () => import('./pages/ProfilePage'),
+  '/colleges':      () => import('./pages/CollegesPage'),
+  '/papers':        () => import('./pages/PapersPage'),
+  '/teachers':      () => import('./pages/TeacherSearchPage'),
+  '/counselors':    () => import('./pages/CounselorSearchPage'),
+  '/study-planner': () => import('./pages/StudyPlannerPage'),
+  '/assessment':    () => import('./pages/AssessmentPage'),
+  '/accommodation': () => import('./pages/accommodation/AccommodationSearchPage' as any),
+  '/jobs':          () => import('./pages/JobsPage'),
+};
+
+/**
+ * Prefetch a page chunk by route path. Call on hover or touchstart.
+ * Safe to call multiple times — dynamic import() caches after first load.
+ */
+export function prefetchRoute(path: string): void {
+  const fn = PREFETCH_MAP[path];
+  if (fn) fn().catch(() => { /* non-fatal — silently ignore network errors */ });
+}
+
 // Layout component that conditionally shows sidebar and footer
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
@@ -134,12 +167,14 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Suspense fallback={null}><Navbar /></Suspense>
-      <main className="flex-1">
+      <main className="flex-1 pb-20 md:pb-0">
         <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
         {children}
       </main>
       <Suspense fallback={null}><InternalLinksSection /></Suspense>
       {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
+      <Suspense fallback={null}><MobileBottomNav /></Suspense>
+      <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
     </div>
   );
 };
@@ -151,7 +186,17 @@ function App() {
         <Router>
           <Suspense fallback={null}><SEORouter /></Suspense>
           <Layout>
-          <Suspense fallback={<div className="app-loader"><div className="app-loader-spinner" /></div>}>
+          {/* 8A — Global offline banner */}
+          <OfflineIndicator />
+          {/* 8B — Toast notifications (react-hot-toast) */}
+          <Toaster
+            position="top-center"
+            toastOptions={{
+              duration: 4000,
+              style: { maxWidth: '380px', fontSize: '14px' },
+            }}
+          />
+          <Suspense fallback={<PageLoader />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />

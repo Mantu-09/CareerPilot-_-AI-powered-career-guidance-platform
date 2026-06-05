@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { Send, Loader2, Mic, MicOff, Paperclip, X } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { Send, Loader2, Mic, MicOff, Paperclip, X, Camera } from 'lucide-react';
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -47,7 +47,12 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
   onFileSelect,
   onFileClear,
 }) => {
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef    = useRef<HTMLInputElement>(null); // generic file picker
+  const cameraInputRef  = useRef<HTMLInputElement>(null); // camera direct capture
+
+  // 7A — Mobile upload sheet: show when user taps the paperclip
+  const [showUploadSheet, setShowUploadSheet] = useState(false);
+  const isMobile = typeof window !== 'undefined' && window.matchMedia('(hover: none)').matches;
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -60,17 +65,33 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
     }
 
     onFileSelect(file);
-    // Reset input so same file can be re-selected if needed
-    e.target.value = '';
+    e.target.value = ''; // reset so same file can be re-selected
+    setShowUploadSheet(false);
+  };
+
+  const handleAttachClick = () => {
+    if (isMobile) {
+      // On mobile: show the two-option sheet
+      setShowUploadSheet(true);
+    } else {
+      // On desktop: open file picker directly
+      fileInputRef.current?.click();
+    }
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4 flex-shrink-0">
+    <div
+      className="bg-white dark:bg-gray-800 border-t dark:border-gray-700 px-4 py-4 flex-shrink-0"
+      style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
+    >
       <div className="max-w-3xl mx-auto">
 
-        {/* ── File preview badge ─────────────────────────────────────────── */}
+        {/* ── File preview badge ─────────────────────────────────────────────── */}
         {selectedFile && (
-          <div className="flex items-center gap-2 mb-2 px-1">
+          <div
+            className="flex gap-2 mb-2 px-1 overflow-x-auto pb-1"
+            style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
+          >
             <div className="flex items-center gap-2 bg-blue-50 dark:bg-blue-900/30 border border-blue-200 dark:border-blue-700 rounded-lg px-3 py-1.5 text-xs text-blue-700 dark:text-blue-300 max-w-xs">
               {isAnalyzingFile ? (
                 <Loader2 className="w-3.5 h-3.5 animate-spin flex-shrink-0" />
@@ -95,7 +116,8 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
 
         <div className="relative flex items-end gap-2">
 
-          {/* ── Hidden file input ──────────────────────────────────────────── */}
+          {/* ── Hidden inputs (7A) ──────────────────────────────────────────── */}
+          {/* Generic file picker — desktop + iOS fallback */}
           <input
             ref={fileInputRef}
             type="file"
@@ -104,24 +126,79 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
             onChange={handleFileChange}
             id="marksheet-file-input"
           />
+          {/* Camera capture — opens native camera on Android/iOS */}
+          <input
+            ref={cameraInputRef}
+            type="file"
+            accept="image/*"
+            capture="environment"
+            className="hidden"
+            onChange={handleFileChange}
+            id="marksheet-camera-input"
+          />
 
-          {/* ── Attach file button ─────────────────────────────────────────── */}
-          <button
-            id="attach-file-btn"
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isLoading || isAnalyzingFile || !!selectedFile}
-            className={`p-3.5 rounded-xl transition-all duration-200 flex-shrink-0 ${
-              isLoading || isAnalyzingFile || selectedFile
-                ? 'bg-gray-100 dark:bg-gray-700 text-gray-300 dark:text-gray-600 cursor-not-allowed'
-                : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400'
-            }`}
-            title="Upload marksheet (PDF or image, max 4 MB)"
-          >
-            <Paperclip className="w-5 h-5" />
-          </button>
+          {/* ── Attach file button ────────────────────────────────────────── */}
+          <div className="relative">
+            <button
+              id="attach-file-btn"
+              type="button"
+              onClick={handleAttachClick}
+              disabled={isLoading || isAnalyzingFile || !!selectedFile}
+              className={`p-3.5 rounded-xl transition-all duration-200 flex-shrink-0 touch-manipulation min-h-[44px] min-w-[44px] ${
+                isLoading || isAnalyzingFile || selectedFile
+                  ? 'bg-gray-100 dark:bg-gray-700 text-gray-300 dark:text-gray-600 cursor-not-allowed'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 hover:text-blue-600 dark:hover:text-blue-400'
+              }`}
+              title="Upload marksheet (PDF or image, max 4 MB)"
+            >
+              <Paperclip className="w-5 h-5" />
+            </button>
 
-          {/* ── Textarea ───────────────────────────────────────────────────── */}
+            {/* ── Mobile upload sheet (7A) ─────────────────────────────── */}
+            {showUploadSheet && (
+              <>
+                {/* Backdrop */}
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setShowUploadSheet(false)}
+                />
+                {/* Sheet */}
+                <div className="absolute bottom-full mb-2 left-0 z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden w-52">
+                  <p className="px-4 pt-3 pb-2 text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                    Upload Marksheet
+                  </p>
+                  {/* Take Photo */}
+                  <button
+                    onClick={() => { cameraInputRef.current?.click(); }}
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors touch-manipulation"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center flex-shrink-0">
+                      <Camera className="w-4 h-4 text-violet-600 dark:text-violet-400" />
+                    </span>
+                    <div className="text-left">
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200">📷 Take Photo</p>
+                      <p className="text-[11px] text-gray-400">Opens camera</p>
+                    </div>
+                  </button>
+                  {/* Choose File */}
+                  <button
+                    onClick={() => { fileInputRef.current?.click(); }}
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors touch-manipulation"
+                  >
+                    <span className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
+                      <Paperclip className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                    </span>
+                    <div className="text-left">
+                      <p className="text-sm font-medium text-gray-800 dark:text-gray-200">📁 Choose File</p>
+                      <p className="text-[11px] text-gray-400">PDF, JPG, PNG</p>
+                    </div>
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+
+          {/* ── Textarea ──────────────────────────────────────────────────── */}
           <div className="flex-1 relative">
             <textarea
               ref={inputRef}
@@ -138,7 +215,7 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
               }
               disabled={isLoading || isAnalyzingFile}
               maxLength={4000}
-              className={`w-full resize-none rounded-2xl border bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3.5 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent focus:bg-white dark:focus:bg-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-sm leading-relaxed ${
+              className={`w-full resize-none rounded-2xl border bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 px-4 py-3.5 pr-4 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent focus:bg-white dark:focus:bg-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed text-base leading-relaxed ${
                 isListening
                   ? 'border-red-400 dark:border-red-500 ring-2 ring-red-200 dark:ring-red-900/30'
                   : 'border-gray-200 dark:border-gray-600'
@@ -148,13 +225,13 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
             />
           </div>
 
-          {/* ── Voice input button ─────────────────────────────────────────── */}
+          {/* ── Voice input button ────────────────────────────────────────── */}
           <div className="flex flex-col items-center gap-1 flex-shrink-0">
             <button
               id="voice-input-btn"
               onClick={onMicToggle}
               disabled={!speechSupported || isLoading || isAnalyzingFile}
-              className={`relative p-3.5 rounded-xl transition-all duration-200 ${
+              className={`relative p-3.5 rounded-xl transition-all duration-200 touch-manipulation min-h-[44px] min-w-[44px] ${
                 isListening
                   ? 'bg-red-500 text-white shadow-lg shadow-red-500/30'
                   : speechSupported && !isLoading && !isAnalyzingFile
@@ -208,12 +285,12 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
             )}
           </div>
 
-          {/* ── Send button ────────────────────────────────────────────────── */}
+          {/* ── Send button ───────────────────────────────────────────────── */}
           <button
             id="send-message-btn"
             onClick={onSend}
             disabled={(!value.trim() && !selectedFile) || isLoading || isAnalyzingFile}
-            className={`p-3.5 rounded-xl transition-all duration-200 flex-shrink-0 ${
+            className={`p-3.5 rounded-xl transition-all duration-200 flex-shrink-0 touch-manipulation min-h-[44px] min-w-[44px] ${
               (value.trim() || selectedFile) && !isLoading && !isAnalyzingFile
                 ? 'bg-gradient-to-r from-primary-600 to-blue-600 text-white hover:shadow-lg hover:shadow-primary-500/30 active:scale-95'
                 : 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
@@ -228,7 +305,7 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
           </button>
         </div>
 
-        <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center mt-3">
+        <p className="text-[11px] text-gray-400 dark:text-gray-500 text-center mt-3 hidden md:block">
           Press{' '}
           <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-700 rounded text-gray-500 dark:text-gray-400 font-mono text-[10px]">
             Enter
