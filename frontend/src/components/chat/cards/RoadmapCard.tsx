@@ -76,9 +76,9 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
   const handleShare = async () => {
     if (shareState === 'loading') return;
 
-    // If already succeeded, just re-show the popover
-    if (shareState === 'success') {
-      setShowPopover(true);
+    // If already succeeded, just re-show the popover (or re-trigger native share)
+    if (shareState === 'success' && shareUrl) {
+      await triggerShare(shareUrl);
       return;
     }
 
@@ -88,7 +88,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
       const result = await shareRoadmap(title, { title, steps, exam_date, weeks });
       setShareUrl(result.shareUrl);
       setShareState('success');
-      setShowPopover(true);
+      await triggerShare(result.shareUrl);
     } catch (err: any) {
       const msg = err?.response?.data?.message || "Couldn't create link — try again";
       setShareError(msg);
@@ -96,6 +96,29 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
       // Reset to idle after 3s
       setTimeout(() => setShareState('idle'), 3000);
     }
+  };
+
+  /**
+   * triggerShare — tries the native Web Share API first (Android/iOS share sheet:
+   * WhatsApp, Gmail, Instagram, etc.), then falls back to clipboard popover.
+   */
+  const triggerShare = async (url: string) => {
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'My Career Roadmap — CareerPilot',
+          text: `Check out my AI-generated career plan: "${title}"`,
+          url,
+        });
+        // Native share handled — no need for popover
+        return;
+      } catch (err: any) {
+        // User cancelled or share failed — fall through to popover
+        if (err?.name === 'AbortError') return; // user cancelled intentionally
+      }
+    }
+    // Fallback: show clipboard popover (desktop / unsupported browsers)
+    setShowPopover(true);
   };
 
   const handleCopy = async () => {

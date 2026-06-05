@@ -6,6 +6,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Mobile-Critical Global Styles ───────────────────────────────────────── */
+
+/* Prevent 300ms tap delay on older mobile browsers */
+html {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe area support for notched iPhones */
+:root {
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sat: env(safe-area-inset-top, 0px);
+}
+
+/* Dynamic viewport height — fixes iOS Safari 100vh bug */
+.h-dvh { height: 100dvh; }
+.min-h-dvh { min-height: 100dvh; }
+
+/* Smooth momentum scrolling on iOS */
+.scroll-touch {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+/* Bottom nav spacer — utility for pages that need explicit spacing */
+.pb-safe-bottom {
+  padding-bottom: calc(5rem + var(--sab));
+}
+
+/* ─── iOS Auto-Zoom Prevention (Rule 4) ───────────────────────────────────── */
+/* iOS Safari zooms in when any input has font-size < 16px.
+   This rule enforces 16px on all form controls on touch-primary devices.
+   Applies ONLY on mobile (hover:none = touch device) so desktop text-sm is preserved. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+
+
 /* Custom Base Styles */
 @layer base {
   html {
@@ -55,7 +98,7 @@
 
   .input-field {
     @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 
-           rounded-xl text-gray-700 dark:text-gray-200
+           rounded-xl text-base text-gray-700 dark:text-gray-200
            placeholder-gray-400 dark:placeholder-gray-500 
            focus:outline-none focus:ring-4 focus:ring-primary-100 dark:focus:ring-primary-900/50
            focus:border-primary-400 dark:focus:border-primary-500 transition-all duration-300;
@@ -63,7 +106,7 @@
 
   .input-field-teal {
     @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 
-           rounded-xl text-gray-700 dark:text-gray-200
+           rounded-xl text-base text-gray-700 dark:text-gray-200
            placeholder-gray-400 dark:placeholder-gray-500 
            focus:outline-none focus:ring-4 focus:ring-secondary-100 dark:focus:ring-secondary-900/50
            focus:border-secondary-400 dark:focus:border-secondary-500 transition-all duration-300;

@@ -477,7 +477,7 @@ const StudyPlannerPage: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium whitespace-nowrap transition-all ${
+                className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-medium whitespace-nowrap transition-all touch-manipulation ${
                   activeTab === tab.id
                     ? 'bg-primary-100 text-primary-600'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
@@ -998,7 +998,7 @@ const StudyPlannerPage: React.FC = () => {
                       <button
                         key={w.week}
                         onClick={() => setSelectedWeek(w.week)}
-                        className={`flex-shrink-0 px-4 py-2 rounded-xl font-medium text-sm transition-all ${
+                        className={`flex-shrink-0 px-4 py-2 min-h-[44px] rounded-xl font-medium text-sm transition-all touch-manipulation ${
                           isActive
                             ? 'bg-violet-600 text-white shadow-md shadow-violet-500/30'
                             : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-violet-400 hover:text-violet-600'
@@ -1066,14 +1066,20 @@ const StudyPlannerPage: React.FC = () => {
                             >
                               <button
                                 onClick={() => toggleTask(selectedWeek, task.day, task.subject)}
-                                className={`mt-0.5 w-5 h-5 rounded-md border-2 flex-shrink-0 flex items-center justify-center transition-all ${
+                                className={`mt-0.5 min-w-[44px] min-h-[44px] flex-shrink-0 flex items-center justify-center rounded-md transition-all touch-manipulation ${
                                   done
-                                    ? 'bg-green-500 border-green-500 shadow-sm shadow-green-500/30'
-                                    : 'border-gray-300 dark:border-gray-600 hover:border-violet-500'
+                                    ? 'text-green-500'
+                                    : 'text-gray-300 dark:text-gray-600 hover:text-violet-500'
                                 }`}
                                 aria-label={done ? 'Mark incomplete' : 'Mark complete'}
                               >
-                                {done && <Check className="w-3 h-3 text-white" />}
+                                <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
+                                  done
+                                    ? 'bg-green-500 border-green-500 shadow-sm shadow-green-500/30'
+                                    : 'border-gray-300 dark:border-gray-600 hover:border-violet-500'
+                                }`}>
+                                  {done && <Check className="w-3 h-3 text-white" />}
+                                </div>
                               </button>
 
                               <div className="flex-1 min-w-0">
@@ -1173,7 +1179,7 @@ const StudyPlannerPage: React.FC = () => {
                       type="text"
                       name="title"
                       required
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="e.g., Complete JEE Preparation"
                     />
                   </div>
@@ -1183,7 +1189,7 @@ const StudyPlannerPage: React.FC = () => {
                     <textarea
                       name="description"
                       rows={3}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="Describe your goal..."
                     ></textarea>
                   </div>
@@ -1195,14 +1201,14 @@ const StudyPlannerPage: React.FC = () => {
                         type="date"
                         name="targetDate"
                         required
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
                       <select
                         name="category"
-                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       >
                         <option value="Engineering">Engineering</option>
                         <option value="Medical">Medical</option>

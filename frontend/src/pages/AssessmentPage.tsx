@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -124,7 +124,7 @@ const AssessmentPage: React.FC = () => {
               <Sparkles className="w-4 h-4" />
               Scientifically Designed Assessments
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 break-words">
               Discover Your
               <span className="block mt-2 bg-gradient-to-r from-pink-300 to-yellow-300 bg-clip-text text-transparent">
                 Perfect Career Path
@@ -135,11 +135,11 @@ const AssessmentPage: React.FC = () => {
               interests, and personality traits for informed career decisions.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700">
+              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 touch-manipulation">
                 Start Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </a>
-              <button className="btn-secondary border-white/30 text-white hover:bg-white/10 flex items-center gap-2">
+              <button className="btn-secondary border-white/30 text-white hover:bg-white/10 flex items-center gap-2 touch-manipulation">
                 <Play className="w-5 h-5" />
                 Watch Demo
               </button>
@@ -191,7 +191,7 @@ const AssessmentPage: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {assessments.map((assessment, index) => (
               <motion.div
                 key={assessment.id}
@@ -241,7 +241,7 @@ const AssessmentPage: React.FC = () => {
                   <Link
                     to="/assessment/take"
                     onClick={() => trackEvent('assessment_started', { assessment_id: assessment.id, assessment_title: assessment.title })}
-                    className={`w-full btn-primary bg-gradient-to-r ${assessment.color} border-none flex items-center justify-center gap-2`}
+                    className={`w-full btn-primary bg-gradient-to-r ${assessment.color} border-none flex items-center justify-center gap-2 touch-manipulation py-4`}
                   >
                     Start Assessment
                     <ArrowRight className="w-4 h-4" />
@@ -286,9 +286,9 @@ const AssessmentPage: React.FC = () => {
                 </ul>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">₹999</div>
-                <div className="text-white/60 line-through text-sm mb-4">₹1,499</div>
-                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100">
+                <div className="text-4xl font-bold mb-2">â‚¹999</div>
+                <div className="text-white/60 line-through text-sm mb-4">â‚¹1,499</div>
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 touch-manipulation">
                   Get Complete Package
                 </Link>
               </div>
@@ -315,7 +315,7 @@ const AssessmentPage: React.FC = () => {
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {benefits.map((benefit, index) => (
               <motion.div
                 key={index}
@@ -397,7 +397,7 @@ const AssessmentPage: React.FC = () => {
             <p className="text-xl text-white/80 mb-8">
               Join over 100,000 students who have found clarity in their career journey
             </p>
-            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 inline-flex items-center">
+            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
               Start Free Assessment
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>
@@ -409,3 +409,4 @@ const AssessmentPage: React.FC = () => {
 };
 
 export default AssessmentPage;
+

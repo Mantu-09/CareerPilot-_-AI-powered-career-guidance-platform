@@ -282,7 +282,7 @@ const HomePage: React.FC = () => {
                   <p className="text-gray-600 leading-relaxed">
                     {feature.description}
                   </p>
-                  <div className="mt-4 flex items-center gap-2 text-primary-600 font-medium opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="mt-4 flex items-center gap-2 text-primary-600 font-medium md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                     Learn More <ArrowRight className="w-4 h-4" />
                   </div>
                 </Link>
@@ -427,7 +427,7 @@ const HomePage: React.FC = () => {
             <div className="group perspective-1000"
             >
               {/* Flip Card Container */}
-              <div className="relative w-80 h-[420px] transition-transform duration-700 transform-style-preserve-3d group-hover:rotate-y-180">
+              <div className="relative w-72 sm:w-80 h-[420px] transition-transform duration-700 transform-style-preserve-3d group-hover:rotate-y-180 group-active:rotate-y-180">
                 {/* Front Side - Photo */}
                 <div className="absolute inset-0 backface-hidden">
                   <div className="w-full h-full rounded-3xl overflow-hidden shadow-2xl border-4 border-white/10">
@@ -442,7 +442,7 @@ const HomePage: React.FC = () => {
                     <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                       <p className="text-sm font-medium text-purple-300 mb-1">Founder & CEO</p>
                       <h3 className="text-2xl font-bold">Mantu Kumar</h3>
-                      <p className="text-white/70 text-sm mt-1">Hover to know more →</p>
+                      <p className="text-white/70 text-sm mt-1"><span className="hidden sm:inline">Hover</span><span className="sm:hidden">Tap</span> to know more →</p>
                     </div>
                   </div>
                 </div>
@@ -477,13 +477,13 @@ const HomePage: React.FC = () => {
                     
                     {/* Social Links */}
                     <div className="flex justify-center gap-4 mt-6">
-                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Linkedin className="w-5 h-5 text-white" />
                       </a>
-                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-colors">
+                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
                       </button>
                     </div>

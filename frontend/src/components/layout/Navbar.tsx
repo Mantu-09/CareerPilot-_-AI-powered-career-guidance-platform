@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
+import { prefetchRoute } from '../../App';
 const AISearchBar = lazy(() => import('../ai/AISearchBar'));
 const NotificationDropdown = lazy(() => import('../rentmate/NotificationDropdown'));
 
@@ -444,7 +445,7 @@ const Navbar: React.FC = () => {
                         <h3 className="text-xs font-semibold text-slate-400 dark:text-slate-500 tracking-wider mb-4">{section.title}</h3>
                         <div className="space-y-1">
                           {section.items?.map((item, itemIdx) => (
-                            <Link key={itemIdx} to={item.to} className="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors group">
+                            <Link key={itemIdx} to={item.to} onMouseEnter={() => prefetchRoute(item.to)} className="flex items-start gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors group">
                               <div className="w-9 h-9 bg-slate-100 dark:bg-gray-800 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/50 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors">
                                 <item.icon className="w-4 h-4 text-slate-500 dark:text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
                               </div>

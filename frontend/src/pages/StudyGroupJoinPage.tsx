@@ -52,7 +52,7 @@ const StudyGroupJoinPage: React.FC = () => {
 
   if (loading || isLoading) {
     return (
-      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center pb-24 md:pb-0">
         <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -60,7 +60,7 @@ const StudyGroupJoinPage: React.FC = () => {
 
   if (error || !group) {
     return (
-      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4">
+      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4 pb-24 md:pb-0">
         <div className="text-center">
           <div className="text-6xl mb-4">😕</div>
           <h2 className="text-xl font-bold text-white mb-2">Group Not Found</h2>
@@ -80,7 +80,7 @@ const StudyGroupJoinPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4">
+    <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4 pb-24 md:pb-0">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
         className="max-w-md w-full">
 

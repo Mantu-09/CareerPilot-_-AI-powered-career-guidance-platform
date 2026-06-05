@@ -196,7 +196,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden flex"
       >
         <div className="relative w-72 h-52 flex-shrink-0">
-          <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover" />
+          <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover" />
           <button
             onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -311,7 +311,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
       className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group"
     >
       <div className="relative h-36">
-        <img src={primaryImage} alt={property.property_name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         <button
           onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}

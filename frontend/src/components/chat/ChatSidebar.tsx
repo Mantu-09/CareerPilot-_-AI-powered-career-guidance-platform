@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, Pin, Clock, Brain, Trash2, BarChart2 } from 'lucide-react';
+import { MessageSquare, Pin, Clock, Brain, Trash2, BarChart2, RefreshCw } from 'lucide-react';
 import { ChatSession } from '../../types/chat';
 
 // ─── Props ────────────────────────────────────────────────────────────────────
@@ -17,6 +17,8 @@ export interface ChatSidebarProps {
   onDeleteSession: (id: string, e: React.MouseEvent) => void;
   onCloseMobile: () => void;
   formatTimestamp: (d: Date) => string;
+  /** 7D: called when user pulls to refresh the sessions list */
+  onRefreshSessions?: () => Promise<void>;
 }
 
 // ─── SessionItem ──────────────────────────────────────────────────────────────
@@ -48,29 +50,123 @@ const SessionItem: React.FC<SessionItemProps> = ({ session, isActive, onLoad, on
           {formatTimestamp(session.timestamp)}
         </div>
       </div>
-      <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
+      <div className="flex items-center gap-1 md:opacity-0 md:group-hover:opacity-100 transition-opacity flex-shrink-0">
         <button
           onClick={(e) => onPin(session.id, e)}
-          className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+          className="p-2 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
           title={session.isPinned ? 'Unpin' : 'Pin'}
         >
           <Pin
-            className={`w-3.5 h-3.5 ${
+            className={`w-4 h-4 ${
               session.isPinned ? 'text-primary-600 fill-primary-600' : 'text-gray-500 dark:text-gray-400'
             }`}
           />
         </button>
         <button
           onClick={(e) => onDelete(session.id, e)}
-          className="p-1 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg transition-colors"
+          className="p-2 hover:bg-red-100 dark:hover:bg-red-900/30 rounded-lg transition-colors"
           title="Delete"
         >
-          <Trash2 className="w-3.5 h-3.5 text-red-500" />
+          <Trash2 className="w-4 h-4 text-red-500" />
         </button>
       </div>
     </div>
   </div>
 );
+
+// ─── PullToRefresh wrapper (7D) ───────────────────────────────────────────────
+// Wraps the scrollable session list. When user drags down > 60px from the top,
+// a spinner appears and onRefresh() is called.
+
+const PULL_THRESHOLD = 60; // px
+
+interface PullToRefreshProps {
+  onRefresh: () => Promise<void>;
+  children: React.ReactNode;
+}
+
+const PullToRefresh: React.FC<PullToRefreshProps> = ({ onRefresh, children }) => {
+  const [pullDistance, setPullDistance] = useState(0);
+  const [refreshing, setRefreshing] = useState(false);
+  const startYRef  = useRef<number | null>(null);
+  const scrollRef  = useRef<HTMLDivElement>(null);
+  const isPulling  = useRef(false);
+
+  const onTouchStart = useCallback((e: React.TouchEvent) => {
+    // Only start pull gesture when scrolled to top
+    if (scrollRef.current && scrollRef.current.scrollTop === 0) {
+      startYRef.current = e.touches[0].clientY;
+      isPulling.current = true;
+    }
+  }, []);
+
+  const onTouchMove = useCallback((e: React.TouchEvent) => {
+    if (!isPulling.current || startYRef.current === null) return;
+    const delta = e.touches[0].clientY - startYRef.current;
+    if (delta > 0) {
+      // Apply rubber-band damping: distance * 0.4
+      setPullDistance(Math.min(delta * 0.4, PULL_THRESHOLD + 20));
+      // Prevent page scroll while pulling
+      if (delta > 8) e.preventDefault();
+    }
+  }, []);
+
+  const onTouchEnd = useCallback(async () => {
+    if (!isPulling.current) return;
+    isPulling.current = false;
+    startYRef.current = null;
+
+    if (pullDistance >= PULL_THRESHOLD && !refreshing) {
+      setPullDistance(PULL_THRESHOLD); // lock at threshold while refreshing
+      setRefreshing(true);
+      try {
+        await onRefresh();
+      } finally {
+        setRefreshing(false);
+        setPullDistance(0);
+      }
+    } else {
+      setPullDistance(0);
+    }
+  }, [pullDistance, refreshing, onRefresh]);
+
+  const showIndicator = pullDistance > 10 || refreshing;
+  const progress = Math.min(pullDistance / PULL_THRESHOLD, 1);
+
+  return (
+    <div className="flex-1 overflow-hidden relative flex flex-col">
+      {/* Pull indicator */}
+      <div
+        className="flex items-center justify-center overflow-hidden transition-all duration-200 flex-shrink-0"
+        style={{ height: showIndicator ? Math.min(pullDistance, PULL_THRESHOLD) : 0 }}
+      >
+        <div
+          className={`flex items-center gap-2 text-xs text-primary-600 dark:text-primary-400 font-medium ${
+            refreshing ? 'opacity-100' : 'opacity-70'
+          }`}
+        >
+          <RefreshCw
+            className={`w-4 h-4 transition-transform duration-200 ${refreshing ? 'animate-spin' : ''}`}
+            style={{ transform: refreshing ? undefined : `rotate(${progress * 360}deg)` }}
+          />
+          {refreshing ? 'Refreshing...' : progress >= 1 ? 'Release to refresh' : 'Pull to refresh'}
+        </div>
+      </div>
+
+      {/* Scrollable content */}
+      <div
+        ref={scrollRef}
+        className="flex-1 overflow-y-auto p-4"
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        style={{ touchAction: pullDistance > 0 ? 'none' : 'pan-y' }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
 
 // ─── Inner content (shared between desktop and mobile) ────────────────────────
 
@@ -82,28 +178,14 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
   onPinSession,
   onDeleteSession,
   formatTimestamp,
-}) => (
-  <>
-    <div className="p-4 border-b dark:border-gray-700 flex-shrink-0 space-y-2">
-      <button
-        id="new-chat-btn"
-        onClick={onNewChat}
-        className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-200 active:scale-[0.98]"
-      >
-        <MessageSquare className="w-5 h-5" />
-        New Chat
-      </button>
-      <Link
-        id="sidebar-dashboard-btn"
-        to="/dashboard"
-        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-gray-700/60 text-gray-600 dark:text-gray-300 rounded-xl font-medium hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200 text-sm"
-      >
-        <BarChart2 className="w-4 h-4" />
-        My Progress
-      </Link>
-    </div>
+  onRefreshSessions,
+}) => {
+  const handleRefresh = useCallback(async () => {
+    if (onRefreshSessions) await onRefreshSessions();
+  }, [onRefreshSessions]);
 
-    <div className="flex-1 overflow-y-auto p-4">
+  const sessionList = (
+    <>
       {/* Pinned */}
       {sessions.filter((s) => s.isPinned).length > 0 && (
         <div className="mb-4">
@@ -157,17 +239,51 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
           </div>
         )}
       </div>
-    </div>
+    </>
+  );
 
-    <div className="p-4 border-t dark:border-gray-700 flex-shrink-0">
-      <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-        <Brain className="w-5 h-5 text-primary-500" />
-        <span className="font-medium">CareerPilot AI v3.0</span>
+  return (
+    <>
+      <div className="p-4 border-b dark:border-gray-700 flex-shrink-0 space-y-2">
+        <button
+          id="new-chat-btn"
+          onClick={onNewChat}
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-gradient-to-r from-primary-600 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg hover:shadow-primary-500/25 transition-all duration-200 active:scale-[0.98]"
+        >
+          <MessageSquare className="w-5 h-5" />
+          New Chat
+        </button>
+        <Link
+          id="sidebar-dashboard-btn"
+          to="/dashboard"
+          className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-100 dark:bg-gray-700/60 text-gray-600 dark:text-gray-300 rounded-xl font-medium hover:bg-primary-50 dark:hover:bg-primary-900/20 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200 text-sm"
+        >
+          <BarChart2 className="w-4 h-4" />
+          My Progress
+        </Link>
       </div>
-      <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Powered by Gemini + RAG</p>
-    </div>
-  </>
-);
+
+      {/* Sessions list — pull-to-refresh on mobile when onRefreshSessions is wired */}
+      {onRefreshSessions ? (
+        <PullToRefresh onRefresh={handleRefresh}>
+          {sessionList}
+        </PullToRefresh>
+      ) : (
+        <div className="flex-1 overflow-y-auto p-4">
+          {sessionList}
+        </div>
+      )}
+
+      <div className="p-4 border-t dark:border-gray-700 flex-shrink-0">
+        <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+          <Brain className="w-5 h-5 text-primary-500" />
+          <span className="font-medium">CareerPilot AI v3.0</span>
+        </div>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Powered by Gemini + RAG</p>
+      </div>
+    </>
+  );
+};
 
 // ─── Main export (renders both desktop and mobile variants) ───────────────────
 
@@ -182,6 +298,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
   onDeleteSession,
   onCloseMobile,
   formatTimestamp,
+  onRefreshSessions,
 }) => {
   const contentProps = {
     sessions,
@@ -191,6 +308,7 @@ const ChatSidebar: React.FC<ChatSidebarProps> = ({
     onPinSession,
     onDeleteSession,
     formatTimestamp,
+    onRefreshSessions,
   };
 
   return (

@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Compass, ArrowRight, Eye, AlertCircle, Loader2 } from 'lucide-react';
 import { getSharedRoadmap, SharedRoadmapData } from '../services/aiApi';
 import RoadmapCard from '../components/chat/cards/RoadmapCard';
 
-// ─── Page ──────────────────────────────────────────────────────────────────────
+// â”€â”€â”€ Page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const SharedRoadmapPage: React.FC = () => {
   const { shareId } = useParams<{ shareId: string }>();
@@ -23,7 +23,7 @@ const SharedRoadmapPage: React.FC = () => {
         setData(result);
         setState('found');
         // Update page title
-        document.title = `${result.title} — CareerPilot`;
+        document.title = `${result.title} â€” CareerPilot`;
       })
       .catch((err) => {
         const status = err?.response?.status;
@@ -32,11 +32,11 @@ const SharedRoadmapPage: React.FC = () => {
   }, [shareId]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/40 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
-      {/* ── Minimal Header ──────────────────────────────────────────────────── */}
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/40 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 pb-24 md:pb-0">
+      {/* â”€â”€ Minimal Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-          <Link to="/" className="flex items-center gap-2 group">
+          <Link to="/" className="flex items-center gap-2 group touch-manipulation">
             <div className="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-violet-400/30 transition-shadow">
               <Compass className="w-4 h-4 text-white" />
             </div>
@@ -50,7 +50,7 @@ const SharedRoadmapPage: React.FC = () => {
         </div>
       </header>
 
-      {/* ── Main Content ────────────────────────────────────────────────────── */}
+      {/* â”€â”€ Main Content â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <main className="max-w-2xl mx-auto px-4 py-10">
 
         {/* Loading */}
@@ -59,7 +59,7 @@ const SharedRoadmapPage: React.FC = () => {
             <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-md">
               <Loader2 className="w-6 h-6 text-white animate-spin" />
             </div>
-            <p className="text-gray-500 dark:text-gray-400 text-sm">Loading career roadmap…</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">Loading career roadmapâ€¦</p>
           </div>
         )}
 
@@ -81,7 +81,7 @@ const SharedRoadmapPage: React.FC = () => {
             </div>
             <Link
               to="/ai-chat"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white text-sm font-semibold hover:from-violet-700 hover:to-purple-700 transition-all shadow-md shadow-violet-500/20"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 text-white text-sm font-semibold hover:from-violet-700 hover:to-purple-700 transition-all shadow-md shadow-violet-500/20 touch-manipulation h-11"
             >
               Create Your Own Roadmap
               <ArrowRight className="w-4 h-4" />
@@ -122,13 +122,13 @@ const SharedRoadmapPage: React.FC = () => {
               <p className="text-violet-100 text-xs font-medium uppercase tracking-wider mb-1">
                 This career roadmap was created with
               </p>
-              <h3 className="text-white text-xl font-bold mb-1">CareerPilot AI</h3>
+              <h3 className="text-white text-xl font-bold mb-1 break-words">CareerPilot AI</h3>
               <p className="text-violet-200 text-sm mb-5">
-                Get personalised career guidance, college recommendations, mock interviews and more — completely free.
+                Get personalised career guidance, college recommendations, mock interviews and more â€” completely free.
               </p>
               <Link
                 to="/ai-chat"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-violet-700 font-bold text-sm hover:bg-violet-50 transition-colors shadow-md"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-violet-700 font-bold text-sm hover:bg-violet-50 transition-colors shadow-md touch-manipulation h-11"
               >
                 Get Your Free Career Guidance
                 <ArrowRight className="w-4 h-4" />
@@ -138,12 +138,13 @@ const SharedRoadmapPage: React.FC = () => {
         )}
       </main>
 
-      {/* ── Footer ──────────────────────────────────────────────────────────── */}
+      {/* â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
       <footer className="text-center py-8 text-xs text-gray-400 dark:text-gray-600">
-        © {new Date().getFullYear()} CareerPilot — AI-Powered Career Guidance for Indian Students
+        Â© {new Date().getFullYear()} CareerPilot â€” AI-Powered Career Guidance for Indian Students
       </footer>
     </div>
   );
 };
 
 export default SharedRoadmapPage;
+

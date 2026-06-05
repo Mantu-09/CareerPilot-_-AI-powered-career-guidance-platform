@@ -29,6 +29,8 @@ import {
 } from '../services/aiApi';
 import { getSEOMetadata, useSEO } from '../seo';
 import { trackAIChatInitiated } from '../utils/analytics';
+import { hapticLight, hapticMedium, hapticDouble } from '../utils/haptics';
+import toast from 'react-hot-toast';
 import { useAuth } from '../context/AuthContext';
 import { Message, ChatSession, SuggestedPrompt } from '../types/chat';
 
@@ -63,6 +65,18 @@ const AIChatPage: React.FC = () => {
   const isFirstMessageRef = useRef<boolean>(false);
   // Store user text at send time so onDone closure can access it
   const firstUserTextRef = useRef<string>('');
+  // Keyboard-aware composer ref (keeps composer above virtual keyboard on mobile)
+  const composerWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleViewportResize = () => {
+      if (!composerWrapRef.current || !window.visualViewport) return;
+      const keyboardHeight = Math.max(0, window.innerHeight - window.visualViewport.height);
+      composerWrapRef.current.style.paddingBottom = keyboardHeight > 0 ? `${keyboardHeight}px` : '';
+    };
+    window.visualViewport?.addEventListener('resize', handleViewportResize);
+    return () => window.visualViewport?.removeEventListener('resize', handleViewportResize);
+  }, []);
 
   // ─── File Upload State ────────────────────────────────────────────────────
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -197,6 +211,7 @@ const AIChatPage: React.FC = () => {
     // If already listening, stop
     if (isListening && recognitionRef.current) {
       recognitionRef.current.stop();
+      hapticDouble(); // 7C — mic stopped
       return;
     }
 
@@ -206,7 +221,7 @@ const AIChatPage: React.FC = () => {
     recognition.interimResults = true;
     recognition.lang = voiceLang;
 
-    recognition.onstart = () => setIsListening(true);
+    recognition.onstart = () => { setIsListening(true); hapticMedium(); }; // 7C — mic started
     recognition.onend = () => {
       setIsListening(false);
       recognitionRef.current = null;
@@ -492,10 +507,66 @@ const AIChatPage: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // ─── Pending message queue (offline support, 8B) ─────────────────────────
+  const PENDING_KEY = 'careerpilot_pending_messages';
+
+  type PendingMessage = { id: string; text: string; sessionId: string; ts: number };
+
+  const enqueuePendingMessage = (text: string) => {
+    try {
+      const stored = localStorage.getItem(PENDING_KEY);
+      const queue: PendingMessage[] = stored ? JSON.parse(stored) : [];
+      queue.push({ id: `pm_${Date.now()}`, text, sessionId: currentSessionId, ts: Date.now() });
+      localStorage.setItem(PENDING_KEY, JSON.stringify(queue));
+    } catch { /* non-fatal */ }
+  };
+
+  const flushPendingMessages = useCallback(async () => {
+    try {
+      const stored = localStorage.getItem(PENDING_KEY);
+      if (!stored) return;
+      const queue: PendingMessage[] = JSON.parse(stored);
+      if (queue.length === 0) return;
+
+      // Clear queue immediately so duplicate sends don’t occur on repeated online events
+      localStorage.removeItem(PENDING_KEY);
+
+      toast.success(`⌛ Sending ${queue.length} queued message${queue.length > 1 ? 's' : ''}…`, { duration: 3000 });
+      for (const pending of queue) {
+        // Small delay between messages to avoid hammering the API
+        await new Promise((r) => setTimeout(r, 500));
+        await handleSendMessage(pending.text);
+      }
+    } catch { /* non-fatal */ }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentSessionId]);
+
+  // Auto-send queued messages when device comes back online
+  useEffect(() => {
+    const handleOnline = () => {
+      flushPendingMessages();
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [flushPendingMessages]);
+
   // ─── Send Message ─────────────────────────────────────────────────────────
   const handleSendMessage = async (messageText?: string, ivConfig?: InterviewConfig) => {
     const text = messageText || inputValue.trim();
     if (!text || isLoading) return;
+
+    // ── 8B — Offline guard ──────────────────────────────────────────────────
+    if (!navigator.onLine) {
+      enqueuePendingMessage(text);
+      setInputValue('');
+      resetTextareaHeight();
+      toast('📶 No internet connection. Your message will send automatically when you’re back online.', {
+        icon: '⏳',
+        style: { background: '#1e293b', color: '#f8fafc' },
+        duration: 5000,
+      });
+      return;
+    }
 
     // Detect stop/exit keywords during interview
     const exitKeywords = ['stop', 'exit', 'quit', 'end interview', 'cancel interview'];
@@ -516,6 +587,7 @@ const AIChatPage: React.FC = () => {
     setShowWelcome(false);
     setInputValue('');
     resetTextareaHeight();
+    hapticLight(); // 7C — message sent
 
     const userMessage: Message = {
       id: `msg_${Date.now()}`,
@@ -656,7 +728,7 @@ const AIChatPage: React.FC = () => {
   // ─── Render ────────────────────────────────────────────────────────────────
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
-      <div className="flex h-[calc(100vh-64px)] relative">
+      <div className="flex h-[calc(100dvh-64px)] md:h-[calc(100vh-64px)] relative">
 
         {/* ── Sidebar (desktop + mobile) ────────────────────────────────── */}
         <ChatSidebar
@@ -670,6 +742,11 @@ const AIChatPage: React.FC = () => {
           onDeleteSession={deleteSession}
           onCloseMobile={() => setMobileSidebarOpen(false)}
           formatTimestamp={formatTimestamp}
+          onRefreshSessions={async () => {
+            // 7D — pull-to-refresh: reload sessions from localStorage
+            await new Promise((r) => setTimeout(r, 400)); // brief delay for UX
+            setSessions(loadSessions());
+          }}
         />
 
         {/* ── Main Chat Area ───────────────────────────────────────────── */}
@@ -681,7 +758,7 @@ const AIChatPage: React.FC = () => {
               <button
                 id="mobile-sidebar-btn"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors md:hidden"
+                className="p-2 h-11 w-11 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation md:hidden"
                 title="Open chat history"
               >
                 <PanelLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
@@ -819,7 +896,7 @@ const AIChatPage: React.FC = () => {
                 </AnimatePresence>
               </>
             ) : (
-              <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
+              <div className="max-w-3xl mx-auto px-3 sm:px-4 py-6 space-y-6">
                 {/* Hidden print header — shown only during window.print() */}
                 <div className="print-header">
                   <h1>CareerPilot — Career Guidance Session</h1>
@@ -862,24 +939,26 @@ const AIChatPage: React.FC = () => {
             )}
           </div>
 
-          {/* Composer Bar */}
-          <ComposerBar
-            inputRef={inputRef}
-            value={inputValue}
-            isLoading={isLoading}
-            isListening={isListening}
-            voiceLang={voiceLang}
-            speechSupported={speechSupported}
-            selectedFile={selectedFile}
-            isAnalyzingFile={isAnalyzingFile}
-            onChange={handleInputChange}
-            onSend={handleSendMessage}
-            onKeyDown={handleKeyPress}
-            onMicToggle={startVoice}
-            onLangChange={setVoiceLang}
-            onFileSelect={handleFileSelect}
-            onFileClear={handleFileClear}
-          />
+          {/* Composer Bar — keyboard-aware wrapper keeps it above virtual keyboard */}
+          <div ref={composerWrapRef} className="flex-shrink-0">
+            <ComposerBar
+              inputRef={inputRef}
+              value={inputValue}
+              isLoading={isLoading}
+              isListening={isListening}
+              voiceLang={voiceLang}
+              speechSupported={speechSupported}
+              selectedFile={selectedFile}
+              isAnalyzingFile={isAnalyzingFile}
+              onChange={handleInputChange}
+              onSend={handleSendMessage}
+              onKeyDown={handleKeyPress}
+              onMicToggle={startVoice}
+              onLangChange={setVoiceLang}
+              onFileSelect={handleFileSelect}
+              onFileClear={handleFileClear}
+            />
+          </div>
         </div>
       </div>
     </div>
