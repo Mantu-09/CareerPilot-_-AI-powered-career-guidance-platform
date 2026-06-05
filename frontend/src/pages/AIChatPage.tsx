@@ -726,7 +726,7 @@ const AIChatPage: React.FC = () => {
 
   // ─── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
+    <div className="min-h-screen" style={{ background: '#111111' }}>
       <div className="flex h-[calc(100dvh-64px)] md:h-[calc(100vh-64px)] relative">
 
         {/* ── Sidebar (desktop + mobile) ────────────────────────────────── */}
@@ -749,51 +749,47 @@ const AIChatPage: React.FC = () => {
         />
 
         {/* ── Main Chat Area ───────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col min-w-0">
-          {/* Header */}
-          <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 px-4 py-3 flex items-center justify-between flex-shrink-0">
-            <div className="flex items-center gap-3">
+        <div className="flex-1 flex flex-col min-w-0" style={{ background: '#111111' }}>
+          {/* Header — minimal dark bar like Claude */}
+          <div
+            className="px-4 py-3 flex items-center justify-between flex-shrink-0"
+            style={{ borderBottom: '1px solid #1e1e1e' }}
+          >
+            <div className="flex items-center gap-2">
               {/* Mobile menu button */}
               <button
                 id="mobile-sidebar-btn"
                 onClick={() => setMobileSidebarOpen(true)}
-                className="p-2 h-11 w-11 flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation md:hidden"
+                className="p-2 h-9 w-9 flex items-center justify-center rounded-lg transition-colors touch-manipulation md:hidden"
+                style={{ color: '#666' }}
                 title="Open chat history"
               >
-                <PanelLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                <PanelLeft className="w-5 h-5" />
               </button>
-              {/* Desktop toggle */}
+              {/* Desktop sidebar toggle */}
               <button
                 id="toggle-sidebar-btn"
                 onClick={() => setShowSidebar(!showSidebar)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors hidden md:block"
+                className="p-2 rounded-lg transition-colors hidden md:flex items-center justify-center"
+                style={{ color: '#666' }}
                 title={showSidebar ? 'Hide sidebar' : 'Show sidebar'}
               >
                 {showSidebar ? (
-                  <PanelLeftClose className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  <PanelLeftClose className="w-5 h-5" />
                 ) : (
-                  <PanelLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
+                  <PanelLeft className="w-5 h-5" />
                 )}
               </button>
-              <div className="flex items-center gap-2">
-                <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-blue-600 rounded-xl flex items-center justify-center shadow-md">
-                  <Bot className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h1 className="font-semibold text-gray-800 dark:text-white text-base">CareerPilot AI</h1>
-                  <div className="flex items-center gap-1.5 text-xs text-green-600 dark:text-green-400">
-                    <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    Online &bull; Searches across all platform data
-                  </div>
-                </div>
-              </div>
             </div>
-            <div className="flex items-center gap-2">
+
+            {/* Right actions */}
+            <div className="flex items-center gap-1">
               {isLoading && (
                 <button
                   id="stop-generation-btn"
                   onClick={handleStopGeneration}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/50 transition-colors font-medium border border-red-200 dark:border-red-800"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium"
+                  style={{ background: '#2a1a1a', color: '#f87171', border: '1px solid #3a2020' }}
                 >
                   <Square className="w-3 h-3 fill-current" />
                   Stop
@@ -807,12 +803,12 @@ const AIChatPage: React.FC = () => {
                   setTimeout(() => inputRef.current?.focus(), 50);
                 }}
               />
-              {/* Export as PDF — only shown when a session is active */}
               {!showWelcome && (
                 <button
                   id="export-pdf-btn"
                   onClick={handleExportPDF}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
+                  className="p-2 rounded-lg transition-colors"
+                  style={{ color: '#666' }}
                   title="Export chat as PDF"
                 >
                   <Printer className="w-5 h-5" />
@@ -821,7 +817,8 @@ const AIChatPage: React.FC = () => {
               <button
                 id="new-chat-header-btn"
                 onClick={startNewChat}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
+                className="p-2 rounded-lg transition-colors"
+                style={{ color: '#666' }}
                 title="New chat"
               >
                 <Trash2 className="w-5 h-5" />
@@ -861,7 +858,7 @@ const AIChatPage: React.FC = () => {
           </AnimatePresence>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto">
+          <div className="flex-1 overflow-y-auto flex flex-col" style={{ background: '#111111' }}>
             {showWelcome ? (
               <>
                 <WelcomeScreen
@@ -918,13 +915,13 @@ const AIChatPage: React.FC = () => {
                 ))}
 
 
-                {/* Typing indicator - only when no content yet */}
+                {/* Typing indicator */}
                 {isLoading && messages[messages.length - 1]?.content === '' && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary-500 to-blue-600 flex items-center justify-center shadow-sm">
-                      <Bot className="w-5 h-5 text-white" />
+                    <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}>
+                      <Bot className="w-4 h-4 text-white" />
                     </div>
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl px-5 py-4 shadow-soft border border-gray-100 dark:border-gray-700">
+                    <div className="rounded-2xl px-5 py-4" style={{ background: '#1e1e1e', border: '1px solid #2a2a2a' }}>
                       <div className="flex gap-1.5 items-center">
                         <span className="typing-dot typing-dot-delay-0" />
                         <span className="typing-dot typing-dot-delay-150" />
