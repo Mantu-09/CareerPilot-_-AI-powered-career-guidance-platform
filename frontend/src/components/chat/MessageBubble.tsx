@@ -74,14 +74,15 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
             style={oneDark as any}
             language={match![1]}
             PreTag="div"
-            className="rounded-lg text-sm my-3 overflow-x-auto"
+            className="rounded-xl text-sm my-3 overflow-x-auto"
             {...props}
           >
             {String(children).replace(/\n$/, '')}
           </SyntaxHighlighter>
         ) : (
           <code
-            className="bg-gray-100 dark:bg-gray-700 text-pink-600 dark:text-pink-400 px-1.5 py-0.5 rounded text-sm font-mono"
+            className="px-1.5 py-0.5 rounded text-sm font-mono"
+            style={{ background: '#2a2a2a', color: '#c084fc' }}
             {...props}
           >
             {children}
@@ -97,27 +98,26 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
         </div>
       ),
       thead: ({ children }) => (
-        <thead className="bg-gray-50 dark:bg-gray-800">{children}</thead>
+        <thead style={{ background: '#1a1a1a' }}>{children}</thead>
       ),
       th: ({ children }) => (
-        <th className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-left font-semibold text-gray-700 dark:text-gray-300">
+        <th className="px-3 py-2 text-left font-semibold text-sm" style={{ border: '1px solid #2a2a2a', color: '#d1d5db' }}>
           {children}
         </th>
       ),
       td: ({ children }) => (
-        <td className="border border-gray-200 dark:border-gray-700 px-3 py-2 text-gray-600 dark:text-gray-400">
+        <td className="px-3 py-2 text-sm" style={{ border: '1px solid #2a2a2a', color: '#9ca3af' }}>
           {children}
         </td>
       ),
-      // Headings
       h1: ({ children }) => (
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white mt-4 mb-2">{children}</h1>
+        <h1 className="text-xl font-bold mt-5 mb-2" style={{ color: '#f3f4f6' }}>{children}</h1>
       ),
       h2: ({ children }) => (
-        <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mt-4 mb-2">{children}</h2>
+        <h2 className="text-lg font-bold mt-4 mb-2" style={{ color: '#e5e7eb' }}>{children}</h2>
       ),
       h3: ({ children }) => (
-        <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 mt-3 mb-1">{children}</h3>
+        <h3 className="text-base font-semibold mt-3 mb-1" style={{ color: '#e5e7eb' }}>{children}</h3>
       ),
       // Links
       a: ({ href, children }) => {
@@ -125,7 +125,8 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
         return (
           <a
             {...linkProps}
-            className="text-blue-600 dark:text-blue-400 hover:underline font-medium"
+            className="hover:underline font-medium"
+            style={{ color: '#a78bfa' }}
           >
             {children}
           </a>
@@ -133,34 +134,34 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
       },
       // Lists
       ul: ({ children }) => (
-        <ul className="list-disc list-outside ml-5 space-y-1 my-2 text-gray-700 dark:text-gray-300">
+        <ul className="list-disc list-outside ml-5 space-y-1 my-2" style={{ color: '#d1d5db' }}>
           {children}
         </ul>
       ),
       ol: ({ children }) => (
-        <ol className="list-decimal list-outside ml-5 space-y-1 my-2 text-gray-700 dark:text-gray-300">
+        <ol className="list-decimal list-outside ml-5 space-y-1 my-2" style={{ color: '#d1d5db' }}>
           {children}
         </ol>
       ),
       li: ({ children }) => <li className="leading-relaxed">{children}</li>,
       // Paragraphs
       p: ({ children }) => (
-        <p className="text-gray-700 dark:text-gray-300 leading-relaxed mb-2">{children}</p>
+        <p className="leading-relaxed mb-2" style={{ color: '#d1d5db' }}>{children}</p>
       ),
       // Block quotes
       blockquote: ({ children }) => (
-        <blockquote className="border-l-4 border-blue-400 pl-4 my-3 italic text-gray-600 dark:text-gray-400">
+        <blockquote className="pl-4 my-3 italic" style={{ borderLeft: '3px solid #7c3aed', color: '#9ca3af' }}>
           {children}
         </blockquote>
       ),
       // Horizontal rule
-      hr: () => <hr className="border-gray-200 dark:border-gray-700 my-4" />,
+      hr: () => <hr className="my-4" style={{ borderColor: '#2a2a2a' }} />,
       // Strong/bold
       strong: ({ children }) => (
-        <strong className="font-semibold text-gray-900 dark:text-white">{children}</strong>
+        <strong className="font-semibold" style={{ color: '#f9fafb' }}>{children}</strong>
       ),
       // Emphasis/italic
-      em: ({ children }) => <em className="italic text-gray-700 dark:text-gray-300">{children}</em>,
+      em: ({ children }) => <em className="italic" style={{ color: '#d1d5db' }}>{children}</em>,
     }}
   >
     {sanitizedContent}
@@ -183,41 +184,54 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
     initial={{ opacity: 0, y: 12 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 0.2 }}
-    className={`flex gap-3 ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
+    className={`flex gap-3 items-start ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
   >
-    {/* Avatar */}
+    {/* Avatar — small circle, no shadow */}
     <div
-      className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm ${
-        message.role === 'user'
-          ? 'bg-gradient-to-br from-green-500 to-emerald-600'
-          : 'bg-gradient-to-br from-primary-500 to-blue-600'
-      }`}
+      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+      style={{
+        background:
+          message.role === 'user'
+            ? 'linear-gradient(135deg, #059669, #10b981)'
+            : 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+      }}
     >
       {message.role === 'user' ? (
-        <User className="w-5 h-5 text-white" />
+        <User className="w-4 h-4 text-white" />
       ) : (
-        <Bot className="w-5 h-5 text-white" />
+        <Bot className="w-4 h-4 text-white" />
       )}
     </div>
 
     {/* Content */}
-    <div className={`flex-1 ${message.role === 'user' ? 'flex flex-col items-end' : ''}`}>
+    <div className={`flex-1 min-w-0 ${message.role === 'user' ? 'flex flex-col items-end' : ''}`}>
       <div
-        className={`rounded-2xl px-5 py-4 max-w-[85%] md:max-w-[80%] ${
-          message.role === 'user'
-            ? 'bg-gradient-to-br from-primary-600 to-blue-600 text-white shadow-lg shadow-primary-500/20'
-            : 'bg-white dark:bg-gray-800 shadow-soft border border-gray-100 dark:border-gray-700 text-gray-800 dark:text-gray-200'
+        className={`rounded-2xl px-4 py-3 max-w-[85%] md:max-w-[78%] ${
+          message.role === 'user' ? '' : ''
         }`}
+        style={{
+          background:
+            message.role === 'user'
+              ? '#1e1e1e'
+              : 'transparent',
+          border: message.role === 'user' ? '1px solid #2a2a2a' : 'none',
+          padding: message.role === 'assistant' ? '0' : undefined,
+        }}
       >
         {message.role === 'user' ? (
-          <p className="whitespace-pre-wrap text-sm leading-relaxed">{message.content}</p>
+          <p className="whitespace-pre-wrap text-sm leading-relaxed" style={{ color: '#e5e7eb' }}>
+            {message.content}
+          </p>
         ) : (
-          <div className="prose prose-sm max-w-none dark:prose-invert text-sm leading-relaxed">
+          <div className="prose prose-sm max-w-none text-sm leading-relaxed">
             {message.content ? (
               <MarkdownRenderer content={message.content} />
             ) : null}
             {message.isStreaming && (
-              <span className="inline-block w-2 h-4 bg-primary-500 animate-pulse ml-0.5 rounded-sm align-middle" />
+              <span
+                className="inline-block w-2 h-4 animate-pulse ml-0.5 rounded-sm align-middle"
+                style={{ background: '#7c3aed' }}
+              />
             )}
           </div>
         )}
