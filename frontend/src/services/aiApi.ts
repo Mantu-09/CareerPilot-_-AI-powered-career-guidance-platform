@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { API_BASE_URL } from '../config/apiBaseUrl';
+import { AI_API_BASE_URL } from '../config/apiBaseUrl';
 
-const AI_API_URL = process.env.REACT_APP_AI_API_URL || `${API_BASE_URL}/api/v1/ai`;
+const AI_API_URL = process.env.REACT_APP_AI_API_URL?.trim() || AI_API_BASE_URL;
 
 const aiApi = axios.create({
   baseURL: AI_API_URL,

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import notificationController from '../controllers/notification.controller';
 import { authenticate } from '../middleware/auth.middleware';
+import { pollLimiter } from '../index';
 
 const router = Router();
 
@@ -10,8 +11,8 @@ router.use(authenticate);
 // Get notifications
 router.get('/', notificationController.getNotifications);
 
-// Get unread count
-router.get('/unread-count', notificationController.getUnreadCount);
+// Get unread count — uses pollLimiter (30 req/min) instead of global limit
+router.get('/unread-count', pollLimiter, notificationController.getUnreadCount);
 
 // Mark all as read
 router.patch('/read-all', notificationController.markAllRead);
