@@ -333,9 +333,11 @@ services:
     pullRequestPreviewsEnabled: true
     envVars:
       - key: REACT_APP_API_URL
-        sync: false
+        value: https://careerpilot-apii.onrender.com
       - key: REACT_APP_AI_API_URL
-        sync: false
+        value: https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/ai
+      - key: REACT_APP_ACCOMMODATION_API_URL
+        value: https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/accommodation
       - key: REACT_APP_PAPERS_API_URL
         sync: false
       - key: REACT_APP_STUDY_GROUPS_API_URL
