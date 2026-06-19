@@ -51,14 +51,6 @@ app.use(rateLimit({
   message: { success: false, message: 'Too many requests, please slow down.' },
 }));
 
-// Relaxed limiter for lightweight polling endpoints (unread-count badge)
-export const pollLimiter = rateLimit({
-  windowMs: 60 * 1000, // 1-minute window
-  max: 30,             // 30 requests/min per IP — generous for badge polling
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { success: false, message: 'Too many requests, please slow down.' },
-});
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: false, limit: '50mb' }));

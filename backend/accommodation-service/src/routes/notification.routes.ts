@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import notificationController from '../controllers/notification.controller';
 import { authenticate } from '../middleware/auth.middleware';
-import { pollLimiter } from '../index';
+import { pollLimiter } from '../middleware/pollLimiter';
 
 const router = Router();
 
