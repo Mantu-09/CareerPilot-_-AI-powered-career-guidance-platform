@@ -6,7 +6,8 @@ import { ACCOM_API_BASE_URL } from '../config/apiBaseUrl';
 // ============================================
 
 const getAuthHeaders = (): HeadersInit => {
-  const token = localStorage.getItem('authToken');
+  // AuthContext stores the JWT under 'token' (not 'authToken')
+  const token = localStorage.getItem('token');
   return {
     'Content-Type': 'application/json',
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
