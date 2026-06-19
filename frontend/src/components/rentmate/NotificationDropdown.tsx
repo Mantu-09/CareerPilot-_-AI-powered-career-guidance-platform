@@ -53,12 +53,21 @@ const NotificationDropdown: React.FC = () => {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const prevCountRef = useRef(0);
 
-  // ── Initial REST load + 30s polling ─────────────────────────────────────
+  // ── Initial REST load + 5-min polling (was 30s — too aggressive for free-tier) ──
   useEffect(() => {
     if (!isAuthenticated) return;
 
+    let skip = false; // prevent fetch if 429 was received recently
+
     const fetchCount = async () => {
+      if (skip) return;
       const result = await notificationApi.getUnreadCount();
+      if (!result.success && result.message?.includes('Too many')) {
+        // Back off for 5 minutes if rate-limited
+        skip = true;
+        setTimeout(() => { skip = false; }, 5 * 60 * 1000);
+        return;
+      }
       if (result.success && result.data) {
         const count = (result.data as { unread_count: number }).unread_count;
         if (count > prevCountRef.current) {
@@ -71,7 +80,7 @@ const NotificationDropdown: React.FC = () => {
     };
 
     fetchCount();
-    const interval = setInterval(fetchCount, 30_000); // poll every 30s
+    const interval = setInterval(fetchCount, 5 * 60 * 1000); // poll every 5 min
     return () => clearInterval(interval);
   }, [isAuthenticated]);
 

@@ -25,6 +25,17 @@ async function apiFetch<T>(path: string, options?: RequestInit): Promise<{ succe
       ...options,
     });
 
+    // Guard: 429 returns plain text "Too Many Requests", not JSON
+    if (response.status === 429) {
+      return { success: false, message: 'Too many requests — please slow down' };
+    }
+
+    // Guard: only parse JSON if content-type is JSON
+    const contentType = response.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return { success: false, message: `Unexpected response (${response.status})` };
+    }
+
     const json = await response.json();
 
     if (!response.ok) {
