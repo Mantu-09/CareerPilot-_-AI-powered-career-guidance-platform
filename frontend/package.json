@@ -2,6 +2,9 @@
   "name": "frontend",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "20.x"
+  },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
     "ajv": "^8.17.1",
@@ -86,6 +89,9 @@
     ]
   },
   "overrides": {
-    "ajv": "^8.17.1"
+    "ajv": "^8.17.1",
+    "ajv-keywords": {
+      "ajv": "^8.17.1"
+    }
   }
 }
