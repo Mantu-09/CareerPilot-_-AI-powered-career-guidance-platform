@@ -1,20 +1,25 @@
 /**
- * Post-build script for CRA performance optimization.
- * CRA automatically injects CSS as render-blocking <link rel="stylesheet">.
- * This script converts it to non-blocking loading with a preload pattern.
- * It also removes any GA4 <script defer> tags that CRA may inject.
+ * Post-build script for CRA performance optimization + SEO prerendering.
+ *
+ * Step 1 — Performance: CRA automatically injects CSS as render-blocking
+ *   <link rel="stylesheet">. This converts it to non-blocking loading.
+ *
+ * Step 2 — SEO Prerendering: Generates static per-route index.html files
+ *   with correct <title>, <meta name="description">, <link rel="canonical">
+ *   and og: tags baked in. Googlebot reads these without executing JS.
+ *   Each public route gets: build/<route>/index.html
  */
 const fs = require('fs');
 const path = require('path');
 
-const indexPath = path.join(__dirname, 'build', 'index.html');
+const BASE_URL = 'https://careerpilot.software';
+const buildDir = path.join(__dirname, 'build');
+const indexPath = path.join(buildDir, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
 
 console.log('🔧 Post-build: Optimizing index.html for mobile performance...');
 
 // 1. Convert blocking CSS to async loading pattern
-// CRA injects: <link href="/static/css/main.xxx.css" rel="stylesheet">
-// Convert to: <link href="..." rel="stylesheet" media="print" onload="this.media='all'">
 const cssLinkRegex = /<link href="(\/static\/css\/[^"]+)" rel="stylesheet">/g;
 let cssMatches = html.match(cssLinkRegex);
 if (cssMatches) {
@@ -30,7 +35,6 @@ if (cssMatches) {
 }
 
 // 2. Remove any GA4 script tags that CRA might inject in <head>
-// We handle GA4 ourselves via the deferred script in body
 const ga4ScriptRegex = /<script defer="defer" src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=[^"]+"><\/script>/g;
 let ga4Matches = html.match(ga4ScriptRegex);
 if (ga4Matches) {
@@ -82,3 +86,227 @@ if (preconnectMatches) {
 
 fs.writeFileSync(indexPath, html);
 console.log('✅ Post-build optimization complete!');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STEP 2 — SEO PRERENDERING
+// Generate static per-route index.html files with route-specific meta tags.
+// Googlebot reads these directly without needing to execute JavaScript.
+// ─────────────────────────────────────────────────────────────────────────────
+
+console.log('\n🔍 Post-build: Generating static SEO files for each public route...');
+
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
+
+/**
+ * All public indexable routes with their SEO metadata.
+ * Keep this in sync with seoConfig.ts — this is the server-side (static) version.
+ */
+const PUBLIC_ROUTES = [
+  {
+    path: '/',
+    title: 'CareerPilot | AI Career Guidance for Students',
+    description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/colleges',
+    title: 'College Finder India | Compare 10,000+ Colleges',
+    description: 'Search and compare 10,000+ colleges in India by course, fees, location, placements, and admissions.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+  },
+  {
+    path: '/teachers',
+    title: 'Teacher Directory | Find Verified Tutors Near You',
+    description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
+    ogImage: `${BASE_URL}/og-image-teachers.png`,
+  },
+  {
+    path: '/home-tutors',
+    title: 'Home Tuition Finder | Trusted Tutors in India',
+    description: 'Find trusted home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
+    ogImage: `${BASE_URL}/og-image-home-tutors.png`,
+  },
+  {
+    path: '/counselors',
+    title: 'Counselor Connect | Book Expert Career Counselors',
+    description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
+    ogImage: `${BASE_URL}/og-image-counselors.png`,
+  },
+  {
+    path: '/papers',
+    title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
+    description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+  },
+  {
+    path: '/accommodation',
+    title: 'FindPG | Student PG and Hostel Search in India',
+    description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
+    ogImage: `${BASE_URL}/og-image-accommodation.png`,
+  },
+  {
+    path: '/jobs',
+    title: 'Internships & Jobs for Students - Entry-Level Opportunities',
+    description: 'Explore internships and entry-level jobs for students and freshers. Find opportunities in tech, finance, consulting, and 50+ industries.',
+    ogImage: `${BASE_URL}/og-image-jobs.png`,
+  },
+  {
+    path: '/coaching',
+    title: 'Best Coaching Institutes in India - Compare Exam Prep Centers',
+    description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and success records across India.',
+    ogImage: `${BASE_URL}/og-image-teachers.png`,
+  },
+  {
+    path: '/exam-calendar',
+    title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
+    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+  },
+  {
+    path: '/paper-requests',
+    title: 'Paper Request Board | Vote for Question Papers You Need',
+    description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+  },
+  {
+    path: '/about',
+    title: 'About CareerPilot - Our Mission & Vision',
+    description: "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+  {
+    path: '/contact',
+    title: 'Contact CareerPilot - Get in Touch',
+    description: "Have questions? Contact our support team. We're here to help with queries about careers, counseling, or any service.",
+    ogImage: DEFAULT_OG_IMAGE,
+  },
+];
+
+/**
+ * Routes that must have noindex — Googlebot should be blocked from indexing these.
+ */
+const NOINDEX_ROUTES = [
+  { path: '/login',                title: 'Login - CareerPilot' },
+  { path: '/register',             title: 'Sign Up - CareerPilot' },
+  { path: '/forgot-password',      title: 'Forgot Password - CareerPilot' },
+  { path: '/reset-password',       title: 'Reset Password - CareerPilot' },
+  { path: '/dashboard',            title: 'Dashboard - CareerPilot' },
+  { path: '/profile',              title: 'Profile - CareerPilot' },
+  { path: '/settings',             title: 'Settings - CareerPilot' },
+  { path: '/study-planner',        title: 'Study Planner - CareerPilot' },
+  { path: '/ai-chat',              title: 'AI Career Guide - CareerPilot' },
+  { path: '/assessment',           title: 'Assessment - CareerPilot' },
+  { path: '/assessment/take',      title: 'Take Assessment - CareerPilot' },
+  { path: '/assessment/results',   title: 'Assessment Results - CareerPilot' },
+];
+
+/**
+ * Inject route-specific meta tags into the base index.html.
+ * Replaces the generic shell tags with per-page values.
+ */
+function buildRouteHtml(baseHtml, route, noindex = false) {
+  const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
+  const ogImage = route.ogImage || DEFAULT_OG_IMAGE;
+
+  let out = baseHtml;
+
+  // Replace <title>
+  out = out.replace(
+    /<title>[^<]*<\/title>/,
+    `<title>${route.title}</title>`
+  );
+
+  // Replace meta description
+  out = out.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="description" content="${route.description}" />`
+  );
+
+  // Replace canonical
+  out = out.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+    `<link rel="canonical" href="${canonical}" />`
+  );
+
+  // Replace og:title
+  out = out.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${route.title}" />`
+  );
+
+  // Replace og:description
+  out = out.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${route.description}" />`
+  );
+
+  // Replace og:url
+  out = out.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="${canonical}" />`
+  );
+
+  // Replace og:image
+  out = out.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:image" content="${ogImage}" />`
+  );
+
+  // Replace twitter:title
+  out = out.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:title" content="${route.title}" />`
+  );
+
+  // Replace twitter:description
+  out = out.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:description" content="${route.description}" />`
+  );
+
+  // Replace twitter:image
+  out = out.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+    `<meta name="twitter:image" content="${ogImage}" />`
+  );
+
+  // Add/replace robots meta
+  if (noindex) {
+    // Remove existing robots tag and insert noindex
+    out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
+    out = out.replace('</head>', `  <meta name="robots" content="noindex,nofollow" />\n</head>`);
+  }
+
+  return out;
+}
+
+// Write the updated base index.html first
+const baseHtml = fs.readFileSync(indexPath, 'utf8');
+
+// Generate public route HTML files
+for (const route of PUBLIC_ROUTES) {
+  if (route.path === '/') continue; // root index.html already exists
+  const routeDir = path.join(buildDir, route.path);
+  fs.mkdirSync(routeDir, { recursive: true });
+  const routeHtml = buildRouteHtml(baseHtml, route, false);
+  fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
+  console.log(`  ✅ Generated: build${route.path}/index.html  —  "${route.title}"`);
+}
+
+// Generate noindex HTML files for protected routes
+for (const route of NOINDEX_ROUTES) {
+  const routeDir = path.join(buildDir, route.path);
+  fs.mkdirSync(routeDir, { recursive: true });
+  const routeHtml = buildRouteHtml(baseHtml, route, true);
+  fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
+  console.log(`  🔒 Generated noindex: build${route.path}/index.html`);
+}
+
+// Update the root index.html canonical to use trailing slash
+const rootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
+const rootHtml = buildRouteHtml(baseHtml, rootRoute, false);
+fs.writeFileSync(indexPath, rootHtml);
+console.log(`  ✅ Updated root: build/index.html  —  "${rootRoute.title}"`);
+
+console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
+
