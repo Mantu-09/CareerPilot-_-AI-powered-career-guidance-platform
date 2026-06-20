@@ -249,18 +249,21 @@ async function checkRobots() {
     const res = await fetch(`${BASE}/robots.txt`);
     const txt = await res.text();
 
-    // Must NOT block everything
-    if (/^Disallow: \/$/m.test(txt) && /User-agent: \*/m.test(txt)) {
-      fail(`${BASE}/robots.txt`, 'CRITICAL: Disallow: / blocks ALL crawling for *');
+    // Must NOT block everything for User-agent: *
+    // Check only the User-agent: * block (not bot-specific blocks like AhrefsBot)
+    const globalAgentBlock = txt.match(/User-agent: \*([\s\S]*?)(?=User-agent:|$)/)?.[1] || '';
+    if (/^Disallow:\s+\/$/m.test(globalAgentBlock)) {
+      fail(`${BASE}/robots.txt`, 'CRITICAL: Disallow: / blocks ALL crawling for User-agent: *');
     } else {
-      pass('Does not block all crawling');
+      pass('Does not block all crawling for User-agent: *');
     }
 
-    // Must NOT have blog sitemap
-    if (txt.includes('sitemap-blog.xml')) {
-      fail(`${BASE}/robots.txt`, 'Empty sitemap-blog.xml still declared — should be removed');
+    // Must NOT have blog sitemap declared in Sitemap: lines
+    const sitemapLines = txt.match(/^Sitemap:.*/gm) || [];
+    if (sitemapLines.some(l => l.includes('sitemap-blog.xml'))) {
+      fail(`${BASE}/robots.txt`, 'Empty sitemap-blog.xml still declared in Sitemap: line');
     } else {
-      pass('sitemap-blog.xml correctly removed');
+      pass('sitemap-blog.xml correctly absent from Sitemap: declarations');
     }
 
     // Must have main sitemap
