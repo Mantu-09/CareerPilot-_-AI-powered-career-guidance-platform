@@ -1,51 +1,97 @@
 # CareerPilot robots.txt
-# Optimized crawl directives for public SEO pages and private app areas
+# Updated 2026-06-21 — Full audit pass
 
-# Allow all crawlers by default
+# ── Default: allow all public pages ─────────────────────────────────────────
 User-agent: *
 Allow: /
+
+# Auth pages — no indexing value
 Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
-Disallow: /admin
+
+# Portal areas (role-gated dashboards)
+Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
-Disallow: /pg-owner
+Disallow: /pg-owner/
+
+# Protected user account area
 Disallow: /profile
+Disallow: /profile/complete
 Disallow: /settings
-Disallow: /roommate/onboarding
-Disallow: /roommate/search
-Disallow: /roommate/matches
-Disallow: /roommate/my-profile
-Disallow: /roommate/profile
+Disallow: /dashboard
+
+# Protected feature routes (require login)
+Disallow: /study-planner
+Disallow: /ai-chat
+Disallow: /assessment/take
+Disallow: /assessment/results
+
+# RentMate — all sub-routes are login-gated
+Disallow: /rentmate/
+
+# Legacy roommate routes (redirect to /rentmate/) — no indexing value
+Disallow: /roommate/
+Disallow: /roommates
+
+# Accommodation sub-routes that require login
+Disallow: /accommodation/my-inquiries
+
+# Home tutor registration / profile management
 Disallow: /home-tutors/register
 Disallow: /home-tutors/my-profile
-Disallow: /api/
-Allow: /?search=
-Allow: /sitemap.xml
 
-# Specific rules for Googlebot
+# Internal API routes
+Disallow: /api/
+
+# ── Googlebot ───────────────────────────────────────────────────────────────
 User-agent: Googlebot
 Allow: /
-Disallow: /admin
+Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
-Disallow: /pg-owner
+Disallow: /pg-owner/
 Disallow: /login
 Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /profile
+Disallow: /profile/complete
+Disallow: /settings
+Disallow: /dashboard
+Disallow: /study-planner
+Disallow: /ai-chat
+Disallow: /assessment/take
+Disallow: /assessment/results
+Disallow: /rentmate/
+Disallow: /roommate/
+Disallow: /roommates
+Disallow: /accommodation/my-inquiries
 
-# Specific rules for Bingbot
+# ── Bingbot ─────────────────────────────────────────────────────────────────
 User-agent: Bingbot
 Allow: /
-Disallow: /admin
+Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
-Disallow: /pg-owner
+Disallow: /pg-owner/
 Disallow: /login
 Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /profile
+Disallow: /profile/complete
+Disallow: /settings
+Disallow: /dashboard
+Disallow: /study-planner
+Disallow: /ai-chat
+Disallow: /rentmate/
+Disallow: /roommate/
+Disallow: /roommates
 
-# Block bad bots and scrapers
+# ── Block abusive crawlers ───────────────────────────────────────────────────
 User-agent: AhrefsBot
 Disallow: /
 
@@ -58,7 +104,8 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
-# Sitemap location
+# ── Sitemaps ─────────────────────────────────────────────────────────────────
+# Note: sitemap-blog.xml removed until blog content is published
 Sitemap: https://careerpilot.software/sitemap.xml
 Sitemap: https://careerpilot.software/sitemap-colleges.xml
 Sitemap: https://careerpilot.software/sitemap-teachers.xml

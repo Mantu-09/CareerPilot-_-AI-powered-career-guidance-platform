@@ -5,15 +5,15 @@ import { ThemeProvider } from './context/ThemeContext';
 import PageLoader from './components/PageLoader';
 import OfflineIndicator from './components/OfflineIndicator';
 import { Toaster } from 'react-hot-toast';
+// SEORouter is intentionally NOT lazy — it controls <title> and <meta> for every route.
+// Lazy-loading it would mean Googlebot sees the shell title for all pages.
+import SEORouter from './seo/components/SEORouter';
 
 // Navbar is 44KB — lazy load it since app shell nav covers the initial view
 const Navbar = lazy(() => import('./components/layout/Navbar'));
 const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
 const MobileBottomNav = lazy(() => import('./components/layout/MobileBottomNav'));
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
-
-// Below-fold / non-visual components — lazy loaded to reduce initial bundle
-const SEORouter = lazy(() => import('./seo/components/SEORouter'));
 const Footer = lazy(() => import('./components/layout/Footer'));
 const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
 const OnPageSEOBlock = lazy(() => import('./components/seo/OnPageSEOBlock'));
@@ -184,7 +184,7 @@ function App() {
     <ThemeProvider>
       <AuthProvider>
         <Router>
-          <Suspense fallback={null}><SEORouter /></Suspense>
+          <SEORouter />
           <Layout>
           {/* 8A — Global offline banner */}
           <OfflineIndicator />
