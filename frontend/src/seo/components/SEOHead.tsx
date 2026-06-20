@@ -36,7 +36,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   keywords = [],
   ogImage = 'https://careerpilot.software/og-image-default.png',
   ogType = 'website',
-  canonicalUrl = 'https://careerpilot.software',
+  canonicalUrl = '',
   author = 'CareerPilot',
   ogSiteName = 'CareerPilot',
   twitterHandle = '@careerpilot_in',
@@ -61,8 +61,8 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       {robots && <meta name="robots" content={robots} />}
       {!robots && <meta name="robots" content="index,follow" />}
       
-      {/* Canonical URL */}
-      <link rel="canonical" href={canonicalUrl} />
+      {/* Canonical URL — only emitted when explicitly set for this route */}
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
       
       {/* Open Graph Meta Tags */}
       <meta property="og:type" content={ogType} />
@@ -70,7 +70,7 @@ const SEOHead: React.FC<SEOHeadProps> = ({
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:image:alt" content={title} />
-      <meta property="og:url" content={canonicalUrl} />
+      <meta property="og:url" content={canonicalUrl || 'https://careerpilot.software'} />
       <meta property="og:site_name" content={ogSiteName} />
       <meta property="og:locale" content={locale} />
       

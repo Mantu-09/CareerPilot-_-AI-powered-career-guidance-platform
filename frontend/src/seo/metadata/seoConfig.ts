@@ -441,8 +441,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     }
   },
 
-  // PAPER REQUEST BOARD
-  '/papers/requests': {
+  // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
+  '/paper-requests': {
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     keywords: [
@@ -455,7 +455,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/papers/requests`,
+    canonicalUrl: `${BASE_URL}/paper-requests`,
     onPage: {
       h1: 'Paper Request Board — Vote for the Papers You Need',
       h2: [
@@ -499,14 +499,15 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     robots: 'noindex,nofollow'
   },
 
-  // REGISTER PAGE
+  // REGISTER PAGE — noindex: sign-up pages have no SEO value and duplicate login
   '/register': {
     title: 'Sign Up - CareerPilot',
     description: 'Create your CareerPilot account to start your personalized career journey. Get instant access to AI guidance and career tools.',
     keywords: ['register', 'sign up', 'create account'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/register`
+    canonicalUrl: `${BASE_URL}/register`,
+    robots: 'noindex,nofollow'
   }
 };
 
@@ -538,11 +539,21 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     '/reset-password',
     '/register',
     '/home-tutors/register',
+    '/home-tutors/my-profile',
+    '/dashboard',
+    '/study-planner',
+    '/ai-chat',
+    '/assessment/take',
+    '/assessment/results',
+    '/rentmate/',
+    '/accommodation/my-inquiries',
     '/roommate/onboarding',
     '/roommate/search',
     '/roommate/matches',
     '/roommate/my-profile',
-    '/roommate/profile'
+    '/roommate/profile',
+    '/papers/group/',
+    '/papers/exam/'
   ];
 
   if (portalPrefixes.some((prefix) => pathForLookup.startsWith(prefix))) {

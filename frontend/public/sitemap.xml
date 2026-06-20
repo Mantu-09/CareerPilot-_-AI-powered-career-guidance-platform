@@ -2,119 +2,111 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0">
-  
-  <!-- Home Page -->
+
+  <!-- ═══════════════════════════════════════════════
+       PRIORITY 1.0 — Home Page
+  ═══════════════════════════════════════════════ -->
   <url>
     <loc>https://careerpilot.software/</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
-  
-  <!-- College Finder -->
+
+  <!-- ═══════════════════════════════════════════════
+       PRIORITY 0.9 — Core Discovery Pages
+  ═══════════════════════════════════════════════ -->
   <url>
     <loc>https://careerpilot.software/colleges</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <!-- AI Career Guide / Chatbot (behind login - indexing handled by landing page) -->
-  <!-- Removed: /ai-chat and /assessment are ProtectedRoutes that redirect to /login -->
-
-  
-  <!-- Teacher Directory -->
-  <url>
-    <loc>https://careerpilot.software/teachers</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>
-  
-  <!-- Home Tuition Finder -->
-  <url>
-    <loc>https://careerpilot.software/home-tutors</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <!-- Previous Year Papers -->
-  <url>
-    <loc>https://careerpilot.software/papers</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <!-- Find PG / Accommodation -->
-  <url>
-    <loc>https://careerpilot.software/accommodation</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Roommate Matching -->
-  <url>
-    <loc>https://careerpilot.software/roommates</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <!-- Study Planner (behind login - removed from sitemap) -->
-
-  
-  <!-- Counselor Connect -->
-  <url>
-    <loc>https://careerpilot.software/counselors</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  
-  <!-- Jobs & Internships -->
   <url>
     <loc>https://careerpilot.software/jobs</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
-  
-  <!-- Coaching Institutes -->
+
+  <url>
+    <loc>https://careerpilot.software/accommodation</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://careerpilot.software/teachers</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ═══════════════════════════════════════════════
+       PRIORITY 0.8 — High-Value Feature Pages
+  ═══════════════════════════════════════════════ -->
+  <url>
+    <loc>https://careerpilot.software/papers</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://careerpilot.software/home-tutors</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://careerpilot.software/exam-calendar</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://careerpilot.software/counselors</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ═══════════════════════════════════════════════
+       PRIORITY 0.7 — Supporting Feature Pages
+  ═══════════════════════════════════════════════ -->
   <url>
     <loc>https://careerpilot.software/coaching</loc>
-    <lastmod>2026-05-06</lastmod>
+    <lastmod>2026-06-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  
-  <!-- About Page -->
-  <url>
-    <loc>https://careerpilot.software/about</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <!-- Contact Page -->
-  <url>
-    <loc>https://careerpilot.software/contact</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
 
-  <!-- Notes for Blog/Content Pages (to be added as content is created) -->
-  <!-- Example blog entries would follow this pattern:
   <url>
-    <loc>https://careerpilot.software/blog/career-after-12th-science</loc>
-    <lastmod>2026-05-06</lastmod>
-    <changefreq>monthly</changefreq>
+    <loc>https://careerpilot.software/paper-requests</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
-  -->
-  
+
+  <!-- ═══════════════════════════════════════════════
+       PRIORITY 0.6 — Brand / Informational Pages
+  ═══════════════════════════════════════════════ -->
+  <url>
+    <loc>https://careerpilot.software/about</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://careerpilot.software/contact</loc>
+    <lastmod>2026-06-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
