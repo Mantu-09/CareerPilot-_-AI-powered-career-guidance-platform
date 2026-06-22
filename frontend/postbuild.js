@@ -210,6 +210,115 @@ const NOINDEX_ROUTES = [
 ];
 
 /**
+ * Static internal links injected into each page's prerendered HTML.
+ * Googlebot reads <a href> tags from static HTML without JavaScript.
+ * This ensures crawl equity flows to pages that are otherwise hard to discover.
+ */
+const STATIC_LINKS = {
+  '/': [
+    { href: '/colleges',       text: 'Find and compare colleges in India' },
+    { href: '/counselors',     text: 'Book expert career counselors online' },
+    { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC exam dates 2025' },
+    { href: '/teachers',       text: 'Browse verified teachers and tutors' },
+    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/paper-requests', text: 'Request missing question papers' },
+    { href: '/accommodation',  text: 'Find student PG and hostel options' },
+    { href: '/home-tutors',    text: 'Find trusted home tutors near you' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    { href: '/coaching',       text: 'Compare coaching institutes in India' },
+    { href: '/about',          text: 'About CareerPilot' },
+    { href: '/contact',        text: 'Contact us' },
+  ],
+  '/colleges': [
+    { href: '/counselors',     text: 'Talk to a career counselor online' },
+    { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
+    { href: '/papers',         text: 'Practice with previous year papers' },
+    { href: '/accommodation',  text: 'Find PG near your shortlisted college' },
+    { href: '/jobs',           text: 'Explore internships for college students' },
+  ],
+  '/papers': [
+    { href: '/exam-calendar',  text: 'Check upcoming exam dates and schedules' },
+    { href: '/paper-requests', text: 'Request papers missing from our library' },
+    { href: '/teachers',       text: 'Find tutors for weak topics' },
+    { href: '/counselors',     text: 'Get personalised exam strategy from counselors' },
+  ],
+  '/teachers': [
+    { href: '/home-tutors',    text: 'Find home tuition in your city' },
+    { href: '/exam-calendar',  text: 'Never miss an exam registration deadline' },
+    { href: '/counselors',     text: 'Combine tutoring with career counseling' },
+    { href: '/paper-requests', text: 'Request missing question papers' },
+  ],
+  '/home-tutors': [
+    { href: '/teachers',       text: 'Explore the full teacher directory' },
+    { href: '/exam-calendar',  text: 'Check JEE, NEET, board exam schedules' },
+    { href: '/counselors',     text: 'Book a career counseling session' },
+    { href: '/paper-requests', text: 'Request papers for your target exam' },
+  ],
+  '/accommodation': [
+    { href: '/colleges',       text: 'Explore colleges near your stay' },
+    { href: '/counselors',     text: 'Get career guidance from experts' },
+    { href: '/exam-calendar',  text: 'Check exam dates while planning your move' },
+  ],
+  '/jobs': [
+    { href: '/counselors',     text: 'Get career guidance from expert counselors' },
+    { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
+    { href: '/colleges',       text: 'Explore colleges for skill upgrades' },
+  ],
+  '/coaching': [
+    { href: '/exam-calendar',  text: 'Check exam dates for your target exam' },
+    { href: '/papers',         text: 'Download papers for exam practice' },
+    { href: '/counselors',     text: 'Get personalised career guidance' },
+    { href: '/paper-requests', text: 'Request papers for your coaching exam' },
+  ],
+  '/about': [
+    { href: '/counselors',     text: 'Book a career counseling session' },
+    { href: '/colleges',       text: 'Find and compare colleges' },
+    { href: '/contact',        text: 'Contact CareerPilot' },
+  ],
+  '/contact': [
+    { href: '/about',          text: 'About CareerPilot' },
+    { href: '/counselors',     text: 'Book a career counseling session' },
+    { href: '/colleges',       text: 'Find and compare colleges' },
+  ],
+  '/exam-calendar': [
+    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/paper-requests', text: 'Request papers not yet in our library' },
+    { href: '/teachers',       text: 'Find subject experts and tutors' },
+    { href: '/counselors',     text: 'Get expert career and exam guidance' },
+    { href: '/colleges',       text: 'Compare colleges accepting your exam score' },
+  ],
+  '/paper-requests': [
+    { href: '/papers',         text: 'Browse available question papers' },
+    { href: '/exam-calendar',  text: 'View all upcoming exam dates' },
+    { href: '/teachers',       text: 'Find tutors for your target exam' },
+    { href: '/counselors',     text: 'Get personalized exam prep guidance' },
+  ],
+  '/counselors': [
+    { href: '/exam-calendar',  text: 'Plan around upcoming exam dates' },
+    { href: '/colleges',       text: 'Explore college admission pathways' },
+    { href: '/paper-requests', text: 'Request question papers for exam prep' },
+    { href: '/jobs',           text: 'Track job and internship opportunities' },
+  ],
+};
+
+/**
+ * Build a static HTML nav block for a given route.
+ * These <a> tags are in the raw HTML body — Googlebot reads them without JS.
+ */
+function buildStaticLinksHtml(routePath) {
+  const links = STATIC_LINKS[routePath];
+  if (!links || links.length === 0) return '';
+  const items = links
+    .map(l => `    <a href="${l.href}" style="display:inline-block;margin:0 12px 8px 0;font-size:14px;color:#6366f1;text-decoration:none">${l.text}</a>`)
+    .join('\n');
+  return `
+<nav id="seo-internal-links" aria-label="Related pages" style="padding:20px 16px;background:#f8fafc;border-top:1px solid #e2e8f0">
+  <p style="margin:0 0 10px;font-size:12px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em">Explore CareerPilot</p>
+${items}
+</nav>`;
+}
+
+/**
  * Inject route-specific meta tags into the base index.html.
  * Replaces the generic shell tags with per-page values.
  */
@@ -284,6 +393,14 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
     // Remove existing robots tag and insert noindex
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="noindex,nofollow" />\n</head>`);
+  }
+
+  // Inject static internal links nav before </body> (public pages only)
+  if (!noindex) {
+    const staticNav = buildStaticLinksHtml(route.path);
+    if (staticNav) {
+      out = out.replace('</body>', `${staticNav}\n</body>`);
+    }
   }
 
   return out;
