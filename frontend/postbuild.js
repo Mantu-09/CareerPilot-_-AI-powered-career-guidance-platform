@@ -99,6 +99,7 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 
 /**
  * All public indexable routes with their SEO metadata.
+ * h1, bodyContent, and schema are injected into static HTML for Googlebot.
  * Keep this in sync with seoConfig.ts — this is the server-side (static) version.
  */
 const PUBLIC_ROUTES = [
@@ -107,72 +108,273 @@ const PUBLIC_ROUTES = [
     title: 'CareerPilot | AI Career Guidance for Students',
     description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
     ogImage: DEFAULT_OG_IMAGE,
+    h1: 'AI-Powered Career Guidance for Indian Students',
+    bodyContent: `
+      <p>CareerPilot is India's leading AI-powered career guidance platform. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>
+      <h2>What You Can Do on CareerPilot</h2>
+      <ul>
+        <li><a href="/colleges">Compare 10,000+ colleges</a> by course, fees, location, and placements</li>
+        <li><a href="/counselors">Book expert career counselors</a> for personalised guidance</li>
+        <li><a href="/exam-calendar">Track exam dates</a> for JEE, NEET, CAT, GATE, UPSC, and 50+ exams</li>
+        <li><a href="/papers">Download previous year question papers</a> for all major Indian exams</li>
+        <li><a href="/teachers">Find verified tutors</a> by subject, city, and class</li>
+        <li><a href="/accommodation">Search student PGs and hostels</a> near your college</li>
+        <li><a href="/jobs">Explore internships and entry-level jobs</a> for freshers</li>
+        <li><a href="/coaching">Compare coaching institutes</a> for JEE, NEET, UPSC, CAT, SSC</li>
+      </ul>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "CareerPilot",
+      "url": BASE_URL,
+      "description": "AI-powered career guidance platform for Indian students",
+      "areaServed": "IN",
+      "sameAs": ["https://twitter.com/careerpilot_in", "https://www.linkedin.com/in/mantu-kumar2004/"]
+    }
   },
   {
     path: '/colleges',
     title: 'College Finder India | Compare 10,000+ Colleges',
     description: 'Search and compare 10,000+ colleges in India by course, fees, location, placements, and admissions.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Find and Compare Colleges in India',
+    bodyContent: `
+      <p>Search from 10,000+ colleges across India. Filter by course (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>
+      <h2>Popular College Categories</h2>
+      <ul>
+        <li>IITs, NITs, and IIITs for engineering</li>
+        <li>AIIMS, JIPMER, and medical colleges for NEET qualifiers</li>
+        <li>IIMs, XLRI, and top MBA colleges for CAT/XAT scores</li>
+        <li>NLUs and law colleges for CLAT qualifiers</li>
+        <li>Central and state universities for arts and science</li>
+      </ul>`,
   },
   {
     path: '/teachers',
     title: 'Teacher Directory | Find Verified Tutors Near You',
     description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
+    h1: 'Find Verified Teachers and Tutors Near You',
+    bodyContent: `
+      <p>Browse CareerPilot's directory of verified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read verified reviews and compare fees before booking.</p>
+      <h2>Popular Subjects</h2>
+      <ul>
+        <li>Mathematics, Physics, Chemistry for Class 10–12 and JEE</li>
+        <li>Biology for NEET preparation</li>
+        <li>English, Hindi, and regional language tutors</li>
+        <li>Computer Science and coding tutors</li>
+        <li>Economics and Commerce for CA foundation</li>
+      </ul>`,
   },
   {
     path: '/home-tutors',
     title: 'Home Tuition Finder | Trusted Tutors in India',
     description: 'Find trusted home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
     ogImage: `${BASE_URL}/og-image-home-tutors.png`,
+    h1: 'Find Trusted Home Tutors in Your City',
+    bodyContent: `
+      <p>Connect with trusted home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. All tutors are verified and reviewed.</p>
+      <h2>Why Choose Home Tuition?</h2>
+      <ul>
+        <li>Personalised attention in the comfort of your home</li>
+        <li>Flexible scheduling around your routine</li>
+        <li>Affordable rates compared to coaching centres</li>
+        <li>Subject-specific expertise for focused improvement</li>
+      </ul>`,
   },
   {
     path: '/counselors',
     title: 'Counselor Connect | Book Expert Career Counselors',
     description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
     ogImage: `${BASE_URL}/og-image-counselors.png`,
+    h1: 'Book Expert Career Counselors Online',
+    bodyContent: `
+      <p>CareerPilot connects students with verified career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy — our counselors guide you at every step.</p>
+      <h2>What Our Counselors Help With</h2>
+      <ul>
+        <li>Stream selection after Class 10 and 12 (Science, Commerce, Arts)</li>
+        <li>College shortlisting for engineering, medicine, law, and management</li>
+        <li>Entrance exam strategy for JEE, NEET, CLAT, CAT, UPSC</li>
+        <li>Scholarship and financial aid guidance</li>
+        <li>Career path planning based on psychometric assessment results</li>
+        <li>Study abroad counseling — UK, US, Canada, Australia, Germany</li>
+        <li>Resume building and interview preparation for freshers</li>
+      </ul>
+      <h2>Why Choose CareerPilot Counselors?</h2>
+      <ul>
+        <li>All counselors are background-verified and credentialed</li>
+        <li>Book 1-on-1 sessions online from anywhere in India</li>
+        <li>Affordable pricing — sessions starting from ₹299</li>
+        <li>Specialised counselors for every stream and entrance exam</li>
+        <li>Post-session follow-up and action plan provided</li>
+      </ul>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Career Counseling",
+      "description": "Expert career counselors for stream selection, college planning, JEE/NEET guidance, and long-term career strategy for Indian students.",
+      "provider": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL },
+      "areaServed": "IN",
+      "serviceType": "Career Counseling",
+      "url": `${BASE_URL}/counselors`,
+      "offers": { "@type": "Offer", "priceCurrency": "INR", "price": "299", "availability": "https://schema.org/InStock" }
+    }
   },
   {
     path: '/papers',
     title: 'Previous Year Papers | JEE, NEET, CUET, UPSC',
     description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'Download Previous Year Question Papers',
+    bodyContent: `
+      <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>
+      <h2>Available Papers</h2>
+      <ul>
+        <li>JEE Main and Advanced (2010–2024)</li>
+        <li>NEET UG (2010–2024) with detailed solutions</li>
+        <li>CUET UG and PG entrance papers</li>
+        <li>GATE papers for all 29 branches</li>
+        <li>CAT, XAT, SNAP, NMAT management entrance papers</li>
+        <li>UPSC Civil Services Prelims and Mains papers</li>
+        <li>CBSE, ICSE, and state board Class 10 and 12 papers</li>
+      </ul>`,
   },
   {
     path: '/accommodation',
     title: 'FindPG | Student PG and Hostel Search in India',
     description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
     ogImage: `${BASE_URL}/og-image-accommodation.png`,
+    h1: 'Find Student PGs and Hostels Near Your College',
+    bodyContent: `
+      <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
+      <h2>Top Cities for Student Accommodation</h2>
+      <ul>
+        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>
+        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>
+        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>
+        <li>Pune — near COEP, Symbiosis, Fergusson College</li>
+        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>
+      </ul>`,
   },
   {
     path: '/jobs',
     title: 'Internships & Jobs for Students - Entry-Level Opportunities',
     description: 'Explore internships and entry-level jobs for students and freshers. Find opportunities in tech, finance, consulting, and 50+ industries.',
     ogImage: `${BASE_URL}/og-image-jobs.png`,
+    h1: 'Internships and Entry-Level Jobs for Students',
+    bodyContent: `
+      <p>Find internships and entry-level job opportunities across India. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
+      <h2>Popular Internship Categories</h2>
+      <ul>
+        <li>Software development and web development internships</li>
+        <li>Data science and machine learning internships</li>
+        <li>Marketing, content, and social media internships</li>
+        <li>Finance, accounting, and investment banking internships</li>
+        <li>Research and academic internships</li>
+        <li>Government and PSU internship programmes</li>
+      </ul>`,
   },
   {
     path: '/coaching',
     title: 'Best Coaching Institutes in India - Compare Exam Prep Centers',
     description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and success records across India.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
+    h1: 'Compare Coaching Institutes for JEE, NEET, UPSC, CAT',
+    bodyContent: `
+      <p>Find and compare the best coaching institutes near you. Read genuine student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
+      <h2>Top Coaching Categories</h2>
+      <ul>
+        <li>JEE Main and Advanced coaching — Kota, Delhi, Hyderabad</li>
+        <li>NEET UG coaching institutes across India</li>
+        <li>UPSC IAS coaching in Delhi and online</li>
+        <li>CAT, XAT, GMAT coaching for MBA aspirants</li>
+        <li>SSC CGL, CHSL, and Banking exam coaching</li>
+        <li>GATE coaching for engineering graduates</li>
+      </ul>`,
   },
   {
     path: '/exam-calendar',
     title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
     description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'Exam Calendar 2025 — All Important Exam Dates',
+    bodyContent: `
+      <p>Never miss an exam deadline. CareerPilot's exam calendar covers registration dates, exam schedules, admit card releases, and result announcements for 50+ major Indian competitive exams in 2025.</p>
+      <h2>Key Exams Tracked</h2>
+      <ul>
+        <li>JEE Main — January and April sessions</li>
+        <li>JEE Advanced — registration, exam, and result dates</li>
+        <li>NEET UG — application, exam, and counselling dates</li>
+        <li>CAT, XAT, SNAP, NMAT, IIFT for MBA admissions</li>
+        <li>GATE for M.Tech and PSU recruitment</li>
+        <li>UPSC Civil Services Prelims and Mains schedule</li>
+        <li>CLAT, AILET for law admissions</li>
+        <li>CUET for central university admissions</li>
+        <li>NDA, CDS for defence services</li>
+        <li>SSC CGL, CHSL, MTS examination calendar</li>
+      </ul>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": "Indian Competitive Exam Calendar 2025",
+      "description": "Exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC and 50+ exams",
+      "organizer": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL },
+      "url": `${BASE_URL}/exam-calendar`,
+      "location": { "@type": "VirtualLocation", "url": `${BASE_URL}/exam-calendar` }
+    }
   },
   {
     path: '/paper-requests',
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
+    h1: 'Request Missing Question Papers — Community Vote Board',
+    bodyContent: `
+      <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>
+      <h2>How the Paper Request Board Works</h2>
+      <ul>
+        <li>Submit a request for any missing question paper — JEE, NEET, GATE, CAT, UPSC, board exams, university papers</li>
+        <li>Upvote existing requests to boost their priority in the upload queue</li>
+        <li>Get notified when your requested paper is uploaded</li>
+        <li>Completely free — no registration required to browse or request</li>
+      </ul>
+      <h2>Most Frequently Requested Papers</h2>
+      <ul>
+        <li>JEE Main and JEE Advanced previous year papers with solutions</li>
+        <li>NEET UG papers with detailed answer keys</li>
+        <li>GATE papers for all 29 engineering and science branches</li>
+        <li>CAT, XAT, SNAP management entrance exam papers</li>
+        <li>UPSC Civil Services IAS Prelims and Mains papers</li>
+        <li>State board Class 10 and Class 12 papers (CBSE, ICSE, Maharashtra, Tamil Nadu, UP Board, Rajasthan Board)</li>
+        <li>University semester exam papers (DU, Mumbai University, Pune University, Anna University)</li>
+      </ul>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Paper Request Board | Vote for Question Papers",
+      "description": "Request and vote for missing question papers. Community-driven platform to source JEE, NEET, GATE, CAT, UPSC previous year papers.",
+      "url": `${BASE_URL}/paper-requests`,
+      "provider": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
+          { "@type": "ListItem", "position": 2, "name": "Papers", "item": `${BASE_URL}/papers` },
+          { "@type": "ListItem", "position": 3, "name": "Paper Requests", "item": `${BASE_URL}/paper-requests` }
+        ]
+      }
+    }
   },
   {
     path: '/about',
     title: 'About CareerPilot - Our Mission & Vision',
     description: "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
     ogImage: DEFAULT_OG_IMAGE,
+    h1: 'About CareerPilot — Democratising Career Guidance in India',
+    bodyContent: `
+      <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>
+      <h2>Our Mission</h2>
+      <p>We believe every student deserves expert guidance when making life-defining career decisions. CareerPilot brings together AI-powered tools, expert counselors, and a vast knowledge base to level the playing field.</p>`,
   },
   {
     path: '/contact',
@@ -393,6 +595,26 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
     // Remove existing robots tag and insert noindex
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="noindex,nofollow" />\n</head>`);
+  }
+
+  // Inject page-specific JSON-LD schema into <head> (public pages only)
+  if (!noindex && route.schema) {
+    const schemaTag = `<script type="application/ld+json">${JSON.stringify(route.schema, null, 2)}</script>`;
+    out = out.replace('</head>', `${schemaTag}\n</head>`);
+  }
+
+  // Inject page-specific h1 + body content into static HTML (public pages only)
+  // This gives Googlebot unique, keyword-rich content per route without needing JS.
+  if (!noindex && (route.h1 || route.bodyContent)) {
+    const h1Tag = route.h1
+      ? `<h1 style="font-size:28px;font-weight:800;color:#111827;margin:0 0 12px;line-height:1.3">${route.h1}</h1>`
+      : '';
+    const bodySection = `
+<section id="seo-page-content" aria-label="Page overview" style="padding:32px 16px 24px;max-width:860px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#374151;line-height:1.7">
+  ${h1Tag}
+  <div style="font-size:15px">${route.bodyContent || ''}</div>
+</section>`;
+    out = out.replace('</body>', `${bodySection}\n</body>`);
   }
 
   // Inject static internal links nav before </body> (public pages only)
