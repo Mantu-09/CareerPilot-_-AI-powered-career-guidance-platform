@@ -34,8 +34,8 @@
   "author": "CareerPilot Team",
   "license": "PROPRIETARY",
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^6.13.0",
-    "@typescript-eslint/parser": "^6.13.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
     "eslint": "^8.55.0",
     "prettier": "^3.1.0"
   },
@@ -50,5 +50,26 @@
     "express-rate-limit": "^8.2.1",
     "hpp": "^0.2.3",
     "typescript": "^5.3.2"
+  },
+  "overrides": {
+    "mongoose": "^8.14.3",
+    "morgan": "^1.10.2",
+    "multer": "^2.0.3",
+    "nodemailer": "^6.10.1",
+    "protobufjs": "^7.6.1",
+    "ws": "^8.18.3",
+    "websocket-driver": "^0.7.5",
+    "undici": "^7.10.0",
+    "underscore": "^1.13.7",
+    "uuid": "^11.1.0",
+    "sharp": "^0.35.3",
+    "tar": "^7.4.3",
+    "socket.io-parser": "^4.2.4",
+    "minimatch": "^10.0.0",
+    "@typescript-eslint/typescript-estree": "^8.0.0",
+    "@typescript-eslint/utils": "^8.0.0",
+    "@typescript-eslint/type-utils": "^8.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
   }
 }
