@@ -22,12 +22,15 @@
  *     Just set  FIREBASE_PROJECT_ID  env var.
  */
 
-import * as admin from 'firebase-admin';
+// firebase-admin v14 uses named exports instead of namespace
+import { initializeApp, getApps, type App } from 'firebase-admin/app';
+import { cert, applicationDefault } from 'firebase-admin/app';
+import { getAuth, type Auth, type DecodedIdToken } from 'firebase-admin/auth';
 import { logger } from '../utils/logger';
 import path from 'path';
 import fs from 'fs';
 
-let firebaseApp: admin.app.App | null = null;
+let firebaseApp: App | null = null;
 
 const parseFirebaseServiceAccount = (input: string): any => {
   let value = input.trim();
@@ -48,8 +51,15 @@ const parseFirebaseServiceAccount = (input: string): any => {
   return JSON.parse(decoded);
 };
 
-export const initializeFirebaseAdmin = (): admin.app.App => {
+export const initializeFirebaseAdmin = (): App => {
   if (firebaseApp) return firebaseApp;
+
+  // Avoid re-initializing if already done (e.g. hot reload)
+  const existingApps = getApps();
+  if (existingApps.length > 0) {
+    firebaseApp = existingApps[0];
+    return firebaseApp;
+  }
 
   try {
     // Option A: Service account JSON file
@@ -58,8 +68,8 @@ export const initializeFirebaseAdmin = (): admin.app.App => {
       const resolvedPath = path.resolve(__dirname, '../../', serviceAccountPath);
       if (fs.existsSync(resolvedPath)) {
         const serviceAccount = JSON.parse(fs.readFileSync(resolvedPath, 'utf-8'));
-        firebaseApp = admin.initializeApp({
-          credential: admin.credential.cert(serviceAccount),
+        firebaseApp = initializeApp({
+          credential: cert(serviceAccount),
           projectId: serviceAccount.project_id,
         });
         logger.info('🔥 Firebase Admin initialized with service account file');
@@ -73,8 +83,8 @@ export const initializeFirebaseAdmin = (): admin.app.App => {
     const base64ServiceAccount = process.env.FIREBASE_SERVICE_ACCOUNT_BASE64;
     if (base64ServiceAccount) {
       const serviceAccount = parseFirebaseServiceAccount(base64ServiceAccount);
-      firebaseApp = admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+      firebaseApp = initializeApp({
+        credential: cert(serviceAccount),
         projectId: serviceAccount.project_id,
       });
       logger.info('🔥 Firebase Admin initialized from FIREBASE_SERVICE_ACCOUNT_BASE64');
@@ -84,8 +94,8 @@ export const initializeFirebaseAdmin = (): admin.app.App => {
     // Option C: Application Default Credentials (GCP)
     const projectId = process.env.FIREBASE_PROJECT_ID;
     if (projectId) {
-      firebaseApp = admin.initializeApp({
-        credential: admin.credential.applicationDefault(),
+      firebaseApp = initializeApp({
+        credential: applicationDefault(),
         projectId,
       });
       logger.info('🔥 Firebase Admin initialized with Application Default Credentials');
@@ -117,16 +127,16 @@ export const isFirebaseConfigured = (): boolean => {
 /**
  * Get the Firebase Admin Auth instance
  */
-export const getFirebaseAuth = (): admin.auth.Auth | null => {
+export const getFirebaseAuth = (): Auth | null => {
   if (!firebaseApp) return null;
-  return admin.auth(firebaseApp);
+  return getAuth(firebaseApp);
 };
 
 /**
  * Verify a Firebase ID token (from frontend)
  * Returns the decoded token with uid, email, phone_number, etc.
  */
-export const verifyFirebaseToken = async (idToken: string): Promise<admin.auth.DecodedIdToken | null> => {
+export const verifyFirebaseToken = async (idToken: string): Promise<DecodedIdToken | null> => {
   const authInstance = getFirebaseAuth();
   if (!authInstance) return null;
 
