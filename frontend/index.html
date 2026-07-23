@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/logo192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#4F46E5" />
+    <meta http-equiv="x-dns-prefetch-control" content="on" />
+    
+    <!-- Primary Meta Tags -->
+    <meta
+      name="description"
+      content="CareerPilot - AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, connect with tutors and counselors."
+    />
+    <meta name="keywords" content="career guidance, college finder, career counseling, exam preparation, entrance exams, career planning, study guide" />
+    <meta name="author" content="CareerPilot" />
+    <meta name="language" content="English" />
+    <meta name="robots" content="index, follow" />
+    <meta name="revisit-after" content="7 days" />
+    <meta name="google-site-verification" content="YbF4tqzM25-KqyQExo9KUPZENU0NN_JwLA6HYPdMpEM" />
+    <meta name="msvalidate.01" content="56596A1B402F5F653EEC7D8663BCCADE" />
+    
+    <!-- Geographic Meta Tags for India -->
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CareerPilot - AI Career Guidance for Indian Students" />
+    <meta
+      property="og:description"
+      content="Get personalized career guidance powered by AI. Discover colleges, prepare for exams, find tutors, and plan your future with CareerPilot."
+    />
+    <meta property="og:image" content="/og-image-default.png" />
+    <meta property="og:url" content="https://careerpilot.software" />
+    <meta property="og:site_name" content="CareerPilot" />
+    <meta property="og:locale" content="en_IN" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CareerPilot - AI Career Guidance for Indian Students" />
+    <meta name="twitter:description" content="Get personalized career guidance powered by AI. Discover colleges, prepare for exams, find tutors, and plan your future." />
+    <meta name="twitter:image" content="/og-image-default.png" />
+    <meta name="twitter:creator" content="@careerpilot_in" />
+    <meta name="twitter:site" content="@careerpilot_in" />
+    
+    <!-- Mobile & Apple Meta Tags -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CareerPilot" />
+    
+    <!-- Manifest and PWA -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- OpenSearch -->
+    <link rel="search" type="application/opensearchdescription+xml" title="CareerPilot Search" href="/opensearch.xml" />
+    
+    <!-- Canonical URL (managed dynamically by react-helmet-async per route) -->
+    <link rel="canonical" href="https://careerpilot.software" />
+    
+    <!-- Preconnect to critical domains only -->
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    
+    <!-- GOOGLE FONTS REMOVED — system font stack loads in 0ms on mobile 3G
+         Inter is loaded AFTER page load via JS for desktop polish only -->
+    
+    <!-- Critical CSS — inlined for instant FCP -->
+    <style>
+      body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+      #root{min-height:100vh}
+      .app-shell{min-height:100vh;background:#f9fafb}
+      .app-shell-nav{height:76px;background:#fff;border-bottom:4px solid;border-image:linear-gradient(to right,#22d3ee,#6366f1,#a855f7) 1;display:flex;align-items:center;padding:0 16px;position:sticky;top:0;z-index:50}
+      .app-shell-logo{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#a855f7,#ec4899);border-radius:12px;margin-right:10px;flex-shrink:0}
+      .app-shell-title{font-size:20px;font-weight:700;color:#1e293b}
+      .app-shell-title span{color:#6366f1}
+      .app-shell-hero{padding:40px 16px 60px;background:linear-gradient(135deg,#f9fafb,#eff6ff,#f5f3ff);min-height:400px;display:flex;flex-direction:column;justify-content:center}
+      .app-shell-badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;background:#dbeafe;color:#1d4ed8;border-radius:9999px;font-size:13px;font-weight:500;margin-bottom:20px;width:fit-content}
+      .app-shell-h1{font-size:32px;font-weight:800;color:#111827;line-height:1.2;margin:0 0 16px}
+      .app-shell-h1 span{display:block;background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+      .app-shell-p{font-size:16px;color:#6b7280;line-height:1.6;margin:0 0 24px;max-width:500px}
+      .app-shell-btns{display:flex;gap:12px;flex-wrap:wrap}
+      .app-shell-btn-primary{padding:12px 24px;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-radius:12px;font-size:15px;font-weight:600;border:none;text-decoration:none;display:inline-block}
+      .app-shell-btn-secondary{padding:12px 24px;background:#fff;color:#374151;border:1.5px solid #d1d5db;border-radius:12px;font-size:15px;font-weight:600;text-decoration:none;display:inline-block}
+      @keyframes shellPulse{0%,100%{opacity:1}50%{opacity:.5}}
+      .app-shell-pulse{animation:shellPulse 1.5s ease-in-out infinite}
+      .app-loader{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#f9fafb}
+      .app-loader-spinner{width:40px;height:40px;border:3px solid #e5e7eb;border-top-color:#6366f1;border-radius:50%;animation:spin .6s linear infinite}
+      @keyframes spin{to{transform:rotate(360deg)}}
+      .ad-sticky-placeholder{min-height:40px}
+      .hero-min-h{min-height:500px}
+      @media(min-width:1024px){.hero-min-h{min-height:600px}}
+      .ad-carousel-placeholder{min-height:200px}
+      .ad-grid-placeholder{min-height:140px}
+      @media(min-width:769px){
+        .fade-in-up{animation:fadeInUp .6s ease-out both}
+        .fade-in-right{animation:fadeInRight .7s ease-out .15s both}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+      }
+      @media(max-width:768px){
+        .fade-in-up,.fade-in-right{animation:none!important;opacity:1!important;transform:none!important}
+        .animate-bounce{animation:none!important}
+      }
+      .cv-auto{content-visibility:auto;contain-intrinsic-size:auto 500px}
+    </style>
+    
+    <title>CareerPilot - AI Career Guidance for Indian Students</title>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4743582274674079"
+         crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
+        <h1>CareerPilot - AI Career Guidance for Indian Students</h1>
+        <p>Please enable JavaScript to use CareerPilot.</p>
+      </div>
+    </noscript>
+
+    <!-- App Shell — inside #root, replaced by React when it renders -->
+    <div id="root">
+      <div class="app-shell" id="app-shell">
+        <nav class="app-shell-nav">
+          <div class="app-shell-logo"></div>
+          <div class="app-shell-title">Career<span>Pilot</span></div>
+        </nav>
+        <div class="app-shell-hero">
+          <div class="app-shell-badge app-shell-pulse">✨ #1 Career Guidance Platform</div>
+          <h1 class="app-shell-h1">
+            Navigate Your
+            <span>Career Journey</span>
+            With Confidence
+          </h1>
+          <p class="app-shell-p">
+            Connect with expert teachers, career counselors, and discover your
+            true potential through personalized assessments and AI-powered guidance.
+          </p>
+          <div class="app-shell-btns">
+            <a href="/assessment" class="app-shell-btn-primary">Take Free Assessment →</a>
+            <a href="/teachers" class="app-shell-btn-secondary">Find a Mentor</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- JSON-LD Organization Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "CareerPilot",
+      "url": "https://careerpilot.software",
+      "logo": "https://careerpilot.software/logo-square.png",
+      "description": "AI-powered career guidance platform for Indian students",
+      "sameAs": [
+        "https://www.facebook.com/careerpilot",
+        "https://twitter.com/careerpilot_in",
+        "https://www.linkedin.com/in/mantu-kumar2004/",
+        "https://www.instagram.com/careerpilot_in"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-7366832058",
+        "contactType": "Customer Service",
+        "email": "mantukumar.in09@gmail.com"
+      }
+    }
+    </script>
+    
+    <!-- WebSite Schema with SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "CareerPilot",
+      "url": "https://careerpilot.software",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://careerpilot.software?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    
+    <!-- GA4 — deep-deferred 3s after page load -->
+    <script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var s = document.createElement('script');
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BMRTGJ05V0';
+          s.async = true;
+          document.head.appendChild(s);
+          s.onload = function() {
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', 'G-BMRTGJ05V0', { send_page_view: true });
+          };
+        }, 3000);
+      });
+    </script>
+
+    <!-- Load Inter font AFTER page load for desktop only -->
+    <script>
+      window.addEventListener('load', function() {
+        if (window.innerWidth > 768) {
+          setTimeout(function() {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap';
+            document.head.appendChild(link);
+            link.onload = function() {
+              document.body.style.fontFamily = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+            };
+          }, 1000);
+        }
+      });
+    </script>
+
+    <!-- Vite entry point -->
+    <script type="module" src="/src/index.tsx"></script>
+  </body>
+</html>

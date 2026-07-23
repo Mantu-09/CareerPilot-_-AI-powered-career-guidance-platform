@@ -3,11 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": "20.x"
+    "node": ">=18.x"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.9",
-    "ajv": "^8.17.1",
     "@react-google-maps/api": "^2.20.8",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -16,10 +15,11 @@
     "@types/dompurify": "^3.0.5",
     "@types/jest": "^27.5.2",
     "@types/mapbox-gl": "^3.4.1",
-    "@types/node": "^16.18.126",
+    "@types/node": "^20.0.0",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@types/react-syntax-highlighter": "^15.5.13",
+    "ajv": "^8.17.1",
     "autoprefixer": "^10.4.22",
     "axios": "^1.13.2",
     "dompurify": "^3.4.3",
@@ -36,16 +36,14 @@
     "react-hot-toast": "^2.6.0",
     "react-map-gl": "^8.1.0",
     "react-markdown": "^10.1.0",
-    "react-refresh": "^0.14.0",
     "react-router-dom": "^7.12.3",
-    "react-scripts": "5.0.1",
     "react-syntax-highlighter": "^16.1.1",
     "recharts": "^3.8.1",
     "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.1",
     "socket.io-client": "^4.8.3",
     "tailwindcss": "^3.4.18",
-    "typescript": "^4.9.5",
+    "typescript": "^5.4.5",
     "web-vitals": "^2.1.4",
     "workbox-core": "^7.4.1",
     "workbox-expiration": "^7.4.1",
@@ -55,25 +53,29 @@
     "workbox-window": "^7.4.1"
   },
   "scripts": {
-    "start": "craco start",
-    "build": "craco build && node postbuild.js",
-    "test": "craco test",
+    "dev": "vite",
+    "start": "vite",
+    "build": "tsc --noEmit && vite build && node postbuild.js",
+    "build:nocheck": "vite build && node postbuild.js",
+    "preview": "vite preview",
+    "test": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ci": "playwright test --reporter=line,html,junit",
     "test:e2e:report": "playwright show-report",
-    "eject": "craco eject",
     "gen-icons": "node scripts/generate-icons.mjs"
   },
   "devDependencies": {
-    "@craco/craco": "^7.1.0",
     "@playwright/test": "^1.58.2",
+    "@vitejs/plugin-react": "^4.3.4",
     "sharp": "^0.35.3",
-    "workbox-webpack-plugin": "^7.3.0"
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^0.21.1",
+    "vite-tsconfig-paths": "^5.1.4",
+    "vitest": "^3.2.4"
   },
   "eslintConfig": {
     "extends": [
-      "react-app",
-      "react-app/jest"
+      "react-app"
     ]
   },
   "browserslist": {
@@ -87,25 +89,5 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "overrides": {
-    "ajv": "^8.17.1",
-    "ajv-keywords": {
-      "ajv": "^8.17.1"
-    },
-    "react-router": "^7.6.0",
-    "react-router-dom": "^7.6.0",
-    "qs": "^6.14.0",
-    "rollup": "^4.41.1",
-    "ws": "^8.18.3",
-    "websocket-driver": "^0.7.5",
-    "shell-quote": "^1.8.2",
-    "protobufjs": "^7.6.1",
-    "protocol-buffers-schema": "^3.6.0",
-    "yaml": "^2.6.0",
-    "underscore": "^1.13.7",
-    "socket.io-parser": "^4.2.4",
-    "sharp": "^0.35.3",
-    "serialize-javascript": "^6.0.2"
   }
 }

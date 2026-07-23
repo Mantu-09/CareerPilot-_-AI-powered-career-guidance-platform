@@ -1,0 +1,79 @@
+import { defineConfig, loadEnv } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import tsconfigPaths from 'vite-tsconfig-paths';
+import path from 'path';
+
+// https://vitejs.dev/config/
+export default defineConfig(({ mode }) => {
+  // Load ALL env vars (including REACT_APP_* prefix) so we can expose them
+  const env = loadEnv(mode, process.cwd(), ['VITE_', 'REACT_APP_']);
+
+  // Build a define map so process.env.REACT_APP_* works in source without renaming
+  const processEnvDefines: Record<string, string> = {};
+  Object.entries(env).forEach(([key, value]) => {
+    processEnvDefines[`process.env.${key}`] = JSON.stringify(value);
+  });
+  // Also expose PUBLIC_URL for serviceWorkerRegistration.ts
+  processEnvDefines['process.env.PUBLIC_URL'] = JSON.stringify('');
+  processEnvDefines['process.env.NODE_ENV'] = JSON.stringify(mode === 'production' ? 'production' : 'development');
+
+  return {
+    plugins: [
+      react(),
+      tsconfigPaths(),
+      VitePWA({
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.js',
+        outDir: 'build',
+        injectManifest: {
+          injectionPoint: undefined,
+          // Exclude large files and source maps
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+        },
+        devOptions: {
+          enabled: false,
+        },
+        manifest: false, // We use our own manifest.json in public/
+      }),
+    ],
+
+    // Make REACT_APP_* env vars available as process.env.REACT_APP_*
+    envPrefix: ['VITE_', 'REACT_APP_'],
+    define: processEnvDefines,
+
+    resolve: {
+      alias: {
+        '@': path.resolve(__dirname, './src'),
+      },
+    },
+
+    // Match CRA's default dev server port
+    server: {
+      port: 3000,
+      open: true,
+      host: true,
+    },
+
+    // Match CRA's output directory
+    build: {
+      outDir: 'build',
+      sourcemap: false,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            // Split vendor chunks for better caching
+            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+            'vendor-firebase': ['firebase/app', 'firebase/auth'],
+            'vendor-ui': ['framer-motion', 'lucide-react', '@headlessui/react'],
+          },
+        },
+      },
+    },
+
+    // Move public dir reference — Vite reads from public/ by default
+    publicDir: 'public',
+  };
+});
