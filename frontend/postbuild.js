@@ -326,7 +326,15 @@ const PUBLIC_ROUTES = [
         "url": "https://jeemain.nta.nic.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "VirtualLocation", "url": "https://jeemain.nta.nic.in" },
-        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
+        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://jeemain.nta.nic.in",
+          "name": "Register for JEE Main 2026",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
         "@context": "https://schema.org",
@@ -334,12 +342,21 @@ const PUBLIC_ROUTES = [
         "name": "NEET-UG 2026",
         "description": "National Eligibility cum Entrance Test for MBBS, BDS and AYUSH medical admissions in India",
         "startDate": "2026-05-04",
+        "endDate": "2026-05-04",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "url": "https://neet.nta.nic.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
+        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://neet.nta.nic.in",
+          "name": "Register for NEET-UG 2026",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
         "@context": "https://schema.org",
@@ -347,12 +364,21 @@ const PUBLIC_ROUTES = [
         "name": "JEE Advanced 2026",
         "description": "Joint Entrance Examination Advanced — gateway to IITs. Only top 2.5 lakh JEE Main qualifiers are eligible.",
         "startDate": "2026-05-18",
+        "endDate": "2026-05-18",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "url": "https://jeeadv.ac.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "VirtualLocation", "url": "https://jeeadv.ac.in" },
-        "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" }
+        "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://jeeadv.ac.in",
+          "name": "Register for JEE Advanced 2026",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
         "@context": "https://schema.org",
@@ -360,12 +386,21 @@ const PUBLIC_ROUTES = [
         "name": "UPSC Civil Services Preliminary Exam 2026",
         "description": "UPSC Civil Services Examination Preliminary — first stage for IAS, IPS, IFS and other All India Services",
         "startDate": "2026-05-25",
+        "endDate": "2026-05-25",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "url": "https://upsc.gov.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-        "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" }
+        "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://upsc.gov.in",
+          "name": "Apply for UPSC Civil Services 2026",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
         "@context": "https://schema.org",
@@ -373,12 +408,21 @@ const PUBLIC_ROUTES = [
         "name": "CAT 2026",
         "description": "Common Admission Test conducted by IIMs for MBA and PGDM admission to top management institutes in India",
         "startDate": "2026-11-30",
+        "endDate": "2026-11-30",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
         "eventStatus": "https://schema.org/EventScheduled",
         "url": "https://iimcat.ac.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "VirtualLocation", "url": "https://iimcat.ac.in" },
-        "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" }
+        "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://iimcat.ac.in",
+          "name": "Register for CAT 2026",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       },
       {
         "@context": "https://schema.org",
@@ -392,10 +436,20 @@ const PUBLIC_ROUTES = [
         "url": "https://gate2026.iitr.ac.in",
         "image": "https://careerpilot.software/og-image-default.png",
         "location": { "@type": "VirtualLocation", "url": "https://gate2026.iitr.ac.in" },
-        "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" }
+        "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" },
+        "offers": {
+          "@type": "Offer",
+          "url": "https://gate2026.iitr.ac.in",
+          "name": "Register for GATE 2027",
+          "price": "0",
+          "priceCurrency": "INR",
+          "availability": "https://schema.org/InStock"
+        }
       }
     ]
   },
+
+
 
   {
     path: '/paper-requests',
