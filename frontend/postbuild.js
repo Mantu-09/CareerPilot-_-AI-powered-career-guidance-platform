@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Post-build script for CRA performance optimization + SEO prerendering.
  *
  * Step 1 — Performance: CRA automatically injects CSS as render-blocking
@@ -315,308 +315,80 @@ const PUBLIC_ROUTES = [
       </ul>`,
     schema: {
       "@context": "https://schema.org",
-      "@type": "ItemList",
-      "name": "Indian Competitive Exam Calendar 2025",
-      "description": "Complete exam schedule for JEE, NEET, CAT, GATE, CLAT, UPSC and 50+ major Indian exams in 2025",
-      "url": `${BASE_URL}/exam-calendar`,
-      "numberOfItems": 12,
-      "itemListElement": [
+      "@graph": [
         {
-          "@type": "ListItem",
-          "position": 1,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "JEE Main Session 1 2025",
-            "description": "Joint Entrance Examination Main Session 1 — gateway to NITs, IIITs and CFTIs",
-            "startDate": `${new Date().getFullYear()}-01-22`,
-            "endDate": `${new Date().getFullYear()}-01-31`,
-            "url": "https://jeemain.nta.nic.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://jeemain.nta.nic.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "National Testing Agency (NTA)",
-              "url": "https://nta.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "B.Tech / B.E. Admission to NITs, IIITs, CFTIs"
-            }
-          }
+          "@type": "Event",
+          "name": "JEE Main Session 1 2025",
+          "description": "Joint Entrance Examination Main Session 1 - gateway to NITs, IIITs and CFTIs",
+          "startDate": "2026-01-22",
+          "endDate": "2026-01-31",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://jeemain.nta.nic.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "VirtualLocation", "url": "https://jeemain.nta.nic.in" },
+          "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
         },
         {
-          "@type": "ListItem",
-          "position": 2,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "JEE Advanced 2025",
-            "description": "Joint Entrance Examination Advanced — gateway to IITs. Only top 2.5 lakh JEE Main qualifiers eligible.",
-            "startDate": `${new Date().getFullYear()}-05-18`,
-            "url": "https://jeeadv.ac.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://jeeadv.ac.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "IIT Kanpur (JEE Advanced 2025)",
-              "url": "https://jeeadv.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "B.Tech / B.S. Admission to IITs"
-            }
-          }
+          "@type": "Event",
+          "name": "NEET-UG 2025",
+          "description": "National Eligibility cum Entrance Test for MBBS, BDS and AYUSH admissions",
+          "startDate": "2026-05-04",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://neet.nta.nic.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
+          "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
         },
         {
-          "@type": "ListItem",
-          "position": 3,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "NEET-UG 2025",
-            "description": "National Eligibility cum Entrance Test for MBBS, BDS, AYUSH and other medical admissions in India",
-            "startDate": `${new Date().getFullYear()}-05-04`,
-            "url": "https://neet.nta.nic.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "Place",
-              "name": "Exam Centres Across India",
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "IN"
-              }
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "National Testing Agency (NTA)",
-              "url": "https://nta.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "MBBS / BDS / AYUSH Admission"
-            }
-          }
+          "@type": "Event",
+          "name": "JEE Advanced 2025",
+          "description": "Joint Entrance Examination Advanced - gateway to IITs",
+          "startDate": "2026-05-18",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://jeeadv.ac.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "VirtualLocation", "url": "https://jeeadv.ac.in" },
+          "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" }
         },
         {
-          "@type": "ListItem",
-          "position": 4,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "CUET-UG 2025",
-            "description": "Common University Entrance Test for admission to central universities including DU, BHU, JNU",
-            "startDate": `${new Date().getFullYear()}-05-15`,
-            "endDate": `${new Date().getFullYear()}-05-31`,
-            "url": "https://cuet.samarth.ac.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://cuet.samarth.ac.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "National Testing Agency (NTA)",
-              "url": "https://nta.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "Central University Undergraduate Admission"
-            }
-          }
+          "@type": "Event",
+          "name": "UPSC Civil Services Prelims 2025",
+          "description": "UPSC Civil Services Examination Preliminary for IAS, IPS and other All India Services",
+          "startDate": "2026-05-25",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://upsc.gov.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
+          "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" }
         },
         {
-          "@type": "ListItem",
-          "position": 5,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "UPSC Civil Services Preliminary Exam 2025",
-            "description": "First stage of UPSC Civil Services Examination for IAS, IPS, IFS and other central services",
-            "startDate": `${new Date().getFullYear()}-05-25`,
-            "url": "https://upsc.gov.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "Place",
-              "name": "Exam Centres Across India",
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "IN"
-              }
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "Union Public Service Commission (UPSC)",
-              "url": "https://upsc.gov.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "IAS / IPS / IFS Civil Services"
-            }
-          }
+          "@type": "Event",
+          "name": "CAT 2025",
+          "description": "Common Admission Test by IIMs for MBA and PGDM admissions",
+          "startDate": "2026-11-30",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://iimcat.ac.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "VirtualLocation", "url": "https://iimcat.ac.in" },
+          "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" }
         },
         {
-          "@type": "ListItem",
-          "position": 6,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "CAT 2025",
-            "description": "Common Admission Test conducted by IIMs for MBA admission to top management institutes in India",
-            "startDate": `${new Date().getFullYear()}-11-30`,
-            "url": "https://iimcat.ac.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://iimcat.ac.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "Indian Institutes of Management (IIM)",
-              "url": "https://iimcat.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "MBA / PGDM Admission to IIMs"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 7,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "GATE 2026",
-            "description": "Graduate Aptitude Test in Engineering for M.Tech admission and PSU recruitment",
-            "startDate": `${new Date().getFullYear() + 1}-02-01`,
-            "endDate": `${new Date().getFullYear() + 1}-02-16`,
-            "url": "https://gate2026.iitr.ac.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://gate2026.iitr.ac.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "IIT Roorkee (GATE 2026)",
-              "url": "https://gate2026.iitr.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "M.Tech / PSU Recruitment"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 8,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "SSC CGL Tier I 2025",
-            "description": "Staff Selection Commission Combined Graduate Level Tier I Examination for Group B and C posts",
-            "startDate": `${new Date().getFullYear()}-09-09`,
-            "endDate": `${new Date().getFullYear()}-09-27`,
-            "url": "https://ssc.nic.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://ssc.nic.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "Staff Selection Commission (SSC)",
-              "url": "https://ssc.nic.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "Government Group B / C Positions"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 9,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "CBSE Class 12 Board Examinations 2025",
-            "description": "Central Board of Secondary Education Class 12 board examinations across all streams",
-            "startDate": `${new Date().getFullYear()}-02-15`,
-            "endDate": `${new Date().getFullYear()}-04-02`,
-            "url": "https://cbse.gov.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "Place",
-              "name": "CBSE Affiliated Schools Across India",
-              "address": {
-                "@type": "PostalAddress",
-                "addressCountry": "IN"
-              }
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "Central Board of Secondary Education (CBSE)",
-              "url": "https://cbse.gov.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "Class 12 / Higher Secondary Certificate"
-            }
-          }
-        },
-        {
-          "@type": "ListItem",
-          "position": 10,
-          "item": {
-            "@context": "https://schema.org",
-            "@type": "Event",
-            "name": "CLAT 2026",
-            "description": "Common Law Admission Test for admission to National Law Universities across India",
-            "startDate": `${new Date().getFullYear()}-12-01`,
-            "url": "https://consortiumofnlus.ac.in",
-            "image": `${BASE_URL}/og-image-default.png`,
-            "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-            "eventStatus": "https://schema.org/EventScheduled",
-            "location": {
-              "@type": "VirtualLocation",
-              "url": "https://consortiumofnlus.ac.in"
-            },
-            "organizer": {
-              "@type": "Organization",
-              "name": "Consortium of National Law Universities",
-              "url": "https://consortiumofnlus.ac.in"
-            },
-            "about": {
-              "@type": "EducationalOccupationalCredential",
-              "name": "LLB / Law Admission at National Law Universities"
-            }
-          }
+          "@type": "Event",
+          "name": "GATE 2026",
+          "description": "Graduate Aptitude Test in Engineering for M.Tech admission and PSU recruitment",
+          "startDate": "2027-02-01",
+          "endDate": "2027-02-16",
+          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "url": "https://gate2026.iitr.ac.in",
+          "image": "https://careerpilot.software/og-image-default.png",
+          "location": { "@type": "VirtualLocation", "url": "https://gate2026.iitr.ac.in" },
+          "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" }
         }
       ]
     }
@@ -955,4 +727,3 @@ fs.writeFileSync(indexPath, rootHtml);
 console.log(`  ✅ Updated root: build/index.html  —  "${rootRoute.title}"`);
 
 console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
-
