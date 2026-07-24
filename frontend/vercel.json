@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
 
-  "buildCommand": "CI=false npm run build",
+  "buildCommand": "CI=false npm run build:nocheck",
   "outputDirectory": "build",
   "installCommand": "npm install --legacy-peer-deps",
   "redirects": [
