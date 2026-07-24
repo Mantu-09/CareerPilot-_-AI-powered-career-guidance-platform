@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Post-build script for CRA performance optimization + SEO prerendering.
  *
  * Step 1 — Performance: CRA automatically injects CSS as render-blocking
@@ -313,86 +313,90 @@ const PUBLIC_ROUTES = [
         <li>NDA, CDS for defence services</li>
         <li>SSC CGL, CHSL, MTS examination calendar</li>
       </ul>`,
-    schema: {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Event",
-          "name": "JEE Main Session 1 2025",
-          "description": "Joint Entrance Examination Main Session 1 - gateway to NITs, IIITs and CFTIs",
-          "startDate": "2026-01-22",
-          "endDate": "2026-01-31",
-          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://jeemain.nta.nic.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "VirtualLocation", "url": "https://jeemain.nta.nic.in" },
-          "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
-        },
-        {
-          "@type": "Event",
-          "name": "NEET-UG 2025",
-          "description": "National Eligibility cum Entrance Test for MBBS, BDS and AYUSH admissions",
-          "startDate": "2026-05-04",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://neet.nta.nic.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-          "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
-        },
-        {
-          "@type": "Event",
-          "name": "JEE Advanced 2025",
-          "description": "Joint Entrance Examination Advanced - gateway to IITs",
-          "startDate": "2026-05-18",
-          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://jeeadv.ac.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "VirtualLocation", "url": "https://jeeadv.ac.in" },
-          "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" }
-        },
-        {
-          "@type": "Event",
-          "name": "UPSC Civil Services Prelims 2025",
-          "description": "UPSC Civil Services Examination Preliminary for IAS, IPS and other All India Services",
-          "startDate": "2026-05-25",
-          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://upsc.gov.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-          "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" }
-        },
-        {
-          "@type": "Event",
-          "name": "CAT 2025",
-          "description": "Common Admission Test by IIMs for MBA and PGDM admissions",
-          "startDate": "2026-11-30",
-          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://iimcat.ac.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "VirtualLocation", "url": "https://iimcat.ac.in" },
-          "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" }
-        },
-        {
-          "@type": "Event",
-          "name": "GATE 2026",
-          "description": "Graduate Aptitude Test in Engineering for M.Tech admission and PSU recruitment",
-          "startDate": "2027-02-01",
-          "endDate": "2027-02-16",
-          "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-          "eventStatus": "https://schema.org/EventScheduled",
-          "url": "https://gate2026.iitr.ac.in",
-          "image": "https://careerpilot.software/og-image-default.png",
-          "location": { "@type": "VirtualLocation", "url": "https://gate2026.iitr.ac.in" },
-          "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" }
-        }
-      ]
-    }
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "JEE Main Session 1 2026",
+        "description": "Joint Entrance Examination Main Session 1 — gateway to NITs, IIITs and CFTIs across India",
+        "startDate": "2026-01-22",
+        "endDate": "2026-01-31",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://jeemain.nta.nic.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "VirtualLocation", "url": "https://jeemain.nta.nic.in" },
+        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "NEET-UG 2026",
+        "description": "National Eligibility cum Entrance Test for MBBS, BDS and AYUSH medical admissions in India",
+        "startDate": "2026-05-04",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://neet.nta.nic.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
+        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "JEE Advanced 2026",
+        "description": "Joint Entrance Examination Advanced — gateway to IITs. Only top 2.5 lakh JEE Main qualifiers are eligible.",
+        "startDate": "2026-05-18",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://jeeadv.ac.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "VirtualLocation", "url": "https://jeeadv.ac.in" },
+        "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "UPSC Civil Services Preliminary Exam 2026",
+        "description": "UPSC Civil Services Examination Preliminary — first stage for IAS, IPS, IFS and other All India Services",
+        "startDate": "2026-05-25",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://upsc.gov.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
+        "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "CAT 2026",
+        "description": "Common Admission Test conducted by IIMs for MBA and PGDM admission to top management institutes in India",
+        "startDate": "2026-11-30",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://iimcat.ac.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "VirtualLocation", "url": "https://iimcat.ac.in" },
+        "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": "GATE 2027",
+        "description": "Graduate Aptitude Test in Engineering for M.Tech admission and PSU recruitment across India",
+        "startDate": "2027-02-01",
+        "endDate": "2027-02-16",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "url": "https://gate2026.iitr.ac.in",
+        "image": "https://careerpilot.software/og-image-default.png",
+        "location": { "@type": "VirtualLocation", "url": "https://gate2026.iitr.ac.in" },
+        "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" }
+      }
+    ]
   },
+
   {
     path: '/paper-requests',
     title: 'Paper Request Board | Vote for Question Papers You Need',
@@ -669,9 +673,13 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
   if (!noindex && route.schema) {
-    const schemaTag = `<script type="application/ld+json">${JSON.stringify(route.schema, null, 2)}</script>`;
-    out = out.replace('</head>', `${schemaTag}\n</head>`);
+    const schemas = Array.isArray(route.schema) ? route.schema : [route.schema];
+    const schemaTags = schemas
+      .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
+      .join('\n');
+    out = out.replace('</head>', `${schemaTags}\n</head>`);
   }
+
 
   // Inject page-specific h1 + body content into static HTML (public pages only)
   // This gives Googlebot unique, keyword-rich content per route without needing JS.
