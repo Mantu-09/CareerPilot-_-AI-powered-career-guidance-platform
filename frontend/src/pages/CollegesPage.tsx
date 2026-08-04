@@ -363,7 +363,7 @@ const CollegesPage: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* ── AdSense Banner — between hero and listing ── */}
-        <AdBannerHorizontal adSlot="2847591630" className="mb-8" />
+        <AdBannerHorizontal adSlot="1265536666" className="mb-8" />
 
         {/* Featured Colleges */}
         {(featuredColleges?.length || 0) > 0 && !search && !selectedType && !selectedCategory && !selectedState && (
