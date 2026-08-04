@@ -737,12 +737,13 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
 
   // Inject page-specific h1 + body content into static HTML (public pages only)
   // This gives Googlebot unique, keyword-rich content per route without needing JS.
+  // Wrapped in display:none so it's invisible to real users (shown only in static HTML for bots).
   if (!noindex && (route.h1 || route.bodyContent)) {
     const h1Tag = route.h1
       ? `<h1 style="font-size:28px;font-weight:800;color:#111827;margin:0 0 12px;line-height:1.3">${route.h1}</h1>`
       : '';
     const bodySection = `
-<section id="seo-page-content" aria-label="Page overview" style="padding:32px 16px 24px;max-width:860px;margin:0 auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#374151;line-height:1.7">
+<section id="seo-page-content" aria-label="Page overview" aria-hidden="true" style="display:none">
   ${h1Tag}
   <div style="font-size:15px">${route.bodyContent || ''}</div>
 </section>`;
@@ -753,7 +754,9 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   if (!noindex) {
     const staticNav = buildStaticLinksHtml(route.path);
     if (staticNav) {
-      out = out.replace('</body>', `${staticNav}\n</body>`);
+      // Wrap in display:none — these links are for Googlebot only, not visible UI
+      const hiddenNav = staticNav.replace('<nav ', '<nav aria-hidden="true" style="display:none" ');
+      out = out.replace('</body>', `${hiddenNav}\n</body>`);
     }
   }
 
