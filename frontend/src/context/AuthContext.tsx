@@ -45,6 +45,20 @@ interface RegisterData {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+// ─── Token Storage Helpers ────────────────────────────────────────────────────
+// Write to BOTH keys so any cached bundle version can always find the token.
+const setStoredToken = (t: string) => {
+  localStorage.setItem('token', t);
+  localStorage.setItem('authToken', t); // backward-compat for cached bundles
+};
+const clearStoredToken = () => {
+  localStorage.removeItem('token');
+  localStorage.removeItem('authToken');
+};
+// Read from either key (whichever exists)
+const getStoredToken = (): string | null =>
+  localStorage.getItem('token') || localStorage.getItem('authToken');
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
@@ -58,9 +72,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const forceLogout = useCallback((message?: string) => {
     setUser(null);
     setToken(null);
-    // Clear user data and token from localStorage
+    // Clear user data and token from localStorage (both keys)
     localStorage.removeItem('authUser');
-    localStorage.removeItem('token');
+    clearStoredToken();
     if (refreshTimerRef.current) {
       clearInterval(refreshTimerRef.current);
       refreshTimerRef.current = null;
@@ -109,7 +123,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
-        localStorage.setItem('token', newToken);
+        setStoredToken(newToken);
       } else {
         forceLogout('Your session has expired. Please log in again.');
       }
@@ -127,7 +141,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           if (redirectResult?.success && redirectResult.data) {
             const { token: authToken, user: userData } = redirectResult.data;
             setToken(authToken);
-            localStorage.setItem('token', authToken);
+            setStoredToken(authToken);
             setUser(userData);
             localStorage.setItem('authUser', JSON.stringify(userData));
 
@@ -148,7 +162,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
-        localStorage.setItem('token', newToken);
+        setStoredToken(newToken);
         // Restore user data from localStorage (non-sensitive UX data)
         const storedUser = localStorage.getItem('authUser');
         if (storedUser) {
@@ -204,9 +218,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (response.ok && data.success) {
         const { token: authToken, user: userData } = data.data;
 
-        // Store access token in memory and localStorage for API services
+        // Store access token in both localStorage keys for compatibility
         setToken(authToken);
-        localStorage.setItem('token', authToken);
+        setStoredToken(authToken);
         setUser(userData);
 
         // Store user data in localStorage for UX (non-sensitive — no tokens)
@@ -285,9 +299,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (result.success && result.data) {
         const { token: authToken, user: userData, isNewUser } = result.data;
 
-        // Store access token in memory and localStorage for API services
+        // Store access token in both localStorage keys for compatibility
         setToken(authToken);
-        localStorage.setItem('token', authToken);
+        setStoredToken(authToken);
         setUser(userData);
         localStorage.setItem('authUser', JSON.stringify(userData));
 
@@ -324,7 +338,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setUser(null);
       setToken(null);
       localStorage.removeItem('authUser');
-      localStorage.removeItem('token');
+      clearStoredToken();
       if (refreshTimerRef.current) {
         clearInterval(refreshTimerRef.current);
         refreshTimerRef.current = null;
