@@ -82,7 +82,7 @@ const CounselorApproval: React.FC = () => {
   const fetchApplications = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/counselors/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
@@ -141,7 +141,7 @@ const CounselorApproval: React.FC = () => {
     if (!selectedApplication) return;
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       console.log('Reviewing counselor application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(

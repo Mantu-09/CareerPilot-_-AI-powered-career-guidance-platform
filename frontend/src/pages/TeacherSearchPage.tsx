@@ -327,7 +327,7 @@ const TeacherSearchPage: React.FC = () => {
     setSubmittingReview(true);
     try {
       // TODO: Submit review to backend
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       if (!token) {
         alert('Please login to submit a review');
         setSubmittingReview(false);

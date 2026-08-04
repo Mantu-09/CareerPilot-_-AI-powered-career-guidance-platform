@@ -164,7 +164,7 @@ const PropertyEditPage: React.FC = () => {
     setError(null);
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       // Map frontend state to backend column names
       const payload: Record<string, any> = {
         property_name:           property.name,
@@ -212,7 +212,7 @@ const PropertyEditPage: React.FC = () => {
   // ─── Photo Handlers ──────────────────────────────────────────────────
   const savePhotos = async (newPhotos: string[]) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       await fetch(`${API_BASE_URL}/api/v1/accommodation/properties/${propertyId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },

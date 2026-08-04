@@ -86,7 +86,7 @@ const PGOwnerApproval: React.FC = () => {
   const fetchApplications = useCallback(async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/pg-owners/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
@@ -157,7 +157,7 @@ const PGOwnerApproval: React.FC = () => {
     if (!selectedApplication) return;
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       console.log('Reviewing PG owner application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(

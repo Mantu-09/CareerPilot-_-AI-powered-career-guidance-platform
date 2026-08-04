@@ -206,7 +206,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
     setError(null);
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       
       // Prepare step data
       const stepData: Record<string, any> = {};

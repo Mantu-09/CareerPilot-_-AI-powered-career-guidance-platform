@@ -269,14 +269,14 @@ const ProfilePage: React.FC = () => {
   const fetchProfile = useCallback(async () => {
     try {
       setProfileLoading(true);
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/profile`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       // Handle expired/invalid token — redirect to login
       if (res.status === 401) {
-        localStorage.removeItem('authToken');
+        localStorage.removeItem('token');
         localStorage.removeItem('authUser');
         localStorage.removeItem('refreshToken');
         navigate('/login');
@@ -360,7 +360,7 @@ const ProfilePage: React.FC = () => {
         return;
       }
       try {
-        const token = localStorage.getItem('authToken');
+        const token = localStorage.getItem('token');
         const res = await fetch(`${API_BASE_URL}/api/v1/home-tutors/my-profile`, {
           headers: { Authorization: `Bearer ${token}` },
         });
@@ -399,7 +399,7 @@ const ProfilePage: React.FC = () => {
     setSavingSection(true);
     setMessage(null);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/profile`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -408,7 +408,7 @@ const ProfilePage: React.FC = () => {
 
       // Handle expired/invalid token — redirect to login
       if (res.status === 401) {
-        localStorage.removeItem('authToken');
+        localStorage.removeItem('token');
         localStorage.removeItem('authUser');
         localStorage.removeItem('refreshToken');
         navigate('/login');
@@ -459,7 +459,7 @@ const ProfilePage: React.FC = () => {
     setUploadingAvatar(true);
     setMessage(null);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const formData = new FormData();
       formData.append('image', file);
 
@@ -471,7 +471,7 @@ const ProfilePage: React.FC = () => {
 
       // Handle expired/invalid token — redirect to login
       if (res.status === 401) {
-        localStorage.removeItem('authToken');
+        localStorage.removeItem('token');
         localStorage.removeItem('authUser');
         localStorage.removeItem('refreshToken');
         navigate('/login');
@@ -525,7 +525,7 @@ const ProfilePage: React.FC = () => {
 
     // Local OTP fallback
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/verify/send-email-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -567,7 +567,7 @@ const ProfilePage: React.FC = () => {
     }
     setEmailOtpState(prev => ({ ...prev, step: 'verifying', error: undefined }));
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/verify/verify-email-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -610,7 +610,7 @@ const ProfilePage: React.FC = () => {
 
     // Local OTP fallback
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/verify/send-phone-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
@@ -653,7 +653,7 @@ const ProfilePage: React.FC = () => {
 
     // Local OTP fallback
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const res = await fetch(`${API_BASE_URL}/api/v1/verify/verify-phone-otp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },

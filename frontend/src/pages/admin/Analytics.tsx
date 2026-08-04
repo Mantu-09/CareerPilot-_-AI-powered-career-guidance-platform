@@ -79,7 +79,7 @@ const Analytics: React.FC = () => {
   const fetchAnalytics = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/analytics?range=${dateRange}`, {
         headers: {
           'Authorization': `Bearer ${token}`,

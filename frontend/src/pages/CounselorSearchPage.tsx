@@ -262,7 +262,7 @@ const CounselorSearchPage: React.FC = () => {
     if (!selectedCounselor || !reviewRating || !reviewText.trim()) return;
     setSubmittingReview(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       if (!token) {
         alert('Please sign in to submit a review');
         return;
@@ -290,7 +290,7 @@ const CounselorSearchPage: React.FC = () => {
     if (!selectedCounselor) return;
     if (!window.confirm('Are you sure you want to delete your review?')) return;
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       await axios.delete(
         `${API_BASE_URL}/api/v1/counselors/${selectedCounselor.id}/reviews`,
         { headers: { Authorization: `Bearer ${token}` } }
@@ -307,7 +307,7 @@ const CounselorSearchPage: React.FC = () => {
     if (!selectedCounselor || !bookingDate || !bookingTime) return;
     setBookingSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       if (!token) {
         alert('Please sign in to book a session');
         return;

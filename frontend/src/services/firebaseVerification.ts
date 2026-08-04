@@ -22,7 +22,7 @@ let phoneConfirmationResult: any = null;
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 /** Get the auth token we use with our own backend */
-const getAuthToken = () => localStorage.getItem('authToken');
+const getAuthToken = () => localStorage.getItem('token');
 
 /**
  * Ensure the current user has a Firebase account.

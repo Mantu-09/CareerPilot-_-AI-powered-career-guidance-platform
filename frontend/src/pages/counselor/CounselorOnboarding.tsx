@@ -220,14 +220,14 @@ const CounselorOnboarding: React.FC = () => {
       console.log('Submitting counselor application...');
       console.log('Form data keys:', Object.keys(formData));
 
-      const authToken = localStorage.getItem('authToken');
+      const authToken = localStorage.getItem('token');
       console.log('Auth token present:', !!authToken);
 
       // Submit to backend API
       const response = await fetch(`${API_BASE_URL}/api/v1/auth/counselor-application`, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+          'Authorization': `Bearer ${localStorage.getItem('token')}`
         },
         body: submitData
       });

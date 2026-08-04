@@ -168,7 +168,7 @@ const CoachingPage: React.FC = () => {
   // Featured Institutes
   const [featuredInstitutes, setFeaturedInstitutes] = useState<Coaching[]>([]);
 
-  const getToken = () => localStorage.getItem('authToken');
+  const getToken = () => localStorage.getItem('token');
 
   // Fetch Filter Options
   useEffect(() => {
