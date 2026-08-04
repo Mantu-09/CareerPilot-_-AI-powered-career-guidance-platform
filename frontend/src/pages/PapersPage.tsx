@@ -10,6 +10,7 @@ import papersApi, {
 import { getSEOMetadata, useSEO } from '../seo';
 import ExamCalendar from '../components/ExamCalendar';
 import PaperRequestBoard from '../components/PaperRequestBoard';
+import { AdBannerHorizontal } from '../components/ads/AdUnit';
 
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
@@ -417,6 +418,11 @@ const PapersPage: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* ── AdSense Banner ── */}
+        <div className="max-w-6xl mx-auto px-4 py-4">
+          <AdBannerHorizontal adSlot="6395820147" />
         </div>
 
         {/* ── Exam Calendar + Paper Request Board ── */}
