@@ -422,7 +422,7 @@ const PapersPage: React.FC = () => {
 
         {/* ── AdSense Banner ── */}
         <div className="max-w-6xl mx-auto px-4 py-4">
-          <AdBannerHorizontal adSlot="6395820147" />
+          <AdBannerHorizontal adSlot="1918328690" />
         </div>
 
         {/* ── Exam Calendar + Paper Request Board ── */}
