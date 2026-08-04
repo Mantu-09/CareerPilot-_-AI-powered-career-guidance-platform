@@ -65,6 +65,11 @@
     <!-- Preconnect to critical domains only -->
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    <!-- AdSense performance: preconnect to Google ad servers -->
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin />
+    <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossorigin />
+    <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
+    <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
     
     <!-- GOOGLE FONTS REMOVED — system font stack loads in 0ms on mobile 3G
          Inter is loaded AFTER page load via JS for desktop polish only -->
@@ -111,7 +116,8 @@
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
 
-    <!-- Google AdSense -->
+    <!-- Google AdSense — Account Verification + Ad Serving -->
+    <meta name="google-adsense-account" content="ca-pub-4743582274674079" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4743582274674079"
          crossorigin="anonymous"></script>
   </head>

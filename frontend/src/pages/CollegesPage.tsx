@@ -20,6 +20,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
+import { AdBannerHorizontal } from '../components/ads/AdUnit';
 
 interface College {
   id: string;
@@ -361,6 +362,9 @@ const CollegesPage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 py-8">
+        {/* ── AdSense Banner — between hero and listing ── */}
+        <AdBannerHorizontal adSlot="2847591630" className="mb-8" />
+
         {/* Featured Colleges */}
         {(featuredColleges?.length || 0) > 0 && !search && !selectedType && !selectedCategory && !selectedState && (
           <section className="mb-12">
