@@ -196,7 +196,7 @@ const DashboardOverview: React.FC = () => {
   const fetchDashboardStats = async () => {
     try {
       setRefreshing(true);
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/dashboard`, {
         headers: {

@@ -304,7 +304,7 @@ const CoachingManagement: React.FC = () => {
   const [statistics, setStatistics] = useState<Statistics | null>(null);
 
   // Get auth token
-  const getToken = () => localStorage.getItem('authToken');
+  const getToken = () => localStorage.getItem('token');
 
   // Fetch Institutes
   const fetchInstitutes = useCallback(async () => {

@@ -92,7 +92,7 @@ const AdminSettings: React.FC = () => {
 
   const fetchSettings = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/settings`, {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -112,7 +112,7 @@ const AdminSettings: React.FC = () => {
   const handleSave = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/settings`, {
         method: 'PUT',
         headers: {

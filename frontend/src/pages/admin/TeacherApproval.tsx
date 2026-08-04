@@ -147,7 +147,7 @@ const TeacherApproval: React.FC = () => {
   const fetchApplications = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/teachers/applications?status=${statusFilter === 'all' ? '' : statusFilter}`,
         {
@@ -206,7 +206,7 @@ const TeacherApproval: React.FC = () => {
     if (!selectedApplication) return;
     
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       console.log('Reviewing application:', selectedApplication.id, 'Action:', reviewAction);
       
       const response = await fetch(
@@ -256,7 +256,7 @@ const TeacherApproval: React.FC = () => {
     
     setEditSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/teachers/${selectedApplication.id}`,
         {
@@ -313,7 +313,7 @@ const TeacherApproval: React.FC = () => {
     
     setDeleteSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/teachers/${selectedApplication.id}`,
         {
@@ -371,7 +371,7 @@ const TeacherApproval: React.FC = () => {
 
     setAddTeacherSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(
         `${API_BASE_URL}/api/v1/admin/teachers/direct-add`,
         {

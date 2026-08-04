@@ -255,7 +255,7 @@ const CollegeManagement: React.FC = () => {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const headers = { 'Authorization': `Bearer ${token}` };
 
       if (activeTab === 'colleges') {
@@ -345,7 +345,7 @@ const CollegeManagement: React.FC = () => {
 
   const handleSaveCollege = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const url = modalMode === 'create'
         ? `${API_BASE_URL}/api/v1/colleges/admin`
         : `${API_BASE_URL}/api/v1/colleges/admin/${selectedCollege?.id}`;
@@ -379,7 +379,7 @@ const CollegeManagement: React.FC = () => {
     }
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/admin/${collegeId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -397,7 +397,7 @@ const CollegeManagement: React.FC = () => {
 
   const handleToggleFeatured = async (collegeId: string) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/admin/${collegeId}/featured`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -414,7 +414,7 @@ const CollegeManagement: React.FC = () => {
 
   const handleVerifyCollege = async (collegeId: string) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/admin/${collegeId}/verify`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -454,7 +454,7 @@ const CollegeManagement: React.FC = () => {
 
   const handleSaveCourse = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const url = courseModalMode === 'create'
         ? `${API_BASE_URL}/api/v1/colleges/admin/${selectedCollege?.id}/courses`
         : `${API_BASE_URL}/api/v1/colleges/admin/courses/${selectedCourse?.id}`;
@@ -486,7 +486,7 @@ const CollegeManagement: React.FC = () => {
     if (!window.confirm('Are you sure you want to delete this course?')) return;
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/admin/courses/${courseId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -510,7 +510,7 @@ const CollegeManagement: React.FC = () => {
 
   const handleUpdateReviewStatus = async (reviewId: string, isApproved: boolean) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/admin/reviews/${reviewId}/status`, {
         method: 'PATCH',
         headers: {

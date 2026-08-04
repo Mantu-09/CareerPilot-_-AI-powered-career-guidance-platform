@@ -75,7 +75,7 @@ const EmployeeManagement: React.FC = () => {
   const fetchEmployees = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/employees?search=${search}`, {
         headers: {
           'Authorization': `Bearer ${token}`,
@@ -99,7 +99,7 @@ const EmployeeManagement: React.FC = () => {
     setError(null);
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/employees`, {
         method: 'POST',
         headers: {
@@ -131,7 +131,7 @@ const EmployeeManagement: React.FC = () => {
     if (!reason) return;
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/employees/${employeeId}/terminate`, {
         method: 'POST',
         headers: {

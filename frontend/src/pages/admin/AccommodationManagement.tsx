@@ -267,7 +267,7 @@ const AccommodationManagement: React.FC = () => {
 
   const fetchProperties = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties?limit=100`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -317,7 +317,7 @@ const AccommodationManagement: React.FC = () => {
 
   const fetchBookings = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/bookings`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -347,7 +347,7 @@ const AccommodationManagement: React.FC = () => {
 
   const fetchOwnerApplications = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/owners`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -375,7 +375,7 @@ const AccommodationManagement: React.FC = () => {
 
   const fetchStats = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/stats`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -419,7 +419,7 @@ const AccommodationManagement: React.FC = () => {
 
   const handleApproveProperty = async (id: string) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/approve`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -433,7 +433,7 @@ const AccommodationManagement: React.FC = () => {
 
   const handleRejectProperty = async (id: string) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/reject`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -448,7 +448,7 @@ const AccommodationManagement: React.FC = () => {
 
   const handleToggleFeatured = async (property: Property) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       await fetch(`${ACCOM_API_BASE_URL}/properties/${property.id}`, {
         method: 'PUT',
         headers: {
@@ -526,7 +526,7 @@ const AccommodationManagement: React.FC = () => {
     
     setEditSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}/amenities`, {
         method: 'PUT',
         headers: {
@@ -556,7 +556,7 @@ const AccommodationManagement: React.FC = () => {
     
     setEditSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}/rooms`, {
         method: 'POST',
         headers: {
@@ -633,7 +633,7 @@ const AccommodationManagement: React.FC = () => {
 
     setEditSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${editingProperty.id}`, {
         method: 'PUT',
         headers: {
@@ -710,7 +710,7 @@ const AccommodationManagement: React.FC = () => {
 
     setEditSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       
       // First upload images to get local URLs
       const imagesToUpload = editImages.map(img => ({
@@ -936,7 +936,7 @@ const AccommodationManagement: React.FC = () => {
 
     setSubmitting(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       
       // First, upload images to get local URLs
       let uploadedImages: { url: string; type: string; caption: string }[] = [];

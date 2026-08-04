@@ -52,7 +52,7 @@ export function useSocket(options: UseSocketOptions = {}) {
 
     const socket = io(STUDY_GROUPS_API_URL, {
       transports: ['websocket', 'polling'],
-      auth: { token: localStorage.getItem('authToken') || localStorage.getItem('token') },
+      auth: { token: localStorage.getItem('token') },
       reconnection: true,
       reconnectionAttempts: 3,
       reconnectionDelay: 3000,

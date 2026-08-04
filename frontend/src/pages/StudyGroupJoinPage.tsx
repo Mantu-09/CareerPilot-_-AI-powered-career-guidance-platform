@@ -8,7 +8,7 @@ import { STUDY_GROUPS_API_URL } from '../config/studyGroupsApiUrl';
 
 const api = axios.create({ baseURL: STUDY_GROUPS_API_URL });
 api.interceptors.request.use(c => {
-  const t = localStorage.getItem('authToken');
+  const t = localStorage.getItem('token');
   if (t) c.headers.Authorization = `Bearer ${t}`;
   return c;
 });

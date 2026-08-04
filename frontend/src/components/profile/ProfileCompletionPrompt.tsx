@@ -46,7 +46,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
 
   const fetchProfileStatus = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       if (!token) {
         setLoading(false);
         return;

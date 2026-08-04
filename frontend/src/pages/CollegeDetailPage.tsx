@@ -106,7 +106,7 @@ const CollegeDetailPage: React.FC = () => {
     const fetchSavedColleges = async () => {
       if (!isAuthenticated) return;
       try {
-        const token = localStorage.getItem('authToken');
+        const token = localStorage.getItem('token');
         const response = await fetch(`${API_BASE_URL}/api/v1/colleges/my-wishlist`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
@@ -129,7 +129,7 @@ const CollegeDetailPage: React.FC = () => {
     }
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const isSaved = savedColleges.includes(college.id);
 
       const response = await fetch(`${API_BASE_URL}/api/v1/colleges/${college.id}/save`, {

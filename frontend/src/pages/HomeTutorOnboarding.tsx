@@ -111,7 +111,7 @@ const HomeTutorOnboarding: React.FC = () => {
       const refreshData = await refreshRes.json();
       if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
         const newAccessToken = refreshData.data.token;
-        localStorage.setItem('authToken', newAccessToken);
+        localStorage.setItem('token', newAccessToken);
         if (refreshData.data.refreshToken) {
           localStorage.setItem('refreshToken', refreshData.data.refreshToken);
         }
@@ -129,7 +129,7 @@ const HomeTutorOnboarding: React.FC = () => {
     init: RequestInit = {}
   ): Promise<Response | null> => {
     const existingHeaders = init.headers ? (init.headers as Record<string, string>) : {};
-    const accessToken = normalizeToken(token) || normalizeToken(localStorage.getItem('authToken'));
+    const accessToken = normalizeToken(token) || normalizeToken(localStorage.getItem('token'));
 
     if (!accessToken) return null;
 

@@ -121,7 +121,18 @@ export enum Permission {
  */
 export const RolePermissions: Record<string, Permission[]> = {
   [UserRole.SUPER_ADMIN]: [Permission.FULL_ACCESS],
-  
+
+  // ADMIN role — full platform admin access (same as PLATFORM_ADMIN)
+  [UserRole.ADMIN]: [
+    Permission.VIEW_USERS, Permission.EDIT_USERS, Permission.DELETE_USERS, Permission.MANAGE_USER_ROLES,
+    Permission.VIEW_EMPLOYEES, Permission.CREATE_EMPLOYEES, Permission.EDIT_EMPLOYEES, Permission.DELETE_EMPLOYEES,
+    Permission.VIEW_CONTENT, Permission.CREATE_CONTENT, Permission.EDIT_CONTENT, Permission.DELETE_CONTENT, Permission.APPROVE_CONTENT,
+    Permission.VIEW_SYSTEM_HEALTH, Permission.MANAGE_SERVICES, Permission.VIEW_LOGS, Permission.MANAGE_SETTINGS,
+    Permission.VIEW_ANALYTICS, Permission.EXPORT_REPORTS,
+    Permission.VIEW_AUDIT_LOGS,
+    Permission.VIEW_SUPPORT_TICKETS, Permission.MANAGE_SUPPORT_TICKETS
+  ],
+
   [UserRole.PLATFORM_ADMIN]: [
     Permission.VIEW_USERS, Permission.EDIT_USERS, Permission.DELETE_USERS,
     Permission.VIEW_EMPLOYEES, Permission.CREATE_EMPLOYEES, Permission.EDIT_EMPLOYEES,

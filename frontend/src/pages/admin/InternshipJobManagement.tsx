@@ -190,7 +190,7 @@ const InternshipJobManagement: React.FC = () => {
   const fetchData = useCallback(async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const headers = { 'Authorization': `Bearer ${token}` };
 
       if (activeTab === 'jobs') {
@@ -285,7 +285,7 @@ const InternshipJobManagement: React.FC = () => {
 
   const handleSaveJob = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const url = modalMode === 'create' 
         ? `${API_BASE_URL}/api/v1/jobs/admin`
         : `${API_BASE_URL}/api/v1/jobs/admin/${selectedJob?.id}`;
@@ -319,7 +319,7 @@ const InternshipJobManagement: React.FC = () => {
     }
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/${jobId}`, {
         method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
@@ -337,7 +337,7 @@ const InternshipJobManagement: React.FC = () => {
 
   const handleUpdateApplicationStatus = async (applicationId: string, status: string, reviewNotes?: string) => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/applications/${applicationId}/status`, {
         method: 'PATCH',
         headers: {

@@ -8,7 +8,7 @@ const ROOMMATE_API = `${API_BASE_URL}/api/v1/roommate`;
 
 // Helper to get auth headers
 const getAuthHeaders = (): HeadersInit => {
-  const token = localStorage.getItem('authToken');
+  const token = localStorage.getItem('token');
   return {
     'Content-Type': 'application/json',
     Authorization: `Bearer ${token}`,
@@ -16,7 +16,7 @@ const getAuthHeaders = (): HeadersInit => {
 };
 
 const getAuthHeadersNoBody = (): HeadersInit => {
-  const token = localStorage.getItem('authToken');
+  const token = localStorage.getItem('token');
   return {
     Authorization: `Bearer ${token}`,
   };

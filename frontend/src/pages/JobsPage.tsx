@@ -169,7 +169,7 @@ const JobsPage: React.FC = () => {
 
   const fetchMyApplications = async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/my-applications`, {
         headers: { 'Authorization': `Bearer ${token}` }
       });
@@ -242,7 +242,7 @@ const JobsPage: React.FC = () => {
     if (!selectedJob) return;
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/${selectedJob.id}/apply`, {
         method: 'POST',
         headers: {
@@ -273,7 +273,7 @@ const JobsPage: React.FC = () => {
     }
 
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/applications/${applicationId}/withdraw`, {
         method: 'PATCH',
         headers: { 'Authorization': `Bearer ${token}` }

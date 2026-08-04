@@ -31,7 +31,7 @@ const ProfileCompletionPage: React.FC = () => {
 
   const fetchProfileStatus = useCallback(async () => {
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       if (!token) {
         navigate('/login');
         return;

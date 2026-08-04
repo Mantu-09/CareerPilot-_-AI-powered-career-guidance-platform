@@ -70,7 +70,7 @@ const SystemHealth: React.FC = () => {
   const fetchSystemHealth = async () => {
     try {
       setLoading(true);
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       const response = await fetch(`${API_BASE_URL}/api/v1/admin/system/health`, {
         headers: {
           'Authorization': `Bearer ${token}`,

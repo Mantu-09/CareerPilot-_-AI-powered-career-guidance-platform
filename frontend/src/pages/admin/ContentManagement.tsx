@@ -96,7 +96,7 @@ const ContentManagement: React.FC = () => {
   const fetchContent = async () => {
     setLoading(true);
     try {
-      const token = localStorage.getItem('authToken');
+      const token = localStorage.getItem('token');
       
       // Try to fetch from real APIs
       try {

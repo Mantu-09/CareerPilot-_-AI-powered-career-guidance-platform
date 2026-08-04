@@ -150,7 +150,7 @@ const TeacherProfile: React.FC = () => {
   const handleImageUpload = async (file: File, type: 'avatar' | 'cover') => {
     const isAvatar = type === 'avatar';
     // Use freshest token available
-    const currentToken = token || localStorage.getItem('authToken');
+    const currentToken = token || localStorage.getItem('token');
     if (!currentToken) {
       setSaveMessage('Session expired. Please log in again.');
       setTimeout(() => setSaveMessage(''), 4000);
