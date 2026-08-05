@@ -267,6 +267,8 @@ function App() {
             <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/rentmate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
             <Route path="/rentmate/edit-profile" element={<ProtectedRoute><EditRentMateProfile /></ProtectedRoute>} />
+            {/* /rentmate/onboarding alias — same component as /roommate/onboarding */}
+            <Route path="/rentmate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
 
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
