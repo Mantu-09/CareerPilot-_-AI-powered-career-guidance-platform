@@ -272,7 +272,7 @@ const ExamResultPage: React.FC = () => {
       <div className="text-center max-w-md">
         <XCircle size={48} className="text-red-400 mx-auto mb-4" />
         <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Result Not Found</h2>
-        <p className="text-gray-500 mb-6">{error}</p>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">{error}</p>
         <button onClick={() => navigate('/papers')} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium">
           Back to Papers
         </button>
@@ -336,7 +336,7 @@ const ExamResultPage: React.FC = () => {
                   { icon: MinusCircle, label: 'Skipped', value: result.unattemptedCount, color: 'text-gray-400' },
                   { icon: Clock, label: 'Time', value: formatTime(result.totalTimeSeconds), color: 'text-blue-400' },
                 ].map(({ icon: Icon, label, value, color }) => (
-                  <div key={label} className="bg-white/10 rounded-xl p-3 text-center">
+                  <div key={label} className="bg-white dark:bg-gray-800/10 rounded-xl p-3 text-center">
                     <Icon size={16} className={`${color} mx-auto mb-1`} />
                     <div className="text-lg font-bold">{value}</div>
                     <div className="text-xs text-white/50">{label}</div>
@@ -347,7 +347,7 @@ const ExamResultPage: React.FC = () => {
               {/* Action buttons */}
               <div className="flex flex-wrap gap-3 mt-6">
                 <button onClick={handleDownload}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                  className="flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
                   <Download size={16} /> Result Card
                 </button>
                 <button onClick={handleShareTwitter}
@@ -391,7 +391,7 @@ const ExamResultPage: React.FC = () => {
             <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
               {(['en', 'hi'] as const).map(l => (
                 <button key={l} onClick={() => setLanguage(l)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${language === l ? 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-500'}`}>
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${language === l ? 'bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-500 dark:text-gray-400'}`}>
                   {l === 'en' ? '🇬🇧 EN' : '🇮🇳 HI'}
                 </button>
               ))}
@@ -440,7 +440,7 @@ const ExamResultPage: React.FC = () => {
             <ArrowLeft size={16} /> Browse More Papers
           </button>
           <button onClick={handleDownload}
-            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-semibold flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-semibold flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
             <Download size={16} /> Download Result Card
           </button>
           <button onClick={handleShareTwitter}

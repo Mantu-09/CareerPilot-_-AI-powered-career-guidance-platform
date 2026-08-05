@@ -525,7 +525,7 @@ const TeacherApproval: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Teacher/Counselor Approval</h1>
-          <p className="text-gray-600">Review and approve counselor applications</p>
+          <p className="text-gray-600 dark:text-gray-400">Review and approve counselor applications</p>
         </div>
         <button
           onClick={() => setShowAddTeacherModal(true)}
@@ -610,7 +610,7 @@ const TeacherApproval: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search by name, email, or specialization..."
@@ -627,7 +627,7 @@ const TeacherApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -651,7 +651,7 @@ const TeacherApproval: React.FC = () => {
         ) : (
           <div className="divide-y divide-gray-200 dark:divide-gray-700">
             {filteredApplications.map(application => (
-              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                 {/* Main Row */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -841,7 +841,7 @@ const TeacherApproval: React.FC = () => {
                               ))}
                             </div>
                           ) : (
-                            <p className="text-sm text-gray-400 dark:text-gray-500">No certifications provided</p>
+                            <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">No certifications provided</p>
                           )}
                         </div>
 
@@ -898,7 +898,7 @@ const TeacherApproval: React.FC = () => {
                               </a>
                             ))}
                             {!application.documents.resume && !application.documents.idProof && (!application.documents.certificates || application.documents.certificates.length === 0) && (
-                              <p className="text-sm text-gray-400 dark:text-gray-500 italic">No documents uploaded</p>
+                              <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 italic">No documents uploaded</p>
                             )}
                           </div>
                         </div>
@@ -909,7 +909,7 @@ const TeacherApproval: React.FC = () => {
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
-                              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                              <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
                               </p>
                             )}
@@ -983,7 +983,7 @@ const TeacherApproval: React.FC = () => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>
@@ -1035,7 +1035,7 @@ const TeacherApproval: React.FC = () => {
                       setShowAddTeacherModal(false);
                       setCreatedTeacherCredentials(null);
                     }}
-                    className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg"
+                    className="p-2 text-white/80 hover:text-white hover:bg-white dark:bg-gray-800/10 rounded-lg"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -1050,7 +1050,7 @@ const TeacherApproval: React.FC = () => {
                       <Check className="w-8 h-8 text-green-600" />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Teacher Added Successfully!</h3>
-                    <p className="text-gray-600 text-sm mt-1">
+                    <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
                       The teacher is now verified and visible in Find Teachers
                     </p>
                   </div>
@@ -1098,7 +1098,7 @@ const TeacherApproval: React.FC = () => {
                         setShowAddTeacherModal(false);
                         setCreatedTeacherCredentials(null);
                       }}
-                      className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+                      className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                     >
                       Close
                     </button>
@@ -1169,7 +1169,7 @@ const TeacherApproval: React.FC = () => {
                             className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., Sharma Coaching Classes, ABC Academy"
                           />
-                          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Name of coaching center or institute (helps students find you easily)</p>
+                          <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1">Name of coaching center or institute (helps students find you easily)</p>
                         </div>
                       </div>
                     </div>
@@ -1408,7 +1408,7 @@ const TeacherApproval: React.FC = () => {
                             key={subject}
                             type="button"
                             onClick={() => setAddTeacherForm(prev => ({ ...prev, specializations: [...prev.specializations, subject] }))}
-                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600"
+                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                           >
                             + {subject}
                           </button>
@@ -1456,7 +1456,7 @@ const TeacherApproval: React.FC = () => {
                   <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex justify-end gap-3">
                     <button
                       onClick={() => setShowAddTeacherModal(false)}
-                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                     >
                       Cancel
                     </button>
@@ -1515,7 +1515,7 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <button
                     onClick={() => setShowViewModal(false)}
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                    className="p-2 hover:bg-white dark:bg-gray-800/10 rounded-lg transition-colors"
                     title="Close"
                   >
                     <X className="w-6 h-6" />
@@ -1632,7 +1632,7 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <button
                     onClick={() => !editSubmitting && setShowEditModal(false)}
-                    className="p-2 hover:bg-white/10 rounded-lg transition-colors"
+                    className="p-2 hover:bg-white dark:bg-gray-800/10 rounded-lg transition-colors"
                     title="Close"
                   >
                     <X className="w-6 h-6" />
@@ -1760,7 +1760,7 @@ const TeacherApproval: React.FC = () => {
                     setEditForm(null);
                   }}
                   disabled={editSubmitting}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1828,7 +1828,7 @@ const TeacherApproval: React.FC = () => {
                     setSelectedApplication(null);
                   }}
                   disabled={deleteSubmitting}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 disabled:opacity-50"
                 >
                   Cancel
                 </button>

@@ -94,7 +94,7 @@ const CounselorSessions: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Session Notes</h1>
-          <p className="text-gray-500 mt-1">Document and track client sessions</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Document and track client sessions</p>
         </div>
         <button
           onClick={() => setShowNoteForm(true)}
@@ -114,7 +114,7 @@ const CounselorSessions: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
-              <p className="text-gray-500 text-sm">Total Sessions</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Total Sessions</p>
             </div>
           </div>
         </div>
@@ -125,7 +125,7 @@ const CounselorSessions: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.drafts}</p>
-              <p className="text-gray-500 text-sm">Drafts</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Drafts</p>
             </div>
           </div>
         </div>
@@ -136,7 +136,7 @@ const CounselorSessions: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.completed}</p>
-              <p className="text-gray-500 text-sm">Completed</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Completed</p>
             </div>
           </div>
         </div>
@@ -147,7 +147,7 @@ const CounselorSessions: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.followUps}</p>
-              <p className="text-gray-500 text-sm">Follow-ups</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Follow-ups</p>
             </div>
           </div>
         </div>
@@ -157,7 +157,7 @@ const CounselorSessions: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
             <input
               type="text"
               placeholder="Search sessions..."
@@ -177,7 +177,7 @@ const CounselorSessions: React.FC = () => {
               <option value="completed">Completed</option>
               <option value="reviewed">Reviewed</option>
             </select>
-            <button className="inline-flex items-center px-4 py-2.5 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            <button className="inline-flex items-center px-4 py-2.5 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
               <Download className="w-5 h-5 mr-2" />
               Export
             </button>
@@ -260,16 +260,16 @@ const CounselorSessions: React.FC = () => {
                   </div>
                   <div>
                     <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedSession.clientName}</h2>
-                    <p className="text-gray-500">
+                    <p className="text-gray-500 dark:text-gray-400">
                       {new Date(selectedSession.sessionDate).toLocaleDateString()} at {selectedSession.sessionTime}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                  <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Edit className="w-5 h-5" />
                   </button>
-                  <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                  <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <MoreVertical className="w-5 h-5" />
                   </button>
                 </div>
@@ -282,7 +282,7 @@ const CounselorSessions: React.FC = () => {
                     <FileText className="w-5 h-5 mr-2 text-teal-500" />
                     Session Summary
                   </h3>
-                  <p className="text-gray-600">{selectedSession.summary}</p>
+                  <p className="text-gray-600 dark:text-gray-400">{selectedSession.summary}</p>
                 </div>
 
                 {/* Topics */}
@@ -347,7 +347,7 @@ const CounselorSessions: React.FC = () => {
                   <button className="flex-1 px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors">
                     Edit Notes
                   </button>
-                  <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                  <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                     <Download className="w-5 h-5" />
                   </button>
                 </div>
@@ -432,11 +432,11 @@ const CounselorSessions: React.FC = () => {
             <div className="flex justify-end space-x-3 mt-6">
               <button
                 onClick={() => setShowNoteForm(false)}
-                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 Cancel
               </button>
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                 Save Draft
               </button>
               <button className="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors">

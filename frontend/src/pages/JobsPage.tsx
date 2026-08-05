@@ -380,7 +380,7 @@ const JobsPage: React.FC = () => {
               className="flex flex-col md:flex-row gap-4"
             >
               <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
                 <input
                   type="text"
                   placeholder="Search jobs, companies, skills..."
@@ -438,7 +438,7 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors ${
                   activeTab === 'browse'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 Browse Jobs
@@ -448,7 +448,7 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
                   activeTab === 'applications'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 My Applications
@@ -781,7 +781,7 @@ const JobsPage: React.FC = () => {
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">My Applications</h2>
               {myApplications.length === 0 ? (
                 <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
-                  <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 mb-4" size={64} />
+                  <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 dark:text-gray-400 mb-4" size={64} />
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No applications yet</h3>
                   <p className="text-gray-600 dark:text-gray-400 mb-4">Start applying to jobs to track your applications here</p>
                   <button
@@ -870,7 +870,7 @@ const JobsPage: React.FC = () => {
                     <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={24} />
                 </button>
               </div>
@@ -913,7 +913,7 @@ const JobsPage: React.FC = () => {
                 {/* Description */}
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About the Role</h3>
-                  <p className="text-gray-600 whitespace-pre-wrap">{selectedJob.description}</p>
+                  <p className="text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{selectedJob.description}</p>
                 </div>
 
                 {/* Responsibilities */}
@@ -1036,7 +1036,7 @@ const JobsPage: React.FC = () => {
                   <h2 className="text-xl font-bold text-gray-900 dark:text-white">Apply for {selectedJob.title}</h2>
                   <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                 </div>
-                <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={24} />
                 </button>
               </div>
@@ -1173,7 +1173,7 @@ const JobsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowApplyModal(false)}
-                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                 >
                   Cancel
                 </button>

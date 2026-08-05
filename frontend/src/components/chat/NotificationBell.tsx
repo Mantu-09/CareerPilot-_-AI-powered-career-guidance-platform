@@ -116,7 +116,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
       <button
         id="notification-bell-btn"
         onClick={() => setOpen((o) => !o)}
-        className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
+        className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-500 dark:text-gray-400"
         title="Notifications"
         aria-label={`Notifications${unreadCount > 0 ? ` (${unreadCount} unread)` : ''}`}
       >
@@ -165,7 +165,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
               <div className="flex items-center gap-1">
                 <button
                   onClick={loadNotifications}
-                  className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400"
+                  className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400"
                   title="Refresh"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -187,9 +187,9 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
             <div className="max-h-[400px] overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="py-12 text-center">
-                  <Bell className="w-8 h-8 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+                  <Bell className="w-8 h-8 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-3" />
                   <p className="text-sm text-gray-500 dark:text-gray-400">No notifications yet</p>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
+                  <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1">
                     We'll alert you about exam deadlines here
                   </p>
                 </div>
@@ -199,7 +199,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
                     <motion.div
                       key={notif.id}
                       layout
-                      className={`px-4 py-3 cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/50 ${
+                      className={`px-4 py-3 cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 ${
                         !notif.is_read ? 'bg-blue-50/40 dark:bg-blue-900/10' : ''
                       }`}
                       onClick={() => handleMarkRead(notif)}
@@ -228,7 +228,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
                             {notif.message}
                           </p>
                           <div className="flex items-center justify-between mt-2">
-                            <span className="text-[10px] text-gray-400 dark:text-gray-500">
+                            <span className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400">
                               {timeAgo(notif.created_at)}
                             </span>
                             <div className="flex items-center gap-1">
@@ -244,7 +244,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
                               {!notif.is_read && (
                                 <button
                                   onClick={(e) => { e.stopPropagation(); handleMarkRead(notif); }}
-                                  className="p-1 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors text-gray-400"
+                                  className="p-1 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition-colors text-gray-400"
                                   title="Mark read"
                                 >
                                   <Check className="w-3 h-3" />
@@ -263,7 +263,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
             {/* Footer */}
             {notifications.length > 0 && (
               <div className="px-4 py-2 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50">
-                <p className="text-[10px] text-gray-400 dark:text-gray-500 text-center">
+                <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 text-center">
                   Notifications auto-expire after 30 days · Deadline alerts run daily at 9:00 AM IST
                 </p>
               </div>

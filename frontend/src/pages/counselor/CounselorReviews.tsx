@@ -147,9 +147,9 @@ const CounselorReviews: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Reviews</h1>
-          <p className="text-gray-500 mt-1">Manage and respond to client feedback</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage and respond to client feedback</p>
         </div>
-        <button className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <button className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
           <Share2 className="w-5 h-5 mr-2" />
           Share Reviews
         </button>
@@ -163,7 +163,7 @@ const CounselorReviews: React.FC = () => {
             <div className="flex flex-col items-center justify-center">
               <div className="text-5xl font-bold text-gray-800 dark:text-gray-100">{stats.average}</div>
               <div className="mt-2">{renderStars(Math.round(stats.average), 'lg')}</div>
-              <p className="text-gray-500 mt-2">{stats.total} reviews</p>
+              <p className="text-gray-500 dark:text-gray-400 mt-2">{stats.total} reviews</p>
             </div>
             <div className="flex-1 space-y-2">
               {stats.breakdown.map((item) => (
@@ -194,7 +194,7 @@ const CounselorReviews: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stats.trends.thisMonth}</p>
-              <p className="text-gray-500 text-sm">new reviews</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">new reviews</p>
             </div>
             <div className={`flex items-center px-3 py-1 rounded-full ${
               stats.trends.growth >= 0 ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
@@ -209,7 +209,7 @@ const CounselorReviews: React.FC = () => {
               <span className="font-medium text-teal-600">85%</span>
             </div>
             <div className="flex items-center justify-between text-sm mt-2">
-              <span className="text-gray-500">Avg. response time</span>
+              <span className="text-gray-500 dark:text-gray-400">Avg. response time</span>
               <span className="font-medium text-gray-800 dark:text-gray-100">4 hours</span>
             </div>
           </div>
@@ -226,7 +226,7 @@ const CounselorReviews: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
             <input
               type="text"
               placeholder="Search reviews..."
@@ -287,7 +287,7 @@ const CounselorReviews: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <MoreVertical className="w-5 h-5" />
               </button>
             </div>
@@ -335,7 +335,7 @@ const CounselorReviews: React.FC = () => {
                 <div className="flex justify-end space-x-3 mt-3">
                   <button
                     onClick={() => { setReplyingTo(null); setReplyText(''); }}
-                    className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                    className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   >
                     Cancel
                   </button>

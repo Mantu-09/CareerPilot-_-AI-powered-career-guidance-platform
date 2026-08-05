@@ -192,7 +192,7 @@ const EmployeeManagement: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Employee Management</h1>
-          <p className="text-gray-500">Manage platform staff and their access</p>
+          <p className="text-gray-500 dark:text-gray-400">Manage platform staff and their access</p>
         </div>
         <button
           onClick={() => { resetForm(); setModalMode('create'); setShowModal(true); }}
@@ -207,7 +207,7 @@ const EmployeeManagement: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
         <div className="flex gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search employees..."
@@ -258,7 +258,7 @@ const EmployeeManagement: React.FC = () => {
                   <div className="relative">
                     <button
                       onClick={() => setActionMenuId(actionMenuId === employee.id ? null : employee.id)}
-                      className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                      className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                       title="More actions"
                       aria-label="More actions"
                     >
@@ -268,13 +268,13 @@ const EmployeeManagement: React.FC = () => {
                       <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
                         <button
                           onClick={() => { setSelectedEmployee(employee); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
-                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
+                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 flex items-center gap-2"
                         >
                           <Eye size={16} /> View Details
                         </button>
                         <button
                           onClick={() => { setSelectedEmployee(employee); setModalMode('edit'); setShowModal(true); setActionMenuId(null); }}
-                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
+                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 flex items-center gap-2"
                         >
                           <Edit size={16} /> Edit
                         </button>
@@ -342,7 +342,7 @@ const EmployeeManagement: React.FC = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? 'Add New Employee' : modalMode === 'edit' ? 'Edit Employee' : 'Employee Details'}
                 </h2>
-                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Close" aria-label="Close">
+                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg" title="Close" aria-label="Close">
                   <X size={20} />
                 </button>
               </div>
@@ -428,7 +428,7 @@ const EmployeeManagement: React.FC = () => {
                       <button
                         type="button"
                         onClick={generatePassword}
-                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                       >
                         Generate
                       </button>
@@ -516,7 +516,7 @@ const EmployeeManagement: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowModal(false)}
-                      className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                     >
                       Cancel
                     </button>

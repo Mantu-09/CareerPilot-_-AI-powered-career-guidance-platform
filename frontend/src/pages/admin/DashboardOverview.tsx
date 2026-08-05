@@ -397,7 +397,7 @@ const DashboardOverview: React.FC = () => {
     { label: 'Add User', icon: UserPlus, color: 'bg-blue-100 text-blue-600 hover:bg-blue-200' },
     { label: 'View Reports', icon: FileText, color: 'bg-green-100 text-green-600 hover:bg-green-200' },
     { label: 'Manage Teachers', icon: GraduationCap, color: 'bg-purple-100 text-purple-600 hover:bg-purple-200' },
-    { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600' }
+    { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600' }
   ];
 
   return (
@@ -406,7 +406,7 @@ const DashboardOverview: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Dashboard Overview</h1>
-          <p className="text-gray-500 mt-1">
+          <p className="text-gray-500 dark:text-gray-400 mt-1">
             Welcome back! Here's what's happening with CareerPilot today.
           </p>
         </div>
@@ -419,7 +419,7 @@ const DashboardOverview: React.FC = () => {
             whileTap={{ scale: 0.95 }}
             onClick={fetchDashboardStats}
             disabled={refreshing}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
@@ -673,7 +673,7 @@ const DashboardOverview: React.FC = () => {
                     <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{activity.user}</p>
                   )}
                 </div>
-                <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">{activity.time}</span>
+                <span className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 whitespace-nowrap">{activity.time}</span>
               </div>
             ))}
           </div>

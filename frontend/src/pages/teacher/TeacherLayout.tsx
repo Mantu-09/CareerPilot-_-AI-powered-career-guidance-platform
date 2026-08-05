@@ -138,7 +138,7 @@ const TeacherLayout: React.FC = () => {
               Your teacher application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
             </p>
             <div className="flex gap-3 justify-center">
-              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all">
                 Return to Home
               </Link>
             </div>
@@ -160,7 +160,7 @@ const TeacherLayout: React.FC = () => {
               Unfortunately, your teacher application was not approved. Please review the requirements and try again, or contact support for details.
             </p>
             <div className="flex gap-3 justify-center">
-              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all">
                 Return to Home
               </Link>
               <Link to="/teacher/onboarding" className="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 text-white rounded-xl font-medium hover:from-indigo-600 hover:to-purple-700 transition-all">
@@ -203,7 +203,7 @@ const TeacherLayout: React.FC = () => {
       <div className="lg:hidden fixed top-4 left-4 z-50">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+          className="p-2 bg-white dark:bg-gray-800 rounded-lg shadow-md hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
         >
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -230,7 +230,7 @@ const TeacherLayout: React.FC = () => {
           </div>
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:block p-1.5 hover:bg-white/10 rounded-lg transition-colors"
+            className="hidden lg:block p-1.5 hover:bg-white dark:bg-gray-800/10 rounded-lg transition-colors"
             title="Toggle sidebar"
           >
             <Menu size={18} />
@@ -249,7 +249,7 @@ const TeacherLayout: React.FC = () => {
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
                   isActive
                     ? 'bg-white dark:bg-gray-800 text-indigo-900 shadow-lg dark:shadow-gray-900/30'
-                    : 'text-indigo-100 hover:bg-white/10'
+                    : 'text-indigo-100 hover:bg-white dark:bg-gray-800/10'
                 }`
               }
             >
@@ -322,7 +322,7 @@ const TeacherLayout: React.FC = () => {
               <div className="relative" ref={notificationsRef}>
                 <button
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
+                  className="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full transition-colors"
                   title="Notifications"
                 >
                   <Bell size={20} />
@@ -343,7 +343,7 @@ const TeacherLayout: React.FC = () => {
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
-                          className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer flex items-start gap-3 ${
+                          className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer flex items-start gap-3 ${
                             !notification.read ? 'bg-indigo-50/50' : ''
                           }`}
                         >
@@ -372,7 +372,7 @@ const TeacherLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(prev => !prev)}
-                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
+                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
                 >
                   <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white">
                     {user.firstName?.charAt(0) || user.email.charAt(0).toUpperCase()}
@@ -393,14 +393,14 @@ const TeacherLayout: React.FC = () => {
                     </div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/profile'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
                     >
                       <User size={16} />
                       My Profile
                     </button>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/settings'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
                     >
                       <Settings size={16} />
                       Settings
@@ -408,7 +408,7 @@ const TeacherLayout: React.FC = () => {
                     <div className="border-t border-gray-100 dark:border-gray-700 my-1"></div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/'); }}
-                     className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer"
+                     className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer"
                     >
                       Back to Platform
                     </button>

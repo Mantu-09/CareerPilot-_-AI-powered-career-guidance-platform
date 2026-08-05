@@ -271,7 +271,7 @@ const HomeTutorProfilePage: React.FC = () => {
     contacted: { color: 'text-blue-700', bg: 'bg-blue-100', label: 'Contacted' },
     demo_scheduled: { color: 'text-purple-700', bg: 'bg-purple-100', label: 'Demo Scheduled' },
     enrolled: { color: 'text-teal-700', bg: 'bg-teal-100', label: 'Enrolled' },
-    cancelled: { color: 'text-gray-700', bg: 'bg-gray-100', label: 'Cancelled' },
+    cancelled: { color: 'text-gray-700 dark:text-gray-300', bg: 'bg-gray-100 dark:bg-gray-800', label: 'Cancelled' },
   };
 
   const statusConfig: Record<string, { color: string; bg: string; icon: React.ReactNode; label: string }> = {
@@ -279,7 +279,7 @@ const HomeTutorProfilePage: React.FC = () => {
     under_review: { color: 'text-blue-600', bg: 'bg-blue-50 border-blue-200', icon: <Eye className="w-5 h-5" />, label: 'Under Review' },
     approved: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', icon: <CheckCircle className="w-5 h-5" />, label: 'Approved & Live' },
     rejected: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', icon: <AlertCircle className="w-5 h-5" />, label: 'Rejected' },
-    suspended: { color: 'text-gray-600 dark:text-gray-300', bg: 'bg-gray-50 border-gray-200 dark:border-gray-700', icon: <Shield className="w-5 h-5" />, label: 'Suspended' },
+    suspended: { color: 'text-gray-600 dark:text-gray-300', bg: 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700', icon: <Shield className="w-5 h-5" />, label: 'Suspended' },
   };
 
   if (loading) {
@@ -294,7 +294,7 @@ const HomeTutorProfilePage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <BookOpen className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+          <BookOpen className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-700 dark:text-gray-200 mb-2">No Tutor Profile Found</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6">You haven't registered as a home tutor yet.</p>
           <button
@@ -417,27 +417,27 @@ const HomeTutorProfilePage: React.FC = () => {
               </div>
               <div className="p-5 space-y-3">
                 <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
-                  <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                  <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                   <span className="text-sm truncate">{tutorProfile.email}</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
-                  <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                  <Phone className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                   <span className="text-sm">{tutorProfile.phone}</span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
-                  <MapPin className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                  <MapPin className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                   <span className="text-sm">{[tutorProfile.area, tutorProfile.city, tutorProfile.state].filter(Boolean).join(', ')}</span>
                 </div>
                 {tutorProfile.experience_years > 0 && (
                   <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
-                    <Briefcase className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                    <Briefcase className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                     <span className="text-sm">{tutorProfile.experience_years} years experience</span>
                   </div>
                 )}
                 <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
-                  <IndianRupee className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                  <IndianRupee className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                   <span className="text-sm">₹{tutorProfile.hourly_rate}/hr</span>
-                  {tutorProfile.monthly_rate > 0 && <span className="text-sm text-gray-400 dark:text-gray-500">| ₹{tutorProfile.monthly_rate}/mo</span>}
+                  {tutorProfile.monthly_rate > 0 && <span className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">| ₹{tutorProfile.monthly_rate}/mo</span>}
                 </div>
                 {(tutorProfile.rating || 0) > 0 && (
                   <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
@@ -489,7 +489,7 @@ const HomeTutorProfilePage: React.FC = () => {
                 <div className="flex gap-2">
                   <button
                     onClick={() => { setEditing(false); setEditData(tutorProfile); }}
-                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition text-sm"
+                    className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition text-sm"
                   >
                     <X size={16} /> Cancel
                   </button>
@@ -517,7 +517,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       {subjectsList.map(s => (
                         <button key={s} type="button"
                           onClick={() => setEditData({ ...editData, subjects: toggleArrayItem(editData.subjects || [], s) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.subjects || []).includes(s) ? 'bg-indigo-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.subjects || []).includes(s) ? 'bg-indigo-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                         >{s}</button>
                       ))}
                     </div>
@@ -536,7 +536,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       {classesList.map(c => (
                         <button key={c} type="button"
                           onClick={() => setEditData({ ...editData, classes: toggleArrayItem(editData.classes || [], c) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.classes || []).includes(c) ? 'bg-teal-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.classes || []).includes(c) ? 'bg-teal-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                         >{c}</button>
                       ))}
                     </div>
@@ -555,7 +555,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       {boardsList.map(b => (
                         <button key={b} type="button"
                           onClick={() => setEditData({ ...editData, boards: toggleArrayItem(editData.boards || [], b) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.boards || []).includes(b) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.boards || []).includes(b) ? 'bg-purple-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                         >{b}</button>
                       ))}
                     </div>
@@ -574,7 +574,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       {languagesList.map(l => (
                         <button key={l} type="button"
                           onClick={() => setEditData({ ...editData, languages: toggleArrayItem(editData.languages || [], l) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.languages || []).includes(l) ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.languages || []).includes(l) ? 'bg-blue-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                         >{l}</button>
                       ))}
                     </div>
@@ -683,7 +683,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       {daysOfWeek.map(d => (
                         <button key={d} type="button"
                           onClick={() => setEditData({ ...editData, available_days: toggleArrayItem(editData.available_days || [], d) })}
-                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.available_days || []).includes(d) ? 'bg-green-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${(editData.available_days || []).includes(d) ? 'bg-green-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                         >{d}</button>
                       ))}
                     </div>
@@ -704,7 +704,7 @@ const HomeTutorProfilePage: React.FC = () => {
                         return (
                           <button key={key} type="button"
                             onClick={() => setEditData({ ...editData, available_time_slots: { ...slots, [key]: !slots[key] } })}
-                            className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${slots[key] ? 'bg-amber-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'}`}
+                            className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${slots[key] ? 'bg-amber-600 text-white' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}
                           >{label}</button>
                         );
                       })}
@@ -939,9 +939,9 @@ const HomeTutorProfilePage: React.FC = () => {
                 </div>
               ) : contactRequests.length === 0 ? (
                 <div className="text-center py-8">
-                  <MessageSquare className="w-12 h-12 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+                  <MessageSquare className="w-12 h-12 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-3" />
                   <p className="text-gray-500 dark:text-gray-400">No contact requests yet.</p>
-                  <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">When parents contact you, their requests will appear here.</p>
+                  <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1">When parents contact you, their requests will appear here.</p>
                 </div>
               ) : (
                 <div className="space-y-4">
@@ -952,7 +952,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       <div key={req.id} className="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
                         {/* Request Header */}
                         <div
-                          className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/50 transition"
+                          className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 transition"
                           onClick={() => setExpandedRequest(isExpanded ? null : req.id)}
                         >
                           <div className="flex items-center gap-3 min-w-0">

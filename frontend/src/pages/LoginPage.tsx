@@ -160,7 +160,7 @@ const LoginPage: React.FC = () => {
                 <h1 className="text-2xl md:text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">
                   Sign In
                 </h1>
-                <p className="text-gray-600">
+                <p className="text-gray-600 dark:text-gray-400">
                   Enter your credentials to access your account
                 </p>
               </div>
@@ -194,7 +194,7 @@ const LoginPage: React.FC = () => {
                     Email Address
                   </label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                     <input
                       type="email"
                       name="email"
@@ -213,7 +213,7 @@ const LoginPage: React.FC = () => {
                     Password
                   </label>
                   <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       name="password"
@@ -308,7 +308,7 @@ const LoginPage: React.FC = () => {
                       }
                     }}
                     disabled={isLoading || isGoogleLoading}
-                    className="w-full flex items-center justify-center gap-3 px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-3 px-4 py-3 border-2 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 hover:border-gray-300 dark:border-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {isGoogleLoading ? (
                       <>

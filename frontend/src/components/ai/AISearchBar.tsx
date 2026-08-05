@@ -188,7 +188,7 @@ const AISearchBar: React.FC<{
           )}
 
           {!modal && !compact && !query && (
-            <div className="flex-shrink-0 ml-2 hidden sm:flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500">
+            <div className="flex-shrink-0 ml-2 hidden sm:flex items-center gap-1 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">
               <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-xs">Ctrl</kbd>
               <span>+</span>
               <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded text-xs">K</kbd>
@@ -220,7 +220,7 @@ const AISearchBar: React.FC<{
           <div className={`bg-white dark:bg-slate-900 border rounded-xl shadow-xl dark:shadow-gray-900/40 overflow-hidden
             ${modal
               ? 'border-slate-200/60 dark:border-slate-700/60 shadow-2xl shadow-indigo-500/10'
-              : 'border-gray-200'
+              : 'border-gray-200 dark:border-gray-700'
             } max-h-[60vh]`}
           >
             {/* Filter chips */}

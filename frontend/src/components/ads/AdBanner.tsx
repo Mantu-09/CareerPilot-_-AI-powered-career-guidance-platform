@@ -395,7 +395,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 {/* CTA Button */}
                 <a
                   href={sampleAds[currentIndex].ctaLink}
-                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 hover:shadow-xl w-fit"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-xs sm:text-sm font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 hover:shadow-xl w-fit"
                 >
                   {sampleAds[currentIndex].ctaText}
                   <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -439,13 +439,13 @@ const AdBanner: React.FC<AdBannerProps> = ({
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
+          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white dark:bg-gray-800/30 transition-all z-10"
         >
           <ChevronLeft className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
+          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white dark:bg-gray-800/30 transition-all z-10"
         >
           <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
@@ -459,7 +459,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               className={`h-1.5 rounded-full transition-all ${
                 index === currentIndex 
                   ? 'w-6 bg-white dark:bg-gray-800' 
-                  : 'w-1.5 bg-white dark:bg-gray-800/50 hover:bg-white/70'
+                  : 'w-1.5 bg-white dark:bg-gray-800/50 hover:bg-white dark:bg-gray-800/70'
               }`}
             />
           ))}
@@ -562,7 +562,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
 
             <a
               href={ad.ctaLink}
-              className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30"
+              className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-full text-sm font-bold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30"
             >
               {ad.ctaText}
               <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -624,7 +624,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href={isSelfPromo ? '/assessment' : '/premium'}
-              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
+              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
             >
               {isSelfPromo ? 'Start Free' : 'Claim Now'}
             </a>
@@ -677,7 +677,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 hover:bg-white/20 transition-all group"
+                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 hover:bg-white dark:bg-gray-800/20 transition-all group"
               >
                 <h4 className="text-white font-semibold text-xs sm:text-sm mb-1">{ad.title}</h4>
                 <p className="text-white/60 text-[10px] sm:text-xs mb-1.5 sm:mb-2 line-clamp-2">{ad.description}</p>

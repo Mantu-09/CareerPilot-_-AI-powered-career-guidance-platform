@@ -157,7 +157,7 @@ const ContentManagement: React.FC = () => {
         </thead>
         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {colleges.filter(c => c.name.toLowerCase().includes(search.toLowerCase())).map(college => (
-            <tr key={college.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+            <tr key={college.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
               <td className="px-4 py-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-primary-100 rounded-lg flex items-center justify-center">
@@ -245,7 +245,7 @@ const ContentManagement: React.FC = () => {
         </thead>
         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
           {careers.filter(c => c.title.toLowerCase().includes(search.toLowerCase())).map(career => (
-            <tr key={career.id} className="hover:bg-gray-50">
+            <tr key={career.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
               <td className="px-4 py-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-accent-100 rounded-lg flex items-center justify-center">
@@ -322,7 +322,7 @@ const ContentManagement: React.FC = () => {
                 </span>
               </div>
               <h4 className="font-medium text-gray-900 dark:text-white mb-2">{faq.question}</h4>
-              <p className="text-gray-600 text-sm">{faq.answer}</p>
+              <p className="text-gray-600 dark:text-gray-400 text-sm">{faq.answer}</p>
             </div>
             <div className="flex items-center gap-2 ml-4">
               <button
@@ -375,7 +375,7 @@ const ContentManagement: React.FC = () => {
                 </span>
               </div>
               <h4 className="font-semibold text-gray-900 dark:text-white mb-1">{announcement.title}</h4>
-              <p className="text-gray-700 text-sm mb-2">{announcement.content}</p>
+              <p className="text-gray-700 dark:text-gray-300 text-sm mb-2">{announcement.content}</p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 {announcement.startDate} - {announcement.endDate} | Target: {announcement.targetAudience.join(', ')}
               </p>
@@ -408,14 +408,14 @@ const ContentManagement: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Content Management</h1>
-          <p className="text-gray-600">Manage colleges, career paths, FAQs, and announcements</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage colleges, career paths, FAQs, and announcements</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Upload className="w-4 h-4" />
             Import
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Download className="w-4 h-4" />
             Export
           </button>
@@ -440,7 +440,7 @@ const ContentManagement: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -459,7 +459,7 @@ const ContentManagement: React.FC = () => {
         <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
           <div className="flex items-center gap-4">
             <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder={`Search ${activeTab}...`}
@@ -468,7 +468,7 @@ const ContentManagement: React.FC = () => {
                 className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
               <Filter className="w-4 h-4" />
               Filters
             </button>
@@ -532,7 +532,7 @@ const ContentManagement: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

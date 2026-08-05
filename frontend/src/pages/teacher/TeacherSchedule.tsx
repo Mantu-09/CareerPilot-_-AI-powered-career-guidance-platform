@@ -91,12 +91,12 @@ const TeacherSchedule: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Schedule</h1>
-          <p className="text-gray-500">Manage your teaching schedule and availability</p>
+          <p className="text-gray-500 dark:text-gray-400">Manage your teaching schedule and availability</p>
         </div>
         <div className="flex gap-3">
           <button 
             onClick={() => setShowAvailabilityModal(true)}
-            className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+            className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
           >
             <Clock size={18} />
             Set Availability
@@ -115,13 +115,13 @@ const TeacherSchedule: React.FC = () => {
             <div className="flex items-center gap-2">
               <button 
                 onClick={() => navigateWeek('prev')}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 <ChevronLeft size={20} />
               </button>
               <button 
                 onClick={() => navigateWeek('next')}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 <ChevronRight size={20} />
               </button>
@@ -140,7 +140,7 @@ const TeacherSchedule: React.FC = () => {
             <button 
               onClick={() => setViewMode('week')}
               className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-                viewMode === 'week' ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600'
+                viewMode === 'week' ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600 dark:text-gray-400'
               }`}
             >
               Week
@@ -148,7 +148,7 @@ const TeacherSchedule: React.FC = () => {
             <button 
               onClick={() => setViewMode('month')}
               className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
-                viewMode === 'month' ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600'
+                viewMode === 'month' ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600 dark:text-gray-400'
               }`}
             >
               Month
@@ -185,7 +185,7 @@ const TeacherSchedule: React.FC = () => {
             <div className="relative">
               {timeSlots.map((time, timeIndex) => (
                 <div key={time} className="grid grid-cols-8 border-b border-gray-50">
-                  <div className="p-2 text-xs text-gray-400 dark:text-gray-500 text-right pr-3">
+                  <div className="p-2 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 text-right pr-3">
                     {time}
                   </div>
                   {weekDates.map((date, dateIndex) => {
@@ -288,14 +288,14 @@ const TeacherSchedule: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Session Details</h2>
-              <button onClick={() => setSelectedEvent(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => setSelectedEvent(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
             <div className="p-6 space-y-4">
               <div>
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{selectedEvent.title}</h3>
-                <p className="text-gray-500">{selectedEvent.subject}</p>
+                <p className="text-gray-500 dark:text-gray-400">{selectedEvent.subject}</p>
               </div>
               
               <div className="flex items-center gap-3 text-gray-600 dark:text-gray-300">
@@ -319,7 +319,7 @@ const TeacherSchedule: React.FC = () => {
                 {selectedEvent.mode === 'online' ? (
                   <Video className="w-5 h-5 text-gray-400" />
                 ) : (
-                  <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                  <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 )}
                 <span className="capitalize">{selectedEvent.mode}</span>
               </div>
@@ -343,7 +343,7 @@ const TeacherSchedule: React.FC = () => {
                   Start Meeting
                 </button>
               )}
-              <button className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+              <button className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 Reschedule
               </button>
               <button className="px-4 py-2 border border-red-200 text-red-600 rounded-lg hover:bg-red-50">
@@ -360,7 +360,7 @@ const TeacherSchedule: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-800">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Set Your Availability</h2>
-              <button onClick={() => setShowAvailabilityModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => setShowAvailabilityModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -388,7 +388,7 @@ const TeacherSchedule: React.FC = () => {
                             className="px-3 py-1.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                             onChange={() => {}}
                           />
-                          <span className="text-gray-400 dark:text-gray-500">to</span>
+                          <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">to</span>
                           <input 
                             type="time" 
                             value={slot.end}
@@ -414,7 +414,7 @@ const TeacherSchedule: React.FC = () => {
             <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3 justify-end sticky bottom-0 bg-white dark:bg-gray-800">
               <button 
                 onClick={() => setShowAvailabilityModal(false)}
-                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

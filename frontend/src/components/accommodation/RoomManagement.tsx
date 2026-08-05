@@ -316,7 +316,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
               <h4 className="font-semibold text-gray-900 dark:text-white">
                 {editingRoom ? 'Edit Room' : 'Add New Room'}
               </h4>
-              <button onClick={cancelForm} className="text-gray-400 hover:text-gray-600" title="Close form" aria-label="Close form">
+              <button onClick={cancelForm} className="text-gray-400 hover:text-gray-600 dark:text-gray-400" title="Close form" aria-label="Close form">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -336,7 +336,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       className={`p-4 rounded-xl border-2 text-center transition ${
                         formData.room_type === type.value
                           ? 'border-indigo-600 bg-indigo-50'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       <span className="text-2xl block mb-1">{type.icon}</span>
@@ -471,7 +471,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition ${
                         formData[feature.key as keyof Room]
                           ? 'border-indigo-600 bg-indigo-50'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       <input
@@ -494,7 +494,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                 <button
                   type="button"
                   onClick={cancelForm}
-                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition"
                 >
                   Cancel
                 </button>
@@ -554,7 +554,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
               {/* Rooms */}
               <div className="divide-y">
                 {roomsByType[type.value].map(room => (
-                  <div key={room.id} className={`p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 ${room.is_available === false ? 'opacity-60' : ''}`}>
+                  <div key={room.id} className={`p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 ${room.is_available === false ? 'opacity-60' : ''}`}>
                     <div className="flex items-center gap-4">
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
                         getRoomStatus(room) === 'available' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
@@ -613,7 +613,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                                   <button
                                     key={st.value}
                                     onClick={() => handleStatusChange(room, st.value)}
-                                    className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition ${
+                                    className={`w-full flex items-center gap-2 px-3 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition ${
                                       getRoomStatus(room) === st.value ? 'font-semibold' : ''
                                     }`}
                                   >
@@ -627,14 +627,14 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                           </div>
                           <button
                             onClick={() => startEdit(room)}
-                            className="p-2 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
                             title="Edit room"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => room.id && handleDelete(room.id)}
-                            className="p-2 text-gray-400 dark:text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
                             title="Delete room"
                           >
                             <Trash2 className="w-4 h-4" />

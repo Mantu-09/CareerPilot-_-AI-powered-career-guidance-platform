@@ -231,7 +231,7 @@ const AdminPaperFormPage: React.FC = () => {
     <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
           <ArrowLeft size={18} />
         </button>
         <div>
@@ -508,7 +508,7 @@ const AdminPaperFormPage: React.FC = () => {
         {/* Save Button */}
         <div className="flex justify-end gap-4 pb-8">
           <button onClick={() => navigate('/admin/papers')}
-            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
             Cancel
           </button>
           <button onClick={handleSave} disabled={saving}

@@ -217,7 +217,7 @@ const InquiryModal: React.FC<{ teacher: TeacherDetails; onClose: () => void }> =
         >
           <div className="text-6xl mb-4">âœ…</div>
           <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Inquiry Sent!</h3>
-          <p className="text-gray-600 mb-6">The teacher will contact you shortly.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">The teacher will contact you shortly.</p>
           <button onClick={onClose} className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
             Close
           </button>
@@ -241,14 +241,14 @@ const InquiryModal: React.FC<{ teacher: TeacherDetails; onClose: () => void }> =
       >
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white">Send Inquiry</h3>
-          <button onClick={onClose} aria-label="Close inquiry form" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+          <button onClick={onClose} aria-label="Close inquiry form" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <p className="text-gray-600 mb-4">Contact {teacher.name}</p>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">Contact {teacher.name}</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -588,7 +588,7 @@ const TeacherDetailPage: React.FC = () => {
         <div className="text-center">
           <div className="text-6xl mb-4">ðŸ˜”</div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Teacher Not Found</h2>
-          <p className="text-gray-600 mb-6">The teacher you're looking for doesn't exist or has been removed.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">The teacher you're looking for doesn't exist or has been removed.</p>
           <Link to="/teachers" className="px-6 py-3 bg-primary-600 text-white font-semibold rounded-lg hover:bg-primary-700">
             Browse Teachers
           </Link>
@@ -624,7 +624,7 @@ const TeacherDetailPage: React.FC = () => {
         <div className="bg-gradient-to-r from-pink-500 via-fuchsia-500 to-purple-600 text-white">
           <div className="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="bg-white/20 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+              <span className="bg-white dark:bg-gray-800/20 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
                 âš¡ NEW
               </span>
               <span className="text-sm font-medium">
@@ -660,7 +660,7 @@ const TeacherDetailPage: React.FC = () => {
             <span className="text-gray-400">/</span>
             <Link to="/teachers" className="text-gray-500 dark:text-gray-400 hover:text-primary-600">Find Teachers</Link>
             <span className="text-gray-400">/</span>
-            <Link to={`/teachers?city=${teacher.city}`} className="text-gray-500 hover:text-primary-600">{teacher.city}</Link>
+            <Link to={`/teachers?city=${teacher.city}`} className="text-gray-500 dark:text-gray-400 hover:text-primary-600">{teacher.city}</Link>
             <span className="text-gray-400">/</span>
             <span className="text-gray-900 dark:text-white">{teacher.name}</span>
           </nav>
@@ -725,7 +725,7 @@ const TeacherDetailPage: React.FC = () => {
                       <h1 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{teacher.name}</h1>
                       {teacher.verified && <VerifiedIcon />}
                     </div>
-                    <p className="text-gray-600 text-sm mb-1">{teacher.qualifications}</p>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm mb-1">{teacher.qualifications}</p>
                     <p className="text-primary-600 font-medium flex items-center gap-2 mb-2">
                       <span className="text-lg">ðŸ«</span>
                       {teacher.coaching_name || `${teacher.name}'s Tuition Center`}
@@ -758,7 +758,7 @@ const TeacherDetailPage: React.FC = () => {
                     <button
                       onClick={() => setIsFavorite(!isFavorite)}
                       aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
-                      className={`p-3 rounded-full border ${isFavorite ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+                      className={`p-3 rounded-full border ${isFavorite ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
                     >
                       <HeartIcon filled={isFavorite} />
                     </button>
@@ -766,7 +766,7 @@ const TeacherDetailPage: React.FC = () => {
                       <button 
                         onClick={handleShareTeacher}
                         aria-label="Share teacher profile" 
-                        className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+                        className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
                       >
                         {shareSuccess ? (
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -801,7 +801,7 @@ const TeacherDetailPage: React.FC = () => {
                   className={`px-4 py-4 font-medium whitespace-nowrap border-b-2 transition-colors ${
                     activeTab === tab
                       ? 'text-primary-600 border-primary-600'
-                      : 'text-gray-500 border-transparent hover:text-gray-700 dark:text-gray-300'
+                      : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
                   {tab === 'promotions' ? 'ðŸ† Success Stories' : tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -854,7 +854,7 @@ const TeacherDetailPage: React.FC = () => {
                                   <div className="flex-1 max-w-lg">
                                     {/* Badges */}
                                     <div className="flex items-center gap-2 mb-3">
-                                      <span className="bg-white/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-white/30 flex items-center gap-1">
+                                      <span className="bg-white dark:bg-gray-800/20 backdrop-blur-sm text-white text-xs font-bold px-3 py-1 rounded-full border border-white/30 flex items-center gap-1">
                                         âœ¨ {isSuccessStory ? 'SUCCESS STORY' : 'SPONSORED'}
                                       </span>
                                       <span className="bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
@@ -883,7 +883,7 @@ const TeacherDetailPage: React.FC = () => {
                                     {/* CTA Button */}
                                     <button
                                       onClick={() => setActiveTab('promotions')}
-                                      className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-bold px-6 py-3 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 flex items-center gap-2 text-sm"
+                                      className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-bold px-6 py-3 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all shadow-lg dark:shadow-gray-900/30 flex items-center gap-2 text-sm"
                                     >
                                       {isSuccessStory ? 'View Results' : 'Enroll Now'} â†’
                                     </button>
@@ -943,7 +943,7 @@ const TeacherDetailPage: React.FC = () => {
                               key={i}
                               onClick={() => setCarouselIndex(i)}
                               className={`transition-all rounded-full ${
-                                i === carouselIndex ? 'w-6 h-2.5 bg-white dark:bg-gray-800' : 'w-2.5 h-2.5 bg-white dark:bg-gray-800/50 hover:bg-white/70'
+                                i === carouselIndex ? 'w-6 h-2.5 bg-white dark:bg-gray-800' : 'w-2.5 h-2.5 bg-white dark:bg-gray-800/50 hover:bg-white dark:bg-gray-800/70'
                               }`}
                               aria-label={`Go to slide ${i + 1}`}
                             />
@@ -1002,7 +1002,7 @@ const TeacherDetailPage: React.FC = () => {
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
                       <span className="text-2xl">ðŸ‘¤</span> About
                     </h3>
-                    <p className="text-gray-600 leading-relaxed">
+                    <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                       {teacher.bio || `Experienced ${teacher.type === 'counselor' ? 'career counselor' : 'teacher'} with ${teacher.experience_years} years of teaching experience. Specializing in ${subjects.slice(0, 3).join(', ')} for grades ${grades.join(', ')}.`}
                     </p>
                   </div>
@@ -1076,7 +1076,7 @@ const TeacherDetailPage: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-medium text-gray-900 dark:text-white">{teacher.qualifications}</h4>
-                          <p className="text-gray-500 text-sm">Academic Qualification</p>
+                          <p className="text-gray-500 dark:text-gray-400 text-sm">Academic Qualification</p>
                         </div>
                       </div>
                     </div>
@@ -1145,7 +1145,7 @@ const TeacherDetailPage: React.FC = () => {
                                 {typeof dayAvailability === 'string' ? dayAvailability : '9:00 AM - 7:00 PM'}
                               </span>
                             ) : (
-                              <span className="text-gray-400 dark:text-gray-500">Unavailable</span>
+                              <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">Unavailable</span>
                             )}
                           </div>
                         );
@@ -1208,7 +1208,7 @@ const TeacherDetailPage: React.FC = () => {
                           <h4 className="font-semibold text-gray-900 dark:text-white text-lg mb-1">
                             {teacher.coaching_name || `${teacher.name}'s Coaching Center`}
                           </h4>
-                          <p className="text-gray-700">
+                          <p className="text-gray-700 dark:text-gray-300">
                             {teacher.city}, {teacher.state}
                             {teacher.pincode && ` - ${teacher.pincode}`}
                           </p>
@@ -1247,7 +1247,7 @@ const TeacherDetailPage: React.FC = () => {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${teacher.city}, ${teacher.state}, India`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                        className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -1304,7 +1304,7 @@ const TeacherDetailPage: React.FC = () => {
                       </div>
                       <div className="flex-1">
                         <h4 className="font-semibold text-gray-900 dark:text-white mb-1">Need help finding the location?</h4>
-                        <p className="text-gray-600 text-sm mb-3">Contact {teacher.name} directly for exact address and landmarks</p>
+                        <p className="text-gray-600 dark:text-gray-400 text-sm mb-3">Contact {teacher.name} directly for exact address and landmarks</p>
                         <a
                           href={`tel:${teacher.phone}`}
                           className="inline-flex items-center gap-2 text-primary-600 font-medium hover:text-primary-700"
@@ -1333,7 +1333,7 @@ const TeacherDetailPage: React.FC = () => {
                     <div className="flex items-center justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Reviews & Ratings</h3>
-                        <p className="text-gray-600">
+                        <p className="text-gray-600 dark:text-gray-400">
                           {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} â€¢ Share your experience
                         </p>
                       </div>
@@ -1571,7 +1571,7 @@ const TeacherDetailPage: React.FC = () => {
                     <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center">
                       <div className="text-4xl mb-3">ðŸ“</div>
                       <h4 className="font-medium text-gray-900 dark:text-white mb-2">No reviews yet</h4>
-                      <p className="text-gray-500">Be the first to review this teacher!</p>
+                      <p className="text-gray-500 dark:text-gray-400">Be the first to review this teacher!</p>
                     </div>
                   )}
                 </motion.div>
@@ -1593,7 +1593,7 @@ const TeacherDetailPage: React.FC = () => {
                     <div className="bg-white dark:bg-gray-800 rounded-xl p-8 text-center">
                       <div className="text-4xl mb-3">ðŸ†</div>
                       <h4 className="font-medium text-gray-900 dark:text-white mb-2">No promotions or success stories yet</h4>
-                      <p className="text-gray-500">This teacher hasn't published any success stories.</p>
+                      <p className="text-gray-500 dark:text-gray-400">This teacher hasn't published any success stories.</p>
                     </div>
                   ) : (
                     <>
@@ -1617,7 +1617,7 @@ const TeacherDetailPage: React.FC = () => {
                                     <span className="text-sm text-gray-400">{promo.year}</span>
                                   </div>
                                   <h4 className="font-bold text-gray-900 dark:text-white text-lg">{promo.title}</h4>
-                                  {promo.highlights && <p className="text-gray-600 mt-1">{promo.highlights}</p>}
+                                  {promo.highlights && <p className="text-gray-600 dark:text-gray-400 mt-1">{promo.highlights}</p>}
                                   {expandedPromo === promo.id ? (
                                     <div className="mt-3">
                                       <p className="text-gray-600 dark:text-gray-300 whitespace-pre-wrap">{promo.description}</p>
@@ -1654,7 +1654,7 @@ const TeacherDetailPage: React.FC = () => {
                                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                                     selectedYear === yr
                                       ? 'bg-amber-500 text-white'
-                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                                   }`}
                                 >
                                   {yr}
@@ -1761,7 +1761,7 @@ const TeacherDetailPage: React.FC = () => {
                 </a>
                 <a
                   href={`mailto:${teacher.email}?subject=Inquiry about Tuition Classes&body=Hi ${teacher.name},%0D%0A%0D%0AI found your profile on CarrierPilot and I'm interested in taking tuition classes.%0D%0A%0D%0APlease let me know your availability.%0D%0A%0D%0AThank you!`}
-                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                 >
                   <MailIcon />
                   Send Email
@@ -1783,11 +1783,11 @@ const TeacherDetailPage: React.FC = () => {
                   <span className="text-green-600 font-medium">Usually within 1 hour</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">Profile Views</span>
+                  <span className="text-gray-500 dark:text-gray-400">Profile Views</span>
                   <span className="text-gray-700 dark:text-gray-300 font-medium">1,234</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-500">Member Since</span>
+                  <span className="text-gray-500 dark:text-gray-400">Member Since</span>
                   <span className="text-gray-700 dark:text-gray-300 font-medium">
                     {new Date(teacher.created_at).toLocaleDateString('en-IN', { year: 'numeric', month: 'short' })}
                   </span>
@@ -1804,7 +1804,7 @@ const TeacherDetailPage: React.FC = () => {
                     <Link
                       key={t.id}
                       to={`/teachers/${t.id}`}
-                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                     >
                       <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
                         {t.profile_image ? (

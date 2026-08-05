@@ -246,7 +246,7 @@ const PGOwnerApproval: React.FC = () => {
           <Building2 className="w-7 h-7 text-orange-600" />
           PG Owner Approval
         </h1>
-        <p className="text-gray-600">Review and approve PG owner applications</p>
+        <p className="text-gray-600 dark:text-gray-400">Review and approve PG owner applications</p>
       </div>
 
       {/* Stats Cards */}
@@ -323,7 +323,7 @@ const PGOwnerApproval: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search by name, email, PG name, or city..."
@@ -340,7 +340,7 @@ const PGOwnerApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-orange-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -364,7 +364,7 @@ const PGOwnerApproval: React.FC = () => {
         ) : (
           <div className="divide-y divide-gray-200 dark:divide-gray-700">
             {filteredApplications.map(application => (
-              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              <div key={application.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                 {/* Main Row */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
@@ -623,7 +623,7 @@ const PGOwnerApproval: React.FC = () => {
                               </a>
                             ))}
                             {!application.documents.propertyProof && !application.documents.aadharCopy && !application.documents.policeNoc && (!application.documents.photos || application.documents.photos.length === 0) && (
-                              <p className="text-sm text-gray-400 dark:text-gray-500 italic">No documents uploaded</p>
+                              <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 italic">No documents uploaded</p>
                             )}
                           </div>
                         </div>
@@ -634,7 +634,7 @@ const PGOwnerApproval: React.FC = () => {
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
-                              <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
+                              <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
                               </p>
                             )}
@@ -708,7 +708,7 @@ const PGOwnerApproval: React.FC = () => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

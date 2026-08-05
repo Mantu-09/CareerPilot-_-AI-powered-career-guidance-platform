@@ -116,7 +116,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
               </span>
               {profile.institution_or_company && (
                 <>
-                  <span className="text-slate-300 dark:text-gray-600">·</span>
+                  <span className="text-slate-300 dark:text-gray-600 dark:text-gray-400">·</span>
                   <Building2 size={11} className="flex-shrink-0" />
                   <span className="truncate">{profile.institution_or_company}</span>
                 </>

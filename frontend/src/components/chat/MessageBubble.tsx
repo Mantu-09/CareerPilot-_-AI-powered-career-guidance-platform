@@ -282,7 +282,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
                               {meta?.label} &bull; {src.relevance}% match
                             </p>
                           </div>
-                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 flex-shrink-0 group-hover:text-blue-500" />
+                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 flex-shrink-0 group-hover:text-blue-500" />
                         </a>
                       );
                     })}
@@ -299,7 +299,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           <button
             id={`copy-msg-${message.id}`}
             onClick={() => onCopy(message.id, message.content)}
-            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 touch-manipulation"
+            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300 touch-manipulation"
             title="Copy"
           >
             {copiedId === message.id ? (
@@ -310,10 +310,10 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           </button>
           <button
             onClick={() => onFeedback(message.id, 'positive')}
-            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
+            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
               message.feedback === 'positive'
                 ? 'text-green-500'
-                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
+                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300'
             }`}
             title="Good response"
           >
@@ -321,10 +321,10 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           </button>
           <button
             onClick={() => onFeedback(message.id, 'negative')}
-            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
+            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
               message.feedback === 'negative'
                 ? 'text-red-500'
-                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300'
+                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300'
             }`}
             title="Bad response"
           >
@@ -334,7 +334,7 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
       )}
 
       {/* Timestamp */}
-      <p className="text-[10px] text-gray-400 dark:text-gray-600 mt-1 px-1">
+      <p className="text-[10px] text-gray-400 dark:text-gray-600 dark:text-gray-400 mt-1 px-1">
         {new Date(message.timestamp).toLocaleTimeString('en-IN', {
           hour: '2-digit',
           minute: '2-digit',

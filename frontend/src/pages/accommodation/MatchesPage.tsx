@@ -152,7 +152,7 @@ const NewMatchesBanner: React.FC<{
       <button
         onClick={onDismiss}
         className="p-1.5 text-white/60 hover:text-white transition-colors rounded-lg
-          hover:bg-white/10"
+          hover:bg-white dark:bg-gray-800/10"
         title="Dismiss"
       >
         <X size={13} />
@@ -435,7 +435,7 @@ const MatchCard: React.FC<{
           <CTAButton match={match} onSendRequest={onSendRequest} onMessage={onMessage} />
           <Link to={`/rentmate/profile/${profile.user_id}`}
             className="shrink-0 flex items-center justify-center w-9 h-9
-              bg-white dark:bg-gray-800/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
+              bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border border-white/10 rounded-xl transition-colors">
             <span className="text-slate-300 text-sm">👤</span>
           </Link>
         </div>
@@ -507,7 +507,7 @@ const EmptyState: React.FC = () => (
       </Link>
       <Link to="/rentmate/profile/edit"
         className="flex items-center gap-2 px-5 py-2.5
-          bg-white dark:bg-gray-800/5 hover:bg-white/10 border border-white/10 hover:border-indigo-500/40
+          bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border border-white/10 hover:border-indigo-500/40
           text-slate-300 hover:text-white text-sm font-semibold rounded-xl transition-all">
         <SlidersHorizontal size={16} />
         Complete My Profile
@@ -785,8 +785,8 @@ const MatchesPage: React.FC = () => {
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium
                   border transition-all ${
                     isRefreshDisabled
-                      ? 'bg-white/5 border-white/10 text-slate-600 cursor-not-allowed'
-                      : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:text-white hover:border-indigo-500/40'
+                      ? 'bg-white dark:bg-gray-800/5 border-white/10 text-slate-600 cursor-not-allowed'
+                      : 'bg-white dark:bg-gray-800/5 border-white/10 text-slate-300 hover:bg-white dark:bg-gray-800/10 hover:text-white hover:border-indigo-500/40'
                   }`}
               >
                 <motion.span

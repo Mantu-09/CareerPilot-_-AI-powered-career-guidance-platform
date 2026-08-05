@@ -35,7 +35,7 @@ const CircularGauge: React.FC<{ score: number; size?: number }> = ({ score, size
         fill="none"
         stroke="currentColor"
         strokeWidth="10"
-        className="text-gray-200 dark:text-gray-700"
+        className="text-gray-200 dark:text-gray-700 dark:text-gray-300"
       />
       {/* Fill */}
       <motion.circle
@@ -227,7 +227,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
         )}
 
         {/* Disclaimer */}
-        <p className="mb-3 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+        <p className="mb-3 text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 leading-snug">
           ℹ️ This is an AI-generated practice assessment for learning purposes only. Scores do not reflect actual interview performance and should not be used as a professional evaluation.
         </p>
 
@@ -235,7 +235,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
         <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-700">
           <button
             onClick={handleShare}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-colors"
           >
             {copied ? '✅ Copied!' : '📋 Share Report'}
           </button>

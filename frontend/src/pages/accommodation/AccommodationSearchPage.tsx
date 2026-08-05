@@ -202,7 +202,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
             className="absolute top-3 right-3 p-2 bg-white dark:bg-gray-800/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
           >
-            <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
+            <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'}>
               <HeartIcon filled={isWishlisted} />
             </span>
           </button>
@@ -317,7 +317,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
           className="absolute top-3 right-3 p-2 bg-white dark:bg-gray-800/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
         >
-          <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
+          <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'}>
             <HeartIcon filled={isWishlisted} />
           </span>
         </button>
@@ -472,7 +472,7 @@ const FilterSidebar: React.FC<{
               </svg>
               <h2 className="text-lg font-bold">Filters</h2>
             </div>
-            <button onClick={onClose} aria-label="Close filters" className="xl:hidden p-1.5 hover:bg-white/20 rounded-lg transition-colors">
+            <button onClick={onClose} aria-label="Close filters" className="xl:hidden p-1.5 hover:bg-white dark:bg-gray-800/20 rounded-lg transition-colors">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -502,7 +502,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium transition-all ${
                     filters.propertyType === type.value
                       ? 'bg-indigo-600 text-white shadow-md scale-[1.02]'
-                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   <span>{type.icon}</span>
@@ -531,7 +531,7 @@ const FilterSidebar: React.FC<{
                   className={`px-3 py-2 rounded-lg text-xs font-medium transition-all flex-1 min-w-[70px] ${
                     filters.gender === option.value
                       ? 'bg-indigo-600 text-white shadow-md'
-                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   {option.label}
@@ -559,7 +559,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all ${
                     filters.roomType === type.value
                       ? 'bg-indigo-50 border-2 border-indigo-500'
-                      : 'bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-700'
+                      : 'bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -621,7 +621,7 @@ const FilterSidebar: React.FC<{
                   className={`py-1.5 text-xs rounded-lg font-medium transition-all ${
                     filters.minRent === range.min && filters.maxRent === range.max
                       ? 'bg-indigo-600 text-white'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                   }`}
                 >
                   {range.label}
@@ -651,7 +651,7 @@ const FilterSidebar: React.FC<{
                     className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
                       filters.foodAvailable === option.value
                         ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                     }`}
                   >
                     {option.icon} {option.label}
@@ -701,7 +701,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center gap-1.5 px-2 py-2 rounded-lg text-xs font-medium transition-all ${
                     filters.amenities.includes(amenity.value)
                       ? 'bg-indigo-600 text-white shadow-md'
-            : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
+            : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   <span>{amenity.icon}</span>
@@ -877,7 +877,7 @@ const AccommodationSearchPage: React.FC = () => {
                   onKeyPress={(e) => e.key === 'Enter' && handleSearch()}
                   className="w-full px-5 py-4 pl-12 text-gray-900 dark:text-white bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 focus:ring-4 focus:ring-indigo-300 focus:outline-none"
                 />
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400">
                   <SearchIcon />
                 </span>
                 
@@ -932,7 +932,7 @@ const AccommodationSearchPage: React.FC = () => {
                   setSearchQuery(city.name);
                   setFilters(prev => ({ ...prev, city: city.name }));
                 }}
-                className="px-4 py-1.5 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-full text-sm transition-colors"
+                className="px-4 py-1.5 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-full text-sm transition-colors"
               >
                 {city.name}
               </button>
@@ -967,7 +967,7 @@ const AccommodationSearchPage: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 text-purple-600 px-5 py-2.5 rounded-xl font-semibold hover:bg-white/90 transition-colors">
+              <div className="hidden sm:flex items-center gap-2 bg-white dark:bg-gray-800 text-purple-600 px-5 py-2.5 rounded-xl font-semibold hover:bg-white dark:bg-gray-800/90 transition-colors">
                 Find Roommates
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
@@ -1000,14 +1000,14 @@ const AccommodationSearchPage: React.FC = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {filters.city ? `PG in ${filters.city}` : 'All Properties'}
                 </h2>
-                <p className="text-gray-500">{totalResults} properties found</p>
+                <p className="text-gray-500 dark:text-gray-400">{totalResults} properties found</p>
               </div>
 
               <div className="flex items-center gap-4">
                 {/* Mobile Filter Button */}
                 <button
                   onClick={() => setShowFilters(true)}
-                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+                  className="xl:hidden flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                 >
                   <FilterIcon />
                   Filters
@@ -1032,14 +1032,14 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setViewMode('grid')}
                     aria-label="Grid view"
-                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'}`}
                   >
                     <GridIcon />
                   </button>
                   <button
                     onClick={() => setViewMode('list')}
                     aria-label="List view"
-   className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
+   className={`p-2 ${viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'}`}
                   >
                     <ListIcon />
                   </button>
@@ -1104,7 +1104,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Previous
                   </button>
@@ -1114,7 +1114,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => prev + 1)}
                     disabled={properties.length < 12}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Next
                   </button>
@@ -1265,7 +1265,7 @@ const AccommodationSearchPage: React.FC = () => {
                       setShowAuthModal(false);
                       navigate(`/register?redirectTo=${encodeURIComponent(window.location.pathname + window.location.search)}`);
                     }}
-                    className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+                    className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-700 transition-colors"
                   >
                     Create Free Account
                   </button>

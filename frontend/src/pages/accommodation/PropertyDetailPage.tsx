@@ -260,7 +260,7 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
   if (!images || images.length === 0) {
     return (
       <div className="aspect-video bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center">
-        <span className="text-gray-400 dark:text-gray-500 text-4xl">🏠</span>
+        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-4xl">🏠</span>
       </div>
     );
   }
@@ -293,13 +293,13 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
             className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center"
             onClick={() => setShowLightbox(false)}
           >
-            <button aria-label="Close gallery" className="absolute top-4 right-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={() => setShowLightbox(false)}>
+            <button aria-label="Close gallery" className="absolute top-4 right-4 text-white p-2 hover:bg-white dark:bg-gray-800/20 rounded-full" onClick={() => setShowLightbox(false)}>
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
             
-            <button aria-label="Previous image" className="absolute left-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={(e) => { e.stopPropagation(); prevImage(); }}>
+            <button aria-label="Previous image" className="absolute left-4 text-white p-2 hover:bg-white dark:bg-gray-800/20 rounded-full" onClick={(e) => { e.stopPropagation(); prevImage(); }}>
               <ChevronLeftIcon />
             </button>
             
@@ -313,7 +313,7 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
               onClick={(e) => e.stopPropagation()}
             />
             
-            <button aria-label="Next image" className="absolute right-4 text-white p-2 hover:bg-white/20 rounded-full" onClick={(e) => { e.stopPropagation(); nextImage(); }}>
+            <button aria-label="Next image" className="absolute right-4 text-white p-2 hover:bg-white dark:bg-gray-800/20 rounded-full" onClick={(e) => { e.stopPropagation(); nextImage(); }}>
               <ChevronRightIcon />
             </button>
 
@@ -411,7 +411,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
             >
               📬 View My Inquiries
             </a>
-            <button onClick={onClose} className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+            <button onClick={onClose} className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
               Close
             </button>
           </div>
@@ -435,14 +435,14 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
       >
         <div className="flex items-center justify-between mb-6">
           <h3 className="text-xl font-bold text-gray-900 dark:text-white">Send Inquiry</h3>
-          <button onClick={onClose} aria-label="Close inquiry form" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+          <button onClick={onClose} aria-label="Close inquiry form" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
 
-        <p className="text-gray-600 mb-4">{property.property_name}</p>
+        <p className="text-gray-600 dark:text-gray-400 mb-4">{property.property_name}</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -944,7 +944,7 @@ const PropertyDetailPage: React.FC = () => {
 
             {/* Benefits list */}
             <div className="p-6">
-              <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">What you unlock</p>
+              <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">What you unlock</p>
               <div className="space-y-3 mb-6">
                 {[
                   { icon: '🖼️', title: 'Full photo gallery', desc: 'See every room & common area' },
@@ -976,13 +976,13 @@ const PropertyDetailPage: React.FC = () => {
                 </Link>
                 <Link
                   to={`/login?redirectTo=${redirectTo}`}
-                  className="w-full block text-center py-3.5 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+                  className="w-full block text-center py-3.5 bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-white font-semibold rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-colors"
                 >
                   Already have an account? Login
                 </Link>
               </div>
 
-              <div className="mt-4 flex items-center justify-center gap-1 text-xs text-gray-400 dark:text-gray-500">
+              <div className="mt-4 flex items-center justify-center gap-1 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -1011,7 +1011,7 @@ const PropertyDetailPage: React.FC = () => {
         <div className="text-center">
           <div className="text-6xl mb-4">😔</div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Property Not Found</h2>
-          <p className="text-gray-600 mb-6">The property you're looking for doesn't exist or has been removed.</p>
+          <p className="text-gray-600 dark:text-gray-400 mb-6">The property you're looking for doesn't exist or has been removed.</p>
           <Link to="/accommodation" className="px-6 py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700">
             Browse Properties
           </Link>
@@ -1052,7 +1052,7 @@ const PropertyDetailPage: React.FC = () => {
             <span className="text-gray-400">/</span>
             <Link to="/accommodation" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">PG & Hostels</Link>
             <span className="text-gray-400">/</span>
-            <Link to={`/accommodation?city=${property.city}`} className="text-gray-500 hover:text-indigo-600">{property.city}</Link>
+            <Link to={`/accommodation?city=${property.city}`} className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">{property.city}</Link>
             <span className="text-gray-400">/</span>
             <span className="text-gray-900 dark:text-white">{property.property_name}</span>
           </nav>
@@ -1107,7 +1107,7 @@ const PropertyDetailPage: React.FC = () => {
             <button
               onClick={() => requireAuth(() => setIsWishlisted(!isWishlisted))}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`p-3 rounded-full border ${isWishlisted ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+              className={`p-3 rounded-full border ${isWishlisted ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
             >
               <HeartIcon filled={isWishlisted} />
             </button>
@@ -1115,7 +1115,7 @@ const PropertyDetailPage: React.FC = () => {
               <button 
                 onClick={handleShareProperty}
                 aria-label="Share property" 
-                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
+                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
               >
                 {shareSuccess ? (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1146,7 +1146,7 @@ const PropertyDetailPage: React.FC = () => {
                   className={`px-4 py-3 font-medium whitespace-nowrap border-b-2 transition-colors ${
                     activeTab === tab
                       ? 'text-indigo-600 border-indigo-600'
-                      : 'text-gray-500 border-transparent hover:text-gray-700 dark:text-gray-300'
+                      : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
                   {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -1187,21 +1187,21 @@ const PropertyDetailPage: React.FC = () => {
                   {/* Quick Info */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                      <p className="text-gray-500 text-sm">Available Beds</p>
+                      <p className="text-gray-500 dark:text-gray-400 text-sm">Available Beds</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.available_beds}</p>
                       <p className="text-gray-400 text-sm">of {property.total_beds} total</p>
                     </div>
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                      <p className="text-gray-500 text-sm">Available Rooms</p>
+                      <p className="text-gray-500 dark:text-gray-400 text-sm">Available Rooms</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.available_rooms}</p>
                       <p className="text-gray-400 text-sm">of {property.total_rooms} total</p>
                     </div>
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                      <p className="text-gray-500 text-sm">Total Floors</p>
+                      <p className="text-gray-500 dark:text-gray-400 text-sm">Total Floors</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.total_floors}</p>
                     </div>
                     <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
-                      <p className="text-gray-500 text-sm">Security Deposit</p>
+                      <p className="text-gray-500 dark:text-gray-400 text-sm">Security Deposit</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">₹{property.security_deposit?.toLocaleString()}</p>
                       <p className="text-gray-400 text-sm">{property.security_deposit_months} month(s)</p>
                     </div>
@@ -1334,7 +1334,7 @@ const PropertyDetailPage: React.FC = () => {
                                     </div>
                                     <div>
                                       <h4 className="text-xl font-bold text-gray-900 dark:text-white">{roomTypeLabel[roomType]}</h4>
-                                      <p className="text-gray-500">{rooms.length} room(s) • {totalBeds} beds total</p>
+                                      <p className="text-gray-500 dark:text-gray-400">{rooms.length} room(s) • {totalBeds} beds total</p>
                                     </div>
                                   </div>
                                   <div className="text-right">
@@ -1486,7 +1486,7 @@ const PropertyDetailPage: React.FC = () => {
                                       </div>
                                       <div>
                                         <h4 className="text-xl font-bold text-gray-900 dark:text-white">{cfg.label}</h4>
-                                        <p className="text-gray-500">{rt.total} room(s) &bull; {totalBeds} beds total</p>
+                                        <p className="text-gray-500 dark:text-gray-400">{rt.total} room(s) &bull; {totalBeds} beds total</p>
                                       </div>
                                     </div>
                                     <div className="text-right">
@@ -1554,7 +1554,7 @@ const PropertyDetailPage: React.FC = () => {
                     <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <span className="text-5xl mb-4 block">🏠</span>
                       <h4 className="text-lg font-semibold text-gray-700 dark:text-gray-300 mb-2">Room Details Coming Soon</h4>
-                      <p className="text-gray-500 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
+                      <p className="text-gray-500 dark:text-gray-400 mb-4">The owner hasn't added room details yet. Contact them for more information.</p>
                       <button
                         onClick={() => requireAuth(() => setShowInquiryModal(true))}
                         className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition"
@@ -1575,7 +1575,7 @@ const PropertyDetailPage: React.FC = () => {
                 >
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Amenities & Facilities</h3>
                   {(!property.amenities || property.amenities.length === 0) ? (
-                    <div className="py-10 text-center text-gray-400 dark:text-gray-500">
+                    <div className="py-10 text-center text-gray-400 dark:text-gray-500 dark:text-gray-400">
                       <span className="text-4xl block mb-2">🏠</span>
                       <p className="text-sm">No amenities listed yet.</p>
                     </div>
@@ -1727,7 +1727,7 @@ const PropertyDetailPage: React.FC = () => {
                     <div className="flex items-center justify-between mb-4">
                       <div>
                         <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Reviews & Ratings</h3>
-                        <p className="text-gray-600">
+                        <p className="text-gray-600 dark:text-gray-400">
                           {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} • Share your experience to help other students
                         </p>
                       </div>
@@ -2043,7 +2043,7 @@ const PropertyDetailPage: React.FC = () => {
                                   <button
                                     type="button"
                                     onClick={() => setEditingReview(null)}
-                                    className="px-4 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800"
+                                    className="px-4 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:text-gray-100"
                                   >
                                     Cancel
                                   </button>
@@ -2068,7 +2068,7 @@ const PropertyDetailPage: React.FC = () => {
                     <div className="text-center py-8 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <div className="text-6xl mb-4">📝</div>
                       <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Reviews Yet</h3>
-                      <p className="text-gray-500 mb-4">Be the first to share your experience!</p>
+                      <p className="text-gray-500 dark:text-gray-400 mb-4">Be the first to share your experience!</p>
                       <button
                         onClick={handleWriteReviewClick}
                         className="px-4 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700"
@@ -2162,7 +2162,7 @@ const PropertyDetailPage: React.FC = () => {
                     <div className="flex items-center gap-2 mb-3">
                       <span className="text-yellow-500"><StarIcon /></span>
                       <span className="font-medium text-gray-900 dark:text-white">{property.owner.rating}</span>
-                      <span className="text-gray-400 dark:text-gray-500">({property.owner.total_reviews} reviews)</span>
+                      <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">({property.owner.total_reviews} reviews)</span>
                     </div>
                   )}
 

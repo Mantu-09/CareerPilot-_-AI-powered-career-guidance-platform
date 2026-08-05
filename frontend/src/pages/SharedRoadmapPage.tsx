@@ -35,7 +35,7 @@ const SharedRoadmapPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/40 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 pb-24 md:pb-0">
       {/* â”€â”€ Minimal Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
+      <header className="bg-white dark:bg-gray-800/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group touch-manipulation">
             <div className="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-violet-400/30 transition-shadow">
@@ -112,7 +112,7 @@ const SharedRoadmapPage: React.FC = () => {
 
             {/* View count */}
             <div className="flex justify-end mt-2">
-              <span className="inline-flex items-center gap-1 text-[11px] text-gray-400 dark:text-gray-500">
+              <span className="inline-flex items-center gap-1 text-[11px] text-gray-400 dark:text-gray-500 dark:text-gray-400">
                 <Eye className="w-3 h-3" />
                 Viewed {data.viewCount.toLocaleString('en-IN')} {data.viewCount === 1 ? 'time' : 'times'}
               </span>

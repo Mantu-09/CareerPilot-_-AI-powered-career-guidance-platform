@@ -50,7 +50,7 @@ const PageLoader: React.FC = () => {
           <p className="text-lg font-bold text-gray-800 dark:text-white tracking-tight">
             Career<span className="text-indigo-600">Pilot</span>
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 tracking-wide">
+          <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-0.5 tracking-wide">
             Loading...
           </p>
         </div>

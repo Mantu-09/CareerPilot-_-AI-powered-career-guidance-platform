@@ -146,7 +146,7 @@ const RolePermissionManager: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Roles & Permissions</h1>
-          <p className="text-gray-600">Manage user roles and access permissions</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage user roles and access permissions</p>
         </div>
         <button
           onClick={handleCreateRole}
@@ -240,7 +240,7 @@ const RolePermissionManager: React.FC = () => {
           <div className="p-6">
             {/* Search */}
             <div className="relative max-w-md mb-6">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search roles..."
@@ -277,14 +277,14 @@ const RolePermissionManager: React.FC = () => {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleEditRole(role)}
-                          className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-blue-600 rounded"
+                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 rounded"
                           title="Edit"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteRole(role.id)}
-                          className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-red-600 rounded"
+                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 rounded"
                           title="Delete"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -330,7 +330,7 @@ const RolePermissionManager: React.FC = () => {
                         </td>
                       </tr>
                       {getModulePermissions(module.id).map(permission => (
-                        <tr key={permission.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr key={permission.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                           <td className="px-4 py-3">
                             <div>
                               <p className="text-sm font-medium text-gray-900 dark:text-white">{permission.name}</p>
@@ -418,7 +418,7 @@ const RolePermissionManager: React.FC = () => {
                         <div key={module.id} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                           <button
                             onClick={() => setExpandedModule(isExpanded ? null : module.id)}
-                            className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700"
+                            className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                           >
                             <div className="flex items-center gap-3">
                               {isExpanded ? (
@@ -443,7 +443,7 @@ const RolePermissionManager: React.FC = () => {
                               {modulePermissions.map(permission => (
                                 <label
                                   key={permission.id}
-                                  className="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg cursor-pointer"
+                                  className="flex items-center gap-3 p-2 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-lg cursor-pointer"
                                 >
                                   <input
                                     type="checkbox"
@@ -469,7 +469,7 @@ const RolePermissionManager: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

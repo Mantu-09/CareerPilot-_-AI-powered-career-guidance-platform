@@ -74,7 +74,7 @@ const CollegeCard: React.FC<CollegeCardProps> = ({
         )}
 
         {/* Disclaimer */}
-        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 leading-snug">
           ⚠️ Data is approximate and AI-sourced. Fees, rankings, and seats may change — please verify on the official college or NIRF website.
         </p>
       </div>

@@ -65,7 +65,7 @@ const InterviewSetupModal: React.FC<InterviewSetupModalProps> = ({ onStart, onCl
               <p className="text-indigo-200 text-xs">Configure your practice session</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors">
+          <button onClick={onClose} className="w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg flex items-center justify-center transition-colors">
             <X className="w-4 h-4 text-white" />
           </button>
         </div>

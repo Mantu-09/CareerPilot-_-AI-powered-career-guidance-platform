@@ -44,7 +44,7 @@ const DifficultyBadge: React.FC<{ difficulty?: string }> = ({ difficulty }) => {
     hard: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
   };
   return (
-    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 text-gray-600 dark:text-gray-400'}`}>
+    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
       {difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
     </span>
   );
@@ -168,7 +168,7 @@ const PracticeStartModal: React.FC<{
               <button key={l} onClick={() => setLang(l)}
                 className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
                   lang === l ? 'border-violet-600 bg-violet-50 dark:bg-violet-950/30 text-violet-700 dark:text-violet-300'
-                  : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-gray-300'
+                  : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-gray-300 dark:border-gray-600'
                 }`}>
                 {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
               </button>
@@ -181,7 +181,7 @@ const PracticeStartModal: React.FC<{
         </div>
         <div className="flex gap-3">
           <button onClick={onClose}
-            className="flex-1 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all">
+            className="flex-1 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
             Cancel
           </button>
           <button onClick={() => onStart(lang)} disabled={starting}
@@ -295,7 +295,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
         </div>
 
         {/* Download count */}
-        <div className="flex items-center gap-1 text-gray-400 dark:text-gray-500 text-xs">
+        <div className="flex items-center gap-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 text-xs">
           <Download size={11} />
           <span>{paper.downloadCount.toLocaleString()} downloads</span>
           {paper.totalMarks && (
@@ -355,7 +355,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
           </button>
         ) : (
           <button disabled
-            className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl text-gray-400 dark:text-gray-500 text-xs font-semibold bg-gray-100 dark:bg-gray-700 opacity-60 cursor-not-allowed"
+            className="flex-1 flex items-center justify-center gap-1 py-2 rounded-xl text-gray-400 dark:text-gray-500 dark:text-gray-400 text-xs font-semibold bg-gray-100 dark:bg-gray-700 opacity-60 cursor-not-allowed"
             title="No digital exam available">
             <PlayCircle size={13} /> Practice
           </button>
@@ -402,7 +402,7 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
       >
         {/* Modal header */}
         <div className={`bg-gradient-to-r ${CATEGORY_CONFIG[category]?.gradient || 'from-indigo-600 to-purple-600'} p-6 rounded-t-3xl relative`}>
-          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
+          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-full flex items-center justify-center text-white transition-colors">
             <X size={16} />
           </button>
           <div className="text-white">
@@ -880,7 +880,7 @@ const PapersCategoryPage: React.FC = () => {
           </div>
           <p className="text-white/80 text-lg max-w-2xl">{config.description}</p>
           <div className="mt-4 flex items-center gap-4">
-            <div className="bg-white/20 rounded-xl px-4 py-2 text-white font-semibold">
+            <div className="bg-white dark:bg-gray-800/20 rounded-xl px-4 py-2 text-white font-semibold">
               {totalPapers.toLocaleString()} papers found
             </div>
           </div>
@@ -930,7 +930,7 @@ const PapersCategoryPage: React.FC = () => {
               </div>
             ) : papers.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-24 text-center">
-                <FileText size={48} className="text-gray-300 dark:text-gray-600 mb-4" />
+                <FileText size={48} className="text-gray-300 dark:text-gray-600 dark:text-gray-400 mb-4" />
                 <h3 className="text-xl font-bold text-gray-700 dark:text-gray-300 mb-2">No papers found</h3>
                 <p className="text-gray-500 dark:text-gray-400 mb-6">Try adjusting your filters to see more results</p>
                 <button onClick={clearFilters} className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition-all">
@@ -981,7 +981,7 @@ const PapersCategoryPage: React.FC = () => {
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mt-10">
                 <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}
-                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
                   <ChevronLeft size={18} />
                 </button>
                 {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -990,13 +990,13 @@ const PapersCategoryPage: React.FC = () => {
                   if (page > totalPages) return null;
                   return (
                     <button key={page} onClick={() => handlePageChange(page)}
-                      className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${page === currentPage ? 'bg-indigo-600 text-white shadow-md' : 'border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'}`}>
+                      className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${page === currentPage ? 'bg-indigo-600 text-white shadow-md' : 'border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}>
                       {page}
                     </button>
                   );
                 })}
                 <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}
-                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
+                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
                   <ChevronRight size={18} />
                 </button>
               </div>

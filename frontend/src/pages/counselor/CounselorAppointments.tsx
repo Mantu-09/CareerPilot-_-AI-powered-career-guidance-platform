@@ -128,7 +128,7 @@ const CounselorAppointments: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Appointments</h1>
-          <p className="text-gray-500 mt-1">Manage your counseling sessions and bookings</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage your counseling sessions and bookings</p>
         </div>
         <button className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
           <Plus className="w-5 h-5 mr-2" />
@@ -190,7 +190,7 @@ const CounselorAppointments: React.FC = () => {
           <div className="flex items-center space-x-2">
             <button
               onClick={() => navigateDate('prev')}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -199,7 +199,7 @@ const CounselorAppointments: React.FC = () => {
             </span>
             <button
               onClick={() => navigateDate('next')}
-              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -296,8 +296,8 @@ const CounselorAppointments: React.FC = () => {
                     </button>
                   </div>
                 )}
-           <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
-                  <MoreVertical className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+           <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
+                  <MoreVertical className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 </button>
               </div>
             </div>

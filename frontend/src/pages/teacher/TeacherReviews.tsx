@@ -71,7 +71,7 @@ const TeacherReviews: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Reviews & Ratings</h1>
-          <p className="text-gray-500">See what your students say about you</p>
+          <p className="text-gray-500 dark:text-gray-400">See what your students say about you</p>
         </div>
       </div>
 
@@ -124,14 +124,14 @@ const TeacherReviews: React.FC = () => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <MessageSquare className="w-5 h-5 text-indigo-500" />
-                <span className="text-gray-600">Response Rate</span>
+                <span className="text-gray-600 dark:text-gray-400">Response Rate</span>
               </div>
               <span className="font-semibold text-gray-800 dark:text-gray-100">{reviewStats.responseRate}%</span>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ThumbsUp className="w-5 h-5 text-green-500" />
-                <span className="text-gray-600">Would Recommend</span>
+                <span className="text-gray-600 dark:text-gray-400">Would Recommend</span>
               </div>
               <span className="font-semibold text-gray-800 dark:text-gray-100">{reviewStats.recommendRate}%</span>
             </div>
@@ -150,7 +150,7 @@ const TeacherReviews: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-4">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search reviews..."
@@ -216,7 +216,7 @@ const TeacherReviews: React.FC = () => {
                 <div className="flex items-center gap-1">
                   {renderStars(review.rating)}
                 </div>
-                <button className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <MoreVertical size={18} />
                 </button>
               </div>
@@ -269,7 +269,7 @@ const TeacherReviews: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-12 text-center">
           <Star className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-2">No reviews found</h3>
-          <p className="text-gray-500">Try adjusting your filters to see more reviews.</p>
+          <p className="text-gray-500 dark:text-gray-400">Try adjusting your filters to see more reviews.</p>
         </div>
       )}
 
@@ -314,7 +314,7 @@ const TeacherReviews: React.FC = () => {
                   setSelectedReview(null);
                   setReplyText('');
                 }}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

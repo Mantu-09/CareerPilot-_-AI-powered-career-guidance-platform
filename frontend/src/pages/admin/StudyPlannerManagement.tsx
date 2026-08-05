@@ -339,11 +339,11 @@ const StudyPlannerManagement: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">📚 Study Planner Management</h1>
-          <p className="text-gray-600">Manage study plans, templates, and user progress</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage study plans, templates, and user progress</p>
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -512,7 +512,7 @@ const StudyPlannerManagement: React.FC = () => {
               ].map((item) => (
                 <div key={item.category} className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-center">
                   <span className="text-3xl mb-2 block">{item.icon}</span>
-                  <p className="text-gray-600 text-sm">{item.category}</p>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm">{item.category}</p>
                   <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{item.count.toLocaleString()}</p>
                 </div>
               ))}
@@ -527,7 +527,7 @@ const StudyPlannerManagement: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div className="flex gap-4 flex-1">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search templates..."
@@ -610,7 +610,7 @@ const StudyPlannerManagement: React.FC = () => {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => handleToggleTemplate(template.id, 'isFeatured')}
-                        className={`p-1 rounded ${template.isFeatured ? 'text-yellow-500' : 'text-gray-400 dark:text-gray-500'} hover:bg-gray-100 dark:hover:bg-gray-700`}
+                        className={`p-1 rounded ${template.isFeatured ? 'text-yellow-500' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'} hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700`}
                       >
                         <Star className={`w-4 h-4 ${template.isFeatured ? 'fill-yellow-500' : ''}`} />
                       </button>
@@ -637,7 +637,7 @@ const StudyPlannerManagement: React.FC = () => {
           <div className="p-4 border-b border-gray-200 dark:border-gray-700">
             <div className="flex gap-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search users or plans..."
@@ -651,7 +651,7 @@ const StudyPlannerManagement: React.FC = () => {
                 <option value="completed">Completed</option>
                 <option value="abandoned">Abandoned</option>
               </select>
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 <Download className="w-4 h-4" />
                 Export
               </button>
@@ -671,7 +671,7 @@ const StudyPlannerManagement: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {userPlans.map((plan) => (
-                <tr key={plan.id} className="hover:bg-gray-50">
+                <tr key={plan.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
                   <td className="px-4 py-4">
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{plan.userName}</p>
@@ -710,7 +710,7 @@ const StudyPlannerManagement: React.FC = () => {
                         <span className="font-bold text-orange-600">{plan.streak}</span>
                       </div>
                     ) : (
-                      <span className="text-gray-400 dark:text-gray-500">—</span>
+                      <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">—</span>
                     )}
                   </td>
                   <td className="px-4 py-4">

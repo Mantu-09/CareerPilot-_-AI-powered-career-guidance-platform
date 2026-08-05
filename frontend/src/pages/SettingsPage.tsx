@@ -161,7 +161,7 @@ const SettingsPage: React.FC = () => {
           className="mb-8"
         >
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Settings</h1>
-          <p className="text-gray-600 mt-2">Manage your account settings and preferences</p>
+          <p className="text-gray-600 dark:text-gray-400 mt-2">Manage your account settings and preferences</p>
         </motion.div>
 
         {/* Message */}
@@ -197,7 +197,7 @@ const SettingsPage: React.FC = () => {
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                     activeTab === tab.id
                       ? 'bg-primary-50 text-primary-600'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
                   <tab.icon className="w-5 h-5" />
@@ -234,7 +234,7 @@ const SettingsPage: React.FC = () => {
                         Current Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                         <input
                           type={showPasswords.current ? 'text' : 'password'}
                           value={passwordData.currentPassword}
@@ -257,7 +257,7 @@ const SettingsPage: React.FC = () => {
                         New Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                         <input
                           type={showPasswords.new ? 'text' : 'password'}
                           value={passwordData.newPassword}
@@ -280,7 +280,7 @@ const SettingsPage: React.FC = () => {
                         Confirm New Password
                       </label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                         <input
                           type={showPasswords.confirm ? 'text' : 'password'}
                           value={passwordData.confirmPassword}
@@ -494,17 +494,17 @@ const SettingsPage: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">Delete Account</h3>
-                <p className="text-gray-500">This action cannot be undone</p>
+                <p className="text-gray-500 dark:text-gray-400">This action cannot be undone</p>
               </div>
             </div>
-            <p className="text-gray-600 mb-6">
+            <p className="text-gray-600 dark:text-gray-400 mb-6">
               Are you sure you want to delete your account? All your data, including assessments, 
               saved items, and preferences will be permanently removed.
             </p>
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 Cancel
               </button>

@@ -133,7 +133,7 @@ const AboutPage: React.FC = () => {
               <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-6">
                 Making Quality Career Guidance Accessible to All
               </h2>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
                 In India, millions of students make career decisions without proper guidance. 
                 Many end up in careers that don't match their abilities or interests, leading 
                 to unfulfillment and wasted potential.
@@ -216,7 +216,7 @@ const AboutPage: React.FC = () => {
                   <value.icon className="w-7 h-7 text-primary-600" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{value.title}</h3>
-                <p className="text-gray-600 text-sm">{value.description}</p>
+                <p className="text-gray-600 dark:text-gray-400 text-sm">{value.description}</p>
               </motion.div>
             ))}
           </div>
@@ -258,7 +258,7 @@ const AboutPage: React.FC = () => {
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-soft hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                     <div className="text-primary-600 font-bold mb-1">{milestone.year}</div>
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{milestone.title}</h3>
-                    <p className="text-gray-600 text-sm">{milestone.description}</p>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm">{milestone.description}</p>
                   </div>
                 </div>
                 <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary-500 rounded-full border-4 border-white shadow"></div>
@@ -304,7 +304,7 @@ const AboutPage: React.FC = () => {
                 />
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{member.name}</h3>
                 <p className="text-primary-600 text-sm mb-2">{member.role}</p>
-                <p className="text-gray-500 text-sm">{member.bio}</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">{member.bio}</p>
               </motion.div>
             ))}
           </div>
@@ -329,14 +329,14 @@ const AboutPage: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 to="/assessment"
-                className="btn-primary bg-white dark:bg-gray-800 text-primary-700 hover:bg-gray-100 dark:hover:bg-gray-700 inline-flex items-center"
+                className="btn-primary bg-white dark:bg-gray-800 text-primary-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center"
               >
                 Take Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </Link>
               <Link
                 to="/contact"
-                className="btn-secondary border-white/30 text-white hover:bg-white/10"
+                className="btn-secondary border-white/30 text-white hover:bg-white dark:bg-gray-800/10"
               >
                 Contact Us
               </Link>

@@ -99,7 +99,7 @@ const StudyGroupCreatePage: React.FC = () => {
 
           {/* QR Code */}
           <div className="flex justify-center mb-4">
-            <div className="bg-white p-3 rounded-xl">
+            <div className="bg-white dark:bg-gray-800 p-3 rounded-xl">
               <QRCodeSVG value={joinUrl} size={120} />
             </div>
           </div>

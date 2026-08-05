@@ -246,7 +246,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
                     </span>
                     <button
                       onClick={() => setShowPopover(false)}
-                      className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200"
+                      className="text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-200"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -272,7 +272,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
                     </button>
                   </div>
 
-                  <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-2">
+                  <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">
                     Link expires in 90 days. No login required to view.
                   </p>
                 </div>
@@ -282,7 +282,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
         </div>
 
         {/* Disclaimer */}
-        <p className="mt-3 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+        <p className="mt-3 text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 leading-snug">
           ℹ️ This is an AI-suggested plan and may not suit every situation. Adapt it to your pace and consult a mentor or counselor for personalized guidance.
         </p>
       </div>

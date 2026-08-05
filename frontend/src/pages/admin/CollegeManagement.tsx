@@ -580,7 +580,7 @@ const CollegeManagement: React.FC = () => {
   const renderSectionHeader = (title: string, section: string, icon: React.ReactNode) => (
     <button
       onClick={() => toggleSection(section)}
-      className="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      className="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
     >
       <div className="flex items-center gap-2">
         {icon}
@@ -644,7 +644,7 @@ const CollegeManagement: React.FC = () => {
                 <Award className="h-6 w-6 text-indigo-600" />
               </div>
               <div>
-                <p className="text-gray-500 text-sm">Verified Colleges</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Verified Colleges</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.verifiedColleges}</p>
               </div>
             </div>
@@ -655,7 +655,7 @@ const CollegeManagement: React.FC = () => {
                 <ThumbsUp className="h-6 w-6 text-pink-600" />
               </div>
               <div>
-                <p className="text-gray-500 text-sm">Total Reviews</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Total Reviews</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.totalReviews}</p>
               </div>
             </div>
@@ -666,7 +666,7 @@ const CollegeManagement: React.FC = () => {
                 <Star className="h-6 w-6 text-yellow-600" />
               </div>
               <div>
-                <p className="text-gray-500 text-sm">Average Rating</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Average Rating</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.averageRating?.toFixed(1) || 'N/A'}</p>
               </div>
             </div>
@@ -777,7 +777,7 @@ const CollegeManagement: React.FC = () => {
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={18} />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={18} />
               <input
                 type="text"
                 placeholder="Search colleges..."
@@ -856,7 +856,7 @@ const CollegeManagement: React.FC = () => {
                     {college.logo ? (
                       <img src={college.logo} alt={college.name} className="w-full h-full object-cover rounded-lg" />
                     ) : (
-                      <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+                      <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                     )}
                   </div>
 
@@ -1001,7 +1001,7 @@ const CollegeManagement: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl border shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b">
+              <thead className="bg-gray-50 dark:bg-gray-900 border-b">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Course</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">College</th>
@@ -1014,7 +1014,7 @@ const CollegeManagement: React.FC = () => {
               </thead>
               <tbody className="divide-y">
                 {courses.map(course => (
-                  <tr key={course.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr key={course.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                     <td className="px-4 py-3">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">{course.name}</p>
@@ -1147,11 +1147,11 @@ const CollegeManagement: React.FC = () => {
             <GraduationCap className="h-8 w-8 text-blue-600" />
             College Management
           </h1>
-          <p className="text-gray-500 mt-1">Manage colleges, courses, and reviews</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage colleges, courses, and reviews</p>
         </div>
         <button
           onClick={fetchData}
-          className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+          className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
           title="Refresh"
         >
           <RefreshCw size={20} />
@@ -1213,7 +1213,7 @@ const CollegeManagement: React.FC = () => {
                 </h2>
                 <button
                   onClick={() => setShowModal(false)}
-     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                 >
                   <X size={20} />
                 </button>
@@ -1229,7 +1229,7 @@ const CollegeManagement: React.FC = () => {
                         {selectedCollege.logo ? (
                           <img src={selectedCollege.logo} alt="" className="w-full h-full object-cover rounded-xl" />
                         ) : (
-                          <GraduationCap className="h-10 w-10 text-gray-400 dark:text-gray-500" />
+                          <GraduationCap className="h-10 w-10 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                         )}
                       </div>
                       <div>
@@ -1280,7 +1280,7 @@ const CollegeManagement: React.FC = () => {
 
                     <div>
                       <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Description</h4>
-                      <p className="text-gray-600">{selectedCollege.description}</p>
+                      <p className="text-gray-600 dark:text-gray-400">{selectedCollege.description}</p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
@@ -1647,7 +1647,7 @@ const CollegeManagement: React.FC = () => {
                 <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition-colors"
                   >
                     Cancel
                   </button>
@@ -1686,7 +1686,7 @@ const CollegeManagement: React.FC = () => {
                 <h2 className="text-xl font-semibold">
                   {courseModalMode === 'create' ? `Add Course to ${selectedCollege?.name}` : 'Edit Course'}
                 </h2>
-                <button onClick={() => setShowCourseModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowCourseModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1804,7 +1804,7 @@ const CollegeManagement: React.FC = () => {
               <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowCourseModal(false)}
-                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg"
                 >
                   Cancel
                 </button>
@@ -1840,7 +1840,7 @@ const CollegeManagement: React.FC = () => {
             >
               <div className="flex items-center justify-between p-4 border-b">
                 <h2 className="text-xl font-semibold">Review Details</h2>
-       <button onClick={() => setShowReviewModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+       <button onClick={() => setShowReviewModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1878,7 +1878,7 @@ const CollegeManagement: React.FC = () => {
 
                 <div>
                   <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-2">Review</h4>
-                  <p className="text-gray-600">{selectedReview.review}</p>
+                  <p className="text-gray-600 dark:text-gray-400">{selectedReview.review}</p>
                 </div>
 
                 {(selectedReview.pros?.length || selectedReview.cons?.length) && (
@@ -1906,7 +1906,7 @@ const CollegeManagement: React.FC = () => {
               <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowReviewModal(false)}
-                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg"
                 >
                   Close
                 </button>

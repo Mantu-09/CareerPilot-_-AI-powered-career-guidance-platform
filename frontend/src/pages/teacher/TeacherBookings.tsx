@@ -56,7 +56,7 @@ const TeacherBookings: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Bookings</h1>
-          <p className="text-gray-500">Manage your class bookings and demo requests</p>
+          <p className="text-gray-500 dark:text-gray-400">Manage your class bookings and demo requests</p>
         </div>
         <div className="flex gap-3">
           <div className="flex items-center gap-2 px-4 py-2 bg-yellow-50 border border-yellow-200 rounded-lg">
@@ -93,7 +93,7 @@ const TeacherBookings: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-4">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search by student name or subject..."
@@ -132,7 +132,7 @@ const TeacherBookings: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-100 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700">
               <tr>
                 <th className="text-left px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Student</th>
                 <th className="text-left px-6 py-4 text-sm font-medium text-gray-500 dark:text-gray-400">Subject</th>
@@ -145,7 +145,7 @@ const TeacherBookings: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
               {filteredBookings.map((booking) => (
-                <tr key={booking.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                <tr key={booking.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
@@ -162,7 +162,7 @@ const TeacherBookings: React.FC = () => {
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                      <Calendar className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                      <Calendar className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                       <span>{new Date(booking.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                     </div>
                     <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 text-sm">
@@ -214,7 +214,7 @@ const TeacherBookings: React.FC = () => {
                       )}
                       <button 
                         onClick={() => setSelectedBooking(booking)}
-                        className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                        className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                         title="View Details"
                       >
                         <Eye size={18} />
@@ -228,7 +228,7 @@ const TeacherBookings: React.FC = () => {
                           <RefreshCw size={18} />
                         </button>
                       )}
-                      <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                      <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                         <MessageSquare size={18} />
                       </button>
                     </div>
@@ -253,7 +253,7 @@ const TeacherBookings: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-800">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Booking Details</h2>
-              <button onClick={() => setSelectedBooking(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => setSelectedBooking(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -265,8 +265,8 @@ const TeacherBookings: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{selectedBooking.studentName}</h3>
-                  <p className="text-gray-500">{selectedBooking.studentEmail}</p>
-                  <p className="text-gray-500">{selectedBooking.studentPhone}</p>
+                  <p className="text-gray-500 dark:text-gray-400">{selectedBooking.studentEmail}</p>
+                  <p className="text-gray-500 dark:text-gray-400">{selectedBooking.studentPhone}</p>
                 </div>
               </div>
 
@@ -354,13 +354,13 @@ const TeacherBookings: React.FC = () => {
                   </button>
                   <button 
                     onClick={() => handleAction(selectedBooking, 'reschedule')}
-                    className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                    className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Reschedule
                   </button>
                 </>
               )}
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 <MessageSquare size={18} />
               </button>
             </div>
@@ -445,7 +445,7 @@ const TeacherBookings: React.FC = () => {
                   setShowActionModal(false);
                   setActionType(null);
                 }}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

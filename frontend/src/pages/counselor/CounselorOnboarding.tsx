@@ -267,7 +267,7 @@ const CounselorOnboarding: React.FC = () => {
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Application Submitted Successfully!
           </h1>
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
             Thank you for applying to become a counselor on CareerPilot. Our team will review your 
             application and verify your credentials within 2-3 business days.
           </p>
@@ -292,7 +292,7 @@ const CounselorOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+              className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
             >
               Back to Home
             </button>
@@ -311,7 +311,7 @@ const CounselorOnboarding: React.FC = () => {
             <Brain className="w-8 h-8 text-teal-600" />
           </div>
           <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Counselor Application</h1>
-          <p className="text-gray-600">Complete your profile to start counseling on CareerPilot</p>
+          <p className="text-gray-600 dark:text-gray-400">Complete your profile to start counseling on CareerPilot</p>
         </div>
 
         {/* Progress Steps */}
@@ -322,13 +322,13 @@ const CounselorOnboarding: React.FC = () => {
                 className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
                   step >= stepNum
                     ? 'bg-teal-600 text-white'
-                    : 'bg-gray-200 text-gray-500 dark:text-gray-400'
+                    : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                 }`}
               >
                 {stepNum}
               </div>
               {stepNum < 4 && (
-                <div className={`w-12 h-1 rounded ${step > stepNum ? 'bg-teal-600' : 'bg-gray-200'}`} />
+                <div className={`w-12 h-1 rounded ${step > stepNum ? 'bg-teal-600' : 'bg-gray-200 dark:bg-gray-700'}`} />
               )}
             </React.Fragment>
           ))}
@@ -553,7 +553,7 @@ const CounselorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.specializations.includes(spec)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {spec}
@@ -574,7 +574,7 @@ const CounselorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.counselingTypes.includes(type)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {type}
@@ -609,7 +609,7 @@ const CounselorOnboarding: React.FC = () => {
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
                         formData.sessionModes.includes(mode.value)
                           ? 'border-teal-600 bg-teal-50 text-teal-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       <mode.icon className="w-6 h-6" />
@@ -669,7 +669,7 @@ const CounselorOnboarding: React.FC = () => {
                 />
                 <div className="flex justify-between mt-1">
                   {errors.bio && <p className="text-red-500 text-sm">{errors.bio}</p>}
-                  <p className="text-sm text-gray-400 dark:text-gray-500 ml-auto">{formData.bio.length}/500</p>
+                  <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 ml-auto">{formData.bio.length}/500</p>
                 </div>
               </div>
             </div>
@@ -796,7 +796,7 @@ const CounselorOnboarding: React.FC = () => {
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

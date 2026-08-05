@@ -155,7 +155,7 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
               className={`flex-shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                 filter === key
                   ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-700'
               }`}
             >
               {emoji} {label}
@@ -188,7 +188,7 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
         <div className="px-4 pb-4">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="w-full flex items-center justify-center gap-1.5 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all"
+            className="w-full flex items-center justify-center gap-1.5 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all"
           >
             {showAll ? 'Show less' : `View all ${upcomingExams.length} exams`}
             <ChevronRight size={14} className={`transition-transform ${showAll ? 'rotate-90' : ''}`} />

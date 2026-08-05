@@ -169,7 +169,7 @@ const Analytics: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Analytics Dashboard</h1>
-          <p className="text-gray-500">Platform performance and user insights</p>
+          <p className="text-gray-500 dark:text-gray-400">Platform performance and user insights</p>
         </div>
         <div className="flex items-center gap-3">
           <select
@@ -185,7 +185,7 @@ const Analytics: React.FC = () => {
           </select>
           <button
             onClick={fetchAnalytics}
-            className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+            className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
             title="Refresh analytics"
             aria-label="Refresh analytics"
           >

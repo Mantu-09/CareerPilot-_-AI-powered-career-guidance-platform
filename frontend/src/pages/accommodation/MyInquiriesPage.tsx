@@ -8,7 +8,7 @@ const statusColors: Record<string, string> = {
   pending:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
   responded: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
   scheduled: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
-  completed: 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
+  completed: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
   cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
 };
 
@@ -64,7 +64,7 @@ const MyInquiriesPage: React.FC = () => {
         <div className="flex items-center gap-3 mb-6">
           <button
             onClick={() => navigate(-1)}
-            className="p-2 hover:bg-gray-200 dark:hover:bg-gray-800 rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-800 rounded-lg transition-colors"
             aria-label="Go back"
           >
             <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -161,7 +161,7 @@ const MyInquiriesPage: React.FC = () => {
                             ) : (
                               <span className="font-semibold text-gray-900 dark:text-white text-sm">{propertyName}</span>
                             )}
-                            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[inquiry.status] || 'bg-gray-100 text-gray-600 dark:text-gray-400'}`}>
+                            <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[inquiry.status] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
                               {inquiry.status?.charAt(0).toUpperCase() + inquiry.status?.slice(1)}
                             </span>
                             <span className="text-xs text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-full">
@@ -176,7 +176,7 @@ const MyInquiriesPage: React.FC = () => {
                         {/* Expand toggle */}
                         <button
                           onClick={() => setExpandedId(isExpanded ? null : inquiry.id)}
-                          className="flex-shrink-0 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
+                          className="flex-shrink-0 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-800 rounded-lg transition-colors"
                           aria-label={isExpanded ? 'Collapse' : 'Expand'}
                         >
                           <svg

@@ -59,7 +59,7 @@ const SessionItem: React.FC<SessionItemProps> = ({
         >
           <Pin
             className={`w-3.5 h-3.5 ${
-              session.isPinned ? 'text-amber-400 fill-amber-400' : 'text-gray-500'
+              session.isPinned ? 'text-amber-400 fill-amber-400' : 'text-gray-500 dark:text-gray-400'
             }`}
           />
         </button>
@@ -221,7 +221,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
         <p className="text-xs text-gray-600 dark:text-gray-400 text-center py-10 leading-relaxed">
           No conversations yet
           <br />
-          <span className="text-gray-700">Start chatting below</span>
+          <span className="text-gray-700 dark:text-gray-300">Start chatting below</span>
         </p>
       )}
     </div>

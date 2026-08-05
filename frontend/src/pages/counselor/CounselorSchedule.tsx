@@ -105,12 +105,12 @@ const CounselorSchedule: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Schedule</h1>
-          <p className="text-gray-500 mt-1">Manage your availability and working hours</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage your availability and working hours</p>
         </div>
         <div className="flex space-x-3">
           <button
             onClick={() => setShowBlockModal(true)}
-            className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+            className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
           >
             <AlertCircle className="w-5 h-5 mr-2" />
             Block Time
@@ -187,7 +187,7 @@ const CounselorSchedule: React.FC = () => {
                         disabled={!editMode}
                         className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent disabled:bg-gray-50 dark:bg-gray-900"
                       />
-                      <span className="text-gray-400 dark:text-gray-500">to</span>
+                      <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">to</span>
                       <input
                         type="time"
                         value={daySchedule.endTime}
@@ -207,7 +207,7 @@ const CounselorSchedule: React.FC = () => {
                           className={`p-2 rounded-lg transition-colors ${
                             daySchedule.sessionTypes.includes(type)
                               ? 'bg-teal-100 text-teal-600'
-                              : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'
                           } ${!editMode ? 'cursor-default' : 'hover:bg-teal-50'}`}
                           title={type}
                         >
@@ -225,7 +225,7 @@ const CounselorSchedule: React.FC = () => {
                   </div>
                 ) : (
                   <div className="flex-1 flex items-center">
-                    <span className="text-gray-400 dark:text-gray-500">Unavailable</span>
+                    <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">Unavailable</span>
                   </div>
                 )}
               </div>
@@ -287,7 +287,7 @@ const CounselorSchedule: React.FC = () => {
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Session Settings</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <span className="text-gray-600">Default session duration</span>
+              <span className="text-gray-600 dark:text-gray-400">Default session duration</span>
               <select className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg">
                 <option value="30">30 minutes</option>
                 <option value="45">45 minutes</option>
@@ -384,7 +384,7 @@ const CounselorSchedule: React.FC = () => {
             <div className="p-5 border-t border-gray-100 flex space-x-3">
               <button
                 onClick={() => setShowBlockModal(false)}
-                className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 Cancel
               </button>

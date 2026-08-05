@@ -137,14 +137,14 @@ const PapersManagement: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <button onClick={() => { setActiveView('overview'); setSearch(''); }}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 text-sm transition-all">
+              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 text-sm transition-all">
               ← Back
             </button>
             <div>
               <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                 {cat.emoji} {cat.label}
               </h1>
-              <p className="text-gray-500 text-sm">{filtered.length} papers</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">{filtered.length} papers</p>
             </div>
           </div>
           <button
@@ -180,7 +180,7 @@ const PapersManagement: React.FC = () => {
                   </td>
                 </tr>
               ) : filtered.map((paper) => (
-                <tr key={paper.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                <tr key={paper.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 transition-colors">
                   <td className="px-4 py-4 max-w-xs">
                     <p className="font-semibold text-gray-800 dark:text-gray-100 text-sm truncate">{paper.title}</p>
                     {paper.hasDigitalExam && <span className="text-xs text-violet-500">✦ Practice exam</span>}
@@ -205,7 +205,7 @@ const PapersManagement: React.FC = () => {
                     <button onClick={() => handleToggleStatus(paper)}
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${paper.isActive
                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 hover:bg-emerald-200'
-                        : 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600'}`}>
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}>
                       {paper.isActive ? 'Active' : 'Draft'}
                     </button>
                   </td>
@@ -241,11 +241,11 @@ const PapersManagement: React.FC = () => {
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">📚 Paper Management</h1>
-          <p className="text-gray-500 text-sm mt-0.5">Manage previous year papers, MCQ exams & uploads by category</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-0.5">Manage previous year papers, MCQ exams & uploads by category</p>
         </div>
         <div className="flex gap-3">
           <button onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-all">
+            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-700 transition-all">
             <RefreshCw className="w-4 h-4" /> Refresh
           </button>
           <button onClick={() => navigate('/admin/papers/new')}

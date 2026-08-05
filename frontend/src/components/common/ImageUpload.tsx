@@ -175,7 +175,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             />
           ) : (
             <div className="w-full h-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center">
-              <ImageIcon className="w-10 h-10 text-gray-400 dark:text-gray-500" />
+              <ImageIcon className="w-10 h-10 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             </div>
           )}
 
@@ -248,7 +248,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
               {isUploading ? (
                 <Loader2 className="w-5 h-5 text-blue-500 animate-spin" />
               ) : (
-                <Upload className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                <Upload className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
               )}
             </div>
           )}
@@ -297,7 +297,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           transition-all duration-300 text-center
           ${isDragging 
             ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/20' 
-            : 'border-gray-300 dark:border-gray-700 hover:border-blue-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+            : 'border-gray-300 dark:border-gray-700 hover:border-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800/50'
           }
           ${error ? 'border-red-500 bg-red-50 dark:bg-red-900/20' : ''}
         `}

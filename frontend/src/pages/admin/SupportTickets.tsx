@@ -155,11 +155,11 @@ const SupportTickets: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Support Tickets</h1>
-          <p className="text-gray-600">Manage customer support requests</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage customer support requests</p>
         </div>
         <button
           onClick={fetchTickets}
-          className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700"
+          className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -247,7 +247,7 @@ const SupportTickets: React.FC = () => {
           <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search tickets..."
@@ -309,7 +309,7 @@ const SupportTickets: React.FC = () => {
                       setSelectedTicket(ticket);
                       setShowTicketDetail(true);
                     }}
-                    className={`p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${
+                    className={`p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors ${
                       selectedTicket?.id === ticket.id ? 'bg-primary-50 border-l-4 border-primary-600' : ''
                     }`}
                   >
@@ -339,7 +339,7 @@ const SupportTickets: React.FC = () => {
                         <span className={`px-2 py-1 text-xs font-medium rounded-full border ${getStatusColor(ticket.status)}`}>
                           {ticket.status.replace('_', ' ')}
                         </span>
-                        <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">{ticket.createdAt}</p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">{ticket.createdAt}</p>
                       </div>
                     </div>
                   </div>
@@ -414,7 +414,7 @@ const SupportTickets: React.FC = () => {
                         ? 'bg-primary-600 text-white' 
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white'
                     }`}>
-                      <p className={`text-xs mb-2 ${message.sender === 'support' ? 'text-primary-200' : 'text-gray-500'}`}>
+                      <p className={`text-xs mb-2 ${message.sender === 'support' ? 'text-primary-200' : 'text-gray-500 dark:text-gray-400'}`}>
                         {message.senderName} • {message.timestamp}
                       </p>
                       <p className="text-sm">{message.content}</p>

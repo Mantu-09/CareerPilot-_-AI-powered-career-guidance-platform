@@ -216,7 +216,7 @@ const CounselorMessages: React.FC = () => {
                 className={`px-3 py-1 rounded-full text-sm capitalize ${
                   filter === f
                     ? 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300'
-                    : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
+                    : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                 }`}
               >
                 {f}
@@ -232,7 +232,7 @@ const CounselorMessages: React.FC = () => {
               key={conv.id}
               onClick={() => setActiveConversation(conv.id)}
               className={`flex items-start space-x-3 p-4 cursor-pointer border-b border-gray-50 transition-colors ${
-                activeConversation === conv.id ? 'bg-teal-50' : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                activeConversation === conv.id ? 'bg-teal-50' : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
               }`}
             >
               <div className="relative">
@@ -290,16 +290,16 @@ const CounselorMessages: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Phone className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Video className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Star className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <MoreVertical className="w-5 h-5" />
                 </button>
               </div>
@@ -339,11 +339,11 @@ const CounselorMessages: React.FC = () => {
                     <div className={`flex items-center mt-1 space-x-1 ${
                       message.sender === 'counselor' ? 'justify-end' : ''
                     }`}>
-                      <span className="text-xs text-gray-400 dark:text-gray-500">{message.timestamp}</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">{message.timestamp}</span>
                       {message.sender === 'counselor' && (
                         message.read
                           ? <CheckCheck className="w-4 h-4 text-teal-500" />
-                          : <Check className="w-4 h-4 text-gray-400 dark:text-gray-500" />
+                          : <Check className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                       )}
                     </div>
                   </div>
@@ -354,10 +354,10 @@ const CounselorMessages: React.FC = () => {
             {/* Message Input */}
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700">
               <div className="flex items-center space-x-3">
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Paperclip className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Image className="w-5 h-5" />
                 </button>
                 <div className="flex-1 relative">
@@ -376,7 +376,7 @@ const CounselorMessages: React.FC = () => {
                   <Send className="w-5 h-5" />
                 </button>
               </div>
-              <div className="flex items-center justify-center space-x-4 mt-3 text-xs text-gray-400 dark:text-gray-500">
+              <div className="flex items-center justify-center space-x-4 mt-3 text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">
                 <span className="flex items-center">
                   <Clock className="w-3 h-3 mr-1" />
                   Usually responds within 2 hours

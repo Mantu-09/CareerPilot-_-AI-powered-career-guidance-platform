@@ -177,7 +177,7 @@ const CounselorResources: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Resources</h1>
-          <p className="text-gray-500 mt-1">Manage and share counseling materials</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage and share counseling materials</p>
         </div>
         <div className="flex items-center space-x-3">
           <button
@@ -199,7 +199,7 @@ const CounselorResources: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">24</p>
-              <p className="text-gray-500 text-sm">Total Resources</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Total Resources</p>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ const CounselorResources: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">933</p>
-              <p className="text-gray-500 text-sm">Downloads</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Downloads</p>
             </div>
           </div>
         </div>
@@ -221,7 +221,7 @@ const CounselorResources: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">1.9K</p>
-              <p className="text-gray-500 text-sm">Views</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Views</p>
             </div>
           </div>
         </div>
@@ -232,7 +232,7 @@ const CounselorResources: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">547</p>
-              <p className="text-gray-500 text-sm">Shared With</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">Shared With</p>
             </div>
           </div>
         </div>
@@ -251,12 +251,12 @@ const CounselorResources: React.FC = () => {
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
                     selectedCategory === cat.id
                       ? 'bg-teal-50 text-teal-700'
-                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                      : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
                   <span>{cat.name}</span>
                   <span className={`text-sm ${
-                    selectedCategory === cat.id ? 'text-teal-600' : 'text-gray-400 dark:text-gray-500'
+                    selectedCategory === cat.id ? 'text-teal-600' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
                   }`}>{cat.count}</span>
                 </button>
               ))}
@@ -266,15 +266,15 @@ const CounselorResources: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mt-4">
             <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Quick Actions</h3>
             <div className="space-y-2">
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Upload className="w-5 h-5 mr-2 text-teal-500" />
                 Upload Files
               </button>
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Folder className="w-5 h-5 mr-2 text-cyan-500" />
                 New Folder
               </button>
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Link className="w-5 h-5 mr-2 text-blue-500" />
                 Add Link
               </button>
@@ -288,7 +288,7 @@ const CounselorResources: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mb-4">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search resources..."
@@ -342,7 +342,7 @@ const CounselorResources: React.FC = () => {
                         {resource.isFeatured && (
                           <Star className="w-5 h-5 text-amber-400 fill-amber-400" />
                         )}
-                        <button className="p-1 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
+                        <button className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded">
                           <MoreVertical className="w-5 h-5" />
                         </button>
                       </div>
@@ -368,10 +368,10 @@ const CounselorResources: React.FC = () => {
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
                           <Share2 className="w-4 h-4" />
                         </button>
-                        <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
                           <Download className="w-4 h-4" />
                         </button>
                       </div>
@@ -383,7 +383,7 @@ const CounselorResources: React.FC = () => {
           ) : (
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
               <table className="w-full">
-                <thead className="bg-gray-50">
+                <thead className="bg-gray-50 dark:bg-gray-900">
                   <tr>
                     <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Resource</th>
                     <th className="text-left px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-400 uppercase">Category</th>
@@ -396,7 +396,7 @@ const CounselorResources: React.FC = () => {
                   {filteredResources.map((resource) => {
                     const TypeIcon = getTypeIcon(resource.type);
           return (
-                      <tr key={resource.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                      <tr key={resource.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                         <td className="px-6 py-4">
                           <div className="flex items-center space-x-3">
                             <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${getTypeColor(resource.type)}`}>
@@ -417,13 +417,13 @@ const CounselorResources: React.FC = () => {
                         <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{resource.downloads}</td>
                         <td className="px-6 py-4">
                           <div className="flex items-center space-x-2">
-                            <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
                               <Eye className="w-4 h-4" />
                             </button>
-                            <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-teal-600 hover:bg-teal-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg">
                               <Share2 className="w-4 h-4" />
                             </button>
-                            <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
@@ -473,7 +473,7 @@ const CounselorResources: React.FC = () => {
             <div className="flex justify-end space-x-3 mt-6">
               <button
                 onClick={() => setShowUploadModal(false)}
-                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 Cancel
               </button>

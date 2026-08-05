@@ -169,7 +169,7 @@ const AssessmentResultPage: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
         <div className="text-center max-w-md">
-          <Brain className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+          <Brain className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-800 dark:text-white mb-2">No Results Found</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6 text-sm">
             You haven't completed an assessment yet. Take one now to discover your career path!
@@ -427,7 +427,7 @@ const AssessmentResultPage: React.FC = () => {
           </button>
           <button
             onClick={handleRetake}
-            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 font-semibold text-sm transition-all"
+            className="flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 font-semibold text-sm transition-all"
           >
             <RotateCcw className="w-4 h-4" /> Retake Assessment
           </button>

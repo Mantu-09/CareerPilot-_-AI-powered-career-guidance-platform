@@ -581,7 +581,7 @@ function getCountdownLabel(days: number): { label: string; color: string } {
   if (days <= 7) return { label: `${days}d left`, color: 'text-red-500 font-semibold' };
   if (days <= 30) return { label: `${days}d left`, color: 'text-orange-500 font-medium' };
   if (days <= 90) return { label: `${days}d left`, color: 'text-yellow-600' };
-  return { label: `${days}d left`, color: 'text-gray-500' };
+  return { label: `${days}d left`, color: 'text-gray-500 dark:text-gray-400' };
 }
 
 // â”€â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
@@ -655,7 +655,7 @@ const ExamCalendarPage: React.FC = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * i }}
-                  className="bg-white/10 backdrop-blur rounded-xl p-4"
+                  className="bg-white dark:bg-gray-800/10 backdrop-blur rounded-xl p-4"
                 >
                   <div className="flex items-center gap-2 text-blue-200 mb-1">
                     {stat.icon}
@@ -701,13 +701,13 @@ const ExamCalendarPage: React.FC = () => {
               <div className="flex rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
                 <button
                   onClick={() => setViewMode('cards')}
-                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
+                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-600'}`}
                 >
                   Cards
                 </button>
                 <button
                   onClick={() => setViewMode('timeline')}
-                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'timeline' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-600'}`}
+                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'timeline' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-600'}`}
                 >
                   Timeline
                 </button>
@@ -864,9 +864,9 @@ const ExamCalendarPage: React.FC = () => {
 
             {filteredExams.length === 0 && (
               <div className="col-span-3 text-center py-20">
-                <Calendar className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+                <Calendar className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
                 <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">No exams found</h3>
-                <p className="text-sm text-gray-400 dark:text-gray-500">
+                <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">
                   Try adjusting your filters or search query
                 </p>
               </div>
@@ -949,7 +949,7 @@ const ExamCalendarPage: React.FC = () => {
                     <div className={`${colors.bg} p-6 text-white relative`}>
                       <button
                         onClick={() => setSelectedExam(null)}
-                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg transition-colors touch-manipulation"
+                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg transition-colors touch-manipulation"
                       >
                         <X className="w-5 h-5" />
                       </button>
@@ -1053,7 +1053,7 @@ const ExamCalendarPage: React.FC = () => {
                         </a>
                         <a
                           href={`/ai-chat?q=Tell me about ${encodeURIComponent(exam.name)} preparation strategy`}
-                          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors text-sm"
+                          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-colors text-sm"
                         >
                           Ask CareerPilot AI
                         </a>

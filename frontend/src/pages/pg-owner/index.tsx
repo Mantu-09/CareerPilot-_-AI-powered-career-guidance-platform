@@ -155,7 +155,7 @@ const OwnerDashboard: React.FC = () => {
                   <span className="text-white text-xl">{stat.icon}</span>
                 </div>
                 <p className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</p>
-                <p className="text-gray-500">{stat.label}</p>
+                <p className="text-gray-500 dark:text-gray-400">{stat.label}</p>
                 <p className="text-sm text-gray-400 mt-1">{stat.sub}</p>
               </motion.div>
             ))}
@@ -175,13 +175,13 @@ const OwnerDashboard: React.FC = () => {
               ) : (
                 <div className="space-y-3">
                   {properties.slice(0, 3).map((prop: any) => (
-                    <Link key={prop.id} to={`/pg-owner/properties/${prop.id}/edit`} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                    <Link key={prop.id} to={`/pg-owner/properties/${prop.id}/edit`} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">{prop.property_name}</p>
                         <p className="text-sm text-gray-500 dark:text-gray-400">{prop.city} • {prop.available_beds || 0} beds available</p>
                       </div>
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                        prop.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-gray-100 text-gray-600 dark:text-gray-400'
+                        prop.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
                       }`}>{prop.status}</span>
                     </Link>
                   ))}
@@ -219,7 +219,7 @@ const OwnerDashboard: React.FC = () => {
                 </Link>
                 <Link
                   to="/pg-owner/settings"
-                  className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                  className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
                 >
                   <span className="text-2xl">⚙️</span>
                   <div>
@@ -358,7 +358,7 @@ const OwnerProperties: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                 {properties.map((property: any) => (
-                  <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                     <td className="px-6 py-4">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">{property.property_name}</p>
@@ -370,7 +370,7 @@ const OwnerProperties: React.FC = () => {
                       <span className={`px-2 py-1 text-xs font-medium rounded-full ${
                         property.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
                         property.status === 'draft' ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
-                        'bg-gray-100 text-gray-600 dark:text-gray-400'
+                        'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'
                       }`}>
                         {property.status}
                       </span>
@@ -452,7 +452,7 @@ const OwnerProperties: React.FC = () => {
                 <button
                   onClick={() => { setDeleteConfirm(null); setDeleteError(null); }}
                   disabled={deleting}
-                  className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -576,7 +576,7 @@ const OwnerInquiries: React.FC = () => {
     pending: 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
     responded: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
     scheduled: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
-    completed: 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
+    completed: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
     cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
   };
 
@@ -640,7 +640,7 @@ const OwnerInquiries: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
                           <p className="font-semibold text-gray-900 dark:text-white text-sm">{name}</p>
-                          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[inquiry.status] || 'bg-gray-100 text-gray-600 dark:text-gray-400'}`}>
+                          <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[inquiry.status] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
                             {inquiry.status?.charAt(0).toUpperCase() + inquiry.status?.slice(1)}
                           </span>
                           <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
@@ -740,7 +740,7 @@ const OwnerInquiries: React.FC = () => {
                           </button>
                           <button
                             onClick={() => { setActiveResponseId(null); setResponseText(''); }}
-                            className="px-3 py-1.5 text-gray-500 dark:text-gray-400 text-xs hover:text-gray-700"
+                            className="px-3 py-1.5 text-gray-500 dark:text-gray-400 text-xs hover:text-gray-700 dark:text-gray-300"
                           >
                             Cancel
                           </button>
@@ -748,7 +748,7 @@ const OwnerInquiries: React.FC = () => {
                       ) : (
                         <button
                           onClick={() => setActiveResponseId(inquiry.id)}
-                          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-xs font-medium"
+                          className="px-3 py-1.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-xs font-medium"
                         >
                           ✍️ Respond
                         </button>
@@ -848,7 +848,7 @@ const OwnerBookings: React.FC = () => {
     pending:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
     confirmed: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
     active:    'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-    completed: 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
+    completed: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
     cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
     rejected:  'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
   };
@@ -903,7 +903,7 @@ const OwnerBookings: React.FC = () => {
                         <p className="font-semibold text-gray-900 dark:text-white text-sm">
                           Booking #{booking.booking_number}
                         </p>
-                        <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[booking.booking_status] || 'bg-gray-100 text-gray-600 dark:text-gray-400'}`}>
+                        <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${statusColors[booking.booking_status] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
                           {booking.booking_status?.charAt(0).toUpperCase() + booking.booking_status?.slice(1)}
                         </span>
                       </div>
@@ -1066,7 +1066,7 @@ const OwnerReviews: React.FC = () => {
   const renderStars = (rating: number) => (
     <div className="flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map(s => (
-        <svg key={s} className={`w-4 h-4 ${s <= Math.round(rating) ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-600'}`} fill="currentColor" viewBox="0 0 20 20">
+        <svg key={s} className={`w-4 h-4 ${s <= Math.round(rating) ? 'text-yellow-400' : 'text-gray-300 dark:text-gray-600 dark:text-gray-400'}`} fill="currentColor" viewBox="0 0 20 20">
           <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
         </svg>
       ))}
@@ -1396,7 +1396,7 @@ const Sidebar: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, o
               className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-colors ${
                 isActive(item.path)
                   ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
               }`}
             >
               <item.icon />
@@ -1491,7 +1491,7 @@ const PGOwnerLayout: React.FC = () => {
             <div className="flex gap-3 justify-center">
               <Link
                 to="/"
-                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all"
+                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all"
               >
                 Return to Home
               </Link>
@@ -1521,7 +1521,7 @@ const PGOwnerLayout: React.FC = () => {
           <button
             onClick={() => setSidebarOpen(true)}
             aria-label="Open navigation menu"
-         className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+         className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
           >
             <MenuIcon />
           </button>
