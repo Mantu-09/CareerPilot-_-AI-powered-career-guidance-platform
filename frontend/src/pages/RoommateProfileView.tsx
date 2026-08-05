@@ -164,7 +164,7 @@ const RoommateProfileView: React.FC = () => {
             {/* Gradient header */}
             <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 text-center">
               <div className="relative inline-flex mb-4">
-                <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                <div className="w-16 h-16 rounded-2xl bg-white dark:bg-gray-800/20 backdrop-blur flex items-center justify-center">
                   <Lock size={28} className="text-white" />
                 </div>
                 <span className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">

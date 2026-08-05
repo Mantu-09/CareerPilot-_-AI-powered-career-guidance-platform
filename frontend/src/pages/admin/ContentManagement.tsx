@@ -165,13 +165,13 @@ const ContentManagement: React.FC = () => {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">{college.name}</p>
-                    <p className="text-sm text-gray-500">{college.category}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{college.category}</p>
                   </div>
                 </div>
               </td>
               <td className="px-4 py-4">
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  college.type === 'government' ? 'bg-blue-100 text-blue-700' : 'bg-purple-100 text-purple-700'
+                  college.type === 'government' ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300' : 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300'
                 }`}>
                   {college.type}
                 </span>
@@ -191,9 +191,9 @@ const ContentManagement: React.FC = () => {
               </td>
               <td className="px-4 py-4">
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  college.status === 'active' ? 'bg-green-100 text-green-700' :
-                  college.status === 'pending' ? 'bg-yellow-100 text-yellow-700' :
-                  'bg-red-100 text-red-700'
+                  college.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
+                  college.status === 'pending' ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
+                  'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'
                 }`}>
                   {college.status}
                 </span>
@@ -253,7 +253,7 @@ const ContentManagement: React.FC = () => {
                   </div>
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">{career.title}</p>
-                    <p className="text-sm text-gray-500">{career.skills.slice(0, 2).join(', ')}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{career.skills.slice(0, 2).join(', ')}</p>
                   </div>
                 </div>
               </td>
@@ -263,9 +263,9 @@ const ContentManagement: React.FC = () => {
               </td>
               <td className="px-4 py-4">
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  career.demandLevel === 'high' ? 'bg-green-100 text-green-700' :
-                  career.demandLevel === 'medium' ? 'bg-yellow-100 text-yellow-700' :
-                  'bg-red-100 text-red-700'
+                  career.demandLevel === 'high' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
+                  career.demandLevel === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
+                  'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300'
                 }`}>
                   {career.demandLevel}
                 </span>
@@ -316,7 +316,7 @@ const ContentManagement: React.FC = () => {
                   {faq.category}
                 </span>
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  faq.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-700'
+                  faq.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                 }`}>
                   {faq.status}
                 </span>
@@ -359,24 +359,24 @@ const ContentManagement: React.FC = () => {
             <div className="flex-1">
               <div className="flex items-center gap-2 mb-2">
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  announcement.type === 'urgent' ? 'bg-red-100 text-red-700' :
-                  announcement.type === 'warning' ? 'bg-yellow-100 text-yellow-700' :
-                  announcement.type === 'success' ? 'bg-green-100 text-green-700' :
-                  'bg-blue-100 text-blue-700'
+                  announcement.type === 'urgent' ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300' :
+                  announcement.type === 'warning' ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
+                  announcement.type === 'success' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
+                  'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300'
                 }`}>
                   {announcement.type}
                 </span>
                 <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                  announcement.status === 'active' ? 'bg-green-100 text-green-700' :
-                  announcement.status === 'scheduled' ? 'bg-purple-100 text-purple-700' :
-                  'bg-gray-100 dark:bg-gray-800 text-gray-700'
+                  announcement.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
+                  announcement.status === 'scheduled' ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' :
+                  'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                 }`}>
                   {announcement.status}
                 </span>
               </div>
               <h4 className="font-semibold text-gray-900 dark:text-white mb-1">{announcement.title}</h4>
               <p className="text-gray-700 text-sm mb-2">{announcement.content}</p>
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
                 {announcement.startDate} - {announcement.endDate} | Target: {announcement.targetAudience.join(', ')}
               </p>
             </div>
@@ -411,11 +411,11 @@ const ContentManagement: React.FC = () => {
           <p className="text-gray-600">Manage colleges, career paths, FAQs, and announcements</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
             <Upload className="w-4 h-4" />
             Import
           </button>
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
             <Download className="w-4 h-4" />
             Export
           </button>
@@ -440,7 +440,7 @@ const ContentManagement: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -468,7 +468,7 @@ const ContentManagement: React.FC = () => {
                 className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
-            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50">
+            <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
               <Filter className="w-4 h-4" />
               Filters
             </button>
@@ -532,7 +532,7 @@ const ContentManagement: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

@@ -285,7 +285,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Maintenance Mode</p>
-                        <p className="text-sm text-gray-500">Temporarily disable the platform for maintenance</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Temporarily disable the platform for maintenance</p>
                       </div>
                       <input
                         type="checkbox"
@@ -297,7 +297,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Allow Registration</p>
-                        <p className="text-sm text-gray-500">Allow new users to register</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Allow new users to register</p>
                       </div>
                       <input
                         type="checkbox"
@@ -362,7 +362,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Email Verification</p>
-                        <p className="text-sm text-gray-500">Require email verification for new accounts</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Require email verification for new accounts</p>
                       </div>
                       <input
                         type="checkbox"
@@ -374,7 +374,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Two-Factor Authentication</p>
-                        <p className="text-sm text-gray-500">Enable 2FA for admin accounts</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Enable 2FA for admin accounts</p>
                       </div>
                       <input
                         type="checkbox"
@@ -386,7 +386,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Require Special Characters</p>
-                        <p className="text-sm text-gray-500">Passwords must contain special characters</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Passwords must contain special characters</p>
                       </div>
                       <input
                         type="checkbox"
@@ -409,7 +409,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Email Notifications</p>
-                        <p className="text-sm text-gray-500">Send email notifications to users</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Send email notifications to users</p>
                       </div>
                       <input
                         type="checkbox"
@@ -421,7 +421,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Push Notifications</p>
-                        <p className="text-sm text-gray-500">Enable browser push notifications</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Enable browser push notifications</p>
                       </div>
                       <input
                         type="checkbox"
@@ -433,7 +433,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Admin Alerts</p>
-                        <p className="text-sm text-gray-500">Receive alerts for critical events</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Receive alerts for critical events</p>
                       </div>
                       <input
                         type="checkbox"
@@ -445,7 +445,7 @@ const AdminSettings: React.FC = () => {
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">Weekly Reports</p>
-                        <p className="text-sm text-gray-500">Receive weekly platform reports</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Receive weekly platform reports</p>
                       </div>
                       <input
                         type="checkbox"

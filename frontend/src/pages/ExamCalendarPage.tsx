@@ -631,7 +631,7 @@ const ExamCalendarPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center">
                 <Calendar className="w-7 h-7 text-white" />
               </div>
               <div>
@@ -693,7 +693,7 @@ const ExamCalendarPage: React.FC = () => {
                   onClick={() => setShowOnlyUpcoming(!showOnlyUpcoming)}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full shadow transition-transform ${showOnlyUpcoming ? 'translate-x-4' : ''}`}
+                    className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transition-transform ${showOnlyUpcoming ? 'translate-x-4' : ''}`}
                   />
                 </div>
                 Upcoming only
@@ -843,7 +843,7 @@ const ExamCalendarPage: React.FC = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-1 text-xs text-gray-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                          className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                         >
                           Official site
                           <ExternalLink className="w-3 h-3" />
@@ -949,7 +949,7 @@ const ExamCalendarPage: React.FC = () => {
                     <div className={`${colors.bg} p-6 text-white relative`}>
                       <button
                         onClick={() => setSelectedExam(null)}
-                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors touch-manipulation"
+                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg transition-colors touch-manipulation"
                       >
                         <X className="w-5 h-5" />
                       </button>

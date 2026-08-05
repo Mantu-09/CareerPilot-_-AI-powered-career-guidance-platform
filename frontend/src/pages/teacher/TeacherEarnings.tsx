@@ -85,7 +85,7 @@ const TeacherEarnings: React.FC = () => {
         <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 p-5 rounded-2xl text-white">
           <div className="flex items-center justify-between mb-3">
             <p className="text-indigo-100">Total Earnings</p>
-            <div className="p-2 bg-white/20 rounded-lg">
+            <div className="p-2 bg-white dark:bg-gray-800/20 rounded-lg">
               <DollarSign className="w-5 h-5" />
             </div>
           </div>
@@ -202,7 +202,7 @@ const TeacherEarnings: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{method.name}</p>
-                      <p className="text-sm text-gray-500">{method.details}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{method.details}</p>
                     </div>
                   </div>
                   <button className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
@@ -230,7 +230,7 @@ const TeacherEarnings: React.FC = () => {
         </div>
         <div className="divide-y divide-gray-100 dark:divide-gray-700">
           {transactions.map((transaction) => (
-            <div key={transaction.id} className="p-4 flex items-center justify-between hover:bg-gray-50">
+            <div key={transaction.id} className="p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700">
               <div className="flex items-center gap-4">
                 <div className={`p-2 rounded-lg ${
                   transaction.type === 'credit' ? 'bg-green-100' :
@@ -240,7 +240,7 @@ const TeacherEarnings: React.FC = () => {
                 </div>
                 <div>
                   <p className="font-medium text-gray-800 dark:text-gray-100">{transaction.description}</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {new Date(transaction.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                   </p>
                 </div>
@@ -283,7 +283,7 @@ const TeacherEarnings: React.FC = () => {
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Amount</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500">₹</span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 dark:text-gray-400">₹</span>
                   <input
                     type="number"
                     placeholder="0"
@@ -299,7 +299,7 @@ const TeacherEarnings: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Payment Method</label>
                 <div className="space-y-2">
                   {paymentMethods.map((method) => (
-                    <label key={method.id} className="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray- dark:hover:bg-gray-700700 rounded-xl cursor-pointer hover:bg-gray-50">
+                    <label key={method.id} className="flex items-center gap-3 p-3 border border-gray-200 dark:border-gray- dark:hover:bg-gray-700700 rounded-xl cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
                       <input
                         type="radio"
                         name="paymentMethod"
@@ -308,14 +308,14 @@ const TeacherEarnings: React.FC = () => {
                       />
                       <div className="flex-1">
                         <p className="font-medium text-gray-800 dark:text-gray-100">{method.name}</p>
-                        <p className="text-sm text-gray-500">{method.details}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{method.details}</p>
                       </div>
                     </label>
                   ))}
                 </div>
               </div>
 
-              <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-600">
+              <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl text-sm text-gray-600 dark:text-gray-400">
                 <p className="font-medium text-gray-800 dark:text-gray-100 mb-1">Note:</p>
                 <p>Payouts typically take 2-3 business days to process. Platform fee (10%) will be deducted.</p>
               </div>
@@ -323,7 +323,7 @@ const TeacherEarnings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowPayoutModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
@@ -347,21 +347,21 @@ const TeacherEarnings: React.FC = () => {
             </div>
             <div className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Method Type</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Method Type</label>
                 <div className="grid grid-cols-2 gap-3">
                   <button className="p-4 border-2 border-indigo-200 bg-indigo-50 rounded-xl flex flex-col items-center gap-2">
                     <Bank className="w-6 h-6 text-indigo-600" />
                     <span className="font-medium text-gray-800 dark:text-gray-100">Bank Account</span>
                   </button>
-                  <button className="p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl flex flex-col items-center gap-2 hover:bg-gray-50">
-                    <CreditCard className="w-6 h-6 text-gray-600" />
+                  <button className="p-4 border-2 border-gray-200 dark:border-gray-700 rounded-xl flex flex-col items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <CreditCard className="w-6 h-6 text-gray-600 dark:text-gray-400" />
                     <span className="font-medium text-gray-800 dark:text-gray-100">UPI</span>
                   </button>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Account Holder Name</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Account Holder Name</label>
                 <input
                   type="text"
                   placeholder="Enter name as per bank records"
@@ -395,7 +395,7 @@ const TeacherEarnings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowAddPaymentModal(false)}
-                className="flex-1 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

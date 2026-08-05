@@ -68,7 +68,7 @@ const RentMateNav: React.FC = () => {
   };
 
   return (
-    <div className="sticky top-[72px] z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-gray-700 mb-6">
+    <div className="sticky top-[72px] z-40 bg-white dark:bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-gray-700 mb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-1 overflow-x-auto scrollbar-none" aria-label="RentMate navigation">
           {NAV_TABS.map((tab) => {

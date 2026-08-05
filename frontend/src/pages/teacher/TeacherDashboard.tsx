@@ -42,7 +42,7 @@ const TeacherDashboard: React.FC = () => {
     <div className="bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between">
         <div>
-          <p className="text-sm text-gray-500 mb-1">{title}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">{title}</p>
           <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{value}</p>
           {subtitle && <p className="text-xs text-gray-400 mt-1">{subtitle}</p>}
           {trend && (
@@ -75,7 +75,7 @@ const TeacherDashboard: React.FC = () => {
               <Video size={18} />
               Start Class
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-white/20 text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/20 text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
               <Calendar size={18} />
               View Schedule
             </button>
@@ -122,7 +122,7 @@ const TeacherDashboard: React.FC = () => {
           <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
             <div>
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Today's Schedule</h2>
-              <p className="text-sm text-gray-500">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
             </div>
             <a href="/teacher/schedule" className="text-sm text-indigo-600 hover:text-indigo-800 flex items-center gap-1">
               View All <ChevronRight size={16} />
@@ -134,7 +134,7 @@ const TeacherDashboard: React.FC = () => {
                 <div
                   key={session.id}
                   className={`flex items-center justify-between p-4 rounded-xl border ${
-                    session.status === 'pending' ? 'border-yellow-200 bg-yellow-50/50' : 'border-gray-100 dark:border-gray-700 bg-gray-50/50 dark:bg-gray-700/50'
+                    session.status === 'pending' ? 'border-yellow-200 bg-yellow-50/50' : 'border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50 dark:bg-gray-700/50'
                   } hover:border-indigo-200 transition-colors`}
                 >
                   <div className="flex items-center gap-4">
@@ -149,14 +149,14 @@ const TeacherDashboard: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-medium text-gray-800 dark:text-gray-100">{session.studentName}</h3>
-                      <p className="text-sm text-gray-500">{session.subject} • {session.time}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{session.subject} • {session.time}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3">
                     <span className={`px-3 py-1 text-xs font-medium rounded-full ${
                       session.status === 'confirmed' 
-                        ? 'bg-green-100 text-green-700'
-                        : 'bg-yellow-100 text-yellow-700'
+                        ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300'
+                        : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300'
                     }`}>
                       {session.status}
                     </span>
@@ -194,10 +194,10 @@ const TeacherDashboard: React.FC = () => {
                 <div className="flex items-start justify-between mb-2">
                   <div>
                     <h3 className="font-medium text-gray-800 dark:text-gray-100">{booking.studentName}</h3>
-                    <p className="text-sm text-gray-500">{booking.subject}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{booking.subject}</p>
                   </div>
                   <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${
-                    booking.type === 'demo' ? 'bg-purple-100 text-purple-700' : 'bg-blue-100 text-blue-700'
+                    booking.type === 'demo' ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' : 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300'
                   }`}>
                     {booking.type}
                   </span>
@@ -286,7 +286,7 @@ const TeacherDashboard: React.FC = () => {
           </div>
           <div>
             <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">Performance Tip</h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               Your response time is excellent! Students who receive quick responses are 40% more likely to book sessions. 
               Keep maintaining your average response time of under 2 hours.
             </p>

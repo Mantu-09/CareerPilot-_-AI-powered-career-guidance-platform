@@ -195,7 +195,7 @@ const ReportsExport: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Reports Generated</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Reports Generated</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">156</p>
               <p className="text-xs text-green-600">This month</p>
             </div>
@@ -213,9 +213,9 @@ const ReportsExport: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Scheduled Reports</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Scheduled Reports</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{scheduledReports.filter(r => r.status === 'active').length}</p>
-              <p className="text-xs text-gray-500">Active schedules</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Active schedules</p>
             </div>
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
               <Clock className="w-6 h-6 text-blue-600" />
@@ -231,9 +231,9 @@ const ReportsExport: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Data Exports</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Data Exports</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">48</p>
-              <p className="text-xs text-gray-500">This week</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">This week</p>
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
               <Download className="w-6 h-6 text-green-600" />
@@ -249,9 +249,9 @@ const ReportsExport: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Report Templates</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Report Templates</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{reportTemplates.length}</p>
-              <p className="text-xs text-gray-500">Available</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400">Available</p>
             </div>
             <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
               <FileSpreadsheet className="w-6 h-6 text-purple-600" />
@@ -271,7 +271,7 @@ const ReportsExport: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -294,7 +294,7 @@ const ReportsExport: React.FC = () => {
                     className={`px-4 py-2 text-sm font-medium rounded-lg whitespace-nowrap transition-colors ${
                       selectedCategory === cat.id
                         ? 'bg-primary-600 text-white'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                     }`}
                   >
                     {cat.name}
@@ -306,7 +306,7 @@ const ReportsExport: React.FC = () => {
             {/* Date Range */}
             <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
               <div className="flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-gray-500" />
+                <Calendar className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                 <span className="text-sm text-gray-600 dark:text-gray-300">Date Range:</span>
               </div>
               <input
@@ -343,7 +343,7 @@ const ReportsExport: React.FC = () => {
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{report.name}</h3>
-                      <p className="text-sm text-gray-500 mb-3">{report.description}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{report.description}</p>
                       {report.lastGenerated && (
                         <p className="text-xs text-gray-400 dark:text-gray-500 mb-3">
                           Last generated: {report.lastGenerated}
@@ -393,7 +393,7 @@ const ReportsExport: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-medium text-gray-900 dark:text-white">{report.name}</h3>
-                      <div className="flex items-center gap-3 text-sm text-gray-500">
+                      <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                         <span className="capitalize">{report.frequency}</span>
                         <span>•</span>
                         <span>Next: {report.nextRun}</span>
@@ -403,7 +403,7 @@ const ReportsExport: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${
                       report.status === 'active' 
-                        ? 'bg-green-100 text-green-700' 
+                        ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' 
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
                     }`}>
                       {report.status}
@@ -446,8 +446,8 @@ const ReportsExport: React.FC = () => {
                   ].map((item, idx) => (
                     <tr key={idx} className="hover:bg-gray-50">
                       <td className="px-4 py-4 font-medium text-gray-900 dark:text-white">{item.name}</td>
-                      <td className="px-4 py-4 text-gray-600">{item.by}</td>
-                      <td className="px-4 py-4 text-gray-600">{item.date}</td>
+                      <td className="px-4 py-4 text-gray-600 dark:text-gray-400">{item.by}</td>
+                      <td className="px-4 py-4 text-gray-600 dark:text-gray-400">{item.date}</td>
                       <td className="px-4 py-4">
                         <span className="px-2 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded">
                           {item.format}

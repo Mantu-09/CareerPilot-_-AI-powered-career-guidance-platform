@@ -59,7 +59,7 @@ const AboutPage: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
-        <div className="absolute top-20 right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute top-20 right-10 w-40 h-40 bg-white dark:bg-gray-800/10 rounded-full blur-3xl"></div>
         <div className="absolute bottom-10 left-20 w-32 h-32 bg-blue-400/20 rounded-full blur-2xl"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,7 +69,7 @@ const AboutPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center text-white"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-sm mb-6">
               <Sparkles className="w-4 h-4" />
               Our Story
             </div>
@@ -109,7 +109,7 @@ const AboutPage: React.FC = () => {
                   <stat.icon className="w-6 h-6 text-primary-600" />
                 </div>
                 <div className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
-                <div className="text-sm text-gray-500">{stat.label}</div>
+                <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -197,7 +197,7 @@ const AboutPage: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Our Core Values
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               These principles guide everything we do at CarrierPilot
             </p>
           </motion.div>
@@ -236,7 +236,7 @@ const AboutPage: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Our Journey
             </h2>
-            <p className="text-lg text-gray-600">
+            <p className="text-lg text-gray-600 dark:text-gray-400">
               A real story — built by one student, for every student
             </p>
           </motion.div>
@@ -282,7 +282,7 @@ const AboutPage: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Meet Our Leadership
             </h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Passionate educators and technologists working together to transform career guidance
             </p>
           </motion.div>

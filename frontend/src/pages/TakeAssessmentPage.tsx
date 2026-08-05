@@ -478,7 +478,7 @@ const Section2Aptitude: React.FC<{
               isUrgent
                 ? 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 animate-pulse'
                 : timeLeft <= 0
-                ? 'bg-gray-200 dark:bg-gray-700 text-gray-500'
+                ? 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                 : 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
             }`}
           >

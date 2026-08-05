@@ -796,7 +796,7 @@ const CollegeSearchPage: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
-        <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-pulse"></div>
+        <div className="absolute top-10 left-10 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full blur-2xl animate-pulse"></div>
         <div className="absolute bottom-10 right-10 w-40 h-40 bg-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -806,7 +806,7 @@ const CollegeSearchPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center text-white"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-sm mb-6">
               <Sparkles className="w-4 h-4" />
               {activeTab === 'colleges' ? 'Explore 1000+ Institutions Worldwide' : 'Find Internships & Jobs for Students'}
             </div>
@@ -872,7 +872,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'india'
                             ? 'bg-orange-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         🇮🇳 India
@@ -882,7 +882,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'world'
                             ? 'bg-blue-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         🌍 World
@@ -892,7 +892,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedRegion === 'all'
                             ? 'bg-purple-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         All
@@ -924,7 +924,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'students'
                             ? 'bg-green-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         🎓 For Students
@@ -934,7 +934,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'graduates'
                             ? 'bg-blue-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         🎯 For Graduates
@@ -944,7 +944,7 @@ const CollegeSearchPage: React.FC = () => {
                         className={`px-4 py-3 rounded-xl font-medium transition-all ${
                           selectedEligibility === 'all'
                             ? 'bg-purple-500 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         All
@@ -985,7 +985,7 @@ const CollegeSearchPage: React.FC = () => {
                 </div>
                 <div className="text-left">
                   <div className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
-                  <div className="text-sm text-gray-500">{stat.label}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
                 </div>
               </motion.div>
             ))}
@@ -1186,7 +1186,7 @@ const CollegeSearchPage: React.FC = () => {
                         <div className="bg-pink-50 rounded-xl p-4 text-center">
                           <Bookmark className="w-6 h-6 mx-auto text-pink-600 mb-2" />
                           <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">{savedJobs.length} jobs saved</p>
-                          <p className="text-xs text-gray-500">Apply before they close!</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">Apply before they close!</p>
                         </div>
                       </div>
                     )}
@@ -1250,8 +1250,8 @@ const CollegeSearchPage: React.FC = () => {
                           <div className="absolute top-3 left-3">
                             <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                               college.region === 'india' 
-                                ? 'bg-orange-100 text-orange-700' 
-                                : 'bg-blue-100 text-blue-700'
+                                ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300' 
+                                : 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300'
                             }`}>
                               {college.region === 'india' ? '🇮🇳 India' : '🌍 International'}
                             </span>
@@ -1293,7 +1293,7 @@ const CollegeSearchPage: React.FC = () => {
                                 <Star className="w-5 h-5 fill-yellow-500" />
                                 <span className="font-bold text-gray-800 dark:text-gray-100">{college.rating}</span>
                               </div>
-                              <p className="text-xs text-gray-500">{college.reviews.toLocaleString()} reviews</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">{college.reviews.toLocaleString()} reviews</p>
                             </div>
                           </div>
 
@@ -1394,18 +1394,18 @@ const CollegeSearchPage: React.FC = () => {
                                 <div className="flex items-center gap-2 mb-2">
                                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                                     job.type === 'Internship'
-                                      ? 'bg-green-100 text-green-700'
+                                      ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300'
                                       : job.type === 'Full-time'
-                                      ? 'bg-blue-100 text-blue-700'
+                                      ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300'
                                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                                   }`}>
                                     {job.type}
                                   </span>
                                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                                     job.workMode === 'Remote'
-                                      ? 'bg-purple-100 text-purple-700'
+                                      ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300'
                                       : job.workMode === 'Hybrid'
-                                      ? 'bg-orange-100 text-orange-700'
+                                      ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300'
                                       : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300'
                                   }`}>
                                     <Laptop className="w-3 h-3 inline mr-1" />
@@ -1413,10 +1413,10 @@ const CollegeSearchPage: React.FC = () => {
                                   </span>
                                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                                     job.eligibility === 'students'
-                                      ? 'bg-teal-100 text-teal-700'
+                                      ? 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300'
                                       : job.eligibility === 'graduates'
-                                      ? 'bg-indigo-100 text-indigo-700'
-                                      : 'bg-yellow-100 text-yellow-700'
+                                      ? 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300'
+                                      : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300'
                                   }`}>
                                     {job.eligibility === 'students' ? '🎓 Students' : job.eligibility === 'graduates' ? '🎯 Graduates' : '👥 Open to All'}
                                   </span>
@@ -1460,7 +1460,7 @@ const CollegeSearchPage: React.FC = () => {
                                 </div>
                                 {job.durationMonths && (
                                   <div>
-                                    <p className="text-xs text-gray-500">Duration</p>
+                                    <p className="text-xs text-gray-500 dark:text-gray-400">Duration</p>
                                     <p className="font-medium text-gray-700 dark:text-gray-300 flex items-center gap-1">
                                       <Clock className="w-4 h-4" />
                                       {job.durationMonths} months
@@ -1513,14 +1513,14 @@ const CollegeSearchPage: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
                 <button
                   onClick={() => setSelectedCollege(null)}
-                  className="absolute top-4 right-4 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30"
+                  className="absolute top-4 right-4 w-10 h-10 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30"
                   title="Close"
                 >
                   <X className="w-6 h-6" />
                 </button>
                 <div className="absolute bottom-4 left-6 right-6 text-white">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm">
+                    <span className="px-3 py-1 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-sm">
                       {selectedCollege.type.toUpperCase()}
                     </span>
                     {selectedCollege.globalRanking && (
@@ -1543,22 +1543,22 @@ const CollegeSearchPage: React.FC = () => {
                   <div className="bg-purple-50 rounded-xl p-4 text-center">
                     <Star className="w-6 h-6 mx-auto text-yellow-500 mb-2" />
                     <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.rating}</p>
-                    <p className="text-xs text-gray-500">{selectedCollege.reviews.toLocaleString()} reviews</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{selectedCollege.reviews.toLocaleString()} reviews</p>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <TrendingUp className="w-6 h-6 mx-auto text-green-600 mb-2" />
                     <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.acceptanceRate}%</p>
-                    <p className="text-xs text-gray-500">Acceptance Rate</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Acceptance Rate</p>
                   </div>
                   <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <Users className="w-6 h-6 mx-auto text-blue-600 mb-2" />
                     <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.studentCount?.toLocaleString()}</p>
-                    <p className="text-xs text-gray-500">Students</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Students</p>
                   </div>
                   <div className="bg-orange-50 rounded-xl p-4 text-center">
                     <Calendar className="w-6 h-6 mx-auto text-orange-600 mb-2" />
                     <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedCollege.established}</p>
-                    <p className="text-xs text-gray-500">Established</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Established</p>
                   </div>
                 </div>
 
@@ -1599,7 +1599,7 @@ const CollegeSearchPage: React.FC = () => {
                     <p className="text-2xl font-bold text-purple-600">
                       {formatCurrency(selectedCollege.fees.min, selectedCollege.fees.currency)} - {formatCurrency(selectedCollege.fees.max, selectedCollege.fees.currency)}
                     </p>
-                    <p className="text-sm text-gray-500">Per Year</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Per Year</p>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
@@ -1672,7 +1672,7 @@ const CollegeSearchPage: React.FC = () => {
               <div className="bg-gradient-to-r from-purple-600 to-pink-600 p-6 text-white relative">
                 <button
                   onClick={() => setSelectedJob(null)}
-                  className="absolute top-4 right-4 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30"
+                  className="absolute top-4 right-4 w-10 h-10 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30"
                   title="Close"
                 >
                   <X className="w-6 h-6" />
@@ -1685,7 +1685,7 @@ const CollegeSearchPage: React.FC = () => {
                   }`}>
                     {selectedJob.type}
                   </span>
-                  <span className="px-3 py-1 bg-white/20 rounded-full text-xs font-medium">
+                  <span className="px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-xs font-medium">
                     {selectedJob.workMode}
                   </span>
                 </div>
@@ -1703,17 +1703,17 @@ const CollegeSearchPage: React.FC = () => {
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <IndianRupee className="w-6 h-6 mx-auto text-green-600 mb-2" />
                     <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{formatJobSalary(selectedJob)}</p>
-                    <p className="text-xs text-gray-500">{selectedJob.stipend ? 'Stipend' : 'Salary'}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{selectedJob.stipend ? 'Stipend' : 'Salary'}</p>
                   </div>
                   <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <Clock className="w-6 h-6 mx-auto text-blue-600 mb-2" />
                     <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedJob.durationMonths || '12'}mo</p>
-                    <p className="text-xs text-gray-500">Duration</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Duration</p>
                   </div>
                   <div className="bg-purple-50 rounded-xl p-4 text-center">
                     <Users className="w-6 h-6 mx-auto text-purple-600 mb-2" />
                     <p className="text-xl font-bold text-gray-800 dark:text-gray-100 capitalize">{selectedJob.eligibility}</p>
-                    <p className="text-xs text-gray-500">Eligibility</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Eligibility</p>
                   </div>
                 </div>
 
@@ -1736,7 +1736,7 @@ const CollegeSearchPage: React.FC = () => {
                 <div className="mb-6">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Job Details</h3>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                       <Briefcase className="w-4 h-4" />
                       <span>{selectedJob.type}</span>
                     </div>
@@ -1761,7 +1761,7 @@ const CollegeSearchPage: React.FC = () => {
                     className={`flex-1 py-3 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all ${
                       savedJobs.includes(selectedJob.id)
                         ? 'bg-pink-100 text-pink-600'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                     }`}
                   >
                     <Bookmark className={`w-5 h-5 ${savedJobs.includes(selectedJob.id) ? 'fill-pink-600' : ''}`} />

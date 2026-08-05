@@ -68,12 +68,12 @@ const SessionItem: React.FC<SessionItemProps> = ({
           className="p-1.5 rounded-md hover:bg-red-900/30 transition-colors"
           title="Delete"
         >
-          <Trash2 className="w-3.5 h-3.5 text-gray-500 hover:text-red-400" />
+          <Trash2 className="w-3.5 h-3.5 text-gray-500 dark:text-gray-400 hover:text-red-400" />
         </button>
       </div>
     </div>
 
-    <p className="text-[11px] text-gray-600 mt-0.5 flex items-center gap-1">
+    <p className="text-[11px] text-gray-600 dark:text-gray-400 mt-0.5 flex items-center gap-1">
       <Clock className="w-2.5 h-2.5" />
       {formatTimestamp(session.timestamp)}
     </p>
@@ -134,7 +134,7 @@ const PullToRefresh: React.FC<PullToRefreshProps> = ({ onRefresh, children }) =>
         className="flex items-center justify-center overflow-hidden transition-all duration-200 flex-shrink-0"
         style={{ height: showIndicator ? Math.min(pullDistance, PULL_THRESHOLD) : 0 }}
       >
-        <div className={`flex items-center gap-2 text-xs text-gray-500 ${refreshing ? 'opacity-100' : 'opacity-70'}`}>
+        <div className={`flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 ${refreshing ? 'opacity-100' : 'opacity-70'}`}>
           <RefreshCw
             className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
             style={{ transform: refreshing ? undefined : `rotate(${progress * 360}deg)` }}
@@ -180,7 +180,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       {/* Pinned */}
       {pinned.length > 0 && (
         <div className="mb-3">
-          <p className="text-[10px] font-semibold text-gray-600 uppercase tracking-widest px-3 mb-1 flex items-center gap-1">
+          <p className="text-[10px] font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-widest px-3 mb-1 flex items-center gap-1">
             <Pin className="w-2.5 h-2.5" /> Pinned
           </p>
           {pinned.map((s) => (
@@ -200,7 +200,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       {/* Recents */}
       {recent.length > 0 && (
         <div>
-          <p className="text-[10px] font-semibold text-gray-600 uppercase tracking-widest px-3 mb-1">
+          <p className="text-[10px] font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-widest px-3 mb-1">
             Recents
           </p>
           {recent.map((s) => (
@@ -218,7 +218,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       )}
 
       {sessions.length === 0 && (
-        <p className="text-xs text-gray-600 text-center py-10 leading-relaxed">
+        <p className="text-xs text-gray-600 dark:text-gray-400 text-center py-10 leading-relaxed">
           No conversations yet
           <br />
           <span className="text-gray-700">Start chatting below</span>
@@ -256,7 +256,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       <div className="px-2 mb-3 flex-shrink-0 space-y-0.5">
         <button
           onClick={onNewChat}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-300 hover:bg-[#1e1e1e] transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:text-gray-300 hover:bg-[#1e1e1e] transition-colors"
         >
           <MessageSquare className="w-4 h-4" />
           Chats
@@ -264,7 +264,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
         <Link
           id="sidebar-dashboard-btn"
           to="/dashboard"
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-500 hover:text-gray-300 hover:bg-[#1e1e1e] transition-colors"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:text-gray-300 hover:bg-[#1e1e1e] transition-colors"
         >
           <BarChart2 className="w-4 h-4" />
           My Progress
@@ -295,7 +295,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
           </div>
           <div className="min-w-0">
             <p className="text-xs font-medium text-gray-300 truncate">CareerPilot AI</p>
-            <p className="text-[10px] text-gray-600">Gemini + RAG</p>
+            <p className="text-[10px] text-gray-600 dark:text-gray-400">Gemini + RAG</p>
           </div>
         </div>
       </div>

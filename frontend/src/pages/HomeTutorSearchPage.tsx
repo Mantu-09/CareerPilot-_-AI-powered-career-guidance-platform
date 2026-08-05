@@ -636,7 +636,7 @@ const HomeTutorSearchPage: React.FC = () => {
                             className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${
                               formData.subjects_needed.includes(subject)
                                 ? 'bg-indigo-600 text-white'
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                             }`}
                           >
                             {subject}
@@ -799,7 +799,7 @@ const HomeTutorSearchPage: React.FC = () => {
                   <Star className="w-5 h-5 text-yellow-500 fill-current" />
                   <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{Number(selectedTutor.rating || 0).toFixed(1)}</span>
                 </div>
-                <p className="text-sm text-gray-500">{selectedTutor.total_reviews} reviews</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{selectedTutor.total_reviews} reviews</p>
               </div>
             </div>
 
@@ -819,7 +819,7 @@ const HomeTutorSearchPage: React.FC = () => {
               </div>
               <div className="text-center">
                 <div className="text-xl font-bold text-orange-600">{selectedTutor.profile_views}</div>
-                <div className="text-xs text-gray-500">Views</div>
+                <div className="text-xs text-gray-500 dark:text-gray-400">Views</div>
               </div>
             </div>
 
@@ -1053,7 +1053,7 @@ const HomeTutorSearchPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setSelectedTutor(null)}
-                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-200 transition"
+                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition"
               >
                 Close
               </button>
@@ -1076,7 +1076,7 @@ const HomeTutorSearchPage: React.FC = () => {
 
           {/* Search Bar */}
           <form onSubmit={handleSearch} className="max-w-3xl mx-auto">
-            <div className="flex flex-col md:flex-row gap-3 bg-white/10 backdrop-blur-sm rounded-2xl p-2">
+            <div className="flex flex-col md:flex-row gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-2xl p-2">
               <div className="flex-1 flex items-center bg-white dark:bg-gray-800 rounded-xl px-4">
                 <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
                 <input
@@ -1098,7 +1098,7 @@ const HomeTutorSearchPage: React.FC = () => {
               </select>
               <button
                 type="submit"
-                className="px-8 py-3 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-semibold hover:bg-gray-100 transition"
+                className="px-8 py-3 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition"
               >
                 Search
               </button>
@@ -1226,7 +1226,7 @@ const HomeTutorSearchPage: React.FC = () => {
               {/* Become a Tutor CTA */}
               <div className="mt-6 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl">
                 <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2">Want to Teach?</h4>
-                <p className="text-sm text-gray-600 mb-3">Register as a home tutor and start earning.</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">Register as a home tutor and start earning.</p>
                 <button
                   onClick={() => {
                     if (user) {
@@ -1271,9 +1271,9 @@ const HomeTutorSearchPage: React.FC = () => {
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-6 animate-pulse">
-                    <div className="h-24 bg-gray-200 rounded-xl mb-4"></div>
-                    <div className="h-4 bg-gray-200 rounded w-3/4 mx-auto mb-2"></div>
-                    <div className="h-3 bg-gray-200 rounded w-1/2 mx-auto"></div>
+                    <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
+                    <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mx-auto mb-2"></div>
+                    <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mx-auto"></div>
                   </div>
                 ))}
               </div>

@@ -171,7 +171,7 @@ const RegisterPage: React.FC = () => {
       <div className="hidden lg:flex lg:w-[45%] relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 overflow-hidden">
         {/* Decorative elements */}
         <div className="absolute inset-0">
-          <div className="absolute top-20 -left-10 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
+          <div className="absolute top-20 -left-10 w-72 h-72 bg-white dark:bg-gray-800/10 rounded-full blur-3xl" />
           <div className="absolute bottom-20 right-10 w-60 h-60 bg-pink-400/20 rounded-full blur-3xl" />
           <div className="absolute top-1/2 left-1/3 w-40 h-40 bg-indigo-300/10 rounded-full blur-2xl" />
           {/* Grid pattern overlay */}
@@ -184,7 +184,7 @@ const RegisterPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border border-white/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border border-white/20">
               <Sparkles className="w-4 h-4" />
               Join 10,000+ users
             </div>
@@ -209,7 +209,7 @@ const RegisterPage: React.FC = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10"
+                  className="flex items-center gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10"
                 >
                   <span className="text-xl">{feature.icon}</span>
                   <span className="text-white/90 font-medium text-sm">{feature.text}</span>

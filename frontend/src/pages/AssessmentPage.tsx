@@ -110,7 +110,7 @@ const AssessmentPage: React.FC = () => {
       <section className="bg-gradient-to-br from-accent-600 via-purple-700 to-violet-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
         {/* Animated Background Elements */}
-        <div className="absolute top-20 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl animate-float"></div>
+        <div className="absolute top-20 left-10 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full blur-2xl animate-float"></div>
         <div className="absolute bottom-20 right-10 w-40 h-40 bg-purple-400/20 rounded-full blur-3xl animate-float" style={{ animationDelay: '1s' }}></div>
         <div className="absolute top-40 right-1/4 w-24 h-24 bg-pink-400/20 rounded-full blur-2xl animate-float" style={{ animationDelay: '2s' }}></div>
 
@@ -121,7 +121,7 @@ const AssessmentPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center text-white"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-sm mb-6">
               <Sparkles className="w-4 h-4" />
               Scientifically Designed Assessments
             </div>
@@ -262,7 +262,7 @@ const AssessmentPage: React.FC = () => {
           >
             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-sm mb-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-sm mb-4">
                   <Sparkles className="w-4 h-4" />
                   Best Value
                 </div>
@@ -289,7 +289,7 @@ const AssessmentPage: React.FC = () => {
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2">â‚¹999</div>
                 <div className="text-white/60 line-through text-sm mb-4">â‚¹1,499</div>
-                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 touch-manipulation">
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 touch-manipulation">
                   Get Complete Package
                 </Link>
               </div>

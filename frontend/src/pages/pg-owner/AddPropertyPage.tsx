@@ -555,11 +555,11 @@ const AddPropertyPage: React.FC = () => {
             <button
               onClick={() => { if (i < step) setStep(i); }}
               className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400'
+                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400'
               }`}
             >
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                i === step ? 'bg-white text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:bg-gray-600 dark:text-gray-300'
+                i === step ? 'bg-white text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:text-gray-400 dark:bg-gray-600 dark:text-gray-300'
               }`}>{i < step ? '✓' : i + 1}</span>
               {label}
             </button>
@@ -944,7 +944,7 @@ const RoomCard: React.FC<{
               type="checkbox"
               checked={(room as any)[key]}
               onChange={e => updateRoom(index, key, e.target.checked)}
-              className="w-4 h-4 text-indigo-600 rounded border-gray-300"
+              className="w-4 h-4 text-indigo-600 rounded border-gray-300 dark:border-gray-600"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">{label}</span>
           </label>
@@ -1244,7 +1244,7 @@ const StepImages: React.FC<{
                 updateImageType(idx, newType);
               }}
               title="Image type"
-              className="absolute bottom-2 left-2 right-2 text-xs bg-white/90 dark:bg-gray-800/90 rounded px-2 py-1 border-0"
+              className="absolute bottom-2 left-2 right-2 text-xs bg-white dark:bg-gray-800/90 dark:bg-gray-800/90 rounded px-2 py-1 border-0"
             >
               <option value="exterior">Exterior</option>
               <option value="common_area">Common Area</option>

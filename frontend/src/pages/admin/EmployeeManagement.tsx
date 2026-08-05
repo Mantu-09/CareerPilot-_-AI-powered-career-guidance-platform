@@ -177,9 +177,9 @@ const EmployeeManagement: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     const badges: Record<string, string> = {
-      active: 'bg-green-100 text-green-800',
+      active: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       inactive: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
-      terminated: 'bg-red-100 text-red-800'
+      terminated: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300'
     };
     return badges[status] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -252,7 +252,7 @@ const EmployeeManagement: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 dark:text-white">{employee.firstName} {employee.lastName}</h3>
-                      <p className="text-sm text-gray-500">{employee.employeeId}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{employee.employeeId}</p>
                     </div>
                   </div>
                   <div className="relative">
@@ -268,7 +268,7 @@ const EmployeeManagement: React.FC = () => {
                       <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
                         <button
                           onClick={() => { setSelectedEmployee(employee); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
-                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 flex items-center gap-2"
+                          className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                         >
                           <Eye size={16} /> View Details
                         </button>
@@ -428,7 +428,7 @@ const EmployeeManagement: React.FC = () => {
                       <button
                         type="button"
                         onClick={generatePassword}
-                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+                        className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
                       >
                         Generate
                       </button>

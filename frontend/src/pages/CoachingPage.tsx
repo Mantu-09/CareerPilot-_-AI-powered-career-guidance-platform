@@ -105,9 +105,9 @@ const Badge: React.FC<{ children: React.ReactNode; variant?: 'default' | 'succes
   ({ children, variant = 'default' }) => {
   const colors = {
     default: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
-    success: 'bg-green-100 text-green-700',
-    warning: 'bg-yellow-100 text-yellow-700',
-    info: 'bg-blue-100 text-blue-700',
+    success: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+    warning: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+    info: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
     premium: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white',
   };
   return (
@@ -394,7 +394,7 @@ const CoachingPage: React.FC = () => {
         </div>
 
         {institute.tagline && (
-          <p className="text-sm text-gray-500 mb-3 line-clamp-1">{institute.tagline}</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 line-clamp-1">{institute.tagline}</p>
         )}
 
         <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 mb-3">
@@ -422,11 +422,11 @@ const CoachingPage: React.FC = () => {
         <div className="grid grid-cols-2 gap-3 mb-4 py-3 border-y">
           <div className="text-center">
             <p className="text-lg font-bold text-gray-900 dark:text-white">{institute.totalSelections?.toLocaleString() || '-'}</p>
-            <p className="text-xs text-gray-500">Selections</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Selections</p>
           </div>
           <div className="text-center">
             <p className="text-lg font-bold text-gray-900 dark:text-white">{institute.successRate ? `${institute.successRate}%` : '-'}</p>
-            <p className="text-xs text-gray-500">Success Rate</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Success Rate</p>
           </div>
         </div>
 
@@ -441,7 +441,7 @@ const CoachingPage: React.FC = () => {
 
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-gray-500">Fee Range</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Fee Range</p>
             <p className="text-sm font-semibold text-gray-900 dark:text-white">{institute.feeRange || 'Contact for fees'}</p>
           </div>
           <button
@@ -504,7 +504,7 @@ const CoachingPage: React.FC = () => {
                 )}
                 <button
                   onClick={() => setShowDetailModal(false)}
-                  className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
+                  className="absolute top-4 right-4 p-2 bg-white dark:bg-gray-800/10 hover:bg-white/20 rounded-full text-white transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -538,28 +538,28 @@ const CoachingPage: React.FC = () => {
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.totalSelections?.toLocaleString() || '-'}
                     </p>
-                    <p className="text-sm text-gray-500">Total Selections</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Total Selections</p>
                   </div>
                   <div className="bg-green-50 rounded-xl p-4 text-center">
                     <TrendingUp className="w-8 h-8 text-green-600 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.successRate ? `${selectedInstitute.successRate}%` : '-'}
                     </p>
-                    <p className="text-sm text-gray-500">Success Rate</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Success Rate</p>
                   </div>
                   <div className="bg-yellow-50 rounded-xl p-4 text-center">
                     <Star className="w-8 h-8 text-yellow-600 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {Number(selectedInstitute.overallRating).toFixed(1)}
                     </p>
-                    <p className="text-sm text-gray-500">{selectedInstitute.totalReviews} Reviews</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{selectedInstitute.totalReviews} Reviews</p>
                   </div>
                   <div className="bg-blue-50 rounded-xl p-4 text-center">
                     <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.totalFaculty || '-'}
                     </p>
-                    <p className="text-sm text-gray-500">Faculty Members</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Faculty Members</p>
                   </div>
                 </div>
 
@@ -676,7 +676,7 @@ const CoachingPage: React.FC = () => {
                           <div className="flex items-start justify-between">
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">{course.name}</h4>
-                              <p className="text-sm text-gray-500">{course.examType} • {course.duration}</p>
+                              <p className="text-sm text-gray-500 dark:text-gray-400">{course.examType} • {course.duration}</p>
                             </div>
                             {course.isPopular && <Badge variant="warning">Popular</Badge>}
                           </div>
@@ -737,7 +737,7 @@ const CoachingPage: React.FC = () => {
                     className={`flex-1 py-3 rounded-xl font-medium flex items-center justify-center gap-2 transition-colors ${
                       savedInstitutes.has(selectedInstitute.id)
                         ? 'bg-red-500 text-white'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                     }`}
                   >
                     <Heart className={`w-5 h-5 ${savedInstitutes.has(selectedInstitute.id) ? 'fill-current' : ''}`} />

@@ -57,7 +57,7 @@ const PdfUploader: React.FC<{
       <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
         {label} {required && <span className="text-red-500">*</span>}
       </label>
-      {hint && <p className="text-xs text-gray-500 mb-2">{hint}</p>}
+      {hint && <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{hint}</p>}
 
       {value ? (
         <div className="flex items-center gap-3 p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-xl">
@@ -82,10 +82,10 @@ const PdfUploader: React.FC<{
           <Upload size={24} className="mx-auto mb-2 text-gray-400" />
           {uploading ? (
             <div>
-              <div className="h-2 bg-gray-200 rounded-full overflow-hidden mx-auto max-w-32 mb-2">
+              <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden mx-auto max-w-32 mb-2">
                 <div className="h-full bg-indigo-600 rounded-full transition-all" style={{ width: `${progress}%` }} />
               </div>
-              <p className="text-sm text-gray-500">Uploading... {progress}%</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Uploading... {progress}%</p>
             </div>
           ) : (
             <>
@@ -107,10 +107,10 @@ const Toggle: React.FC<{ value: boolean; onChange: (v: boolean) => void; label: 
   <div className="flex items-start justify-between gap-4">
     <div>
       <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{label}</p>
-      {hint && <p className="text-xs text-gray-500 mt-0.5">{hint}</p>}
+      {hint && <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{hint}</p>}
     </div>
     <button onClick={() => onChange(!value)} className={`w-12 h-6 rounded-full relative transition-all flex-shrink-0 ${value ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'}`}>
-      <div className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${value ? 'left-7' : 'left-1'}`} />
+      <div className={`absolute top-1 w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transition-all ${value ? 'left-7' : 'left-1'}`} />
     </button>
   </div>
 );
@@ -238,7 +238,7 @@ const AdminPaperFormPage: React.FC = () => {
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
             {isEdit ? 'Edit Paper' : 'Add New Paper'}
           </h1>
-          <p className="text-sm text-gray-500 mt-0.5">Fill in the details to {isEdit ? 'update' : 'publish'} this paper</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">Fill in the details to {isEdit ? 'update' : 'publish'} this paper</p>
         </div>
       </div>
 
@@ -409,7 +409,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div className="flex gap-2">
                   {DIFFICULTIES.map(d => (
                     <button key={d.value} onClick={() => setField('difficulty', d.value)}
-                      className={`flex-1 py-2.5 rounded-xl border-2 text-xs font-semibold transition-all ${form.difficulty === d.value ? d.color : 'border-gray-200 dark:border-gray-600 text-gray-500'}`}>
+                      className={`flex-1 py-2.5 rounded-xl border-2 text-xs font-semibold transition-all ${form.difficulty === d.value ? d.color : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400'}`}>
                       {d.label}
                     </button>
                   ))}

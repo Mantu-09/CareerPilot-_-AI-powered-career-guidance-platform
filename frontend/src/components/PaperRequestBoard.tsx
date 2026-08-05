@@ -34,7 +34,7 @@ interface PaperRequestItem {
 // ─── Status pill ───────────────────────────────────────────────────────────────
 const StatusPill: React.FC<{ status: string }> = ({ status }) => {
   const config: Record<string, { label: string; class: string }> = {
-    pending: { label: 'Requested', class: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300' },
+    pending: { label: 'Requested', class: 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-300' },
     in_progress: { label: '🔄 In Progress', class: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
     fulfilled: { label: '✅ Available', class: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
     rejected: { label: 'Not Available', class: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400' },
@@ -102,7 +102,7 @@ const RequestFormModal: React.FC<{
             <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100">Request a Paper</h2>
             <p className="text-xs text-gray-400 mt-0.5">Tell us what you need — community upvotes help us prioritize</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
             <X size={16} />
           </button>
         </div>
@@ -110,7 +110,7 @@ const RequestFormModal: React.FC<{
         <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
           {/* Title */}
           <div>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">
               What paper do you need? *
             </label>
             <input ref={inputRef} value={form.title} onChange={e => setField('title', e.target.value)}
@@ -121,12 +121,12 @@ const RequestFormModal: React.FC<{
           {/* Exam + Year */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Exam Name</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Exam Name</label>
               <input value={form.examName} onChange={e => setField('examName', e.target.value)}
                 placeholder="JEE, NEET, UPSC…" className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Year</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Year</label>
               <input type="number" value={form.year} onChange={e => setField('year', e.target.value)}
                 placeholder="2024" min="2000" max={new Date().getFullYear()}
                 className={inputClass} />
@@ -136,12 +136,12 @@ const RequestFormModal: React.FC<{
           {/* Subject + Category */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Subject</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Subject</label>
               <input value={form.subject} onChange={e => setField('subject', e.target.value)}
                 placeholder="Physics, Maths…" className={inputClass} />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Category</label>
+              <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Category</label>
               <select value={form.categorySlug} onChange={e => setField('categorySlug', e.target.value)}
                 className={inputClass}>
                 <option value="">Select…</option>
@@ -154,7 +154,7 @@ const RequestFormModal: React.FC<{
 
           {/* Description */}
           <div>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Additional Details</label>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Additional Details</label>
             <textarea value={form.description} onChange={e => setField('description', e.target.value)}
               rows={2} placeholder="Any other info — set, shift, region, language preference…"
               className={`${inputClass} resize-none`} />
@@ -199,7 +199,7 @@ const RequestRow: React.FC<{
           className={`flex flex-col items-center gap-0.5 min-w-[48px] py-2 px-3 rounded-xl border-2 transition-all ${
             req.hasUpvoted
               ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400'
-              : 'border-gray-200 dark:border-gray-600 text-gray-500 hover:border-indigo-400 hover:text-indigo-600'
+              : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:border-indigo-400 hover:text-indigo-600'
           } ${upvoting ? 'opacity-50 cursor-wait' : ''}`}
         >
           <ThumbsUp size={13} className={req.hasUpvoted ? 'fill-current' : ''} />
@@ -213,7 +213,7 @@ const RequestRow: React.FC<{
             <StatusPill status={req.status} />
           </div>
           <div className="flex items-center gap-2 mt-1 flex-wrap">
-            {req.examName && <span className="text-xs text-gray-500">{req.examName}</span>}
+            {req.examName && <span className="text-xs text-gray-500 dark:text-gray-400">{req.examName}</span>}
             {req.subject && <span className="text-xs text-gray-400">· {req.subject}</span>}
             {req.year && <span className="text-xs text-gray-400">· {req.year}</span>}
             {req.categorySlug && (

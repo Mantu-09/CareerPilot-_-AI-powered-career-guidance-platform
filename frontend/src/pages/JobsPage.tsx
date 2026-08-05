@@ -319,11 +319,11 @@ const JobsPage: React.FC = () => {
 
   const getTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
-      'full-time': 'bg-blue-100 text-blue-800',
-      'part-time': 'bg-purple-100 text-purple-800',
-      'internship': 'bg-green-100 text-green-800',
-      'contract': 'bg-orange-100 text-orange-800',
-      'freelance': 'bg-pink-100 text-pink-800'
+      'full-time': 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      'part-time': 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      'internship': 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
+      'contract': 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+      'freelance': 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300'
     };
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -448,7 +448,7 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
                   activeTab === 'applications'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 My Applications
@@ -1036,7 +1036,7 @@ const JobsPage: React.FC = () => {
                   <h2 className="text-xl font-bold text-gray-900 dark:text-white">Apply for {selectedJob.title}</h2>
                   <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                 </div>
-                <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={24} />
                 </button>
               </div>
@@ -1173,7 +1173,7 @@ const JobsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowApplyModal(false)}
-                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50"
+                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                 >
                   Cancel
                 </button>

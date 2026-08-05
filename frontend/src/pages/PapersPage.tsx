@@ -220,10 +220,10 @@ const PapersPage: React.FC = () => {
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'easy': return 'bg-green-100 text-green-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'hard': return 'bg-orange-100 text-orange-800';
-      case 'expert': return 'bg-red-100 text-red-800';
+      case 'easy': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
+      case 'medium': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300';
+      case 'hard': return 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300';
+      case 'expert': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
@@ -1152,7 +1152,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">🔍 Filter Papers</h3>
             <button
               onClick={clearFilters}
-              className="text-sm text-gray-500 hover:text-gray-700"
+              className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700"
             >
               Clear All
             </button>
@@ -1171,7 +1171,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <label className="text-sm text-gray-600">Sort:</label>
+            <label className="text-sm text-gray-600 dark:text-gray-400">Sort:</label>
             <select
               title="Sort By"
               value={filters.sortBy || 'year'}
@@ -1239,7 +1239,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
                   className={`px-4 py-2 rounded-lg ${
                     filters.page === page
                       ? `${colorClasses[accentColor].button} text-white`
-                      : 'bg-white dark:bg-gray-800 shadow hover:bg-gray-50'
+                      : 'bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700'
                   }`}
                 >
                   {page}
@@ -1252,7 +1252,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <button
               onClick={() => setFilters({ ...filters, page: Math.min(pagination.totalPages, (filters.page || 1) + 1) })}
               disabled={(filters.page || 1) >= pagination.totalPages}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
@@ -1478,7 +1478,7 @@ const PracticeModalPP: React.FC<{
           ].map(({ icon, label, value }) => (
             <div key={label} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3 text-center">
               <div className="text-base mb-0.5">{icon}</div>
-              <div className="text-xs text-gray-500">{label}</div>
+              <div className="text-xs text-gray-500 dark:text-gray-400">{label}</div>
               <div className="font-bold text-gray-800 dark:text-white text-sm">{String(value)}</div>
             </div>
           ))}
@@ -1489,7 +1489,7 @@ const PracticeModalPP: React.FC<{
             {(['en', 'hi'] as const).map(l => (
               <button key={l} onClick={() => setLang(l)}
                 className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
-                  lang === l ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-600'
+                  lang === l ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-600 dark:text-gray-400'
                 }`}>
                 {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
               </button>
@@ -1501,7 +1501,7 @@ const PracticeModalPP: React.FC<{
           <p className="text-amber-700 text-xs">Once started, the timer cannot be paused.</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 rounded-xl border-2 border-gray-200 text-gray-700 font-semibold hover:bg-gray-50 transition-all">Cancel</button>
+          <button onClick={onClose} className="flex-1 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">Cancel</button>
           <button onClick={() => onStart(lang)} disabled={starting}
             className="flex-1 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-all">
             {starting ? '...' : '▶ Start Exam'}

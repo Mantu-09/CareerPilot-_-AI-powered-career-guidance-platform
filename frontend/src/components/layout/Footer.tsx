@@ -214,7 +214,7 @@ const Footer: React.FC = () => {
           >
             <img src="/images/lpu-logo.png" alt="LPU" className="w-7 h-7 rounded-full object-contain flex-shrink-0" />
             <div className="flex flex-col">
-              <span className="text-[9px] text-gray-500 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
+              <span className="text-[9px] text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
               <span className="text-xs font-semibold text-gray-300 leading-tight group-hover:text-white transition-colors">Lovely Professional University</span>
             </div>
           </a>

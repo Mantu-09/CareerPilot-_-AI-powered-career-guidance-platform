@@ -266,15 +266,15 @@ const CounselorResources: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mt-4">
             <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Quick Actions</h3>
             <div className="space-y-2">
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Upload className="w-5 h-5 mr-2 text-teal-500" />
                 Upload Files
               </button>
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Folder className="w-5 h-5 mr-2 text-cyan-500" />
                 New Folder
               </button>
-              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 rounded-lg transition-colors">
+              <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                 <Link className="w-5 h-5 mr-2 text-blue-500" />
                 Add Link
               </button>
@@ -309,7 +309,7 @@ const CounselorResources: React.FC = () => {
                   <option value="template">Templates</option>
                   <option value="link">Links</option>
                 </select>
-                <div className="flex bg-gray-100 rounded-lg p-1">
+                <div className="flex bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
                   <button
                     onClick={() => setViewMode('grid')}
                     className={`p-2 rounded ${viewMode === 'grid' ? 'bg-white dark:bg-gray-800 shadow-sm' : ''}`}
@@ -348,7 +348,7 @@ const CounselorResources: React.FC = () => {
                       </div>
                     </div>
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 mt-3">{resource.title}</h3>
-                    <p className="text-sm text-gray-500 mt-1 line-clamp-2">{resource.description}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 line-clamp-2">{resource.description}</p>
                     <div className="flex flex-wrap gap-2 mt-3">
                       {resource.tags.slice(0, 3).map((tag, idx) => (
                         <span key={idx} className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 text-xs rounded-full">
@@ -404,7 +404,7 @@ const CounselorResources: React.FC = () => {
                             </div>
                             <div>
                               <p className="font-medium text-gray-800 dark:text-gray-100">{resource.title}</p>
-                              <p className="text-sm text-gray-500">{resource.fileSize || 'Link'}</p>
+                              <p className="text-sm text-gray-500 dark:text-gray-400">{resource.fileSize || 'Link'}</p>
                             </div>
                           </div>
                         </td>
@@ -473,7 +473,7 @@ const CounselorResources: React.FC = () => {
             <div className="flex justify-end space-x-3 mt-6">
               <button
                 onClick={() => setShowUploadModal(false)}
-                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg transition-colors"
+                className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 Cancel
               </button>

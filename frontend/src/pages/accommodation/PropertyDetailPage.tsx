@@ -259,7 +259,7 @@ const ImageGallery: React.FC<{ images: PropertyDetails['images'] }> = ({ images 
 
   if (!images || images.length === 0) {
     return (
-      <div className="aspect-video bg-gray-200 rounded-xl flex items-center justify-center">
+      <div className="aspect-video bg-gray-200 dark:bg-gray-700 rounded-xl flex items-center justify-center">
         <span className="text-gray-400 dark:text-gray-500 text-4xl">🏠</span>
       </div>
     );
@@ -901,14 +901,14 @@ const PropertyDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 animate-pulse">
         <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="h-[400px] bg-gray-200 rounded-xl mb-8" />
+          <div className="h-[400px] bg-gray-200 dark:bg-gray-700 rounded-xl mb-8" />
           <div className="grid grid-cols-3 gap-8">
             <div className="col-span-2 space-y-4">
-              <div className="h-8 bg-gray-200 rounded w-3/4" />
-              <div className="h-4 bg-gray-200 rounded w-1/2" />
-              <div className="h-32 bg-gray-200 rounded" />
+              <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4" />
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+              <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded" />
             </div>
-            <div className="h-64 bg-gray-200 rounded" />
+            <div className="h-64 bg-gray-200 dark:bg-gray-700 rounded" />
           </div>
         </div>
       </div>
@@ -932,7 +932,7 @@ const PropertyDetailPage: React.FC = () => {
             <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 p-10 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
               <div className="relative">
-                <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <div className="w-20 h-20 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                   <span className="text-4xl">🔒</span>
                 </div>
                 <h1 className="text-2xl font-bold text-white mb-2">Members Only</h1>
@@ -1115,7 +1115,7 @@ const PropertyDetailPage: React.FC = () => {
               <button 
                 onClick={handleShareProperty}
                 aria-label="Share property" 
-                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50'}`}
+                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
               >
                 {shareSuccess ? (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1768,7 +1768,7 @@ const PropertyDetailPage: React.FC = () => {
                         ].map((item) => (
                           <div key={item.label} className="flex items-center gap-3">
                             <span className="text-sm text-gray-600 dark:text-gray-300 w-28">{item.label}</span>
-                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                               <div
                                 className="h-full bg-indigo-500 rounded-full"
                                 style={{ width: `${(item.value / 5) * 100}%` }}
@@ -1875,7 +1875,7 @@ const PropertyDetailPage: React.FC = () => {
                               setShowReviewForm(false);
                               setNewReview({ rating: 0, comment: '', cleanliness: 0, location: 0, value: 0, amenities: 0, food: 0 });
                             }}
-                            className="px-4 py-2 text-gray-600 hover:text-gray-800 dark:text-gray-100"
+                            className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:text-gray-100"
                           >
                             Cancel
                           </button>
@@ -1919,7 +1919,7 @@ const PropertyDetailPage: React.FC = () => {
                               </div>
                               <div>
                                 <h4 className="font-medium text-gray-900 dark:text-white">{review.user_name}</h4>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-gray-500 dark:text-gray-400">
                                   {new Date(review.created_at).toLocaleDateString('en-IN', { 
                                     day: 'numeric', month: 'short', year: 'numeric' 
                                   })}

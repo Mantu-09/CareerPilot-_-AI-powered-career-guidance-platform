@@ -77,7 +77,7 @@ const StatCard: React.FC<StatCardProps> = ({ icon, label, value, sub, gradient, 
     className={`relative overflow-hidden rounded-2xl p-5 ${gradient} shadow-lg`}
   >
     <div className="absolute -right-3 -top-3 opacity-15 scale-150">{icon}</div>
-    <div className={`w-10 h-10 rounded-xl ${accentColor} bg-white/20 flex items-center justify-center mb-3`}>
+    <div className={`w-10 h-10 rounded-xl ${accentColor} bg-white dark:bg-gray-800/20 flex items-center justify-center mb-3`}>
       {icon}
     </div>
     <div className="text-3xl font-black text-white tracking-tight">{value}</div>
@@ -160,7 +160,7 @@ const ActivityHeatmap: React.FC<{ grid: DashboardStats['activityGrid'] }> = ({ g
           <div key={i} className={`w-3 h-3 rounded-[3px] ${c}`} />
         ))}
         <span className="text-[10px] text-gray-400">More</span>
-        <span className="text-[10px] text-gray-500 ml-auto">{totalActiveDays} / 30 days active</span>
+        <span className="text-[10px] text-gray-500 dark:text-gray-400 ml-auto">{totalActiveDays} / 30 days active</span>
       </div>
     </div>
   );
@@ -351,7 +351,7 @@ const DashboardPage: React.FC = () => {
               <Link
                 to="/ai-chat"
                 id="dashboard-go-chat-btn"
-                className="mt-5 inline-flex items-center gap-2 bg-white/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm touch-manipulation"
+                className="mt-5 inline-flex items-center gap-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm touch-manipulation"
               >
                 <MessageSquare className="w-4 h-4" /> Open AI Chat
                 <ChevronRight className="w-4 h-4" />

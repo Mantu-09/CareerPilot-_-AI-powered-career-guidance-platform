@@ -315,7 +315,7 @@ const HomeTutorProfilePage: React.FC = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-6">
-          <button onClick={() => navigate('/profile')} className="flex items-center gap-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-4 text-sm">
+          <button onClick={() => navigate('/profile')} className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-4 text-sm">
             <ArrowLeft size={16} /> Back to Profile
           </button>
           <div className="flex items-center justify-between">
@@ -392,14 +392,14 @@ const HomeTutorProfilePage: React.FC = () => {
                   onClick={() => !uploadingPhoto && photoInputRef.current?.click()}
                   title="Click to change profile photo"
                 >
-                  <div className="w-20 h-20 rounded-full bg-white/20 flex items-center justify-center overflow-hidden">
+                  <div className="w-20 h-20 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center overflow-hidden">
                     {tutorProfile.profile_image ? (
                       <img src={tutorProfile.profile_image.startsWith('http') ? tutorProfile.profile_image : `${API_BASE_URL}${tutorProfile.profile_image}`} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
                       <User className="w-10 h-10 text-white" />
                     )}
                   </div>
-                  <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow-md border-2 border-teal-500">
+                  <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md border-2 border-teal-500">
                     {uploadingPhoto ? (
                       <Loader2 className="w-3.5 h-3.5 text-teal-600 animate-spin" />
                     ) : (
@@ -410,7 +410,7 @@ const HomeTutorProfilePage: React.FC = () => {
                 <h2 className="text-white text-xl font-bold mt-3">{tutorProfile.full_name}</h2>
                 <p className="text-white/80 text-sm capitalize">{tutorProfile.tutor_type} Tutor</p>
                 {tutorProfile.verification_status === 'approved' && (
-                  <span className="inline-flex items-center gap-1 mt-2 px-3 py-1 bg-white/20 rounded-full text-xs text-white">
+                  <span className="inline-flex items-center gap-1 mt-2 px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-xs text-white">
                     <CheckCircle size={12} /> Verified
                   </span>
                 )}

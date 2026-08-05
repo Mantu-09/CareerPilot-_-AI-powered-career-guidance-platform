@@ -573,7 +573,7 @@ const HomeTutorOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-200 transition"
+              className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition"
             >
               Go to Home
             </button>
@@ -591,7 +591,7 @@ const HomeTutorOnboarding: React.FC = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-xl font-bold text-gray-800 dark:text-gray-100">Become a Home Tutor</h1>
-              <p className="text-sm text-gray-500">Earn by teaching from home</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Earn by teaching from home</p>
             </div>
             <div className="flex items-center gap-2">
               {Array.from({ length: totalSteps }).map((_, i) => (
@@ -800,7 +800,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <div>
                         <h3 className="font-semibold text-gray-800 dark:text-gray-100">{type.label}</h3>
-                        <p className="text-sm text-gray-500">{type.desc}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{type.desc}</p>
                       </div>
                       {formData.tutor_type === type.value && (
                         <CheckCircle className="w-5 h-5 text-indigo-600" />
@@ -983,7 +983,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.subjects.includes(subject)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {subject}
@@ -1006,7 +1006,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.classes.includes(cls)
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {cls}
@@ -1029,7 +1029,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.boards.includes(board)
                           ? 'bg-purple-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {board}
@@ -1052,7 +1052,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.languages.includes(lang)
                           ? 'bg-orange-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {lang}
@@ -1112,7 +1112,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.specializations.includes(spec)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {spec}
@@ -1207,7 +1207,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                         formData.available_days.includes(day.toLowerCase())
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {day.substring(0, 3)}
@@ -1234,7 +1234,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 ${
                         formData.available_time_slots[slot.key]
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       <span>{slot.icon}</span>
@@ -1370,7 +1370,7 @@ const HomeTutorOnboarding: React.FC = () => {
               className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition ${
                 currentStep === 1
                   ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
               <ArrowLeft className="w-5 h-5" />

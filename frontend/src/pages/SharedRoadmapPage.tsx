@@ -129,7 +129,7 @@ const SharedRoadmapPage: React.FC = () => {
               </p>
               <Link
                 to="/ai-chat"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-violet-700 font-bold text-sm hover:bg-violet-50 transition-colors shadow-md touch-manipulation h-11"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-violet-700 font-bold text-sm hover:bg-violet-50 transition-colors shadow-md touch-manipulation h-11"
               >
                 Get Your Free Career Guidance
                 <ArrowRight className="w-4 h-4" />
@@ -140,7 +140,7 @@ const SharedRoadmapPage: React.FC = () => {
       </main>
 
       {/* â”€â”€ Footer â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <footer className="text-center py-8 text-xs text-gray-400 dark:text-gray-600">
+      <footer className="text-center py-8 text-xs text-gray-400 dark:text-gray-400">
         Â© {new Date().getFullYear()} CareerPilot â€” AI-Powered Career Guidance for Indian Students
       </footer>
     </div>

@@ -627,7 +627,7 @@ const TeacherApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-primary-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -662,7 +662,7 @@ const TeacherApproval: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 dark:text-white">{application.name}</h3>
-                      <div className="flex items-center gap-3 text-sm text-gray-500">
+                      <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3 h-3" />
                           {application.email}
@@ -677,7 +677,7 @@ const TeacherApproval: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden md:block">
                       <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.hourlyRate}/hr</p>
-                      <p className="text-xs text-gray-500">{application.applicationDate}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{application.applicationDate}</p>
                     </div>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
                       {application.status.replace('_', ' ')}
@@ -785,7 +785,7 @@ const TeacherApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <Phone className="w-4 h-4" />
                               {application.phone}
                             </p>
@@ -800,7 +800,7 @@ const TeacherApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Qualifications</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <GraduationCap className="w-4 h-4" />
                               {application.education}
                             </p>
@@ -826,7 +826,7 @@ const TeacherApproval: React.FC = () => {
                         {/* Bio */}
                         <div className="md:col-span-2">
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Bio</h4>
-                          <p className="text-sm text-gray-600">{application.bio}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.bio}</p>
                         </div>
 
                         {/* Certifications */}
@@ -848,12 +848,12 @@ const TeacherApproval: React.FC = () => {
                         {/* Languages & Availability */}
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Languages</h4>
-                          <p className="text-sm text-gray-600">{application.languages.join(', ')}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.languages.join(', ')}</p>
                         </div>
 
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Availability</h4>
-                          <p className="text-sm text-gray-600">{application.availability.join(', ')}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.availability.join(', ')}</p>
                         </div>
 
                         {/* Documents */}
@@ -907,7 +907,7 @@ const TeacherApproval: React.FC = () => {
                         {application.reviewNotes && (
                           <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
-                            <p className="text-sm text-gray-600">{application.reviewNotes}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
                               <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
@@ -959,7 +959,7 @@ const TeacherApproval: React.FC = () => {
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                       {reviewAction === 'approve' ? 'Approve Application' : 'Reject Application'}
                     </h2>
-                    <p className="text-sm text-gray-600">{selectedApplication.name}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{selectedApplication.name}</p>
                   </div>
                 </div>
               </div>
@@ -983,7 +983,7 @@ const TeacherApproval: React.FC = () => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>
@@ -1062,11 +1062,11 @@ const TeacherApproval: React.FC = () => {
                     </h4>
                     <div className="space-y-2">
                       <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
-                        <span className="text-sm text-gray-600">Email:</span>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Email:</span>
                         <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.email}</span>
                       </div>
                       <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
-                        <span className="text-sm text-gray-600">Password:</span>
+                        <span className="text-sm text-gray-600 dark:text-gray-400">Password:</span>
                         <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.password}</span>
                       </div>
                     </div>
@@ -1098,7 +1098,7 @@ const TeacherApproval: React.FC = () => {
                         setShowAddTeacherModal(false);
                         setCreatedTeacherCredentials(null);
                       }}
-                      className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+                      className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
                     >
                       Close
                     </button>
@@ -1408,7 +1408,7 @@ const TeacherApproval: React.FC = () => {
                             key={subject}
                             type="button"
                             onClick={() => setAddTeacherForm(prev => ({ ...prev, specializations: [...prev.specializations, subject] }))}
-                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded hover:bg-gray-200"
+                            className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600"
                           >
                             + {subject}
                           </button>
@@ -1453,10 +1453,10 @@ const TeacherApproval: React.FC = () => {
                   </div>
 
                   {/* Form Actions */}
-                  <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 flex justify-end gap-3">
+                  <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex justify-end gap-3">
                     <button
                       onClick={() => setShowAddTeacherModal(false)}
-                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50"
+                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                     >
                       Cancel
                     </button>
@@ -1503,7 +1503,7 @@ const TeacherApproval: React.FC = () => {
               <div className="p-6 border-b bg-gradient-to-r from-blue-600 to-blue-700 text-white">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center">
+                    <div className="w-16 h-16 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
                       <span className="text-2xl font-bold">
                         {selectedApplication.name.split(' ').map(n => n[0]).join('')}
                       </span>
@@ -1525,31 +1525,31 @@ const TeacherApproval: React.FC = () => {
               <div className="p-6 overflow-y-auto max-h-[60vh]">
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Phone</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Phone</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.phone}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Experience</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Experience</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.experience} years</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Location</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Location</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.city}, {selectedApplication.state}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Hourly Rate</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Hourly Rate</h4>
                     <p className="text-gray-900 dark:text-white">₹{selectedApplication.hourlyRate}/hr</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Education</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Education</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.education}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Institution</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Institution</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.institution}</p>
                   </div>
                   <div className="col-span-2">
-                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Specializations</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Specializations</h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedApplication.specialization.map((spec, i) => (
                         <span key={i} className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
@@ -1559,25 +1559,25 @@ const TeacherApproval: React.FC = () => {
                     </div>
                   </div>
                   <div className="col-span-2">
-                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Bio</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Bio</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.bio || 'No bio provided'}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Languages</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Languages</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.languages.join(', ')}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-2">Availability</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Availability</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.availability.join(', ')}</p>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Status</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Status</h4>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(selectedApplication.status)}`}>
                       {selectedApplication.status.replace('_', ' ')}
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-500 mb-1">Application Date</h4>
+                    <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Application Date</h4>
                     <p className="text-gray-900 dark:text-white">{selectedApplication.applicationDate}</p>
                   </div>
                 </div>
@@ -1760,7 +1760,7 @@ const TeacherApproval: React.FC = () => {
                     setEditForm(null);
                   }}
                   disabled={editSubmitting}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -1809,7 +1809,7 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Delete Teacher</h2>
-                    <p className="text-sm text-gray-600">This action cannot be undone</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">This action cannot be undone</p>
                   </div>
                 </div>
               </div>
@@ -1817,7 +1817,7 @@ const TeacherApproval: React.FC = () => {
                 <p className="text-gray-700 dark:text-gray-300 mb-4">
                   Are you sure you want to delete <strong>{selectedApplication.name}</strong>?
                 </p>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 dark:text-gray-400">
                   This will permanently remove the teacher's profile, application, and all associated data from the system.
                 </p>
               </div>
@@ -1828,7 +1828,7 @@ const TeacherApproval: React.FC = () => {
                     setSelectedApplication(null);
                   }}
                   disabled={deleteSubmitting}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
                 >
                   Cancel
                 </button>

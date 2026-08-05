@@ -43,13 +43,13 @@ const CounselorClients: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'active':
-        return 'bg-green-100 text-green-700';
+        return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
       case 'inactive':
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
       case 'completed':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       case 'on-hold':
-        return 'bg-amber-100 text-amber-700';
+        return 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
       default:
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
@@ -58,11 +58,11 @@ const CounselorClients: React.FC = () => {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'bg-red-100 text-red-700';
+        return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
       case 'high':
-        return 'bg-orange-100 text-orange-700';
+        return 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300';
       case 'medium':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
       case 'low':
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
       default:
@@ -120,7 +120,7 @@ const CounselorClients: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
-              <p className="text-sm text-gray-500">Total Clients</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Clients</p>
             </div>
           </div>
         </div>
@@ -131,7 +131,7 @@ const CounselorClients: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.active}</p>
-              <p className="text-sm text-gray-500">Active</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Active</p>
             </div>
           </div>
         </div>
@@ -142,7 +142,7 @@ const CounselorClients: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.onHold}</p>
-              <p className="text-sm text-gray-500">On Hold</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">On Hold</p>
             </div>
           </div>
         </div>
@@ -153,7 +153,7 @@ const CounselorClients: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.completed}</p>
-              <p className="text-sm text-gray-500">Completed</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Completed</p>
             </div>
           </div>
         </div>
@@ -210,7 +210,7 @@ const CounselorClients: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-medium text-gray-800 dark:text-gray-100">{client.firstName} {client.lastName}</p>
-                        <p className="text-sm text-gray-500">{client.email}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{client.email}</p>
                       </div>
                     </div>
                   </td>
@@ -252,7 +252,7 @@ const CounselorClients: React.FC = () => {
                       <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Message">
                         <MessageSquare className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       </button>
-                      <button className="p-2 hover:bg-gray-100 rounded-lg" title="Notes">
+                      <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Notes">
                         <FileText className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       </button>
                       <button 
@@ -350,11 +350,11 @@ const CounselorClients: React.FC = () => {
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-100 dark:border-gray-700">
                 <div className="text-center">
                   <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedClient.completedSessions}</p>
-                  <p className="text-sm text-gray-500">Completed Sessions</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Completed Sessions</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{selectedClient.totalSessions - selectedClient.completedSessions}</p>
-                  <p className="text-sm text-gray-500">Remaining</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Remaining</p>
                 </div>
                 <div className="text-center">
                   <p className="text-2xl font-bold text-teal-600">
@@ -368,7 +368,7 @@ const CounselorClients: React.FC = () => {
                 <button className="flex-1 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                   Schedule Session
                 </button>
-                <button className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                <button className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                   View Notes
                 </button>
               </div>

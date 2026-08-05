@@ -198,14 +198,14 @@ const PapersManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     {paper.hasDigitalExam
                       ? <span className="px-2 py-0.5 rounded-full text-xs bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 font-semibold">✓ Yes</span>
-                      : <span className="px-2 py-0.5 rounded-full text-xs bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">No</span>}
+                      : <span className="px-2 py-0.5 rounded-full text-xs bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400">No</span>}
                   </td>
                   <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{(paper.downloadCount || 0).toLocaleString()}</td>
                   <td className="px-4 py-4">
                     <button onClick={() => handleToggleStatus(paper)}
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${paper.isActive
                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 hover:bg-emerald-200'
-                        : 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200'}`}>
+                        : 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-600'}`}>
                       {paper.isActive ? 'Active' : 'Draft'}
                     </button>
                   </td>

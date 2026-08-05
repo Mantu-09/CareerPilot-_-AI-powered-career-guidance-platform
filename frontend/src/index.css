@@ -62,7 +62,51 @@ html {
   h1, h2, h3, h4, h5, h6 {
     @apply font-display font-semibold dark:text-white;
   }
+
+  /* ── Comprehensive Dark Mode Fixes ─────────────────────────────────────────
+     These global rules catch text/background that pages set inline without
+     dark: variants, so we don't have to edit every page one-by-one.
+     Specificity is kept low so dark: utilities on individual elements still win.
+  ────────────────────────────────────────────────────────────────────────── */
+
+  /* Labels & form legends */
+  .dark label,
+  .dark legend {
+    color: rgb(209 213 219); /* gray-300 */
+  }
+
+  /* Paragraphs that have no explicit dark colour */
+  .dark p:not([class*="text-"]),
+  .dark span:not([class*="text-"]) {
+    color: inherit;
+  }
+
+  /* Select dropdowns */
+  .dark select {
+    @apply bg-gray-800 text-gray-100 border-gray-700;
+  }
+
+  /* HR dividers */
+  .dark hr {
+    border-color: rgb(55 65 81); /* gray-700 */
+  }
+
+  /* Table cells */
+  .dark th {
+    @apply bg-gray-800 text-gray-200;
+  }
+  .dark td {
+    @apply text-gray-300;
+  }
+
+  /* Badge / pill patterns */
+  .dark .badge,
+  .dark [class*="rounded-full"][class*="bg-gray-100"],
+  .dark [class*="rounded-full"][class*="bg-gray-200"] {
+    @apply bg-gray-700 text-gray-200;
+  }
 }
+
 
 /* Custom Component Styles */
 @layer components {

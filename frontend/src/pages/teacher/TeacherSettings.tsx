@@ -135,7 +135,7 @@ const TeacherSettings: React.FC = () => {
                       { key: 'pushMessages', label: 'New messages' },
                       { key: 'pushReminders', label: 'Session reminders' },
                     ].map((item) => (
-                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100">
+                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
                         <div className="relative">
                           <input
@@ -168,7 +168,7 @@ const TeacherSettings: React.FC = () => {
                       { key: 'smsBookings', label: 'Booking confirmations' },
                       { key: 'smsReminders', label: 'Session reminders' },
                     ].map((item) => (
-                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-9 dark:hover:bg-gray-70000 rounded-lg cursor-pointer hover:bg-gray-100">
+                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-9 dark:hover:bg-gray-70000 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
                         <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
                         <div className="relative">
                           <input
@@ -260,7 +260,7 @@ const TeacherSettings: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">Password</h4>
-                          <p className="text-sm text-gray-500">Last changed 30 days ago</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Last changed 30 days ago</p>
                         </div>
                       </div>
                       <button 
@@ -280,7 +280,7 @@ const TeacherSettings: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">Two-Factor Authentication</h4>
-                          <p className="text-sm text-gray-500">Add an extra layer of security</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Add an extra layer of security</p>
                         </div>
                       </div>
                       <button className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
@@ -297,7 +297,7 @@ const TeacherSettings: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">Active Sessions</h4>
-                          <p className="text-sm text-gray-500">Manage your active sessions</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Manage your active sessions</p>
                         </div>
                       </div>
                       <button className="px-4 py-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
@@ -409,7 +409,7 @@ const TeacherSettings: React.FC = () => {
                         {isDarkMode ? <Moon className="w-5 h-5 text-indigo-600" /> : <Sun className="w-5 h-5 text-yellow-500" />}
                         <div>
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">Dark Mode</h4>
-                          <p className="text-sm text-gray-500">Toggle dark theme</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Toggle dark theme</p>
                         </div>
                       </div>
                       <div className="relative">
@@ -472,7 +472,7 @@ const TeacherSettings: React.FC = () => {
                         </div>
                         <div>
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">Download Your Data</h4>
-                          <p className="text-sm text-gray-500">Get a copy of all your data</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">Get a copy of all your data</p>
                         </div>
                       </div>
                       <button className="px-4 py-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
@@ -520,7 +520,7 @@ const TeacherSettings: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Change Password</h2>
-              <button onClick={() => setShowPasswordModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => setShowPasswordModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -558,7 +558,7 @@ const TeacherSettings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowPasswordModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
@@ -607,7 +607,7 @@ const TeacherSettings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

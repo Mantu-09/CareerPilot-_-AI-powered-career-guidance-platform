@@ -456,7 +456,7 @@ const PropertyEditPage: React.FC = () => {
             to="/pg-owner/properties"
             className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 text-gray-600" />
+            <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </Link>
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
@@ -517,7 +517,7 @@ const PropertyEditPage: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 ${
                   activeTab === tab.id
                     ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -692,7 +692,7 @@ const PropertyEditPage: React.FC = () => {
                         name="opposite_gender_allowed"
                         checked={property.opposite_gender_allowed}
                         onChange={handleInputChange}
-                        className="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                        className="w-5 h-5 text-indigo-600 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
                       />
                       <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         Allow Opposite Gender (in common areas)
@@ -708,7 +708,7 @@ const PropertyEditPage: React.FC = () => {
                       name="visitor_allowed"
                       checked={property.visitor_allowed}
                       onChange={handleInputChange}
-                      className="w-5 h-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                      className="w-5 h-5 text-indigo-600 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
                     />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       Visitors Allowed
@@ -845,7 +845,7 @@ const PropertyEditPage: React.FC = () => {
                       {/* Overlay with actions */}
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                         {/* Replace button */}
-                        <label className="p-2 bg-white/90 rounded-lg cursor-pointer hover:bg-white transition-colors" title="Replace photo">
+                        <label className="p-2 bg-white dark:bg-gray-800/90 rounded-lg cursor-pointer hover:bg-white transition-colors" title="Replace photo">
                           <RefreshCw className="w-5 h-5 text-indigo-600" />
                           <input
                             type="file"

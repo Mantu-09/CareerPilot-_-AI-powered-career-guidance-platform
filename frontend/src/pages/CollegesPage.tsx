@@ -238,14 +238,14 @@ const CollegesPage: React.FC = () => {
 
   const getTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
-      iit: 'bg-blue-100 text-blue-800',
-      iim: 'bg-purple-100 text-purple-800',
-      nit: 'bg-green-100 text-green-800',
+      iit: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      iim: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      nit: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       iiit: 'bg-cyan-100 text-cyan-800',
-      medical: 'bg-red-100 text-red-800',
-      university: 'bg-indigo-100 text-indigo-800',
-      deemed: 'bg-teal-100 text-teal-800',
-      private: 'bg-pink-100 text-pink-800'
+      medical: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      university: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
+      deemed: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
+      private: 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300'
     };
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -285,7 +285,7 @@ const CollegesPage: React.FC = () => {
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-white/20 hover:bg-white/30 rounded-xl transition-colors"
+              className="flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-xl transition-colors"
             >
               <Filter size={20} />
               Filters
@@ -307,7 +307,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All Types</option>
                       {(filterOptions.types || []).map(type => (
@@ -317,7 +317,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All Categories</option>
                       {(filterOptions.categories || []).map(cat => (
@@ -327,7 +327,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedState}
                       onChange={(e) => setSelectedState(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All States</option>
                       {(filterOptions.states || []).map(state => (
@@ -337,7 +337,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="ranking" className="text-gray-800 dark:text-gray-100">NIRF Ranking</option>
                       <option value="rating" className="text-gray-800 dark:text-gray-100">Highest Rating</option>

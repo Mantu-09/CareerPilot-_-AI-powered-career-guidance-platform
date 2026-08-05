@@ -731,14 +731,14 @@ const TeacherProfile: React.FC = () => {
                   <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Mail className="w-5 h-5 text-gray-400" />
                     <div>
-                      <p className="text-sm text-gray-500">Email</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Email</p>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{profile.email || 'Not set'}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <Phone className="w-5 h-5 text-gray-400" />
                     <div>
-                      <p className="text-sm text-gray-500">Phone</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Phone</p>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{profile.phone || 'Not set'}</p>
                     </div>
                   </div>
@@ -842,7 +842,7 @@ const TeacherProfile: React.FC = () => {
                             title="Cancel"
                             aria-label="Cancel LinkedIn edit"
                             onClick={() => setEditingLinkedin(false)}
-                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 rounded-lg"
+                            className="p-1.5 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                           >
                             <X size={16} />
                           </button>
@@ -897,7 +897,7 @@ const TeacherProfile: React.FC = () => {
                           </span>
                         ))
                       ) : (
-                        <span className="text-sm text-gray-500">Not set</span>
+                        <span className="text-sm text-gray-500 dark:text-gray-400">Not set</span>
                       )}
                     </div>
                   </div>
@@ -921,7 +921,7 @@ const TeacherProfile: React.FC = () => {
                     <MapPin className="w-5 h-5 text-gray-400" />
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{location}</p>
-                      <p className="text-sm text-gray-500">{profile.country}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{profile.country}</p>
                     </div>
                   </div>
                 </div>
@@ -953,10 +953,10 @@ const TeacherProfile: React.FC = () => {
                         <span
                           className={`px-2 py-0.5 rounded-full ${
                             subject.level === 'Expert'
-                              ? 'bg-green-100 text-green-700'
+                              ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300'
                               : subject.level === 'Advanced'
-                              ? 'bg-blue-100 text-blue-700'
-                              : 'bg-yellow-100 text-yellow-700'
+                              ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300'
+                              : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300'
                           }`}
                         >
                           {subject.level}
@@ -997,7 +997,7 @@ const TeacherProfile: React.FC = () => {
                         <div className="flex-1">
                           <h4 className="font-semibold text-gray-800 dark:text-gray-100">{edu.degree}</h4>
                           <p className="text-gray-600">{edu.institution}</p>
-                          {edu.year && <p className="text-sm text-gray-500">{edu.year}</p>}
+                          {edu.year && <p className="text-sm text-gray-500 dark:text-gray-400">{edu.year}</p>}
                         </div>
                         <button title="Edit education" aria-label="Edit education" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                           <Edit2 size={16} />
@@ -1023,7 +1023,7 @@ const TeacherProfile: React.FC = () => {
                     </div>
                     <div>
                       <h4 className="font-semibold text-gray-800 dark:text-gray-100">{profile.qualifications}</h4>
-                      <p className="text-sm text-gray-500">Highest Qualification</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Highest Qualification</p>
                     </div>
                   </div>
                 </div>
@@ -1048,9 +1048,9 @@ const TeacherProfile: React.FC = () => {
                         <div className="flex-1">
                           <h4 className="font-semibold text-gray-800 dark:text-gray-100">{cert.name}</h4>
                           <p className="text-gray-600">{cert.issuer}</p>
-                          {cert.year && <p className="text-sm text-gray-500">{cert.year}</p>}
+                          {cert.year && <p className="text-sm text-gray-500 dark:text-gray-400">{cert.year}</p>}
                         </div>
-                        <button title="Edit certification" aria-label="Edit certification" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
+                        <button title="Edit certification" aria-label="Edit certification" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                           <Edit2 size={16} />
                         </button>
                       </div>
@@ -1086,9 +1086,9 @@ const TeacherProfile: React.FC = () => {
                       <div className="flex-1">
                         <h4 className="font-semibold text-gray-800 dark:text-gray-100">{exp.role}</h4>
                         <p className="text-gray-600">{exp.organization}</p>
-                        {exp.duration && <p className="text-sm text-gray-500">{exp.duration}</p>}
+                        {exp.duration && <p className="text-sm text-gray-500 dark:text-gray-400">{exp.duration}</p>}
                       </div>
-                      <button title="Edit experience" aria-label="Edit experience" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
+                      <button title="Edit experience" aria-label="Edit experience" className="p-2 text-gray-400 hover:text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                         <Edit2 size={16} />
                       </button>
                     </div>
@@ -1113,7 +1113,7 @@ const TeacherProfile: React.FC = () => {
               setIsEditing(false);
               setEditForm(profile);
             }}
-            className="px-6 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+            className="px-6 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
           >
             Cancel
           </button>
@@ -1282,7 +1282,7 @@ const TeacherProfile: React.FC = () => {
               )}
             </div>
             <div className="p-6 border-t border-gray-100 flex gap-3">
-              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+              <button onClick={() => setShowAddModal(false)} className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                 Cancel
               </button>
               <button onClick={handleAddItem} className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">

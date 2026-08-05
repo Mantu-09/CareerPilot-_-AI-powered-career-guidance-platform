@@ -119,7 +119,7 @@ const ProfileCompletionPage: React.FC = () => {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ delay: 0.2, type: 'spring' }}
-            className="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6"
+            className="w-24 h-24 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center mx-auto mb-6"
           >
             <CheckCircle2 className="w-12 h-12" />
           </motion.div>

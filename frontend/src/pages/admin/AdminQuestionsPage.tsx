@@ -75,7 +75,7 @@ const QuestionForm: React.FC<{
         </div>
         <div className="flex items-center gap-3">
           <button onClick={() => setShowHindi(!showHindi)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${showHindi ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-gray-200 dark:border-gray-600 text-gray-500'}`}>
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${showHindi ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400'}`}>
             🇮🇳 Hindi Fields
           </button>
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
@@ -95,14 +95,14 @@ const QuestionForm: React.FC<{
       {/* Question Text */}
       <div className="grid grid-cols-1 gap-3" style={{ gridTemplateColumns: showHindi ? '1fr 1fr' : '1fr' }}>
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Question (English) *</label>
+          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Question (English) *</label>
           <textarea value={form.questionTextEn} onChange={e => setField('questionTextEn', e.target.value)}
             rows={3} placeholder="Enter question text in English..."
             className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         {showHindi && (
           <div>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Question (Hindi)</label>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Question (Hindi)</label>
             <textarea value={form.questionTextHi} onChange={e => setField('questionTextHi', e.target.value)}
               rows={3} placeholder="प्रश्न हिंदी में लिखें..."
               className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
@@ -112,13 +112,13 @@ const QuestionForm: React.FC<{
 
       {/* Options */}
       <div className="space-y-3">
-        <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider">Options *</label>
+        <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Options *</label>
         {OPTIONS.map(opt => (
           <div key={opt} className="flex items-center gap-3">
             {/* Correct answer selector */}
             <button
               onClick={() => setField('correctOption', opt)}
-              className={`w-9 h-9 rounded-xl border-2 flex items-center justify-center text-sm font-bold flex-shrink-0 transition-all ${form.correctOption === opt ? OPTION_COLORS[opt] : 'border-gray-200 dark:border-gray-600 text-gray-500 hover:border-gray-300'}`}
+              className={`w-9 h-9 rounded-xl border-2 flex items-center justify-center text-sm font-bold flex-shrink-0 transition-all ${form.correctOption === opt ? OPTION_COLORS[opt] : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:border-gray-300'}`}
               title={`Mark option ${opt} as correct`}
             >
               {opt}
@@ -148,14 +148,14 @@ const QuestionForm: React.FC<{
       {/* Explanation */}
       <div className={`grid gap-3`} style={{ gridTemplateColumns: showHindi ? '1fr 1fr' : '1fr' }}>
         <div>
-          <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Explanation (English)</label>
+          <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Explanation (English)</label>
           <textarea value={form.explanationEn} onChange={e => setField('explanationEn', e.target.value)}
             rows={2} placeholder="Explain why this is the correct answer..."
             className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         {showHindi && (
           <div>
-            <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5">Explanation (Hindi)</label>
+            <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Explanation (Hindi)</label>
             <textarea value={form.explanationHi} onChange={e => setField('explanationHi', e.target.value)}
               rows={2} placeholder="हिंदी में व्याख्या..."
               className="w-full px-4 py-2.5 rounded-xl border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/10 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
@@ -403,16 +403,16 @@ const AdminQuestionsPage: React.FC = () => {
         </button>
         <div className="flex-1 min-w-0">
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Manage Questions</h1>
-          {paper && <p className="text-sm text-gray-500 mt-0.5 truncate">{paper.title}</p>}
+          {paper && <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5 truncate">{paper.title}</p>}
         </div>
         <div className="flex items-center gap-3 flex-shrink-0">
           <div className="text-center">
             <div className="text-2xl font-bold text-indigo-600">{questions.length}</div>
-            <div className="text-xs text-gray-500">Questions</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Questions</div>
           </div>
           <div className="text-center">
             <div className="text-2xl font-bold text-emerald-600">{totalMarks}</div>
-            <div className="text-xs text-gray-500">Total Marks</div>
+            <div className="text-xs text-gray-500 dark:text-gray-400">Total Marks</div>
           </div>
         </div>
       </div>
@@ -475,18 +475,18 @@ const AdminQuestionsPage: React.FC = () => {
                           <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${OPTION_COLORS[q.correctOption]}`}>
                             {q.correctOption}
                           </span>
-                          <span className="text-xs text-gray-500">{q.marks} mark{q.marks !== 1 ? 's' : ''}</span>
+                          <span className="text-xs text-gray-500 dark:text-gray-400">{q.marks} mark{q.marks !== 1 ? 's' : ''}</span>
                           {q.negativeMarks > 0 && <span className="text-xs text-red-500">−{q.negativeMarks}</span>}
                           {q.section && <span className="text-xs text-gray-400">{q.section}</span>}
                         </div>
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
                         <button onClick={() => setEditingId(q.id)}
-                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 hover:text-indigo-600 hover:border-indigo-400 transition-all">
+                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-all">
                           <Edit2 size={14} />
                         </button>
                         <button onClick={() => handleDelete(q.id)}
-                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 hover:text-red-600 hover:border-red-400 transition-all">
+                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-red-600 hover:border-red-400 transition-all">
                           <Trash2 size={14} />
                         </button>
                       </div>

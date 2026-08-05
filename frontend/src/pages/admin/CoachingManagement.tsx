@@ -174,7 +174,7 @@ const TabButton: React.FC<{ active: boolean; onClick: () => void; icon: React.Re
     className={`flex items-center gap-2 px-4 py-3 font-medium transition-all border-b-2 ${
       active 
         ? 'border-purple-600 text-purple-600 bg-purple-50' 
-        : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:border-gray-600'
+        : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:border-gray-600'
     }`}
   >
     {icon}
@@ -210,10 +210,10 @@ const StatCard: React.FC<{ title: string; value: number | string; icon: React.Re
 const Badge: React.FC<{ children: React.ReactNode; variant: 'success' | 'warning' | 'error' | 'info' | 'default' }> = 
   ({ children, variant }) => {
   const colors = {
-    success: 'bg-green-100 text-green-700',
-    warning: 'bg-yellow-100 text-yellow-700',
-    error: 'bg-red-100 text-red-700',
-    info: 'bg-blue-100 text-blue-700',
+    success: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+    warning: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+    error: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
+    info: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
     default: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
   };
   return (
@@ -679,7 +679,7 @@ const CoachingManagement: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-semibold text-gray-900 dark:text-white">{institute.name}</p>
-                        <p className="text-sm text-gray-500">{institute.shortName || institute.slug}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{institute.shortName || institute.slug}</p>
                       </div>
                     </div>
                   </td>
@@ -732,7 +732,7 @@ const CoachingManagement: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleEditInstitute(institute)}
-                        className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                        className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                         title="Edit"
                       >
                         <Edit2 className="w-4 h-4 text-gray-600 dark:text-gray-300" />
@@ -771,7 +771,7 @@ const CoachingManagement: React.FC = () => {
             <button
               onClick={() => setInstitutesPage(p => Math.min(institutesTotalPages, p + 1))}
               disabled={institutesPage === institutesTotalPages}
-              className="p-2 hover:bg-gray-100 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -923,7 +923,7 @@ const CoachingManagement: React.FC = () => {
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               reviewsFilter === filter
                 ? 'bg-purple-600 text-white'
-                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
             }`}
           >
             {filter.charAt(0).toUpperCase() + filter.slice(1)}
@@ -961,7 +961,7 @@ const CoachingManagement: React.FC = () => {
                 </div>
                 {review.title && <h4 className="font-medium mb-2">{review.title}</h4>}
                 <p className="text-gray-600 dark:text-gray-300">{review.review}</p>
-                <div className="flex items-center gap-4 mt-3 text-sm text-gray-500">
+                <div className="flex items-center gap-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
                   {review.courseEnrolled && <span>Course: {review.courseEnrolled}</span>}
                   {review.yearEnrolled && <span>Year: {review.yearEnrolled}</span>}
                   <span>{new Date(review.createdAt).toLocaleDateString()}</span>
@@ -1020,7 +1020,7 @@ const CoachingManagement: React.FC = () => {
           <button
             onClick={() => setReviewsPage(p => Math.max(1, p - 1))}
             disabled={reviewsPage === 1}
-            className="p-2 hover:bg-gray-100 rounded-lg disabled:opacity-50"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -1030,7 +1030,7 @@ const CoachingManagement: React.FC = () => {
           <button
             onClick={() => setReviewsPage(p => Math.min(reviewsTotalPages, p + 1))}
             disabled={reviewsPage === reviewsTotalPages}
-            className="p-2 hover:bg-gray-100 rounded-lg disabled:opacity-50"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -1602,7 +1602,7 @@ const CoachingManagement: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowInstituteModal(false)}
-              className="px-6 py-2 border rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-6 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               Cancel
             </button>
@@ -1818,7 +1818,7 @@ const CoachingManagement: React.FC = () => {
                 else if (activeTab === 'reviews') fetchReviews();
                 else if (activeTab === 'statistics') fetchStatistics();
               }}
-              className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               title="Refresh"
             >
               <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />

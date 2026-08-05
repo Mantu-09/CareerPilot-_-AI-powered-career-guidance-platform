@@ -115,9 +115,9 @@ const SystemHealth: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
-      case 'healthy': return 'bg-green-100 text-green-800';
-      case 'degraded': return 'bg-yellow-100 text-yellow-800';
-      case 'down': return 'bg-red-100 text-red-800';
+      case 'healthy': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
+      case 'degraded': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300';
+      case 'down': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
@@ -214,7 +214,7 @@ const SystemHealth: React.FC = () => {
                 <Cpu size={24} className="text-blue-600" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">CPU Usage</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">CPU Usage</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{metrics.cpu.usage}%</p>
               </div>
             </div>
@@ -242,7 +242,7 @@ const SystemHealth: React.FC = () => {
                 <MemoryStick size={24} className="text-purple-600" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Memory</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Memory</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{metrics.memory.percentage.toFixed(1)}%</p>
               </div>
             </div>
@@ -270,7 +270,7 @@ const SystemHealth: React.FC = () => {
                 <HardDrive size={24} className="text-orange-600" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">Disk Usage</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Disk Usage</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{metrics.disk.percentage}%</p>
               </div>
             </div>
@@ -298,7 +298,7 @@ const SystemHealth: React.FC = () => {
                 <Database size={24} className="text-green-600" />
               </div>
               <div>
-                <p className="text-sm text-gray-500">DB Connections</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">DB Connections</p>
                 <p className="text-2xl font-bold text-gray-900 dark:text-white">{metrics.database.connections}</p>
               </div>
             </div>
@@ -318,7 +318,7 @@ const SystemHealth: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
         <div className="p-6 border-b border-gray-100 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Service Status</h3>
-          <p className="text-sm text-gray-500">Real-time status of all platform services</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Real-time status of all platform services</p>
         </div>
         <div className="divide-y divide-gray-100 dark:divide-gray-700">
           {loading ? (
@@ -338,7 +338,7 @@ const SystemHealth: React.FC = () => {
                   {getStatusIcon(service.status)}
                   <div>
                     <p className="font-medium text-gray-900 dark:text-white">{service.name}</p>
-                    <p className="text-sm text-gray-500">Port {service.port}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Port {service.port}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-6">
@@ -349,11 +349,11 @@ const SystemHealth: React.FC = () => {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-gray-500">Uptime</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Uptime</p>
                     <p className="font-medium text-gray-900 dark:text-white">{service.uptime}</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-gray-500">Version</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Version</p>
                     <p className="font-medium text-gray-600 dark:text-gray-300">{service.version || 'N/A'}</p>
                   </div>
                   <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusBadge(service.status)}`}>
@@ -370,25 +370,25 @@ const SystemHealth: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
             <Server size={24} className="text-blue-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Restart Services</p>
-            <p className="text-sm text-gray-500">Restart all services</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Restart all services</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
             <Database size={24} className="text-green-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Clear Cache</p>
-            <p className="text-sm text-gray-500">Clear system cache</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Clear system cache</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
             <Activity size={24} className="text-purple-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">View Logs</p>
-            <p className="text-sm text-gray-500">Check service logs</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Check service logs</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
             <Zap size={24} className="text-orange-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Run Diagnostics</p>
-            <p className="text-sm text-gray-500">Full system check</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">Full system check</p>
           </button>
         </div>
       </div>

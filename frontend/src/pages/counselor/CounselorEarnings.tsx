@@ -47,13 +47,13 @@ const CounselorEarnings: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'completed':
-        return 'bg-green-100 text-green-700';
+        return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
       case 'processing':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       case 'pending':
-        return 'bg-amber-100 text-amber-700';
+        return 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
       case 'failed':
-        return 'bg-red-100 text-red-700';
+        return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
       default:
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
@@ -134,7 +134,7 @@ const CounselorEarnings: React.FC = () => {
             <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
               <ArrowUpRight className="w-6 h-6 text-emerald-600" />
             </div>
-            <span className="text-sm text-gray-500">This month</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">This month</span>
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.thisMonth.toLocaleString()}</p>
@@ -212,10 +212,10 @@ const CounselorEarnings: React.FC = () => {
           {filteredEarnings.map((earning) => (
             <div
               key={earning.id}
-              className="p-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
+              className="p-5 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
             >
               <div className="flex items-center space-x-4">
-                <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-gray-100 dark:bg-gray-800 rounded-lg flex items-center justify-center">
                   {getTypeIcon(earning.type)}
                 </div>
                 <div>
@@ -264,12 +264,12 @@ const CounselorEarnings: React.FC = () => {
                 </div>
                 <div>
                   <p className="font-medium text-gray-800 dark:text-gray-100">Bank Transfer</p>
-                  <p className="text-sm text-gray-500">HDFC Bank ****4521</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">HDFC Bank ****4521</p>
                 </div>
               </div>
               <span className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">Primary</span>
             </div>
-            <button className="w-full py-2 border border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded-lg hover:bg-gray-50 transition-colors">
+            <button className="w-full py-2 border border-dashed border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
               + Add Payment Method
             </button>
           </div>

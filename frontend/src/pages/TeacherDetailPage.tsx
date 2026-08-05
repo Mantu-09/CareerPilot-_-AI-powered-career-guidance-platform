@@ -568,14 +568,14 @@ const TeacherDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 animate-pulse">
         <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="h-64 bg-gray-200 rounded-xl mb-8" />
+          <div className="h-64 bg-gray-200 dark:bg-gray-700 rounded-xl mb-8" />
           <div className="grid grid-cols-3 gap-8">
             <div className="col-span-2 space-y-4">
-              <div className="h-8 bg-gray-200 rounded w-3/4" />
-              <div className="h-4 bg-gray-200 rounded w-1/2" />
-              <div className="h-32 bg-gray-200 rounded" />
+              <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-3/4" />
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+              <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded" />
             </div>
-            <div className="h-64 bg-gray-200 rounded" />
+            <div className="h-64 bg-gray-200 dark:bg-gray-700 rounded" />
           </div>
         </div>
       </div>
@@ -602,9 +602,9 @@ const TeacherDetailPage: React.FC = () => {
   const availability = parseAvailability(teacher.availability);
 
   const teachingModeLabel = {
-    online: { label: 'Online Only', icon: 'ðŸ’»', color: 'bg-blue-100 text-blue-700' },
-    offline: { label: 'In-Person Only', icon: 'ðŸ ', color: 'bg-green-100 text-green-700' },
-    both: { label: 'Online & In-Person', icon: 'ðŸ”„', color: 'bg-purple-100 text-purple-700' },
+    online: { label: 'Online Only', icon: 'ðŸ’»', color: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300' },
+    offline: { label: 'In-Person Only', icon: 'ðŸ ', color: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' },
+    both: { label: 'Online & In-Person', icon: 'ðŸ”„', color: 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' },
   };
 
   const currentMode = teachingModeLabel[teacher.teaching_mode as keyof typeof teachingModeLabel] || teachingModeLabel.both;
@@ -766,7 +766,7 @@ const TeacherDetailPage: React.FC = () => {
                       <button 
                         onClick={handleShareTeacher}
                         aria-label="Share teacher profile" 
-                        className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50'}`}
+                        className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
                       >
                         {shareSuccess ? (
                           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -943,7 +943,7 @@ const TeacherDetailPage: React.FC = () => {
                               key={i}
                               onClick={() => setCarouselIndex(i)}
                               className={`transition-all rounded-full ${
-                                i === carouselIndex ? 'w-6 h-2.5 bg-white dark:bg-gray-800' : 'w-2.5 h-2.5 bg-white/50 hover:bg-white/70'
+                                i === carouselIndex ? 'w-6 h-2.5 bg-white dark:bg-gray-800' : 'w-2.5 h-2.5 bg-white dark:bg-gray-800/50 hover:bg-white/70'
                               }`}
                               aria-label={`Go to slide ${i + 1}`}
                             />
@@ -971,7 +971,7 @@ const TeacherDetailPage: React.FC = () => {
                             className={`bg-gradient-to-br ${gradientClass} rounded-2xl p-5 text-left text-white transition-transform hover:scale-[1.03] hover:shadow-xl dark:shadow-gray-900/40 relative overflow-hidden group`}
                           >
                             {/* "Ad" badge */}
-                            <span className="absolute top-3 left-3 bg-white/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
+                            <span className="absolute top-3 left-3 bg-white dark:bg-gray-800/20 text-white text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-sm">
                               {isStory ? 'ðŸ†' : 'Ad'}
                             </span>
 
@@ -1247,7 +1247,7 @@ const TeacherDetailPage: React.FC = () => {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${teacher.city}, ${teacher.state}, India`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 transition-colors"
+                        className="flex items-center justify-center gap-2 px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -1478,7 +1478,7 @@ const TeacherDetailPage: React.FC = () => {
                               setShowReviewForm(false);
                               setNewReview({ rating: 0, comment: '', teaching_quality: 0, communication: 0, punctuality: 0, knowledge: 0 });
                             }}
-                            className="px-4 py-2 text-gray-600 hover:text-gray-800 dark:text-gray-100"
+                            className="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:text-gray-100"
                           >
                             Cancel
                           </button>
@@ -1524,7 +1524,7 @@ const TeacherDetailPage: React.FC = () => {
                               </div>
                               <div>
                                 <p className="font-medium text-gray-900 dark:text-white">{review.student_name || 'Student'}</p>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-gray-500 dark:text-gray-400">
                                   {new Date(review.created_at).toLocaleDateString('en-IN', {
                                     year: 'numeric',
                                     month: 'short',
@@ -1654,7 +1654,7 @@ const TeacherDetailPage: React.FC = () => {
                                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                                     selectedYear === yr
                                       ? 'bg-amber-500 text-white'
-                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                                   }`}
                                 >
                                   {yr}
@@ -1761,7 +1761,7 @@ const TeacherDetailPage: React.FC = () => {
                 </a>
                 <a
                   href={`mailto:${teacher.email}?subject=Inquiry about Tuition Classes&body=Hi ${teacher.name},%0D%0A%0D%0AI found your profile on CarrierPilot and I'm interested in taking tuition classes.%0D%0A%0D%0APlease let me know your availability.%0D%0A%0D%0AThank you!`}
-                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 transition-colors"
+                  className="w-full flex items-center justify-center gap-2 py-3 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                 >
                   <MailIcon />
                   Send Email
@@ -1803,8 +1803,8 @@ const TeacherDetailPage: React.FC = () => {
                   {similarTeachers.map((t) => (
                     <Link
                       key={t.id}
-                      to={`/teachers/${t.id} dark:hover:bg-gray-700`}
-                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors"
+                      to={`/teachers/${t.id}`}
+                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
                     >
                       <div className="w-12 h-12 rounded-full overflow-hidden flex-shrink-0 bg-gradient-to-br from-blue-500 to-indigo-600">
                         {t.profile_image ? (
@@ -1827,7 +1827,7 @@ const TeacherDetailPage: React.FC = () => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-gray-900 dark:text-white truncate">{t.name}</p>
-                        <p className="text-sm text-gray-500 truncate">{parseJSON(t.subjects).slice(0, 2).join(', ')}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{parseJSON(t.subjects).slice(0, 2).join(', ')}</p>
                       </div>
                       <div className="flex items-center gap-1">
                         <StarIcon filled />

@@ -397,7 +397,7 @@ const DashboardOverview: React.FC = () => {
     { label: 'Add User', icon: UserPlus, color: 'bg-blue-100 text-blue-600 hover:bg-blue-200' },
     { label: 'View Reports', icon: FileText, color: 'bg-green-100 text-green-600 hover:bg-green-200' },
     { label: 'Manage Teachers', icon: GraduationCap, color: 'bg-purple-100 text-purple-600 hover:bg-purple-200' },
-    { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200' }
+    { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600' }
   ];
 
   return (
@@ -454,7 +454,7 @@ const DashboardOverview: React.FC = () => {
             </div>
             <div className="space-y-2">
               <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</h3>
-              <p className="text-sm text-gray-500">{stat.title}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{stat.title}</p>
             </div>
             <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
               <MiniLineChart 
@@ -502,7 +502,7 @@ const DashboardOverview: React.FC = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Weekly Signups</h2>
-              <p className="text-sm text-gray-500">User registrations over the past week</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">User registrations over the past week</p>
             </div>
             <div className="flex items-center gap-2 text-green-600 bg-green-50 px-3 py-1 rounded-full">
               <TrendingUp className="w-4 h-4" />
@@ -586,11 +586,11 @@ const DashboardOverview: React.FC = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <role.icon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                      <span className="text-sm font-medium text-gray-700">{role.label}</span>
+                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{role.label}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-bold text-gray-900 dark:text-white">{role.count.toLocaleString()}</span>
-                      <span className="text-xs text-gray-500">({percentage}%)</span>
+                      <span className="text-xs text-gray-500 dark:text-gray-400">({percentage}%)</span>
                     </div>
                   </div>
                   <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -622,9 +622,9 @@ const DashboardOverview: React.FC = () => {
             {stats.topColleges.map((college, index) => (
               <div key={college.name} className="flex items-center gap-4">
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm font-bold ${
-                  index === 0 ? 'bg-yellow-100 text-yellow-700' :
+                  index === 0 ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
                   index === 1 ? 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' :
-                  index === 2 ? 'bg-orange-100 text-orange-700' :
+                  index === 2 ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300' :
                   'bg-blue-50 text-blue-600'
                 }`}>
                   {index + 1}
@@ -632,7 +632,7 @@ const DashboardOverview: React.FC = () => {
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-medium text-gray-900 dark:text-white">{college.name}</span>
-                    <div className="flex items-center gap-3 text-xs text-gray-500">
+                    <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-400">
                       <span className="flex items-center gap-1">
                         <Eye className="w-3 h-3" /> {(college.views / 1000).toFixed(1)}K
                       </span>
@@ -670,7 +670,7 @@ const DashboardOverview: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-gray-900 dark:text-white">{activity.message}</p>
                   {activity.user && (
-                    <p className="text-xs text-gray-500 mt-0.5">{activity.user}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{activity.user}</p>
                   )}
                 </div>
                 <span className="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">{activity.time}</span>
@@ -703,7 +703,7 @@ const DashboardOverview: React.FC = () => {
                 {getNotificationIcon(notification.type)}
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-gray-900 dark:text-white">{notification.message}</p>
-                  <span className="text-xs text-gray-500">{notification.time}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{notification.time}</span>
                 </div>
               </div>
             ))}

@@ -118,7 +118,7 @@ const LoginPage: React.FC = () => {
             className="hidden lg:block"
           >
             <div className="bg-gradient-to-br from-primary-600 to-blue-700 rounded-3xl p-10 text-white relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+              <div className="absolute top-0 right-0 w-40 h-40 bg-white dark:bg-gray-800/10 rounded-full blur-3xl"></div>
               <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-400/20 rounded-full blur-2xl"></div>
               
               <div className="relative">

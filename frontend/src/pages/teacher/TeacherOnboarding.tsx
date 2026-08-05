@@ -462,7 +462,7 @@ const TeacherOnboarding: React.FC = () => {
                     placeholder="e.g. Kumar's Coaching Center (optional)"
                   />
                 </div>
-                <p className="text-xs text-gray-500 mt-1">Leave blank if you teach independently</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Leave blank if you teach independently</p>
               </div>
 
               <div>
@@ -556,7 +556,7 @@ const TeacherOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.subjects.includes(subject)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {subject}
@@ -577,7 +577,7 @@ const TeacherOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.grades.includes(grade)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {grade}
@@ -695,7 +695,7 @@ const TeacherOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ID Proof *</label>
-                <p className="text-sm text-gray-500 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
                   errors.idProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
@@ -718,7 +718,7 @@ const TeacherOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Qualification Certificate *</label>
-                <p className="text-sm text-gray-500 mb-2">Degree certificate or marksheet</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Degree certificate or marksheet</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
                   errors.qualificationProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
@@ -741,7 +741,7 @@ const TeacherOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Experience Proof (Optional)</label>
-                <p className="text-sm text-gray-500 mb-2">Experience letter, appointment letter, or any proof of teaching experience</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Experience letter, appointment letter, or any proof of teaching experience</p>
                 <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer">
                   <input
                     type="file"
@@ -799,7 +799,7 @@ const TeacherOnboarding: React.FC = () => {
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

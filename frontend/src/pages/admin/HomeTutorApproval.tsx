@@ -319,12 +319,12 @@ useEffect(() => {
           className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-gray-100 rounded-lg">
-              <Users className="w-5 h-5 text-gray-600" />
+            <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
+              <Users className="w-5 h-5 text-gray-600 dark:text-gray-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.total}</p>
-              <p className="text-sm text-gray-500">Total</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total</p>
             </div>
           </div>
         </motion.div>
@@ -522,7 +522,7 @@ useEffect(() => {
                           )}
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{tutor.full_name}</p>
-                            <p className="text-sm text-gray-500">{tutor.email}</p>
+                            <p className="text-sm text-gray-500 dark:text-gray-400">{tutor.email}</p>
                           </div>
                         </div>
                       </td>
@@ -595,7 +595,7 @@ useEffect(() => {
                           </button>
                           <button
                             onClick={() => setExpandedRow(expandedRow === tutor.id ? null : tutor.id)}
-                            className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                             title={expandedRow === tutor.id ? "Collapse" : "Expand details"}
                           >
                             {expandedRow === tutor.id ? (
@@ -720,7 +720,7 @@ useEffect(() => {
                 </div>
                 <button
                   onClick={() => setShowViewModal(false)}
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                   title="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -827,14 +827,14 @@ useEffect(() => {
                 {/* Bio */}
                 <div className="md:col-span-2 space-y-4">
                   <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Bio</h3>
-                  <p className="text-sm text-gray-600">{selectedTutor.bio}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">{selectedTutor.bio}</p>
                 </div>
 
                 {/* Teaching Methodology */}
                 {selectedTutor.teaching_methodology && (
                   <div className="md:col-span-2 space-y-4">
                     <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Teaching Methodology</h3>
-                    <p className="text-sm text-gray-600">{selectedTutor.teaching_methodology}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{selectedTutor.teaching_methodology}</p>
                   </div>
                 )}
 
@@ -847,7 +847,7 @@ useEffect(() => {
                         href={selectedTutor.id_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
                         <FileText className="w-5 h-5 text-indigo-600" />
                         <span className="text-sm">ID Proof</span>
@@ -858,7 +858,7 @@ useEffect(() => {
                         href={selectedTutor.education_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
                         <GraduationCap className="w-5 h-5 text-emerald-600" />
                         <span className="text-sm">Education Proof</span>
@@ -869,7 +869,7 @@ useEffect(() => {
                         href={selectedTutor.address_proof_image} 
                         target="_blank" 
                         rel="noopener noreferrer"
-                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 transition-colors"
+                        className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
                       >
                         <MapPinned className="w-5 h-5 text-purple-600" />
                         <span className="text-sm">Address Proof</span>
@@ -907,7 +907,7 @@ useEffect(() => {
               <div className="flex justify-end gap-3 mt-6 pt-4 border-t">
                 <button
                   onClick={() => setShowViewModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                 >
                   Close
                 </button>
@@ -963,7 +963,7 @@ useEffect(() => {
                 )}
                 <div>
                   <p className="font-medium text-gray-900 dark:text-white">{selectedTutor.full_name}</p>
-                  <p className="text-sm text-gray-500">{selectedTutor.email}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{selectedTutor.email}</p>
                 </div>
               </div>
 
@@ -1059,7 +1059,7 @@ useEffect(() => {
                 <button
                   onClick={() => setShowReviewModal(false)}
                   disabled={reviewSubmitting}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-50"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors disabled:opacity-50"
                 >
                   Cancel
                 </button>

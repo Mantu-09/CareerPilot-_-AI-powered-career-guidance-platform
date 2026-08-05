@@ -248,7 +248,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
   if (loading) {
     return (
       <div className="animate-pulse space-y-4">
-        <div className="h-10 bg-gray-200 rounded w-1/3"></div>
+        <div className="h-10 bg-gray-200 dark:bg-gray-700 rounded w-1/3"></div>
         <div className="grid gap-4">
           {[1, 2, 3].map(i => (
             <div key={i} className="h-24 bg-gray-100 dark:bg-gray-800 rounded-xl"></div>
@@ -264,7 +264,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Room Management</h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {rooms.length} rooms • {totalBeds} total beds • {availableBeds} available
           </p>
         </div>
@@ -494,7 +494,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                 <button
                   type="button"
                   onClick={cancelForm}
-                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 transition"
+                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition"
                 >
                   Cancel
                 </button>
@@ -516,7 +516,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
         <div className="text-center py-12 bg-gray-50 dark:bg-gray-900 rounded-xl">
           <Bed className="w-12 h-12 mx-auto text-gray-300 mb-3" />
           <h4 className="font-medium text-gray-700 dark:text-gray-300 mb-1">No Rooms Added Yet</h4>
-          <p className="text-sm text-gray-500 mb-4">
+          <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
             Add different room types with their prices and availability
           </p>
           {!readOnly && (
@@ -539,7 +539,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     <span className="text-2xl">{type.icon}</span>
                     <div>
                       <h4 className="font-semibold text-gray-900 dark:text-white">{type.label}</h4>
-                      <p className="text-sm text-gray-500">
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
                         {roomsByType[type.value].length} room(s) • 
                         {roomsByType[type.value].reduce((sum, r) => sum + r.available_beds, 0)} beds available
                       </p>
@@ -557,9 +557,9 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                   <div key={room.id} className={`p-4 flex items-center justify-between hover:bg-gray-50 dark:hover:bg-gray-700 ${room.is_available === false ? 'opacity-60' : ''}`}>
                     <div className="flex items-center gap-4">
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                        getRoomStatus(room) === 'available' ? 'bg-green-100 text-green-700' :
-                        getRoomStatus(room) === 'booked' ? 'bg-red-100 text-red-700' :
-                        'bg-amber-100 text-amber-700'
+                        getRoomStatus(room) === 'available' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' :
+                        getRoomStatus(room) === 'booked' ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300' :
+                        'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'
                       }`}>
                         <Bed className="w-5 h-5" />
                       </div>
@@ -578,7 +578,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                             );
                           })()}
                         </div>
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                           Floor {room.floor_number} • {room.available_beds}/{room.total_beds} beds available
                           {room.is_ac && ' • AC'}
                           {room.is_attached_bathroom && ' • Attached Bath'}

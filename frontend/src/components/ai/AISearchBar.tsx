@@ -133,7 +133,7 @@ const AISearchBar: React.FC<{
           ${modal
             ? 'bg-white dark:bg-slate-900 rounded-2xl shadow-2xl shadow-indigo-500/10 dark:shadow-indigo-500/5 border border-slate-200/60 dark:border-slate-700/60 ring-1 ring-indigo-500/10 px-5 py-4'
             : compact
-              ? 'bg-white dark:bg-gray-800 border-2 border-gray-200 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-3 py-2'
+              ? 'bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-3 py-2'
               : 'bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 rounded-xl shadow-sm focus-within:border-blue-500 focus-within:shadow-md px-4 py-3'
           }`}
         >
@@ -167,8 +167,8 @@ const AISearchBar: React.FC<{
               ${modal
                 ? 'text-base text-slate-800 dark:text-slate-100'
                 : compact
-                  ? 'text-sm text-gray-800'
-                  : 'text-base text-gray-800'
+                  ? 'text-sm text-gray-800 dark:text-gray-100'
+                  : 'text-base text-gray-800 dark:text-gray-100'
               }`}
           />
 

@@ -224,7 +224,7 @@ const SettingsPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Change Password</h3>
-                      <p className="text-sm text-gray-500">Update your password regularly for security</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Update your password regularly for security</p>
                     </div>
                   </div>
 
@@ -322,7 +322,7 @@ const SettingsPage: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Two-Factor Authentication</h3>
-                        <p className="text-sm text-gray-500">Add an extra layer of security</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Add an extra layer of security</p>
                       </div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -332,7 +332,7 @@ const SettingsPage: React.FC = () => {
                         onChange={(e) => setPreferences({ ...preferences, twoFactorEnabled: e.target.checked })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                     </label>
                   </div>
                 </div>
@@ -345,13 +345,13 @@ const SettingsPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Sessions</h3>
-                      <p className="text-sm text-gray-500">Manage your active login sessions</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Manage your active login sessions</p>
                     </div>
                   </div>
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl flex items-center justify-between">
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">Current Session</p>
-                      <p className="text-sm text-gray-500">Windows • Chrome • Active Now</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Windows • Chrome • Active Now</p>
                     </div>
                     <span className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">Active</span>
                   </div>
@@ -377,7 +377,7 @@ const SettingsPage: React.FC = () => {
                         <item.icon className="w-5 h-5 text-gray-400" />
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">{item.label}</p>
-                          <p className="text-sm text-gray-500">{item.desc}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{item.desc}</p>
                         </div>
                       </div>
                       <label className="relative inline-flex items-center cursor-pointer">
@@ -387,7 +387,7 @@ const SettingsPage: React.FC = () => {
                           onChange={(e) => setNotifications({ ...notifications, [item.key]: e.target.checked })}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
+                        <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600"></div>
                       </label>
                     </div>
                   ))}
@@ -504,7 +504,7 @@ const SettingsPage: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 transition-colors"
+                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 Cancel
               </button>

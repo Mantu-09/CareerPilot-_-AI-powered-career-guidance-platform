@@ -96,7 +96,7 @@ const TeacherMaterials: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.totalMaterials}</p>
-              <p className="text-sm text-gray-500">Total Materials</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Materials</p>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@ const TeacherMaterials: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.totalDownloads}</p>
-              <p className="text-sm text-gray-500">Downloads</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Downloads</p>
             </div>
           </div>
         </div>
@@ -118,14 +118,14 @@ const TeacherMaterials: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.totalViews}</p>
-              <p className="text-sm text-gray-500">Views</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Views</p>
             </div>
           </div>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <p className="text-sm text-gray-500">Storage</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Storage</p>
               <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{stats.storageUsed} / {stats.storageTotal}</p>
             </div>
             <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -159,7 +159,7 @@ const TeacherMaterials: React.FC = () => {
               className={`p-4 rounded-xl border-2 transition-all text-left ${
                 selectedFolder === folder.name 
                   ? 'border-indigo-500 bg-indigo-50' 
-                  : 'border-gray-100 hover:border-gray-200 dark:border-gray-700 hover:bg-gray-50'
+                  : 'border-gray-100 hover:border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700'
               }`}
             >
               <div className="flex items-center gap-3 mb-2">
@@ -169,7 +169,7 @@ const TeacherMaterials: React.FC = () => {
                 <ChevronRight className="w-4 h-4 text-gray-400 ml-auto" />
               </div>
               <h4 className="font-medium text-gray-800 dark:text-gray-100">{folder.name}</h4>
-              <p className="text-sm text-gray-500">{folder.itemCount} items</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{folder.itemCount} items</p>
             </button>
           ))}
         </div>
@@ -190,7 +190,7 @@ const TeacherMaterials: React.FC = () => {
             />
           </div>
           <div className="flex gap-2">
-            <button className="flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+            <button className="flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
               <Filter size={18} />
               Filter
             </button>
@@ -228,7 +228,7 @@ const TeacherMaterials: React.FC = () => {
                     </button>
                   </div>
                   <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-1 truncate">{material.name}</h4>
-                  <p className="text-sm text-gray-500 mb-3">{material.folder} • {material.size}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">{material.folder} • {material.size}</p>
                   <div className="flex items-center justify-between text-xs text-gray-400 dark:text-gray-500">
                     <div className="flex items-center gap-3">
                       <span className="flex items-center gap-1">
@@ -271,7 +271,7 @@ const TeacherMaterials: React.FC = () => {
                           <span className="font-medium text-gray-800 dark:text-gray-100">{material.name}</span>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{material.folder}</td>
+                      <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{material.folder}</td>
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{material.size}</td>
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{material.views}</td>
                       <td className="px-4 py-3 text-gray-600 dark:text-gray-300">{material.downloads}</td>
@@ -319,7 +319,7 @@ const TeacherMaterials: React.FC = () => {
               <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-8 text-center hover:border-indigo-500 transition-colors cursor-pointer">
                 <Upload className="w-12 h-12 text-gray-400 mx-auto mb-4" />
                 <p className="text-gray-600 dark:text-gray-300 mb-2">Drag and drop files here</p>
-                <p className="text-sm text-gray-500 mb-4">or</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">or</p>
                 <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
                   Browse Files
                 </button>
@@ -346,7 +346,7 @@ const TeacherMaterials: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowUploadModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
@@ -367,7 +367,7 @@ const TeacherMaterials: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Create New Folder</h2>
-              <button onClick={() => setShowCreateFolderModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => setShowCreateFolderModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -395,7 +395,7 @@ const TeacherMaterials: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowCreateFolderModal(false)}
-                className="flex-1 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

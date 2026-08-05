@@ -349,7 +349,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               <div className="flex-1 flex flex-col justify-center">
                 {/* Badge */}
                 {sampleAds[currentIndex].badge && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 w-fit">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white dark:bg-gray-800/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 w-fit">
                     {sampleAds[currentIndex].badge === 'LIMITED TIME' && <Clock className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'TRENDING' && <Zap className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'FREE' && <Gift className="w-3 h-3" />}
@@ -439,13 +439,13 @@ const AdBanner: React.FC<AdBannerProps> = ({
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
+          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
         >
           <ChevronLeft className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
+          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white/30 transition-all z-10"
         >
           <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
@@ -459,7 +459,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               className={`h-1.5 rounded-full transition-all ${
                 index === currentIndex 
                   ? 'w-6 bg-white dark:bg-gray-800' 
-                  : 'w-1.5 bg-white/50 hover:bg-white/70'
+                  : 'w-1.5 bg-white dark:bg-gray-800/50 hover:bg-white/70'
               }`}
             />
           ))}
@@ -520,7 +520,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
         <div className="relative p-4 sm:p-6 md:p-8 flex flex-col md:flex-row items-center gap-4 sm:gap-6">
           {/* Content */}
           <div className="flex-1 text-center md:text-left">
-            <span className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 sm:mb-3">
+            <span className="inline-flex items-center gap-1 px-2 sm:px-3 py-1 bg-white dark:bg-gray-800/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 sm:mb-3">
               {isSelfPromo ? <Sparkles className="w-3 h-3" /> : <Gift className="w-3 h-3" />}
               {isSelfPromo ? 'PLATFORM HIGHLIGHT' : 'SPECIAL OFFER'}
             </span>
@@ -534,7 +534,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                     <p className="text-xl sm:text-3xl font-bold text-yellow-300">{ad.discount}</p>
                     <p className="text-white/60 text-[10px] sm:text-xs">Discount</p>
                   </div>
-                  <div className="w-px h-8 sm:h-10 bg-white/20" />
+                  <div className="w-px h-8 sm:h-10 bg-white dark:bg-gray-800/20" />
                 </>
               ) : null}
               {ad.rating ? (
@@ -548,7 +548,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
               ) : null}
               {ad.expiresIn ? (
                 <>
-                  <div className="w-px h-8 sm:h-10 bg-white/20" />
+                  <div className="w-px h-8 sm:h-10 bg-white dark:bg-gray-800/20" />
                   <div className="text-center">
                     <p className="text-base sm:text-xl font-bold text-white flex items-center gap-1">
                       <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -609,7 +609,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-white/20 text-white text-xs font-bold rounded-full flex-shrink-0">
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-white dark:bg-gray-800/20 text-white text-xs font-bold rounded-full flex-shrink-0">
               <Zap className="w-3 h-3" />
               NEW
             </span>
@@ -624,7 +624,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href={isSelfPromo ? '/assessment' : '/premium'}
-              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 transition-all whitespace-nowrap"
+              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
             >
               {isSelfPromo ? 'Start Free' : 'Claim Now'}
             </a>
@@ -697,7 +697,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
         {showClose && (
           <button
             onClick={() => setIsVisible(false)}
-            className="absolute top-3 sm:top-4 right-3 sm:right-4 p-1.5 sm:p-2 bg-white/10 backdrop-blur-sm rounded-full text-white/60 hover:text-white transition-all"
+            className="absolute top-3 sm:top-4 right-3 sm:right-4 p-1.5 sm:p-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-white/60 hover:text-white transition-all"
           >
             <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
           </button>

@@ -210,7 +210,7 @@ const Analytics: React.FC = () => {
               <Activity size={24} className="text-blue-600" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Daily Active</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Daily Active</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.dailyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
@@ -227,7 +227,7 @@ const Analytics: React.FC = () => {
               <Users size={24} className="text-green-600" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Weekly Active</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Weekly Active</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.weeklyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
@@ -244,7 +244,7 @@ const Analytics: React.FC = () => {
               <UserCheck size={24} className="text-purple-600" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Monthly Active</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Monthly Active</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.monthlyActiveUsers.toLocaleString()}</p>
             </div>
           </div>
@@ -261,7 +261,7 @@ const Analytics: React.FC = () => {
               <Calendar size={24} className="text-orange-600" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Avg Session</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Avg Session</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.avgSessionDuration}</p>
             </div>
           </div>
@@ -278,7 +278,7 @@ const Analytics: React.FC = () => {
               <TrendingDown size={24} className="text-red-600" />
             </div>
             <div>
-              <p className="text-sm text-gray-500">Bounce Rate</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Bounce Rate</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{analytics.engagementMetrics.bounceRate}%</p>
             </div>
           </div>
@@ -296,7 +296,7 @@ const Analytics: React.FC = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Growth</h3>
-              <p className="text-sm text-gray-500">New registrations over time</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">New registrations over time</p>
             </div>
             <BarChart3 className="text-gray-400" />
           </div>
@@ -366,7 +366,7 @@ const Analytics: React.FC = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">User Distribution</h3>
-              <p className="text-sm text-gray-500">By role</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">By role</p>
             </div>
             <PieChart className="text-gray-400" />
           </div>
@@ -375,7 +375,7 @@ const Analytics: React.FC = () => {
               <div key={index}>
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{role.role}</span>
-                  <span className="text-sm text-gray-500">{role.count.toLocaleString()} ({role.percentage}%)</span>
+                  <span className="text-sm text-gray-500 dark:text-gray-400">{role.count.toLocaleString()} ({role.percentage}%)</span>
                 </div>
                 <div className="w-full h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                   <motion.div
@@ -407,7 +407,7 @@ const Analytics: React.FC = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Top Features</h3>
-              <p className="text-sm text-gray-500">Most used platform features</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Most used platform features</p>
             </div>
           </div>
           <div className="space-y-4">
@@ -418,7 +418,7 @@ const Analytics: React.FC = () => {
                   <span className="font-medium text-gray-800 dark:text-gray-100">{feature.feature}</span>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-sm text-gray-600">{feature.usage.toLocaleString()} uses</span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">{feature.usage.toLocaleString()} uses</span>
                   <div className={`flex items-center gap-1 text-sm ${feature.trend >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                     {feature.trend >= 0 ? <TrendingUp size={16} /> : <TrendingDown size={16} />}
                     {Math.abs(feature.trend)}%
@@ -439,14 +439,14 @@ const Analytics: React.FC = () => {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Retention Rate</h3>
-              <p className="text-sm text-gray-500">User retention over 6 weeks</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">User retention over 6 weeks</p>
             </div>
           </div>
           <div className="space-y-4">
             {analytics.retentionRate.map((week, index) => (
               <div key={index}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm text-gray-600">{week.week}</span>
+                  <span className="text-sm text-gray-600 dark:text-gray-400">{week.week}</span>
                   <span className="text-sm font-medium text-gray-800 dark:text-gray-100">{week.rate}%</span>
                 </div>
                 <div className="w-full h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">

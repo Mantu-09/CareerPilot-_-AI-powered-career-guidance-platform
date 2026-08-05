@@ -64,7 +64,7 @@ const SectionBarChart: React.FC<{ sections: Record<string, any> }> = ({ sections
           <div key={name}>
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{name}</span>
-              <span className="text-sm text-gray-500">{data.score}/{data.totalMarks} ({pct.toFixed(0)}%)</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">{data.score}/{data.totalMarks} ({pct.toFixed(0)}%)</span>
             </div>
             <div className="h-3 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
               <motion.div
@@ -131,9 +131,9 @@ const AnswerReviewItem: React.FC<{
           <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate">
             {getText(question.questionTextEn, question.questionTextHi)}
           </p>
-          <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500">
+          <div className="flex items-center gap-3 mt-0.5 text-xs text-gray-500 dark:text-gray-400">
             {isUnattempted ? (
-              <span className="flex items-center gap-1 text-gray-500"><MinusCircle size={11} /> Not attempted</span>
+              <span className="flex items-center gap-1 text-gray-500 dark:text-gray-400"><MinusCircle size={11} /> Not attempted</span>
             ) : isCorrect ? (
               <span className="flex items-center gap-1 text-emerald-600"><CheckCircle size={11} /> Correct</span>
             ) : (
@@ -347,7 +347,7 @@ const ExamResultPage: React.FC = () => {
               {/* Action buttons */}
               <div className="flex flex-wrap gap-3 mt-6">
                 <button onClick={handleDownload}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-white text-gray-800 rounded-xl font-semibold hover:bg-gray-50 transition-all">
+                  className="flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">
                   <Download size={16} /> Result Card
                 </button>
                 <button onClick={handleShareTwitter}
@@ -415,7 +415,7 @@ const ExamResultPage: React.FC = () => {
 
           <div className="space-y-3">
             {filteredQuestions.length === 0 ? (
-              <div className="text-center py-12 text-gray-500">
+              <div className="text-center py-12 text-gray-500 dark:text-gray-400">
                 <Target size={32} className="mx-auto mb-3 opacity-50" />
                 <p>No questions in this category</p>
               </div>
