@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import axios from 'axios';
 import { EmptyState } from '../components/common';
 import { getSEOMetadata, useSEO } from '../seo';
+import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 import {
   Search,
   MapPin,
@@ -589,6 +590,11 @@ const TeacherSearchPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ── AdSense Banner — between stats and listings ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <AdBannerHorizontal adSlot="1265536666" />
+      </div>
+
       {/* Filters & Results */}
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -791,8 +797,8 @@ const TeacherSearchPage: React.FC = () => {
                 ) : (
                   <div className="grid md:grid-cols-2 gap-6">
                     {filteredTeachers.map((teacher, index) => (
+                      <React.Fragment key={teacher.id}>
                       <motion.div
-                        key={teacher.id}
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -950,6 +956,13 @@ const TeacherSearchPage: React.FC = () => {
                         </div>
                         </div>
                       </motion.div>
+                        {/* In-feed ad after every 8th teacher — spans both columns */}
+                        {(index + 1) % 8 === 0 && (
+                          <div className="md:col-span-2">
+                            <AdBannerAuto adSlot="1918328690" />
+                          </div>
+                        )}
+                      </React.Fragment>
                     ))}
                   </div>
                 )}

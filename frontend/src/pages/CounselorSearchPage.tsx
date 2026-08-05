@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
+import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
 interface Counselor {
   id: string;
@@ -443,6 +444,11 @@ const CounselorSearchPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ── AdSense Banner — between stats and listings ── */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <AdBannerHorizontal adSlot="1265536666" />
+      </div>
+
       {/* Filters & Results */}
       <section className="py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -559,8 +565,8 @@ const CounselorSearchPage: React.FC = () => {
               ) : (
                 <div className="grid md:grid-cols-2 gap-6">
                   {filteredCounselors.map((counselor, index) => (
+                    <React.Fragment key={counselor.id}>
                     <motion.div
-                      key={counselor.id}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -655,6 +661,13 @@ const CounselorSearchPage: React.FC = () => {
                         <ChevronRight className="w-4 h-4" />
                       </button>
                     </motion.div>
+                      {/* In-feed ad after every 8th counselor — spans both columns */}
+                      {(index + 1) % 8 === 0 && (
+                        <div className="md:col-span-2">
+                          <AdBannerAuto adSlot="1918328690" />
+                        </div>
+                      )}
+                    </React.Fragment>
                   ))}
                 </div>
               )}

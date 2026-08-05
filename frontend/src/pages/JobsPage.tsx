@@ -22,6 +22,7 @@ import Footer from '../components/layout/Footer';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
+import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
 interface Job {
   id: string;
@@ -421,6 +422,11 @@ const JobsPage: React.FC = () => {
         </div>
       </section>
 
+      {/* ── AdSense Banner — between hero and job listings ── */}
+      <div className="container mx-auto px-4 pt-8">
+        <AdBannerHorizontal adSlot="1265536666" />
+      </div>
+
       {/* Main Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">
@@ -671,13 +677,13 @@ const JobsPage: React.FC = () => {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    {jobs.map(job => (
-                      <motion.div
-                        key={job.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 hover:shadow-md transition-all"
-                      >
+                    {jobs.map((job, jobIndex) => (
+                      <React.Fragment key={job.id}>
+                        <motion.div
+                          initial={{ opacity: 0, y: 20 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 hover:shadow-md transition-all"
+                        >
                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                           <div className="flex items-start gap-4 flex-1">
                             <div className="w-14 h-14 rounded-xl bg-indigo-100 flex items-center justify-center flex-shrink-0">
@@ -759,6 +765,11 @@ const JobsPage: React.FC = () => {
                           </div>
                         )}
                       </motion.div>
+                        {/* In-feed ad after every 8th job */}
+                        {(jobIndex + 1) % 8 === 0 && (
+                          <AdBannerAuto adSlot="1918328690" className="my-4" />
+                        )}
+                      </React.Fragment>
                     ))}
                   </div>
                 )}

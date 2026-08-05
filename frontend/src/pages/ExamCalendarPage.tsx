@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
 // â”€â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 interface Exam {
@@ -745,6 +746,9 @@ const ExamCalendarPage: React.FC = () => {
           </p>
         </div>
 
+        {/* ── AdSense Banner — between filters and exam grid ── */}
+        <AdBannerHorizontal adSlot="1265536666" className="mb-8" />
+
         {/* Cards View */}
         {viewMode === 'cards' && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -756,8 +760,8 @@ const ExamCalendarPage: React.FC = () => {
                 const regDays = getDaysUntil(exam.registrationEnd);
 
                 return (
-                  <motion.div
-                    key={exam.id}
+                  <React.Fragment key={exam.id}>
+                    <motion.div
                     layout
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -847,6 +851,13 @@ const ExamCalendarPage: React.FC = () => {
                       </div>
                     </div>
                   </motion.div>
+                    {/* In-feed ad after every 8th exam card */}
+                    {(i + 1) % 8 === 0 && (
+                      <div className="col-span-1 sm:col-span-2 lg:col-span-3">
+                        <AdBannerAuto adSlot="1918328690" />
+                      </div>
+                    )}
+                  </React.Fragment>
                 );
               })}
             </AnimatePresence>
