@@ -202,7 +202,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 transition flex items-center gap-2"
+              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Refresh

@@ -200,7 +200,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           <button
             onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-            className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
+            className="absolute top-3 right-3 p-2 bg-white dark:bg-gray-800/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
           >
             <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
               <HeartIcon filled={isWishlisted} />
@@ -315,7 +315,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         <button
           onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className="absolute top-3 right-3 p-2 bg-white/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
+          className="absolute top-3 right-3 p-2 bg-white dark:bg-gray-800/90 rounded-full shadow-md hover:bg-white dark:bg-gray-800 transition-colors"
         >
           <span className={isWishlisted ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}>
             <HeartIcon filled={isWishlisted} />
@@ -531,7 +531,7 @@ const FilterSidebar: React.FC<{
                   className={`px-3 py-2 rounded-lg text-xs font-medium transition-all flex-1 min-w-[70px] ${
                     filters.gender === option.value
                       ? 'bg-indigo-600 text-white shadow-md'
-                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 border border-gray-200 dark:border-gray-700'
+                      : 'bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                   }`}
                 >
                   {option.label}
@@ -559,7 +559,7 @@ const FilterSidebar: React.FC<{
                   className={`flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all ${
                     filters.roomType === type.value
                       ? 'bg-indigo-50 border-2 border-indigo-500'
-                      : 'bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 border-2 border-transparent hover:bg-gray-100'
+                      : 'bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 border-2 border-transparent hover:bg-gray-100 dark:hover:bg-gray-700'
                   }`}
                 >
                   <div className="flex items-center gap-2">
@@ -573,7 +573,7 @@ const FilterSidebar: React.FC<{
                     />
                     <span className="text-gray-800 dark:text-gray-100 text-sm font-medium">{type.label}</span>
                   </div>
-                  <span className="text-xs text-gray-500">{type.desc}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{type.desc}</span>
                 </label>
               ))}
             </div>
@@ -621,7 +621,7 @@ const FilterSidebar: React.FC<{
                   className={`py-1.5 text-xs rounded-lg font-medium transition-all ${
                     filters.minRent === range.min && filters.maxRent === range.max
                       ? 'bg-indigo-600 text-white'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                   }`}
                 >
                   {range.label}
@@ -651,7 +651,7 @@ const FilterSidebar: React.FC<{
                     className={`flex-1 py-2 rounded-lg text-xs font-medium transition-all ${
                       filters.foodAvailable === option.value
                         ? 'bg-indigo-600 text-white shadow-md'
-                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 border border-gray-200 dark:border-gray-700'
+                        : 'bg-gray-5 dark:hover:bg-gray-7000 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700'
                     }`}
                   >
                     {option.icon} {option.label}
@@ -671,7 +671,7 @@ const FilterSidebar: React.FC<{
                 <span className="text-gray-800 dark:text-gray-100 text-sm font-semibold flex items-center gap-1">
                   ✅ Verified Only
                 </span>
-                <span className="text-xs text-gray-500">Trusted properties</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">Trusted properties</span>
               </div>
             </label>
           </div>
@@ -932,7 +932,7 @@ const AccommodationSearchPage: React.FC = () => {
                   setSearchQuery(city.name);
                   setFilters(prev => ({ ...prev, city: city.name }));
                 }}
-                className="px-4 py-1.5 bg-white/20 hover:bg-white/30 rounded-full text-sm transition-colors"
+                className="px-4 py-1.5 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-full text-sm transition-colors"
               >
                 {city.name}
               </button>
@@ -954,13 +954,13 @@ const AccommodationSearchPage: React.FC = () => {
           >
             <div className="flex items-center justify-between p-5 md:p-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                <div className="w-14 h-14 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
                   <span className="text-3xl">🤝</span>
                 </div>
                 <div className="text-white">
                   <h3 className="text-xl font-bold flex items-center gap-2">
                     Find Roommate 
-                    <span className="text-xs bg-white/30 px-2 py-0.5 rounded-full font-normal">NEW</span>
+                    <span className="text-xs bg-white dark:bg-gray-800/30 px-2 py-0.5 rounded-full font-normal">NEW</span>
                   </h3>
                   <p className="text-white/90 text-sm md:text-base">
                     Find your perfect roommate with smart compatibility matching!
@@ -1032,7 +1032,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setViewMode('grid')}
                     aria-label="Grid view"
-                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100'}`}
+                    className={`p-2 ${viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'}`}
                   >
                     <GridIcon />
                   </button>
@@ -1076,13 +1076,13 @@ const AccommodationSearchPage: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div key={i} className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden animate-pulse">
-                    <div className="h-44 bg-gray-200" />
+                    <div className="h-44 bg-gray-200 dark:bg-gray-700" />
                     <div className="p-4">
-                      <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
-                      <div className="h-3 bg-gray-200 rounded w-1/2 mb-4" />
+                      <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2" />
+                      <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4" />
                       <div className="flex gap-2">
-                        <div className="h-6 bg-gray-200 rounded-full w-16" />
-                        <div className="h-6 bg-gray-200 rounded-full w-16" />
+                        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-16" />
+                        <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded-full w-16" />
                       </div>
                     </div>
                   </div>
@@ -1104,7 +1104,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
                     disabled={currentPage === 1}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Previous
                   </button>
@@ -1114,7 +1114,7 @@ const AccommodationSearchPage: React.FC = () => {
                   <button
                     onClick={() => setCurrentPage(prev => prev + 1)}
                     disabled={properties.length < 12}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Next
                   </button>
@@ -1227,7 +1227,7 @@ const AccommodationSearchPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
-                <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3">
+                <div className="w-16 h-16 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center mx-auto mb-3">
                   <span className="text-3xl">🏠</span>
                 </div>
                 <h2 className="text-xl font-bold text-white mb-1">Unlock Full Details</h2>

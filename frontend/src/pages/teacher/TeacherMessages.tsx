@@ -102,7 +102,7 @@ const TeacherMessages: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
                     <h4 className="font-medium text-gray-800 dark:text-gray-100 truncate">{conv.studentName}</h4>
-                    <span className="text-xs text-gray-500">{conv.lastMessageTime}</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">{conv.lastMessageTime}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{conv.lastMessage}</p>
@@ -143,13 +143,13 @@ const TeacherMessages: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-medium text-gray-800 dark:text-gray-100">{selectedConversation.studentName}</h4>
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
                       {selectedConversation.online ? 'Online' : 'Offline'} • {selectedConversation.subject}
                     </p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
+                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <Phone size={20} />
                   </button>
                   <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
@@ -164,15 +164,15 @@ const TeacherMessages: React.FC = () => {
                     </button>
                     {showContextMenu === 'header' && (
                       <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700 py-2 z-10">
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
                           <Pin size={16} />
                           Pin conversation
                         </button>
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
                           <BellOff size={16} />
                           Mute notifications
                         </button>
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
                           <Archive size={16} />
                           Archive chat
                         </button>
@@ -226,10 +226,10 @@ const TeacherMessages: React.FC = () => {
               {/* Message Input */}
               <div className="p-4 border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                 <div className="flex items-center gap-3">
- <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
+ <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <Paperclip size={20} />
       </button>
-                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-lg">
+                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <Image size={20} />
                   </button>
                   <div className="flex-1 relative">
@@ -257,7 +257,7 @@ const TeacherMessages: React.FC = () => {
           ) : (
             <div className="flex-1 flex items-center justify-center bg-gray-50 dark:bg-gray-900">
               <div className="text-center">
-                <div className="w-16 h-16 mx-auto bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                <div className="w-16 h-16 mx-auto bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center mb-4">
                   <Send className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-1">Select a conversation</h3>

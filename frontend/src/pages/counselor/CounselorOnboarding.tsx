@@ -553,7 +553,7 @@ const CounselorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.specializations.includes(spec)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {spec}
@@ -574,7 +574,7 @@ const CounselorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                         formData.counselingTypes.includes(type)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                       }`}
                     >
                       {type}
@@ -692,7 +692,7 @@ const CounselorOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ID Proof *</label>
-                <p className="text-sm text-gray-500 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-teal-400 transition-colors cursor-pointer ${
                   errors.idProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
@@ -715,7 +715,7 @@ const CounselorOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Qualification Certificate *</label>
-                <p className="text-sm text-gray-500 mb-2">Degree certificate, diploma, or certification</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Degree certificate, diploma, or certification</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-teal-400 transition-colors cursor-pointer ${
                   errors.qualificationProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
                 }`}>
@@ -738,7 +738,7 @@ const CounselorOnboarding: React.FC = () => {
 
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">License Copy (Optional)</label>
-                <p className="text-sm text-gray-500 mb-2">RCI license, certification, or registration document</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">RCI license, certification, or registration document</p>
                 <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl p-6 text-center hover:border-teal-400 transition-colors cursor-pointer">
                   <input
                     type="file"
@@ -796,7 +796,7 @@ const CounselorOnboarding: React.FC = () => {
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

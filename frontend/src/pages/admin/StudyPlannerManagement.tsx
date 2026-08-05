@@ -308,19 +308,19 @@ const StudyPlannerManagement: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
-      case 'paused': return 'bg-yellow-100 text-yellow-800';
-      case 'completed': return 'bg-blue-100 text-blue-800';
-      case 'abandoned': return 'bg-red-100 text-red-800';
+      case 'active': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
+      case 'paused': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300';
+      case 'completed': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300';
+      case 'abandoned': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
-      case 'Beginner': return 'bg-green-100 text-green-800';
-      case 'Intermediate': return 'bg-yellow-100 text-yellow-800';
-      case 'Advanced': return 'bg-red-100 text-red-800';
+      case 'Beginner': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
+      case 'Intermediate': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300';
+      case 'Advanced': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
@@ -343,7 +343,7 @@ const StudyPlannerManagement: React.FC = () => {
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -430,7 +430,7 @@ const StudyPlannerManagement: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -455,7 +455,7 @@ const StudyPlannerManagement: React.FC = () => {
                     </span>
                     <div>
                       <p className="text-gray-800 dark:text-gray-100 font-medium">{template.name}</p>
-                      <p className="text-xs text-gray-500">{template.targetExam}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{template.targetExam}</p>
                     </div>
                   </div>
                   <div className="text-right">
@@ -488,7 +488,7 @@ const StudyPlannerManagement: React.FC = () => {
                       </span>
                       <div>
                         <p className="text-gray-800 dark:text-gray-100 font-medium">{plan.userName}</p>
-                        <p className="text-xs text-gray-500">{plan.templateName}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{plan.templateName}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -575,7 +575,7 @@ const StudyPlannerManagement: React.FC = () => {
                     </div>
                   )}
                   <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2 pr-6">{template.name}</h4>
-                  <p className="text-sm text-gray-600 mb-4 line-clamp-2">{template.description}</p>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">{template.description}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded text-xs">
                       {template.targetExam}
@@ -602,7 +602,7 @@ const StudyPlannerManagement: React.FC = () => {
                     <button
                       onClick={() => handleToggleTemplate(template.id, 'isActive')}
                       className={`px-3 py-1 rounded-full text-xs ${
-                        template.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
+                        template.isActive ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}
                     >
                       {template.isActive ? 'Active' : 'Inactive'}
@@ -675,7 +675,7 @@ const StudyPlannerManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">{plan.userName}</p>
-                      <p className="text-sm text-gray-500">{plan.userEmail}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{plan.userEmail}</p>
                     </div>
                   </td>
                   <td className="px-4 py-4">
@@ -684,7 +684,7 @@ const StudyPlannerManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     <div>
                       <p className="text-gray-800 dark:text-gray-100">{plan.targetExam}</p>
-                      <p className="text-xs text-gray-500">Due: {new Date(plan.endDate).toLocaleDateString()}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Due: {new Date(plan.endDate).toLocaleDateString()}</p>
                     </div>
                   </td>
                   <td className="px-4 py-4">
@@ -693,7 +693,7 @@ const StudyPlannerManagement: React.FC = () => {
                         <span>{plan.completedTasks}/{plan.totalTasks}</span>
                         <span className="font-medium">{plan.progress}%</span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                         <div
                           className={`h-2 rounded-full ${
                             plan.progress >= 80 ? 'bg-green-500' : plan.progress >= 50 ? 'bg-yellow-500' : 'bg-red-500'
@@ -786,7 +786,7 @@ const StudyPlannerManagement: React.FC = () => {
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Reminders</span>
-                  <span className="text-xs text-gray-500">Send study reminders</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Send study reminders</span>
                 </div>
               </label>
               <label className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -798,7 +798,7 @@ const StudyPlannerManagement: React.FC = () => {
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Streak Bonus</span>
-                  <span className="text-xs text-gray-500">Reward consecutive days</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Reward consecutive days</span>
                 </div>
               </label>
               <label className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -810,7 +810,7 @@ const StudyPlannerManagement: React.FC = () => {
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Gamification</span>
-                  <span className="text-xs text-gray-500">Points, badges, levels</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Points, badges, levels</span>
                 </div>
               </label>
               <label className="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -822,7 +822,7 @@ const StudyPlannerManagement: React.FC = () => {
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">AI Suggestions</span>
-                  <span className="text-xs text-gray-500">Smart recommendations</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">Smart recommendations</span>
                 </div>
               </label>
             </div>
@@ -836,7 +836,7 @@ const StudyPlannerManagement: React.FC = () => {
               />
               <div>
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Auto Reschedule</span>
-                <span className="text-xs text-gray-500">Automatically reschedule missed tasks to the next available slot</span>
+                <span className="text-xs text-gray-500 dark:text-gray-400">Automatically reschedule missed tasks to the next available slot</span>
               </div>
             </label>
 

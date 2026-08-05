@@ -38,9 +38,9 @@ const TeacherStudents: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      active: 'bg-green-100 text-green-700',
-      paused: 'bg-yellow-100 text-yellow-700',
-      dropped: 'bg-red-100 text-red-700',
+      active: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+      paused: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+      dropped: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
       pending: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
     };
     return styles[status] || styles.pending;
@@ -48,9 +48,9 @@ const TeacherStudents: React.FC = () => {
 
   const getPaymentBadge = (status: string) => {
     const styles: Record<string, string> = {
-      paid: 'bg-green-100 text-green-700',
-      pending: 'bg-yellow-100 text-yellow-700',
-      overdue: 'bg-red-100 text-red-700',
+      paid: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+      pending: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+      overdue: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
     };
     return styles[status] || styles.pending;
   };
@@ -87,11 +87,11 @@ const TeacherStudents: React.FC = () => {
       {/* Stats Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Total Students</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
           <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Active</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Active</p>
           <p className="text-2xl font-bold text-green-600">{stats.active}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
@@ -128,7 +128,7 @@ const TeacherStudents: React.FC = () => {
               <option value="paused">Paused</option>
               <option value="dropped">Dropped</option>
             </select>
-            <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+            <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
               <Filter size={18} />
               More Filters
             </button>
@@ -163,28 +163,28 @@ const TeacherStudents: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-medium text-gray-800 dark:text-gray-100">{student.name}</p>
-                        <p className="text-sm text-gray-500">{student.email}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{student.email}</p>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4">
                     <p className="text-gray-800 dark:text-gray-100">{student.class}</p>
-                    <p className="text-sm text-gray-500">Grade {student.grade}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Grade {student.grade}</p>
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-2">
-                      <div className="w-20 bg-gray-200 rounded-full h-2">
+                      <div className="w-20 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                         <div 
                           className={`h-2 rounded-full ${getProgressColor(student.progress)}`}
                           style={{ width: `${student.progress}%` }}
                         ></div>
                       </div>
-                      <span className="text-sm text-gray-600">{student.progress}%</span>
+                      <span className="text-sm text-gray-600 dark:text-gray-400">{student.progress}%</span>
                     </div>
                   </td>
                   <td className="px-6 py-4">
                     <p className="text-gray-800 dark:text-gray-100">{student.sessionsAttended} sessions</p>
-                    <p className="text-sm text-gray-500">{student.sessionsMissed} missed</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{student.sessionsMissed} missed</p>
                   </td>
                   <td className="px-6 py-4">
                     <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${getStatusBadge(student.status)}`}>
@@ -284,7 +284,7 @@ const TeacherStudents: React.FC = () => {
                 <h3 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Parent/Guardian Details</h3>
                 <div className="space-y-3">
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Parent Name</label>
+                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Parent Name</label>
                     <input type="text" className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500" />
                   </div>
                   <div>
@@ -297,7 +297,7 @@ const TeacherStudents: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3 justify-end">
               <button 
                 onClick={() => setShowAddModal(false)}
-                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
@@ -315,7 +315,7 @@ const TeacherStudents: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Student Details</h2>
-              <button onClick={() => setShowDetailModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => setShowDetailModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -346,14 +346,14 @@ const TeacherStudents: React.FC = () => {
                 <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <Mail className="text-gray-400" size={18} />
                   <div>
-                    <p className="text-xs text-gray-500">Email</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Email</p>
                     <p className="text-sm text-gray-800 dark:text-gray-100">{selectedStudent.email}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <Phone className="text-gray-400" size={18} />
                   <div>
-                    <p className="text-xs text-gray-500">Phone</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Phone</p>
                     <p className="text-sm text-gray-800 dark:text-gray-100">{selectedStudent.phone}</p>
                   </div>
                 </div>
@@ -383,17 +383,17 @@ const TeacherStudents: React.FC = () => {
                 <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Parent/Guardian</h4>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <p className="text-gray-800 dark:text-gray-100">{selectedStudent.parentName}</p>
-                  <p className="text-sm text-gray-500">{selectedStudent.parentPhone}</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">{selectedStudent.parentPhone}</p>
                 </div>
               </div>
 
               {/* Actions */}
               <div className="flex gap-3">
-                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+                <button className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                   <MessageSquare size={18} />
                   Send Message
                 </button>
-                <button className="flex-1 flex items-center justify-center gap-2 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+                <button className="flex-1 flex items-center justify-center gap-2 dark:hover:bg-gray-700 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                   <Edit2 size={18} />
                   Edit Details
                 </button>

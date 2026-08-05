@@ -57,7 +57,7 @@ const InterviewSetupModal: React.FC<InterviewSetupModalProps> = ({ onStart, onCl
         {/* Header */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
               <Trophy className="w-5 h-5 text-yellow-300" />
             </div>
             <div>
@@ -65,7 +65,7 @@ const InterviewSetupModal: React.FC<InterviewSetupModalProps> = ({ onStart, onCl
               <p className="text-indigo-200 text-xs">Configure your practice session</p>
             </div>
           </div>
-          <button onClick={onClose} className="w-8 h-8 bg-white/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors">
+          <button onClick={onClose} className="w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg flex items-center justify-center transition-colors">
             <X className="w-4 h-4 text-white" />
           </button>
         </div>

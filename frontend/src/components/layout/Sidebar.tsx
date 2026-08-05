@@ -874,7 +874,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                   className="block p-4 bg-gradient-to-br from-violet-600 to-purple-700 rounded-2xl mb-4 shadow-lg dark:shadow-gray-900/30 shadow-purple-500/20"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
                       <Bot className="w-6 h-6 text-white" />
                     </div>
                     <div className="flex-1">
@@ -915,7 +915,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                               item.badgeColor === 'green' ? 'bg-emerald-100 text-emerald-700' :
                               item.badgeColor === 'red' ? 'bg-rose-100 text-rose-700' :
                               item.badgeColor === 'pink' ? 'bg-pink-100 text-pink-700' :
-                              'bg-purple-100 text-purple-700'
+                              'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300'
                             }`}>
                               {item.badge}
                             </span>

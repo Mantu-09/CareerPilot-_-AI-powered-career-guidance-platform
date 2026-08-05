@@ -166,7 +166,7 @@ const RolePermissionManager: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Total Roles</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Roles</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{roles.length}</p>
             </div>
             <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
@@ -218,7 +218,7 @@ const RolePermissionManager: React.FC = () => {
             className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'roles'
                 ? 'border-primary-600 text-primary-600 bg-primary-50'
-                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
             Roles
@@ -228,7 +228,7 @@ const RolePermissionManager: React.FC = () => {
             className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'permissions'
                 ? 'border-primary-600 text-primary-600 bg-primary-50'
-                : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
             Permissions Matrix
@@ -334,7 +334,7 @@ const RolePermissionManager: React.FC = () => {
                           <td className="px-4 py-3">
                             <div>
                               <p className="text-sm font-medium text-gray-900 dark:text-white">{permission.name}</p>
-                              <p className="text-xs text-gray-500">{permission.description}</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">{permission.description}</p>
                             </div>
                           </td>
                           {roles.map(role => (
@@ -424,10 +424,10 @@ const RolePermissionManager: React.FC = () => {
                               {isExpanded ? (
                                 <ChevronDown className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                               ) : (
-                                <ChevronRight className="w-4 h-4 text-gray-500" />
+                                <ChevronRight className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                               )}
                               <span className="font-medium text-gray-900 dark:text-white">{module.name}</span>
-                              <span className="text-xs text-gray-500">
+                              <span className="text-xs text-gray-500 dark:text-gray-400">
                                 ({selectedCount}/{modulePermissions.length} selected)
                               </span>
                             </div>
@@ -453,7 +453,7 @@ const RolePermissionManager: React.FC = () => {
                                   />
                                   <div>
                                     <p className="text-sm font-medium text-gray-900 dark:text-white">{permission.name}</p>
-                                    <p className="text-xs text-gray-500">{permission.description}</p>
+                                    <p className="text-xs text-gray-500 dark:text-gray-400">{permission.description}</p>
                                   </div>
                                 </label>
                               ))}
@@ -469,7 +469,7 @@ const RolePermissionManager: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

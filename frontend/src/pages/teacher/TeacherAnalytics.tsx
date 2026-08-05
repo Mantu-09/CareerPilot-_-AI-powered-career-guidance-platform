@@ -233,7 +233,7 @@ const TeacherAnalytics: React.FC = () => {
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-gray-400" />
                 <div>
-                  <p className="text-sm text-gray-500">Avg Response Time</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Avg Response Time</p>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">{analytics.responseTime}</p>
                 </div>
               </div>
@@ -299,7 +299,7 @@ const TeacherAnalytics: React.FC = () => {
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center">
                 <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">45</p>
-                <p className="text-sm text-gray-500">Students</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Students</p>
               </div>
             </div>
           </div>
@@ -311,7 +311,7 @@ const TeacherAnalytics: React.FC = () => {
                   index === 1 ? 'bg-green-500' :
                   index === 2 ? 'bg-yellow-500' : 'bg-purple-500'
                 }`}></div>
-                <span className="text-sm text-gray-600">{item.label}</span>
+                <span className="text-sm text-gray-600 dark:text-gray-400">{item.label}</span>
                 <span className="text-sm font-medium text-gray-800 dark:text-gray-100 ml-auto">{item.value}%</span>
               </div>
             ))}

@@ -541,17 +541,17 @@ const CollegeManagement: React.FC = () => {
 
   const getTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
-      iit: 'bg-blue-100 text-blue-800',
-      iim: 'bg-purple-100 text-purple-800',
-      nit: 'bg-green-100 text-green-800',
+      iit: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      iim: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      nit: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       iiit: 'bg-cyan-100 text-cyan-800',
-      medical: 'bg-red-100 text-red-800',
-      law: 'bg-amber-100 text-amber-800',
-      university: 'bg-indigo-100 text-indigo-800',
+      medical: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      law: 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300',
+      university: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
       college: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
-      deemed: 'bg-teal-100 text-teal-800',
-      autonomous: 'bg-orange-100 text-orange-800',
-      private: 'bg-pink-100 text-pink-800',
+      deemed: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
+      autonomous: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+      private: 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300',
       arts: 'bg-rose-100 text-rose-800'
     };
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
@@ -685,7 +685,7 @@ const CollegeManagement: React.FC = () => {
               {stats.collegesByType?.map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
                   <div className="w-24 text-sm text-gray-600 dark:text-gray-300">{item.type}</div>
-                  <div className="flex-1 bg-gray-200 rounded-full h-4">
+                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-4">
                     <div
                       className="bg-blue-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
@@ -707,7 +707,7 @@ const CollegeManagement: React.FC = () => {
               {stats.collegesByCategory?.slice(0, 6).map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
                   <div className="w-24 text-sm text-gray-600 dark:text-gray-300 truncate">{item.category}</div>
-                  <div className="flex-1 bg-gray-200 rounded-full h-4">
+                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-4">
                     <div
                       className="bg-green-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
@@ -753,7 +753,7 @@ const CollegeManagement: React.FC = () => {
               {stats.collegesByState?.slice(0, 8).map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
                   <div className="w-24 text-sm text-gray-600 dark:text-gray-300 truncate">{item.state}</div>
-                  <div className="flex-1 bg-gray-200 rounded-full h-4">
+                  <div className="flex-1 bg-gray-200 dark:bg-gray-700 rounded-full h-4">
                     <div
                       className="bg-purple-500 h-4 rounded-full"
                       style={{ width: `${(item.count / stats.overview.totalColleges) * 100}%` }}
@@ -1018,7 +1018,7 @@ const CollegeManagement: React.FC = () => {
                     <td className="px-4 py-3">
                       <div>
                         <p className="font-medium text-gray-900 dark:text-white">{course.name}</p>
-                        <p className="text-sm text-gray-500">{course.department}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{course.department}</p>
                       </div>
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{course.collegeName}</td>
@@ -1031,7 +1031,7 @@ const CollegeManagement: React.FC = () => {
                     <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-300">{formatCurrency(course.totalFees)}</td>
                     <td className="px-4 py-3">
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        course.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
+                        course.isActive ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}>
                         {course.isActive ? 'Active' : 'Inactive'}
                       </span>
@@ -1084,12 +1084,12 @@ const CollegeManagement: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <h4 className="font-medium text-gray-900 dark:text-white">{review.title}</h4>
                     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                      review.isApproved ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                      review.isApproved ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300'
                     }`}>
                       {review.isApproved ? 'Approved' : 'Pending'}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                     For: {review.collegeName} • By: {review.userName}
                   </p>
                   <p className="text-gray-600 dark:text-gray-300 mt-2 line-clamp-2">{review.review}</p>
@@ -1151,7 +1151,7 @@ const CollegeManagement: React.FC = () => {
         </div>
         <button
           onClick={fetchData}
-          className="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 rounded-lg"
+          className="p-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
           title="Refresh"
         >
           <RefreshCw size={20} />
@@ -1173,7 +1173,7 @@ const CollegeManagement: React.FC = () => {
               className={`flex items-center gap-2 pb-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-blue-600 text-blue-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon size={18} />
@@ -1647,7 +1647,7 @@ const CollegeManagement: React.FC = () => {
                 <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg transition-colors"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
                   >
                     Cancel
                   </button>
@@ -1686,7 +1686,7 @@ const CollegeManagement: React.FC = () => {
                 <h2 className="text-xl font-semibold">
                   {courseModalMode === 'create' ? `Add Course to ${selectedCollege?.name}` : 'Edit Course'}
                 </h2>
-                <button onClick={() => setShowCourseModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <button onClick={() => setShowCourseModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1804,7 +1804,7 @@ const CollegeManagement: React.FC = () => {
               <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowCourseModal(false)}
-                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg"
                 >
                   Cancel
                 </button>
@@ -1849,7 +1849,7 @@ const CollegeManagement: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <h3 className="text-lg font-medium">{selectedReview.title}</h3>
                   <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                    selectedReview.isApproved ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'
+                    selectedReview.isApproved ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300'
                   }`}>
                     {selectedReview.isApproved ? 'Approved' : 'Pending Approval'}
                   </span>
@@ -1906,7 +1906,7 @@ const CollegeManagement: React.FC = () => {
               <div className="flex items-center justify-end gap-3 p-4 border-t bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setShowReviewModal(false)}
-                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 rounded-lg"
+                  className="px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg"
                 >
                   Close
                 </button>

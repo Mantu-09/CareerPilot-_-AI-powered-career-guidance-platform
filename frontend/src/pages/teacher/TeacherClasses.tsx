@@ -37,10 +37,10 @@ const TeacherClasses: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      active: 'bg-green-100 text-green-700',
+      active: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
       draft: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
-      paused: 'bg-yellow-100 text-yellow-700',
-      completed: 'bg-blue-100 text-blue-700',
+      paused: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+      completed: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
     };
     return styles[status] || styles.draft;
   };
@@ -74,19 +74,19 @@ const TeacherClasses: React.FC = () => {
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Total Classes</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Total Classes</p>
           <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Active</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Active</p>
           <p className="text-2xl font-bold text-green-600">{stats.active}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Drafts</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Drafts</p>
           <p className="text-2xl font-bold text-gray-600 dark:text-gray-300">{stats.draft}</p>
         </div>
         <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm">
-          <p className="text-sm text-gray-500">Total Students</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
           <p className="text-2xl font-bold text-indigo-600">{stats.totalStudents}</p>
         </div>
       </div>
@@ -138,7 +138,7 @@ const TeacherClasses: React.FC = () => {
                 </div>
               </div>
               <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">{cls.title}</h3>
-              <p className="text-sm text-gray-500 line-clamp-2">{cls.description}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">{cls.description}</p>
             </div>
 
             {/* Card Body */}
@@ -196,7 +196,7 @@ const TeacherClasses: React.FC = () => {
                     <span>Sessions Progress</span>
                     <span>{cls.sessionsCompleted}/{cls.totalSessions}</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-1.5">
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-1.5">
                     <div 
                       className="bg-indigo-500 h-1.5 rounded-full"
                       style={{ width: `${(cls.sessionsCompleted / cls.totalSessions) * 100}%` }}
@@ -379,11 +379,11 @@ const TeacherClasses: React.FC = () => {
             <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3 justify-end sticky bottom-0 bg-white dark:bg-gray-800">
               <button 
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                 Save as Draft
               </button>
               <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">

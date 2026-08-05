@@ -1091,23 +1091,23 @@ const AccommodationManagement: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'active': return 'bg-green-100 text-green-800';
+      case 'active': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
       case 'inactive': return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-      case 'pending': return 'bg-yellow-100 text-yellow-800';
-      case 'rejected': return 'bg-red-100 text-red-800';
-      case 'confirmed': return 'bg-blue-100 text-blue-800';
-      case 'completed': return 'bg-purple-100 text-purple-800';
-      case 'cancelled': return 'bg-red-100 text-red-800';
-      case 'approved': return 'bg-green-100 text-green-800';
+      case 'pending': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300';
+      case 'rejected': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
+      case 'confirmed': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300';
+      case 'completed': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300';
+      case 'cancelled': return 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300';
+      case 'approved': return 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
 
   const getPropertyTypeColor = (type: string) => {
     switch (type) {
-      case 'boys': return 'bg-blue-100 text-blue-800';
-      case 'girls': return 'bg-pink-100 text-pink-800';
-      case 'coed': return 'bg-purple-100 text-purple-800';
+      case 'boys': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300';
+      case 'girls': return 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300';
+      case 'coed': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
     }
   };
@@ -1138,7 +1138,7 @@ const AccommodationManagement: React.FC = () => {
           </button>
           <button
             onClick={() => fetchData()}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -1229,7 +1229,7 @@ const AccommodationManagement: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -1305,7 +1305,7 @@ const AccommodationManagement: React.FC = () => {
                         </div>
                         <div>
                           <p className="font-medium text-gray-800 dark:text-gray-100">{property.title || property.property_name || 'Unnamed Property'}</p>
-                          <p className="text-sm text-gray-500">{property.ownerName || property.owner_name || '-'}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{property.ownerName || property.owner_name || '-'}</p>
                         </div>
                         {property.isFeatured && (
                           <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
@@ -1334,7 +1334,7 @@ const AccommodationManagement: React.FC = () => {
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-20 bg-gray-200 rounded-full h-2">
+                        <div className="w-20 bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                           <div 
                             className="bg-primary-600 h-2 rounded-full" 
                             style={{ width: `${((property.occupancy || 0) / (property.capacity || property.total_beds || 1)) * 100}%` }}
@@ -1440,11 +1440,11 @@ const AccommodationManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     <div>
                       <p className="text-gray-800 dark:text-gray-100">{booking.userName}</p>
-                      <p className="text-sm text-gray-500">{booking.userPhone}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{booking.userPhone}</p>
                     </div>
                   </td>
-                  <td className="px-4 py-4 text-gray-600">{booking.checkInDate}</td>
-                  <td className="px-4 py-4 text-gray-600">{booking.duration}</td>
+                  <td className="px-4 py-4 text-gray-600 dark:text-gray-400">{booking.checkInDate}</td>
+                  <td className="px-4 py-4 text-gray-600 dark:text-gray-400">{booking.duration}</td>
                   <td className="px-4 py-4 text-gray-800 dark:text-gray-100 font-medium">₹{booking.amount.toLocaleString()}</td>
                   <td className="px-4 py-4">
                     <span className={`px-2 py-1 text-xs rounded-full ${getStatusColor(booking.status)}`}>
@@ -1509,7 +1509,7 @@ const AccommodationManagement: React.FC = () => {
                       <span className="font-medium text-gray-800 dark:text-gray-100">{owner.name}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-4 text-gray-600">{owner.businessName}</td>
+                  <td className="px-4 py-4 text-gray-600 dark:text-gray-400">{owner.businessName}</td>
                   <td className="px-4 py-4">
                     <div className="text-sm">
                       <p className="text-gray-600 dark:text-gray-300">{owner.email}</p>
@@ -1642,15 +1642,15 @@ const AccommodationManagement: React.FC = () => {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                    <p className="text-sm text-gray-500">Rent</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Rent</p>
                     <p className="text-lg font-bold text-gray-800 dark:text-gray-100">₹{(selectedProperty.rent || selectedProperty.min_rent || 0).toLocaleString()}/month</p>
                   </div>
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                    <p className="text-sm text-gray-500">Deposit</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Deposit</p>
                     <p className="text-lg font-bold text-gray-800 dark:text-gray-100">₹{(selectedProperty.deposit || 0).toLocaleString()}</p>
                   </div>
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                    <p className="text-sm text-gray-500">Capacity</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Capacity</p>
                     <p className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedProperty.occupancy || 0}/{selectedProperty.capacity || selectedProperty.total_beds || 0}</p>
                   </div>
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
@@ -1673,7 +1673,7 @@ const AccommodationManagement: React.FC = () => {
                   </div>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <p className="text-sm font-medium text-gray-700 mb-2">Owner Details</p>
+                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Owner Details</p>
                   <div className="space-y-1">
                     <p className="text-gray-800 dark:text-gray-100">{selectedProperty.ownerName || selectedProperty.owner_name || '-'}</p>
                     <p className="text-gray-600 flex items-center gap-2">
@@ -1754,7 +1754,7 @@ const AccommodationManagement: React.FC = () => {
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Basic Information</h3>
                     
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-1">
+                      <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         Property Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -1936,7 +1936,7 @@ const AccommodationManagement: React.FC = () => {
 
                     <div>
                       <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Room Types & Capacity</h3>
-                      <p className="text-sm text-gray-500 mb-4">Specify how many rooms of each type are available. This helps students find exactly what they need.</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Specify how many rooms of each type are available. This helps students find exactly what they need.</p>
                       
                       {/* Room Type Cards */}
                       <div className="space-y-4">
@@ -1946,7 +1946,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-2xl">🛏️</span>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">Single Room</h4>
-                              <p className="text-xs text-gray-500">1 bed per room - Private occupancy</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">1 bed per room - Private occupancy</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-3 gap-3">
@@ -2013,7 +2013,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-2xl">🛏️🛏️</span>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">Double Sharing</h4>
-                              <p className="text-xs text-gray-500">2 beds per room - Share with 1 roommate</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">2 beds per room - Share with 1 roommate</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-3 gap-3">
@@ -2080,7 +2080,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-2xl">👥</span>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">Triple Sharing</h4>
-                              <p className="text-xs text-gray-500">3 beds per room - Share with 2 roommates</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">3 beds per room - Share with 2 roommates</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-3 gap-3">
@@ -2147,7 +2147,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-2xl">👨‍👩‍👦‍👦</span>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">Four Sharing</h4>
-                              <p className="text-xs text-gray-500">4 beds per room - Share with 3 roommates</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">4 beds per room - Share with 3 roommates</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-3 gap-3">
@@ -2214,7 +2214,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-2xl">🏢</span>
                             <div>
                               <h4 className="font-semibold text-gray-900 dark:text-white">Dormitory</h4>
-                              <p className="text-xs text-gray-500">6+ beds per room - Budget-friendly option</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">6+ beds per room - Budget-friendly option</p>
                             </div>
                           </div>
                           <div className="grid grid-cols-4 gap-3">
@@ -2347,7 +2347,7 @@ const AccommodationManagement: React.FC = () => {
                     {/* Nearby Colleges/Universities */}
                     <div>
                       <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">Nearby Universities & Colleges</h3>
-                      <p className="text-sm text-gray-500 mb-4">Add colleges/universities near this property so students can easily find accommodation near their institution.</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">Add colleges/universities near this property so students can easily find accommodation near their institution.</p>
                       
                       {/* Existing nearby colleges */}
                       <div className="space-y-3 mb-4">
@@ -2356,7 +2356,7 @@ const AccommodationManagement: React.FC = () => {
                             <span className="text-xl">🎓</span>
                             <div className="flex-1">
                               <p className="font-medium text-gray-900 dark:text-white">{college.name}</p>
-                              <p className="text-sm text-gray-500">{college.distance} {college.unit} away</p>
+                              <p className="text-sm text-gray-500 dark:text-gray-400">{college.distance} {college.unit} away</p>
                             </div>
                             <button
                               type="button"
@@ -2649,7 +2649,7 @@ const AccommodationManagement: React.FC = () => {
                       <div className="border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg p-6 text-center hover:border-primary-400 transition-colors">
                         <Upload className="w-10 h-10 text-gray-400 mx-auto mb-2" />
                         <p className="text-gray-600 dark:text-gray-300 mb-2">Upload Property Photos</p>
-                        <p className="text-sm text-gray-500 mb-3">Add photos of rooms, kitchen, bathroom, balcony, building exterior, etc.</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">Add photos of rooms, kitchen, bathroom, balcony, building exterior, etc.</p>
                         <input 
                           type="file" 
                           id="property-images"
@@ -2733,7 +2733,7 @@ const AccommodationManagement: React.FC = () => {
                                   {index !== 0 && (
                                     <button
                                       onClick={() => setPrimaryImage(image.id)}
-                                      className="w-full px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200"
+                                      className="w-full px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600"
                                     >
                                       Set as Primary
                                     </button>
@@ -2808,7 +2808,7 @@ const AccommodationManagement: React.FC = () => {
                     if (formStep > 1) setFormStep(formStep - 1);
                     else setShowAddPropertyModal(false);
                   }}
-                  className="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100"
+                  className="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
                 >
                   {formStep > 1 ? 'Previous' : 'Cancel'}
                 </button>
@@ -3366,7 +3366,7 @@ const AccommodationManagement: React.FC = () => {
               <div className="p-4 border-t bg-gray-50 dark:bg-gray-900 flex justify-end">
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="px-6 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 rounded-lg transition-colors"
+                  className="px-6 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
                 >
                   Close
                 </button>

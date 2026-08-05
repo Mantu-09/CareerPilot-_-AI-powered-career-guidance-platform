@@ -65,17 +65,17 @@ const CounselorAppointments: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'confirmed':
-        return 'bg-green-100 text-green-700';
+        return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
       case 'scheduled':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       case 'in_progress':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
       case 'completed':
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
       case 'cancelled':
-        return 'bg-red-100 text-red-700';
+        return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
       case 'no_show':
-        return 'bg-orange-100 text-orange-700';
+        return 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300';
       default:
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
@@ -145,7 +145,7 @@ const CounselorAppointments: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
-              <p className="text-sm text-gray-500">Total</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total</p>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ const CounselorAppointments: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.today}</p>
-              <p className="text-sm text-gray-500">Today</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Today</p>
             </div>
           </div>
         </div>
@@ -167,7 +167,7 @@ const CounselorAppointments: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.pending}</p>
-              <p className="text-sm text-gray-500">Pending</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Pending</p>
             </div>
           </div>
         </div>
@@ -178,7 +178,7 @@ const CounselorAppointments: React.FC = () => {
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.confirmed}</p>
-              <p className="text-sm text-gray-500">Confirmed</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Confirmed</p>
             </div>
           </div>
         </div>
@@ -199,7 +199,7 @@ const CounselorAppointments: React.FC = () => {
             </span>
             <button
               onClick={() => navigateDate('next')}
-              className="p-2 hover:bg-gray-100 rounded-lg"
+              className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

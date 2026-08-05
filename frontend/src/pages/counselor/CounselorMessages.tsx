@@ -215,7 +215,7 @@ const CounselorMessages: React.FC = () => {
                 onClick={() => setFilter(f)}
                 className={`px-3 py-1 rounded-full text-sm capitalize ${
                   filter === f
-                    ? 'bg-teal-100 text-teal-700'
+                    ? 'bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300'
                     : 'text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700'
                 }`}
               >
@@ -284,22 +284,22 @@ const CounselorMessages: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100">{activeClient.clientName}</h3>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-gray-500 dark:text-gray-400">
                     {activeClient.isOnline ? 'Online' : 'Last seen recently'}
                   </p>
                 </div>
               </div>
               <div className="flex items-center space-x-2">
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Phone className="w-5 h-5" />
                 </button>
                 <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Video className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Star className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <MoreVertical className="w-5 h-5" />
                 </button>
               </div>
@@ -354,10 +354,10 @@ const CounselorMessages: React.FC = () => {
             {/* Message Input */}
             <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700">
               <div className="flex items-center space-x-3">
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Paperclip className="w-5 h-5" />
                 </button>
-                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 rounded-lg transition-colors">
+                <button className="p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
                   <Image className="w-5 h-5" />
                 </button>
                 <div className="flex-1 relative">

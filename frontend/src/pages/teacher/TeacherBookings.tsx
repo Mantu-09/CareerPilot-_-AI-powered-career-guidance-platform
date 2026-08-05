@@ -24,10 +24,10 @@ const TeacherBookings: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-700';
-      case 'confirmed': return 'bg-green-100 text-green-700';
-      case 'completed': return 'bg-blue-100 text-blue-700';
-      case 'rejected': return 'bg-red-100 text-red-700';
+      case 'pending': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
+      case 'confirmed': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
+      case 'completed': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
+      case 'rejected': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
       case 'cancelled': return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
@@ -153,7 +153,7 @@ const TeacherBookings: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-medium text-gray-800 dark:text-gray-100">{booking.studentName}</p>
-                        <p className="text-sm text-gray-500">{booking.studentEmail}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{booking.studentEmail}</p>
                       </div>
                     </div>
                   </td>
@@ -161,7 +161,7 @@ const TeacherBookings: React.FC = () => {
                     <span className="font-medium text-gray-800 dark:text-gray-100">{booking.subject}</span>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="flex items-center gap-2 text-gray-600">
+                    <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                       <Calendar className="w-4 h-4 text-gray-400 dark:text-gray-500" />
                       <span>{new Date(booking.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
                     </div>
@@ -172,7 +172,7 @@ const TeacherBookings: React.FC = () => {
                   </td>
                   <td className="px-6 py-4">
                     <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                      booking.classType === 'demo' ? 'bg-purple-100 text-purple-700' : 'bg-indigo-100 text-indigo-700'
+                      booking.classType === 'demo' ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300'
                     }`}>
                       {booking.classType}
                     </span>
@@ -228,7 +228,7 @@ const TeacherBookings: React.FC = () => {
                           <RefreshCw size={18} />
                         </button>
                       )}
-                      <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 rounded-lg">
+                      <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                         <MessageSquare size={18} />
                       </button>
                     </div>
@@ -253,7 +253,7 @@ const TeacherBookings: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-800">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Booking Details</h2>
-              <button onClick={() => setSelectedBooking(null)} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => setSelectedBooking(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -273,21 +273,21 @@ const TeacherBookings: React.FC = () => {
               {/* Booking Info */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-500 mb-1">Subject</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Subject</p>
                   <p className="font-medium text-gray-800 dark:text-gray-100">{selectedBooking.subject}</p>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-500 mb-1">Class Type</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Class Type</p>
                   <p className="font-medium text-gray-800 dark:text-gray-100 capitalize">{selectedBooking.classType}</p>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-500 mb-1">Date</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Date</p>
                   <p className="font-medium text-gray-800 dark:text-gray-100">
                     {new Date(selectedBooking.date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
                   </p>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-500 mb-1">Time</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Time</p>
                   <p className="font-medium text-gray-800 dark:text-gray-100">{selectedBooking.time} ({selectedBooking.duration} min)</p>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
@@ -302,7 +302,7 @@ const TeacherBookings: React.FC = () => {
                   </div>
                 </div>
                 <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                  <p className="text-sm text-gray-500 mb-1">Fee</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">Fee</p>
                   <p className="font-medium text-gray-800 dark:text-gray-100">
                     {selectedBooking.fee > 0 ? `₹${selectedBooking.fee}` : 'Free Demo'}
                   </p>
@@ -354,13 +354,13 @@ const TeacherBookings: React.FC = () => {
                   </button>
                   <button 
                     onClick={() => handleAction(selectedBooking, 'reschedule')}
-                    className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                    className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Reschedule
                   </button>
                 </>
               )}
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                 <MessageSquare size={18} />
               </button>
             </div>
@@ -386,7 +386,7 @@ const TeacherBookings: React.FC = () => {
                     Are you sure you want to accept this booking from <strong>{selectedBooking.studentName}</strong>?
                   </p>
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl space-y-2">
-                    <p className="text-sm text-gray-500">Session Details:</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Session Details:</p>
                     <p className="font-medium">{selectedBooking.subject}</p>
                     <p className="text-sm text-gray-600 dark:text-gray-300">
                       {new Date(selectedBooking.date).toLocaleDateString()} at {selectedBooking.time}
@@ -445,7 +445,7 @@ const TeacherBookings: React.FC = () => {
                   setShowActionModal(false);
                   setActionType(null);
                 }}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

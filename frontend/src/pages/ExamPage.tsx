@@ -290,7 +290,7 @@ const ExamPage: React.FC = () => {
             <h1 className="font-bold text-gray-800 dark:text-gray-100 text-sm truncate max-w-xs">
               {examData?.paper?.title || 'Practice Exam'}
             </h1>
-            <p className="text-xs text-gray-500">Q {state.currentQuestion + 1} of {questions.length}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">Q {state.currentQuestion + 1} of {questions.length}</p>
           </div>
         </div>
         <div className="flex items-center gap-4">
@@ -298,7 +298,7 @@ const ExamPage: React.FC = () => {
           <AnimatePresence>
             {saveIndicator !== 'idle' && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                className="flex items-center gap-1 text-xs text-gray-500">
+                className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                 {saveIndicator === 'saving' ? <><Save size={12} className="animate-pulse" /> Saving...</> : <><CheckCircle size={12} className="text-green-500" /> Saved</>}
               </motion.div>
             )}
@@ -335,7 +335,7 @@ const ExamPage: React.FC = () => {
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-green-500" /><span className="text-gray-600 dark:text-gray-400">Answered ({answeredCount})</span></div>
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-orange-400 bg-orange-50" /><span className="text-gray-600 dark:text-gray-400">Visited ({Object.values(state.questionStatus).filter(s => s === 'visited').length})</span></div>
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-purple-500" /><span className="text-gray-600 dark:text-gray-400">Marked ({markedCount})</span></div>
-              <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-gray-300" /><span className="text-gray-600 dark:text-gray-400">Not visited ({Object.values(state.questionStatus).filter(s => s === 'not-visited').length})</span></div>
+              <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600" /><span className="text-gray-600 dark:text-gray-400">Not visited ({Object.values(state.questionStatus).filter(s => s === 'not-visited').length})</span></div>
             </div>
           </div>
 
@@ -384,7 +384,7 @@ const ExamPage: React.FC = () => {
                       {currentQ.section}
                     </span>
                   )}
-                  <span className="text-xs text-gray-500">{currentQ.marks} mark{currentQ.marks !== 1 ? 's' : ''}</span>
+                  <span className="text-xs text-gray-500 dark:text-gray-400">{currentQ.marks} mark{currentQ.marks !== 1 ? 's' : ''}</span>
                   {currentQ.negativeMarks > 0 && (
                     <span className="text-xs text-red-500">−{currentQ.negativeMarks} neg.</span>
                   )}
@@ -457,7 +457,7 @@ const ExamPage: React.FC = () => {
                   <ChevronLeft size={18} /> Previous
                 </button>
 
-                <div className="text-sm text-gray-500">
+                <div className="text-sm text-gray-500 dark:text-gray-400">
                   {state.currentQuestion + 1} / {questions.length}
                 </div>
 
@@ -531,15 +531,15 @@ const ExamPage: React.FC = () => {
               <div className="grid grid-cols-3 gap-3 mb-6 text-center">
                 <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-3">
                   <div className="text-2xl font-bold text-green-600">{answeredCount}</div>
-                  <div className="text-xs text-gray-500">Answered</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Answered</div>
                 </div>
                 <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-3">
                   <div className="text-2xl font-bold text-orange-600">{unattemptedCount}</div>
-                  <div className="text-xs text-gray-500">Unattempted</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Unattempted</div>
                 </div>
                 <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-3">
                   <div className="text-2xl font-bold text-purple-600">{markedCount}</div>
-                  <div className="text-xs text-gray-500">Marked</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Marked</div>
                 </div>
               </div>
               <div className="flex gap-3">

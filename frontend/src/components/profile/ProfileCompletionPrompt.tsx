@@ -155,7 +155,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
             </div>
             
             {/* Progress bar */}
-            <div className="mt-2 h-1 bg-white/30 rounded-full overflow-hidden">
+            <div className="mt-2 h-1 bg-white dark:bg-gray-800/30 rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: `${status.completionPercentage}%` }}
@@ -191,7 +191,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
             <div className="bg-gradient-to-r from-purple-600 to-blue-600 p-6 text-white">
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                  <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center">
                     <Sparkles className="h-6 w-6" />
                   </div>
                   <div>

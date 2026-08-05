@@ -170,7 +170,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
                   }`}
                 >
                   {i === 0 && (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white dark:bg-gray-800" />
                   )}
                 </div>
 

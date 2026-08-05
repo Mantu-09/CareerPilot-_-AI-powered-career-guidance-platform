@@ -105,7 +105,7 @@ const ContactPage: React.FC = () => {
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-20 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
-        <div className="absolute top-10 right-20 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+        <div className="absolute top-10 right-20 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full blur-2xl"></div>
         <div className="absolute bottom-10 left-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -292,7 +292,7 @@ const ContactPage: React.FC = () => {
                     <a
                       key={index}
                       href={social.href}
-                      className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                      className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
                       aria-label={social.label}
                     >
                       <social.icon className="w-5 h-5" />

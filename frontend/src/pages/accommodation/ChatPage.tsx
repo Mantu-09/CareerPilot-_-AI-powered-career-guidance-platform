@@ -376,7 +376,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
           <div className="flex flex-col gap-3 pt-4">
             {[140, 200, 120, 180, 100].map((w, i) => (
               <div key={i} className={`flex ${i % 2 === 0 ? 'justify-start' : 'justify-end'} animate-pulse`}>
-                <div style={{ width: w }} className="h-10 rounded-2xl bg-white/10" />
+                <div style={{ width: w }} className="h-10 rounded-2xl bg-white dark:bg-gray-800/10" />
               </div>
             ))}
           </div>

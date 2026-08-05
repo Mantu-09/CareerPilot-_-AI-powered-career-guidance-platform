@@ -10,7 +10,7 @@ const UrgencyBadge: React.FC<{ days: number }> = ({ days }) => {
   if (days === 0) return <span className="px-2 py-0.5 bg-red-500 text-white rounded-full text-xs font-bold animate-pulse">TODAY</span>;
   if (days <= 7) return <span className="px-2 py-0.5 bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 rounded-full text-xs font-bold">{days}d left</span>;
   if (days <= 30) return <span className="px-2 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 rounded-full text-xs font-medium">{days}d</span>;
-  return <span className="px-2 py-0.5 bg-gray-100 text-gray-500 dark:bg-gray-800 rounded-full text-xs">{days}d</span>;
+  return <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-full text-xs">{days}d</span>;
 };
 
 const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
@@ -50,7 +50,7 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
               <h3 className="font-semibold text-gray-800 dark:text-gray-100 text-sm leading-tight">
                 {exam.name}
               </h3>
-              <p className="text-xs text-gray-500 mt-0.5 line-clamp-1">{exam.description}</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 line-clamp-1">{exam.description}</p>
             </div>
             <UrgencyBadge days={days} />
           </div>

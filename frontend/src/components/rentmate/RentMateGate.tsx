@@ -56,14 +56,14 @@ const RentMateGate: React.FC<RentMateGateProps> = ({
               <div className="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 text-center">
                 <button
                   onClick={onClose}
-                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
+                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white dark:bg-gray-800/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors"
                 >
                   <X size={14} />
                 </button>
 
                 {/* Lock icon with glow */}
                 <div className="relative inline-flex mb-4">
-                  <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-2xl bg-white dark:bg-gray-800/20 backdrop-blur flex items-center justify-center">
                     <Lock size={28} className="text-white" />
                   </div>
                   <span className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">

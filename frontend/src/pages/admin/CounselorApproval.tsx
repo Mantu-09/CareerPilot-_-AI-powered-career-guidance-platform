@@ -305,7 +305,7 @@ const CounselorApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-teal-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -340,7 +340,7 @@ const CounselorApproval: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900 dark:text-white">{application.name}</h3>
-                      <div className="flex items-center gap-3 text-sm text-gray-500">
+                      <div className="flex items-center gap-3 text-sm text-gray-500 dark:text-gray-400">
                         <span className="flex items-center gap-1">
                           <Mail className="w-3 h-3" />
                           {application.email}
@@ -355,7 +355,7 @@ const CounselorApproval: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden md:block">
                       <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.hourlyRate}/hr</p>
-                      <p className="text-xs text-gray-500">{application.applicationDate}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{application.applicationDate}</p>
                     </div>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
                       {application.status.replace('_', ' ')}
@@ -414,7 +414,7 @@ const CounselorApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Contact Information</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <Phone className="w-4 h-4" />
                               {application.phone}
                             </p>
@@ -429,7 +429,7 @@ const CounselorApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Qualifications</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <GraduationCap className="w-4 h-4" />
                               {application.education}
                             </p>
@@ -473,7 +473,7 @@ const CounselorApproval: React.FC = () => {
                         {/* Bio */}
                         <div className="md:col-span-2">
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Bio</h4>
-                          <p className="text-sm text-gray-600">{application.bio}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.bio}</p>
                         </div>
 
                         {/* Session Modes */}
@@ -492,7 +492,7 @@ const CounselorApproval: React.FC = () => {
                         {/* Languages */}
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Languages</h4>
-                          <p className="text-sm text-gray-600">{application.languages.join(', ')}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.languages.join(', ')}</p>
                         </div>
 
                         {/* Certifications */}
@@ -574,7 +574,7 @@ const CounselorApproval: React.FC = () => {
                         {application.reviewNotes && (
                           <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
-                            <p className="text-sm text-gray-600">{application.reviewNotes}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
                               <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
@@ -626,7 +626,7 @@ const CounselorApproval: React.FC = () => {
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                       {reviewAction === 'approve' ? 'Approve Application' : 'Reject Application'}
                     </h2>
-                    <p className="text-sm text-gray-600">{selectedApplication.name}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{selectedApplication.name}</p>
                   </div>
                 </div>
               </div>
@@ -650,7 +650,7 @@ const CounselorApproval: React.FC = () => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

@@ -195,7 +195,7 @@ const HomePage: React.FC = () => {
               <div className="relative">
                 <div className="w-full h-96 lg:h-[500px] bg-gradient-to-br from-primary-500 to-accent-600 rounded-3xl shadow-2xl flex items-center justify-center overflow-hidden">
                   <div className="text-center text-white p-8">
-                    <div className="w-32 h-32 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center"
+                    <div className="w-32 h-32 mx-auto mb-6 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center"
                     >
                       <GraduationCap className="w-16 h-16" />
                     </div>
@@ -213,7 +213,7 @@ const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
-                  <p className="text-sm text-gray-500">10k+ Reviews</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">10k+ Reviews</p>
                 </div>
               </div>
 
@@ -224,7 +224,7 @@ const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
-                  <p className="text-sm text-gray-500">Ready to help</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Ready to help</p>
                 </div>
               </div>
             </div>
@@ -382,7 +382,7 @@ const HomePage: React.FC = () => {
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-6">
               Ready to Start Your Journey?
             </h2>
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
               Join thousands of students who have discovered their career path with CareerPilot
             </p>
             
@@ -451,7 +451,7 @@ const HomePage: React.FC = () => {
                 <div className="absolute inset-0 backface-hidden rotate-y-180">
                   <div className="w-full h-full rounded-3xl bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-500 p-8 shadow-2xl border-4 border-white/10 flex flex-col justify-center">
                     {/* Profile Icon */}
-                    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                    <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-white dark:bg-gray-800/20 backdrop-blur-sm flex items-center justify-center">
                       <GraduationCap className="w-10 h-10 text-white" />
                     </div>
                     
@@ -461,15 +461,15 @@ const HomePage: React.FC = () => {
                     
                     {/* Details */}
                     <div className="space-y-3 text-white/90 text-sm">
-                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                      <div className="flex items-center gap-3 bg-white dark:bg-gray-800/10 rounded-lg px-4 py-2">
                         <GraduationCap className="w-5 h-5 text-purple-300" />
                         <span>B.Tech CSE Student</span>
                       </div>
-                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                      <div className="flex items-center gap-3 bg-white dark:bg-gray-800/10 rounded-lg px-4 py-2">
                         <Award className="w-5 h-5 text-purple-300" />
                         <span>Lovely Professional University</span>
                       </div>
-                      <div className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
+                      <div className="flex items-center gap-3 bg-white dark:bg-gray-800/10 rounded-lg px-4 py-2">
                         <Target className="w-5 h-5 text-purple-300" />
                         <span>3+ Years in EdTech</span>
                       </div>
@@ -477,13 +477,13 @@ const HomePage: React.FC = () => {
                     
                     {/* Social Links */}
                     <div className="flex justify-center gap-4 mt-6">
-                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Linkedin className="w-5 h-5 text-white" />
                       </a>
-                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-11 h-11 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
                       </button>
                     </div>

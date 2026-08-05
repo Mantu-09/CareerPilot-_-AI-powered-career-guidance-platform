@@ -89,11 +89,11 @@ const CounselorDashboard: React.FC = () => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'confirmed':
-        return 'bg-green-100 text-green-700';
+        return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
       case 'scheduled':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       case 'in_progress':
-        return 'bg-yellow-100 text-yellow-700';
+        return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
       default:
         return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
@@ -194,11 +194,11 @@ const CounselorDashboard: React.FC = () => {
           <Users className="w-6 h-6 text-teal-600" />
           <span className="font-medium">Add Client</span>
         </button>
-        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
           <Clock className="w-6 h-6 text-cyan-600" />
           <span className="font-medium">Set Availability</span>
         </button>
-        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p- dark:hover:bg-gray-7004 flex items-center space-x-3 hover:bg-gray-50 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p- dark:hover:bg-gray-7004 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
           <MessageSquare className="w-6 h-6 text-emerald-600" />
           <span className="font-medium">Messages ({stats.unreadMessages})</span>
         </button>
@@ -209,7 +209,7 @@ const CounselorDashboard: React.FC = () => {
         <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
           <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
             <h2 className="font-semibold text-gray-800 dark:text-gray-100">Today's Schedule</h2>
-            <span className="text-sm text-gray-500">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">{new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' })}</span>
           </div>
           <div className="p-5 space-y-4">
             {todayAppointments.length === 0 ? (
@@ -276,7 +276,7 @@ const CounselorDashboard: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Session Completion</p>
-                    <p className="text-xs text-gray-500">This month</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">This month</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-teal-600">94%</span>
@@ -292,7 +292,7 @@ const CounselorDashboard: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Client Retention</p>
-                    <p className="text-xs text-gray-500">Last 6 months</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Last 6 months</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-cyan-600">87%</span>
@@ -308,7 +308,7 @@ const CounselorDashboard: React.FC = () => {
                   </div>
                   <div>
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-100">Client Satisfaction</p>
-                    <p className="text-xs text-gray-500">Based on reviews</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Based on reviews</p>
                   </div>
                 </div>
                 <span className="text-lg font-bold text-emerald-600">96%</span>
@@ -327,21 +327,21 @@ const CounselorDashboard: React.FC = () => {
                 <AlertCircle className="w-5 h-5 text-amber-500" />
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{stats.pendingAppointments} pending confirmations</p>
-                  <p className="text-xs text-gray-500">Appointment requests</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Appointment requests</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg">
                 <MessageSquare className="w-5 h-5 text-blue-500" />
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{stats.unreadMessages} unread messages</p>
-                  <p className="text-xs text-gray-500">From clients</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">From clients</p>
                 </div>
               </div>
               <div className="flex items-center space-x-3 p-3 bg-green-50 rounded-lg">
                 <CheckCircle className="w-5 h-5 text-green-500" />
                 <div className="flex-1">
                   <p className="text-sm font-medium text-gray-800 dark:text-gray-100">3 session notes pending</p>
-                  <p className="text-xs text-gray-500">Complete documentation</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Complete documentation</p>
                 </div>
               </div>
             </div>

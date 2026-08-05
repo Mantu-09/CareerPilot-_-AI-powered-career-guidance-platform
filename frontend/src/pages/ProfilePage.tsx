@@ -128,7 +128,7 @@ const InfoRow: React.FC<{ label: string; value?: string | number | null; suffix?
   suffix,
 }) => (
   <div>
-    <p className="text-xs font-medium text-gray-500 uppercase tracking-wide">{label}</p>
+    <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">{label}</p>
     <p className="text-sm text-gray-900 dark:text-white mt-0.5">
       {value !== undefined && value !== null && value !== '' ? `${value}${suffix || ''}` : (
         <span className="text-gray-400 italic">Not specified</span>
@@ -782,7 +782,7 @@ const ProfilePage: React.FC = () => {
             className="mb-6 bg-gradient-to-r from-primary-600 to-accent-500 rounded-2xl p-5 text-white shadow-lg dark:shadow-gray-900/30"
           >
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center flex-shrink-0">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div className="flex-1">
@@ -793,7 +793,7 @@ const ProfilePage: React.FC = () => {
               </div>
               <button
                 onClick={() => navigate('/profile/complete')}
-                className="px-5 py-2.5 bg-white dark:bg-gray-800 text-primary-600 rounded-xl font-semibold hover:bg-gray-100 transition-all flex items-center gap-2"
+                className="px-5 py-2.5 bg-white dark:bg-gray-800 text-primary-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center gap-2"
               >
                 Continue Setup <ArrowRight size={18} />
               </button>
@@ -805,16 +805,16 @@ const ProfilePage: React.FC = () => {
         {user.role === 'teacher' && !user.teacherVerified && user.teacherApplicationStatus !== 'pending' && user.teacherApplicationStatus !== 'approved' && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-2xl p-6 text-white shadow-xl dark:shadow-gray-900/40 overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white dark:bg-gray-800/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full translate-y-1/2 -translate-x-1/2" />
             <div className="relative flex flex-col md:flex-row items-start md:items-center gap-4">
-              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0"><ClipboardCheck className="w-8 h-8" /></div>
+              <div className="w-16 h-16 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center flex-shrink-0"><ClipboardCheck className="w-8 h-8" /></div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1"><Sparkles className="w-5 h-5 text-yellow-300" /><span className="text-yellow-300 text-sm font-semibold">Action Required</span></div>
                 <h3 className="text-xl md:text-2xl font-bold">Complete Your Teacher Verification</h3>
                 <p className="text-white/90 mt-2 max-w-xl">Get verified to appear in our "Find Teachers" section.</p>
               </div>
-              <button onClick={() => navigate('/teacher/onboarding')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-bold hover:bg-gray-100 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
+              <button onClick={() => navigate('/teacher/onboarding')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
                 <ClipboardCheck size={20} /> Apply Now <ArrowRight size={20} />
               </button>
             </div>
@@ -826,12 +826,12 @@ const ProfilePage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl p-5 text-white shadow-lg dark:shadow-gray-900/30">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0"><Clock className="w-6 h-6" /></div>
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center flex-shrink-0"><Clock className="w-6 h-6" /></div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold">Verification In Progress</h3>
                 <p className="text-white/90 text-sm mt-1">Your application is being reviewed. This usually takes 2-3 business days.</p>
               </div>
-              <button onClick={() => navigate('/teacher/onboarding')} className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Status</button>
+              <button onClick={() => navigate('/teacher/onboarding')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Status</button>
             </div>
           </motion.div>
         )}
@@ -840,16 +840,16 @@ const ProfilePage: React.FC = () => {
         {user.role === 'student' && tutorProfileChecked && !tutorProfile && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-teal-600 via-cyan-600 to-blue-600 rounded-2xl p-6 text-white shadow-xl dark:shadow-gray-900/40 overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white dark:bg-gray-800/10 rounded-full -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full translate-y-1/2 -translate-x-1/2" />
             <div className="relative flex flex-col md:flex-row items-start md:items-center gap-4">
-              <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center flex-shrink-0"><BookOpen className="w-8 h-8" /></div>
+              <div className="w-16 h-16 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center flex-shrink-0"><BookOpen className="w-8 h-8" /></div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1"><Sparkles className="w-5 h-5 text-yellow-300" /><span className="text-yellow-300 text-sm font-semibold">Earn by Teaching</span></div>
                 <h3 className="text-xl md:text-2xl font-bold">Become a Home Tutor</h3>
                 <p className="text-white/90 mt-2 max-w-xl">Register as a home tutor, get verified, and start teaching students in your area. Your profile data will be pre-filled automatically!</p>
               </div>
-              <button onClick={() => navigate('/home-tutors/register')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-teal-600 rounded-xl font-bold hover:bg-gray-100 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
+              <button onClick={() => navigate('/home-tutors/register')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-teal-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
                 <BookOpen size={20} /> Apply Now <ArrowRight size={20} />
               </button>
             </div>
@@ -861,12 +861,12 @@ const ProfilePage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-yellow-500 to-orange-500 rounded-2xl p-5 text-white shadow-lg dark:shadow-gray-900/30">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0"><Clock className="w-6 h-6" /></div>
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center flex-shrink-0"><Clock className="w-6 h-6" /></div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold">Home Tutor Verification In Progress</h3>
                 <p className="text-white/90 text-sm mt-1">Your home tutor application is being reviewed. This usually takes 2-3 business days.</p>
               </div>
-              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Profile</button>
+              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Profile</button>
             </div>
           </motion.div>
         )}
@@ -876,7 +876,7 @@ const ProfilePage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl p-5 text-white shadow-lg dark:shadow-gray-900/30">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0"><CheckCircle className="w-6 h-6" /></div>
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center flex-shrink-0"><CheckCircle className="w-6 h-6" /></div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold">Verified Home Tutor</h3>
                 <p className="text-white/90 text-sm mt-1">Your profile is live and visible to students looking for tutors in your area.</p>
@@ -897,14 +897,14 @@ const ProfilePage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className="mb-6 bg-gradient-to-r from-red-500 to-rose-600 rounded-2xl p-5 text-white shadow-lg dark:shadow-gray-900/30">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0"><AlertCircle className="w-6 h-6" /></div>
+              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center flex-shrink-0"><AlertCircle className="w-6 h-6" /></div>
               <div className="flex-1">
                 <h3 className="text-lg font-bold">Tutor Application Rejected</h3>
                 <p className="text-white/90 text-sm mt-1">
                   {tutorProfile.rejection_reason || 'Your application was not approved. Please update your profile and try again.'}
                 </p>
               </div>
-              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">
+              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">
                 Update & Reapply
               </button>
             </div>
@@ -948,7 +948,7 @@ const ProfilePage: React.FC = () => {
                 </h2>
                 <p className="text-white/80 text-sm capitalize">{user.role}</p>
                 {isStudent && profile.educationLevel && (
-                  <span className="inline-block mt-2 px-3 py-1 bg-white/20 rounded-full text-xs text-white">
+                  <span className="inline-block mt-2 px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-xs text-white">
                     {educationLabel(profile.educationLevel)}
                   </span>
                 )}
@@ -1189,7 +1189,7 @@ const ProfilePage: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white text-sm">Become a Tutor</h3>
-                    <p className="text-xs text-gray-500">Optional</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Optional</p>
                   </div>
                 </div>
                 <p className="text-xs text-gray-600 dark:text-gray-300 mb-3">Earn by teaching students in your area. Your profile data will be pre-filled.</p>

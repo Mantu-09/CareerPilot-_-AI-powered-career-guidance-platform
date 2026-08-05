@@ -222,9 +222,9 @@ const PGOwnerApproval: React.FC = () => {
 
   const getPGTypeColor = (type: string) => {
     switch (type) {
-      case 'boys': return 'bg-blue-100 text-blue-700';
+      case 'boys': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       case 'girls': return 'bg-pink-100 text-pink-700';
-      case 'co-ed': return 'bg-purple-100 text-purple-700';
+      case 'co-ed': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
@@ -340,7 +340,7 @@ const PGOwnerApproval: React.FC = () => {
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   statusFilter === status
                     ? 'bg-orange-600 text-white'
-                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                    : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                 }`}
               >
                 {status === 'all' ? 'All' : status.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())}
@@ -393,7 +393,7 @@ const PGOwnerApproval: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <div className="text-right hidden md:block">
                       <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.priceRangeMin.toLocaleString()} - ₹{application.priceRangeMax.toLocaleString()}/mo</p>
-                      <p className="text-xs text-gray-500">{application.totalBeds} beds • {application.applicationDate}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{application.totalBeds} beds • {application.applicationDate}</p>
                     </div>
                     <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
                       {application.status.replace('_', ' ')}
@@ -452,7 +452,7 @@ const PGOwnerApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Owner Information</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <Users className="w-4 h-4" />
                               {application.name}
                             </p>
@@ -476,7 +476,7 @@ const PGOwnerApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Property Details</h4>
                           <div className="space-y-2">
-                            <p className="flex items-center gap-2 text-sm text-gray-600">
+                            <p className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
                               <Home className="w-4 h-4" />
                               {application.propertyType}
                             </p>
@@ -495,7 +495,7 @@ const PGOwnerApproval: React.FC = () => {
                         <div>
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Address</h4>
                           <div className="space-y-2">
-                            <p className="text-sm text-gray-600">{application.address}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{application.address}</p>
                             <p className="text-sm text-gray-600 dark:text-gray-300">
                               {application.city}, {application.state} - {application.pincode}
                             </p>
@@ -554,14 +554,14 @@ const PGOwnerApproval: React.FC = () => {
                         {/* Bio */}
                         <div className="md:col-span-2 lg:col-span-3">
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Description</h4>
-                          <p className="text-sm text-gray-600">{application.bio}</p>
+                          <p className="text-sm text-gray-600 dark:text-gray-400">{application.bio}</p>
                         </div>
 
                         {/* Rules */}
                         {application.rules && application.rules.length > 0 && (
                           <div className="md:col-span-2">
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">House Rules</h4>
-                            <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                            <ul className="list-disc list-inside text-sm text-gray-600 dark:text-gray-400 space-y-1">
                               {application.rules.map((rule, i) => (
                                 <li key={i}>{rule}</li>
                               ))}
@@ -632,7 +632,7 @@ const PGOwnerApproval: React.FC = () => {
                         {application.reviewNotes && (
                           <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
-                            <p className="text-sm text-gray-600">{application.reviewNotes}</p>
+                            <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
                               <p className="text-xs text-gray-400 dark:text-gray-500 mt-2">
                                 Reviewed by {application.reviewedBy} on {application.reviewedAt}
@@ -684,7 +684,7 @@ const PGOwnerApproval: React.FC = () => {
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                       {reviewAction === 'approve' ? 'Approve Application' : 'Reject Application'}
                     </h2>
-                    <p className="text-sm text-gray-600">{selectedApplication.pgName} by {selectedApplication.name}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">{selectedApplication.pgName} by {selectedApplication.name}</p>
                   </div>
                 </div>
               </div>
@@ -708,7 +708,7 @@ const PGOwnerApproval: React.FC = () => {
                     setShowReviewModal(false);
                     setReviewNotes('');
                   }}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Cancel
                 </button>

@@ -290,7 +290,7 @@ const AuditLogs: React.FC = () => {
                     <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300 max-w-xs truncate">
                       {log.description}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-mono">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 font-mono">
                       {log.ipAddress || 'N/A'}
                     </td>
                   </motion.tr>
@@ -309,7 +309,7 @@ const AuditLogs: React.FC = () => {
             <button
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -362,40 +362,40 @@ const AuditLogs: React.FC = () => {
             <div className="p-6 space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Timestamp</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Timestamp</label>
                   <p className="text-gray-900 dark:text-white">{new Date(selectedLog.createdAt).toLocaleString()}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">User</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">User</label>
                   <p className="text-gray-900 dark:text-white">{selectedLog.userEmail}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Action</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Action</label>
                   <p className={`inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${getActionColor(selectedLog.action)}`}>
                     {getActionIcon(selectedLog.action)}
                     {formatAction(selectedLog.action)}
                   </p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Resource</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Resource</label>
                   <p className="text-gray-900 dark:text-white capitalize">{selectedLog.resource}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">Resource ID</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Resource ID</label>
                   <p className="text-gray-900 dark:text-white font-mono">{selectedLog.resourceId || 'N/A'}</p>
                 </div>
                 <div>
-                  <label className="text-sm font-medium text-gray-500">IP Address</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">IP Address</label>
                   <p className="text-gray-900 dark:text-white font-mono">{selectedLog.ipAddress || 'N/A'}</p>
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium text-gray-500">Description</label>
+                <label className="text-sm font-medium text-gray-500 dark:text-gray-400">Description</label>
                 <p className="text-gray-900 dark:text-white">{selectedLog.description}</p>
               </div>
               {selectedLog.userAgent && (
                 <div>
-                  <label className="text-sm font-medium text-gray-500">User Agent</label>
+                  <label className="text-sm font-medium text-gray-500 dark:text-gray-400">User Agent</label>
                   <p className="text-gray-600 dark:text-gray-300 text-sm font-mono break-all">{selectedLog.userAgent}</p>
                 </div>
               )}
@@ -419,7 +419,7 @@ const AuditLogs: React.FC = () => {
             <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex justify-end">
               <button
                 onClick={() => setSelectedLog(null)}
-                className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+                className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
               >
                 Close
               </button>

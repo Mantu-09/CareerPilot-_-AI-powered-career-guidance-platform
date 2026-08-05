@@ -144,7 +144,7 @@ const NewMatchesBanner: React.FC<{
     <div className="flex items-center gap-2 shrink-0">
       <button
         onClick={onRefresh}
-        className="px-3 py-1.5 bg-white text-indigo-700 text-xs font-bold
+        className="px-3 py-1.5 bg-white dark:bg-gray-800 text-indigo-700 text-xs font-bold
           rounded-lg hover:bg-indigo-50 transition-colors shadow-sm"
       >
         Refresh Now
@@ -202,7 +202,7 @@ const CompatibilityArc: React.FC<{ score: number; size?: number }> = ({
 const ScoreBar: React.FC<{ label: string; value: number }> = ({ label, value }) => (
   <div className="flex items-center gap-2">
     <span className="text-[11px] text-slate-400 w-16 shrink-0">{label}</span>
-    <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+    <div className="flex-1 h-1.5 bg-white dark:bg-gray-800/10 rounded-full overflow-hidden">
       <div
         className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-700"
         style={{ width: `${value}%` }}
@@ -435,7 +435,7 @@ const MatchCard: React.FC<{
           <CTAButton match={match} onSendRequest={onSendRequest} onMessage={onMessage} />
           <Link to={`/rentmate/profile/${profile.user_id}`}
             className="shrink-0 flex items-center justify-center w-9 h-9
-              bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
+              bg-white dark:bg-gray-800/5 hover:bg-white/10 border border-white/10 rounded-xl transition-colors">
             <span className="text-slate-300 text-sm">👤</span>
           </Link>
         </div>
@@ -507,7 +507,7 @@ const EmptyState: React.FC = () => (
       </Link>
       <Link to="/rentmate/profile/edit"
         className="flex items-center gap-2 px-5 py-2.5
-          bg-white/5 hover:bg-white/10 border border-white/10 hover:border-indigo-500/40
+          bg-white dark:bg-gray-800/5 hover:bg-white/10 border border-white/10 hover:border-indigo-500/40
           text-slate-300 hover:text-white text-sm font-semibold rounded-xl transition-all">
         <SlidersHorizontal size={16} />
         Complete My Profile
@@ -753,7 +753,7 @@ const MatchesPage: React.FC = () => {
           <div className="flex flex-col items-end gap-1.5">
             <div className="flex items-center gap-2">
               {/* Sort tabs — Best Match / Newest (client-side re-sort) */}
-              <div className="flex items-center gap-1 bg-white/5 border border-white/10 rounded-xl p-1">
+              <div className="flex items-center gap-1 bg-white dark:bg-gray-800/5 border border-white/10 rounded-xl p-1">
                 <button
                   onClick={() => handleSortChange('score')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -840,7 +840,7 @@ const MatchesPage: React.FC = () => {
         {isLoading && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="h-52 rounded-2xl bg-white/5 animate-pulse"
+              <div key={i} className="h-52 rounded-2xl bg-white dark:bg-gray-800/5 animate-pulse"
                 style={{ animationDelay: `${i * 80}ms` }} />
             ))}
           </div>

@@ -135,20 +135,20 @@ const UserManagement: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     const badges: Record<string, string> = {
-      active: 'bg-green-100 text-green-800',
+      active: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       inactive: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
-      suspended: 'bg-red-100 text-red-800',
-      pending_verification: 'bg-yellow-100 text-yellow-800'
+      suspended: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      pending_verification: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300'
     };
     return badges[status] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
   const getRoleBadge = (role: string) => {
     const badges: Record<string, string> = {
-      student: 'bg-blue-100 text-blue-800',
-      parent: 'bg-purple-100 text-purple-800',
-      counselor: 'bg-indigo-100 text-indigo-800',
-      admin: 'bg-red-100 text-red-800',
+      student: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      parent: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      counselor: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
+      admin: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
       super_admin: 'bg-red-200 text-red-900'
     };
     return badges[role] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
@@ -260,7 +260,7 @@ const UserManagement: React.FC = () => {
                         </div>
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">{user.email}</p>
-                          <p className="text-sm text-gray-500">{user.phone || 'No phone'}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{user.phone || 'No phone'}</p>
                         </div>
                       </div>
                     </td>
@@ -301,7 +301,7 @@ const UserManagement: React.FC = () => {
                           <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
                             <button
                               onClick={() => { setSelectedUser(user); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
-                              className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 flex items-center gap-2"
+                              className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center gap-2"
                             >
                               <Eye size={16} /> View Details
                             </button>
@@ -337,7 +337,7 @@ const UserManagement: React.FC = () => {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -349,7 +349,7 @@ const UserManagement: React.FC = () => {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50"
+              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700"
               title="Next page"
               aria-label="Next page"
             >
@@ -441,7 +441,7 @@ const UserManagement: React.FC = () => {
                 <div className="p-6 border-t border-gray-100 flex justify-end gap-3">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50"
+                    className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Cancel
                   </button>

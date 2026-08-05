@@ -129,13 +129,13 @@ const AdminLayout: React.FC = () => {
 
   const getRoleBadgeColor = (role: string) => {
     const colors: Record<string, string> = {
-      super_admin: 'bg-red-100 text-red-800',
-      platform_admin: 'bg-purple-100 text-purple-800',
-      developer: 'bg-blue-100 text-blue-800',
-      support: 'bg-green-100 text-green-800',
-      content_manager: 'bg-yellow-100 text-yellow-800',
-      moderator: 'bg-orange-100 text-orange-800',
-      admin: 'bg-indigo-100 text-indigo-800'
+      super_admin: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      platform_admin: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      developer: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      support: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
+      content_manager: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300',
+      moderator: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+      admin: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300'
     };
     return colors[role] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -244,7 +244,7 @@ const AdminLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap- dark:hover:bg-gray-7002 p-2 hover:bg-gray-100 rounded-lg"
+                  className="flex items-center gap- dark:hover:bg-gray-7002 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
                 >
                   <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white">
                     {user.email.charAt(0).toUpperCase()}
@@ -256,7 +256,7 @@ const AdminLayout: React.FC = () => {
                   <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1">
                     <div className="px-4 py-2 border-b border-gray-100">
                       <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{user.email}</p>
-                      <p className="text-xs text-gray-500">{formatRole(user.role)}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{formatRole(user.role)}</p>
                     </div>
                     <button
                       onClick={() => navigate('/')}

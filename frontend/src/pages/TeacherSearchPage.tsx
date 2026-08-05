@@ -582,7 +582,7 @@ const TeacherSearchPage: React.FC = () => {
                 </div>
                 <div className="text-left">
                   <div className="text-xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
-                  <div className="text-xs text-gray-500">{stat.label}</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">{stat.label}</div>
                 </div>
               </div>
             ))}
@@ -732,7 +732,7 @@ const TeacherSearchPage: React.FC = () => {
                           className={`px-3 py-1 rounded-full text-sm transition-all ${
                             selectedCoachingCity === city
                               ? 'bg-primary-600 text-white'
-                              : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200'
+                              : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                           }`}
                         >
                           {city}
@@ -1082,7 +1082,7 @@ const TeacherSearchPage: React.FC = () => {
                                   <Star className="w-5 h-5 fill-yellow-500" />
                                   <span className="font-bold text-gray-800 dark:text-gray-100">{institute.overall_rating || 0}</span>
                                 </div>
-                                <p className="text-xs text-gray-500">{(institute.total_reviews || 0).toLocaleString()} reviews</p>
+                                <p className="text-xs text-gray-500 dark:text-gray-400">{(institute.total_reviews || 0).toLocaleString()} reviews</p>
                               </div>
                             </div>
 
@@ -1188,7 +1188,7 @@ const TeacherSearchPage: React.FC = () => {
               )}
               <button
                 onClick={closeTeacherModal}
-                className="absolute top-3 right-3 p-2 bg-white/30 backdrop-blur-sm hover:bg-white/50 rounded-full transition-colors"
+                className="absolute top-3 right-3 p-2 bg-white dark:bg-gray-800/30 backdrop-blur-sm hover:bg-white/50 rounded-full transition-colors"
                 title="Close teacher details"
               >
                 <X className="w-5 h-5 text-white" />
@@ -1240,19 +1240,19 @@ const TeacherSearchPage: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
-                    <div className="text-sm text-gray-500 mb-1">Experience</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Experience</div>
                     <div className="font-semibold text-gray-800 dark:text-gray-100">{selectedTeacher.experience_years} Years</div>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
-                    <div className="text-sm text-gray-500 mb-1">Location</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Location</div>
                     <div className="font-semibold text-gray-800 dark:text-gray-100">{selectedTeacher.city}, {selectedTeacher.state}</div>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
-                    <div className="text-sm text-gray-500 mb-1">Teaching Mode</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Teaching Mode</div>
                     <div className="font-semibold text-gray-800 dark:text-gray-100 capitalize">{selectedTeacher.teaching_mode}</div>
                   </div>
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
-                    <div className="text-sm text-gray-500 mb-1">Fee Range</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400 mb-1">Fee Range</div>
                     <div className="font-semibold text-gray-800 dark:text-gray-100">₹{selectedTeacher.fee_range_min} - ₹{selectedTeacher.fee_range_max}/hr</div>
                   </div>
                 </div>
@@ -1425,14 +1425,14 @@ const TeacherSearchPage: React.FC = () => {
               </div>
               <button
                 onClick={() => setSelectedInstitute(null)}
-                className="absolute top-4 right-4 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                className="absolute top-4 right-4 w-10 h-10 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
                 title="Close modal"
               >
                 <X className="w-6 h-6 text-white" />
               </button>
               <button
                 onClick={() => toggleSaveInstitute(selectedInstitute.id)}
-                className="absolute top-4 right-16 w-10 h-10 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                className="absolute top-4 right-16 w-10 h-10 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
                 title={savedInstitutes.includes(selectedInstitute.id) ? 'Remove from saved' : 'Save institute'}
               >
                 <Bookmark className={`w-5 h-5 ${savedInstitutes.includes(selectedInstitute.id) ? 'fill-white text-white' : 'text-white'}`} />
@@ -1447,7 +1447,7 @@ const TeacherSearchPage: React.FC = () => {
                     <Star className="w-5 h-5 fill-yellow-500" />
                     <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.overall_rating || 0}</span>
                   </div>
-                  <p className="text-xs text-gray-500">{(selectedInstitute.total_reviews || 0).toLocaleString()} reviews</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{(selectedInstitute.total_reviews || 0).toLocaleString()} reviews</p>
                 </div>
                 {selectedInstitute.established_year && (
                   <div className="text-center p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
@@ -1455,7 +1455,7 @@ const TeacherSearchPage: React.FC = () => {
                       <Calendar className="w-5 h-5" />
                       <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{new Date().getFullYear() - selectedInstitute.established_year}</span>
                     </div>
-                    <p className="text-xs text-gray-500">Years Old</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Years Old</p>
                   </div>
                 )}
                 {selectedInstitute.success_rate && (
@@ -1464,7 +1464,7 @@ const TeacherSearchPage: React.FC = () => {
                       <TrendingUp className="w-5 h-5" />
                       <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.success_rate}%</span>
                     </div>
-                    <p className="text-xs text-gray-500">Success Rate</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Success Rate</p>
                   </div>
                 )}
                 {selectedInstitute.total_selections && (
@@ -1473,7 +1473,7 @@ const TeacherSearchPage: React.FC = () => {
                       <Award className="w-5 h-5" />
                       <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedInstitute.total_selections.toLocaleString()}+</span>
                     </div>
-                    <p className="text-xs text-gray-500">Total Selections</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Total Selections</p>
                   </div>
                 )}
               </div>
@@ -1577,7 +1577,7 @@ const TeacherSearchPage: React.FC = () => {
                   <p className="text-xs text-gray-400 dark:text-gray-500">Per course/year</p>
                 </div>
                 <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
-                  <h4 className="text-sm text-gray-500 mb-1">Mode</h4>
+                  <h4 className="text-sm text-gray-500 dark:text-gray-400 mb-1">Mode</h4>
                   <p className="text-lg font-semibold text-gray-800 dark:text-gray-100 capitalize">{selectedInstitute.course_mode || 'Offline'}</p>
                   <p className="text-xs text-gray-400">
                     {selectedInstitute.total_faculty ? `${selectedInstitute.total_faculty} Faculty Members` : 'Teaching mode'}

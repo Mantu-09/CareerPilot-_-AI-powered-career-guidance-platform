@@ -130,7 +130,7 @@ const CounselorProfile: React.FC = () => {
                 className={`flex items-center px-6 py-4 border-b-2 whitespace-nowrap transition-colors ${
                   activeTab === tab.id
                     ? 'border-teal-500 text-teal-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
                 }`}
               >
                 <tab.icon className="w-5 h-5 mr-2" />
@@ -387,14 +387,14 @@ const CounselorProfile: React.FC = () => {
                 </div>
                 <div className="space-y-3">
                   {qualifications.map((qual) => (
-                    <div key={qual.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50">
+                    <div key={qual.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
                         <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
                           <GraduationCap className="w-5 h-5 text-teal-600" />
                         </div>
                         <div>
                           <p className="font-medium text-gray-800 dark:text-gray-100">{qual.degree}</p>
-                          <p className="text-sm text-gray-500">{qual.institution}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{qual.institution}</p>
                           <p className="text-xs text-gray-400">{qual.year}</p>
                         </div>
                       </div>
@@ -419,14 +419,14 @@ const CounselorProfile: React.FC = () => {
                 </div>
                 <div className="space-y-3">
                   {certifications.map((cert) => (
-                    <div key={cert.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50">
+                    <div key={cert.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
                         <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
                           <Award className="w-5 h-5 text-amber-600" />
                         </div>
                         <div>
                           <p className="font-medium text-gray-800 dark:text-gray-100">{cert.name}</p>
-                          <p className="text-sm text-gray-500">{cert.issuer}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400">{cert.issuer}</p>
                           <p className="text-xs text-gray-400">{cert.year}</p>
                         </div>
                       </div>
@@ -462,7 +462,7 @@ const CounselorProfile: React.FC = () => {
                         <div className="flex items-center space-x-2">
                           <h4 className="font-medium text-gray-800 dark:text-gray-100">{service.name}</h4>
                           {!service.active && (
-                            <span className="px-2 py-0.5 bg-gray-200 text-gray-600 text-xs rounded">Inactive</span>
+                            <span className="px-2 py-0.5 bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400 text-xs rounded">Inactive</span>
                           )}
                         </div>
                         <div className="flex items-center space-x-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
@@ -476,7 +476,7 @@ const CounselorProfile: React.FC = () => {
                       <div className="flex items-center space-x-2">
                         <label className="relative inline-flex items-center cursor-pointer">
                           <input type="checkbox" checked={service.active} className="sr-only peer" readOnly />
-                          <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                          <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                         </label>
                       </div>
                     </div>

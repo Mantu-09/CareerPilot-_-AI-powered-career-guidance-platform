@@ -92,10 +92,10 @@ const SupportTickets: React.FC = () => {
 
   const getPriorityColor = (priority: string) => {
     switch (priority) {
-      case 'urgent': return 'bg-red-100 text-red-700';
-      case 'high': return 'bg-orange-100 text-orange-700';
-      case 'medium': return 'bg-yellow-100 text-yellow-700';
-      case 'low': return 'bg-green-100 text-green-700';
+      case 'urgent': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
+      case 'high': return 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300';
+      case 'medium': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
+      case 'low': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
@@ -244,7 +244,7 @@ const SupportTickets: React.FC = () => {
         {/* Tickets List */}
         <div className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden ${showTicketDetail ? 'lg:w-1/2' : 'w-full'}`}>
           {/* Filters */}
-          <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50">
+          <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
@@ -309,7 +309,7 @@ const SupportTickets: React.FC = () => {
                       setSelectedTicket(ticket);
                       setShowTicketDetail(true);
                     }}
-                    className={`p-4 cursor-pointer hover:bg-gray-50 transition-colors ${
+                    className={`p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors ${
                       selectedTicket?.id === ticket.id ? 'bg-primary-50 border-l-4 border-primary-600' : ''
                     }`}
                   >
@@ -332,7 +332,7 @@ const SupportTickets: React.FC = () => {
                             </span>
                           </div>
                           <h3 className="font-medium text-gray-900 dark:text-white line-clamp-1">{ticket.subject}</h3>
-                          <p className="text-sm text-gray-500 mt-1">{ticket.user.name}</p>
+                          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{ticket.user.name}</p>
                         </div>
                       </div>
                       <div className="text-right flex-shrink-0">
@@ -446,7 +446,7 @@ const SupportTickets: React.FC = () => {
                     </button>
                   </div>
                   <div className="flex items-center gap-4 mt-3">
-                    <button className="flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700 dark:text-gray-300">
+                    <button className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300">
                       <Paperclip className="w-4 h-4" />
                       Attach
                     </button>

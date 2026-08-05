@@ -146,7 +146,7 @@ const AccommodationCategoryPage: React.FC = () => {
                       </div>
                     )}
                     <div className="absolute top-4 left-4 flex gap-2">
-                      <span className="px-2.5 py-1 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm text-xs font-bold text-gray-900 dark:text-white rounded-md uppercase tracking-wide">
+                      <span className="px-2.5 py-1 bg-white dark:bg-gray-800/90 dark:bg-gray-900/90 backdrop-blur-sm text-xs font-bold text-gray-900 dark:text-white rounded-md uppercase tracking-wide">
                         {acc.propertyType}
                       </span>
                       <span className={`px-2.5 py-1 backdrop-blur-sm text-xs font-bold text-white rounded-md uppercase tracking-wide ${

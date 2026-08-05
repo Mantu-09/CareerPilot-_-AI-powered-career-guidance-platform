@@ -58,9 +58,9 @@ const CounselorSessions: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return 'bg-green-100 text-green-700';
-      case 'draft': return 'bg-amber-100 text-amber-700';
-      case 'reviewed': return 'bg-blue-100 text-blue-700';
+      case 'completed': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
+      case 'draft': return 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300';
+      case 'reviewed': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
@@ -209,7 +209,7 @@ const CounselorSessions: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-800 dark:text-gray-100">{session.clientName}</h3>
-                        <div className="flex items-center space-x-3 mt-1 text-sm text-gray-500">
+                        <div className="flex items-center space-x-3 mt-1 text-sm text-gray-500 dark:text-gray-400">
                           <span className="flex items-center">
                             <Calendar className="w-4 h-4 mr-1" />
                             {new Date(session.sessionDate).toLocaleDateString()}
@@ -269,7 +269,7 @@ const CounselorSessions: React.FC = () => {
                   <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <Edit className="w-5 h-5" />
                   </button>
-                  <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 rounded-lg">
+                  <button className="p-2 text-gray-400 dark:text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                     <MoreVertical className="w-5 h-5" />
                   </button>
                 </div>
@@ -347,7 +347,7 @@ const CounselorSessions: React.FC = () => {
                   <button className="flex-1 px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors">
                     Edit Notes
                   </button>
-                  <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                  <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                     <Download className="w-5 h-5" />
                   </button>
                 </div>
@@ -436,7 +436,7 @@ const CounselorSessions: React.FC = () => {
               >
                 Cancel
               </button>
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
                 Save Draft
               </button>
               <button className="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors">

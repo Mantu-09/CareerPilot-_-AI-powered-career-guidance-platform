@@ -78,20 +78,20 @@ const formatCurrency = (val: number) =>
 
 const paymentBadge = (s: string) => {
   const map: Record<string, string> = {
-    paid: 'bg-green-100 text-green-700',
-    partial: 'bg-yellow-100 text-yellow-700',
-    pending: 'bg-orange-100 text-orange-700',
-    overdue: 'bg-red-100 text-red-700',
+    paid: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+    partial: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300',
+    pending: 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300',
+    overdue: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
   };
   return map[s] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
 };
 
 const statusBadge = (s: string) => {
   const map: Record<string, string> = {
-    active: 'bg-green-100 text-green-700',
-    completed: 'bg-blue-100 text-blue-700',
+    active: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300',
+    completed: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300',
     archived: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300',
-    dropped: 'bg-red-100 text-red-700',
+    dropped: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300',
   };
   return map[s] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
 };
@@ -371,7 +371,7 @@ const TeacherBatches: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-50 rounded-lg"><Users className="w-5 h-5 text-blue-600" /></div>
               <div>
-                <p className="text-sm text-gray-500">Total Students</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Total Students</p>
                 <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{batchStudents.length}</p>
               </div>
             </div>
@@ -380,7 +380,7 @@ const TeacherBatches: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="p-2 bg-green-50 rounded-lg"><IndianRupee className="w-5 h-5 text-green-600" /></div>
               <div>
-                <p className="text-sm text-gray-500">Total Fee</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Total Fee</p>
                 <p className="text-xl font-bold text-gray-800 dark:text-gray-100">{formatCurrency(batchFee.total)}</p>
               </div>
             </div>
@@ -412,7 +412,7 @@ const TeacherBatches: React.FC = () => {
               <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Fee Collection Progress</span>
               <span className="text-sm font-bold text-indigo-600">{paidPct}%</span>
             </div>
-            <div className="w-full bg-gray-200 rounded-full h-3">
+            <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
               <div className={`h-3 rounded-full transition-all duration-500 ${paidPct >= 80 ? 'bg-green-500' : paidPct >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                 style={{ width: `${paidPct}%` }} />
             </div>
@@ -475,7 +475,7 @@ const TeacherBatches: React.FC = () => {
                           {s.studentPhone && <p className="text-xs text-gray-400">{s.studentPhone}</p>}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-sm text-gray-600">{s.rollNumber || '—'}</td>
+                      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{s.rollNumber || '—'}</td>
                       <td className="px-4 py-3 text-sm font-medium text-gray-800 dark:text-gray-100">{formatCurrency(Number(s.totalFee))}</td>
                       <td className="px-4 py-3 text-sm font-medium text-green-700">{formatCurrency(Number(s.paidFee))}</td>
                       <td className="px-4 py-3 text-sm font-medium text-red-600">{formatCurrency(Number(s.remainingFee))}</td>
@@ -548,7 +548,7 @@ const TeacherBatches: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="p-2 bg-indigo-50 rounded-lg"><BookOpen className="w-5 h-5 text-indigo-600" /></div>
               <div>
-                <p className="text-xs text-gray-500">Total Batches</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Total Batches</p>
                 <p className="text-lg font-bold text-gray-800 dark:text-gray-100">{stats.totalBatches}</p>
               </div>
             </div>
@@ -557,7 +557,7 @@ const TeacherBatches: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-50 rounded-lg"><Users className="w-5 h-5 text-blue-600" /></div>
               <div>
-                <p className="text-xs text-gray-500">Total Students</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Total Students</p>
                 <p className="text-lg font-bold text-gray-800 dark:text-gray-100">{stats.totalStudents}</p>
               </div>
             </div>
@@ -566,7 +566,7 @@ const TeacherBatches: React.FC = () => {
             <div className="flex items-center gap-3">
               <div className="p-2 bg-green-50 rounded-lg"><IndianRupee className="w-5 h-5 text-green-600" /></div>
               <div>
-                <p className="text-xs text-gray-500">Total Fee</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">Total Fee</p>
                 <p className="text-lg font-bold text-gray-800 dark:text-gray-100">{formatCurrency(stats.totalFee)}</p>
               </div>
             </div>
@@ -599,7 +599,7 @@ const TeacherBatches: React.FC = () => {
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Overall Fee Collection</span>
             <span className="text-sm font-bold text-indigo-600">{stats.collectionRate}%</span>
           </div>
-          <div className="w-full bg-gray-200 rounded-full h-3">
+          <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
             <div className={`h-3 rounded-full transition-all duration-500 ${stats.collectionRate >= 80 ? 'bg-green-500' : stats.collectionRate >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
               style={{ width: `${stats.collectionRate}%` }} />
           </div>
@@ -644,7 +644,7 @@ const TeacherBatches: React.FC = () => {
                     <div className="flex-1 min-w-0">
                       <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 truncate">{batch.batchName}</h3>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="text-sm text-gray-500"><Calendar className="w-3.5 h-3.5 inline mr-1" />{batch.year}</span>
+                        <span className="text-sm text-gray-500 dark:text-gray-400"><Calendar className="w-3.5 h-3.5 inline mr-1" />{batch.year}</span>
                         {batch.subject && <span className="text-sm text-gray-500 dark:text-gray-400">· {batch.subject}</span>}
                       </div>
                     </div>
@@ -653,7 +653,7 @@ const TeacherBatches: React.FC = () => {
                         {batch.status}
                       </span>
                       <button onClick={() => openBatchModal(batch)} title="Edit batch"
-                        className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-gray-600 dark:text-gray-300">
+                        className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 hover:text-gray-600 dark:text-gray-300">
                         <Edit2 size={14} />
                       </button>
                       <button onClick={() => setDeleteTarget({ type: 'batch', id: batch.id, name: batch.batchName })} title="Delete batch"
@@ -685,7 +685,7 @@ const TeacherBatches: React.FC = () => {
                         <span>Collected: {formatCurrency(fs.paidFee)}</span>
                         <span>{pct}%</span>
                       </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
+                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                         <div className={`h-2 rounded-full ${pct >= 80 ? 'bg-green-500' : pct >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                           style={{ width: `${pct}%` }} />
                       </div>
@@ -779,7 +779,7 @@ const TeacherBatches: React.FC = () => {
           </div>
           <div className="flex justify-end gap-3 p-6 border-t border-gray-100">
             <button onClick={() => setShowBatchModal(false)}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
               Cancel
             </button>
             <button onClick={saveBatch} disabled={savingBatch || !batchForm.batchName.trim()}
@@ -801,7 +801,7 @@ const TeacherBatches: React.FC = () => {
             <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
               {editingStudent ? 'Edit Student' : 'Add Student'}
             </h2>
-            <button onClick={() => setShowStudentModal(false)} title="Close" className="p-1.5 rounded-lg hover:bg-gray-100">
+            <button onClick={() => setShowStudentModal(false)} title="Close" className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
               <X size={18} />
             </button>
           </div>
@@ -885,7 +885,7 @@ const TeacherBatches: React.FC = () => {
           </div>
           <div className="flex justify-end gap-3 p-6 border-t border-gray-100 sticky bottom-0 bg-white dark:bg-gray-800">
             <button onClick={() => setShowStudentModal(false)}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">Cancel</button>
+              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">Cancel</button>
             <button onClick={saveStudent} disabled={savingStudent || !studentForm.studentName.trim()}
               className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 disabled:opacity-50">
               {savingStudent ? 'Saving...' : editingStudent ? 'Update Student' : 'Add Student'}
@@ -903,7 +903,7 @@ const TeacherBatches: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md shadow-2xl" onClick={e => e.stopPropagation()}>
           <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
             <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Record Payment</h2>
-            <button onClick={() => setShowFeeModal(false)} title="Close" className="p-1.5 rounded-lg hover:bg-gray-100">
+            <button onClick={() => setShowFeeModal(false)} title="Close" className="p-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
               <X size={18} />
             </button>
           </div>
@@ -912,11 +912,11 @@ const TeacherBatches: React.FC = () => {
               <p className="font-medium text-gray-800 dark:text-gray-100">{feeStudent.studentName}</p>
               <div className="grid grid-cols-3 gap-3 mt-3 text-center">
                 <div>
-                  <p className="text-xs text-gray-500">Total</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Total</p>
                   <p className="text-sm font-bold text-gray-800 dark:text-gray-100">{formatCurrency(Number(feeStudent.totalFee))}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-500">Paid</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Paid</p>
                   <p className="text-sm font-bold text-green-700">{formatCurrency(Number(feeStudent.paidFee))}</p>
                 </div>
                 <div>
@@ -942,7 +942,7 @@ const TeacherBatches: React.FC = () => {
           </div>
           <div className="flex justify-end gap-3 p-6 border-t border-gray-100">
             <button onClick={() => setShowFeeModal(false)}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">Cancel</button>
+              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">Cancel</button>
             <button onClick={recordPayment} disabled={recordingFee || !feeAmount || Number(feeAmount) <= 0}
               className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50">
               {recordingFee ? 'Recording...' : `Record ₹${feeAmount || '0'}`}
@@ -1004,11 +1004,11 @@ const TeacherBatches: React.FC = () => {
               <h4 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Fee Breakdown</h4>
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <p className="text-xs text-gray-500">Total</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Total</p>
                   <p className="font-bold text-gray-800 dark:text-gray-100">{formatCurrency(Number(viewStudent.totalFee))}</p>
                 </div>
                 <div className="p-3 bg-green-50 rounded-lg">
-                  <p className="text-xs text-gray-500">Paid</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Paid</p>
                   <p className="font-bold text-green-700">{formatCurrency(Number(viewStudent.paidFee))}</p>
                 </div>
                 <div className="p-3 bg-red-50 rounded-lg">
@@ -1021,7 +1021,7 @@ const TeacherBatches: React.FC = () => {
                   <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-1">
                     <span>Payment Progress</span><span>{pct}%</span>
                   </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
+                  <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
                     <div className={`h-2 rounded-full ${pct >= 80 ? 'bg-green-500' : pct >= 50 ? 'bg-yellow-500' : 'bg-red-500'}`}
                       style={{ width: `${pct}%` }} />
                   </div>
@@ -1031,7 +1031,7 @@ const TeacherBatches: React.FC = () => {
 
             {viewStudent.notes && (
               <div className="border-t border-gray-100 dark:border-gray-700 pt-3">
-                <p className="text-xs text-gray-500 mb-1">Notes</p>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Notes</p>
                 <p className="text-sm text-gray-700 dark:text-gray-300">{viewStudent.notes}</p>
               </div>
             )}
@@ -1063,14 +1063,14 @@ const TeacherBatches: React.FC = () => {
             <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
               Delete {deleteTarget.type === 'batch' ? 'Batch' : 'Student'}?
             </h3>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-gray-500 dark:text-gray-400">
               Are you sure you want to delete <strong>{deleteTarget.name}</strong>?
               {deleteTarget.type === 'batch' && ' All students in this batch will also be removed.'}
               {' '}This action cannot be undone.
             </p>
           </div>
           <div className="flex gap-3 p-6 border-t border-gray-100">
-            <button onClick={() => setDeleteTarget(null)} className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+            <button onClick={() => setDeleteTarget(null)} className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
               Cancel
             </button>
             <button onClick={confirmDelete} disabled={deleting}

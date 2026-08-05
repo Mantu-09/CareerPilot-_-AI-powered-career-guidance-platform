@@ -81,20 +81,20 @@ const FinancialManagement: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'completed': return 'bg-green-100 text-green-700';
-      case 'pending': return 'bg-yellow-100 text-yellow-700';
-      case 'failed': return 'bg-red-100 text-red-700';
-      case 'refunded': return 'bg-purple-100 text-purple-700';
+      case 'completed': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
+      case 'pending': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300';
+      case 'failed': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
+      case 'refunded': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'subscription': return 'bg-blue-100 text-blue-700';
-      case 'session_booking': return 'bg-green-100 text-green-700';
-      case 'refund': return 'bg-red-100 text-red-700';
-      case 'payout': return 'bg-purple-100 text-purple-700';
+      case 'subscription': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300';
+      case 'session_booking': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300';
+      case 'refund': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300';
+      case 'payout': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300';
     }
   };
@@ -138,7 +138,7 @@ const FinancialManagement: React.FC = () => {
           </button>
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -154,10 +154,10 @@ const FinancialManagement: React.FC = () => {
           className="bg-gradient-to-br from-green-500 to-green-600 rounded-xl p-5 text-white"
         >
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-lg flex items-center justify-center">
               <IndianRupee className="w-5 h-5" />
             </div>
-            <span className="flex items-center gap-1 text-sm bg-white/20 px-2 py-1 rounded-full">
+            <span className="flex items-center gap-1 text-sm bg-white dark:bg-gray-800/20 px-2 py-1 rounded-full">
               <ArrowUpRight className="w-3 h-3" />
               {stats.revenueGrowth}%
             </span>
@@ -177,7 +177,7 @@ const FinancialManagement: React.FC = () => {
               <TrendingUp className="w-5 h-5 text-blue-600" />
             </div>
           </div>
-          <p className="text-sm text-gray-500">Monthly Revenue</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Monthly Revenue</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.monthlyRevenue)}</p>
         </motion.div>
 
@@ -192,7 +192,7 @@ const FinancialManagement: React.FC = () => {
               <Users className="w-5 h-5 text-purple-600" />
             </div>
           </div>
-          <p className="text-sm text-gray-500">Active Subscriptions</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Active Subscriptions</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.activeSubscriptions}</p>
         </motion.div>
 
@@ -207,7 +207,7 @@ const FinancialManagement: React.FC = () => {
               <Wallet className="w-5 h-5 text-orange-600" />
             </div>
           </div>
-          <p className="text-sm text-gray-500">Pending Payouts</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400">Pending Payouts</p>
           <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.pendingPayouts)}</p>
         </motion.div>
       </div>
@@ -223,7 +223,7 @@ const FinancialManagement: React.FC = () => {
                 className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 {tab.label}
@@ -262,7 +262,7 @@ const FinancialManagement: React.FC = () => {
                         </div>
                         <div>
                           <p className="text-sm font-medium text-gray-900 dark:text-white">{t.user.name}</p>
-                          <p className="text-xs text-gray-500">{t.description}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{t.description}</p>
                         </div>
                       </div>
                       <div className="text-right">
@@ -345,12 +345,12 @@ const FinancialManagement: React.FC = () => {
                       <td className="px-4 py-4">
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">{t.transactionId}</p>
-                          <p className="text-xs text-gray-500">{t.paymentMethod}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{t.paymentMethod}</p>
                         </div>
                       </td>
                       <td className="px-4 py-4">
                         <p className="text-gray-900 dark:text-white">{t.user.name}</p>
-                        <p className="text-xs text-gray-500">{t.user.email}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{t.user.email}</p>
                       </td>
                       <td className="px-4 py-4">
                         <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeColor(t.type)}`}>
@@ -393,10 +393,10 @@ const FinancialManagement: React.FC = () => {
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <h3 className="font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
-                      <p className="text-sm text-gray-500">{plan.duration}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{plan.duration}</p>
                     </div>
                     <span className={`px-2 py-1 text-xs font-medium rounded-full ${
-                      plan.status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
+                      plan.status === 'active' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300'
                     }`}>
                       {plan.status}
                     </span>
@@ -404,7 +404,7 @@ const FinancialManagement: React.FC = () => {
                   <div className="flex items-end justify-between">
                     <div>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(plan.price)}</p>
-                      <p className="text-sm text-gray-500">{plan.activeSubscribers} subscribers</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{plan.activeSubscribers} subscribers</p>
                     </div>
                     <div className="text-right">
                       <p className="text-sm text-gray-500 dark:text-gray-400">Revenue</p>
@@ -444,7 +444,7 @@ const FinancialManagement: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{payout.user.name}</p>
-                      <p className="text-sm text-gray-500">{payout.description}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{payout.description}</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4">

@@ -103,7 +103,7 @@ const CounselorAnalytics: React.FC = () => {
             <div className="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center">
               <Calendar className="w-6 h-6 text-cyan-600" />
             </div>
-            <span className="text-sm font-medium text-gray-500">{stats.sessions.completionRate}%</span>
+            <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{stats.sessions.completionRate}%</span>
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.sessions.total}</p>
@@ -163,15 +163,15 @@ const CounselorAnalytics: React.FC = () => {
           </div>
           <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
             <div>
-              <p className="text-sm text-gray-500">Total Sessions</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Sessions</p>
               <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">{weeklyData.reduce((sum, d) => sum + d.sessions, 0)}</p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">Total Earnings</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Earnings</p>
               <p className="text-lg font-semibold text-teal-600">₹{weeklyData.reduce((sum, d) => sum + d.earnings, 0).toLocaleString()}</p>
             </div>
             <div>
-              <p className="text-sm text-gray-500">Busiest Day</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Busiest Day</p>
               <p className="text-lg font-semibold text-gray-800 dark:text-gray-100">Tuesday</p>
             </div>
           </div>
@@ -200,11 +200,11 @@ const CounselorAnalytics: React.FC = () => {
           </div>
           <div className="mt-6 pt-4 border-t border-gray-100 dark:border-gray-700">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-gray-500">Avg Duration</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">Avg Duration</span>
               <span className="font-medium text-gray-800 dark:text-gray-100">52 mins</span>
             </div>
             <div className="flex items-center justify-between mt-2">
-              <span className="text-sm text-gray-500">Peak Hours</span>
+              <span className="text-sm text-gray-500 dark:text-gray-400">Peak Hours</span>
               <span className="font-medium text-gray-800 dark:text-gray-100">10AM - 2PM</span>
             </div>
           </div>
@@ -224,7 +224,7 @@ const CounselorAnalytics: React.FC = () => {
                   </div>
                   <div>
                     <p className="font-medium text-gray-800 dark:text-gray-100">{client.name}</p>
-                    <p className="text-xs text-gray-500">{client.sessions} sessions</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{client.sessions} sessions</p>
                   </div>
                 </div>
                 <span className="text-teal-600 font-semibold">₹{client.spent.toLocaleString()}</span>

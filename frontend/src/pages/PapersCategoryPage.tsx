@@ -44,7 +44,7 @@ const DifficultyBadge: React.FC<{ difficulty?: string }> = ({ difficulty }) => {
     hard: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
   };
   return (
-    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 text-gray-600'}`}>
+    <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 text-gray-600 dark:text-gray-400'}`}>
       {difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}
     </span>
   );
@@ -402,13 +402,13 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
       >
         {/* Modal header */}
         <div className={`bg-gradient-to-r ${CATEGORY_CONFIG[category]?.gradient || 'from-indigo-600 to-purple-600'} p-6 rounded-t-3xl relative`}>
-          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
+          <button onClick={onClose} className="absolute top-4 right-4 w-8 h-8 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-full flex items-center justify-center text-white transition-colors">
             <X size={16} />
           </button>
           <div className="text-white">
             <div className="flex flex-wrap gap-2 mb-3">
-              <span className="px-3 py-1 bg-white/20 rounded-full text-sm">{paper.year}</span>
-              {paper.subject?.name && <span className="px-3 py-1 bg-white/20 rounded-full text-sm">{paper.subject.name}</span>}
+              <span className="px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-sm">{paper.year}</span>
+              {paper.subject?.name && <span className="px-3 py-1 bg-white dark:bg-gray-800/20 rounded-full text-sm">{paper.subject.name}</span>}
             </div>
             <h2 className="text-xl font-bold leading-tight">{paper.title}</h2>
             {paper.description && <p className="text-white/80 text-sm mt-2">{paper.description}</p>}
@@ -466,15 +466,15 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
               <div className="grid grid-cols-3 gap-3 mb-4 text-center">
                 <div>
                   <div className="text-lg font-bold text-violet-700 dark:text-violet-300">—</div>
-                  <div className="text-xs text-gray-500">Questions</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Questions</div>
                 </div>
                 <div>
                   <div className="text-lg font-bold text-violet-700 dark:text-violet-300">{paper.totalMarks || '—'}</div>
-                  <div className="text-xs text-gray-500">Total Marks</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Total Marks</div>
                 </div>
                 <div>
                   <div className="text-lg font-bold text-violet-700 dark:text-violet-300">{(paper as any).durationMinutes ? `${(paper as any).durationMinutes}m` : '—'}</div>
-                  <div className="text-xs text-gray-500">Duration</div>
+                  <div className="text-xs text-gray-500 dark:text-gray-400">Duration</div>
                 </div>
               </div>
               <div className="flex gap-3 mb-3">
@@ -854,7 +854,7 @@ const PapersCategoryPage: React.FC = () => {
               onClick={() => setFilter(key, getFilter(key) ? '' : 'true')}
               className={`w-10 h-5 rounded-full transition-all relative cursor-pointer ${getFilter(key) ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-600'}`}
             >
-              <div className={`absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all ${getFilter(key) ? 'left-5' : 'left-0.5'}`} />
+              <div className={`absolute top-0.5 w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transition-all ${getFilter(key) ? 'left-5' : 'left-0.5'}`} />
             </div>
           </label>
         ))}
@@ -867,8 +867,8 @@ const PapersCategoryPage: React.FC = () => {
       {/* Hero Banner */}
       <div className={`bg-gradient-to-r ${config.gradient} relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute -top-20 -right-20 w-96 h-96 bg-white rounded-full" />
-          <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-white rounded-full" />
+          <div className="absolute -top-20 -right-20 w-96 h-96 bg-white dark:bg-gray-800 rounded-full" />
+          <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-white dark:bg-gray-800 rounded-full" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10">
           <button onClick={() => navigate('/papers')} className="flex items-center gap-1.5 text-white/80 hover:text-white mb-4 text-sm transition-colors">

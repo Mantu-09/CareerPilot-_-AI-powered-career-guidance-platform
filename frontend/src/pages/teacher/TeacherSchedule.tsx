@@ -121,7 +121,7 @@ const TeacherSchedule: React.FC = () => {
               </button>
               <button 
                 onClick={() => navigateWeek('next')}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
               >
                 <ChevronRight size={20} />
               </button>
@@ -171,7 +171,7 @@ const TeacherSchedule: React.FC = () => {
                     isToday(date) ? 'bg-indigo-50' : ''
                   }`}
                 >
-                  <p className="text-xs text-gray-500">{daysOfWeek[date.getDay()].slice(0, 3)}</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">{daysOfWeek[date.getDay()].slice(0, 3)}</p>
                   <p className={`text-lg font-semibold ${
                     isToday(date) ? 'text-indigo-600' : 'text-gray-800 dark:text-gray-100'
                   }`}>
@@ -263,13 +263,13 @@ const TeacherSchedule: React.FC = () => {
                 </div>
                 <div>
                   <p className="font-medium text-gray-800 dark:text-gray-100">{event.title}</p>
-                  <p className="text-sm text-gray-500">
+                  <p className="text-sm text-gray-500 dark:text-gray-400">
                     {new Date(event.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} • {event.startTime}
                   </p>
                 </div>
               </div>
               <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                event.status === 'confirmed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                event.status === 'confirmed' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300'
               }`}>
                 {event.status}
               </span>
@@ -288,7 +288,7 @@ const TeacherSchedule: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Session Details</h2>
-              <button onClick={() => setSelectedEvent(null)} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => setSelectedEvent(null)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -326,12 +326,12 @@ const TeacherSchedule: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                  selectedEvent.status === 'confirmed' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                  selectedEvent.status === 'confirmed' ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300' : 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300'
                 }`}>
                   {selectedEvent.status}
                 </span>
                 <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                  selectedEvent.type === 'demo' ? 'bg-purple-100 text-purple-700' : 'bg-indigo-100 text-indigo-700'
+                  selectedEvent.type === 'demo' ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300'
                 }`}>
                   {selectedEvent.type}
                 </span>
@@ -343,7 +343,7 @@ const TeacherSchedule: React.FC = () => {
                   Start Meeting
                 </button>
               )}
-              <button className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50">
+              <button className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
                 Reschedule
               </button>
               <button className="px-4 py-2 border border-red-200 text-red-600 rounded-lg hover:bg-red-50">
@@ -414,7 +414,7 @@ const TeacherSchedule: React.FC = () => {
             <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3 justify-end sticky bottom-0 bg-white dark:bg-gray-800">
               <button 
                 onClick={() => setShowAvailabilityModal(false)}
-                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

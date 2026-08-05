@@ -361,7 +361,7 @@ const CounselorSearchPage: React.FC = () => {
       <section className="bg-gradient-to-br from-teal-600 via-teal-700 to-emerald-800 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
         {/* Floating Elements */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-white/10 rounded-full blur-xl animate-float"></div>
+        <div className="absolute top-20 left-10 w-20 h-20 bg-white dark:bg-gray-800/10 rounded-full blur-xl animate-float"></div>
         <div className="absolute bottom-10 right-20 w-32 h-32 bg-emerald-400/20 rounded-full blur-2xl animate-float" style={{ animationDelay: '1s' }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -371,7 +371,7 @@ const CounselorSearchPage: React.FC = () => {
             transition={{ duration: 0.5 }}
             className="text-center text-white"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full text-sm mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 rounded-full text-sm mb-4">
               <Sparkles className="w-4 h-4" />
               Professional Career Guidance
             </div>
@@ -512,7 +512,7 @@ const CounselorSearchPage: React.FC = () => {
                 {/* Why Choose Us */}
                 <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
                   <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Why Our Counselors?</h4>
-                  <ul className="space-y-2 text-sm text-gray-600">
+                  <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
                     <li className="flex items-center gap-2">
                       <CheckCircle className="w-4 h-4 text-teal-500" />
                       Certified Professionals
@@ -782,22 +782,22 @@ const CounselorSearchPage: React.FC = () => {
                     <div className="bg-teal-50 rounded-xl p-4 text-center">
                       <Briefcase className="w-5 h-5 text-teal-600 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.experience_years}</div>
-                      <div className="text-xs text-gray-500">Years Exp</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Years Exp</div>
                     </div>
                     <div className="bg-teal-50 rounded-xl p-4 text-center">
                       <Users className="w-5 h-5 text-teal-600 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.total_clients}</div>
-                      <div className="text-xs text-gray-500">Clients</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Clients</div>
                     </div>
                     <div className="bg-teal-50 rounded-xl p-4 text-center">
                       <Calendar className="w-5 h-5 text-teal-600 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.total_sessions}</div>
-                      <div className="text-xs text-gray-500">Sessions</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Sessions</div>
                     </div>
                     <div className="bg-teal-50 rounded-xl p-4 text-center">
                       <Star className="w-5 h-5 text-teal-600 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{Number(selectedCounselor.rating).toFixed(1)}</div>
-                      <div className="text-xs text-gray-500">Rating</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400">Rating</div>
                     </div>
                   </div>
 
@@ -965,7 +965,7 @@ const CounselorSearchPage: React.FC = () => {
                           <div key={star} className="flex items-center gap-2 text-sm">
                             <span className="w-3 text-gray-500 dark:text-gray-400">{star}</span>
                             <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
-                            <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div className="flex-1 h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
                               <div className="h-full bg-yellow-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
                             </div>
                             <span className="w-6 text-xs text-gray-400 dark:text-gray-500">{count}</span>
@@ -1135,7 +1135,7 @@ const CounselorSearchPage: React.FC = () => {
                   </h4>
                   <button
                     onClick={() => setShowBookingForm(false)}
-                    className="p-1.5 hover:bg-gray-100 rounded-full transition-colors"
+                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors"
                     title="Close booking form"
                   >
                     <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
@@ -1149,7 +1149,7 @@ const CounselorSearchPage: React.FC = () => {
                   </div>
                   <div>
                     <p className="font-semibold text-gray-800 dark:text-gray-100">{selectedCounselor.name}</p>
-                    <p className="text-xs text-gray-500">{selectedCounselor.title || 'Counselor'}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">{selectedCounselor.title || 'Counselor'}</p>
                   </div>
                 </div>
 

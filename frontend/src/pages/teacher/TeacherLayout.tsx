@@ -218,7 +218,7 @@ const TeacherLayout: React.FC = () => {
         {/* Logo */}
         <div className="flex items-center justify-between h-16 px-4 border-b border-indigo-700/50">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-white dark:bg-gray-800/10 rounded-lg flex items-center justify-center">
               <GraduationCap className="w-6 h-6 text-indigo-200" />
             </div>
             {sidebarOpen && (
@@ -272,7 +272,7 @@ const TeacherLayout: React.FC = () => {
         {/* User Section */}
         <div className="p-4 border-t border-indigo-700/50">
           <div className={`flex items-center gap-3 ${sidebarOpen ? '' : 'justify-center'}`}>
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center ring-2 ring-white/30">
+            <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center ring-2 ring-white/30">
               <span className="font-semibold text-white">
                 {user.firstName?.charAt(0) || user.email.charAt(0).toUpperCase()}
               </span>
@@ -308,10 +308,10 @@ const TeacherLayout: React.FC = () => {
               {/* Quick Stats */}
               <div className="hidden md:flex items-center gap-4 mr-4">
                 <div className="text-right">
-                  <p className="text-xs text-gray-500">Today's Sessions</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Today's Sessions</p>
                   <p className="text-sm font-semibold text-gray-800 dark:text-gray-100">3 sessions</p>
                 </div>
-                <div className="w-px h-8 bg-gray-200"></div>
+                <div className="w-px h-8 bg-gray-200 dark:bg-gray-700"></div>
                 <div className="text-right">
                   <p className="text-xs text-gray-500 dark:text-gray-400">This Month</p>
                   <p className="text-sm font-semibold text-green-600">₹24,500</p>
@@ -343,14 +343,14 @@ const TeacherLayout: React.FC = () => {
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
-                          className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 cursor-pointer flex items-start gap-3 ${
+                          className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer flex items-start gap-3 ${
                             !notification.read ? 'bg-indigo-50/50' : ''
                           }`}
                         >
                           <div className="mt-0.5">{getNotificationIcon(notification.type)}</div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm text-gray-800 dark:text-gray-100">{notification.message}</p>
-                            <p className="text-xs text-gray-500 mt-0.5">{notification.time}</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{notification.time}</p>
                           </div>
                           {!notification.read && (
                             <div className="w-2 h-2 bg-indigo-500 rounded-full mt-1.5"></div>
@@ -372,7 +372,7 @@ const TeacherLayout: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen(prev => !prev)}
-                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+                  className="flex items-center gap-2 p-1.5 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
                 >
                   <div className="w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center text-white">
                     {user.firstName?.charAt(0) || user.email.charAt(0).toUpperCase()}
@@ -388,19 +388,19 @@ const TeacherLayout: React.FC = () => {
                       <p className="font-medium text-gray-800 dark:text-gray-100">
                         {user.firstName ? `${user.firstName} ${user.lastName || ''}` : user.email}
                       </p>
-                      <p className="text-sm text-gray-500 truncate">{user.email}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 truncate">{user.email}</p>
                       {getVerificationBadge()}
                     </div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/profile'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
                     >
                       <User size={16} />
                       My Profile
                     </button>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/teacher/settings'); }}
-                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 items-center gap-2 cursor-pointer"
                     >
                       <Settings size={16} />
                       Settings

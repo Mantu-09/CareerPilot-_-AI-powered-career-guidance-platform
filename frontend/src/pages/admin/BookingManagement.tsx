@@ -163,7 +163,7 @@ const BookingManagement: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Today's Bookings</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Today's Bookings</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.todayBookings}</p>
             </div>
             <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
@@ -214,7 +214,7 @@ const BookingManagement: React.FC = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-gray-500">Total Revenue</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.revenue)}</p>
             </div>
             <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
@@ -299,7 +299,7 @@ const BookingManagement: React.FC = () => {
                     <tr key={booking.id} className="hover:bg-gray-50">
                       <td className="px-4 py-4">
                         <p className="font-medium text-gray-900 dark:text-white">{booking.bookingId}</p>
-                        <p className="text-xs text-gray-500">{booking.createdAt}</p>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">{booking.createdAt}</p>
                       </td>
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
@@ -310,7 +310,7 @@ const BookingManagement: React.FC = () => {
                           </div>
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{booking.student.name}</p>
-                            <p className="text-xs text-gray-500">{booking.student.email}</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">{booking.student.email}</p>
                           </div>
                         </div>
                       </td>
@@ -318,7 +318,7 @@ const BookingManagement: React.FC = () => {
                         <div className="flex items-center gap-2">
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{booking.counselor.name}</p>
-                            <div className="flex items-center gap-1 text-xs text-gray-500">
+                            <div className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400">
                               <Star className="w-3 h-3 text-yellow-500 fill-yellow-500" />
                               {booking.counselor.rating}
                             </div>
@@ -330,13 +330,13 @@ const BookingManagement: React.FC = () => {
                           <Calendar className="w-4 h-4 text-gray-400" />
                           <div>
                             <p className="font-medium text-gray-900 dark:text-white">{booking.date}</p>
-                            <p className="text-xs text-gray-500">{booking.time} ({booking.duration} min)</p>
+                            <p className="text-xs text-gray-500 dark:text-gray-400">{booking.time} ({booking.duration} min)</p>
                           </div>
                         </div>
                       </td>
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-2">
-                          <SessionIcon className="w-4 h-4 text-gray-500" />
+                          <SessionIcon className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                           <span className="text-sm text-gray-600 dark:text-gray-300 capitalize">{booking.sessionType.replace('_', ' ')}</span>
                         </div>
                       </td>
@@ -387,7 +387,7 @@ const BookingManagement: React.FC = () => {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Booking Details</h2>
-                    <p className="text-sm text-gray-500">{selectedBooking.bookingId}</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">{selectedBooking.bookingId}</p>
                   </div>
                   <span className={`px-3 py-1 text-sm font-medium rounded-full border ${getStatusColor(selectedBooking.status)}`}>
                     {selectedBooking.status.replace('_', ' ')}
@@ -405,8 +405,8 @@ const BookingManagement: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.student.name}</p>
-                      <p className="text-sm text-gray-500">{selectedBooking.student.email}</p>
-                      <p className="text-sm text-gray-500">{selectedBooking.student.phone}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{selectedBooking.student.email}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{selectedBooking.student.phone}</p>
                     </div>
                   </div>
                 </div>
@@ -420,7 +420,7 @@ const BookingManagement: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.counselor.name}</p>
-                      <p className="text-sm text-gray-500">{selectedBooking.counselor.specialization}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{selectedBooking.counselor.specialization}</p>
                       <div className="flex items-center gap-1 text-sm">
                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                         <span className="text-gray-600 dark:text-gray-300">{selectedBooking.counselor.rating}</span>
@@ -434,16 +434,16 @@ const BookingManagement: React.FC = () => {
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Session Details</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                      <p className="text-xs text-gray-500 mb-1">Date & Time</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Date & Time</p>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.date}</p>
-                      <p className="text-sm text-gray-600">{selectedBooking.time}</p>
+                      <p className="text-sm text-gray-600 dark:text-gray-400">{selectedBooking.time}</p>
                     </div>
                     <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                      <p className="text-xs text-gray-500 mb-1">Duration</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Duration</p>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.duration} minutes</p>
                     </div>
                     <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                      <p className="text-xs text-gray-500 mb-1">Session Type</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Session Type</p>
                       <p className="font-medium text-gray-900 dark:text-white capitalize">{selectedBooking.sessionType.replace('_', ' ')}</p>
                     </div>
                     <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
@@ -457,7 +457,7 @@ const BookingManagement: React.FC = () => {
                 {selectedBooking.notes && (
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Notes</h3>
-                    <p className="text-sm text-gray-600 p-3 bg-yellow-50 rounded-xl">{selectedBooking.notes}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 p-3 bg-yellow-50 rounded-xl">{selectedBooking.notes}</p>
                   </div>
                 )}
 
@@ -483,7 +483,7 @@ const BookingManagement: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
                 >
                   Close
                 </button>

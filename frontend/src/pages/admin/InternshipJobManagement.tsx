@@ -382,18 +382,18 @@ const InternshipJobManagement: React.FC = () => {
 
   const getStatusBadge = (status: string) => {
     const styles: Record<string, string> = {
-      active: 'bg-green-100 text-green-800',
+      active: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       inactive: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100',
-      closed: 'bg-red-100 text-red-800',
-      draft: 'bg-yellow-100 text-yellow-800',
-      expired: 'bg-orange-100 text-orange-800',
-      pending: 'bg-blue-100 text-blue-800',
-      reviewing: 'bg-purple-100 text-purple-800',
-      shortlisted: 'bg-indigo-100 text-indigo-800',
+      closed: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      draft: 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-300',
+      expired: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+      pending: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      reviewing: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      shortlisted: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
       interviewed: 'bg-cyan-100 text-cyan-800',
-      offered: 'bg-teal-100 text-teal-800',
-      hired: 'bg-green-100 text-green-800',
-      rejected: 'bg-red-100 text-red-800',
+      offered: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
+      hired: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
+      rejected: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
       withdrawn: 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
     };
     return styles[status] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
@@ -401,11 +401,11 @@ const InternshipJobManagement: React.FC = () => {
 
   const getTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
-      'full-time': 'bg-blue-100 text-blue-800',
-      'part-time': 'bg-purple-100 text-purple-800',
-      'internship': 'bg-green-100 text-green-800',
-      'contract': 'bg-orange-100 text-orange-800',
-      'freelance': 'bg-pink-100 text-pink-800'
+      'full-time': 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      'part-time': 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      'internship': 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
+      'contract': 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-300',
+      'freelance': 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300'
     };
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -668,7 +668,7 @@ const InternshipJobManagement: React.FC = () => {
                           <td className="px-6 py-4">
                             <div>
                               <div className="font-medium text-gray-900 dark:text-white">{app.applicantName}</div>
-                              <div className="text-sm text-gray-500">{app.applicantEmail}</div>
+                              <div className="text-sm text-gray-500 dark:text-gray-400">{app.applicantEmail}</div>
                             </div>
                           </td>
                           <td className="px-6 py-4">
@@ -717,7 +717,7 @@ const InternshipJobManagement: React.FC = () => {
                       <Briefcase className="text-blue-600" size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500">Total Jobs</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Total Jobs</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.totalJobs}</p>
                     </div>
                   </div>
@@ -728,7 +728,7 @@ const InternshipJobManagement: React.FC = () => {
                       <CheckCircle className="text-green-600" size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500">Active Jobs</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Active Jobs</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.activeJobs}</p>
                     </div>
                   </div>
@@ -739,7 +739,7 @@ const InternshipJobManagement: React.FC = () => {
                       <FileText className="text-purple-600" size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500">Total Applications</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Total Applications</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.totalApplications}</p>
                     </div>
                   </div>
@@ -750,7 +750,7 @@ const InternshipJobManagement: React.FC = () => {
                       <Target className="text-yellow-600" size={24} />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-500">Hired</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Hired</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.overview.hiredApplications}</p>
                     </div>
                   </div>
@@ -842,7 +842,7 @@ const InternshipJobManagement: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{selectedJob.title}</h3>
-                        <p className="text-lg text-gray-600">{selectedJob.company}</p>
+                        <p className="text-lg text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                         <div className="flex items-center gap-3 mt-2">
                           <span className={`px-3 py-1 text-sm rounded-full ${getTypeBadge(selectedJob.type)}`}>
                             {selectedJob.type}
@@ -928,7 +928,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('basic')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Basic Information</span>
                         {expandedSections.includes('basic') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1015,7 +1015,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('salary')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Location & Salary</span>
                         {expandedSections.includes('salary') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1276,7 +1276,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('details')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Status & Settings</span>
                         {expandedSections.includes('details') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1367,10 +1367,10 @@ const InternshipJobManagement: React.FC = () => {
 
               {/* Modal Footer */}
               {modalMode !== 'view' && (
-                <div className="flex items-center justify-end gap-3 p-6 border-t bg-gray-50">
+                <div className="flex items-center justify-end gap-3 p-6 border-t bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
                   >
                     Cancel
                   </button>
@@ -1407,7 +1407,7 @@ const InternshipJobManagement: React.FC = () => {
             >
               <div className="flex items-center justify-between p-6 border-b">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">Review Application</h2>
-                <button onClick={() => setShowApplicationModal(false)} className="p-2 hover:bg-gray-100 rounded-lg">
+                <button onClick={() => setShowApplicationModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1466,7 +1466,7 @@ const InternshipJobManagement: React.FC = () => {
 
                 {selectedApplication.coverLetter && (
                   <div>
-                    <p className="text-sm text-gray-500 mb-2">Cover Letter</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Cover Letter</p>
                     <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{selectedApplication.coverLetter}</p>
                   </div>
                 )}
@@ -1493,7 +1493,7 @@ const InternshipJobManagement: React.FC = () => {
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           selectedApplication.status === status
                             ? 'bg-indigo-600 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
                         }`}
                       >
                         {status.charAt(0).toUpperCase() + status.slice(1)}

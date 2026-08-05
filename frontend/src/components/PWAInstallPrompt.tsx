@@ -137,7 +137,7 @@ const PWAInstallPrompt: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-2 bg-white/10 rounded-xl px-3 py-2.5">
+          <div className="mt-3 flex items-center gap-2 bg-white dark:bg-gray-800/10 rounded-xl px-3 py-2.5">
             <Share className="w-4 h-4 text-blue-400 flex-shrink-0" />
             <p className="text-xs text-gray-200 leading-snug">
               Tap <span className="font-semibold text-white">Share</span> below, then{' '}
@@ -155,7 +155,7 @@ const PWAInstallPrompt: React.FC = () => {
             </button>
             <button
               onClick={handleNeverAsk}
-              className="flex-1 py-2 text-xs text-gray-500 hover:text-gray-300 transition-colors"
+              className="flex-1 py-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-300 transition-colors"
             >
               Don't show again
             </button>
@@ -216,7 +216,7 @@ const PWAInstallPrompt: React.FC = () => {
               className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               aria-label="Close"
             >
-              <X className="w-5 h-5 text-gray-500" />
+              <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </button>
           </div>
 

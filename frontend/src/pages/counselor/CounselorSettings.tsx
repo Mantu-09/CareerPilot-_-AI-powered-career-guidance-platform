@@ -114,7 +114,7 @@ const CounselorSettings: React.FC = () => {
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Notification Settings</h2>
 
               <div>
-                <h3 className="font-medium text-gray-700 mb-4 flex items-center">
+                <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4 flex items-center">
                   <Mail className="w-5 h-5 mr-2 text-teal-500" />
                   Email Notifications
                 </h3>
@@ -134,7 +134,7 @@ const CounselorSettings: React.FC = () => {
                           onChange={(e) => setNotifications({...notifications, [item.key]: e.target.checked})}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                        <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                       </label>
                     </div>
                   ))}
@@ -161,7 +161,7 @@ const CounselorSettings: React.FC = () => {
                           onChange={(e) => setNotifications({...notifications, [item.key]: e.target.checked})}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                        <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                       </label>
                     </div>
                   ))}
@@ -187,7 +187,7 @@ const CounselorSettings: React.FC = () => {
                           onChange={(e) => setNotifications({...notifications, [item.key]: e.target.checked})}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                        <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                       </label>
                     </div>
                   ))}
@@ -202,7 +202,7 @@ const CounselorSettings: React.FC = () => {
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Privacy Settings</h2>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Profile Visibility</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Profile Visibility</label>
                 <select
                   value={privacy.profileVisibility}
                   onChange={(e) => setPrivacy({...privacy, profileVisibility: e.target.value})}
@@ -231,7 +231,7 @@ const CounselorSettings: React.FC = () => {
                         onChange={(e) => setPrivacy({...privacy, [item.key]: e.target.checked})}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
                 ))}
@@ -253,7 +253,7 @@ const CounselorSettings: React.FC = () => {
                         onChange={(e) => setPrivacy({...privacy, [item.key]: e.target.checked})}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
                 ))}
@@ -272,7 +272,7 @@ const CounselorSettings: React.FC = () => {
                     <Shield className="w-6 h-6 text-teal-600" />
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">Two-Factor Authentication</p>
-                      <p className="text-sm text-gray-500">Extra security for your account</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">Extra security for your account</p>
                     </div>
                   </div>
                   <label className="relative inline-flex items-center cursor-pointer">
@@ -282,7 +282,7 @@ const CounselorSettings: React.FC = () => {
                       onChange={(e) => setSecurity({...security, twoFactorEnabled: e.target.checked})}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                    <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                   </label>
                 </div>
               </div>
@@ -291,7 +291,7 @@ const CounselorSettings: React.FC = () => {
                 <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4">Change Password</h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm text-gray-600 mb-2">Current Password</label>
+                    <label className="block text-sm text-gray-600 dark:text-gray-400 mb-2">Current Password</label>
                     <input
                       type="password"
                       className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
@@ -331,7 +331,7 @@ const CounselorSettings: React.FC = () => {
                       onChange={(e) => setSecurity({...security, loginAlerts: e.target.checked})}
                       className="sr-only peer"
                     />
-                    <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                    <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                   </label>
                 </div>
                 <div>
@@ -369,7 +369,7 @@ const CounselorSettings: React.FC = () => {
                   <CheckCircle className="w-6 h-6 text-green-500" />
                   <div>
                     <p className="font-medium text-gray-800 dark:text-gray-100">Payout Account Verified</p>
-                    <p className="text-sm text-gray-500">Bank account ending in ****4523</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">Bank account ending in ****4523</p>
                   </div>
                 </div>
               </div>
@@ -378,7 +378,7 @@ const CounselorSettings: React.FC = () => {
                 <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4">Default Session Rates</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm text-gray-600 mb-2">30-min session (₹)</label>
+                    <label className="block text-sm text-gray-600 dark:text-gray-400 mb-2">30-min session (₹)</label>
                     <input
                       type="number"
                       defaultValue="1000"
@@ -424,7 +424,7 @@ const CounselorSettings: React.FC = () => {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                     <Globe className="w-4 h-4 inline mr-1" /> Language
                   </label>
                   <select
@@ -515,7 +515,7 @@ const CounselorSettings: React.FC = () => {
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Buffer Time Between Sessions</label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Buffer Time Between Sessions</label>
                   <select
                     value={calendarSettings.bufferTime}
                     onChange={(e) => setCalendarSettings({...calendarSettings, bufferTime: e.target.value})}
@@ -572,7 +572,7 @@ const CounselorSettings: React.FC = () => {
                         onChange={(e) => setCalendarSettings({...calendarSettings, [item.key]: e.target.checked})}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
                 ))}
@@ -588,7 +588,7 @@ const CounselorSettings: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-medium text-gray-800 dark:text-gray-100">Google Calendar</p>
-                        <p className="text-sm text-gray-500">Sync your availability</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Sync your availability</p>
                       </div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -598,7 +598,7 @@ const CounselorSettings: React.FC = () => {
                         onChange={(e) => setCalendarSettings({...calendarSettings, syncGoogle: e.target.checked})}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
                   <div className="flex items-center justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg">
@@ -608,7 +608,7 @@ const CounselorSettings: React.FC = () => {
                       </div>
                       <div>
                         <p className="font-medium text-gray-800 dark:text-gray-100">Outlook Calendar</p>
-                        <p className="text-sm text-gray-500">Sync your availability</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400">Sync your availability</p>
                       </div>
                     </div>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -618,7 +618,7 @@ const CounselorSettings: React.FC = () => {
                         onChange={(e) => setCalendarSettings({...calendarSettings, syncOutlook: e.target.checked})}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
+                      <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
                 </div>

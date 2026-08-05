@@ -162,14 +162,14 @@ const CollegeDetailPage: React.FC = () => {
 
   const getTypeBadge = (type: string) => {
     const styles: Record<string, string> = {
-      iit: 'bg-blue-100 text-blue-800',
-      iim: 'bg-purple-100 text-purple-800',
-      nit: 'bg-green-100 text-green-800',
-      iiit: 'bg-cyan-100 text-cyan-800',
-      medical: 'bg-red-100 text-red-800',
-      university: 'bg-indigo-100 text-indigo-800',
-      deemed: 'bg-teal-100 text-teal-800',
-      private: 'bg-pink-100 text-pink-800'
+      iit: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
+      iim: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
+      nit: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
+      iiit: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-300',
+      medical: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
+      university: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
+      deemed: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
+      private: 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300'
     };
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -212,7 +212,7 @@ const CollegeDetailPage: React.FC = () => {
           
           <button 
             onClick={() => navigate('/colleges')}
-            className="flex items-center text-sm text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-6"
+            className="flex items-center text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 mb-6"
           >
             <ArrowLeft className="w-4 h-4 mr-2" /> Back to Search Results
           </button>
@@ -261,7 +261,7 @@ const CollegeDetailPage: React.FC = () => {
                     className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors border ${
                       savedColleges.includes(college.id)
                         ? 'text-red-500 border-red-200 bg-red-50 hover:bg-red-100'
-                        : 'text-gray-600 border-gray-200 hover:bg-gray-50 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700'
+                        : 'text-gray-600 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700'
                     }`}
                   >
                     <Heart size={20} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />

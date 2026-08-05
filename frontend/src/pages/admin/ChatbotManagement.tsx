@@ -182,7 +182,7 @@ const ChatbotManagement: React.FC = () => {
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -269,7 +269,7 @@ const ChatbotManagement: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
                 activeTab === tab.id
                   ? 'border-primary-600 text-primary-600'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                  : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
               <tab.icon className="w-4 h-4" />
@@ -311,7 +311,7 @@ const ChatbotManagement: React.FC = () => {
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.positive.toLocaleString()}</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
                   <div
                     className="bg-green-500 h-3 rounded-full"
                     style={{ width: `${(stats.feedbackSummary.positive / (stats.feedbackSummary.positive + stats.feedbackSummary.negative + stats.feedbackSummary.neutral)) * 100}%` }}
@@ -325,7 +325,7 @@ const ChatbotManagement: React.FC = () => {
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.neutral.toLocaleString()}</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
                   <div
                     className="bg-gray-400 h-3 rounded-full"
                     style={{ width: `${(stats.feedbackSummary.neutral / (stats.feedbackSummary.positive + stats.feedbackSummary.negative + stats.feedbackSummary.neutral)) * 100}%` }}
@@ -339,7 +339,7 @@ const ChatbotManagement: React.FC = () => {
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.negative.toLocaleString()}</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3">
                   <div
                     className="bg-red-500 h-3 rounded-full"
                     style={{ width: `${(stats.feedbackSummary.negative / (stats.feedbackSummary.positive + stats.feedbackSummary.negative + stats.feedbackSummary.neutral)) * 100}%` }}
@@ -428,7 +428,7 @@ const ChatbotManagement: React.FC = () => {
                       <button
                         onClick={() => handleTogglePrompt(prompt.id)}
                         className={`px-2 py-1 rounded-full text-xs ${
-                          prompt.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
+                          prompt.isActive ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                         }`}
                       >
                         {prompt.isActive ? 'Active' : 'Inactive'}
@@ -480,11 +480,11 @@ const ChatbotManagement: React.FC = () => {
                     <div className="flex items-center gap-3 mb-2">
                       <HelpCircle className="w-5 h-5 text-primary-600" />
                       <h4 className="font-medium text-gray-800 dark:text-gray-100">{faq.question}</h4>
-                      <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 rounded text-xs">
+                      <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded text-xs">
                         {faq.category}
                       </span>
                       <span className={`px-2 py-0.5 rounded text-xs ${
-                        faq.isActive ? 'bg-green-100 text-green-800' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
+                        faq.isActive ? 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'
                       }`}>
                         {faq.isActive ? 'Active' : 'Inactive'}
                       </span>

@@ -248,7 +248,7 @@ const PGOwnerOnboarding: React.FC = () => {
             </div>
             <div>
               <h1 className="font-bold text-gray-900 dark:text-white">PG Owner Registration</h1>
-              <p className="text-sm text-gray-500">List your property on CareerPilot</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">List your property on CareerPilot</p>
             </div>
           </div>
           <button
@@ -390,7 +390,7 @@ const PGOwnerOnboarding: React.FC = () => {
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Property Details</h2>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">PG/Hostel Name *</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">PG/Hostel Name *</label>
                 <input
                   type="text"
                   name="pgName"
@@ -596,7 +596,7 @@ const PGOwnerOnboarding: React.FC = () => {
               <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">Amenities & Pricing</h2>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-3">Amenities (Select all that apply)</label>
+                <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Amenities (Select all that apply)</label>
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                   {AMENITIES.map((amenity) => (
                     <button

@@ -223,11 +223,11 @@ const AssessmentResultPage: React.FC = () => {
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pb-20">
       {/* Hero Header */}
       <div className="bg-gradient-to-br from-primary-600 via-blue-600 to-indigo-700 py-12 px-4 relative overflow-hidden">
-        <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
+        <div className="absolute top-10 left-10 w-32 h-32 bg-white dark:bg-gray-800/10 rounded-full blur-2xl" />
         <div className="absolute bottom-10 right-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl" />
         <div className="relative max-w-4xl mx-auto text-center text-white">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/15 backdrop-blur-sm rounded-full text-sm mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm mb-4">
               <Sparkles className="w-4 h-4" /> Your Assessment Results
             </div>
             <h1 className="text-3xl md:text-4xl font-bold mb-2">Your Career DNA</h1>

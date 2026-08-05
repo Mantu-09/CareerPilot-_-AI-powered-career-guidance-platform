@@ -237,7 +237,7 @@ const PaperRequestBoardPage: React.FC = () => {
           <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center">
+                <div className="w-14 h-14 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center">
                   <FileQuestion className="w-8 h-8 text-white" />
                 </div>
                 <div>
@@ -250,7 +250,7 @@ const PaperRequestBoardPage: React.FC = () => {
               <button
                 id="new-request-btn"
                 onClick={() => setShowNewRequestForm(true)}
-                className="flex items-center gap-2 px-5 py-3 bg-white text-violet-700 rounded-xl font-semibold hover:shadow-lg transition-all whitespace-nowrap self-start sm:self-auto"
+                className="flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-800 text-violet-700 rounded-xl font-semibold hover:shadow-lg transition-all whitespace-nowrap self-start sm:self-auto"
               >
                 <Plus className="w-5 h-5" />
                 Request a Paper
@@ -544,7 +544,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() => setShowNewRequestForm(false)}
-                    className="p-1.5 bg-white/20 hover:bg-white/30 rounded-lg transition-colors"
+                    className="p-1.5 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>

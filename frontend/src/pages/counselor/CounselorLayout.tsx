@@ -172,7 +172,7 @@ const CounselorLayout: React.FC = () => {
         {/* Logo */}
         <div className="flex items-center justify-between h-16 px-4 border-b bg-gradient-to-r from-teal-500 to-cyan-600">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+            <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
               <Heart className="w-6 h-6 text-white" />
             </div>
             {sidebarOpen && (
@@ -240,7 +240,7 @@ const CounselorLayout: React.FC = () => {
         <div className="p-3 border-t">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 rounded-xl mb-2"
+            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl mb-2"
           >
             <Menu className="w-5 h-5" />
             {sidebarOpen && <span className="ml-2 font-medium">Collapse</span>}
@@ -285,7 +285,7 @@ const CounselorLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className="relative p-2 hover:bg-gray-100 rounded-xl transition-colors"
+                  className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
                 >
                   <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300" />
                   {unreadCount > 0 && (
@@ -312,7 +312,7 @@ const CounselorLayout: React.FC = () => {
                             <span className="text-xl">{getNotificationIcon(notification.type)}</span>
                             <div className="flex-1">
                               <p className="text-sm text-gray-800 dark:text-gray-100">{notification.message}</p>
-                              <p className="text-xs text-gray-500 mt-1">{notification.time}</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{notification.time}</p>
                             </div>
                           </div>
                         </div>
@@ -331,7 +331,7 @@ const CounselorLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center space-x-3 p-2 hover:bg-gray-100 rounded-xl transition-colors"
+                  className="flex items-center space-x-3 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
                 >
                   <div className="w-9 h-9 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
                     {user?.firstName?.[0] || 'C'}{user?.lastName?.[0] || 'P'}
@@ -340,7 +340,7 @@ const CounselorLayout: React.FC = () => {
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
                       {user?.firstName || 'Counselor'} {user?.lastName || 'User'}
                     </p>
-                    <p className="text-xs text-gray-500">Counselor</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Counselor</p>
                   </div>
                   <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 hidden md:block" />
                 </button>
@@ -349,7 +349,7 @@ const CounselorLayout: React.FC = () => {
                   <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
                     <NavLink
                       to="/counselor/profile"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <User size={16} />
@@ -357,7 +357,7 @@ const CounselorLayout: React.FC = () => {
                     </NavLink>
                     <NavLink
                       to="/counselor/settings"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <Settings size={16} />
