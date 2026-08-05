@@ -182,8 +182,8 @@ const HomePage: React.FC = () => {
               >
                 <img src="/images/lpu-logo.png" alt="LPU" className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-gray-400 dark:text-gray-500 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
-                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:group-hover:text-white transition-colors">Lovely Professional University</span>
+                  <span className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 font-medium uppercase tracking-wider leading-none mb-0.5">Developed by students of</span>
+                  <span className="text-sm font-semibold text-gray-700 dark:text-gray-200 leading-tight group-hover:text-gray-900 dark:text-white dark:group-hover:text-white transition-colors">Lovely Professional University</span>
                 </div>
                 <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0 opacity-70" />
               </a>
@@ -250,7 +250,7 @@ const HomePage: React.FC = () => {
                   <stat.icon className="w-8 h-8 text-primary-600" />
                 </div>
                 <div className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</div>
-                <div className="text-gray-500">{stat.label}</div>
+                <div className="text-gray-500 dark:text-gray-400">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -279,7 +279,7 @@ const HomePage: React.FC = () => {
                   <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-primary-600 transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-gray-600 leading-relaxed">
+                  <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                     {feature.description}
                   </p>
                   <div className="mt-4 flex items-center gap-2 text-primary-600 font-medium md:opacity-0 md:group-hover:opacity-100 transition-opacity">
@@ -329,7 +329,7 @@ const HomePage: React.FC = () => {
                   <item.icon className="w-8 h-8 text-primary-600" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3">{item.title}</h3>
-                <p className="text-gray-600">{item.description}</p>
+                <p className="text-gray-600 dark:text-gray-400">{item.description}</p>
               </div>
             ))}
           </div>
@@ -360,7 +360,7 @@ const HomePage: React.FC = () => {
                   />
                   <div>
                     <h4 className="font-semibold text-gray-800 dark:text-gray-100">{testimonial.name}</h4>
-                    <p className="text-gray-500 text-sm">{testimonial.role}</p>
+                    <p className="text-gray-500 dark:text-gray-400 text-sm">{testimonial.role}</p>
                   </div>
                 </div>
                 <div className="flex gap-1 mb-4">
@@ -477,13 +477,13 @@ const HomePage: React.FC = () => {
                     
                     {/* Social Links */}
                     <div className="flex justify-center gap-4 mt-6">
-                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white dark:bg-gray-800/30 active:bg-white dark:bg-gray-800/40 transition-colors">
                         <Linkedin className="w-5 h-5 text-white" />
                       </a>
-                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white dark:bg-gray-800/30 active:bg-white dark:bg-gray-800/40 transition-colors">
                         <Twitter className="w-5 h-5 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white/30 active:bg-white/40 transition-colors">
+                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-11 h-11 rounded-full bg-white dark:bg-gray-800/20 flex items-center justify-center hover:bg-white dark:bg-gray-800/30 active:bg-white dark:bg-gray-800/40 transition-colors">
                         <Mail className="w-5 h-5 text-white" />
                       </button>
                     </div>

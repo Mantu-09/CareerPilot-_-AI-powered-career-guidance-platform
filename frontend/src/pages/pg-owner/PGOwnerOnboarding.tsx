@@ -228,7 +228,7 @@ const PGOwnerOnboarding: React.FC = () => {
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Submitted!</h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
             Thank you for applying to list your PG/Hostel on CareerPilot. Our team will review your application and verify your property within 2-3 business days.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">Redirecting to your dashboard...</p>
@@ -253,7 +253,7 @@ const PGOwnerOnboarding: React.FC = () => {
           </div>
           <button
             onClick={() => navigate('/pg-owner')}
-            className="text-gray-500 hover:text-gray-700 dark:text-gray-300"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300"
           >
             ← Back to Dashboard
           </button>
@@ -266,12 +266,12 @@ const PGOwnerOnboarding: React.FC = () => {
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center">
               <div className={`flex items-center gap-2 ${
-                currentStep >= step.id ? 'text-orange-600' : 'text-gray-400 dark:text-gray-500'
+                currentStep >= step.id ? 'text-orange-600' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
               }`}>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                   currentStep >= step.id 
                     ? 'bg-orange-600 text-white' 
-                    : 'bg-gray-200 text-gray-500 dark:text-gray-400'
+                    : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                 }`}>
                   {currentStep > step.id ? (
                     <CheckCircle className="w-5 h-5" />
@@ -283,7 +283,7 @@ const PGOwnerOnboarding: React.FC = () => {
               </div>
               {index < steps.length - 1 && (
                 <div className={`w-12 sm:w-24 h-1 mx-2 rounded ${
-                  currentStep > step.id ? 'bg-orange-600' : 'bg-gray-200'
+                  currentStep > step.id ? 'bg-orange-600' : 'bg-gray-200 dark:bg-gray-700'
                 }`} />
               )}
             </div>
@@ -606,7 +606,7 @@ const PGOwnerOnboarding: React.FC = () => {
                       className={`flex items-center gap-2 p-3 rounded-xl border-2 transition-all ${
                         formData.amenities.includes(amenity.id)
                           ? 'border-orange-500 bg-orange-50 text-orange-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       <amenity.icon className="w-5 h-5" />
@@ -627,7 +627,7 @@ const PGOwnerOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition-all ${
                         formData.roomTypes.includes(type)
                           ? 'border-orange-500 bg-orange-500 text-white'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       {type}
@@ -661,7 +661,7 @@ const PGOwnerOnboarding: React.FC = () => {
                         className={`px-4 py-2 rounded-full border-2 text-sm font-medium transition-all ${
                           formData.mealTypes.includes(meal)
                             ? 'border-orange-500 bg-orange-500 text-white'
-                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                            : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                         }`}
                       >
                         {meal}
@@ -721,7 +721,7 @@ const PGOwnerOnboarding: React.FC = () => {
               className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all ${
                 currentStep === 1
                   ? 'text-gray-400 cursor-not-allowed'
-                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                  : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
               }`}
             >
               <ArrowLeft className="w-5 h-5" />

@@ -443,7 +443,7 @@ const InternshipJobManagement: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Internship & Job Management</h1>
-          <p className="text-gray-600 mt-1">Create and manage job listings, internships, and applications</p>
+          <p className="text-gray-600 dark:text-gray-400 mt-1">Create and manage job listings, internships, and applications</p>
         </div>
         <button
           onClick={handleCreateJob}
@@ -467,7 +467,7 @@ const InternshipJobManagement: React.FC = () => {
             className={`flex items-center gap-2 px-6 py-3 font-medium transition-colors ${
               activeTab === tab.id
                 ? 'text-indigo-600 border-b-2 border-indigo-600'
-                : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'
+                : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
             <tab.icon size={18} />
@@ -480,7 +480,7 @@ const InternshipJobManagement: React.FC = () => {
       {activeTab !== 'stats' && (
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder={activeTab === 'jobs' ? 'Search jobs...' : 'Search applications...'}
@@ -544,7 +544,7 @@ const InternshipJobManagement: React.FC = () => {
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50">
+                  <thead className="bg-gray-50 dark:bg-gray-900">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Job</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Type</th>
@@ -564,7 +564,7 @@ const InternshipJobManagement: React.FC = () => {
                       </tr>
                     ) : (
                       filteredJobs.map(job => (
-                        <tr key={job.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                        <tr key={job.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
                               <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center">
@@ -597,7 +597,7 @@ const InternshipJobManagement: React.FC = () => {
                           </td>
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-1 text-sm">
-                              <Users size={14} className="text-gray-400 dark:text-gray-500" />
+                              <Users size={14} className="text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                               <span>{job.applicationCount}</span>
                             </div>
                           </td>
@@ -610,21 +610,21 @@ const InternshipJobManagement: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={() => handleViewJob(job)}
-                                className="p-1 text-gray-400 dark:text-gray-500 hover:text-indigo-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 transition-colors"
                                 title="View"
                               >
                                 <Eye size={18} />
                               </button>
                               <button
                                 onClick={() => handleEditJob(job)}
-                                className="p-1 text-gray-400 dark:text-gray-500 hover:text-blue-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 transition-colors"
                                 title="Edit"
                               >
                                 <Edit size={18} />
                               </button>
                               <button
                                 onClick={() => handleDeleteJob(job.id)}
-                                className="p-1 text-gray-400 dark:text-gray-500 hover:text-red-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 transition-colors"
                                 title="Delete"
                               >
                                 <Trash2 size={18} />
@@ -645,7 +645,7 @@ const InternshipJobManagement: React.FC = () => {
             <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50">
+                  <thead className="bg-gray-50 dark:bg-gray-900">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Applicant</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Job</th>
@@ -664,7 +664,7 @@ const InternshipJobManagement: React.FC = () => {
                       </tr>
                     ) : (
                       filteredApplications.map(app => (
-                        <tr key={app.id} className="hover:bg-gray-50">
+                        <tr key={app.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
                           <td className="px-6 py-4">
                             <div>
                               <div className="font-medium text-gray-900 dark:text-white">{app.applicantName}</div>
@@ -674,7 +674,7 @@ const InternshipJobManagement: React.FC = () => {
                           <td className="px-6 py-4">
                             <div className="text-sm">
                               <div className="font-medium text-gray-900 dark:text-white">{app.job?.title}</div>
-                              <div className="text-gray-500">{app.job?.company}</div>
+                              <div className="text-gray-500 dark:text-gray-400">{app.job?.company}</div>
                             </div>
                           </td>
                           <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{app.experience}</td>
@@ -826,7 +826,7 @@ const InternshipJobManagement: React.FC = () => {
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? 'Create New Job' : modalMode === 'edit' ? 'Edit Job' : 'Job Details'}
                 </h2>
-                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -928,7 +928,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('basic')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Basic Information</span>
                         {expandedSections.includes('basic') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1015,7 +1015,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('salary')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Location & Salary</span>
                         {expandedSections.includes('salary') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1134,7 +1134,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('requirements')}
-     className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
+     className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Requirements & Skills</span>
                         {expandedSections.includes('requirements') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1165,7 +1165,7 @@ const InternshipJobManagement: React.FC = () => {
                               {(formData.responsibilities || []).map((item, i) => (
                                 <span key={i} className="flex items-center gap-1 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm">
                                   {item}
-                                  <button onClick={() => removeArrayItem('responsibilities', i)} className="text-gray-400 dark:text-gray-500 hover:text-red-500">
+                                  <button onClick={() => removeArrayItem('responsibilities', i)} className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500">
                                     <X size={14} />
                                   </button>
                                 </span>
@@ -1197,7 +1197,7 @@ const InternshipJobManagement: React.FC = () => {
                               {(formData.requirements || []).map((item, i) => (
                                 <span key={i} className="flex items-center gap-1 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm">
                                   {item}
-                                  <button onClick={() => removeArrayItem('requirements', i)} className="text-gray-400 dark:text-gray-500 hover:text-red-500">
+                                  <button onClick={() => removeArrayItem('requirements', i)} className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500">
                                     <X size={14} />
                                   </button>
                                 </span>
@@ -1276,7 +1276,7 @@ const InternshipJobManagement: React.FC = () => {
                     <div className="border rounded-lg">
                       <button
                         onClick={() => toggleSection('details')}
-                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700"
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       >
                         <span className="font-semibold">Status & Settings</span>
                         {expandedSections.includes('details') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -1370,7 +1370,7 @@ const InternshipJobManagement: React.FC = () => {
                 <div className="flex items-center justify-end gap-3 p-6 border-t bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Cancel
                   </button>
@@ -1407,7 +1407,7 @@ const InternshipJobManagement: React.FC = () => {
             >
               <div className="flex items-center justify-between p-6 border-b">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">Review Application</h2>
-                <button onClick={() => setShowApplicationModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowApplicationModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
                 </button>
               </div>
@@ -1493,7 +1493,7 @@ const InternshipJobManagement: React.FC = () => {
                         className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                           selectedApplication.status === status
                             ? 'bg-indigo-600 text-white'
-                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                            : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                         }`}
                       >
                         {status.charAt(0).toUpperCase() + status.slice(1)}

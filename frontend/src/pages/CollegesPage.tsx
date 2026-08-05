@@ -274,7 +274,7 @@ const CollegesPage: React.FC = () => {
           {/* Search Bar */}
           <div className="flex flex-col md:flex-row gap-4 max-w-4xl">
             <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
               <input
                 type="text"
                 placeholder="Search colleges by name, city, or state..."
@@ -285,7 +285,7 @@ const CollegesPage: React.FC = () => {
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-xl transition-colors"
+              className="flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-xl transition-colors"
             >
               <Filter size={20} />
               Filters
@@ -302,7 +302,7 @@ const CollegesPage: React.FC = () => {
                 exit={{ opacity: 0, height: 0 }}
                 className="mt-4 overflow-hidden"
               >
-                <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4">
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <select
                       value={selectedType}
@@ -395,7 +395,7 @@ const CollegesPage: React.FC = () => {
                         {college.logo ? (
                           <img src={college.logo} alt="" className="w-full h-full object-contain" />
                         ) : (
-                          <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500" />
+                          <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                         )}
                       </div>
                     </div>
@@ -413,7 +413,7 @@ const CollegesPage: React.FC = () => {
                         className={`p-2 rounded-full transition-colors ${
                           savedColleges.includes(college.id)
                             ? 'text-red-500 bg-red-50'
-                            : 'text-gray-400 dark:text-gray-500 hover:text-red-500 hover:bg-red-50'
+                            : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50'
                         }`}
                       >
                         <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
@@ -460,7 +460,7 @@ const CollegesPage: React.FC = () => {
             </div>
           ) : (colleges?.length || 0) === 0 ? (
             <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-xl">
-              <GraduationCap className="h-16 w-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+              <GraduationCap className="h-16 w-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-2">No Colleges Found</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-4">Try adjusting your search or filters</p>
               <button
@@ -488,7 +488,7 @@ const CollegesPage: React.FC = () => {
                           {college.logo ? (
                             <img src={college.logo} alt="" className="w-full h-full object-contain rounded-lg" />
                           ) : (
-                            <GraduationCap className="h-7 w-7 text-gray-400 dark:text-gray-500" />
+                            <GraduationCap className="h-7 w-7 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                           )}
                         </div>
                         <div className="flex-1 min-w-0">
@@ -505,7 +505,7 @@ const CollegesPage: React.FC = () => {
                           className={`p-2 rounded-full transition-colors ${
                             savedColleges.includes(college.id)
                               ? 'text-red-500 bg-red-50'
-                              : 'text-gray-400 dark:text-gray-500 hover:text-red-500 hover:bg-red-50'
+                              : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50'
                           }`}
                         >
                           <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
@@ -578,7 +578,7 @@ const CollegesPage: React.FC = () => {
                   <button
                     onClick={() => setPage(p => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
                   >
                     Previous
                   </button>
@@ -588,7 +588,7 @@ const CollegesPage: React.FC = () => {
                   <button
                     onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                     disabled={page === totalPages}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
+                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
                   >
                     Next
                   </button>

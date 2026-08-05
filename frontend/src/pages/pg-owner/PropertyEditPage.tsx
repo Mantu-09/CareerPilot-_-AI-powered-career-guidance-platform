@@ -454,13 +454,13 @@ const PropertyEditPage: React.FC = () => {
         <div className="flex items-center gap-4">
           <Link
             to="/pg-owner/properties"
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600 dark:text-gray-400" />
           </Link>
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{property.name}</h1>
-            <p className="text-gray-500 flex items-center gap-1">
+            <p className="text-gray-500 dark:text-gray-400 flex items-center gap-1">
               <MapPin className="w-4 h-4" />
               {property.locality}, {property.city}
             </p>
@@ -517,7 +517,7 @@ const PropertyEditPage: React.FC = () => {
                 className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 ${
                   activeTab === tab.id
                     ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
-                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon className="w-4 h-4" />
@@ -845,7 +845,7 @@ const PropertyEditPage: React.FC = () => {
                       {/* Overlay with actions */}
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                         {/* Replace button */}
-                        <label className="p-2 bg-white dark:bg-gray-800/90 rounded-lg cursor-pointer hover:bg-white transition-colors" title="Replace photo">
+                        <label className="p-2 bg-white dark:bg-gray-800/90 rounded-lg cursor-pointer hover:bg-white dark:bg-gray-800 transition-colors" title="Replace photo">
                           <RefreshCw className="w-5 h-5 text-indigo-600" />
                           <input
                             type="file"

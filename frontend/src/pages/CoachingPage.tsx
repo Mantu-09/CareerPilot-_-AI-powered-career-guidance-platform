@@ -366,7 +366,7 @@ const CoachingPage: React.FC = () => {
           className={`absolute top-3 right-3 p-2 rounded-full transition-colors ${
             savedInstitutes.has(institute.id)
               ? 'bg-red-500 text-white'
-              : 'bg-white/90 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800'
+              : 'bg-white dark:bg-gray-800/90 text-gray-600 dark:text-gray-300 hover:bg-white dark:bg-gray-800'
           }`}
         >
           <Heart className={`w-4 h-4 ${savedInstitutes.has(institute.id) ? 'fill-current' : ''}`} />
@@ -461,7 +461,7 @@ const CoachingPage: React.FC = () => {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Featured Coaching Institutes</h2>
-          <p className="text-gray-500">Top-rated and recommended institutes</p>
+          <p className="text-gray-500 dark:text-gray-400">Top-rated and recommended institutes</p>
         </div>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -504,7 +504,7 @@ const CoachingPage: React.FC = () => {
                 )}
                 <button
                   onClick={() => setShowDetailModal(false)}
-                  className="absolute top-4 right-4 p-2 bg-white dark:bg-gray-800/10 hover:bg-white/20 rounded-full text-white transition-colors"
+                  className="absolute top-4 right-4 p-2 bg-white dark:bg-gray-800/10 hover:bg-white dark:bg-gray-800/20 rounded-full text-white transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -584,7 +584,7 @@ const CoachingPage: React.FC = () => {
                       )}
                       {selectedInstitute.phone && (
                         <div className="flex items-center gap-3">
-                          <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                          <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                           <a href={`tel:${selectedInstitute.phone}`} className="text-purple-600 hover:underline">
                             {selectedInstitute.phone}
                           </a>
@@ -592,7 +592,7 @@ const CoachingPage: React.FC = () => {
                       )}
                       {selectedInstitute.email && (
                         <div className="flex items-center gap-3">
-                          <Mail className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                          <Mail className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                           <a href={`mailto:${selectedInstitute.email}`} className="text-purple-600 hover:underline">
                             {selectedInstitute.email}
                           </a>
@@ -600,7 +600,7 @@ const CoachingPage: React.FC = () => {
                       )}
                       {selectedInstitute.website && (
                         <div className="flex items-center gap-3">
-                          <Globe className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                          <Globe className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                           <a href={selectedInstitute.website} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline flex items-center gap-1">
                             Visit Website <ExternalLink className="w-3 h-3" />
                           </a>
@@ -737,7 +737,7 @@ const CoachingPage: React.FC = () => {
                     className={`flex-1 py-3 rounded-xl font-medium flex items-center justify-center gap-2 transition-colors ${
                       savedInstitutes.has(selectedInstitute.id)
                         ? 'bg-red-500 text-white'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                     }`}
                   >
                     <Heart className={`w-5 h-5 ${savedInstitutes.has(selectedInstitute.id) ? 'fill-current' : ''}`} />
@@ -777,7 +777,7 @@ const CoachingPage: React.FC = () => {
 
             {/* Search Bar */}
             <div className="relative max-w-2xl mx-auto">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
               <input
                 type="text"
                 placeholder="Search coaching institutes by name, city, or exam..."
@@ -816,7 +816,7 @@ const CoachingPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">All Coaching Institutes</h2>
-              <p className="text-gray-500">{total} institutes found</p>
+              <p className="text-gray-500 dark:text-gray-400">{total} institutes found</p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -845,7 +845,7 @@ const CoachingPage: React.FC = () => {
                 className={`flex items-center gap-2 px-4 py-2 border rounded-lg transition-colors ${
                   showFilters || activeFiltersCount > 0
                     ? 'bg-purple-50 border-purple-300 text-purple-700'
-                    : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <Filter className="w-5 h-5" />
@@ -1005,7 +1005,7 @@ const CoachingPage: React.FC = () => {
             <div className="text-center py-20">
               <Building2 className="w-16 h-16 text-gray-300 mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No coaching institutes found</h3>
-              <p className="text-gray-500 mb-4">Try adjusting your search or filters</p>
+              <p className="text-gray-500 dark:text-gray-400 mb-4">Try adjusting your search or filters</p>
               <button
                 onClick={clearFilters}
                 className="px-6 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
@@ -1027,7 +1027,7 @@ const CoachingPage: React.FC = () => {
                 <button
                   onClick={() => setPage(p => Math.max(1, p - 1))}
                   disabled={page === 1}
-                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronLeft className="w-6 h-6" />
                 </button>
@@ -1050,7 +1050,7 @@ const CoachingPage: React.FC = () => {
                         className={`w-10 h-10 rounded-lg font-medium transition-colors ${
                           page === pageNum
                             ? 'bg-purple-600 text-white'
-                          : 'hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300'
+                          : 'hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-600 dark:text-gray-300'
                         }`}
                       >
                         {pageNum}
@@ -1061,7 +1061,7 @@ const CoachingPage: React.FC = () => {
                 <button
                   onClick={() => setPage(p => Math.min(totalPages, p + 1))}
                   disabled={page === totalPages}
-     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+     className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <ChevronRight className="w-6 h-6" />
                 </button>

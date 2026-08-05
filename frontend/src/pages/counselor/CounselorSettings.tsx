@@ -77,7 +77,7 @@ const CounselorSettings: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Settings</h1>
-          <p className="text-gray-500 mt-1">Manage your account preferences</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage your account preferences</p>
         </div>
         <button className="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors shadow-sm">
           <Save className="w-5 h-5 mr-2" />
@@ -96,7 +96,7 @@ const CounselorSettings: React.FC = () => {
                 className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors ${
                   activeSection === section.id
                     ? 'bg-teal-50 text-teal-700'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <section.icon className="w-5 h-5 mr-3" />
@@ -323,7 +323,7 @@ const CounselorSettings: React.FC = () => {
               <div className="space-y-3">
                 <h3 className="font-medium text-gray-700 dark:text-gray-300">Session Settings</h3>
                 <div className="flex items-center justify-between py-2">
-                  <span className="text-gray-600">Email me about new logins</span>
+                  <span className="text-gray-600 dark:text-gray-400">Email me about new logins</span>
                   <label className="relative inline-flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -496,7 +496,7 @@ const CounselorSettings: React.FC = () => {
                       className={`flex items-center px-4 py-3 rounded-lg border-2 transition-colors ${
                         preferences.theme === theme.value
                           ? 'border-teal-500 bg-teal-50'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
                       <theme.icon className={`w-5 h-5 mr-2 ${preferences.theme === theme.value ? 'text-teal-600' : 'text-gray-500 dark:text-gray-400'}`} />

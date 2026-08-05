@@ -110,7 +110,7 @@ const CounselorLayout: React.FC = () => {
               Your counselor application is being reviewed by our team. This usually takes 2-3 business days. We'll notify you via email once it's approved.
             </p>
             <div className="flex gap-3 justify-center">
-              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all">
                 Return to Home
               </Link>
             </div>
@@ -132,7 +132,7 @@ const CounselorLayout: React.FC = () => {
               Unfortunately, your counselor application was not approved. Please review the requirements and try again, or contact support for details.
             </p>
             <div className="flex gap-3 justify-center">
-              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-all">
+              <Link to="/" className="px-6 py-3 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all">
                 Return to Home
               </Link>
               <Link to="/counselor/onboarding" className="px-6 py-3 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-xl font-medium hover:from-teal-600 hover:to-cyan-700 transition-all">
@@ -184,7 +184,7 @@ const CounselorLayout: React.FC = () => {
           </div>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-1 text-white hover:bg-white/10 rounded"
+            className="lg:hidden p-1 text-white hover:bg-white dark:bg-gray-800/10 rounded"
           >
             <X className="w-5 h-5" />
           </button>
@@ -223,7 +223,7 @@ const CounselorLayout: React.FC = () => {
                     className={`flex items-center space-x-3 px-4 py-2.5 rounded-xl transition-all duration-200 ${
                       isActive || (item.exact && location.pathname === '/counselor')
                         ? 'bg-gradient-to-r from-teal-500 to-cyan-600 text-white shadow-md'
-                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                     }`}
                     title={!sidebarOpen ? item.label : undefined}
                   >
@@ -240,7 +240,7 @@ const CounselorLayout: React.FC = () => {
         <div className="p-3 border-t">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl mb-2"
+            className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl mb-2"
           >
             <Menu className="w-5 h-5" />
             {sidebarOpen && <span className="ml-2 font-medium">Collapse</span>}
@@ -263,7 +263,7 @@ const CounselorLayout: React.FC = () => {
             {/* Mobile menu button */}
             <button
               onClick={() => setMobileMenuOpen(true)}
-           className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+           className="lg:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
             >
               <Menu className="w-6 h-6" />
             </button>
@@ -285,7 +285,7 @@ const CounselorLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                  className="relative p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl transition-colors"
                 >
                   <Bell className="w-6 h-6 text-gray-600 dark:text-gray-300" />
                   {unreadCount > 0 && (
@@ -304,7 +304,7 @@ const CounselorLayout: React.FC = () => {
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
-                          className={`px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer ${
+                          className={`px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer ${
                             !notification.read ? 'bg-teal-50' : ''
                           }`}
                         >
@@ -331,7 +331,7 @@ const CounselorLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center space-x-3 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                  className="flex items-center space-x-3 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl transition-colors"
                 >
                   <div className="w-9 h-9 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold text-sm">
                     {user?.firstName?.[0] || 'C'}{user?.lastName?.[0] || 'P'}
@@ -342,14 +342,14 @@ const CounselorLayout: React.FC = () => {
                     </p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Counselor</p>
                   </div>
-                  <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 hidden md:block" />
+                  <ChevronDown className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400 hidden md:block" />
                 </button>
 
                 {dropdownOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
                     <NavLink
                       to="/counselor/profile"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <User size={16} />
@@ -357,7 +357,7 @@ const CounselorLayout: React.FC = () => {
                     </NavLink>
                     <NavLink
                       to="/counselor/settings"
-                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                      className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                       onClick={() => setDropdownOpen(false)}
                     >
                       <Settings size={16} />

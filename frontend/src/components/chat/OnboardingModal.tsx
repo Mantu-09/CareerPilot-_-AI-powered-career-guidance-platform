@@ -186,7 +186,7 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({
           )}
           <button
             onClick={onSkip}
-            className="text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            className="text-sm text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
           >
             Skip for now
           </button>

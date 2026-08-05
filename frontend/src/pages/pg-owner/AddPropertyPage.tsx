@@ -541,7 +541,7 @@ const AddPropertyPage: React.FC = () => {
     <div className="p-6 max-w-4xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
-        <Link to="/pg-owner/properties" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+        <Link to="/pg-owner/properties" className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
           <svg className="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
         </Link>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Add New Property</h1>
@@ -555,11 +555,11 @@ const AddPropertyPage: React.FC = () => {
             <button
               onClick={() => { if (i < step) setStep(i); }}
               className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400'
+                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400'
               }`}
             >
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                i === step ? 'bg-white text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:text-gray-400 dark:bg-gray-600 dark:text-gray-300'
+                i === step ? 'bg-white dark:bg-gray-800 text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:text-gray-400 dark:bg-gray-600 dark:text-gray-300'
               }`}>{i < step ? '✓' : i + 1}</span>
               {label}
             </button>
@@ -611,7 +611,7 @@ const AddPropertyPage: React.FC = () => {
         <button
           onClick={prevStep}
           disabled={step === 0}
-          className="px-6 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 font-medium"
+          className="px-6 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 font-medium"
         >
           ← Back
         </button>
@@ -805,7 +805,7 @@ const CustomNearbyPlaces: React.FC<{ basic: any; setBasic: (fn: any) => void }> 
         </button>
       </div>
       {entries.length === 0 && (
-        <p className="text-xs text-gray-400 dark:text-gray-500">No custom places added. Click "Add Place" to add places like Hospital, Market, Shopping Mall, etc.</p>
+        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">No custom places added. Click "Add Place" to add places like Hospital, Market, Shopping Mall, etc.</p>
       )}
       {entries.map((entry, idx) => (
         <div key={idx} className="flex items-center gap-3">
@@ -1071,7 +1071,7 @@ const StepAmenities: React.FC<{
       <div>
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Amenities</h2>
         {Object.keys(displayAmenities).length === 0 ? (
-          <p className="text-gray-500 text-sm">Loading amenities...</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Loading amenities...</p>
         ) : (
           <div className="space-y-5">
             {Object.entries(displayAmenities).map(([category, items]) => (

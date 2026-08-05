@@ -150,7 +150,7 @@ const SystemHealth: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">System Health</h1>
-          <p className="text-gray-500">Monitor services and infrastructure</p>
+          <p className="text-gray-500 dark:text-gray-400">Monitor services and infrastructure</p>
         </div>
         <div className="flex items-center gap-3">
           <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300">
@@ -332,7 +332,7 @@ const SystemHealth: React.FC = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="p-4 flex items-center gap-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 <div className="flex items-center gap-3 flex-1">
                   {getStatusIcon(service.status)}
@@ -370,22 +370,22 @@ const SystemHealth: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
             <Server size={24} className="text-blue-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Restart Services</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Restart all services</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
             <Database size={24} className="text-green-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Clear Cache</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Clear system cache</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
             <Activity size={24} className="text-purple-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">View Logs</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Check service logs</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 text-left">
+          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
             <Zap size={24} className="text-orange-600 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Run Diagnostics</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Full system check</p>

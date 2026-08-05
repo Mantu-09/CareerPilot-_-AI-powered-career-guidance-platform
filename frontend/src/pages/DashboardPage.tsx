@@ -134,7 +134,7 @@ const ActivityHeatmap: React.FC<{ grid: DashboardStats['activityGrid'] }> = ({ g
       {/* Day labels */}
       <div className="flex gap-[5px] mb-1 pl-0">
         {dayNames.map((d, i) => (
-          <div key={i} className="w-[13px] text-[9px] text-gray-400 dark:text-gray-500 text-center">{d}</div>
+          <div key={i} className="w-[13px] text-[9px] text-gray-400 dark:text-gray-500 dark:text-gray-400 text-center">{d}</div>
         ))}
       </div>
       {/* Grid */}
@@ -209,7 +209,7 @@ const MemoryItem: React.FC<{
             <X className="w-4 h-4" />
           </button>
         </div>
-        <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-1.5">{timeAgo(memory.created_at)}</p>
+        <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1.5">{timeAgo(memory.created_at)}</p>
       </div>
     </motion.div>
   );
@@ -322,7 +322,7 @@ const DashboardPage: React.FC = () => {
           </div>
           <button
             onClick={load}
-            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400"
+            className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400"
             title="Refresh"
           >
             <RefreshCw className="w-4 h-4" />
@@ -351,7 +351,7 @@ const DashboardPage: React.FC = () => {
               <Link
                 to="/ai-chat"
                 id="dashboard-go-chat-btn"
-                className="mt-5 inline-flex items-center gap-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm touch-manipulation"
+                className="mt-5 inline-flex items-center gap-2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 px-5 py-2.5 rounded-xl font-semibold text-sm transition-colors backdrop-blur-sm touch-manipulation"
               >
                 <MessageSquare className="w-4 h-4" /> Open AI Chat
                 <ChevronRight className="w-4 h-4" />
@@ -407,7 +407,7 @@ const DashboardPage: React.FC = () => {
                 <TrendingUp className="w-5 h-5 text-purple-500" />
                 <div>
                   <h3 className="font-bold text-gray-800 dark:text-white text-sm">Mock Interview History</h3>
-                  <p className="text-xs text-gray-400 dark:text-gray-500">Messages per session</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">Messages per session</p>
                 </div>
               </div>
 
@@ -438,7 +438,7 @@ const DashboardPage: React.FC = () => {
                   </LineChart>
                 </ResponsiveContainer></div>
               ) : (
-                <div className="h-48 flex flex-col items-center justify-center text-center text-gray-400 dark:text-gray-500">
+                <div className="h-48 flex flex-col items-center justify-center text-center text-gray-400 dark:text-gray-500 dark:text-gray-400">
                   <Trophy className="w-10 h-10 mb-3 opacity-30" />
                   <p className="text-sm font-medium">No interviews yet</p>
                   <p className="text-xs mt-1">Complete a mock interview to see your history here</p>
@@ -461,13 +461,13 @@ const DashboardPage: React.FC = () => {
                 <Zap className="w-5 h-5 text-yellow-500" />
                 <div>
                   <h3 className="font-bold text-gray-800 dark:text-white text-sm">Activity â€” Last 30 Days</h3>
-                  <p className="text-xs text-gray-400 dark:text-gray-500">Chat sessions per day</p>
+                  <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">Chat sessions per day</p>
                 </div>
               </div>
               {stats?.activityGrid && stats.activityGrid.length > 0 ? (
                 <ActivityHeatmap grid={stats.activityGrid} />
               ) : (
-                <div className="h-48 flex items-center justify-center text-gray-400 dark:text-gray-500 text-sm">
+                <div className="h-48 flex items-center justify-center text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm">
                   No activity data yet
                 </div>
               )}
@@ -528,7 +528,7 @@ const DashboardPage: React.FC = () => {
                 {stats!.recentSessions.map((s) => (
                   <div
                     key={s.id}
-                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 transition-colors"
                   >
                     <div className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center flex-shrink-0">
                       <MessageSquare className="w-4 h-4 text-primary-500" />
@@ -537,7 +537,7 @@ const DashboardPage: React.FC = () => {
                       <p className="text-sm font-medium text-gray-800 dark:text-gray-200 truncate">
                         {s.title || 'Untitled session'}
                       </p>
-                      <p className="text-xs text-gray-400 dark:text-gray-500">
+                      <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">
                         {s.total_messages} messages Â· {timeAgo(s.created_at)}
                       </p>
                     </div>
@@ -557,7 +557,7 @@ const DashboardPage: React.FC = () => {
                 <Sparkles className="w-5 h-5 text-primary-500" />
                 <div>
                   <h3 className="font-bold text-gray-800 dark:text-white text-sm">What CareerPilot Knows About You</h3>
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-0.5">
                     These insights personalise your guidance. Delete anything you no longer want remembered.
                   </p>
                 </div>
@@ -584,9 +584,9 @@ const DashboardPage: React.FC = () => {
                     animate={{ opacity: 1 }}
                     className="py-12 text-center"
                   >
-                    <Brain className="w-10 h-10 text-gray-300 dark:text-gray-600 mx-auto mb-3" />
+                    <Brain className="w-10 h-10 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-3" />
                     <p className="text-sm text-gray-500 dark:text-gray-400">No memories saved yet</p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-1 max-w-xs mx-auto">
+                    <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1 max-w-xs mx-auto">
                       As you chat, CareerPilot automatically learns your goals, preferences, and scores to give personalised guidance.
                     </p>
                     <Link

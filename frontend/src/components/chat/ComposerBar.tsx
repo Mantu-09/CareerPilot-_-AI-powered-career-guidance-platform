@@ -180,13 +180,13 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                 />
                 {/* Sheet */}
                 <div className="absolute bottom-full mb-2 left-0 z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden w-52">
-                  <p className="px-4 pt-3 pb-2 text-[11px] font-semibold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+                  <p className="px-4 pt-3 pb-2 text-[11px] font-semibold text-gray-400 dark:text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Upload Marksheet
                   </p>
                   {/* Take Photo */}
                   <button
                     onClick={() => { cameraInputRef.current?.click(); }}
-                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors touch-manipulation"
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors touch-manipulation"
                   >
                     <span className="w-9 h-9 rounded-xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center flex-shrink-0">
                       <Camera className="w-4 h-4 text-violet-600 dark:text-violet-400" />
@@ -199,7 +199,7 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                   {/* Choose File */}
                   <button
                     onClick={() => { fileInputRef.current?.click(); }}
-                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors touch-manipulation"
+                    className="w-full flex items-center gap-3 px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors touch-manipulation"
                   >
                     <span className="w-9 h-9 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
                       <Paperclip className="w-4 h-4 text-blue-600 dark:text-blue-400" />

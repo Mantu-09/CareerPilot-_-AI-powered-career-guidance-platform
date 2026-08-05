@@ -178,11 +178,11 @@ const ChatbotManagement: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">🤖 AI Chatbot Management</h1>
-          <p className="text-gray-600">Configure and monitor the CareerPilot AI assistant</p>
+          <p className="text-gray-600 dark:text-gray-400">Configure and monitor the CareerPilot AI assistant</p>
         </div>
         <button
           onClick={fetchData}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+          className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -294,7 +294,7 @@ const ChatbotManagement: React.FC = () => {
                     </span>
                     <span className="text-gray-700 dark:text-gray-300">{item.query}</span>
                   </div>
-                  <span className="text-gray-500 text-sm">{item.count.toLocaleString()}</span>
+                  <span className="text-gray-500 dark:text-gray-400 text-sm">{item.count.toLocaleString()}</span>
                 </div>
               ))}
             </div>
@@ -393,7 +393,7 @@ const ChatbotManagement: React.FC = () => {
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Prompt</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Category</th>
@@ -405,7 +405,7 @@ const ChatbotManagement: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {prompts.map((prompt) => (
-                  <tr key={prompt.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr key={prompt.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                     <td className="px-4 py-4">
                       <p className="text-gray-800 dark:text-gray-100">{prompt.displayText}</p>
                     </td>

@@ -405,7 +405,7 @@ const HomeTutorSearchPage: React.FC = () => {
         <div className="flex border-t border-gray-100 dark:border-gray-700">
           <button
             onClick={(e) => { e.stopPropagation(); setSelectedTutor(tutor); }}
-            className="flex-1 py-2 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 text-xs font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 transition flex items-center justify-center gap-1.5"
           >
             <Eye className="w-3.5 h-3.5" /> View Details
           </button>
@@ -514,7 +514,7 @@ const HomeTutorSearchPage: React.FC = () => {
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">Contact {selectedTutor.full_name}</h3>
               <button
                 onClick={() => setShowContactModal(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"
+                className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full"
                 title="Close contact form"
               >
                 <X className="w-5 h-5" />
@@ -527,7 +527,7 @@ const HomeTutorSearchPage: React.FC = () => {
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
                 <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Request Sent!</h4>
-                <p className="text-gray-500">The tutor will contact you soon.</p>
+                <p className="text-gray-500 dark:text-gray-400">The tutor will contact you soon.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -636,7 +636,7 @@ const HomeTutorSearchPage: React.FC = () => {
                             className={`px-2.5 py-1 rounded-full text-xs font-medium transition ${
                               formData.subjects_needed.includes(subject)
                                 ? 'bg-indigo-600 text-white'
-                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                             }`}
                           >
                             {subject}
@@ -1053,7 +1053,7 @@ const HomeTutorSearchPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setSelectedTutor(null)}
-                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+                className="px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition"
               >
                 Close
               </button>
@@ -1078,7 +1078,7 @@ const HomeTutorSearchPage: React.FC = () => {
           <form onSubmit={handleSearch} className="max-w-3xl mx-auto">
             <div className="flex flex-col md:flex-row gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-2xl p-2">
               <div className="flex-1 flex items-center bg-white dark:bg-gray-800 rounded-xl px-4">
-                <Search className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+                <Search className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -1098,7 +1098,7 @@ const HomeTutorSearchPage: React.FC = () => {
               </select>
               <button
                 type="submit"
-                className="px-8 py-3 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition"
+                className="px-8 py-3 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition"
               >
                 Search
               </button>
@@ -1262,7 +1262,7 @@ const HomeTutorSearchPage: React.FC = () => {
                 <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                   {loading ? 'Searching...' : `${pagination.total} Tutors Found`}
                 </h2>
-                <p className="text-gray-500 text-sm">Verified home tutors in your area</p>
+                <p className="text-gray-500 dark:text-gray-400 text-sm">Verified home tutors in your area</p>
               </div>
             </div>
 
@@ -1284,7 +1284,7 @@ const HomeTutorSearchPage: React.FC = () => {
                   type="no-results"
                   title="No Tutors Found"
                   description="We couldn't find tutors matching your criteria. Try adjusting your filters or search in a different location."
-                  icon={<Search className="w-10 h-10 text-gray-400 dark:text-gray-500" />}
+                  icon={<Search className="w-10 h-10 text-gray-400 dark:text-gray-500 dark:text-gray-400" />}
                   onClearFilters={clearFilters}
                   onRefresh={fetchTutors}
                 />
@@ -1316,7 +1316,7 @@ const HomeTutorSearchPage: React.FC = () => {
                     className={`w-10 h-10 rounded-lg font-medium transition ${
                       pagination.page === i + 1
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'
+                        : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                     }`}
                   >
                     {i + 1}

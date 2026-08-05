@@ -136,11 +136,11 @@ const AssessmentPage: React.FC = () => {
               interests, and personality traits for informed career decisions.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 touch-manipulation">
+              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
                 Start Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </a>
-              <button className="btn-secondary border-white/30 text-white hover:bg-white/10 flex items-center gap-2 touch-manipulation">
+              <button className="btn-secondary border-white/30 text-white hover:bg-white dark:bg-gray-800/10 flex items-center gap-2 touch-manipulation">
                 <Play className="w-5 h-5" />
                 Watch Demo
               </button>
@@ -233,7 +233,7 @@ const AssessmentPage: React.FC = () => {
                       </div>
                     ))}
                     {assessment.features.length > 4 && (
-                      <div className="text-sm text-gray-400 dark:text-gray-500">
+                      <div className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">
                         +{assessment.features.length - 4} more
                       </div>
                     )}
@@ -289,7 +289,7 @@ const AssessmentPage: React.FC = () => {
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2">â‚¹999</div>
                 <div className="text-white/60 line-through text-sm mb-4">â‚¹1,499</div>
-                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 touch-manipulation">
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
                   Get Complete Package
                 </Link>
               </div>
@@ -398,7 +398,7 @@ const AssessmentPage: React.FC = () => {
             <p className="text-xl text-white/80 mb-8">
               Join over 100,000 students who have found clarity in their career journey
             </p>
-            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
+            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
               Start Free Assessment
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>

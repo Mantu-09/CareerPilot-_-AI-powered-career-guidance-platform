@@ -329,7 +329,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         {/* Back — always visible (on mobile goes back to list) */}
         <button
           onClick={onBack}
-          className="p-1.5 -ml-1 rounded-full hover:bg-white/10 transition-colors flex-shrink-0"
+          className="p-1.5 -ml-1 rounded-full hover:bg-white dark:bg-gray-800/10 transition-colors flex-shrink-0"
         >
           <ArrowLeft size={21} className="text-white" />
         </button>
@@ -345,10 +345,10 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         </Link>
 
         <div className="flex items-center gap-0.5 flex-shrink-0">
-          <button className="p-2 rounded-full text-slate-300 hover:bg-white/10 transition-colors" title="Voice call">
+          <button className="p-2 rounded-full text-slate-300 hover:bg-white dark:bg-gray-800/10 transition-colors" title="Voice call">
             <Phone size={18} />
           </button>
-          <button className="p-2 rounded-full text-slate-300 hover:bg-white/10 transition-colors" title="Video call">
+          <button className="p-2 rounded-full text-slate-300 hover:bg-white dark:bg-gray-800/10 transition-colors" title="Video call">
             <Video size={18} />
           </button>
           <BlockReportMenu
@@ -497,7 +497,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                 <button
                   key={emoji}
                   onClick={() => handleEmojiClick(emoji)}
-                  className="text-xl hover:bg-white/10 rounded-lg p-1 transition-colors leading-none"
+                  className="text-xl hover:bg-white dark:bg-gray-800/10 rounded-lg p-1 transition-colors leading-none"
                 >
                   {emoji}
                 </button>

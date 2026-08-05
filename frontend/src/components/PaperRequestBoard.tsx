@@ -34,7 +34,7 @@ interface PaperRequestItem {
 // ─── Status pill ───────────────────────────────────────────────────────────────
 const StatusPill: React.FC<{ status: string }> = ({ status }) => {
   const config: Record<string, { label: string; class: string }> = {
-    pending: { label: 'Requested', class: 'bg-gray-100 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-300' },
+    pending: { label: 'Requested', class: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-300' },
     in_progress: { label: '🔄 In Progress', class: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
     fulfilled: { label: '✅ Available', class: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
     rejected: { label: 'Not Available', class: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400' },
@@ -102,7 +102,7 @@ const RequestFormModal: React.FC<{
             <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100">Request a Paper</h2>
             <p className="text-xs text-gray-400 mt-0.5">Tell us what you need — community upvotes help us prioritize</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300">
+          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-300">
             <X size={16} />
           </button>
         </div>
@@ -227,7 +227,7 @@ const RequestRow: React.FC<{
         {/* Expand button */}
         {(req.description || req.adminNote) && (
           <button onClick={() => setExpanded(!expanded)}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-all">
+            className="p-1.5 rounded-lg text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all">
             {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
           </button>
         )}

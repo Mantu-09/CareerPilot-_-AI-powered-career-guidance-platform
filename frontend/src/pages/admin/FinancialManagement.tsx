@@ -129,16 +129,16 @@ const FinancialManagement: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Financial Management</h1>
-          <p className="text-gray-600">Monitor revenue, transactions, and payouts</p>
+          <p className="text-gray-600 dark:text-gray-400">Monitor revenue, transactions, and payouts</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Download className="w-4 h-4" />
             Export
           </button>
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -223,7 +223,7 @@ const FinancialManagement: React.FC = () => {
                 className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
                     ? 'border-primary-600 text-primary-600 bg-primary-50'
-                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 {tab.label}
@@ -272,7 +272,7 @@ const FinancialManagement: React.FC = () => {
                           {t.type === 'refund' || t.type === 'payout' ? '-' : '+'}
                           {formatCurrency(t.amount)}
                         </p>
-                        <p className="text-xs text-gray-400 dark:text-gray-500">{t.createdAt}</p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">{t.createdAt}</p>
                       </div>
                     </div>
                   ))}
@@ -288,7 +288,7 @@ const FinancialManagement: React.FC = () => {
             {/* Filters */}
             <div className="flex flex-col sm:flex-row gap-4 mb-6">
               <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   placeholder="Search by ID, name, or description..."
@@ -341,7 +341,7 @@ const FinancialManagement: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                   {filteredTransactions.map(t => (
-                    <tr key={t.id} className="hover:bg-gray-50">
+                    <tr key={t.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
                       <td className="px-4 py-4">
                         <div>
                           <p className="font-medium text-gray-900 dark:text-white">{t.transactionId}</p>

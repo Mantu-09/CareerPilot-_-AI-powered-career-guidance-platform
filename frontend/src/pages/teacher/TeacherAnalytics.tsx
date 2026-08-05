@@ -59,7 +59,7 @@ const TeacherAnalytics: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Analytics</h1>
-          <p className="text-gray-500">Track your teaching performance and growth</p>
+          <p className="text-gray-500 dark:text-gray-400">Track your teaching performance and growth</p>
         </div>
         <div className="flex gap-3">
           <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
@@ -68,14 +68,14 @@ const TeacherAnalytics: React.FC = () => {
                 key={period}
                 onClick={() => setSelectedPeriod(period)}
                 className={`px-3 py-1.5 text-sm rounded-md transition-colors capitalize ${
-                  selectedPeriod === period ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600'
+                  selectedPeriod === period ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600 dark:text-gray-400'
                 }`}
               >
                 {period}
               </button>
             ))}
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Download size={18} />
             Export
           </button>
@@ -97,7 +97,7 @@ const TeacherAnalytics: React.FC = () => {
             </span>
           </div>
           <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{analytics.totalStudents}</p>
-          <p className="text-gray-500 text-sm mt-1">Total Students</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Total Students</p>
         </div>
 
         <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
@@ -113,7 +113,7 @@ const TeacherAnalytics: React.FC = () => {
             </span>
           </div>
           <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{analytics.totalSessions}</p>
-          <p className="text-gray-500 text-sm mt-1">Total Sessions</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Total Sessions</p>
         </div>
 
         <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
@@ -127,7 +127,7 @@ const TeacherAnalytics: React.FC = () => {
             </span>
           </div>
           <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{analytics.avgRating}</p>
-          <p className="text-gray-500 text-sm mt-1">Avg Rating</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Avg Rating</p>
         </div>
 
         <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
@@ -138,7 +138,7 @@ const TeacherAnalytics: React.FC = () => {
             <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Excellent</span>
           </div>
           <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{analytics.completionRate}%</p>
-          <p className="text-gray-500 text-sm mt-1">Completion Rate</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Completion Rate</p>
         </div>
       </div>
 
@@ -154,7 +154,7 @@ const TeacherAnalytics: React.FC = () => {
                   key={metric}
                   onClick={() => setSelectedMetric(metric)}
                   className={`px-3 py-1.5 text-sm rounded-md transition-colors capitalize ${
-                    selectedMetric === metric ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600'
+                    selectedMetric === metric ? 'bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 shadow-sm' : 'text-gray-600 dark:text-gray-400'
                   }`}
                 >
                   {metric}
@@ -192,7 +192,7 @@ const TeacherAnalytics: React.FC = () => {
           <div className="space-y-4">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-gray-600">Demo Conversion</span>
+                <span className="text-gray-600 dark:text-gray-400">Demo Conversion</span>
                 <span className="font-semibold text-gray-800 dark:text-gray-100">{analytics.conversionRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -205,7 +205,7 @@ const TeacherAnalytics: React.FC = () => {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-gray-600">Repeat Rate</span>
+                <span className="text-gray-600 dark:text-gray-400">Repeat Rate</span>
                 <span className="font-semibold text-gray-800 dark:text-gray-100">{analytics.repeatRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -218,7 +218,7 @@ const TeacherAnalytics: React.FC = () => {
 
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-gray-600">Completion Rate</span>
+                <span className="text-gray-600 dark:text-gray-400">Completion Rate</span>
                 <span className="font-semibold text-gray-800 dark:text-gray-100">{analytics.completionRate}%</span>
               </div>
               <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
@@ -352,22 +352,22 @@ const TeacherAnalytics: React.FC = () => {
           <h3 className="text-xl font-semibold">Your Achievements</h3>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4 text-center">
             <div className="text-3xl mb-1">🏆</div>
             <p className="font-medium">Top Rated</p>
             <p className="text-sm text-white/70">4.8+ Rating</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4 text-center">
             <div className="text-3xl mb-1">🎯</div>
             <p className="font-medium">100 Sessions</p>
             <p className="text-sm text-white/70">Milestone</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4 text-center">
             <div className="text-3xl mb-1">⭐</div>
             <p className="font-medium">Super Teacher</p>
             <p className="text-sm text-white/70">Dec 2025</p>
           </div>
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 text-center">
+          <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4 text-center">
             <div className="text-3xl mb-1">🔥</div>
             <p className="font-medium">Rising Star</p>
             <p className="text-sm text-white/70">Fast Growth</p>

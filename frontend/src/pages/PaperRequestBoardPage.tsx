@@ -264,7 +264,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 { icon: <TrendingUp className="w-5 h-5" />, label: 'Top Upvotes', value: requests.length > 0 ? Math.max(...requests.map(r => r.upvotes)).toString() : '—' },
                 { icon: <CheckCircle2 className="w-5 h-5" />, label: 'Fulfilled', value: '—' },
               ].map((s, i) => (
-                <div key={i} className="bg-white/10 backdrop-blur rounded-xl p-4">
+                <div key={i} className="bg-white dark:bg-gray-800/10 backdrop-blur rounded-xl p-4">
                   <div className="flex items-center gap-2 text-violet-200 mb-1">
                     {s.icon}
                     <span className="text-xs">{s.label}</span>
@@ -386,11 +386,11 @@ const PaperRequestBoardPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700"
           >
-            <FileQuestion className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+            <FileQuestion className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
               No requests found
             </h3>
-            <p className="text-sm text-gray-400 dark:text-gray-500 mb-6">
+            <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400 mb-6">
               {searchQuery ? `No results for "${searchQuery}"` : "Be the first to request a paper!"}
             </p>
             <button
@@ -481,7 +481,7 @@ const PaperRequestBoardPage: React.FC = () => {
                           </p>
                         )}
 
-                        <p className="text-[10px] text-gray-400 dark:text-gray-500">
+                        <p className="text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400">
                           {timeAgo(req.createdAt)}
                         </p>
                       </div>
@@ -497,7 +497,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   Previous
                 </button>
@@ -507,7 +507,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 <button
                   onClick={() => setCurrentPage(Math.min(pagination.totalPages, currentPage + 1))}
                   disabled={currentPage === pagination.totalPages}
-                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   Next
                 </button>
@@ -544,7 +544,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   </div>
                   <button
                     onClick={() => setShowNewRequestForm(false)}
-                    className="p-1.5 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg transition-colors"
+                    className="p-1.5 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -644,7 +644,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowNewRequestForm(false)}
-                    className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                   >
                     Cancel
                   </button>

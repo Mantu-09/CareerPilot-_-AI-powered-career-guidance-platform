@@ -57,7 +57,7 @@ const TeacherSettings: React.FC = () => {
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Settings</h1>
-        <p className="text-gray-500">Manage your account preferences and settings</p>
+        <p className="text-gray-500 dark:text-gray-400">Manage your account preferences and settings</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
@@ -71,7 +71,7 @@ const TeacherSettings: React.FC = () => {
                 className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
                   activeSection === item.id
                     ? 'bg-indigo-50 text-indigo-600 border-l-4 border-indigo-600'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <item.icon size={20} />
@@ -101,7 +101,7 @@ const TeacherSettings: React.FC = () => {
                       { key: 'emailReminders', label: 'Session reminders' },
                       { key: 'emailPromotions', label: 'Promotions and offers' },
                     ].map((item) => (
-                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
+                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700">
                         <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
                         <div className="relative">
                           <input
@@ -111,7 +111,7 @@ const TeacherSettings: React.FC = () => {
                             className="sr-only"
                           />
                           <div className={`w-10 h-6 rounded-full transition-colors ${
-                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200'
+                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                           }`}>
                             <div className={`w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transform transition-transform ${
                               notifications[item.key as keyof typeof notifications] ? 'translate-x-5' : 'translate-x-1'
@@ -135,7 +135,7 @@ const TeacherSettings: React.FC = () => {
                       { key: 'pushMessages', label: 'New messages' },
                       { key: 'pushReminders', label: 'Session reminders' },
                     ].map((item) => (
-                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
+                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700">
                         <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
                         <div className="relative">
                           <input
@@ -145,7 +145,7 @@ const TeacherSettings: React.FC = () => {
                             className="sr-only"
                           />
                           <div className={`w-10 h-6 rounded-full transition-colors ${
-                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200'
+                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                           }`}>
                             <div className={`w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transform transition-transform ${
                               notifications[item.key as keyof typeof notifications] ? 'translate-x-5' : 'translate-x-1'
@@ -168,7 +168,7 @@ const TeacherSettings: React.FC = () => {
                       { key: 'smsBookings', label: 'Booking confirmations' },
                       { key: 'smsReminders', label: 'Session reminders' },
                     ].map((item) => (
-                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-9 dark:hover:bg-gray-70000 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
+                      <label key={item.key} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-9 dark:hover:bg-gray-70000 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700">
                         <span className="text-gray-700 dark:text-gray-300">{item.label}</span>
                         <div className="relative">
                           <input
@@ -178,7 +178,7 @@ const TeacherSettings: React.FC = () => {
                             className="sr-only"
                           />
                           <div className={`w-10 h-6 rounded-full transition-colors ${
-                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200'
+                            notifications[item.key as keyof typeof notifications] ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                           }`}>
                             <div className={`w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transform transition-transform ${
                               notifications[item.key as keyof typeof notifications] ? 'translate-x-5' : 'translate-x-1'
@@ -218,7 +218,7 @@ const TeacherSettings: React.FC = () => {
                               className="sr-only"
                             />
                             <div className={`w-10 h-6 rounded-full transition-colors ${
-                              privacy[item.key as keyof typeof privacy] ? 'bg-indigo-600' : 'bg-gray-200'
+                              privacy[item.key as keyof typeof privacy] ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                             }`}>
                               <div className={`w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transform transition-transform ${
                                 privacy[item.key as keyof typeof privacy] ? 'translate-x-5' : 'translate-x-1'
@@ -375,7 +375,7 @@ const TeacherSettings: React.FC = () => {
                   <div className="p-4 bg-gray-50 dark:bg-gray-900 rounded-xl">
                     <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Invoice Settings</h4>
                     <label className="flex items-center justify-between py-2 cursor-pointer">
-                      <span className="text-gray-700">Auto-generate invoices for sessions</span>
+                      <span className="text-gray-700 dark:text-gray-300">Auto-generate invoices for sessions</span>
                       <div className="relative">
                         <input type="checkbox" defaultChecked className="sr-only" />
                         <div className="w-10 h-6 bg-indigo-600 rounded-full">
@@ -422,7 +422,7 @@ const TeacherSettings: React.FC = () => {
                         <div 
                           onClick={() => setIsDarkMode(!isDarkMode)}
                           className={`w-10 h-6 rounded-full transition-colors cursor-pointer ${
-                            isDarkMode ? 'bg-indigo-600' : 'bg-gray-200'
+                            isDarkMode ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                           }`}
                         >
                           <div className={`w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transform transition-transform ${
@@ -520,7 +520,7 @@ const TeacherSettings: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Change Password</h2>
-              <button onClick={() => setShowPasswordModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => setShowPasswordModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -534,7 +534,7 @@ const TeacherSettings: React.FC = () => {
                   />
                   <button 
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400"
                   >
                     {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
                   </button>
@@ -558,7 +558,7 @@ const TeacherSettings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowPasswordModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
@@ -607,7 +607,7 @@ const TeacherSettings: React.FC = () => {
             <div className="p-6 border-t border-gray-100 flex gap-3">
               <button 
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

@@ -61,7 +61,7 @@ const CounselorProfile: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">My Profile</h1>
-          <p className="text-gray-500 mt-1">Manage your professional profile</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage your professional profile</p>
         </div>
         <button className="inline-flex items-center px-5 py-2.5 bg-gradient-to-r from-teal-500 to-cyan-500 text-white rounded-lg hover:from-teal-600 hover:to-cyan-600 transition-colors shadow-sm">
           <Save className="w-5 h-5 mr-2" />
@@ -77,7 +77,7 @@ const CounselorProfile: React.FC = () => {
               <div className="w-32 h-32 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-2xl flex items-center justify-center text-white text-4xl font-bold">
                 MK
               </div>
-              <button className="absolute bottom-0 right-0 w-10 h-10 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+              <button className="absolute bottom-0 right-0 w-10 h-10 bg-white dark:bg-gray-800 rounded-full shadow-lg dark:shadow-gray-900/30 flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                 <Camera className="w-5 h-5 text-gray-600 dark:text-gray-300" />
               </button>
             </div>
@@ -249,7 +249,7 @@ const CounselorProfile: React.FC = () => {
                   {profile.languages.map((lang, idx) => (
                     <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-gray-100 dark:bg-gray-800 rounded-lg text-sm">
                       {lang}
-                      <button className="ml-2 text-gray-400 dark:text-gray-500 hover:text-red-500">
+                      <button className="ml-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500">
                         <X className="w-4 h-4" />
                       </button>
                     </span>
@@ -387,7 +387,7 @@ const CounselorProfile: React.FC = () => {
                 </div>
                 <div className="space-y-3">
                   {qualifications.map((qual) => (
-                    <div key={qual.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <div key={qual.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
                         <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
                           <GraduationCap className="w-5 h-5 text-teal-600" />
@@ -419,7 +419,7 @@ const CounselorProfile: React.FC = () => {
                 </div>
                 <div className="space-y-3">
                   {certifications.map((cert) => (
-                    <div key={cert.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <div key={cert.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
                         <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
                           <Award className="w-5 h-5 text-amber-600" />

@@ -274,7 +274,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
           {onCancel && (
             <button
               onClick={onCancel}
-              className="p-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
+              className="p-1 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-300"
               title="Cancel"
               aria-label="Cancel location selection"
             >
@@ -288,7 +288,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
           <div className="relative">
             <div className="flex gap-2">
               <div className="flex-1 relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                 <input
                   type="text"
                   value={searchQuery}
@@ -310,7 +310,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
                 <button
                   onClick={handleGetCurrentLocation}
                   disabled={isGettingLocation}
-                  className="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 disabled:opacity-50"
+                  className="p-2 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 disabled:opacity-50"
                   title="Use current location"
                 >
                   <Navigation className={`w-5 h-5 ${isGettingLocation ? 'animate-pulse' : ''}`} />
@@ -325,7 +325,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
                   <button
                     key={result.id}
                     onClick={() => handleSelectSearchResult(result)}
-                    className="w-full px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-700 last:border-b-0"
+                    className="w-full px-4 py-3 text-left hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 border-b dark:border-gray-700 last:border-b-0"
                   >
                     <div className="flex items-start gap-2">
                       <MapPin className="w-4 h-4 text-gray-400 mt-1 flex-shrink-0" />
@@ -353,7 +353,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
         
         {/* Crosshair for center */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none z-10">
-          <div className="w-8 h-8 text-gray-400 dark:text-gray-500 opacity-30">
+          <div className="w-8 h-8 text-gray-400 dark:text-gray-500 dark:text-gray-400 opacity-30">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="12" y1="2" x2="12" y2="22" />
               <line x1="2" y1="12" x2="22" y2="12" />

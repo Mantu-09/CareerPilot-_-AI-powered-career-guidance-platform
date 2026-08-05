@@ -113,7 +113,7 @@ const CounselorDashboard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Dashboard</h1>
-          <p className="text-gray-500 mt-1">Welcome back! Here's your practice overview.</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Welcome back! Here's your practice overview.</p>
         </div>
         <div className="mt-4 sm:mt-0 flex items-center space-x-2">
           <span className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full flex items-center">
@@ -137,7 +137,7 @@ const CounselorDashboard: React.FC = () => {
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.activeClients}</p>
-            <p className="text-gray-500 text-sm">Active Clients</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">Active Clients</p>
           </div>
         </div>
 
@@ -150,7 +150,7 @@ const CounselorDashboard: React.FC = () => {
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.weekAppointments}</p>
-            <p className="text-gray-500 text-sm">Appointments</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">Appointments</p>
           </div>
         </div>
 
@@ -166,7 +166,7 @@ const CounselorDashboard: React.FC = () => {
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">₹{stats.totalEarnings.toLocaleString()}</p>
-            <p className="text-gray-500 text-sm">Total Earnings</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">Total Earnings</p>
           </div>
         </div>
 
@@ -179,7 +179,7 @@ const CounselorDashboard: React.FC = () => {
           </div>
           <div className="mt-4">
             <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.rating}</p>
-            <p className="text-gray-500 text-sm">Average Rating</p>
+            <p className="text-gray-500 dark:text-gray-400 text-sm">Average Rating</p>
           </div>
         </div>
       </div>
@@ -190,15 +190,15 @@ const CounselorDashboard: React.FC = () => {
           <Video className="w-6 h-6" />
           <span className="font-medium">Start Session</span>
         </button>
-        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
           <Users className="w-6 h-6 text-teal-600" />
           <span className="font-medium">Add Client</span>
         </button>
-        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p-4 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
           <Clock className="w-6 h-6 text-cyan-600" />
           <span className="font-medium">Set Availability</span>
         </button>
-        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p- dark:hover:bg-gray-7004 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+        <button className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl p- dark:hover:bg-gray-7004 flex items-center space-x-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
           <MessageSquare className="w-6 h-6 text-emerald-600" />
           <span className="font-medium">Messages ({stats.unreadMessages})</span>
         </button>

@@ -84,7 +84,7 @@ const TeacherMessages: React.FC = () => {
               <div
                 key={conv.id}
                 onClick={() => handleConversationClick(conv)}
-                className={`p-4 flex items-center gap-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors relative ${
+                className={`p-4 flex items-center gap-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors relative ${
                   selectedConversation?.id === conv.id ? 'bg-indigo-50' : ''
                 }`}
               >
@@ -129,7 +129,7 @@ const TeacherMessages: React.FC = () => {
                 <div className="flex items-center gap-3">
                   <button 
                     onClick={() => setShowMobileChat(false)}
-                    className="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                    className="md:hidden p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                   >
                     <ChevronLeft size={20} />
                   </button>
@@ -149,30 +149,30 @@ const TeacherMessages: React.FC = () => {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Phone size={20} />
                   </button>
-                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Video size={20} />
                   </button>
                   <div className="relative">
                     <button 
                       onClick={() => setShowContextMenu(showContextMenu ? null : 'header')}
-                   className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                   className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                     >
                       <MoreVertical size={20} />
                     </button>
                     {showContextMenu === 'header' && (
                       <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700 py-2 z-10">
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-2">
                           <Pin size={16} />
                           Pin conversation
                         </button>
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-2">
                           <BellOff size={16} />
                           Mute notifications
                         </button>
-                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-2">
                           <Archive size={16} />
                           Archive chat
                         </button>
@@ -200,7 +200,7 @@ const TeacherMessages: React.FC = () => {
                     } px-4 py-3`}>
                       <p className="text-sm">{message.text}</p>
                       <div className={`flex items-center justify-end gap-1 mt-1 ${
-                        message.senderId === 'teacher' ? 'text-indigo-200' : 'text-gray-400 dark:text-gray-500'
+                        message.senderId === 'teacher' ? 'text-indigo-200' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
                       }`}>
                         <span className="text-xs">{message.timestamp}</span>
                         {message.senderId === 'teacher' && (
@@ -226,10 +226,10 @@ const TeacherMessages: React.FC = () => {
               {/* Message Input */}
               <div className="p-4 border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                 <div className="flex items-center gap-3">
- <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+ <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Paperclip size={20} />
       </button>
-                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+                  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Image size={20} />
                   </button>
                   <div className="flex-1 relative">
@@ -261,7 +261,7 @@ const TeacherMessages: React.FC = () => {
                   <Send className="w-8 h-8 text-gray-400" />
                 </div>
                 <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-1">Select a conversation</h3>
-                <p className="text-gray-500">Choose a student to start messaging</p>
+                <p className="text-gray-500 dark:text-gray-400">Choose a student to start messaging</p>
               </div>
             </div>
           )}

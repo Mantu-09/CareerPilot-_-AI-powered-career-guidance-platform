@@ -79,22 +79,22 @@ const Footer: React.FC = () => {
                 CareerPilot
               </span>
             </Link>
-            <p className="text-gray-400 dark:text-gray-500 mb-6 leading-relaxed">
+            <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
               Empowering students and professionals to navigate their career journey 
               with expert guidance, personalized assessments, and AI-powered insights.
             </p>
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="mailto:mantukumar.in09@gmail.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
+              <a href="mailto:mantukumar.in09@gmail.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
                 <Mail className="w-5 h-5" />
                 <span>mantukumar.in09@gmail.com</span>
               </a>
-              <a href="tel:+917366832058" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors">
+              <a href="tel:+917366832058" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
                 <Phone className="w-5 h-5" />
                 <span>+91 7366832058</span>
               </a>
-              <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500">
+              <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400">
                 <MapPin className="w-5 h-5" />
                 <span>Near Lovely Professional University, Phagwara, Punjab 144411</span>
               </div>
@@ -109,7 +109,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -126,7 +126,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -143,7 +143,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -159,7 +159,7 @@ const Footer: React.FC = () => {
                 <li key={link.name}>
                   <Link 
                     to={link.path}
-                    className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                    className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
                   >
                     {link.name}
                   </Link>
@@ -168,7 +168,7 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="/sitemap.xml"
-                  className="text-gray-400 dark:text-gray-500 hover:text-primary-400 transition-colors duration-200"
+                  className="text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors duration-200"
                 >
                   XML Sitemap
                 </a>
@@ -182,7 +182,7 @@ const Footer: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-white font-semibold text-lg mb-2">Subscribe to our newsletter</h3>
-              <p className="text-gray-400 dark:text-gray-500 text-sm">Get career tips and updates delivered to your inbox.</p>
+              <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm">Get career tips and updates delivered to your inbox.</p>
             </div>
             <div className="flex w-full md:w-auto gap-3">
               <input
@@ -226,7 +226,7 @@ const Footer: React.FC = () => {
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 dark:text-gray-500 hover:bg-primary-600 hover:text-white transition-all duration-300"
+                className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:bg-primary-600 hover:text-white transition-all duration-300"
               >
                 <social.icon className="w-5 h-5" />
               </a>

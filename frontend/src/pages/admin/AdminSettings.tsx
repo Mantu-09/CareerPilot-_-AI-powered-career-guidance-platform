@@ -161,7 +161,7 @@ const AdminSettings: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Platform Settings</h1>
-          <p className="text-gray-500">Configure platform-wide settings (Super Admin only)</p>
+          <p className="text-gray-500 dark:text-gray-400">Configure platform-wide settings (Super Admin only)</p>
         </div>
         <div className="flex items-center gap-3">
           {saved && (
@@ -196,7 +196,7 @@ const AdminSettings: React.FC = () => {
                 className={`w-full px-4 py-3 text-left flex items-center gap-3 transition-colors ${
                   activeTab === tab.id
                     ? 'bg-primary-50 text-primary-700 border-l-4 border-primary-600'
-                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
+                    : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
                 <tab.icon size={20} />

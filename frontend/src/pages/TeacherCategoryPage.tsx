@@ -115,7 +115,7 @@ const TeacherCategoryPage: React.FC = () => {
             </div>
           ) : teachers.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700">
-              <BookOpen className="h-20 w-20 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+              <BookOpen className="h-20 w-20 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-200 mb-2">No Tutors Found</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-6">We couldn't find any {displaySubject} tutors in {displayCity} at the moment.</p>
               <button

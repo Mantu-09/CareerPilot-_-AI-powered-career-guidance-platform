@@ -100,7 +100,7 @@ const CounselorClients: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Clients</h1>
-          <p className="text-gray-500 mt-1">Manage your client relationships and progress</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Manage your client relationships and progress</p>
         </div>
         <button
           onClick={() => setShowAddModal(true)}
@@ -163,7 +163,7 @@ const CounselorClients: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search clients..."
@@ -190,7 +190,7 @@ const CounselorClients: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-100 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Client</th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Status</th>
@@ -202,7 +202,7 @@ const CounselorClients: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
               {filteredClients.map((client) => (
-                <tr key={client.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <tr key={client.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                   <td className="px-6 py-4">
                     <div className="flex items-center space-x-4">
                       <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
@@ -228,7 +228,7 @@ const CounselorClients: React.FC = () => {
                     <div className="flex items-center space-x-2">
                       <span className="font-medium text-gray-800 dark:text-gray-100">{client.completedSessions}</span>
                       <span className="text-gray-400">/</span>
-                      <span className="text-gray-500">{client.totalSessions}</span>
+                      <span className="text-gray-500 dark:text-gray-400">{client.totalSessions}</span>
                     </div>
                     <div className="w-24 bg-gray-100 dark:bg-gray-800 rounded-full h-1.5 mt-1">
                       <div 
@@ -244,20 +244,20 @@ const CounselorClients: React.FC = () => {
                         {new Date(client.nextSessionDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                       </div>
                     ) : (
-                      <span className="text-sm text-gray-400 dark:text-gray-500">Not scheduled</span>
+                      <span className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">Not scheduled</span>
                     )}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center justify-end space-x-2">
-                      <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Message">
+                      <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg" title="Message">
                         <MessageSquare className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       </button>
-                      <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" title="Notes">
+                      <button className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg" title="Notes">
                         <FileText className="w-4 h-4 text-gray-500 dark:text-gray-400" />
                       </button>
                       <button 
                         onClick={() => setSelectedClient(client)}
-           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg" 
+           className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg" 
                         title="View"
                       >
                         <ChevronRight className="w-4 h-4 text-gray-500 dark:text-gray-400" />
@@ -292,7 +292,7 @@ const CounselorClients: React.FC = () => {
                     <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
                       {selectedClient.firstName} {selectedClient.lastName}
                     </h2>
-                    <p className="text-gray-500">{selectedClient.email}</p>
+                    <p className="text-gray-500 dark:text-gray-400">{selectedClient.email}</p>
                   </div>
                 </div>
                 <button
@@ -368,7 +368,7 @@ const CounselorClients: React.FC = () => {
                 <button className="flex-1 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                   Schedule Session
                 </button>
-                <button className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                <button className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                   View Notes
                 </button>
               </div>

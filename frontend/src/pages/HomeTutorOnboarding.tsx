@@ -561,7 +561,7 @@ const HomeTutorOnboarding: React.FC = () => {
             <CheckCircle className="w-10 h-10 text-green-600" />
           </div>
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Registration Successful!</h2>
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-600 dark:text-gray-400 mb-6">
             Your profile is now pending admin verification. You'll be notified once your profile is approved and visible to parents.
           </p>
           <div className="space-y-3">
@@ -573,7 +573,7 @@ const HomeTutorOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition"
+              className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-semibold hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition"
             >
               Go to Home
             </button>
@@ -598,7 +598,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 <div
                   key={i}
                   className={`w-8 h-2 rounded-full transition-colors ${
-                    i + 1 <= currentStep ? 'bg-indigo-600' : 'bg-gray-200'
+                    i + 1 <= currentStep ? 'bg-indigo-600' : 'bg-gray-200 dark:bg-gray-700'
                   }`}
                 />
               ))}
@@ -654,7 +654,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Personal Information</h2>
-                  <p className="text-gray-500">Tell us about yourself</p>
+                  <p className="text-gray-500 dark:text-gray-400">Tell us about yourself</p>
                 </div>
               </div>
 
@@ -665,7 +665,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     {formData.profile_image ? (
                       <img src={formData.profile_image} alt="Profile" className="w-full h-full object-cover" />
                     ) : (
-                      <Camera className="w-8 h-8 text-gray-400 dark:text-gray-500" />
+                      <Camera className="w-8 h-8 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                     )}
                   </div>
                   <label className="absolute bottom-0 right-0 w-8 h-8 bg-indigo-600 rounded-full flex items-center justify-center cursor-pointer hover:bg-indigo-700 transition">
@@ -782,7 +782,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Tutor Type</h2>
-                  <p className="text-gray-500">Select your category</p>
+                  <p className="text-gray-500 dark:text-gray-400">Select your category</p>
                 </div>
               </div>
 
@@ -794,7 +794,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     className={`p-4 border-2 rounded-xl cursor-pointer transition ${
                       formData.tutor_type === type.value
                         ? 'border-indigo-500 bg-indigo-50'
-                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -853,7 +853,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Location Details</h2>
-                  <p className="text-gray-500">Where will you teach?</p>
+                  <p className="text-gray-500 dark:text-gray-400">Where will you teach?</p>
                 </div>
               </div>
 
@@ -965,7 +965,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Teaching & Qualifications</h2>
-                  <p className="text-gray-500">What will you teach?</p>
+                  <p className="text-gray-500 dark:text-gray-400">What will you teach?</p>
                 </div>
               </div>
 
@@ -983,7 +983,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.subjects.includes(subject)
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {subject}
@@ -1006,7 +1006,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.classes.includes(cls)
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {cls}
@@ -1029,7 +1029,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.boards.includes(board)
                           ? 'bg-purple-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {board}
@@ -1052,7 +1052,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.languages.includes(lang)
                           ? 'bg-orange-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {lang}
@@ -1112,7 +1112,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-3 py-1.5 rounded-full text-sm transition ${
                         formData.specializations.includes(spec)
                           ? 'bg-teal-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {spec}
@@ -1132,7 +1132,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Fees & Availability</h2>
-                  <p className="text-gray-500">Set your rates and schedule</p>
+                  <p className="text-gray-500 dark:text-gray-400">Set your rates and schedule</p>
                 </div>
               </div>
 
@@ -1207,7 +1207,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
                         formData.available_days.includes(day.toLowerCase())
                           ? 'bg-indigo-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       {day.substring(0, 3)}
@@ -1234,7 +1234,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       className={`px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 ${
                         formData.available_time_slots[slot.key]
                           ? 'bg-green-600 text-white'
-                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                          : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
                       }`}
                     >
                       <span>{slot.icon}</span>
@@ -1273,7 +1273,7 @@ const HomeTutorOnboarding: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Profile & Bio</h2>
-                  <p className="text-gray-500">Tell parents why they should choose you</p>
+                  <p className="text-gray-500 dark:text-gray-400">Tell parents why they should choose you</p>
                 </div>
               </div>
 
@@ -1341,19 +1341,19 @@ const HomeTutorOnboarding: React.FC = () => {
                 <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Profile Summary</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                   <div>
-                    <span className="text-gray-500">Subjects:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Subjects:</span>
                     <p className="font-medium text-gray-800 dark:text-gray-100">{formData.subjects.length} selected</p>
                   </div>
                   <div>
-                    <span className="text-gray-500">Classes:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Classes:</span>
                     <p className="font-medium text-gray-800 dark:text-gray-100">{formData.classes.length} selected</p>
                   </div>
                   <div>
-                    <span className="text-gray-500">Rate:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Rate:</span>
                     <p className="font-medium text-gray-800 dark:text-gray-100">₹{formData.hourly_rate}/hr</p>
                   </div>
                   <div>
-                    <span className="text-gray-500">Location:</span>
+                    <span className="text-gray-500 dark:text-gray-400">Location:</span>
                     <p className="font-medium text-gray-800 dark:text-gray-100">{formData.city || 'Not set'}</p>
                   </div>
                 </div>
@@ -1370,7 +1370,7 @@ const HomeTutorOnboarding: React.FC = () => {
               className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition ${
                 currentStep === 1
                   ? 'bg-gray-100 dark:bg-gray-800 text-gray-400 cursor-not-allowed'
-                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+                  : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'
               }`}
             >
               <ArrowLeft className="w-5 h-5" />

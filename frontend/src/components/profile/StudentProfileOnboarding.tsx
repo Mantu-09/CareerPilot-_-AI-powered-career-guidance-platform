@@ -616,7 +616,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.strongSubjects.includes(subject)
                         ? 'bg-green-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {subject}
@@ -638,7 +638,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.weakSubjects.includes(subject)
                         ? 'bg-orange-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {subject}
@@ -665,7 +665,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`p-3 rounded-lg border-2 text-left transition-colors ${
                       formData.learningStyle === style.value
                         ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30'
-                        : 'border-gray-200 hover:border-gray-300 dark:border-gray-600'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                     }`}
                   >
                     <div className="font-medium text-gray-900 dark:text-white">{style.label}</div>
@@ -706,7 +706,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.preferredCareers.includes(career)
                         ? 'bg-purple-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {career}
@@ -728,7 +728,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.targetExams.includes(exam)
                         ? 'bg-blue-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {exam}
@@ -750,7 +750,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.examsPreparing.includes(exam)
                         ? 'bg-cyan-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {exam}
@@ -777,7 +777,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.interests.includes(interest)
                         ? 'bg-pink-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {interest}
@@ -799,7 +799,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.technicalSkills.includes(skill)
                         ? 'bg-indigo-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {skill}
@@ -821,7 +821,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`px-3 py-1.5 rounded-full text-sm transition-colors ${
                       formData.softSkills.includes(skill)
                         ? 'bg-teal-500 text-white'
-                        : 'bg-gray-100 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 dark:bg-gray-700 dark:text-gray-300'
                     }`}
                   >
                     {skill}
@@ -949,7 +949,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`p-3 rounded-lg border-2 text-left transition-colors ${
                       formData.guidanceAreas.includes(area.value)
                         ? 'border-purple-500 bg-purple-50 dark:bg-purple-900/30'
-                        : 'border-gray-200 hover:border-gray-300 dark:border-gray-600'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                     }`}
                   >
                     <div className="font-medium text-gray-900 dark:text-white text-sm">{area.label}</div>
@@ -975,7 +975,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     className={`p-3 rounded-lg border-2 text-center transition-colors ${
                       formData.communicationPreference === pref.value
                         ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30'
-                        : 'border-gray-200 hover:border-gray-300 dark:border-gray-600'
+                        : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                     }`}
                   >
                     <div className="font-medium text-gray-900 dark:text-white">{pref.label}</div>
@@ -1031,7 +1031,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                         ? 'bg-green-500 text-white'
                         : isCurrent
                         ? 'bg-blue-500 text-white'
-                        : 'bg-gray-200 text-gray-500 dark:text-gray-400 dark:bg-gray-700'
+                        : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 dark:bg-gray-700'
                     }`}
                   >
                     {isCompleted ? <Check size={20} /> : <Icon size={20} />}
@@ -1087,7 +1087,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
               currentStep === 1
                 ? 'text-gray-400 cursor-not-allowed'
-                : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-800'
+                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-800'
             }`}
           >
             <ChevronLeft size={20} />

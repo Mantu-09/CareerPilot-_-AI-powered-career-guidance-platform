@@ -232,7 +232,7 @@ const AdminLayout: React.FC = () => {
             <div className="flex items-center gap-4">
               {/* Notifications */}
               <button 
-                className="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full"
+                className="relative p-2 text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-full"
                 title="Notifications"
                 aria-label="Notifications"
               >
@@ -244,7 +244,7 @@ const AdminLayout: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap- dark:hover:bg-gray-7002 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg"
+                  className="flex items-center gap- dark:hover:bg-gray-7002 p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg"
                 >
                   <div className="w-8 h-8 bg-primary-600 rounded-full flex items-center justify-center text-white">
                     {user.email.charAt(0).toUpperCase()}
@@ -260,7 +260,7 @@ const AdminLayout: React.FC = () => {
                     </div>
                     <button
                       onClick={() => navigate('/')}
-                      className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700"
+                      className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                     >
                       Back to Platform
                     </button>

@@ -273,7 +273,7 @@ const ContactPage: React.FC = () => {
                       <div>
                         <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">{info.title}</h3>
                         {info.details.map((detail, i) => (
-                          <p key={i} className="text-gray-600 text-sm">{detail}</p>
+                          <p key={i} className="text-gray-600 dark:text-gray-400 text-sm">{detail}</p>
                         ))}
                       </div>
                     </div>
@@ -292,7 +292,7 @@ const ContactPage: React.FC = () => {
                     <a
                       key={index}
                       href={social.href}
-                      className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+                      className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center hover:bg-white dark:bg-gray-800/30 transition-colors"
                       aria-label={social.label}
                     >
                       <social.icon className="w-5 h-5" />
@@ -308,7 +308,7 @@ const ContactPage: React.FC = () => {
       {/* Map Section */}
       <section className="py-12 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-gray-200 rounded-2xl overflow-hidden h-96 relative">
+          <div className="bg-gray-200 dark:bg-gray-700 rounded-2xl overflow-hidden h-96 relative">
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
                 <MapPin className="w-12 h-12 mx-auto text-gray-400 mb-4" />
@@ -379,7 +379,7 @@ const ContactPage: React.FC = () => {
             >
               <MessageCircle className="w-12 h-12 mx-auto text-primary-600 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Live Chat Support</h3>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Chat with our support team for instant help
               </p>
               <button className="btn-primary">
@@ -396,7 +396,7 @@ const ContactPage: React.FC = () => {
             >
               <Phone className="w-12 h-12 mx-auto text-secondary-600 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Call Us</h3>
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Speak directly with our team for urgent queries
               </p>
               <a href="tel:+917366832058" className="btn-teal">

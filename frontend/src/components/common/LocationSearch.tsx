@@ -220,7 +220,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
           type="text"
           disabled
           placeholder="Location search unavailable"
-          className="w-full px-4 py-2 border rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 cursor-not-allowed"
+          className="w-full px-4 py-2 border rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400 cursor-not-allowed"
         />
       </div>
     );
@@ -236,7 +236,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
       )}
 
       <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400">
           {isLoading ? (
             <Loader className="w-5 h-5 animate-spin" />
           ) : (
@@ -257,7 +257,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
             w-full pl-10 pr-20 py-2.5 border rounded-lg
             focus:ring-2 focus:ring-blue-500 focus:border-blue-500
             dark:bg-gray-800 dark:border-gray-600 dark:text-white
-            disabled:bg-gray-100 disabled:cursor-not-allowed
+            disabled:bg-gray-100 dark:bg-gray-800 disabled:cursor-not-allowed
             ${error ? 'border-red-500 focus:ring-red-500' : ''}
           `}
         />
@@ -268,7 +268,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
               type="button"
               onClick={handleGetCurrentLocation}
               disabled={isGettingLocation || disabled}
-              className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-blue-500 disabled:opacity-50"
+              className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-500 disabled:opacity-50"
               title="Use current location"
             >
               <Navigation className={`w-4 h-4 ${isGettingLocation ? 'animate-pulse' : ''}`} />
@@ -307,7 +307,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
                 border-b dark:border-gray-700 last:border-b-0
                 ${highlightedIndex === index 
                   ? 'bg-blue-50 dark:bg-blue-900/30' 
-                  : 'hover:bg-gray-50 dark:hover:bg-gray-700'
+                  : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }
               `}
             >
@@ -320,7 +320,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
                   {result.fullAddress}
                 </p>
                 {(result.city || result.state) && (
-                  <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                  <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-0.5">
                     {[result.city, result.state, result.pincode].filter(Boolean).join(', ')}
                   </p>
                 )}

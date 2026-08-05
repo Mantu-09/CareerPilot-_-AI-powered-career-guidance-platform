@@ -264,7 +264,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
               <div className="flex gap-3">
                 <button
                   onClick={handleDismiss}
-                  className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                 >
                   Later
                 </button>

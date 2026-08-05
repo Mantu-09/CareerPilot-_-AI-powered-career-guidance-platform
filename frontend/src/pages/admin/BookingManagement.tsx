@@ -127,7 +127,7 @@ const BookingManagement: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Booking Management</h1>
-          <p className="text-gray-600">Manage counseling session bookings</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage counseling session bookings</p>
         </div>
         <div className="flex items-center gap-3">
           <div className="flex border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
@@ -146,7 +146,7 @@ const BookingManagement: React.FC = () => {
           </div>
           <button
             onClick={fetchBookings}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -228,7 +228,7 @@ const BookingManagement: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Search by booking ID, student, or counselor..."
@@ -296,7 +296,7 @@ const BookingManagement: React.FC = () => {
                 {filteredBookings.map(booking => {
                   const SessionIcon = getSessionIcon(booking.sessionType);
                   return (
-                    <tr key={booking.id} className="hover:bg-gray-50">
+                    <tr key={booking.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
                       <td className="px-4 py-4">
                         <p className="font-medium text-gray-900 dark:text-white">{booking.bookingId}</p>
                         <p className="text-xs text-gray-500 dark:text-gray-400">{booking.createdAt}</p>
@@ -351,7 +351,7 @@ const BookingManagement: React.FC = () => {
                       <td className="px-4 py-4">
                         <button
                           onClick={() => { setSelectedBooking(booking); setShowModal(true); }}
-                          className="p-2 text-gray-400 dark:text-gray-500 hover:text-primary-600 rounded-lg"
+                          className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-600 rounded-lg"
                           title="View Details"
                         >
                           <Eye className="w-4 h-4" />
@@ -483,7 +483,7 @@ const BookingManagement: React.FC = () => {
               <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:hover:bg-gray-600"
+                  className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                 >
                   Close
                 </button>

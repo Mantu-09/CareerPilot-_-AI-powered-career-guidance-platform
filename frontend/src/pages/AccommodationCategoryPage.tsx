@@ -116,7 +116,7 @@ const AccommodationCategoryPage: React.FC = () => {
             </div>
           ) : accommodations.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700">
-              <Home className="h-20 w-20 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+              <Home className="h-20 w-20 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
               <h3 className="text-2xl font-bold text-gray-700 dark:text-gray-200 mb-2">No Properties Found</h3>
               <p className="text-gray-500 dark:text-gray-400 mb-6">We couldn't find any PGs or Hostels in {displayLocality}, {displayCity} at the moment.</p>
               <button

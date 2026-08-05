@@ -75,7 +75,7 @@ const TeacherDashboard: React.FC = () => {
               <Video size={18} />
               Start Class
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/20 text-white rounded-lg font-medium hover:bg-white/30 transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/20 text-white rounded-lg font-medium hover:bg-white dark:bg-gray-800/30 transition-colors">
               <Calendar size={18} />
               View Schedule
             </button>
@@ -209,7 +209,7 @@ const TeacherDashboard: React.FC = () => {
                   <button className="flex-1 px-3 py-1.5 bg-green-600 text-white text-sm font-medium rounded-lg hover:bg-green-700 transition-colors">
                     Accept
                   </button>
-                  <button className="flex-1 px-3 py-1.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                  <button className="flex-1 px-3 py-1.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                     Decline
                   </button>
                 </div>

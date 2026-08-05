@@ -327,7 +327,7 @@ const TakeAssessmentPage: React.FC = () => {
               transition={{ duration: 0.4, ease: 'easeInOut' }}
             />
           </div>
-          <p className="text-[11px] text-gray-400 dark:text-gray-500 mt-1 text-right">{totalProgress}% complete</p>
+          <p className="text-[11px] text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1 text-right">{totalProgress}% complete</p>
         </div>
       </div>
 
@@ -365,7 +365,7 @@ const TakeAssessmentPage: React.FC = () => {
           <button
             onClick={goBack}
             disabled={state.currentSection === 0}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </button>

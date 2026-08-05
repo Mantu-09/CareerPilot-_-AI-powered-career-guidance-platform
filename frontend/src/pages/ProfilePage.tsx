@@ -74,7 +74,7 @@ const educationLabel = (level?: string) => {
 
 /** Colored tag list for arrays */
 const TagList: React.FC<{ items: string[]; color?: string }> = ({ items, color = 'blue' }) => {
-  if (!items.length) return <span className="text-gray-400 dark:text-gray-500 text-sm italic">Not specified</span>;
+  if (!items.length) return <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm italic">Not specified</span>;
   const colorMap: Record<string, string> = {
     blue: 'bg-blue-50 text-blue-700 border-blue-200',
     green: 'bg-green-50 text-green-700 border-green-200',
@@ -732,7 +732,7 @@ const ProfilePage: React.FC = () => {
           </button>
         ) : (
           <div className="flex items-center gap-2">
-            <button onClick={cancelEditing} className="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors">
+            <button onClick={cancelEditing} className="flex items-center gap-1 px-3 py-1.5 text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
               <X className="w-3.5 h-3.5" /> Cancel
             </button>
             <button
@@ -756,7 +756,7 @@ const ProfilePage: React.FC = () => {
         {/* Header */}
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white">My Profile</h1>
-          <p className="text-gray-600 mt-2">Manage your personal information and career preferences</p>
+          <p className="text-gray-600 dark:text-gray-400 mt-2">Manage your personal information and career preferences</p>
         </motion.div>
 
         {/* Message */}
@@ -793,7 +793,7 @@ const ProfilePage: React.FC = () => {
               </div>
               <button
                 onClick={() => navigate('/profile/complete')}
-                className="px-5 py-2.5 bg-white dark:bg-gray-800 text-primary-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center gap-2"
+                className="px-5 py-2.5 bg-white dark:bg-gray-800 text-primary-600 rounded-xl font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all flex items-center gap-2"
               >
                 Continue Setup <ArrowRight size={18} />
               </button>
@@ -814,7 +814,7 @@ const ProfilePage: React.FC = () => {
                 <h3 className="text-xl md:text-2xl font-bold">Complete Your Teacher Verification</h3>
                 <p className="text-white/90 mt-2 max-w-xl">Get verified to appear in our "Find Teachers" section.</p>
               </div>
-              <button onClick={() => navigate('/teacher/onboarding')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
+              <button onClick={() => navigate('/teacher/onboarding')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-indigo-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
                 <ClipboardCheck size={20} /> Apply Now <ArrowRight size={20} />
               </button>
             </div>
@@ -831,7 +831,7 @@ const ProfilePage: React.FC = () => {
                 <h3 className="text-lg font-bold">Verification In Progress</h3>
                 <p className="text-white/90 text-sm mt-1">Your application is being reviewed. This usually takes 2-3 business days.</p>
               </div>
-              <button onClick={() => navigate('/teacher/onboarding')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Status</button>
+              <button onClick={() => navigate('/teacher/onboarding')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg font-medium transition-colors text-sm">View Status</button>
             </div>
           </motion.div>
         )}
@@ -849,7 +849,7 @@ const ProfilePage: React.FC = () => {
                 <h3 className="text-xl md:text-2xl font-bold">Become a Home Tutor</h3>
                 <p className="text-white/90 mt-2 max-w-xl">Register as a home tutor, get verified, and start teaching students in your area. Your profile data will be pre-filled automatically!</p>
               </div>
-              <button onClick={() => navigate('/home-tutors/register')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-teal-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
+              <button onClick={() => navigate('/home-tutors/register')} className="w-full md:w-auto px-6 py-4 bg-white dark:bg-gray-800 text-teal-600 rounded-xl font-bold hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all flex items-center justify-center gap-2 shadow-lg dark:shadow-gray-900/30">
                 <BookOpen size={20} /> Apply Now <ArrowRight size={20} />
               </button>
             </div>
@@ -866,7 +866,7 @@ const ProfilePage: React.FC = () => {
                 <h3 className="text-lg font-bold">Home Tutor Verification In Progress</h3>
                 <p className="text-white/90 text-sm mt-1">Your home tutor application is being reviewed. This usually takes 2-3 business days.</p>
               </div>
-              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">View Profile</button>
+              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg font-medium transition-colors text-sm">View Profile</button>
             </div>
           </motion.div>
         )}
@@ -904,7 +904,7 @@ const ProfilePage: React.FC = () => {
                   {tutorProfile.rejection_reason || 'Your application was not approved. Please update your profile and try again.'}
                 </p>
               </div>
-              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white/30 rounded-lg font-medium transition-colors text-sm">
+              <button onClick={() => navigate('/home-tutors/my-profile')} className="px-4 py-2 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg font-medium transition-colors text-sm">
                 Update & Reapply
               </button>
             </div>
@@ -1067,7 +1067,7 @@ const ProfilePage: React.FC = () => {
                         <button
                           onClick={sendEmailOtp}
                           disabled={emailOtpState.countdown > 0}
-                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 disabled:no-underline"
+                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 dark:text-gray-400 disabled:no-underline"
                         >
                           {emailOtpState.countdown > 0 ? `Resend in ${emailOtpState.countdown}s` : 'Resend link'}
                         </button>
@@ -1080,7 +1080,7 @@ const ProfilePage: React.FC = () => {
                   {!user.emailVerified && (emailOtpState.step === 'sent' || emailOtpState.step === 'sending' || emailOtpState.step === 'verifying') && verifyProvider === 'local' && (
                     <div className="mt-3 space-y-2">
                       {emailOtpState.devOtp && (
-                        <p className="text-xs text-gray-400 dark:text-gray-500">Dev OTP: <span className="font-mono font-bold">{emailOtpState.devOtp}</span></p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">Dev OTP: <span className="font-mono font-bold">{emailOtpState.devOtp}</span></p>
                       )}
                       <div className="flex items-center gap-2">
                         <input
@@ -1105,7 +1105,7 @@ const ProfilePage: React.FC = () => {
                         <button
                           onClick={sendEmailOtp}
                           disabled={emailOtpState.countdown > 0 || emailOtpState.step === 'sending'}
-                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 disabled:no-underline ml-auto"
+                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 dark:text-gray-400 disabled:no-underline ml-auto"
                         >
                           {emailOtpState.countdown > 0 ? `Resend in ${emailOtpState.countdown}s` : 'Resend OTP'}
                         </button>
@@ -1133,7 +1133,7 @@ const ProfilePage: React.FC = () => {
                         </button>
                       ) : null
                     ) : (
-                      <span className="text-xs text-gray-400 dark:text-gray-500">No phone added</span>
+                      <span className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">No phone added</span>
                     )}
                   </div>
 
@@ -1141,7 +1141,7 @@ const ProfilePage: React.FC = () => {
                   {!user.phoneVerified && user.phone && phoneOtpState.step !== 'idle' && (
                     <div className="mt-3 space-y-2">
                       {phoneOtpState.devOtp && (
-                        <p className="text-xs text-gray-400 dark:text-gray-500">Dev OTP: <span className="font-mono font-bold">{phoneOtpState.devOtp}</span></p>
+                        <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400">Dev OTP: <span className="font-mono font-bold">{phoneOtpState.devOtp}</span></p>
                       )}
                       <div className="flex items-center gap-2">
                         <input
@@ -1166,7 +1166,7 @@ const ProfilePage: React.FC = () => {
                         <button
                           onClick={sendPhoneOtp}
                           disabled={phoneOtpState.countdown > 0 || phoneOtpState.step === 'sending'}
-                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 disabled:no-underline ml-auto"
+                          className="text-xs text-primary-600 hover:underline disabled:text-gray-400 dark:text-gray-500 dark:text-gray-400 disabled:no-underline ml-auto"
                         >
                           {phoneOtpState.countdown > 0 ? `Resend in ${phoneOtpState.countdown}s` : 'Resend OTP'}
                         </button>
@@ -1230,7 +1230,7 @@ const ProfilePage: React.FC = () => {
                 </div>
                 <button
                   onClick={() => navigate('/home-tutors/my-profile')}
-                  className="w-full mt-2 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium text-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition border border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1"
+                  className="w-full mt-2 py-2 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg font-medium text-sm hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition border border-gray-200 dark:border-gray-700 flex items-center justify-center gap-1"
                 >
                   View Tutor Profile <ArrowRight size={14} />
                 </button>

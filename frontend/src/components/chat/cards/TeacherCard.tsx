@@ -41,7 +41,7 @@ const TeacherCard: React.FC<TeacherCardProps> = ({
                 ? 'text-amber-400 fill-amber-400'
                 : i === full && half
                 ? 'text-amber-400 fill-amber-400/50'
-                : 'text-gray-300 dark:text-gray-600'
+                : 'text-gray-300 dark:text-gray-600 dark:text-gray-400'
             }`}
           />
         ))}
@@ -98,7 +98,7 @@ const TeacherCard: React.FC<TeacherCardProps> = ({
         )}
 
         {/* Disclaimer */}
-        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 leading-snug">
+        <p className="mt-2 text-[10px] text-gray-400 dark:text-gray-500 dark:text-gray-400 leading-snug">
           ⚠️ Teacher information is AI-sourced. Please verify credentials, experience, and availability independently before booking.
         </p>
       </div>

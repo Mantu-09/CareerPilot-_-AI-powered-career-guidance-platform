@@ -280,12 +280,12 @@ const TeacherPromotions: React.FC = () => {
                   )}
                 </div>
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white">{p.title}</h2>
-                <p className="text-gray-500 mt-1 flex items-center gap-2">
+                <p className="text-gray-500 dark:text-gray-400 mt-1 flex items-center gap-2">
                   <Calendar size={14} /> Year: {p.year}
                 </p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => togglePublish(p.id)} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${p.isPublished ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300' : 'bg-green-600 hover:bg-green-700 text-white'}`}>
+                <button onClick={() => togglePublish(p.id)} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${p.isPublished ? 'bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300' : 'bg-green-600 hover:bg-green-700 text-white'}`}>
                   {p.isPublished ? 'Unpublish' : 'Publish'}
                 </button>
                 <button onClick={() => openEdit(p)} className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">
@@ -306,7 +306,7 @@ const TeacherPromotions: React.FC = () => {
             {p.description && (
               <div className="mb-6">
                 <h4 className="font-semibold text-gray-700 dark:text-gray-300 mb-2">Description</h4>
-                <p className="text-gray-600 whitespace-pre-wrap">{p.description}</p>
+                <p className="text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{p.description}</p>
               </div>
             )}
 
@@ -344,7 +344,7 @@ const TeacherPromotions: React.FC = () => {
             <Megaphone className="text-indigo-600" size={28} />
             Promotions & Success Stories
           </h1>
-          <p className="text-gray-500 mt-1">Showcase your achievements and attract more students</p>
+          <p className="text-gray-500 dark:text-gray-400 mt-1">Showcase your achievements and attract more students</p>
         </div>
         <button
           onClick={() => { resetForm(); setEditingPromotion(null); setShowCreateModal(true); }}
@@ -379,7 +379,7 @@ const TeacherPromotions: React.FC = () => {
       {/* Filters */}
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
           <input
             type="text"
             placeholder="Search promotions..."
@@ -458,10 +458,10 @@ const TeacherPromotions: React.FC = () => {
                   <button onClick={() => setSelectedPromotion(p)} className="flex-1 text-center py-2 text-sm font-medium text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
                     View Details <ChevronRight size={14} className="inline" />
                   </button>
-                  <button onClick={() => togglePublish(p.id)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" title={p.isPublished ? 'Unpublish' : 'Publish'}>
+                  <button onClick={() => togglePublish(p.id)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors" title={p.isPublished ? 'Unpublish' : 'Publish'}>
                     {p.isPublished ? <EyeOff size={16} className="text-gray-500 dark:text-gray-400" /> : <Eye size={16} className="text-green-500" />}
                   </button>
-                  <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" title="Edit">
+                  <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors" title="Edit">
                     <Edit2 size={16} className="text-gray-500 dark:text-gray-400" />
                   </button>
                   <button onClick={() => setShowDeleteConfirm(p.id)} className="p-2 rounded-lg hover:bg-red-50 transition-colors" title="Delete">
@@ -482,7 +482,7 @@ const TeacherPromotions: React.FC = () => {
               <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                 {editingPromotion ? 'Edit Promotion' : 'Create Promotion / Success Story'}
               </h2>
-              <button onClick={() => { setShowCreateModal(false); setEditingPromotion(null); resetForm(); }} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => { setShowCreateModal(false); setEditingPromotion(null); resetForm(); }} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -505,7 +505,7 @@ const TeacherPromotions: React.FC = () => {
                     <button
                       key={opt.value}
                       onClick={() => setForm(f => ({ ...f, type: opt.value as any }))}
-                      className={`flex-1 p-4 rounded-xl border-2 text-left transition-all ${form.type === opt.value ? 'border-indigo-500 bg-indigo-50' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300'}`}
+                      className={`flex-1 p-4 rounded-xl border-2 text-left transition-all ${form.type === opt.value ? 'border-indigo-500 bg-indigo-50' : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'}`}
                     >
                       <div className="font-semibold text-gray-900 dark:text-white">{opt.label}</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{opt.desc}</div>
@@ -556,7 +556,7 @@ const TeacherPromotions: React.FC = () => {
                     </div>
                   )}
                 </div>
-                <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">Paste an image URL or Cloudinary link for the promotional banner</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1">Paste an image URL or Cloudinary link for the promotional banner</p>
               </div>
 
               {/* Highlights */}
@@ -672,7 +672,7 @@ const TeacherPromotions: React.FC = () => {
 
             {/* Footer */}
             <div className="flex justify-end gap-3 p-6 border-t bg-gray-50 dark:bg-gray-900">
-              <button onClick={() => { setShowCreateModal(false); setEditingPromotion(null); resetForm(); }} className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700">
+              <button onClick={() => { setShowCreateModal(false); setEditingPromotion(null); resetForm(); }} className="px-5 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700">
                 Cancel
               </button>
               <button onClick={handleSubmit} disabled={submitting} className="px-5 py-2.5 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2">
@@ -693,10 +693,10 @@ const TeacherPromotions: React.FC = () => {
                 <Trash2 size={24} className="text-red-600" />
               </div>
               <h3 className="text-lg font-bold text-gray-900 dark:text-white">Delete Promotion?</h3>
-              <p className="text-gray-500 mt-2">This action cannot be undone. The promotion will be permanently removed.</p>
+              <p className="text-gray-500 dark:text-gray-400 mt-2">This action cannot be undone. The promotion will be permanently removed.</p>
             </div>
             <div className="flex gap-3 mt-6">
-              <button onClick={() => setShowDeleteConfirm(null)} className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700">
+              <button onClick={() => setShowDeleteConfirm(null)} className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 Cancel
               </button>
               <button onClick={() => handleDelete(showDeleteConfirm)} className="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700">

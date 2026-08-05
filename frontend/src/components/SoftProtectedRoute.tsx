@@ -75,14 +75,14 @@ const SoftProtectedRoute: React.FC<SoftProtectedRouteProps> = ({ children }) => 
 
           <button
             onClick={() => navigate(`/register?redirectTo=${redirectTo}`)}
-            className="w-full px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium rounded-xl transition-colors"
+            className="w-full px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 font-medium rounded-xl transition-colors"
           >
             Create Free Account
           </button>
 
           <button
             onClick={() => navigate(-1 as any)}
-            className="mt-4 text-sm text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
+            className="mt-4 text-sm text-gray-400 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
           >
             ← Go back
           </button>

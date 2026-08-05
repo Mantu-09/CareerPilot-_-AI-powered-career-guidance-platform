@@ -60,7 +60,7 @@ const TeacherClasses: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">My Classes</h1>
-          <p className="text-gray-500">Create and manage your classes</p>
+          <p className="text-gray-500 dark:text-gray-400">Create and manage your classes</p>
         </div>
         <button 
           onClick={() => setShowCreateModal(true)}
@@ -95,7 +95,7 @@ const TeacherClasses: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-4">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500" size={20} />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
             <input
               type="text"
               placeholder="Search classes..."
@@ -183,7 +183,7 @@ const TeacherClasses: React.FC = () => {
                   {cls.pricePerSession}/session
                 </div>
                 {cls.pricePerMonth && (
-                  <span className="text-sm text-gray-400 dark:text-gray-500">
+                  <span className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">
                     or ₹{cls.pricePerMonth.toLocaleString()}/month
                   </span>
                 )}
@@ -212,10 +212,10 @@ const TeacherClasses: React.FC = () => {
                 View Details <ChevronRight size={16} />
               </button>
               <div className="flex items-center gap-2">
-                <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
                   <Edit2 size={16} />
                 </button>
-                <button className="p-2 text-gray-400 dark:text-gray-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
+                <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors">
                   <Copy size={16} />
                 </button>
               </div>
@@ -228,7 +228,7 @@ const TeacherClasses: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-12 text-center">
           <BookOpen className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-2">No classes found</h3>
-          <p className="text-gray-500 mb-4">Create your first class to start teaching</p>
+          <p className="text-gray-500 dark:text-gray-400 mb-4">Create your first class to start teaching</p>
           <button 
             onClick={() => setShowCreateModal(true)}
             className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
@@ -245,7 +245,7 @@ const TeacherClasses: React.FC = () => {
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between sticky top-0 bg-white dark:bg-gray-800">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Create New Class</h2>
-              <button onClick={() => setShowCreateModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
+              <button onClick={() => setShowCreateModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                 <X size={20} />
               </button>
             </div>
@@ -358,7 +358,7 @@ const TeacherClasses: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Schedule *</label>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(day => (
-                    <label key={day} className="flex items-center gap-2 px-3 py-1.5 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700">
+                    <label key={day} className="flex items-center gap-2 px-3 py-1.5 border border-gray-200 dark:border-gray-700 rounded-lg cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                       <input type="checkbox" className="rounded text-indigo-600 focus:ring-indigo-500" />
                       <span className="text-sm text-gray-700 dark:text-gray-300">{day.slice(0, 3)}</span>
                     </label>
@@ -379,11 +379,11 @@ const TeacherClasses: React.FC = () => {
             <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3 justify-end sticky bottom-0 bg-white dark:bg-gray-800">
               <button 
                 onClick={() => setShowCreateModal(false)}
-                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700"
+                className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>
-              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700">
+              <button className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 Save as Draft
               </button>
               <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">

@@ -1152,7 +1152,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">🔍 Filter Papers</h3>
             <button
               onClick={clearFilters}
-              className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700"
+              className="text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300"
             >
               Clear All
             </button>
@@ -1166,7 +1166,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
         {/* Results Header */}
         <div className="flex items-center justify-between mb-6">
           <div>
-            <p className="text-gray-600">
+            <p className="text-gray-600 dark:text-gray-400">
               Found <span className="font-semibold text-gray-800 dark:text-gray-100">{pagination.totalItems}</span> papers
             </p>
           </div>
@@ -1194,7 +1194,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
           <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30">
             <div className="text-6xl mb-4">📭</div>
             <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">No Papers Found</h3>
-            <p className="text-gray-600 mb-6">Try adjusting your filters</p>
+            <p className="text-gray-600 dark:text-gray-400 mb-6">Try adjusting your filters</p>
             <button
               onClick={clearFilters}
               className={`${colorClasses[accentColor].button} text-white px-6 py-2 rounded-lg transition-colors`}
@@ -1225,7 +1225,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <button
               onClick={() => setFilters({ ...filters, page: Math.max(1, (filters.page || 1) - 1) })}
               disabled={(filters.page || 1) <= 1}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Previous
             </button>
@@ -1239,7 +1239,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
                   className={`px-4 py-2 rounded-lg ${
                     filters.page === page
                       ? `${colorClasses[accentColor].button} text-white`
-                      : 'bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700'
+                      : 'bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
                   {page}
@@ -1252,7 +1252,7 @@ const CategoryView: React.FC<CategoryViewProps> = ({
             <button
               onClick={() => setFilters({ ...filters, page: Math.min(pagination.totalPages, (filters.page || 1) + 1) })}
               disabled={(filters.page || 1) >= pagination.totalPages}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 shadow hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Next
             </button>
@@ -1398,7 +1398,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
             </button>
           ) : (
             <button disabled
-              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 text-xs font-semibold opacity-60 cursor-not-allowed">
+              className="flex-1 flex items-center justify-center gap-1 py-2 px-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 dark:text-gray-400 text-xs font-semibold opacity-60 cursor-not-allowed">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               Practice
             </button>
@@ -1467,7 +1467,7 @@ const PracticeModalPP: React.FC<{
             <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /></svg>
           </div>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white">🎯 Start Practice Exam</h2>
-          <p className="text-gray-500 text-sm mt-1 line-clamp-2">{paper.title}</p>
+          <p className="text-gray-500 dark:text-gray-400 text-sm mt-1 line-clamp-2">{paper.title}</p>
         </div>
         <div className="grid grid-cols-2 gap-3 mb-5">
           {[
@@ -1489,7 +1489,7 @@ const PracticeModalPP: React.FC<{
             {(['en', 'hi'] as const).map(l => (
               <button key={l} onClick={() => setLang(l)}
                 className={`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
-                  lang === l ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 text-gray-600 dark:text-gray-400'
+                  lang === l ? 'border-violet-600 bg-violet-50 text-violet-700' : 'border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400'
                 }`}>
                 {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
               </button>
@@ -1501,7 +1501,7 @@ const PracticeModalPP: React.FC<{
           <p className="text-amber-700 text-xs">Once started, the timer cannot be paused.</p>
         </div>
         <div className="flex gap-3">
-          <button onClick={onClose} className="flex-1 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 transition-all">Cancel</button>
+          <button onClick={onClose} className="flex-1 py-3 rounded-xl border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">Cancel</button>
           <button onClick={() => onStart(lang)} disabled={starting}
             className="flex-1 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-60 transition-all">
             {starting ? '...' : '▶ Start Exam'}

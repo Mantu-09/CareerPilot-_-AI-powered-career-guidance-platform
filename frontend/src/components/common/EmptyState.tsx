@@ -138,7 +138,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 hover:shadow transition-all flex items-center gap-2"
+              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 hover:shadow transition-all flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Check Again
@@ -186,7 +186,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {title || 'No Results Found'}
         </h3>
         
-        <p className="text-gray-500 mb-6 max-w-md mx-auto">
+        <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">
           {description || 'Try adjusting your filters or search query to find what you\'re looking for.'}
         </p>
 
@@ -202,7 +202,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition flex items-center gap-2"
+              className="px-6 py-2.5 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Refresh
@@ -228,7 +228,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         {title || 'No Data Available'}
       </h3>
       
-      <p className="text-gray-500 mb-6 max-w-md mx-auto">
+      <p className="text-gray-500 dark:text-gray-400 mb-6 max-w-md mx-auto">
         {description || 'Check back later for updates.'}
       </p>
 

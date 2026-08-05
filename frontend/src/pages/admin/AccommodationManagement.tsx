@@ -1126,7 +1126,7 @@ const AccommodationManagement: React.FC = () => {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">🏠 Accommodation Management</h1>
-          <p className="text-gray-600">Manage PG, hostel listings, bookings, and property owners</p>
+          <p className="text-gray-600 dark:text-gray-400">Manage PG, hostel listings, bookings, and property owners</p>
         </div>
         <div className="flex items-center gap-3">
           <button
@@ -1138,7 +1138,7 @@ const AccommodationManagement: React.FC = () => {
           </button>
           <button
             onClick={() => fetchData()}
-            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600"
+            className="flex items-center gap-2 px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -1246,7 +1246,7 @@ const AccommodationManagement: React.FC = () => {
           <div className="flex flex-wrap gap-4 items-center">
             <div className="flex-1 min-w-[300px]">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search properties by name or city..."
@@ -1283,7 +1283,7 @@ const AccommodationManagement: React.FC = () => {
           {/* Properties Table */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-gray-50 dark:bg-gray-900">
                 <tr>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Property</th>
                   <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Type</th>
@@ -1297,7 +1297,7 @@ const AccommodationManagement: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
                 {filteredProperties.map((property) => (
-                  <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                  <tr key={property.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
@@ -1347,7 +1347,7 @@ const AccommodationManagement: React.FC = () => {
                       <div className="flex items-center gap-1">
                         <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
                         <span>{property.rating || 0}</span>
-                        <span className="text-gray-400 dark:text-gray-500 text-sm">({property.reviewCount || property.total_reviews || 0})</span>
+                        <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm">({property.reviewCount || property.total_reviews || 0})</span>
                       </div>
                     </td>
                     <td className="px-4 py-4">
@@ -1420,7 +1420,7 @@ const AccommodationManagement: React.FC = () => {
       {activeTab === 'bookings' && (
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-gray-50 dark:bg-gray-900">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Booking ID</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Property</th>
@@ -1434,7 +1434,7 @@ const AccommodationManagement: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {bookings.map((booking) => (
-                <tr key={booking.id} className="hover:bg-gray-50">
+                <tr key={booking.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900">
                   <td className="px-4 py-4 text-gray-800 dark:text-gray-100 font-mono">#{booking.id}</td>
                   <td className="px-4 py-4 text-gray-800 dark:text-gray-100">{booking.propertyTitle}</td>
                   <td className="px-4 py-4">
@@ -1487,7 +1487,7 @@ const AccommodationManagement: React.FC = () => {
       {activeTab === 'owners' && (
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-50">
+            <thead className="bg-gray-50 dark:bg-gray-900">
               <tr>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Owner</th>
                 <th className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Business</th>
@@ -1500,7 +1500,7 @@ const AccommodationManagement: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
               {ownerApplications.map((owner) => (
-                <tr key={owner.id} className="hover:bg-gray-50 dark:hover:bg-gray-700">
+                <tr key={owner.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                   <td className="px-4 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
@@ -1513,7 +1513,7 @@ const AccommodationManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     <div className="text-sm">
                       <p className="text-gray-600 dark:text-gray-300">{owner.email}</p>
-                      <p className="text-gray-500">{owner.phone}</p>
+                      <p className="text-gray-500 dark:text-gray-400">{owner.phone}</p>
                     </div>
                   </td>
                   <td className="px-4 py-4 text-gray-600 dark:text-gray-300">{owner.propertiesCount}</td>
@@ -1625,7 +1625,7 @@ const AccommodationManagement: React.FC = () => {
             >
               <div className="p-6 border-b flex justify-between items-center">
                 <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Property Details</h2>
-                <button onClick={() => setShowModal(false)} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded">
+                <button onClick={() => setShowModal(false)} className="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -1636,7 +1636,7 @@ const AccommodationManagement: React.FC = () => {
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100">{selectedProperty.title || selectedProperty.property_name || 'Property Details'}</h3>
-                    <p className="text-gray-600">{selectedProperty.address || selectedProperty.address_line1 || ''}</p>
+                    <p className="text-gray-600 dark:text-gray-400">{selectedProperty.address || selectedProperty.address_line1 || ''}</p>
                     <p className="text-gray-500 dark:text-gray-400">{selectedProperty.city || ''}, {selectedProperty.state || ''} - {selectedProperty.pincode || ''}</p>
                   </div>
                 </div>
@@ -1658,7 +1658,7 @@ const AccommodationManagement: React.FC = () => {
                     <div className="flex items-center gap-1">
                       <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
                       <span className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedProperty.rating || 0}</span>
-                      <span className="text-gray-500">({selectedProperty.reviewCount || selectedProperty.total_reviews || 0} reviews)</span>
+                      <span className="text-gray-500 dark:text-gray-400">({selectedProperty.reviewCount || selectedProperty.total_reviews || 0} reviews)</span>
                     </div>
                   </div>
                 </div>
@@ -1676,7 +1676,7 @@ const AccommodationManagement: React.FC = () => {
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Owner Details</p>
                   <div className="space-y-1">
                     <p className="text-gray-800 dark:text-gray-100">{selectedProperty.ownerName || selectedProperty.owner_name || '-'}</p>
-                    <p className="text-gray-600 flex items-center gap-2">
+                    <p className="text-gray-600 dark:text-gray-400 flex items-center gap-2">
                       <Phone className="w-4 h-4" />
                       {selectedProperty.ownerPhone || selectedProperty.owner_phone || '-'}
                     </p>
@@ -1718,7 +1718,7 @@ const AccommodationManagement: React.FC = () => {
                     <p className="text-primary-100 text-sm">Admin-added properties are auto-verified and go live immediately</p>
                   </div>
                 </div>
-                <button onClick={() => setShowAddPropertyModal(false)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                <button onClick={() => setShowAddPropertyModal(false)} className="p-2 hover:bg-white dark:bg-gray-800/10 rounded-lg transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -1729,12 +1729,12 @@ const AccommodationManagement: React.FC = () => {
                   {[1, 2, 3].map((step) => (
                     <div key={step} className="flex items-center">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-medium ${
-                        formStep >= step ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-500 dark:text-gray-400'
+                        formStep >= step ? 'bg-primary-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400'
                       }`}>
                         {step}
                       </div>
                       {step < 3 && (
-                        <div className={`w-20 h-1 mx-2 ${formStep > step ? 'bg-primary-600' : 'bg-gray-200'}`} />
+                        <div className={`w-20 h-1 mx-2 ${formStep > step ? 'bg-primary-600' : 'bg-gray-200 dark:bg-gray-700'}`} />
                       )}
                     </div>
                   ))}
@@ -2296,7 +2296,7 @@ const AccommodationManagement: React.FC = () => {
                       <div className="mt-6 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-4 text-white">
                         <h4 className="font-semibold mb-3">Capacity Summary</h4>
                         <div className="grid grid-cols-4 gap-4 text-center">
-                          <div className="bg-white/20 rounded-lg p-3">
+                          <div className="bg-white dark:bg-gray-800/20 rounded-lg p-3">
                             <p className="text-2xl font-bold">
                               {(propertyForm.roomTypes?.single?.total || 0) + 
                                (propertyForm.roomTypes?.doubleShare?.total || 0) + 
@@ -2306,7 +2306,7 @@ const AccommodationManagement: React.FC = () => {
                             </p>
                             <p className="text-xs text-white/80">Total Rooms</p>
                           </div>
-                          <div className="bg-white/20 rounded-lg p-3">
+                          <div className="bg-white dark:bg-gray-800/20 rounded-lg p-3">
                             <p className="text-2xl font-bold">
                               {(propertyForm.roomTypes?.single?.available || 0) + 
                                (propertyForm.roomTypes?.doubleShare?.available || 0) + 
@@ -2316,7 +2316,7 @@ const AccommodationManagement: React.FC = () => {
                             </p>
                             <p className="text-xs text-white/80">Available Rooms</p>
                           </div>
-                          <div className="bg-white/20 rounded-lg p-3">
+                          <div className="bg-white dark:bg-gray-800/20 rounded-lg p-3">
                             <p className="text-2xl font-bold">
                               {(propertyForm.roomTypes?.single?.total || 0) * 1 + 
                                (propertyForm.roomTypes?.doubleShare?.total || 0) * 2 + 
@@ -2326,7 +2326,7 @@ const AccommodationManagement: React.FC = () => {
                             </p>
                             <p className="text-xs text-white/80">Total Beds</p>
                           </div>
-                          <div className="bg-white/20 rounded-lg p-3">
+                          <div className="bg-white dark:bg-gray-800/20 rounded-lg p-3">
                             <p className="text-2xl font-bold">
                               ₹{Math.min(
                                 ...[
@@ -2640,7 +2640,7 @@ const AccommodationManagement: React.FC = () => {
                     <div className="space-y-4">
                       <div className="flex items-center justify-between">
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                          Property Photos <span className="text-gray-500">(Add multiple photos)</span>
+                          Property Photos <span className="text-gray-500 dark:text-gray-400">(Add multiple photos)</span>
                         </label>
                         <span className="text-sm text-gray-500 dark:text-gray-400">{propertyForm.images.length} photo(s) added</span>
                       </div>
@@ -2733,7 +2733,7 @@ const AccommodationManagement: React.FC = () => {
                                   {index !== 0 && (
                                     <button
                                       onClick={() => setPrimaryImage(image.id)}
-                                      className="w-full px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:hover:bg-gray-600"
+                                      className="w-full px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
                                     >
                                       Set as Primary
                                     </button>
@@ -2762,7 +2762,7 @@ const AccommodationManagement: React.FC = () => {
                       <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Property Summary</h4>
                       <div className="grid grid-cols-2 gap-3 text-sm">
                         <div>
-                          <span className="text-gray-500">Name:</span>
+                          <span className="text-gray-500 dark:text-gray-400">Name:</span>
                           <span className="ml-2 font-medium">{propertyForm.title || '-'}</span>
                         </div>
                         <div>
@@ -2808,7 +2808,7 @@ const AccommodationManagement: React.FC = () => {
                     if (formStep > 1) setFormStep(formStep - 1);
                     else setShowAddPropertyModal(false);
                   }}
-                  className="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700"
+                  className="px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
                 >
                   {formStep > 1 ? 'Previous' : 'Cancel'}
                 </button>
@@ -2870,7 +2870,7 @@ const AccommodationManagement: React.FC = () => {
                     <p className="text-green-100 text-sm">{editingProperty.title || editingProperty.property_name}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowEditModal(false)} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
+                <button onClick={() => setShowEditModal(false)} className="p-2 hover:bg-white dark:bg-gray-800/10 rounded-lg transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -2879,25 +2879,25 @@ const AccommodationManagement: React.FC = () => {
               <div className="flex border-b bg-gray-50 dark:bg-gray-900">
                 <button
                   onClick={() => setEditTab('images')}
-                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'images' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'}`}
+                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'images' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'}`}
                 >
                   📷 Images
                 </button>
                 <button
                   onClick={() => setEditTab('room_types')}
-                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'room_types' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'}`}
+                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'room_types' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'}`}
                 >
                   🏠 Room Types
                 </button>
                 <button
                   onClick={() => setEditTab('amenities')}
-                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'amenities' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'}`}
+                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'amenities' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'}`}
                 >
                   ✨ Amenities
                 </button>
                 <button
                   onClick={() => setEditTab('rooms')}
-                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'rooms' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 hover:text-gray-700 dark:text-gray-300'}`}
+                  className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${editTab === 'rooms' ? 'text-green-600 border-b-2 border-green-600 bg-white dark:bg-gray-800' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'}`}
                 >
                   🛏️ Rooms
                 </button>
@@ -3231,7 +3231,7 @@ const AccommodationManagement: React.FC = () => {
                           className={`p-3 rounded-lg border text-sm text-left transition-all ${
                             editAmenities.includes(name)
                               ? 'border-green-500 bg-green-50 text-green-700 ring-2 ring-green-200'
-                              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 text-gray-600 dark:text-gray-300'
+                              : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
@@ -3366,7 +3366,7 @@ const AccommodationManagement: React.FC = () => {
               <div className="p-4 border-t bg-gray-50 dark:bg-gray-900 flex justify-end">
                 <button
                   onClick={() => setShowEditModal(false)}
-                  className="px-6 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors"
+                  className="px-6 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 rounded-lg transition-colors"
                 >
                   Close
                 </button>
