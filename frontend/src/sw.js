@@ -8,8 +8,9 @@ import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategi
 // Take control immediately on install
 clientsClaim();
 
-// Precache all static assets — Workbox injects the manifest here at build time
-precacheAndRoute(self.__WB_MANIFEST);
+// Precache all static assets — Workbox injects the manifest here at build time.
+// Fallback to [] when running without the Workbox build plugin (plain Vite).
+precacheAndRoute(self.__WB_MANIFEST || []);
 
 // ── SPA Shell Navigation ──────────────────────────────────────────────────────
 const fileExtensionRegexp = new RegExp('/[^/?]+\\.[^/]+$');
