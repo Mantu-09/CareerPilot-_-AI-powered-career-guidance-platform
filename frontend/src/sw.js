@@ -1,7 +1,7 @@
 /* eslint-disable no-restricted-globals */
 import { clientsClaim } from 'workbox-core';
 import { ExpirationPlugin } from 'workbox-expiration';
-import { precacheAndRoute, createHandlerBoundToURL } from 'workbox-precaching';
+import { precacheAndRoute } from 'workbox-precaching';
 import { registerRoute } from 'workbox-routing';
 import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategies';
 
@@ -13,13 +13,21 @@ clientsClaim();
 precacheAndRoute(self.__WB_MANIFEST || []);
 
 // ── SPA Shell Navigation ──────────────────────────────────────────────────────
+// Use NetworkFirst instead of createHandlerBoundToURL so /index.html does NOT
+// need to be in the precache list (we run plain Vite, no WB build plugin).
 const fileExtensionRegexp = new RegExp('/[^/?]+\\.[^/]+$');
-registerRoute(({ request, url }) => {
-  if (request.mode !== 'navigate') return false;
-  if (url.pathname.startsWith('/_')) return false;
-  if (url.pathname.match(fileExtensionRegexp)) return false;
-  return true;
-}, createHandlerBoundToURL(process.env.PUBLIC_URL + '/index.html'));
+registerRoute(
+  ({ request, url }) => {
+    if (request.mode !== 'navigate') return false;
+    if (url.pathname.startsWith('/_')) return false;
+    if (url.pathname.match(fileExtensionRegexp)) return false;
+    return true;
+  },
+  new NetworkFirst({
+    cacheName: 'html-shell',
+    plugins: [new ExpirationPlugin({ maxEntries: 1, maxAgeSeconds: 60 * 60 * 24 })],
+  })
+);
 
 // ── Runtime Caching: AI Search API ───────────────────────────────────────────
 registerRoute(
