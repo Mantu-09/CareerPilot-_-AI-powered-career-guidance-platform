@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ─── Feedback / Reviews collection ───────────────────────────────────────
+    match /feedback/{feedbackId} {
+
+      // Anyone (including guests) can READ all feedback
+      allow read: if true;
+
+      // Only authenticated users can CREATE a review
+      // and they can only set their own userId
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.title.size() >= 5
+        && request.resource.data.message.size() >= 20;
+
+      // Only the OWNER can UPDATE their own review
+      // BUT allow ANY authenticated user to update helpfulCount/helpfulBy (helpful toggle)
+      allow update: if request.auth != null && (
+        // Owner can edit all fields
+        resource.data.userId == request.auth.uid
+        ||
+        // Any logged-in user can only touch helpfulCount and helpfulBy
+        (
+          request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['helpfulCount', 'helpfulBy', 'updatedAt'])
+        )
+      );
+
+      // Only the OWNER can DELETE their own review
+      allow delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // ─── Block all other collections unless you have separate rules ──────────
+    // Remove or adjust this if you have other Firestore collections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

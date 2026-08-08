@@ -22,10 +22,13 @@ import profileRoutes from './routes/profile.routes';
 import uploadRoutes from './routes/upload.routes';
 import verificationRoutes from './routes/verification.routes';
 import dashboardRoutes from './routes/dashboard.routes';
+import feedbackRoutes from './routes/feedback.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize, ensureConnection } from './config/database';
 // Embedded papers + groups (no separate Render services needed)
 import './papers/models';              // registers Sequelize models with shared DB
+import './models/Feedback.model';      // register Feedback + FeedbackHelpful models
+import './models/FeedbackHelpful.model';
 import papersRouter from './papers/routes';
 import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
@@ -180,8 +183,9 @@ app.use('/api/v1/coaching', coachingRoutes);
 app.use('/api/v1/home-tutors', homeTutorRoutes);
 app.use('/api/v1/profile', profileRoutes);
 app.use('/api/v1/upload', uploadRateLimiter(), uploadRoutes);
-app.use('/api/v1/verify', authRateLimiter(), verificationRoutes);
+app.use('/api/v1/verify',    authRateLimiter(), verificationRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
+app.use('/api/v1/feedback',  feedbackRoutes);
 
 // ─── Proxy to microservices ────────────────────────────────────────────────────
 // Forward accommodation requests to the Accommodation Service
