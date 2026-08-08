@@ -9,7 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import {
   createFeedback, getAllFeedback, updateFeedback, deleteFeedback,
   toggleHelpful, getFeedbackStats,
-  type Feedback, type FeedbackCategory, type CreateFeedbackInput
+  type Feedback, type FeedbackCategory
 } from '../services/feedbackApi';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -102,16 +102,16 @@ const FeedbackCard: React.FC<{
     setHelpfulLoading(false);
   };
 
-  const timeAgo = (ts: any) => {
-    if (!ts?.toDate) return '';
-    const diff = Date.now() - ts.toDate().getTime();
+  const timeAgo = (dateStr: any) => {
+    if (!dateStr) return '';
+    const diff = Date.now() - new Date(dateStr).getTime();
     const mins = Math.floor(diff / 60000);
     if (mins < 60) return `${mins}m ago`;
     const hrs = Math.floor(mins / 60);
     if (hrs < 24) return `${hrs}h ago`;
     const days = Math.floor(hrs / 24);
     if (days < 30) return `${days}d ago`;
-    return ts.toDate().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
+    return new Date(dateStr).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
   };
 
   return (
@@ -126,7 +126,7 @@ const FeedbackCard: React.FC<{
       {/* Header */}
       <div className="flex items-start gap-3 mb-4">
         <img
-          src={fb.userAvatar || getAvatar(fb.userName)}
+          src={getAvatar(fb.userName)}
           alt={fb.userName}
           className="w-11 h-11 rounded-full object-cover flex-shrink-0 ring-2 ring-white dark:ring-gray-700"
           onError={e => { (e.target as HTMLImageElement).src = getAvatar(fb.userName); }}
@@ -368,8 +368,8 @@ const FeedbackPage: React.FC = () => {
   const [feedbackList, setFeedbackList] = useState<Feedback[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [lastPage, setLastPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
-  const [lastDoc, setLastDoc] = useState<any>(null);
   const [stats, setStats] = useState({ total: 0, avgRating: 0 });
   const [category, setCategory] = useState<FeedbackCategory | 'all'>('all');
   const [sortBy, setSortBy] = useState<'newest' | 'highest' | 'helpful'>('newest');
@@ -382,22 +382,21 @@ const FeedbackPage: React.FC = () => {
     else setLoadingMore(true);
 
     try {
+      const page = reset ? 1 : lastPage + 1;
       const catFilter = category !== 'all' ? category : undefined;
-      const { items, lastDoc: ld, hasMore: hm } = await getAllFeedback(
-        sortBy, catFilter, 12, reset ? undefined : lastDoc
-      );
+      const { items, pagination } = await getAllFeedback(sortBy, catFilter, page, 12);
       setFeedbackList(prev => reset ? items : [...prev, ...items]);
-      setLastDoc(ld);
-      setHasMore(hm);
+      setHasMore(pagination.hasMore);
+      setLastPage(page);
     } catch (err) {
       console.error('Error loading feedback:', err);
     } finally {
       setLoading(false);
       setLoadingMore(false);
     }
-  }, [category, sortBy]);
+  }, [category, sortBy, lastPage]);
 
-  useEffect(() => { loadFeedback(true); }, [loadFeedback]);
+  useEffect(() => { loadFeedback(true); }, [category, sortBy]);
 
   useEffect(() => {
     getFeedbackStats().then(setStats).catch(console.error);
@@ -423,39 +422,42 @@ const FeedbackPage: React.FC = () => {
     }
   };
 
-  const handleHelpful = async (id: string, isHelpful: boolean) => {
+  const handleHelpful = async (id: string, currentlyHelpful: boolean) => {
     if (!user) return;
-    await toggleHelpful(id, user.id, isHelpful);
-    setFeedbackList(prev => prev.map(f =>
-      f.id === id ? {
-        ...f,
-        helpfulCount: isHelpful ? f.helpfulCount + 1 : f.helpfulCount - 1,
-        helpfulBy: isHelpful
-          ? [...f.helpfulBy, user.id]
-          : f.helpfulBy.filter(uid => uid !== user.id),
-      } : f
-    ));
+    try {
+      const result = await toggleHelpful(id, user.id, currentlyHelpful);
+      setFeedbackList(prev => prev.map(f =>
+        f.id === id ? {
+          ...f,
+          helpfulCount: result.helpfulCount,
+          helpfulBy: result.helpful
+            ? [...(f.helpfulBy || []), user.id]
+            : (f.helpfulBy || []).filter((uid: string) => uid !== user.id),
+        } : f
+      ));
+    } catch (err) {
+      console.error('Helpful toggle failed:', err);
+    }
   };
 
   const handleSubmit = async (formData: typeof INITIAL_FORM) => {
     if (!user) return;
     const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email.split('@')[0];
     if (modalMode === 'create') {
-      const input: CreateFeedbackInput = {
-        ...formData,
-        userId: user.id,
+      await createFeedback({
+        rating:   formData.rating,
+        title:    formData.title,
+        message:  formData.message,
+        category: formData.category,
         userName: fullName,
-        userAvatar: getAvatar(fullName),
         userRole: user.role,
-      };
-      const newId = await createFeedback(input);
-      // Reload to get the full object with Timestamps
+      });
       loadFeedback(true);
     } else if (modalMode === 'edit' && editTarget) {
       await updateFeedback(editTarget.id, {
-        rating: formData.rating,
-        title: formData.title,
-        message: formData.message,
+        rating:   formData.rating,
+        title:    formData.title,
+        message:  formData.message,
         category: formData.category,
       });
       setFeedbackList(prev => prev.map(f =>
