@@ -5,7 +5,7 @@ import {
   GraduationCap, Users, Home, BookOpen, ClipboardCheck, MessageSquare, ArrowRight, Star, FileText, Briefcase,
   Building2, MapPin, Award, TrendingUp, Globe, Users2, Calendar,
   FileQuestion, Lightbulb, Target, Compass, Brain, BookMarked, Layers,
-  Sun, Moon, Search, BarChart2
+  Sun, Moon, Search, BarChart2, MessageSquarePlus
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -76,9 +76,10 @@ const menuConfig = {
       {
         title: 'QUICK LINKS',
         items: [
-          { to: '/about', icon: Building2, label: 'About Us', description: 'Our mission & team', badge: null },
-          { to: '/contact', icon: Globe, label: 'Contact', description: 'Get in touch', badge: null },
-          { to: '/faq', icon: FileQuestion, label: 'FAQs', description: 'Common questions', badge: null },
+          { to: '/about',    icon: Building2,          label: 'About Us',    description: 'Our mission & team',      badge: null },
+          { to: '/contact',  icon: Globe,               label: 'Contact',     description: 'Get in touch',            badge: null },
+          { to: '/feedback', icon: MessageSquarePlus,   label: 'Reviews',     description: 'Rate your experience',    badge: 'NEW' },
+          { to: '/faq',      icon: FileQuestion,        label: 'FAQs',        description: 'Common questions',        badge: null },
         ]
       }
     ]

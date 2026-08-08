@@ -534,6 +534,17 @@ const PUBLIC_ROUTES = [
       <p>Users must be at least 13 years old. You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms.</p>
       <p>For legal inquiries, contact us at legal@careerpilot.software.</p>`,
   },
+  {
+    path: '/feedback',
+    title: 'Student Reviews & Ratings - CareerPilot',
+    description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
+    ogImage: DEFAULT_OG_IMAGE,
+    seoContent: `
+      <h1>Student Reviews & Ratings — CareerPilot</h1>
+      <p>CareerPilot has helped thousands of Indian students find their career path through expert mentors, AI-powered guidance, and comprehensive career tools.</p>
+      <p>Students rate CareerPilot for features like career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>
+      <p>Join over 10,000 students who have shared their experiences and found their path with CareerPilot.</p>`,
+  },
 ];
 
 
