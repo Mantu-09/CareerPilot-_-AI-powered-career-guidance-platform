@@ -510,7 +510,32 @@ const PUBLIC_ROUTES = [
     description: "Have questions? Contact our support team. We're here to help with queries about careers, counseling, or any service.",
     ogImage: DEFAULT_OG_IMAGE,
   },
+  {
+    path: '/privacy',
+    title: 'Privacy Policy - CareerPilot',
+    description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
+    ogImage: DEFAULT_OG_IMAGE,
+    seoContent: `
+      <h1>Privacy Policy — CareerPilot</h1>
+      <p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software.</p>
+      <p>We use Google AdSense to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits to our website and other sites. You may opt out of personalized advertising by visiting Google Ad Settings.</p>
+      <p>We collect information you provide directly (name, email, profile data), information collected automatically (usage data, cookies), and information from third-party partners (Google Analytics, Google AdSense).</p>
+      <p>For questions about our privacy practices, contact us at privacy@careerpilot.software.</p>`,
+  },
+  {
+    path: '/terms',
+    title: 'Terms of Service - CareerPilot',
+    description: 'Read CareerPilot\'s Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.',
+    ogImage: DEFAULT_OG_IMAGE,
+    seoContent: `
+      <h1>Terms of Service — CareerPilot</h1>
+      <p>These Terms of Service govern your use of CareerPilot (careerpilot.software), an AI-powered career guidance platform for Indian students.</p>
+      <p>By using CareerPilot, you agree to these terms. CareerPilot provides career guidance, college search, teacher and counselor directory, accommodation search, and related educational services.</p>
+      <p>Users must be at least 13 years old. You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms.</p>
+      <p>For legal inquiries, contact us at legal@careerpilot.software.</p>`,
+  },
 ];
+
 
 /**
  * Routes that must have noindex — Googlebot should be blocked from indexing these.
