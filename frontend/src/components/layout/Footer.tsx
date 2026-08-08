@@ -10,7 +10,9 @@ import {
   Phone,
   MapPin,
   Heart,
-  ArrowUp
+  ArrowUp,
+  Star,
+  MessageSquarePlus
 } from 'lucide-react';
 
 const Footer: React.FC = () => {
@@ -235,6 +237,18 @@ const Footer: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Floating Rate Us Button */}
+      <Link
+        to="/feedback"
+        className="fixed bottom-24 right-8 z-40 flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-sm group"
+        aria-label="Write a review"
+      >
+        <Star className="w-4 h-4 fill-white" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">
+          Rate Us
+        </span>
+      </Link>
 
       {/* Scroll to Top Button */}
       <button

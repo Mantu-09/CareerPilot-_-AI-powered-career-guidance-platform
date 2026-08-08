@@ -392,6 +392,20 @@ const HomePage: React.FC = () => {
               </div>
             ))}
           </div>
+
+          {/* Write a Review CTA */}
+          <div className="text-center mt-12">
+            <p className="text-white/80 text-lg mb-5">Experienced CareerPilot? We'd love to hear from you!</p>
+            <Link
+              to="/feedback"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-white text-primary-700 font-bold rounded-2xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 text-lg"
+            >
+              <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
+              Write a Review
+            </Link>
+            <p className="text-white/60 text-sm mt-3">Join 10,000+ students who shared their story</p>
+          </div>
+
         </div>
       </section>
 
