@@ -43,6 +43,7 @@ const Footer: React.FC = () => {
     companySupport: [
       { name: 'About CareerPilot', path: '/about' },
       { name: 'Contact Support', path: '/contact' },
+      { name: 'Student Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy' },
       { name: 'Terms of Service', path: '/terms' },
     ],

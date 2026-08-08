@@ -130,4 +130,11 @@
     <priority>0.5</priority>
   </url>
 
+  <url>
+    <loc>https://careerpilot.software/feedback</loc>
+    <lastmod>2026-08-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+
 </urlset>
