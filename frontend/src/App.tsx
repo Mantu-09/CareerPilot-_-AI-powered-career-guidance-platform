@@ -17,6 +17,7 @@ const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const Footer = lazy(() => import('./components/layout/Footer'));
 const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
 const OnPageSEOBlock = lazy(() => import('./components/seo/OnPageSEOBlock'));
+const CookieConsentBanner = lazy(() => import('./components/CookieConsentBanner'));
 
 const HomePage = lazy(() => import('./pages/HomePage'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
@@ -177,6 +178,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
       <Suspense fallback={null}><MobileBottomNav /></Suspense>
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
+      <Suspense fallback={null}><CookieConsentBanner /></Suspense>
     </div>
   );
 };

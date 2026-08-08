@@ -1,0 +1,135 @@
+import React, { useState, useEffect } from 'react';
+import { Cookie, X, CheckCircle, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const COOKIE_CONSENT_KEY = 'cp_cookie_consent';
+
+const CookieConsentBanner: React.FC = () => {
+  const [visible, setVisible] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+
+  useEffect(() => {
+    // Show banner if user hasn't consented yet
+    const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+    if (!consent) {
+      // Small delay so it doesn't pop up instantly on page load
+      const timer = setTimeout(() => setVisible(true), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const acceptAll = () => {
+    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
+      analytics: true,
+      advertising: true,
+      preferences: true,
+      timestamp: new Date().toISOString(),
+    }));
+    setVisible(false);
+  };
+
+  const acceptEssential = () => {
+    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
+      analytics: false,
+      advertising: false,
+      preferences: true,
+      timestamp: new Date().toISOString(),
+    }));
+    setVisible(false);
+  };
+
+  if (!visible) return null;
+
+  return (
+    <div
+      className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6"
+      role="dialog"
+      aria-label="Cookie consent"
+      aria-modal="false"
+    >
+      <div className="max-w-5xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="p-5 md:p-6">
+          {/* Header */}
+          <div className="flex items-start justify-between gap-4 mb-4">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center flex-shrink-0">
+                <Cookie className="w-5 h-5 text-primary-600 dark:text-primary-400" />
+              </div>
+              <div>
+                <h2 className="font-bold text-gray-900 dark:text-white text-base">
+                  We use cookies 🍪
+                </h2>
+                <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                  To improve your experience and show relevant ads
+                </p>
+              </div>
+            </div>
+            <button
+              onClick={acceptEssential}
+              className="p-1.5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 rounded-lg transition-colors flex-shrink-0"
+              aria-label="Dismiss"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Description */}
+          <p className="text-sm text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+            CareerPilot uses cookies and similar technologies to enhance your experience, analyze traffic, and display personalized advertisements via{' '}
+            <strong className="text-gray-800 dark:text-gray-200">Google AdSense</strong>.
+            By clicking "Accept All", you consent to our use of cookies.{' '}
+            <Link to="/privacy" className="text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-0.5">
+              Privacy Policy <ExternalLink className="w-3 h-3" />
+            </Link>
+          </p>
+
+          {/* Details toggle */}
+          {showDetails && (
+            <div className="mb-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              {[
+                { name: 'Essential', desc: 'Authentication, security, preferences', required: true },
+                { name: 'Analytics', desc: 'Google Analytics — usage statistics', required: false },
+                { name: 'Advertising', desc: 'Google AdSense — personalized ads', required: false },
+              ].map((c) => (
+                <div key={c.name} className="bg-gray-50 dark:bg-gray-700 rounded-lg p-3">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="font-semibold text-gray-800 dark:text-gray-200">{c.name}</span>
+                    {c.required
+                      ? <span className="text-green-600 dark:text-green-400 text-[10px] font-medium">Always on</span>
+                      : <CheckCircle className="w-3.5 h-3.5 text-primary-500" />
+                    }
+                  </div>
+                  <p className="text-gray-500 dark:text-gray-400">{c.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Actions */}
+          <div className="flex flex-col sm:flex-row items-center gap-3">
+            <button
+              onClick={acceptAll}
+              className="w-full sm:w-auto px-6 py-2.5 bg-primary-600 hover:bg-primary-700 dark:hover:bg-primary-500 text-white font-semibold rounded-xl text-sm transition-colors"
+            >
+              Accept All Cookies
+            </button>
+            <button
+              onClick={acceptEssential}
+              className="w-full sm:w-auto px-6 py-2.5 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl text-sm transition-colors"
+            >
+              Essential Only
+            </button>
+            <button
+              onClick={() => setShowDetails(!showDetails)}
+              className="w-full sm:w-auto px-4 py-2.5 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 text-sm underline-offset-2 hover:underline transition-colors"
+            >
+              {showDetails ? 'Hide details' : 'Cookie details'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CookieConsentBanner;

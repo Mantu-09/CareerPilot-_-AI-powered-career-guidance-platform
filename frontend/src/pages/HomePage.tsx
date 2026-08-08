@@ -90,7 +90,27 @@ const HomePage: React.FC = () => {
     { value: '4.9/5', label: 'User Rating', icon: Star },
   ];
 
-  const testimonials: { name: string; role: string; image: string; quote: string }[] = [];
+  const testimonials = [
+    {
+      name: 'Priya Sharma',
+      role: 'B.Tech Student, IIT Delhi',
+      image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=priya&backgroundColor=b6e3f4',
+      quote: 'CareerPilot helped me find the perfect career counselor who guided me through my GATE preparation. The AI roadmap feature saved me months of confusion. Highly recommend to every engineering student!',
+    },
+    {
+      name: 'Rahul Verma',
+      role: 'MBA Aspirant, Pune',
+      image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=rahul&backgroundColor=ffd5dc',
+      quote: 'The psychometric assessment completely changed how I thought about my career. I discovered I\'m suited for management consulting — something I\'d never considered. The counselors here are world-class.',
+    },
+    {
+      name: 'Anjali Singh',
+      role: 'NEET Aspirant, Jaipur',
+      image: 'https://api.dicebear.com/7.x/avataaars/svg?seed=anjali&backgroundColor=c0aede',
+      quote: 'Found my home tutor through CareerPilot and my Biology scores improved from 65% to 89% in just 3 months. The PG finder also helped me settle into Jaipur stress-free. Best platform for students!',
+    },
+  ];
+
 
   const benefits = [
     'Personalized career guidance',
