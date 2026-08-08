@@ -167,7 +167,7 @@ const ChatbotManagement: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-primary-600"></div>
       </div>
     );
   }
@@ -255,7 +255,7 @@ const ChatbotManagement: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-gray-200 dark:border-gray-700">
+      <div className="border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
         <div className="flex gap-4">
           {[
             { id: 'analytics', label: 'Analytics', icon: BarChart3 },
@@ -266,9 +266,9 @@ const ChatbotManagement: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
+              className={`flex items-center gap-2 px-4 py-3 border-b dark:border-gray-700-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-primary-600 text-primary-600'
+                  ? 'border-primary-600 text-primary-600 dark:text-primary-400'
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
@@ -289,7 +289,7 @@ const ChatbotManagement: React.FC = () => {
               {stats.topQueries.map((item, index) => (
                 <div key={index} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-sm font-medium">
+                    <span className="w-6 h-6 bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center text-sm font-medium">
                       {index + 1}
                     </span>
                     <span className="text-gray-700 dark:text-gray-300">{item.query}</span>
@@ -306,7 +306,7 @@ const ChatbotManagement: React.FC = () => {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="flex items-center gap-2 text-green-600">
+                  <span className="flex items-center gap-2 text-green-600 dark:text-green-400">
                     <ThumbsUp className="w-4 h-4" /> Positive
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.positive.toLocaleString()}</span>
@@ -334,7 +334,7 @@ const ChatbotManagement: React.FC = () => {
               </div>
               <div>
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="flex items-center gap-2 text-red-600">
+                  <span className="flex items-center gap-2 text-red-600 dark:text-red-400">
                     <ThumbsDown className="w-4 h-4" /> Negative
                   </span>
                   <span className="font-medium">{stats.feedbackSummary.negative.toLocaleString()}</span>
@@ -410,7 +410,7 @@ const ChatbotManagement: React.FC = () => {
                       <p className="text-gray-800 dark:text-gray-100">{prompt.displayText}</p>
                     </td>
                     <td className="px-4 py-4">
-                      <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded-full text-xs">
+                      <span className="px-2 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-xs">
                         {prompt.category}
                       </span>
                     </td>
@@ -436,12 +436,12 @@ const ChatbotManagement: React.FC = () => {
                     </td>
                     <td className="px-4 py-4">
                       <div className="flex items-center justify-end gap-2">
-                        <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
+                        <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded">
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeletePrompt(prompt.id)}
-                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+                          className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded"
                         >
                           <Trash2 className="w-4 h-4" />
                         </button>
@@ -478,7 +478,7 @@ const ChatbotManagement: React.FC = () => {
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <HelpCircle className="w-5 h-5 text-primary-600" />
+                      <HelpCircle className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                       <h4 className="font-medium text-gray-800 dark:text-gray-100">{faq.question}</h4>
                       <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded text-xs">
                         {faq.category}
@@ -495,16 +495,16 @@ const ChatbotManagement: React.FC = () => {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => handleToggleFAQ(faq.id)}
-                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-300 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 rounded"
                     >
                       {faq.isActive ? <CheckCircle className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
                     </button>
-                    <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
+                    <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded">
                       <Edit className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDeleteFAQ(faq.id)}
-                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+                      className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -528,7 +528,7 @@ const ChatbotManagement: React.FC = () => {
                 <select
                   value={settings.model}
                   onChange={(e) => setSettings({ ...settings, model: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 >
                   <option value="gpt-4.1-mini">GPT-4.1 Mini (Fast)</option>
                   <option value="gpt-4">GPT-4 (Standard)</option>
@@ -559,7 +559,7 @@ const ChatbotManagement: React.FC = () => {
                   type="number"
                   value={settings.maxTokens}
                   onChange={(e) => setSettings({ ...settings, maxTokens: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>
@@ -571,7 +571,7 @@ const ChatbotManagement: React.FC = () => {
                 value={settings.systemPrompt}
                 onChange={(e) => setSettings({ ...settings, systemPrompt: e.target.value })}
                 rows={4}
-                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
               />
             </div>
 
@@ -583,7 +583,7 @@ const ChatbotManagement: React.FC = () => {
                   value={settings.welcomeMessage}
                   onChange={(e) => setSettings({ ...settings, welcomeMessage: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
               <div>
@@ -592,7 +592,7 @@ const ChatbotManagement: React.FC = () => {
                   value={settings.fallbackMessage}
                   onChange={(e) => setSettings({ ...settings, fallbackMessage: e.target.value })}
                   rows={3}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>
@@ -604,7 +604,7 @@ const ChatbotManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.enableStreaming}
                   onChange={(e) => setSettings({ ...settings, enableStreaming: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <span className="text-sm text-gray-700 dark:text-gray-300">Enable Streaming</span>
               </label>
@@ -613,7 +613,7 @@ const ChatbotManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.enableHistory}
                   onChange={(e) => setSettings({ ...settings, enableHistory: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <span className="text-sm text-gray-700 dark:text-gray-300">Enable History</span>
               </label>
@@ -623,7 +623,7 @@ const ChatbotManagement: React.FC = () => {
                   type="number"
                   value={settings.maxHistoryMessages}
                   onChange={(e) => setSettings({ ...settings, maxHistoryMessages: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
               <div>
@@ -632,7 +632,7 @@ const ChatbotManagement: React.FC = () => {
                   type="number"
                   value={settings.rateLimit}
                   onChange={(e) => setSettings({ ...settings, rateLimit: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>

@@ -163,7 +163,7 @@ const AdminLayout: React.FC = () => {
           ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Logo */}
-        <div className="flex items-center justify-between h-16 px-4 border-b border-gray-800">
+        <div className="flex items-center justify-between h-16 px-4 border-b dark:border-gray-700 border-gray-800">
           <div className="flex items-center gap-3">
             <Shield className="w-8 h-8 text-primary-500" />
             {sidebarOpen && (
@@ -203,7 +203,7 @@ const AdminLayout: React.FC = () => {
         </nav>
 
         {/* User Section */}
-        <div className="p-4 border-t border-gray-800">
+        <div className="p-4 border-t dark:border-gray-700 border-gray-800">
           <div className={`flex items-center gap-3 ${sidebarOpen ? '' : 'justify-center'}`}>
             <div className="w-10 h-10 bg-primary-600 rounded-full flex items-center justify-center">
               <span className="font-medium">{user.email.charAt(0).toUpperCase()}</span>
@@ -223,7 +223,7 @@ const AdminLayout: React.FC = () => {
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'}`}>
         {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <header className="sticky top-0 z-30 bg-white dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
           <div className="flex items-center justify-between h-16 px-4 lg:px-8">
             <div className="flex items-center gap-4">
               <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">CareerPilot Admin</h1>
@@ -253,8 +253,8 @@ const AdminLayout: React.FC = () => {
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1">
-                    <div className="px-4 py-2 border-b border-gray-100">
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-200 dark:border-gray-700 py-1">
+                    <div className="px-4 py-2 border-b dark:border-gray-700 border-gray-100">
                       <p className="text-sm font-medium text-gray-800 dark:text-gray-100">{user.email}</p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">{formatRole(user.role)}</p>
                     </div>
@@ -266,7 +266,7 @@ const AdminLayout: React.FC = () => {
                     </button>
                     <button
                       onClick={handleLogout}
-                      className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                      className="w-full px-4 py-2 text-left text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 flex items-center gap-2"
                     >
                       <LogOut size={16} />
                       Logout

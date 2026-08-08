@@ -94,7 +94,7 @@ const CounselorSchedule: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t dark:border-gray-700-transparent"></div>
       </div>
     );
   }
@@ -110,7 +110,7 @@ const CounselorSchedule: React.FC = () => {
         <div className="flex space-x-3">
           <button
             onClick={() => setShowBlockModal(true)}
-            className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+            className="inline-flex items-center px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
           >
             <AlertCircle className="w-5 h-5 mr-2" />
             Block Time
@@ -139,8 +139,8 @@ const CounselorSchedule: React.FC = () => {
       </div>
 
       {/* Weekly Schedule */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-        <div className="p-5 border-b border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
+        <div className="p-5 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <h2 className="font-semibold text-gray-800 dark:text-gray-100">Weekly Availability</h2>
           <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Set your regular working hours for each day</p>
         </div>
@@ -185,7 +185,7 @@ const CounselorSchedule: React.FC = () => {
                         value={daySchedule.startTime}
                         onChange={(e) => updateSlotTime(daySchedule.id, 'startTime', e.target.value)}
                         disabled={!editMode}
-                        className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent disabled:bg-gray-50 dark:bg-gray-900"
+                        className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent disabled:bg-gray-50 dark:bg-gray-900"
                       />
                       <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">to</span>
                       <input
@@ -193,7 +193,7 @@ const CounselorSchedule: React.FC = () => {
                         value={daySchedule.endTime}
                         onChange={(e) => updateSlotTime(daySchedule.id, 'endTime', e.target.value)}
                         disabled={!editMode}
-                        className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent disabled:bg-gray-50 dark:bg-gray-900"
+                        className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent disabled:bg-gray-50 dark:bg-gray-900"
                       />
                     </div>
 
@@ -206,9 +206,9 @@ const CounselorSchedule: React.FC = () => {
                           disabled={!editMode}
                           className={`p-2 rounded-lg transition-colors ${
                             daySchedule.sessionTypes.includes(type)
-                              ? 'bg-teal-100 text-teal-600'
+                              ? 'bg-teal-100 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400'
                               : 'bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'
-                          } ${!editMode ? 'cursor-default' : 'hover:bg-teal-50'}`}
+                          } ${!editMode ? 'cursor-default' : 'hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30'}`}
                           title={type}
                         >
                           {getSessionIcon(type)}
@@ -218,7 +218,7 @@ const CounselorSchedule: React.FC = () => {
 
                     <div className="flex items-center space-x-2">
                       <span className="text-sm text-gray-500 dark:text-gray-400">Max:</span>
-                      <span className="px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-sm font-medium">
+                      <span className="px-3 py-1 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-sm font-medium">
                         {daySchedule.maxAppointments} sessions
                       </span>
                     </div>
@@ -235,8 +235,8 @@ const CounselorSchedule: React.FC = () => {
       </div>
 
       {/* Blocked Time Slots */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-        <div className="p-5 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
+        <div className="p-5 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
           <div>
             <h2 className="font-semibold text-gray-800 dark:text-gray-100">Blocked Time Slots</h2>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Time periods when you're not available</p>
@@ -253,11 +253,11 @@ const CounselorSchedule: React.FC = () => {
               {blockedSlots.map((slot) => (
                 <div
                   key={slot.id}
-                  className="flex items-center justify-between p-4 bg-red-50 rounded-lg border border-red-100"
+                  className="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/30 rounded-lg border dark:border-gray-700 border-red-100"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
-                      <AlertCircle className="w-5 h-5 text-red-600" />
+                    <div className="w-10 h-10 bg-red-100 dark:bg-red-900/40 rounded-lg flex items-center justify-center">
+                      <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
                     </div>
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">
@@ -270,7 +270,7 @@ const CounselorSchedule: React.FC = () => {
                   </div>
                   <button
                     onClick={() => removeBlockedSlot(slot.id)}
-                    className="p-2 hover:bg-red-100 rounded-lg text-red-600"
+                    className="p-2 hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40 rounded-lg text-red-600 dark:text-red-400"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
@@ -283,12 +283,12 @@ const CounselorSchedule: React.FC = () => {
 
       {/* Quick Settings */}
       <div className="grid md:grid-cols-2 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5">
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Session Settings</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="text-gray-600 dark:text-gray-400">Default session duration</span>
-              <select className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <select className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg">
                 <option value="30">30 minutes</option>
                 <option value="45">45 minutes</option>
                 <option value="60" selected>60 minutes</option>
@@ -297,7 +297,7 @@ const CounselorSchedule: React.FC = () => {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-gray-600 dark:text-gray-300">Buffer between sessions</span>
-              <select className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <select className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg">
                 <option value="0">No buffer</option>
                 <option value="10">10 minutes</option>
                 <option value="15" selected>15 minutes</option>
@@ -306,7 +306,7 @@ const CounselorSchedule: React.FC = () => {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-gray-600 dark:text-gray-300">Minimum notice for booking</span>
-              <select className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg">
+              <select className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg">
                 <option value="1">1 hour</option>
                 <option value="2">2 hours</option>
                 <option value="24" selected>24 hours</option>
@@ -316,7 +316,7 @@ const CounselorSchedule: React.FC = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5">
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Booking Preferences</h3>
           <div className="space-y-4">
             <label className="flex items-center justify-between cursor-pointer">
@@ -345,7 +345,7 @@ const CounselorSchedule: React.FC = () => {
       {showBlockModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-xl w-full max-w-md">
-            <div className="p-5 border-b border-gray-100 dark:border-gray-700">
+            <div className="p-5 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Block Time Slot</h2>
             </div>
             <div className="p-5 space-y-4">
@@ -353,7 +353,7 @@ const CounselorSchedule: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Date</label>
                 <input
                   type="date"
-                  className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -361,14 +361,14 @@ const CounselorSchedule: React.FC = () => {
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Start Time</label>
                   <input
                     type="time"
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">End Time</label>
                   <input
                     type="time"
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -377,14 +377,14 @@ const CounselorSchedule: React.FC = () => {
                 <input
                   type="text"
                   placeholder="e.g., Personal appointment"
-                  className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
                 />
               </div>
             </div>
-            <div className="p-5 border-t border-gray-100 flex space-x-3">
+            <div className="p-5 border-t dark:border-gray-700 border-gray-100 flex space-x-3">
               <button
                 onClick={() => setShowBlockModal(false)}
-                className="flex-1 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                className="flex-1 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 Cancel
               </button>

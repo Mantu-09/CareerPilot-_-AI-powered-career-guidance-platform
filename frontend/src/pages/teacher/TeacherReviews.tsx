@@ -95,7 +95,7 @@ const TeacherReviews: React.FC = () => {
         </div>
 
         {/* Rating Distribution */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Rating Distribution</h3>
           <div className="space-y-2">
             {[5, 4, 3, 2, 1].map((rating) => {
@@ -118,7 +118,7 @@ const TeacherReviews: React.FC = () => {
         </div>
 
         {/* Quick Stats */}
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">Performance</h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
@@ -140,14 +140,14 @@ const TeacherReviews: React.FC = () => {
                 <TrendingUp className="w-5 h-5 text-purple-500" />
                 <span className="text-gray-600 dark:text-gray-300">This Month</span>
               </div>
-              <span className="font-semibold text-green-600">+12 reviews</span>
+              <span className="font-semibold text-green-600 dark:text-green-400">+12 reviews</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-4">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
@@ -156,14 +156,14 @@ const TeacherReviews: React.FC = () => {
               placeholder="Search reviews..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
             />
           </div>
           <div className="flex gap-3">
             <select
               value={filterRating}
               onChange={(e) => setFilterRating(e.target.value)}
-              className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white dark:bg-gray-800 cursor-pointer"
+              className="px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white dark:bg-gray-800 cursor-pointer"
             >
               <option value="all">All Ratings</option>
               <option value="5">5 Stars</option>
@@ -175,7 +175,7 @@ const TeacherReviews: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white dark:bg-gray-800 cursor-pointer"
+              className="px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none bg-white dark:bg-gray-800 cursor-pointer"
             >
               <option value="recent">Most Recent</option>
               <option value="helpful">Most Helpful</option>
@@ -189,18 +189,18 @@ const TeacherReviews: React.FC = () => {
       {/* Reviews List */}
       <div className="space-y-4">
         {filteredReviews.map((review) => (
-          <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-6">
+          <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-6">
             {/* Review Header */}
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
-                  <User className="w-6 h-6 text-indigo-600" />
+                <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                  <User className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-semibold text-gray-800 dark:text-gray-100">{review.studentName}</h4>
                     {review.verified && (
-                      <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">
+                      <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-xs rounded-full">
                         Verified
                       </span>
                     )}
@@ -226,22 +226,22 @@ const TeacherReviews: React.FC = () => {
             <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">{review.comment}</p>
 
             {/* Review Actions */}
-            <div className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-gray-700">
+            <div className="flex items-center justify-between pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <div className="flex items-center gap-4">
-                <button className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 transition-colors">
+                <button className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 transition-colors">
                   <ThumbsUp size={18} />
                   <span className="text-sm">Helpful ({review.helpful})</span>
                 </button>
                 {!review.replied && (
                   <button 
                     onClick={() => handleReply(review)}
-                    className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 transition-colors"
+                    className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 transition-colors"
                   >
                     <Reply size={18} />
                     <span className="text-sm">Reply</span>
                   </button>
                 )}
-                <button className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-red-600 transition-colors">
+                <button className="flex items-center gap-2 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 transition-colors">
                   <Flag size={18} />
                   <span className="text-sm">Report</span>
                 </button>
@@ -250,9 +250,9 @@ const TeacherReviews: React.FC = () => {
 
             {/* Teacher Reply */}
             {review.replied && (
-              <div className="mt-4 ml-8 p-4 bg-indigo-50 rounded-xl border-l-4 border-indigo-500">
+              <div className="mt-4 ml-8 p-4 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl border-l dark:border-gray-700-4 border-indigo-500">
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="font-medium text-indigo-800">Your Response</span>
+                  <span className="font-medium text-indigo-800 dark:text-indigo-200">Your Response</span>
                   <span className="text-sm text-gray-500 dark:text-gray-400">
                     {new Date(review.replyDate!).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                   </span>
@@ -266,7 +266,7 @@ const TeacherReviews: React.FC = () => {
 
       {/* Empty State */}
       {filteredReviews.length === 0 && (
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-12 text-center">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-12 text-center">
           <Star className="w-12 h-12 text-gray-300 mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-800 dark:text-gray-100 mb-2">No reviews found</h3>
           <p className="text-gray-500 dark:text-gray-400">Try adjusting your filters to see more reviews.</p>
@@ -277,7 +277,7 @@ const TeacherReviews: React.FC = () => {
       {showReplyModal && selectedReview && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg">
-            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+            <div className="p-6 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100">Reply to Review</h2>
             </div>
             <div className="p-6 space-y-4">
@@ -299,7 +299,7 @@ const TeacherReviews: React.FC = () => {
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder="Write a thoughtful response to the review..."
-                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
                   rows={4}
                 ></textarea>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
@@ -307,14 +307,14 @@ const TeacherReviews: React.FC = () => {
                 </p>
               </div>
             </div>
-            <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex gap-3">
+            <div className="p-6 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex gap-3">
               <button 
                 onClick={() => {
                   setShowReplyModal(false);
                   setSelectedReview(null);
                   setReplyText('');
                 }}
-                className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               >
                 Cancel
               </button>

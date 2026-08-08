@@ -123,9 +123,9 @@ const SystemHealth: React.FC = () => {
   };
 
   const getResponseTimeColor = (ms: number) => {
-    if (ms < 100) return 'text-green-600';
-    if (ms < 300) return 'text-yellow-600';
-    return 'text-red-600';
+    if (ms < 100) return 'text-green-600 dark:text-green-400';
+    if (ms < 300) return 'text-yellow-600 dark:text-yellow-400';
+    return 'text-red-600 dark:text-red-400';
   };
 
   const overallHealth = services.length > 0
@@ -138,10 +138,10 @@ const SystemHealth: React.FC = () => {
 
   const overallHealthColor = services.length > 0
     ? services.every(s => s.status === 'healthy')
-      ? 'text-green-600 bg-green-50 border-green-200'
+      ? 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800'
       : services.some(s => s.status === 'down')
-        ? 'text-red-600 bg-red-50 border-red-200'
-        : 'text-yellow-600 bg-yellow-50 border-yellow-200'
+        ? 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800'
+        : 'text-yellow-600 dark:text-yellow-400 bg-yellow-50 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-800'
     : 'text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700';
 
   return (
@@ -158,7 +158,7 @@ const SystemHealth: React.FC = () => {
               type="checkbox"
               checked={autoRefresh}
               onChange={(e) => setAutoRefresh(e.target.checked)}
-              className="w-4 h-4 text-primary-600 rounded"
+              className="w-4 h-4 text-primary-600 dark:text-primary-400 rounded"
             />
             Auto-refresh (30s)
           </label>
@@ -207,11 +207,11 @@ const SystemHealth: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-blue-100 rounded-lg">
-                <Cpu size={24} className="text-blue-600" />
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <Cpu size={24} className="text-blue-600 dark:text-blue-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">CPU Usage</p>
@@ -235,11 +235,11 @@ const SystemHealth: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-purple-100 rounded-lg">
-                <MemoryStick size={24} className="text-purple-600" />
+              <div className="p-3 bg-purple-100 dark:bg-purple-900/40 rounded-lg">
+                <MemoryStick size={24} className="text-purple-600 dark:text-purple-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Memory</p>
@@ -263,11 +263,11 @@ const SystemHealth: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-orange-100 rounded-lg">
-                <HardDrive size={24} className="text-orange-600" />
+              <div className="p-3 bg-orange-100 dark:bg-orange-900/40 rounded-lg">
+                <HardDrive size={24} className="text-orange-600 dark:text-orange-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">Disk Usage</p>
@@ -291,11 +291,11 @@ const SystemHealth: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
+            className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-3 bg-green-100 rounded-lg">
-                <Database size={24} className="text-green-600" />
+              <div className="p-3 bg-green-100 dark:bg-green-900/40 rounded-lg">
+                <Database size={24} className="text-green-600 dark:text-green-400" />
               </div>
               <div>
                 <p className="text-sm text-gray-500 dark:text-gray-400">DB Connections</p>
@@ -315,15 +315,15 @@ const SystemHealth: React.FC = () => {
       )}
 
       {/* Services Status */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-        <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
+        <div className="p-6 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Service Status</h3>
           <p className="text-sm text-gray-500 dark:text-gray-400">Real-time status of all platform services</p>
         </div>
         <div className="divide-y divide-gray-100 dark:divide-gray-700">
           {loading ? (
             <div className="p-12 text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto"></div>
+              <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600 mx-auto"></div>
             </div>
           ) : (
             services.map((service, index) => (
@@ -367,26 +367,26 @@ const SystemHealth: React.FC = () => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
         <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h3>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
-            <Server size={24} className="text-blue-600 mb-2" />
+          <button className="p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
+            <Server size={24} className="text-blue-600 dark:text-blue-400 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Restart Services</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Restart all services</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
-            <Database size={24} className="text-green-600 mb-2" />
+          <button className="p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
+            <Database size={24} className="text-green-600 dark:text-green-400 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Clear Cache</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Clear system cache</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
-            <Activity size={24} className="text-purple-600 mb-2" />
+          <button className="p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
+            <Activity size={24} className="text-purple-600 dark:text-purple-400 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">View Logs</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Check service logs</p>
           </button>
-          <button className="p-4 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
-            <Zap size={24} className="text-orange-600 mb-2" />
+          <button className="p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 text-left">
+            <Zap size={24} className="text-orange-600 dark:text-orange-400 mb-2" />
             <p className="font-medium text-gray-900 dark:text-white">Run Diagnostics</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">Full system check</p>
           </button>

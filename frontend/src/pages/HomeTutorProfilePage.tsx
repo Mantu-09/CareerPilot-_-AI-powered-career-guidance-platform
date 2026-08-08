@@ -265,20 +265,20 @@ const HomeTutorProfilePage: React.FC = () => {
   }, [tutorProfile?.verification_status, fetchContactRequests]);
 
   const requestStatusConfig: Record<string, { color: string; bg: string; label: string }> = {
-    pending: { color: 'text-yellow-700', bg: 'bg-yellow-100', label: 'Pending' },
-    accepted: { color: 'text-green-700', bg: 'bg-green-100', label: 'Accepted' },
-    rejected: { color: 'text-red-700', bg: 'bg-red-100', label: 'Rejected' },
-    contacted: { color: 'text-blue-700', bg: 'bg-blue-100', label: 'Contacted' },
-    demo_scheduled: { color: 'text-purple-700', bg: 'bg-purple-100', label: 'Demo Scheduled' },
-    enrolled: { color: 'text-teal-700', bg: 'bg-teal-100', label: 'Enrolled' },
+    pending: { color: 'text-yellow-700 dark:text-yellow-300', bg: 'bg-yellow-100 dark:bg-yellow-900/40', label: 'Pending' },
+    accepted: { color: 'text-green-700 dark:text-green-300', bg: 'bg-green-100 dark:bg-green-900/40', label: 'Accepted' },
+    rejected: { color: 'text-red-700 dark:text-red-300', bg: 'bg-red-100 dark:bg-red-900/40', label: 'Rejected' },
+    contacted: { color: 'text-blue-700 dark:text-blue-300', bg: 'bg-blue-100 dark:bg-blue-900/40', label: 'Contacted' },
+    demo_scheduled: { color: 'text-purple-700 dark:text-purple-300', bg: 'bg-purple-100 dark:bg-purple-900/40', label: 'Demo Scheduled' },
+    enrolled: { color: 'text-teal-700 dark:text-teal-300', bg: 'bg-teal-100 dark:bg-teal-900/40', label: 'Enrolled' },
     cancelled: { color: 'text-gray-700 dark:text-gray-300', bg: 'bg-gray-100 dark:bg-gray-800', label: 'Cancelled' },
   };
 
   const statusConfig: Record<string, { color: string; bg: string; icon: React.ReactNode; label: string }> = {
-    pending: { color: 'text-yellow-600', bg: 'bg-yellow-50 border-yellow-200', icon: <Clock className="w-5 h-5" />, label: 'Pending Verification' },
-    under_review: { color: 'text-blue-600', bg: 'bg-blue-50 border-blue-200', icon: <Eye className="w-5 h-5" />, label: 'Under Review' },
-    approved: { color: 'text-green-600', bg: 'bg-green-50 border-green-200', icon: <CheckCircle className="w-5 h-5" />, label: 'Approved & Live' },
-    rejected: { color: 'text-red-600', bg: 'bg-red-50 border-red-200', icon: <AlertCircle className="w-5 h-5" />, label: 'Rejected' },
+    pending: { color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-50 dark:bg-yellow-900/30 border-yellow-200 dark:border-yellow-800', icon: <Clock className="w-5 h-5" />, label: 'Pending Verification' },
+    under_review: { color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-50 dark:bg-blue-900/30 border-blue-200 dark:border-blue-800', icon: <Eye className="w-5 h-5" />, label: 'Under Review' },
+    approved: { color: 'text-green-600 dark:text-green-400', bg: 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800', icon: <CheckCircle className="w-5 h-5" />, label: 'Approved & Live' },
+    rejected: { color: 'text-red-600 dark:text-red-400', bg: 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800', icon: <AlertCircle className="w-5 h-5" />, label: 'Rejected' },
     suspended: { color: 'text-gray-600 dark:text-gray-300', bg: 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700', icon: <Shield className="w-5 h-5" />, label: 'Suspended' },
   };
 
@@ -326,7 +326,7 @@ const HomeTutorProfilePage: React.FC = () => {
             {tutorProfile.verification_status === 'approved' && (
               <button
                 onClick={() => navigate(`/home-tutors`)}
-                className="px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition text-sm flex items-center gap-2"
+                className="px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/40 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/50 transition text-sm flex items-center gap-2"
               >
                 <Eye size={16} /> View Public Profile
               </button>
@@ -339,7 +339,7 @@ const HomeTutorProfilePage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
             className={`mb-6 p-4 rounded-xl flex items-center gap-3 ${
-              message.type === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+              message.type === 'success' ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300'
             }`}
           >
             {message.type === 'success' ? <CheckCircle className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
@@ -377,7 +377,7 @@ const HomeTutorProfilePage: React.FC = () => {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Left Column - Profile Card */}
           <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="lg:col-span-1 space-y-6">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
               <div className="bg-gradient-to-br from-teal-500 to-cyan-600 p-6 text-center">
                 <input
                   ref={photoInputRef}
@@ -401,9 +401,9 @@ const HomeTutorProfilePage: React.FC = () => {
                   </div>
                   <div className="absolute -bottom-1 -right-1 w-7 h-7 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-md border-2 border-teal-500">
                     {uploadingPhoto ? (
-                      <Loader2 className="w-3.5 h-3.5 text-teal-600 animate-spin" />
+                      <Loader2 className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400 animate-spin" />
                     ) : (
-                      <Camera className="w-3.5 h-3.5 text-teal-600" />
+                      <Camera className="w-3.5 h-3.5 text-teal-600 dark:text-teal-400" />
                     )}
                   </div>
                 </div>
@@ -450,23 +450,23 @@ const HomeTutorProfilePage: React.FC = () => {
 
             {/* Quick Stats */}
             {tutorProfile.verification_status === 'approved' && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-5">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Quick Stats</h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-3 text-center">
-                    <p className="text-2xl font-bold text-teal-600">{tutorProfile.total_students || 0}</p>
+                    <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">{tutorProfile.total_students || 0}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Students</p>
                   </div>
                   <div className="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-3 text-center">
-                    <p className="text-2xl font-bold text-blue-600">{tutorProfile.contact_requests || 0}</p>
+                    <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{tutorProfile.contact_requests || 0}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Requests</p>
                   </div>
                   <div className="bg-amber-50 dark:bg-amber-900/30 rounded-xl p-3 text-center">
-                    <p className="text-2xl font-bold text-amber-600">{tutorProfile.profile_views || 0}</p>
+                    <p className="text-2xl font-bold text-amber-600 dark:text-amber-400">{tutorProfile.profile_views || 0}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Views</p>
                   </div>
                   <div className="bg-purple-50 dark:bg-purple-900/30 rounded-xl p-3 text-center">
-                    <p className="text-2xl font-bold text-purple-600">{tutorProfile.total_reviews || 0}</p>
+                    <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{tutorProfile.total_reviews || 0}</p>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Reviews</p>
                   </div>
                 </div>
@@ -481,7 +481,7 @@ const HomeTutorProfilePage: React.FC = () => {
               {!editing ? (
                 <button
                   onClick={() => setEditing(true)}
-                  className="flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition text-sm"
+                  className="flex items-center gap-2 px-4 py-2 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg font-medium hover:bg-indigo-100 dark:hover:bg-indigo-900/40 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/50 transition text-sm"
                 >
                   <Edit2 size={16} /> Edit Profile
                 </button>
@@ -505,7 +505,7 @@ const HomeTutorProfilePage: React.FC = () => {
             </div>
 
             {/* Teaching Info */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <GraduationCap className="w-5 h-5 text-indigo-500" /> Teaching Information
               </h3>
@@ -592,7 +592,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <select
                       value={editData.highest_qualification || ''}
                       onChange={e => setEditData({ ...editData, highest_qualification: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       title="Qualification"
                     >
                       <option value="">Select Qualification</option>
@@ -609,7 +609,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="number" min={0} max={50}
                       value={editData.experience_years || 0}
                       onChange={e => setEditData({ ...editData, experience_years: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Years of experience"
                     />
                   ) : (
@@ -620,7 +620,7 @@ const HomeTutorProfilePage: React.FC = () => {
             </div>
 
             {/* About & Bio */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <User className="w-5 h-5 text-indigo-500" /> About
               </h3>
@@ -631,7 +631,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <textarea
                       value={editData.bio || ''}
                       onChange={e => setEditData({ ...editData, bio: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={4}
                       placeholder="Write about yourself, your teaching experience, and approach..."
                     />
@@ -645,7 +645,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <textarea
                       value={editData.teaching_methodology || ''}
                       onChange={e => setEditData({ ...editData, teaching_methodology: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={3}
                       placeholder="Describe your teaching methodology..."
                     />
@@ -659,7 +659,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <textarea
                       value={editData.why_choose_me || ''}
                       onChange={e => setEditData({ ...editData, why_choose_me: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={3}
                       placeholder="Why should students choose you as their tutor?"
                     />
@@ -671,7 +671,7 @@ const HomeTutorProfilePage: React.FC = () => {
             </div>
 
             {/* Availability & Fees */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-indigo-500" /> Availability & Fees
               </h3>
@@ -728,7 +728,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="number" min={0}
                       value={editData.hourly_rate || ''}
                       onChange={e => setEditData({ ...editData, hourly_rate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="e.g. 500"
                     />
                   ) : (
@@ -742,7 +742,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="number" min={0}
                       value={editData.monthly_rate || ''}
                       onChange={e => setEditData({ ...editData, monthly_rate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="e.g. 5000"
                     />
                   ) : (
@@ -757,7 +757,7 @@ const HomeTutorProfilePage: React.FC = () => {
                         type="checkbox"
                         checked={editData.is_negotiable || false}
                         onChange={e => setEditData({ ...editData, is_negotiable: e.target.checked })}
-                        className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                        className="w-4 h-4 rounded text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                       />
                       <span className="text-sm text-gray-700 dark:text-gray-300">Fee is negotiable</span>
                     </label>
@@ -773,7 +773,7 @@ const HomeTutorProfilePage: React.FC = () => {
                         type="checkbox"
                         checked={editData.demo_class_free || false}
                         onChange={e => setEditData({ ...editData, demo_class_free: e.target.checked })}
-                        className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                        className="w-4 h-4 rounded text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
                       />
                       <span className="text-sm text-gray-700 dark:text-gray-300">Offer free demo class</span>
                     </label>
@@ -785,7 +785,7 @@ const HomeTutorProfilePage: React.FC = () => {
             </div>
 
             {/* Location */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <MapPin className="w-5 h-5 text-indigo-500" /> Location
               </h3>
@@ -797,7 +797,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="text"
                       value={editData.full_name || ''}
                       onChange={e => setEditData({ ...editData, full_name: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Full Name"
                     />
                   ) : (
@@ -811,7 +811,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="tel"
                       value={editData.phone || ''}
                       onChange={e => setEditData({ ...editData, phone: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Phone Number"
                     />
                   ) : (
@@ -825,7 +825,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="text"
                       value={editData.area || ''}
                       onChange={e => setEditData({ ...editData, area: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Area / Locality"
                     />
                   ) : (
@@ -839,7 +839,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="text"
                       value={editData.city || ''}
                       onChange={e => setEditData({ ...editData, city: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="City"
                     />
                   ) : (
@@ -852,7 +852,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <select
                       value={editData.state || ''}
                       onChange={e => setEditData({ ...editData, state: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       title="State"
                     >
                       <option value="">Select State</option>
@@ -869,7 +869,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="text" maxLength={6}
                       value={editData.pincode || ''}
                       onChange={e => setEditData({ ...editData, pincode: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Pincode"
                     />
                   ) : (
@@ -883,7 +883,7 @@ const HomeTutorProfilePage: React.FC = () => {
                       type="number" min={1} max={50}
                       value={editData.service_radius_km || 5}
                       onChange={e => setEditData({ ...editData, service_radius_km: parseInt(e.target.value) || 5 })}
-                      className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       placeholder="Service radius in km"
                     />
                   ) : (
@@ -896,7 +896,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     <textarea
                       value={editData.full_address || ''}
                       onChange={e => setEditData({ ...editData, full_address: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+                      className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
                       rows={2}
                       placeholder="Enter your complete address..."
                     />
@@ -912,7 +912,7 @@ const HomeTutorProfilePage: React.FC = () => {
         {/* Contact Requests Section */}
         {tutorProfile.verification_status === 'approved' && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-8">
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-indigo-500" /> Contact Requests
@@ -920,7 +920,7 @@ const HomeTutorProfilePage: React.FC = () => {
                 <select
                   value={requestsFilter}
                   onChange={e => setRequestsFilter(e.target.value)}
-                  className="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500"
+                  className="px-3 py-1.5 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500"
                   title="Filter requests"
                 >
                   <option value="all">All Requests</option>
@@ -949,7 +949,7 @@ const HomeTutorProfilePage: React.FC = () => {
                     const reqStatus = requestStatusConfig[req.status] || requestStatusConfig.pending;
                     const isExpanded = expandedRequest === req.id;
                     return (
-                      <div key={req.id} className="border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+                      <div key={req.id} className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
                         {/* Request Header */}
                         <div
                           className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 transition"
@@ -957,7 +957,7 @@ const HomeTutorProfilePage: React.FC = () => {
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className="w-10 h-10 bg-indigo-100 dark:bg-indigo-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                              <User className="w-5 h-5 text-indigo-600" />
+                              <User className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                             </div>
                             <div className="min-w-0">
                               <p className="font-semibold text-gray-900 dark:text-white truncate">{req.parent_name}</p>
@@ -977,7 +977,7 @@ const HomeTutorProfilePage: React.FC = () => {
 
                         {/* Expanded Details */}
                         {isExpanded && (
-                          <div className="border-t border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900/50 space-y-4">
+                          <div className="border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 bg-gray-50 dark:bg-gray-900/50 space-y-4">
                             {/* Parent Contact Info */}
                             <div>
                               <p className="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase mb-2">Parent Contact</p>
@@ -1049,7 +1049,7 @@ const HomeTutorProfilePage: React.FC = () => {
                             {req.message && (
                               <div>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Parent's Message</p>
-                                <p className="text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <p className="text-sm text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 p-3 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                                   {req.message}
                                 </p>
                               </div>
@@ -1059,7 +1059,7 @@ const HomeTutorProfilePage: React.FC = () => {
                             {req.tutor_response && (
                               <div>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Your Response</p>
-                                <p className="text-sm text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg border border-indigo-200 dark:border-indigo-800">
+                                <p className="text-sm text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/20 p-3 rounded-lg border dark:border-gray-700 border-indigo-200 dark:border-indigo-800">
                                   {req.tutor_response}
                                 </p>
                               </div>
@@ -1067,14 +1067,14 @@ const HomeTutorProfilePage: React.FC = () => {
 
                             {/* Reply & Actions */}
                             {req.status !== 'cancelled' && req.status !== 'enrolled' && (
-                              <div className="space-y-3 pt-2 border-t border-gray-200 dark:border-gray-700">
+                              <div className="space-y-3 pt-2 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700">
                                 <div className="flex gap-2">
                                   <input
                                     type="text"
                                     value={expandedRequest === req.id ? replyText : ''}
                                     onChange={e => setReplyText(e.target.value)}
                                     placeholder="Write a response to the parent..."
-                                    className="flex-1 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                                    className="flex-1 px-3 py-2 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                                   />
                                   {replyText.trim() && (
                                     <button

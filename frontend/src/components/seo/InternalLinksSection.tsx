@@ -168,7 +168,7 @@ const InternalLinksSection: React.FC = () => {
   if (!config) return null;
 
   return (
-    <section className="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
+    <section className="border-t dark:border-gray-700 border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{config.heading}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -176,7 +176,7 @@ const InternalLinksSection: React.FC = () => {
             <Link
               key={`${pageKey}-${link.path}-${link.anchor}`}
               to={link.path === '/home' ? '/' : link.path}
-              className="text-sm text-primary-700 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 transition-colors"
+              className="text-sm text-primary-700 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 dark:text-primary-200 dark:hover:text-primary-300 transition-colors"
             >
               {link.anchor}
             </Link>

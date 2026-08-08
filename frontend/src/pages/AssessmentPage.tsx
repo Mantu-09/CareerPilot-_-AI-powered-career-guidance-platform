@@ -33,7 +33,7 @@ const AssessmentPage: React.FC = () => {
       questions: 60,
       icon: Target,
       color: 'from-blue-500 to-indigo-600',
-      bgColor: 'bg-blue-50',
+      bgColor: 'bg-blue-50 dark:bg-blue-900/30',
       features: [
         'Verbal Reasoning',
         'Numerical Ability',
@@ -50,7 +50,7 @@ const AssessmentPage: React.FC = () => {
       questions: 50,
       icon: Brain,
       color: 'from-purple-500 to-violet-600',
-      bgColor: 'bg-purple-50',
+      bgColor: 'bg-purple-50 dark:bg-purple-900/30',
       features: [
         'Big Five Personality Traits',
         'Work Style Preferences',
@@ -67,7 +67,7 @@ const AssessmentPage: React.FC = () => {
       questions: 40,
       icon: Compass,
       color: 'from-teal-500 to-emerald-600',
-      bgColor: 'bg-teal-50',
+      bgColor: 'bg-teal-50 dark:bg-teal-900/30',
       features: [
         'Realistic Activities',
         'Investigative Pursuits',
@@ -136,7 +136,7 @@ const AssessmentPage: React.FC = () => {
               interests, and personality traits for informed career decisions.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
-              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
+              <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
                 Start Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />
               </a>
@@ -166,7 +166,7 @@ const AssessmentPage: React.FC = () => {
                 transition={{ duration: 0.5, delay: index * 0.1 }}
                 viewport={{ once: true }}
               >
-                <div className="text-3xl font-bold text-accent-600">{stat.value}</div>
+                <div className="text-3xl font-bold text-accent-600 dark:text-accent-400">{stat.value}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">{stat.label}</div>
               </motion.div>
             ))}
@@ -289,7 +289,7 @@ const AssessmentPage: React.FC = () => {
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2">â‚¹999</div>
                 <div className="text-white/60 line-through text-sm mb-4">â‚¹1,499</div>
-                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
+                <Link to="/assessment/take" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 touch-manipulation">
                   Get Complete Package
                 </Link>
               </div>
@@ -327,7 +327,7 @@ const AssessmentPage: React.FC = () => {
                 className="text-center"
               >
                 <div className="w-16 h-16 mx-auto mb-4 bg-accent-100 dark:bg-accent-900/30 rounded-2xl flex items-center justify-center">
-                  <benefit.icon className="w-8 h-8 text-accent-600" />
+                  <benefit.icon className="w-8 h-8 text-accent-600 dark:text-accent-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-white mb-2">{benefit.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{benefit.description}</p>
@@ -398,7 +398,7 @@ const AssessmentPage: React.FC = () => {
             <p className="text-xl text-white/80 mb-8">
               Join over 100,000 students who have found clarity in their career journey
             </p>
-            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
+            <a href="#assessments" className="btn-primary bg-white dark:bg-gray-800 text-purple-700 dark:text-purple-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center touch-manipulation">
               Start Free Assessment
               <ArrowRight className="ml-2 w-5 h-5" />
             </a>

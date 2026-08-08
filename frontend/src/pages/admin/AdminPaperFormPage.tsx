@@ -11,9 +11,9 @@ import papersApi from '../../services/papersApi';
 const YEARS = Array.from({ length: 15 }, (_, i) => 2024 - i);
 
 const DIFFICULTIES = [
-  { value: 'easy', label: 'Easy', color: 'border-emerald-400 bg-emerald-50 text-emerald-700' },
-  { value: 'medium', label: 'Medium', color: 'border-amber-400 bg-amber-50 text-amber-700' },
-  { value: 'hard', label: 'Hard', color: 'border-red-400 bg-red-50 text-red-700' },
+  { value: 'easy', label: 'Easy', color: 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300' },
+  { value: 'medium', label: 'Medium', color: 'border-amber-400 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300' },
+  { value: 'hard', label: 'Hard', color: 'border-red-400 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300' },
 ];
 
 const STREAMS = ['science', 'commerce', 'arts', 'general'];
@@ -60,8 +60,8 @@ const PdfUploader: React.FC<{
       {hint && <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">{hint}</p>}
 
       {value ? (
-        <div className="flex items-center gap-3 p-3 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-xl">
-          <FileText size={18} className="text-emerald-600 flex-shrink-0" />
+        <div className="flex items-center gap-3 p-3 bg-emerald-50 dark:bg-emerald-950/30 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-xl">
+          <FileText size={18} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300 truncate">File uploaded</p>
             <a href={value} target="_blank" rel="noopener noreferrer" className="text-xs text-emerald-500 hover:underline flex items-center gap-1">
@@ -231,7 +231,7 @@ const AdminPaperFormPage: React.FC = () => {
     <div className="max-w-4xl mx-auto">
       {/* Header */}
       <div className="flex items-center gap-4 mb-8">
-        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
+        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
           <ArrowLeft size={18} />
         </button>
         <div>
@@ -246,12 +246,12 @@ const AdminPaperFormPage: React.FC = () => {
       <AnimatePresence>
         {success && (
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-center justify-between">
+            className="mb-6 p-5 bg-emerald-50 dark:bg-emerald-950/30 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <CheckCircle size={24} className="text-emerald-600" />
+              <CheckCircle size={24} className="text-emerald-600 dark:text-emerald-400" />
               <div>
                 <p className="font-semibold text-emerald-800 dark:text-emerald-300">Paper {isEdit ? 'updated' : 'created'} successfully!</p>
-                {form.hasDigitalExam && <p className="text-sm text-emerald-600">Don't forget to add MCQ questions for the practice exam.</p>}
+                {form.hasDigitalExam && <p className="text-sm text-emerald-600 dark:text-emerald-400">Don't forget to add MCQ questions for the practice exam.</p>}
               </div>
             </div>
             <div className="flex gap-2">
@@ -261,7 +261,7 @@ const AdminPaperFormPage: React.FC = () => {
                   <BookOpen size={14} /> Manage Questions →
                 </button>
               )}
-              <button onClick={() => navigate('/admin/papers')} className="px-4 py-2 border border-emerald-300 text-emerald-700 rounded-xl text-sm font-medium">
+              <button onClick={() => navigate('/admin/papers')} className="px-4 py-2 border dark:border-gray-700 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 rounded-xl text-sm font-medium">
                 Back to List
               </button>
             </div>
@@ -271,9 +271,9 @@ const AdminPaperFormPage: React.FC = () => {
 
       <div className="space-y-6">
         {/* Basic Info */}
-        <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <section className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-base font-bold text-gray-800 dark:text-gray-100 mb-5 flex items-center gap-2">
-            <FileText size={16} className="text-indigo-600" /> Basic Information
+            <FileText size={16} className="text-indigo-600 dark:text-indigo-400" /> Basic Information
           </h2>
           <div className="space-y-5">
             {/* Title */}
@@ -285,7 +285,7 @@ const AdminPaperFormPage: React.FC = () => {
                 value={form.title}
                 onChange={e => setField('title', e.target.value)}
                 placeholder="e.g. CBSE Class 12 Physics Previous Year Paper 2023"
-                className={`w-full px-4 py-3 rounded-xl border ${errors.title ? 'border-red-400' : 'border-gray-200 dark:border-gray-600'} bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all`}
+                className={`w-full px-4 py-3 rounded-xl border dark:border-gray-700 ${errors.title ? 'border-red-400' : 'border-gray-200 dark:border-gray-600'} bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all`}
               />
               {errors.title && <p className="text-xs text-red-500 mt-1">{errors.title}</p>}
             </div>
@@ -297,7 +297,7 @@ const AdminPaperFormPage: React.FC = () => {
                   Category <span className="text-red-500">*</span>
                 </label>
                 <select value={form.categoryId} onChange={e => setField('categoryId', e.target.value)}
-                  className={`w-full px-4 py-3 rounded-xl border ${errors.categoryId ? 'border-red-400' : 'border-gray-200 dark:border-gray-600'} bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500`}>
+                  className={`w-full px-4 py-3 rounded-xl border dark:border-gray-700 ${errors.categoryId ? 'border-red-400' : 'border-gray-200 dark:border-gray-600'} bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500`}>
                   <option value="">Select Category</option>
                   {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
@@ -310,7 +310,7 @@ const AdminPaperFormPage: React.FC = () => {
                   Year <span className="text-red-500">*</span>
                 </label>
                 <select value={form.year} onChange={e => setField('year', Number(e.target.value))}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500">
+                  className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500">
                   {YEARS.map(y => <option key={y} value={y}>{y}</option>)}
                 </select>
               </div>
@@ -324,7 +324,7 @@ const AdminPaperFormPage: React.FC = () => {
                   <div className="flex gap-2">
                     {CLASS_LEVELS.map(cls => (
                       <button key={cls} onClick={() => setField('classLevel', form.classLevel === cls ? '' : cls)}
-                        className={`flex-1 py-2.5 rounded-xl border-2 text-sm font-medium transition-all ${form.classLevel === cls ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-950/30 dark:text-indigo-300' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400'}`}>
+                        className={`flex-1 py-2.5 rounded-xl border-2 text-sm font-medium transition-all ${form.classLevel === cls ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 dark:bg-indigo-950/30 dark:text-indigo-300' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400'}`}>
                         {cls}
                       </button>
                     ))}
@@ -333,7 +333,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Board</label>
                   <select value={form.boardId} onChange={e => setField('boardId', e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-100">
+                    className="w-full px-3 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-100">
                     <option value="">Select Board</option>
                     {boards.map(b => <option key={b.id} value={b.id}>{b.shortName}</option>)}
                   </select>
@@ -341,7 +341,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Stream</label>
                   <select value={form.stream} onChange={e => setField('stream', e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-100">
+                    className="w-full px-3 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-800 dark:text-gray-100">
                     <option value="">Select Stream</option>
                     {STREAMS.map(s => <option key={s} value={s}>{s.charAt(0).toUpperCase() + s.slice(1)}</option>)}
                   </select>
@@ -354,7 +354,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Course</label>
                   <select value={form.course} onChange={e => setField('course', e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
+                    className="w-full px-3 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
                     <option value="">Select Course</option>
                     {COURSES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
@@ -364,7 +364,7 @@ const AdminPaperFormPage: React.FC = () => {
                   <div className="flex gap-1 flex-wrap">
                     {SEMESTERS.map(s => (
                       <button key={s} onClick={() => setField('semester', form.semester === String(s) ? '' : String(s))}
-                        className={`w-9 h-9 rounded-lg border-2 text-sm font-medium transition-all ${form.semester === String(s) ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400'}`}>
+                        className={`w-9 h-9 rounded-lg border-2 text-sm font-medium transition-all ${form.semester === String(s) ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400'}`}>
                         {s}
                       </button>
                     ))}
@@ -378,7 +378,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Exam Type</label>
                   <select value={form.examTypeId} onChange={e => setField('examTypeId', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
+                    className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
                     <option value="">Select Exam</option>
                     {examTypes.map(et => <option key={et.id} value={et.id}>{et.name}</option>)}
                   </select>
@@ -386,7 +386,7 @@ const AdminPaperFormPage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Session / Shift</label>
                   <select value={form.examSession} onChange={e => setField('examSession', e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
+                    className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm">
                     <option value="">Select Session</option>
                     {['Shift 1', 'Shift 2', 'Morning', 'Evening', 'N/A'].map(s => <option key={s} value={s}>{s}</option>)}
                   </select>
@@ -399,7 +399,7 @@ const AdminPaperFormPage: React.FC = () => {
               <div>
                 <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">Subject</label>
                 <select value={form.subjectId} onChange={e => setField('subjectId', e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100">
+                  className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100">
                   <option value="">Select Subject</option>
                   {subjects.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                 </select>
@@ -423,23 +423,23 @@ const AdminPaperFormPage: React.FC = () => {
                   <Award size={14} className="inline mr-1" />Total Marks
                 </label>
                 <input type="number" value={form.totalMarks} onChange={e => setField('totalMarks', e.target.value)}
-                  placeholder="e.g. 100" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500" />
+                  placeholder="e.g. 100" className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1.5">
                   <Clock size={14} className="inline mr-1" />Duration (minutes)
                 </label>
                 <input type="number" value={form.durationMinutes} onChange={e => setField('durationMinutes', e.target.value)}
-                  placeholder="e.g. 180" className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500" />
+                  placeholder="e.g. 180" className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
           </div>
         </section>
 
         {/* PDF Upload */}
-        <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <section className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-base font-bold text-gray-800 dark:text-gray-100 mb-5 flex items-center gap-2">
-            <Upload size={16} className="text-indigo-600" /> Paper Files
+            <Upload size={16} className="text-indigo-600 dark:text-indigo-400" /> Paper Files
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <PdfUploader
@@ -460,10 +460,10 @@ const AdminPaperFormPage: React.FC = () => {
         </section>
 
         {/* Solutions */}
-        <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <section className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
           <div className="flex items-center justify-between mb-5">
             <h2 className="text-base font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <CheckCircle size={16} className="text-emerald-600" /> Solutions
+              <CheckCircle size={16} className="text-emerald-600 dark:text-emerald-400" /> Solutions
             </h2>
             <Toggle value={form.hasSolution} onChange={v => setField('hasSolution', v)} label="" />
           </div>
@@ -476,9 +476,9 @@ const AdminPaperFormPage: React.FC = () => {
         </section>
 
         {/* Practice Exam Settings */}
-        <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <section className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
           <h2 className="text-base font-bold text-gray-800 dark:text-gray-100 mb-5 flex items-center gap-2">
-            <Target size={16} className="text-violet-600" /> Practice Exam
+            <Target size={16} className="text-violet-600 dark:text-violet-400" /> Practice Exam
           </h2>
           <Toggle
             value={form.hasDigitalExam}
@@ -496,7 +496,7 @@ const AdminPaperFormPage: React.FC = () => {
         </section>
 
         {/* Status */}
-        <section className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6">
+        <section className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
           <Toggle
             value={form.isActive}
             onChange={v => setField('isActive', v)}
@@ -508,7 +508,7 @@ const AdminPaperFormPage: React.FC = () => {
         {/* Save Button */}
         <div className="flex justify-end gap-4 pb-8">
           <button onClick={() => navigate('/admin/papers')}
-            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
+            className="px-6 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
             Cancel
           </button>
           <button onClick={handleSave} disabled={saving}

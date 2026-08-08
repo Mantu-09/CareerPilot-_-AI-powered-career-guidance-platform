@@ -98,7 +98,7 @@ const CollegeCategoryPage: React.FC = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <RefreshCw className="h-10 w-10 animate-spin text-blue-600" />
+              <RefreshCw className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
             </div>
           ) : colleges.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700">
@@ -120,7 +120,7 @@ const CollegeCategoryPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border transition-all cursor-pointer overflow-hidden flex flex-col h-full"
+                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border dark:border-gray-700 transition-all cursor-pointer overflow-hidden flex flex-col h-full"
                   onClick={() => handleViewCollege(college)}
                 >
                   <div className="h-32 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
@@ -149,16 +149,16 @@ const CollegeCategoryPage: React.FC = () => {
                     </p>
                     
                     <div className="flex flex-wrap gap-2 mb-4 mt-auto">
-                      <span className="px-3 py-1 bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded-lg text-xs font-medium uppercase tracking-wider">
+                      <span className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 dark:bg-blue-900/30 dark:text-blue-300 rounded-lg text-xs font-medium uppercase tracking-wider">
                         {college.type}
                       </span>
                       {college.nirfRanking && (
-                        <span className="px-3 py-1 bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1">
+                        <span className="px-3 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 dark:bg-amber-900/30 dark:text-amber-300 rounded-lg text-xs font-medium flex items-center gap-1">
                           <Award size={14} /> NIRF #{college.nirfRanking}
                         </span>
                       )}
                       {college.overallRating > 0 && (
-                        <span className="px-3 py-1 bg-green-50 text-green-700 dark:bg-green-900/30 dark:text-green-300 rounded-lg text-xs font-medium flex items-center gap-1">
+                        <span className="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 dark:bg-green-900/30 dark:text-green-300 rounded-lg text-xs font-medium flex items-center gap-1">
                           <Star size={14} className="fill-current text-green-500" /> {Number(college.overallRating).toFixed(1)}
                         </span>
                       )}
@@ -167,7 +167,7 @@ const CollegeCategoryPage: React.FC = () => {
                   
                   <div className="px-6 py-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex justify-between items-center group">
                     <span className="text-sm font-medium text-gray-500 dark:text-gray-400">View Details</span>
-                    <ArrowRight size={18} className="text-blue-600 transform group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={18} className="text-blue-600 dark:text-blue-400 transform group-hover:translate-x-1 transition-transform" />
                   </div>
                 </motion.div>
               ))}

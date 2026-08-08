@@ -189,7 +189,7 @@ const MemoryItem: React.FC<{
       </div>
 
       {/* Content */}
-      <div className={`flex-1 rounded-xl p-3 mb-3 ${cfg.bg} border border-gray-100 dark:border-gray-700/50`}>
+      <div className={`flex-1 rounded-xl p-3 mb-3 ${cfg.bg} border dark:border-gray-700 border-gray-100 dark:border-gray-700/50`}>
         <div className="flex items-start justify-between gap-2">
           <div>
             <span className={`inline-flex items-center gap-1 text-[10px] font-bold px-1.5 py-0.5 rounded-full mb-1.5 ${cfg.bg} ${
@@ -203,7 +203,7 @@ const MemoryItem: React.FC<{
             id={`delete-memory-${memory.id}`}
             onClick={() => onDelete(memory.id)}
             disabled={isDeleting}
-            className="flex-shrink-0 p-2 rounded-lg md:opacity-0 md:group-hover:opacity-100 hover:bg-red-100 dark:hover:bg-red-900/30 transition-all text-gray-400 hover:text-red-500 touch-manipulation h-11 w-11 flex items-center justify-center"
+            className="flex-shrink-0 p-2 rounded-lg md:opacity-0 md:group-hover:opacity-100 hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40 dark:hover:bg-red-900/30 transition-all text-gray-400 hover:text-red-500 touch-manipulation h-11 w-11 flex items-center justify-center"
             title="Delete memory"
           >
             <X className="w-4 h-4" />
@@ -276,7 +276,7 @@ const DashboardPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-primary-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-primary-500 border-t dark:border-gray-700-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400">Loading your dashboardâ€¦</p>
         </div>
       </div>
@@ -309,7 +309,7 @@ const DashboardPage: React.FC = () => {
             <button
               id="dashboard-back-btn"
               onClick={() => navigate('/ai-chat')}
-              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors p-2 -ml-2 rounded-lg h-11 touch-manipulation"
+              className="flex items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 dark:hover:text-primary-400 transition-colors p-2 -ml-2 rounded-lg h-11 touch-manipulation"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Chat
@@ -401,7 +401,7 @@ const DashboardPage: React.FC = () => {
             {/* Interview sessions chart */}
             <motion.div
               variants={fadeUp}
-              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+              className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 shadow-sm"
             >
               <div className="flex items-center gap-2 mb-5">
                 <TrendingUp className="w-5 h-5 text-purple-500" />
@@ -455,7 +455,7 @@ const DashboardPage: React.FC = () => {
             {/* 30-day activity heatmap */}
             <motion.div
               variants={fadeUp}
-              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+              className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 shadow-sm"
             >
               <div className="flex items-center gap-2 mb-5">
                 <Zap className="w-5 h-5 text-yellow-500" />
@@ -510,7 +510,7 @@ const DashboardPage: React.FC = () => {
           {(stats?.recentSessions ?? []).length > 0 && (
             <motion.div
               variants={fadeUp}
-              className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+              className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 shadow-sm"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
@@ -550,7 +550,7 @@ const DashboardPage: React.FC = () => {
           {/* â”€â”€ SECTION 3: Memory Timeline â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
           <motion.div
             variants={fadeUp}
-            className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 shadow-sm"
+            className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 shadow-sm"
           >
             <div className="flex items-start justify-between mb-2">
               <div className="flex items-center gap-2">

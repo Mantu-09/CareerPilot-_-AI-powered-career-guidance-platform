@@ -158,7 +158,7 @@ const AssessmentResultPage: React.FC = () => {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
         <div className="text-center">
-          <Loader2 className="w-8 h-8 animate-spin text-primary-600 mx-auto mb-3" />
+          <Loader2 className="w-8 h-8 animate-spin text-primary-600 dark:text-primary-400 mx-auto mb-3" />
           <p className="text-gray-500 dark:text-gray-400 text-sm">Loading your results...</p>
         </div>
       </div>
@@ -244,10 +244,10 @@ const AssessmentResultPage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 mb-6"
+          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-            <Brain className="w-5 h-5 text-primary-600" /> RIASEC Interest Profile
+            <Brain className="w-5 h-5 text-primary-600 dark:text-primary-400" /> RIASEC Interest Profile
           </h2>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
             Your scores across the six Holland Code dimensions
@@ -322,22 +322,22 @@ const AssessmentResultPage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 mb-6"
+          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-blue-600" /> Recommended Career Clusters
+            <Briefcase className="w-5 h-5 text-blue-600 dark:text-blue-400" /> Recommended Career Clusters
           </h2>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
-            Based on your top codes: <span className="font-semibold text-primary-600">{RIASEC_FULL_NAMES[topTwo[0]]}</span> + <span className="font-semibold text-primary-600">{RIASEC_FULL_NAMES[topTwo[1]]}</span>
+            Based on your top codes: <span className="font-semibold text-primary-600 dark:text-primary-400">{RIASEC_FULL_NAMES[topTwo[0]]}</span> + <span className="font-semibold text-primary-600 dark:text-primary-400">{RIASEC_FULL_NAMES[topTwo[1]]}</span>
           </p>
           <div className="grid sm:grid-cols-3 gap-3">
             {careerClusters.map((cluster, i) => (
               <div
                 key={cluster}
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 rounded-xl p-4 border border-blue-200 dark:border-blue-800/50"
+                className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/30 dark:to-indigo-950/30 rounded-xl p-4 border dark:border-gray-700 border-blue-200 dark:border-blue-800/50"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <Award className="w-4 h-4 text-blue-600" />
+                  <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                   <span className="text-xs text-blue-600 dark:text-blue-400 font-semibold">#{i + 1} Match</span>
                 </div>
                 <p className="font-semibold text-gray-900 dark:text-white text-sm">{cluster}</p>
@@ -352,15 +352,15 @@ const AssessmentResultPage: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 mb-6"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
           >
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-green-600" /> Stream Recommendation (Class 10)
+              <GraduationCap className="w-5 h-5 text-green-600 dark:text-green-400" /> Stream Recommendation (Class 10)
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">
               If you're choosing a stream after Class 10, we recommend:
             </p>
-            <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-xl p-5 border border-green-200 dark:border-green-800/50">
+            <div className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 rounded-xl p-5 border dark:border-gray-700 border-green-200 dark:border-green-800/50">
               <p className="text-2xl font-bold text-green-700 dark:text-green-300 mb-1">{streamInfo.stream}</p>
               <p className="text-sm text-gray-600 dark:text-gray-400">{streamInfo.subjects}</p>
             </div>
@@ -373,10 +373,10 @@ const AssessmentResultPage: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.35 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 mb-6"
+            className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
           >
             <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-orange-600" /> Aptitude Snapshot
+              <TrendingUp className="w-5 h-5 text-orange-600 dark:text-orange-400" /> Aptitude Snapshot
             </h2>
             <p className="text-xs text-gray-500 dark:text-gray-400 mb-4">Your performance across reasoning types</p>
             <div className="grid sm:grid-cols-3 gap-3">
@@ -396,12 +396,12 @@ const AssessmentResultPage: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border border-gray-100 dark:border-gray-700 mb-6"
+          className="bg-white dark:bg-gray-800 rounded-2xl p-6 shadow-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <h2 className="text-lg font-bold text-gray-900 dark:text-white mb-1 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-teal-600" /> Learning Style
+            <BookOpen className="w-5 h-5 text-teal-600 dark:text-teal-400" /> Learning Style
           </h2>
-          <div className="flex items-center gap-4 mt-4 bg-teal-50 dark:bg-teal-950/30 rounded-xl p-4 border border-teal-200 dark:border-teal-800/50">
+          <div className="flex items-center gap-4 mt-4 bg-teal-50 dark:bg-teal-950/30 rounded-xl p-4 border dark:border-gray-700 border-teal-200 dark:border-teal-800/50">
             <div className="w-12 h-12 rounded-xl bg-teal-100 dark:bg-teal-900/50 flex items-center justify-center text-teal-600 dark:text-teal-400">
               {learningMeta.icon}
             </div>

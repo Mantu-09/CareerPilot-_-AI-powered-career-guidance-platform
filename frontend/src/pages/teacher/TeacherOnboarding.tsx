@@ -259,8 +259,8 @@ const TeacherOnboarding: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-lg w-full text-center"
         >
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+          <div className="w-20 h-20 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Application Submitted Successfully!
@@ -269,12 +269,12 @@ const TeacherOnboarding: React.FC = () => {
             Thank you for applying to become a teacher on CareerPilot. Our team will review your 
             application and verify your credentials within 2-3 business days.
           </p>
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+          <div className="bg-yellow-50 dark:bg-yellow-900/30 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800 rounded-xl p-4 mb-6">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5" />
               <div className="text-left">
-                <h3 className="font-semibold text-yellow-800">Verification Pending</h3>
-                <p className="text-sm text-yellow-700">
+                <h3 className="font-semibold text-yellow-800 dark:text-yellow-200">Verification Pending</h3>
+                <p className="text-sm text-yellow-700 dark:text-yellow-300">
                   Your profile will be visible to students only after verification is complete.
                   You'll receive an email notification once approved.
                 </p>
@@ -290,7 +290,7 @@ const TeacherOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+              className="w-full py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
             >
               Back to Home
             </button>
@@ -305,8 +305,8 @@ const TeacherOnboarding: React.FC = () => {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-4">
-            <GraduationCap className="w-8 h-8 text-indigo-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 dark:bg-indigo-900/40 rounded-full mb-4">
+            <GraduationCap className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
           </div>
           <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Teacher Application</h1>
           <p className="text-gray-600 dark:text-gray-400">Complete your profile to start teaching on CareerPilot</p>
@@ -334,10 +334,10 @@ const TeacherOnboarding: React.FC = () => {
 
         {/* Step Labels */}
         <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-8 px-4">
-          <span className={step === 1 ? 'text-indigo-600 font-semibold' : ''}>Personal Info</span>
-          <span className={step === 2 ? 'text-indigo-600 font-semibold' : ''}>Qualifications</span>
-          <span className={step === 3 ? 'text-indigo-600 font-semibold' : ''}>Teaching Details</span>
-          <span className={step === 4 ? 'text-indigo-600 font-semibold' : ''}>Verification</span>
+          <span className={step === 1 ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : ''}>Personal Info</span>
+          <span className={step === 2 ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : ''}>Qualifications</span>
+          <span className={step === 3 ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : ''}>Teaching Details</span>
+          <span className={step === 4 ? 'text-indigo-600 dark:text-indigo-400 font-semibold' : ''}>Verification</span>
         </div>
 
         {/* Form Card */}
@@ -349,7 +349,7 @@ const TeacherOnboarding: React.FC = () => {
           className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-8"
         >
           {errors.submit && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6">
+            <div className="bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl p-4 mb-6">
               {errors.submit}
             </div>
           )}
@@ -358,7 +358,7 @@ const TeacherOnboarding: React.FC = () => {
           {step === 1 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <User className="w-5 h-5 text-indigo-600" />
+                <User className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 Personal Information
               </h2>
 
@@ -370,7 +370,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                       errors.firstName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter first name"
@@ -384,7 +384,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                       errors.lastName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter last name"
@@ -402,7 +402,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                       errors.phone ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter phone number"
@@ -421,7 +421,7 @@ const TeacherOnboarding: React.FC = () => {
                       name="city"
                       value={formData.city}
                       onChange={handleInputChange}
-                      className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                      className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                         errors.city ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                       }`}
                       placeholder="Enter city"
@@ -435,7 +435,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                       errors.state ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                   >
@@ -458,7 +458,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="coachingName"
                     value={formData.coachingName}
                     onChange={handleInputChange}
-                    className="w-full pl-12 pr-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="w-full pl-12 pr-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                     placeholder="e.g. Kumar's Coaching Center (optional)"
                   />
                 </div>
@@ -491,7 +491,7 @@ const TeacherOnboarding: React.FC = () => {
           {step === 2 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <Award className="w-5 h-5 text-indigo-600" />
+                <Award className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 Professional Qualifications
               </h2>
 
@@ -501,7 +501,7 @@ const TeacherOnboarding: React.FC = () => {
                   name="qualifications"
                   value={formData.qualifications}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                     errors.qualifications ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
@@ -520,7 +520,7 @@ const TeacherOnboarding: React.FC = () => {
                   name="institution"
                   value={formData.institution}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                   placeholder="Enter institution name"
                 />
               </div>
@@ -531,7 +531,7 @@ const TeacherOnboarding: React.FC = () => {
                   name="experience"
                   value={formData.experience}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                     errors.experience ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
@@ -593,7 +593,7 @@ const TeacherOnboarding: React.FC = () => {
           {step === 3 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-indigo-600" />
+                <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 Teaching Details
               </h2>
 
@@ -611,7 +611,7 @@ const TeacherOnboarding: React.FC = () => {
                       onClick={() => handleMultiSelect('teachingMode', mode.value)}
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
                         formData.teachingMode.includes(mode.value)
-                          ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
@@ -629,7 +629,7 @@ const TeacherOnboarding: React.FC = () => {
                   name="availability"
                   value={formData.availability}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
                 >
                   <option value="">Select availability</option>
                   <option value="weekdays">Weekdays Only</option>
@@ -648,7 +648,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="hourlyRate"
                     value={formData.hourlyRate}
                     onChange={handleInputChange}
-                    className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
+                    className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 ${
                       errors.hourlyRate ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter hourly rate"
@@ -665,7 +665,7 @@ const TeacherOnboarding: React.FC = () => {
                   value={formData.bio}
                   onChange={handleInputChange}
                   rows={5}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none ${
                     errors.bio ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                   placeholder="Tell students about yourself, your teaching style, achievements, and why they should learn from you..."
@@ -682,12 +682,12 @@ const TeacherOnboarding: React.FC = () => {
           {step === 4 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-indigo-600" />
+                <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                 Verification Documents
               </h2>
 
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
-                <p className="text-blue-800 text-sm">
+              <div className="bg-blue-50 dark:bg-blue-900/30 border dark:border-gray-700 border-blue-200 dark:border-blue-800 rounded-xl p-4 mb-6">
+                <p className="text-blue-800 dark:text-blue-200 text-sm">
                   <strong>Why verification?</strong> We verify all teachers to ensure quality and safety for our students. 
                   Your profile will only be visible after successful verification.
                 </p>
@@ -697,7 +697,7 @@ const TeacherOnboarding: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ID Proof *</label>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
-                  errors.idProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
+                  errors.idProof ? 'border-red-300 dark:border-red-700' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -720,7 +720,7 @@ const TeacherOnboarding: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Qualification Certificate *</label>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Degree certificate or marksheet</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-indigo-400 transition-colors cursor-pointer ${
-                  errors.qualificationProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
+                  errors.qualificationProof ? 'border-red-300 dark:border-red-700' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -759,18 +759,18 @@ const TeacherOnboarding: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-3 pt-4 border-t">
+              <div className="space-y-3 pt-4 border-t dark:border-gray-700">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
                     name="agreeTerms"
                     checked={formData.agreeTerms}
                     onChange={handleInputChange}
-                    className="w-5 h-5 text-indigo-600 rounded mt-0.5"
+                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 rounded mt-0.5"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">
-                    I agree to the <a href="/terms" className="text-indigo-600 hover:underline">Terms of Service</a> and 
-                    <a href="/privacy" className="text-indigo-600 hover:underline"> Privacy Policy</a>
+                    I agree to the <a href="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline">Terms of Service</a> and 
+                    <a href="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline"> Privacy Policy</a>
                   </span>
                 </label>
                 {errors.agreeTerms && <p className="text-red-500 text-sm ml-8">{errors.agreeTerms}</p>}
@@ -781,7 +781,7 @@ const TeacherOnboarding: React.FC = () => {
                     name="agreeVerification"
                     checked={formData.agreeVerification}
                     onChange={handleInputChange}
-                    className="w-5 h-5 text-indigo-600 rounded mt-0.5"
+                    className="w-5 h-5 text-indigo-600 dark:text-indigo-400 rounded mt-0.5"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">
                     I authorize CareerPilot to verify my documents and credentials. I confirm that all information 
@@ -794,12 +794,12 @@ const TeacherOnboarding: React.FC = () => {
           )}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-8 pt-6 border-t">
+          <div className="flex justify-between mt-8 pt-6 border-t dark:border-gray-700">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

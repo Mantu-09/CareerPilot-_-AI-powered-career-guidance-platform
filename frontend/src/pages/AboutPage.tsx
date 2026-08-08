@@ -88,7 +88,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-12 bg-white dark:bg-gray-800 border-b">
+      <section className="py-12 bg-white dark:bg-gray-800 border-b dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
@@ -105,8 +105,8 @@ const AboutPage: React.FC = () => {
                 viewport={{ once: true }}
                 className="text-center"
               >
-                <div className="w-12 h-12 mx-auto mb-3 bg-primary-100 rounded-xl flex items-center justify-center">
-                  <stat.icon className="w-6 h-6 text-primary-600" />
+                <div className="w-12 h-12 mx-auto mb-3 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
+                  <stat.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                 </div>
                 <div className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
@@ -126,7 +126,7 @@ const AboutPage: React.FC = () => {
               transition={{ duration: 0.5 }}
               viewport={{ once: true }}
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm mb-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm mb-4">
                 <Target className="w-4 h-4" />
                 Our Mission
               </div>
@@ -212,8 +212,8 @@ const AboutPage: React.FC = () => {
                 viewport={{ once: true }}
                 className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 text-center hover:shadow-lg dark:shadow-gray-900/30 transition-shadow"
               >
-                <div className="w-14 h-14 mx-auto mb-4 bg-primary-100 rounded-xl flex items-center justify-center">
-                  <value.icon className="w-7 h-7 text-primary-600" />
+                <div className="w-14 h-14 mx-auto mb-4 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
+                  <value.icon className="w-7 h-7 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{value.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{value.description}</p>
@@ -256,7 +256,7 @@ const AboutPage: React.FC = () => {
               >
                 <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : ''}`}>
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-soft hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
-                    <div className="text-primary-600 font-bold mb-1">{milestone.year}</div>
+                    <div className="text-primary-600 dark:text-primary-400 font-bold mb-1">{milestone.year}</div>
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{milestone.title}</h3>
                     <p className="text-gray-600 dark:text-gray-400 text-sm">{milestone.description}</p>
                   </div>
@@ -300,10 +300,10 @@ const AboutPage: React.FC = () => {
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-32 h-32 mx-auto rounded-full object-cover mb-4 border-4 border-primary-100"
+                  className="w-32 h-32 mx-auto rounded-full object-cover mb-4 border-4 border-primary-100 dark:border-primary-900"
                 />
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{member.name}</h3>
-                <p className="text-primary-600 text-sm mb-2">{member.role}</p>
+                <p className="text-primary-600 dark:text-primary-400 text-sm mb-2">{member.role}</p>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">{member.bio}</p>
               </motion.div>
             ))}
@@ -329,7 +329,7 @@ const AboutPage: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 to="/assessment"
-                className="btn-primary bg-white dark:bg-gray-800 text-primary-700 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center"
+                className="btn-primary bg-white dark:bg-gray-800 text-primary-700 dark:text-primary-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 inline-flex items-center"
               >
                 Take Assessment
                 <ArrowRight className="ml-2 w-5 h-5" />

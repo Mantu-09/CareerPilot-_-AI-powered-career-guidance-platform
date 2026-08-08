@@ -97,7 +97,7 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
   return (
     <div className="flex flex-col h-full bg-white dark:bg-[#111b21]">
       {/* Header */}
-      <div className="px-5 pt-5 pb-3 border-b border-slate-100 dark:border-[#2a3942]">
+      <div className="px-5 pt-5 pb-3 border-b dark:border-gray-700 border-slate-100 dark:border-[#2a3942]">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-3">Messages</h2>
         <div className="relative">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
@@ -142,7 +142,7 @@ const ConversationList: React.FC<ConversationListProps> = ({ conversations, acti
             <button
               key={conv.id}
               onClick={() => onSelect(conv)}
-              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-[#2a3942]/50 transition-colors text-left relative ${
+              className={`w-full flex items-center gap-3 px-4 py-3.5 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-[#2a3942]/50 transition-colors text-left relative ${
                 activeId === conv.id ? 'bg-indigo-50 dark:bg-[#2a3942]' : ''
               }`}
             >
@@ -325,7 +325,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
     <div className="flex flex-col h-full overflow-hidden">
 
       {/* ── STICKY HEADER ── */}
-      <div className="flex-none flex items-center gap-2.5 px-3 py-2.5 bg-[#1a2332] dark:bg-[#1a2332] border-b border-[#2a3942] z-10 shadow-md">
+      <div className="flex-none flex items-center gap-2.5 px-3 py-2.5 bg-[#1a2332] dark:bg-[#1a2332] border-b dark:border-gray-700 border-[#2a3942] z-10 shadow-md">
         {/* Back — always visible (on mobile goes back to list) */}
         <button
           onClick={onBack}
@@ -458,7 +458,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                               : <Check size={13} className="text-emerald-200/70" />
                           )}
                           {isTemp && (
-                            <div className="w-2.5 h-2.5 border-2 border-emerald-200/40 border-t-transparent rounded-full animate-spin" />
+                            <div className="w-2.5 h-2.5 border-2 border-emerald-200 dark:border-emerald-800/40 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                           )}
                         </div>
                       </div>
@@ -477,7 +477,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
       {/* ── INPUT BAR — WhatsApp style ── */}
       <div
         ref={inputBarRef}
-        className="flex-none bg-[#1a2332] dark:bg-[#1a2332] border-t border-[#2a3942]"
+        className="flex-none bg-[#1a2332] dark:bg-[#1a2332] border-t dark:border-gray-700 border-[#2a3942]"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
         {/* Hidden file inputs */}
@@ -488,7 +488,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
         {showEmojiPicker && (
           <div
             data-emoji-picker
-            className="fixed left-2 right-2 sm:left-auto sm:w-72 bg-[#1f2c34] border border-[#2a3942] rounded-2xl shadow-2xl p-3 z-[200]"
+            className="fixed left-2 right-2 sm:left-auto sm:w-72 bg-[#1f2c34] border dark:border-gray-700 border-[#2a3942] rounded-2xl shadow-2xl p-3 z-[200]"
             style={{ bottom: emojiPickerBottom }}
           >
             <p className="text-[10px] text-slate-400 font-medium mb-2 px-1">EMOJIS</p>
@@ -568,7 +568,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
             type="button"
           >
             {isSending ? (
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin" />
             ) : newMessage.trim() ? (
               <Send size={18} className="text-white ml-0.5" />
             ) : (
@@ -724,7 +724,7 @@ const ChatPage: React.FC = () => {
 
             {/* Sidebar — full width on mobile when no conversation open, hidden when conversation is open */}
             <div className={`
-              flex-shrink-0 border-r border-slate-100 dark:border-[#2a3942]
+              flex-shrink-0 border-r dark:border-gray-700 border-slate-100 dark:border-[#2a3942]
               ${isConversationOpen
                 ? 'hidden lg:flex lg:w-80 xl:w-96 flex-col'
                 : 'flex flex-col w-full lg:w-80 xl:w-96'}

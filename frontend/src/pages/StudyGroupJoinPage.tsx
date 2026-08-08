@@ -53,7 +53,7 @@ const StudyGroupJoinPage: React.FC = () => {
   if (loading || isLoading) {
     return (
       <div className="min-h-screen bg-[#0f172a] flex items-center justify-center pb-24 md:pb-0">
-        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-blue-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -86,19 +86,19 @@ const StudyGroupJoinPage: React.FC = () => {
 
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 text-sm px-4 py-2 rounded-full mb-4">
+          <div className="inline-flex items-center gap-2 bg-blue-500/10 border dark:border-gray-700 border-blue-500/30 text-blue-400 text-sm px-4 py-2 rounded-full mb-4">
             <Trophy className="w-4 h-4" /> You're invited to a challenge!
           </div>
         </div>
 
         {/* Group Card */}
-        <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-2xl">
+        <div className="bg-slate-800 border dark:border-gray-700 border-slate-700 rounded-2xl p-6 shadow-2xl">
           <div className="flex items-start justify-between mb-4">
             <div>
               <h1 className="text-xl font-bold text-white">{group.name}</h1>
               <div className="text-slate-400 text-sm mt-1">Invite code: <span className="font-mono text-white">{group.inviteCode}</span></div>
             </div>
-            <span className={`text-xs px-3 py-1 rounded-full border ${statusColors[group.status] || statusColors.waiting}`}>
+            <span className={`text-xs px-3 py-1 rounded-full border dark:border-gray-700 ${statusColors[group.status] || statusColors.waiting}`}>
               {group.status === 'waiting' ? 'Waiting to start' : group.status}
             </span>
           </div>
@@ -129,7 +129,7 @@ const StudyGroupJoinPage: React.FC = () => {
             <button onClick={handleJoin} disabled={joining}
               className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
               {joining
-                ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                 : isAuthenticated
                   ? <><Trophy className="w-4 h-4" /> Join Challenge</>
                   : <><Trophy className="w-4 h-4" /> Login to Join</>

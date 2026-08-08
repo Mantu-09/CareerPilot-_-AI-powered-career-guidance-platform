@@ -142,7 +142,7 @@ const SettingsPage: React.FC = () => {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-primary-600"></div>
       </div>
     );
   }
@@ -170,7 +170,7 @@ const SettingsPage: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             className={`mb-6 p-4 rounded-xl flex items-center gap-3 ${
-              message.type === 'success' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700'
+              message.type === 'success' ? 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300'
             }`}
           >
             {message.type === 'success' ? (
@@ -189,14 +189,14 @@ const SettingsPage: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             className="lg:w-64 flex-shrink-0"
           >
-            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-2">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-colors ${
                     activeTab === tab.id
-                      ? 'bg-primary-50 text-primary-600'
+                      ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400'
                       : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
@@ -217,10 +217,10 @@ const SettingsPage: React.FC = () => {
             {activeTab === 'security' && (
               <div className="space-y-6">
                 {/* Change Password */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
-                      <Key className="w-5 h-5 text-primary-600" />
+                    <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
+                      <Key className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Change Password</h3>
@@ -239,7 +239,7 @@ const SettingsPage: React.FC = () => {
                           type={showPasswords.current ? 'text' : 'password'}
                           value={passwordData.currentPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, currentPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Enter current password"
                         />
                         <button
@@ -262,7 +262,7 @@ const SettingsPage: React.FC = () => {
                           type={showPasswords.new ? 'text' : 'password'}
                           value={passwordData.newPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, newPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Enter new password"
                         />
                         <button
@@ -285,7 +285,7 @@ const SettingsPage: React.FC = () => {
                           type={showPasswords.confirm ? 'text' : 'password'}
                           value={passwordData.confirmPassword}
                           onChange={(e) => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                          className="w-full pl-10 pr-12 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="w-full pl-10 pr-12 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Confirm new password"
                         />
                         <button
@@ -304,7 +304,7 @@ const SettingsPage: React.FC = () => {
                       className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors disabled:opacity-50"
                     >
                       {isChangingPassword ? (
-                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                       ) : (
                         <Save className="w-5 h-5" />
                       )}
@@ -314,11 +314,11 @@ const SettingsPage: React.FC = () => {
                 </div>
 
                 {/* Two-Factor Authentication */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center">
-                        <Smartphone className="w-5 h-5 text-green-600" />
+                      <div className="w-10 h-10 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+                        <Smartphone className="w-5 h-5 text-green-600 dark:text-green-400" />
                       </div>
                       <div>
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Two-Factor Authentication</h3>
@@ -338,10 +338,10 @@ const SettingsPage: React.FC = () => {
                 </div>
 
                 {/* Active Sessions */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center">
-                      <Globe className="w-5 h-5 text-blue-600" />
+                    <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+                      <Globe className="w-5 h-5 text-blue-600 dark:text-blue-400" />
                     </div>
                     <div>
                       <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Active Sessions</h3>
@@ -353,7 +353,7 @@ const SettingsPage: React.FC = () => {
                       <p className="font-medium text-gray-900 dark:text-white">Current Session</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Windows • Chrome • Active Now</p>
                     </div>
-                    <span className="px-3 py-1 bg-green-100 text-green-700 text-sm rounded-full">Active</span>
+                    <span className="px-3 py-1 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-sm rounded-full">Active</span>
                   </div>
                 </div>
               </div>
@@ -361,7 +361,7 @@ const SettingsPage: React.FC = () => {
 
             {/* Notifications Tab */}
             {activeTab === 'notifications' && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Notification Preferences</h3>
                 <div className="space-y-4">
                   {[
@@ -399,28 +399,28 @@ const SettingsPage: React.FC = () => {
             {activeTab === 'preferences' && (
               <div className="space-y-6">
                 {/* Theme */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Appearance</h3>
                   <div className="grid grid-cols-2 gap-4">
                     <button
                       onClick={() => setPreferences({ ...preferences, theme: 'light' })}
                       className={`p-4 rounded-xl border-2 flex items-center gap-3 ${
-                        preferences.theme === 'light' ? 'border-primary-500 bg-primary-50' : 'border-gray-200 dark:border-gray-700'
+                        preferences.theme === 'light' ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/30' : 'border-gray-200 dark:border-gray-700'
                       }`}
                     >
-                      <Sun className={`w-6 h-6 ${preferences.theme === 'light' ? 'text-primary-600' : 'text-gray-400'}`} />
-                      <span className={preferences.theme === 'light' ? 'text-primary-700 font-medium' : 'text-gray-600 dark:text-gray-300'}>
+                      <Sun className={`w-6 h-6 ${preferences.theme === 'light' ? 'text-primary-600 dark:text-primary-400' : 'text-gray-400'}`} />
+                      <span className={preferences.theme === 'light' ? 'text-primary-700 dark:text-primary-300 font-medium' : 'text-gray-600 dark:text-gray-300'}>
                         Light Mode
                       </span>
                     </button>
                     <button
                       onClick={() => setPreferences({ ...preferences, theme: 'dark' })}
                       className={`p-4 rounded-xl border-2 flex items-center gap-3 ${
-                        preferences.theme === 'dark' ? 'border-primary-500 bg-primary-50' : 'border-gray-200 dark:border-gray-700'
+                        preferences.theme === 'dark' ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/30' : 'border-gray-200 dark:border-gray-700'
                       }`}
                     >
-                      <Moon className={`w-6 h-6 ${preferences.theme === 'dark' ? 'text-primary-600' : 'text-gray-400'}`} />
-                      <span className={preferences.theme === 'dark' ? 'text-primary-700 font-medium' : 'text-gray-600 dark:text-gray-300'}>
+                      <Moon className={`w-6 h-6 ${preferences.theme === 'dark' ? 'text-primary-600 dark:text-primary-400' : 'text-gray-400'}`} />
+                      <span className={preferences.theme === 'dark' ? 'text-primary-700 dark:text-primary-300 font-medium' : 'text-gray-600 dark:text-gray-300'}>
                         Dark Mode
                       </span>
                     </button>
@@ -428,12 +428,12 @@ const SettingsPage: React.FC = () => {
                 </div>
 
                 {/* Language */}
-                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
                   <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Language</h3>
                   <select
                     value={preferences.language}
                     onChange={(e) => setPreferences({ ...preferences, language: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   >
                     <option value="en">English</option>
                     <option value="hi">Hindi</option>
@@ -446,22 +446,22 @@ const SettingsPage: React.FC = () => {
 
             {/* Danger Zone Tab */}
             {activeTab === 'danger' && (
-              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-red-200 p-6">
+              <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-red-200 dark:border-red-800 p-6">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 bg-red-100 rounded-xl flex items-center justify-center">
-                    <AlertTriangle className="w-5 h-5 text-red-600" />
+                  <div className="w-10 h-10 bg-red-100 dark:bg-red-900/40 rounded-xl flex items-center justify-center">
+                    <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-red-700">Danger Zone</h3>
-                    <p className="text-sm text-red-600">Irreversible and destructive actions</p>
+                    <h3 className="text-lg font-semibold text-red-700 dark:text-red-300">Danger Zone</h3>
+                    <p className="text-sm text-red-600 dark:text-red-400">Irreversible and destructive actions</p>
                   </div>
                 </div>
 
-                <div className="p-4 border border-red-200 rounded-xl bg-red-50">
+                <div className="p-4 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl bg-red-50 dark:bg-red-900/30">
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="font-medium text-red-700">Delete Account</p>
-                      <p className="text-sm text-red-600">
+                      <p className="font-medium text-red-700 dark:text-red-300">Delete Account</p>
+                      <p className="text-sm text-red-600 dark:text-red-400">
                         Permanently delete your account and all associated data
                       </p>
                     </div>
@@ -489,8 +489,8 @@ const SettingsPage: React.FC = () => {
             className="bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-md w-full mx-4"
           >
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                <AlertTriangle className="w-6 h-6 text-red-600" />
+              <div className="w-12 h-12 bg-red-100 dark:bg-red-900/40 rounded-full flex items-center justify-center">
+                <AlertTriangle className="w-6 h-6 text-red-600 dark:text-red-400" />
               </div>
               <div>
                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">Delete Account</h3>
@@ -504,7 +504,7 @@ const SettingsPage: React.FC = () => {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowDeleteModal(false)}
-                className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                className="flex-1 px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 Cancel
               </button>

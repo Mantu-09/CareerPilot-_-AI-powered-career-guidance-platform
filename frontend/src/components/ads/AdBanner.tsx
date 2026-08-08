@@ -624,7 +624,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href={isSelfPromo ? '/assessment' : '/premium'}
-              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
+              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
             >
               {isSelfPromo ? 'Start Free' : 'Claim Now'}
             </a>
@@ -677,7 +677,7 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm border border-white/10 rounded-xl p-3 sm:p-4 hover:bg-white dark:bg-gray-800/20 transition-all group"
+                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm border dark:border-gray-700 border-white/10 rounded-xl p-3 sm:p-4 hover:bg-white dark:bg-gray-800/20 transition-all group"
               >
                 <h4 className="text-white font-semibold text-xs sm:text-sm mb-1">{ad.title}</h4>
                 <p className="text-white/60 text-[10px] sm:text-xs mb-1.5 sm:mb-2 line-clamp-2">{ad.description}</p>

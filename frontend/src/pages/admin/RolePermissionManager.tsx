@@ -162,15 +162,15 @@ const RolePermissionManager: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Total Roles</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{roles.length}</p>
             </div>
-            <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
-              <Shield className="w-6 h-6 text-primary-600" />
+            <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
+              <Shield className="w-6 h-6 text-primary-600 dark:text-primary-400" />
             </div>
           </div>
         </motion.div>
@@ -179,15 +179,15 @@ const RolePermissionManager: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">System Roles</p>
-              <p className="text-2xl font-bold text-blue-600">{roles.filter(r => r.isSystem).length}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{roles.filter(r => r.isSystem).length}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <Lock className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+              <Lock className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
         </motion.div>
@@ -196,28 +196,28 @@ const RolePermissionManager: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Permissions</p>
-              <p className="text-2xl font-bold text-purple-600">{permissions.length}</p>
+              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{permissions.length}</p>
             </div>
-            <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-              <Settings className="w-6 h-6 text-purple-600" />
+            <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-xl flex items-center justify-center">
+              <Settings className="w-6 h-6 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="border-b border-gray-200 dark:border-gray-700 flex">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 flex">
           <button
             onClick={() => setActiveTab('roles')}
-            className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
+            className={`px-6 py-4 text-sm font-medium border-b dark:border-gray-700-2 transition-colors ${
               activeTab === 'roles'
-                ? 'border-primary-600 text-primary-600 bg-primary-50'
+                ? 'border-primary-600 text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30'
                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
@@ -225,9 +225,9 @@ const RolePermissionManager: React.FC = () => {
           </button>
           <button
             onClick={() => setActiveTab('permissions')}
-            className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors ${
+            className={`px-6 py-4 text-sm font-medium border-b dark:border-gray-700-2 transition-colors ${
               activeTab === 'permissions'
-                ? 'border-primary-600 text-primary-600 bg-primary-50'
+                ? 'border-primary-600 text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30'
                 : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
@@ -246,7 +246,7 @@ const RolePermissionManager: React.FC = () => {
                 placeholder="Search roles..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
 
@@ -257,19 +257,19 @@ const RolePermissionManager: React.FC = () => {
                   key={role.id}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 hover:border-primary-300 transition-colors"
+                  className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5 hover:border-primary-300 transition-colors"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                        role.isSystem ? 'bg-blue-100' : 'bg-primary-100'
+                        role.isSystem ? 'bg-blue-100 dark:bg-blue-900/40' : 'bg-primary-100 dark:bg-primary-900/40'
                       }`}>
-                        <Shield className={`w-5 h-5 ${role.isSystem ? 'text-blue-600' : 'text-primary-600'}`} />
+                        <Shield className={`w-5 h-5 ${role.isSystem ? 'text-blue-600 dark:text-blue-400' : 'text-primary-600 dark:text-primary-400'}`} />
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-900 dark:text-white">{role.name}</h3>
                         {role.isSystem && (
-                          <span className="text-xs text-blue-600">System Role</span>
+                          <span className="text-xs text-blue-600 dark:text-blue-400">System Role</span>
                         )}
                       </div>
                     </div>
@@ -277,14 +277,14 @@ const RolePermissionManager: React.FC = () => {
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleEditRole(role)}
-                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 rounded"
+                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 rounded"
                           title="Edit"
                         >
                           <Edit className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDeleteRole(role.id)}
-                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 rounded"
+                          className="p-1.5 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 rounded"
                           title="Delete"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -340,7 +340,7 @@ const RolePermissionManager: React.FC = () => {
                           {roles.map(role => (
                             <td key={role.id} className="px-4 py-3 text-center">
                               {role.permissions.includes('*') || role.permissions.includes(permission.id) || role.permissions.includes(`${permission.module}.*`) ? (
-                                <Check className="w-5 h-5 text-green-600 mx-auto" />
+                                <Check className="w-5 h-5 text-green-600 dark:text-green-400 mx-auto" />
                               ) : (
                                 <X className="w-5 h-5 text-gray-300 mx-auto" />
                               )}
@@ -374,7 +374,7 @@ const RolePermissionManager: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+              <div className="p-6 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? 'Create New Role' : 'Edit Role'}
                 </h2>
@@ -389,7 +389,7 @@ const RolePermissionManager: React.FC = () => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Enter role name"
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                   />
                 </div>
 
@@ -401,7 +401,7 @@ const RolePermissionManager: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     placeholder="Enter role description"
                     rows={2}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                   />
                 </div>
 
@@ -415,7 +415,7 @@ const RolePermissionManager: React.FC = () => {
                       const isExpanded = expandedModule === module.id;
                       
                       return (
-                        <div key={module.id} className="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                        <div key={module.id} className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
                           <button
                             onClick={() => setExpandedModule(isExpanded ? null : module.id)}
                             className="w-full flex items-center justify-between px-4 py-3 bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
@@ -433,7 +433,7 @@ const RolePermissionManager: React.FC = () => {
                             </div>
                             <button
                               onClick={(e) => { e.stopPropagation(); toggleModulePermissions(module.id); }}
-                              className="text-xs text-primary-600 hover:text-primary-700"
+                              className="text-xs text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 dark:text-primary-300"
                             >
                               {selectedCount === modulePermissions.length ? 'Deselect All' : 'Select All'}
                             </button>
@@ -449,7 +449,7 @@ const RolePermissionManager: React.FC = () => {
                                     type="checkbox"
                                     checked={formData.permissions.includes(permission.id)}
                                     onChange={() => togglePermission(permission.id)}
-                                    className="w-4 h-4 text-primary-600 border-gray-300 dark:border-gray-600 rounded focus:ring-primary-500"
+                                    className="w-4 h-4 text-primary-600 dark:text-primary-400 border-gray-300 dark:border-gray-600 rounded focus:ring-primary-500"
                                   />
                                   <div>
                                     <p className="text-sm font-medium text-gray-900 dark:text-white">{permission.name}</p>
@@ -466,7 +466,7 @@ const RolePermissionManager: React.FC = () => {
                 </div>
               </div>
 
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
                   className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"

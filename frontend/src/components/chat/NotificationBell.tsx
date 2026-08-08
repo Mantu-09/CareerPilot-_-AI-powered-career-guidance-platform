@@ -149,7 +149,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 z-50 overflow-hidden"
+            className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 z-50 overflow-hidden"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b dark:border-gray-700">
@@ -173,7 +173,7 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
                 {unreadCount > 0 && (
                   <button
                     onClick={handleMarkAllRead}
-                    className="flex items-center gap-1 px-2 py-1 text-xs text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-colors font-medium"
+                    className="flex items-center gap-1 px-2 py-1 text-xs text-primary-600 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 dark:bg-primary-900/30 dark:hover:bg-primary-900/20 rounded-lg transition-colors font-medium"
                     title="Mark all as read"
                   >
                     <CheckCheck className="w-3 h-3" />
@@ -200,14 +200,14 @@ const NotificationBell: React.FC<NotificationBellProps> = ({ isAuthenticated, on
                       key={notif.id}
                       layout
                       className={`px-4 py-3 cursor-pointer transition-colors hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/50 ${
-                        !notif.is_read ? 'bg-blue-50/40 dark:bg-blue-900/10' : ''
+                        !notif.is_read ? 'bg-blue-50 dark:bg-blue-900/30/40 dark:bg-blue-900/10' : ''
                       }`}
                       onClick={() => handleMarkRead(notif)}
                     >
                       <div className="flex items-start gap-3">
                         {/* Icon */}
                         <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border ${
+                          className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 border dark:border-gray-700 ${
                             TYPE_BG[notif.type] || 'bg-gray-50 dark:bg-gray-700 border-gray-100 dark:border-gray-600'
                           }`}
                         >

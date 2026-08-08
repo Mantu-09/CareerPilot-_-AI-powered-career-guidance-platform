@@ -310,7 +310,7 @@ const PropertyEditPage: React.FC = () => {
   if (loading) {
     return (
       <div className="p-6 flex items-center justify-center min-h-[50vh]">
-        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <Loader2 className="w-8 h-8 animate-spin text-indigo-600 dark:text-indigo-400" />
       </div>
     );
   }
@@ -337,7 +337,7 @@ const PropertyEditPage: React.FC = () => {
                 {retrying ? 'Retrying...' : 'Retry'}
               </button>
             )}
-            <Link to="/pg-owner/properties" className="inline-block text-indigo-600 hover:underline">
+            <Link to="/pg-owner/properties" className="inline-block text-indigo-600 dark:text-indigo-400 hover:underline">
               ← Back to Properties
             </Link>
           </div>
@@ -468,7 +468,7 @@ const PropertyEditPage: React.FC = () => {
         </div>
         <div className="flex items-center gap-3">
           {property.is_verified && (
-            <span className="flex items-center gap-1 px-3 py-1 bg-green-100 text-green-700 rounded-lg text-sm">
+            <span className="flex items-center gap-1 px-3 py-1 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg text-sm">
               <CheckCircle className="w-4 h-4" />
               Verified
             </span>
@@ -489,7 +489,7 @@ const PropertyEditPage: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 p-4 bg-red-50 text-red-700 rounded-lg flex items-center gap-2"
+          className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 rounded-lg flex items-center gap-2"
         >
           <AlertCircle className="w-5 h-5" />
           {error}
@@ -499,7 +499,7 @@ const PropertyEditPage: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6 p-4 bg-green-50 text-green-700 rounded-lg flex items-center gap-2"
+          className="mb-6 p-4 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-lg flex items-center gap-2"
         >
           <CheckCircle className="w-5 h-5" />
           {success}
@@ -507,16 +507,16 @@ const PropertyEditPage: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="border-b">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="border-b dark:border-gray-700">
           <div className="flex">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b-2 ${
+                className={`flex items-center gap-2 px-6 py-4 text-sm font-medium transition-colors border-b dark:border-gray-700-2 ${
                   activeTab === tab.id
-                    ? 'border-indigo-600 text-indigo-600 bg-indigo-50/50'
+                    ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30/50'
                     : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
@@ -541,7 +541,7 @@ const PropertyEditPage: React.FC = () => {
                     name="name"
                     value={property.name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Enter property name"
                   />
                 </div>
@@ -553,7 +553,7 @@ const PropertyEditPage: React.FC = () => {
                     name="property_type"
                     value={property.property_type}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     title="Property Type"
                   >
                     <option value="pg">PG</option>
@@ -573,7 +573,7 @@ const PropertyEditPage: React.FC = () => {
                   value={property.description || ''}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   placeholder="Describe your property..."
                 />
               </div>
@@ -588,7 +588,7 @@ const PropertyEditPage: React.FC = () => {
                     name="address"
                     value={property.address || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Full address"
                   />
                 </div>
@@ -601,7 +601,7 @@ const PropertyEditPage: React.FC = () => {
                     name="locality"
                     value={property.locality || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="Area/Locality"
                   />
                 </div>
@@ -617,7 +617,7 @@ const PropertyEditPage: React.FC = () => {
                     name="city"
                     value={property.city || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="City"
                   />
                 </div>
@@ -630,7 +630,7 @@ const PropertyEditPage: React.FC = () => {
                     name="state"
                     value={property.state || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="State"
                   />
                 </div>
@@ -643,7 +643,7 @@ const PropertyEditPage: React.FC = () => {
                     name="pincode"
                     value={property.pincode || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="6-digit pincode"
                   />
                 </div>
@@ -657,7 +657,7 @@ const PropertyEditPage: React.FC = () => {
                   name="accommodation_type"
                   value={property.accommodation_type || 'boys'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   title="Accommodation Type"
                 >
                   <option value="boys">Boys Only</option>
@@ -667,7 +667,7 @@ const PropertyEditPage: React.FC = () => {
               </div>
 
               {/* House Rules Section */}
-              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-xl border border-gray-200 dark:border-gray-700 space-y-6">
+              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 space-y-6">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">House Rules</h3>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -680,7 +680,7 @@ const PropertyEditPage: React.FC = () => {
                       name="gate_closing_time"
                       value={property.gate_closing_time}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                       placeholder="e.g. 22:00"
                     />
                   </div>
@@ -692,7 +692,7 @@ const PropertyEditPage: React.FC = () => {
                         name="opposite_gender_allowed"
                         checked={property.opposite_gender_allowed}
                         onChange={handleInputChange}
-                        className="w-5 h-5 text-indigo-600 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
+                        className="w-5 h-5 text-indigo-600 dark:text-indigo-400 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
                       />
                       <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                         Allow Opposite Gender (in common areas)
@@ -701,14 +701,14 @@ const PropertyEditPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-4 pt-4 border-t border-gray-200 dark:border-gray-700">
+                <div className="space-y-4 pt-4 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700">
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
                       name="visitor_allowed"
                       checked={property.visitor_allowed}
                       onChange={handleInputChange}
-                      className="w-5 h-5 text-indigo-600 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
+                      className="w-5 h-5 text-indigo-600 dark:text-indigo-400 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
                     />
                     <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
                       Visitors Allowed
@@ -725,7 +725,7 @@ const PropertyEditPage: React.FC = () => {
                         name="visitor_timing"
                         value={property.visitor_timing}
                         onChange={handleInputChange}
-                        className="w-full md:w-1/2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                        className="w-full md:w-1/2 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                         placeholder="e.g., 10:00 AM to 8:00 PM"
                       />
                     </div>
@@ -766,10 +766,10 @@ const PropertyEditPage: React.FC = () => {
                           key={item.name}
                           type="button"
                           onClick={() => toggleAmenity(item.name)}
-                          className={`px-3 py-1.5 rounded-full border text-sm font-medium transition-all ${
+                          className={`px-3 py-1.5 rounded-full border dark:border-gray-700 text-sm font-medium transition-all ${
                             active
                               ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
-                              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600'
+                              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400'
                           }`}
                         >
                           {active ? '✓ ' : ''}{item.label}
@@ -782,7 +782,7 @@ const PropertyEditPage: React.FC = () => {
 
               {/* Currently selected summary */}
               {property.amenities.length > 0 && (
-                <div className="bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl p-4">
+                <div className="bg-indigo-50 dark:bg-indigo-900/20 border dark:border-gray-700 border-indigo-200 dark:border-indigo-800 rounded-xl p-4">
                   <p className="text-sm font-semibold text-indigo-700 dark:text-indigo-400 mb-2">Selected ({property.amenities.length}):</p>
                   <div className="flex flex-wrap gap-2">
                     {property.amenities.map(name => (
@@ -846,7 +846,7 @@ const PropertyEditPage: React.FC = () => {
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/50 transition-all duration-200 flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100">
                         {/* Replace button */}
                         <label className="p-2 bg-white dark:bg-gray-800/90 rounded-lg cursor-pointer hover:bg-white dark:bg-gray-800 transition-colors" title="Replace photo">
-                          <RefreshCw className="w-5 h-5 text-indigo-600" />
+                          <RefreshCw className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                           <input
                             type="file"
                             accept="image/jpeg,image/png,image/webp"
@@ -885,7 +885,7 @@ const PropertyEditPage: React.FC = () => {
                   <button
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploadingPhotos}
-                    className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 aspect-[4/3] hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/50 dark:hover:bg-indigo-900/20 transition-colors"
+                    className="flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-gray-300 dark:border-gray-600 aspect-[4/3] hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30/50 dark:hover:bg-indigo-900/20 transition-colors"
                   >
                     <Upload className="w-8 h-8 text-gray-400" />
                     <span className="text-sm text-gray-500 dark:text-gray-400">Add More</span>
@@ -896,7 +896,7 @@ const PropertyEditPage: React.FC = () => {
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={uploadingPhotos}
-                  className="w-full py-16 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/30 dark:hover:bg-indigo-900/10 transition-all flex flex-col items-center gap-3"
+                  className="w-full py-16 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30/30 dark:hover:bg-indigo-900/10 transition-all flex flex-col items-center gap-3"
                 >
                   <div className="w-16 h-16 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center">
                     <Camera className="w-8 h-8 text-gray-400" />
@@ -908,7 +908,7 @@ const PropertyEditPage: React.FC = () => {
                 </button>
               )}
 
-              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border border-blue-200 dark:border-blue-800">
+              <div className="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-xl border dark:border-gray-700 border-blue-200 dark:border-blue-800">
                 <p className="text-sm text-blue-700 dark:text-blue-300">
                   💡 <strong>Tips:</strong> Upload clear, well-lit photos. Show rooms, bathrooms, common areas, and the building exterior. Hover over any photo to replace or delete it.
                 </p>
@@ -942,7 +942,7 @@ const PropertyEditPage: React.FC = () => {
                     name="price_min"
                     value={property.price_min || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="e.g., 5000"
                   />
                 </div>
@@ -955,7 +955,7 @@ const PropertyEditPage: React.FC = () => {
                     name="price_max"
                     value={property.price_max || ''}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="e.g., 15000"
                   />
                 </div>
@@ -964,12 +964,12 @@ const PropertyEditPage: React.FC = () => {
               <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-6">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Bed Availability Summary</h3>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
-                    <p className="text-3xl font-bold text-indigo-600">{property.total_beds}</p>
+                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border dark:border-gray-700">
+                    <p className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{property.total_beds}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Total Beds</p>
                   </div>
-                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border">
-                    <p className="text-3xl font-bold text-green-600">{property.available_beds}</p>
+                  <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border dark:border-gray-700">
+                    <p className="text-3xl font-bold text-green-600 dark:text-green-400">{property.available_beds}</p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Available Beds</p>
                   </div>
                 </div>
@@ -986,7 +986,7 @@ const PropertyEditPage: React.FC = () => {
                   name="status"
                   value={property.status || 'active'}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   title="Property Status"
                 >
                   <option value="active">Active - Visible to students</option>

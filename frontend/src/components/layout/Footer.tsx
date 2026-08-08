@@ -178,7 +178,7 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Newsletter Section */}
-        <div className="py-8 border-t border-gray-800">
+        <div className="py-8 border-t dark:border-gray-700 border-gray-800">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-white font-semibold text-lg mb-2">Subscribe to our newsletter</h3>
@@ -188,7 +188,7 @@ const Footer: React.FC = () => {
               <input
                 type="email"
                 placeholder="Enter your email"
-                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border dark:border-gray-700 border-gray-700 rounded-xl text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
               <button className="btn-primary whitespace-nowrap">
                 Subscribe
@@ -198,7 +198,7 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="py-6 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="py-6 border-t dark:border-gray-700 border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1">
             © {new Date().getFullYear()} CareerPilot. Made with 
             <Heart className="w-4 h-4 text-red-500 fill-red-500" /> 
@@ -210,7 +210,7 @@ const Footer: React.FC = () => {
             href="https://www.lpu.in"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-4 py-2 bg-gray-800 border border-gray-700 rounded-2xl hover:border-gray-600 transition-all duration-300 group"
+            className="inline-flex items-center gap-2.5 px-4 py-2 bg-gray-800 border dark:border-gray-700 border-gray-700 rounded-2xl hover:border-gray-600 transition-all duration-300 group"
           >
             <img src="/images/lpu-logo.png" alt="LPU" className="w-7 h-7 rounded-full object-contain flex-shrink-0" />
             <div className="flex flex-col">

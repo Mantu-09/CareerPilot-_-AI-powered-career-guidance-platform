@@ -136,7 +136,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleCompleteProfile}
-                  className="inline-flex items-center gap-1 px-4 py-1.5 bg-white dark:bg-gray-800 text-blue-600 rounded-full text-sm font-medium hover:bg-blue-50 transition-colors"
+                  className="inline-flex items-center gap-1 px-4 py-1.5 bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 rounded-full text-sm font-medium hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 transition-colors"
                 >
                   {status.hasProfile ? 'Complete Profile' : 'Get Started'}
                   <ChevronRight size={16} />
@@ -264,7 +264,7 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
               <div className="flex gap-3">
                 <button
                   onClick={handleDismiss}
-                  className="flex-1 px-4 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                  className="flex-1 px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                 >
                   Later
                 </button>
@@ -289,14 +289,14 @@ const ProfileCompletionPrompt: React.FC<ProfileCompletionPromptProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 overflow-hidden"
+        className="bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden"
       >
         <div className="p-5">
           <div className="flex items-start gap-4">
             <div className={`w-12 h-12 rounded-full flex items-center justify-center ${
               status.completionPercentage < 40 
-                ? 'bg-purple-100 text-purple-600 dark:bg-purple-900/30' 
-                : 'bg-blue-100 text-blue-600 dark:bg-blue-900/30'
+                ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 dark:bg-purple-900/30' 
+                : 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 dark:bg-blue-900/30'
             }`}>
               {status.completionPercentage < 40 ? (
                 <AlertTriangle className="h-6 w-6" />

@@ -59,7 +59,7 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
           }}
           className="flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200
             bg-[#2a2a2a] hover:bg-[#333] text-gray-300 hover:text-white
-            border border-[#3a3a3a] hover:border-[#555]
+            border dark:border-gray-700 border-[#3a3a3a] hover:border-[#555]
             active:scale-95"
         >
           {pill.label === '🎤 Mock Interview' && (

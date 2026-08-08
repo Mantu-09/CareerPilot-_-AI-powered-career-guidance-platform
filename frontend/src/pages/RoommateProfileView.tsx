@@ -144,7 +144,7 @@ const RoommateProfileView: React.FC = () => {
       <div>
         <RentMateNav />
         <div className="flex items-center justify-center py-32">
-          <div className="w-10 h-10 border-4 border-indigo-200 dark:border-indigo-800 border-t-indigo-600 rounded-full animate-spin" />
+          <div className="w-10 h-10 border-4 border-indigo-200 dark:border-indigo-800 border-t dark:border-gray-700-indigo-600 rounded-full animate-spin" />
         </div>
       </div>
     );
@@ -159,7 +159,7 @@ const RoommateProfileView: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-gray-700 overflow-hidden"
+            className="bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 overflow-hidden"
           >
             {/* Gradient header */}
             <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 text-center">
@@ -168,7 +168,7 @@ const RoommateProfileView: React.FC = () => {
                   <Lock size={28} className="text-white" />
                 </div>
                 <span className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">
-                  <Sparkles size={12} className="text-yellow-900" />
+                  <Sparkles size={12} className="text-yellow-900 dark:text-yellow-200" />
                 </span>
               </div>
               <h2 className="text-xl font-bold text-white mb-1">Profile Access Restricted</h2>
@@ -202,7 +202,7 @@ const RoommateProfileView: React.FC = () => {
               </button>
               <button
                 onClick={() => navigate('/rentmate/discover')}
-                className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-gray-700 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+                className="w-full py-2.5 rounded-xl border dark:border-gray-700 border-slate-200 dark:border-gray-700 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-800 transition-colors"
               >
                 Back to Discover
               </button>
@@ -245,14 +245,14 @@ const RoommateProfileView: React.FC = () => {
         {/* Back */}
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors mb-6 text-sm"
+          className="flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-300 dark:text-slate-200 dark:hover:text-white transition-colors mb-6 text-sm"
         >
           <ArrowLeft size={16} />
           Back
         </button>
 
         {/* Profile card */}
-        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border border-slate-100 dark:border-gray-700 overflow-hidden">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 overflow-hidden">
 
           {/* Cover / Photo header — avatar sits at the bottom half-overlapping */}
           <div className="relative h-36 bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 group">
@@ -460,7 +460,7 @@ const RoommateProfileView: React.FC = () => {
             )}
 
             {/* Action area */}
-            <div className="pt-4 border-t border-slate-100 dark:border-gray-700">
+            <div className="pt-4 border-t dark:border-gray-700 border-slate-100 dark:border-gray-700">
               {isOwnProfile ? (
                 /* Own profile actions */
                 <div className="flex flex-wrap gap-3">
@@ -473,7 +473,7 @@ const RoommateProfileView: React.FC = () => {
                   </Link>
                   <Link
                     to="/rentmate/discover"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-all"
                   >
                     <Users size={16} />
                     Discover
@@ -487,7 +487,7 @@ const RoommateProfileView: React.FC = () => {
                   </Link>
                   <Link
                     to="/rentmate/requests"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-all"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-600 rounded-xl text-sm font-medium transition-all"
                   >
                     <UserPlus size={16} />
                     Requests

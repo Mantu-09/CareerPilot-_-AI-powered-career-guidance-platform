@@ -184,7 +184,7 @@ const RegisterPage: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border border-white/20">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border dark:border-gray-700 border-white/20">
               <Sparkles className="w-4 h-4" />
               Join 10,000+ users
             </div>
@@ -209,7 +209,7 @@ const RegisterPage: React.FC = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
-                  className="flex items-center gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl px-4 py-3 border border-white/10"
+                  className="flex items-center gap-3 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl px-4 py-3 border dark:border-gray-700 border-white/10"
                 >
                   <span className="text-xl">{feature.icon}</span>
                   <span className="text-white/90 font-medium text-sm">{feature.text}</span>
@@ -251,7 +251,7 @@ const RegisterPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm"
+              className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm"
             >
               {errors.submit}
             </motion.div>
@@ -277,7 +277,7 @@ const RegisterPage: React.FC = () => {
               }
             }}
             disabled={isLoading || isGoogleLoading}
-            className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:shadow-md hover:border-gray-300 dark:border-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:shadow-md hover:border-gray-300 dark:border-gray-600 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isGoogleLoading ? (
               <>
@@ -299,7 +299,7 @@ const RegisterPage: React.FC = () => {
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200 dark:border-gray-700" />
+              <div className="w-full border-t dark:border-gray-700 border-gray-200 dark:border-gray-700" />
             </div>
             <div className="relative flex justify-center text-xs">
               <span className="px-3 bg-gray-50 dark:bg-gray-900 text-gray-400 uppercase tracking-wider">or</span>
@@ -318,7 +318,7 @@ const RegisterPage: React.FC = () => {
                     name="fullName"
                     value={formData.fullName}
                     onChange={handleChange}
-                    className={`w-full pl-10 pr-3 py-2.5 bg-white dark:bg-gray-800 border rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.fullName ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
+                    className={`w-full pl-10 pr-3 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.fullName ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
                     placeholder="Mantu Kumar"
                     autoComplete="name"
                   />
@@ -334,7 +334,7 @@ const RegisterPage: React.FC = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className={`w-full pl-10 pr-3 py-2.5 bg-white dark:bg-gray-800 border rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.email ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
+                    className={`w-full pl-10 pr-3 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.email ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
                     placeholder="you@example.com"
                     autoComplete="email"
                   />
@@ -353,7 +353,7 @@ const RegisterPage: React.FC = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  className={`w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.password ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
+                  className={`w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all ${errors.password ? 'border-red-400' : 'border-gray-200 dark:border-gray-700'}`}
                   placeholder="Min. 8 characters"
                   autoComplete="new-password"
                 />
@@ -391,7 +391,7 @@ const RegisterPage: React.FC = () => {
                         setFormData(prev => ({ ...prev, role: opt.value }));
                         if (errors.role) setErrors(prev => ({ ...prev, role: '' }));
                       }}
-                      className={`group relative flex items-center gap-2 px-3 py-2.5 rounded-xl border transition-all duration-200 ${
+                      className={`group relative flex items-center gap-2 px-3 py-2.5 rounded-xl border dark:border-gray-700 transition-all duration-200 ${
                         selected
                           ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30 shadow-sm shadow-indigo-200 dark:shadow-indigo-900/20'
                           : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-gray-300 dark:border-gray-600 dark:hover:border-gray-600 hover:shadow-sm'
@@ -432,13 +432,13 @@ const RegisterPage: React.FC = () => {
                 name="agreeTerms"
                 checked={formData.agreeTerms}
                 onChange={handleChange}
-                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-indigo-600 focus:ring-indigo-500"
+                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
               />
               <span className="text-xs text-gray-500 dark:text-gray-400">
                 I agree to the{' '}
-                <Link to="/terms" className="text-indigo-600 hover:underline">Terms</Link>
+                <Link to="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline">Terms</Link>
                 {' & '}
-                <Link to="/privacy" className="text-indigo-600 hover:underline">Privacy Policy</Link>
+                <Link to="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>
               </span>
             </label>
             {errors.agreeTerms && <p className="text-red-500 text-xs -mt-1">{errors.agreeTerms}</p>}
@@ -465,7 +465,7 @@ const RegisterPage: React.FC = () => {
 
           <p className="mt-5 text-center text-gray-500 dark:text-gray-400 text-sm">
             Already have an account?{' '}
-            <Link to={`/login${redirectTo !== '/' ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''}`} className="text-indigo-600 font-semibold hover:underline">
+            <Link to={`/login${redirectTo !== '/' ? `?redirectTo=${encodeURIComponent(redirectTo)}` : ''}`} className="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">
               Sign in
             </Link>
           </p>

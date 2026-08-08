@@ -53,7 +53,7 @@ const TeacherCard: React.FC<TeacherCardProps> = ({
   };
 
   return (
-    <div className="my-3 rounded-xl border border-emerald-200 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-emerald-950/40 dark:via-gray-800 dark:to-teal-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <div className="my-3 rounded-xl border dark:border-gray-700 border-emerald-200 dark:border-emerald-800/60 bg-gradient-to-br from-emerald-50 via-white to-teal-50 dark:from-emerald-950/40 dark:via-gray-800 dark:to-teal-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
       {/* Accent bar */}
       <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
 

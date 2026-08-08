@@ -84,13 +84,13 @@ const CounselorAppointments: React.FC = () => {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'border-l-4 border-l-red-500';
+        return 'border-l dark:border-gray-700-4 border-l dark:border-gray-700-red-500';
       case 'high':
-        return 'border-l-4 border-l-orange-500';
+        return 'border-l dark:border-gray-700-4 border-l dark:border-gray-700-orange-500';
       case 'medium':
-        return 'border-l-4 border-l-yellow-500';
+        return 'border-l dark:border-gray-700-4 border-l dark:border-gray-700-yellow-500';
       case 'low':
-        return 'border-l-4 border-l-gray-300';
+        return 'border-l dark:border-gray-700-4 border-l dark:border-gray-700-gray-300';
       default:
         return '';
     }
@@ -117,7 +117,7 @@ const CounselorAppointments: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t-transparent"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-teal-500 border-t dark:border-gray-700-transparent"></div>
       </div>
     );
   }
@@ -138,10 +138,10 @@ const CounselorAppointments: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
-              <Calendar className="w-5 h-5 text-teal-600" />
+            <div className="w-10 h-10 bg-teal-100 dark:bg-teal-900/40 rounded-lg flex items-center justify-center">
+              <Calendar className="w-5 h-5 text-teal-600 dark:text-teal-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.total}</p>
@@ -149,10 +149,10 @@ const CounselorAppointments: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
-              <Clock className="w-5 h-5 text-cyan-600" />
+            <div className="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/40 rounded-lg flex items-center justify-center">
+              <Clock className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.today}</p>
@@ -160,10 +160,10 @@ const CounselorAppointments: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <AlertCircle className="w-5 h-5 text-blue-600" />
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center">
+              <AlertCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.pending}</p>
@@ -171,10 +171,10 @@ const CounselorAppointments: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-              <CheckCircle className="w-5 h-5 text-green-600" />
+            <div className="w-10 h-10 bg-green-100 dark:bg-green-900/40 rounded-lg flex items-center justify-center">
+              <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">{stats.confirmed}</p>
@@ -185,7 +185,7 @@ const CounselorAppointments: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
           <div className="flex items-center space-x-2">
             <button
@@ -208,7 +208,7 @@ const CounselorAppointments: React.FC = () => {
             <select
               value={filterStatus}
               onChange={(e) => setFilterStatus(e.target.value)}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
             >
               <option value="all">All Status</option>
               <option value="scheduled">Scheduled</option>
@@ -221,7 +221,7 @@ const CounselorAppointments: React.FC = () => {
               <button
                 onClick={() => setView('list')}
                 className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                  view === 'list' ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600' : 'text-gray-600 dark:text-gray-300'
+                  view === 'list' ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600 dark:text-teal-400' : 'text-gray-600 dark:text-gray-300'
                 }`}
               >
                 List
@@ -229,7 +229,7 @@ const CounselorAppointments: React.FC = () => {
               <button
                 onClick={() => setView('calendar')}
                 className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                  view === 'calendar' ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600' : 'text-gray-600 dark:text-gray-300'
+                  view === 'calendar' ? 'bg-white dark:bg-gray-800 shadow-sm text-teal-600 dark:text-teal-400' : 'text-gray-600 dark:text-gray-300'
                 }`}
               >
                 Calendar
@@ -244,13 +244,13 @@ const CounselorAppointments: React.FC = () => {
         {filteredAppointments.map((appointment) => (
           <div
             key={appointment.id}
-            className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 hover:shadow-md transition-shadow ${getPriorityColor(appointment.priority)}`}
+            className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5 hover:shadow-md transition-shadow ${getPriorityColor(appointment.priority)}`}
           >
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
               <div className="flex items-start space-x-4">
                 <div className="w-14 h-14 bg-gradient-to-br from-teal-100 to-cyan-100 rounded-lg flex flex-col items-center justify-center">
-                  <span className="text-lg font-bold text-teal-700">{appointment.startTime.split(':')[0]}</span>
-                  <span className="text-xs text-teal-600">{parseInt(appointment.startTime.split(':')[0]) >= 12 ? 'PM' : 'AM'}</span>
+                  <span className="text-lg font-bold text-teal-700 dark:text-teal-300">{appointment.startTime.split(':')[0]}</span>
+                  <span className="text-xs text-teal-600 dark:text-teal-400">{parseInt(appointment.startTime.split(':')[0]) >= 12 ? 'PM' : 'AM'}</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center space-x-2 flex-wrap gap-y-1">
@@ -279,7 +279,7 @@ const CounselorAppointments: React.FC = () => {
                 </div>
               </div>
               <div className="flex items-center space-x-3">
-                <span className="text-lg font-semibold text-teal-600">₹{appointment.fee}</span>
+                <span className="text-lg font-semibold text-teal-600 dark:text-teal-400">₹{appointment.fee}</span>
                 {appointment.status === 'confirmed' && (
                   <button className="px-4 py-2 bg-teal-500 text-white rounded-lg hover:bg-teal-600 transition-colors flex items-center">
                     <Video className="w-4 h-4 mr-2" />
@@ -302,14 +302,14 @@ const CounselorAppointments: React.FC = () => {
               </div>
             </div>
             {appointment.notes && (
-              <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+              <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
                 <p className="text-sm text-gray-600 dark:text-gray-300">{appointment.notes}</p>
               </div>
             )}
             {appointment.meetingLink && appointment.status !== 'completed' && appointment.status !== 'cancelled' && (
               <div className="mt-3 flex items-center space-x-2 text-sm">
                 <LinkIcon className="w-4 h-4 text-teal-500" />
-                <a href={appointment.meetingLink} target="_blank" rel="noopener noreferrer" className="text-teal-600 hover:underline">
+                <a href={appointment.meetingLink} target="_blank" rel="noopener noreferrer" className="text-teal-600 dark:text-teal-400 hover:underline">
                   {appointment.meetingLink}
                 </a>
               </div>
@@ -318,7 +318,7 @@ const CounselorAppointments: React.FC = () => {
         ))}
 
         {filteredAppointments.length === 0 && (
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12 text-center">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-12 text-center">
             <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-3" />
             <p className="text-gray-500 dark:text-gray-400">No appointments found</p>
           </div>

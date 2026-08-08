@@ -142,10 +142,10 @@ const AuditLogs: React.FC = () => {
   };
 
   const getActionColor = (action: string) => {
-    if (action.includes('deleted') || action.includes('terminated')) return 'text-red-600 bg-red-100';
-    if (action.includes('created')) return 'text-green-600 bg-green-100';
-    if (action.includes('login')) return 'text-blue-600 bg-blue-100';
-    if (action.includes('changed') || action.includes('updated')) return 'text-orange-600 bg-orange-100';
+    if (action.includes('deleted') || action.includes('terminated')) return 'text-red-600 dark:text-red-400 bg-red-100 dark:bg-red-900/40';
+    if (action.includes('created')) return 'text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/40';
+    if (action.includes('login')) return 'text-blue-600 dark:text-blue-400 bg-blue-100 dark:bg-blue-900/40';
+    if (action.includes('changed') || action.includes('updated')) return 'text-orange-600 dark:text-orange-400 bg-orange-100 dark:bg-orange-900/40';
     return 'text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800';
   };
 
@@ -162,7 +162,7 @@ const AuditLogs: React.FC = () => {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchLogs}
-            className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+            className="p-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
             title="Refresh logs"
             aria-label="Refresh logs"
           >
@@ -179,7 +179,7 @@ const AuditLogs: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
         <div className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
@@ -189,7 +189,7 @@ const AuditLogs: React.FC = () => {
                 placeholder="Search by email or description..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
           </div>
@@ -197,7 +197,7 @@ const AuditLogs: React.FC = () => {
             <select
               value={actionFilter}
               onChange={(e) => setActionFilter(e.target.value)}
-              className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="Filter by action type"
             >
               <option value="">All Actions</option>
@@ -212,7 +212,7 @@ const AuditLogs: React.FC = () => {
               type="date"
               value={dateFrom}
               onChange={(e) => setDateFrom(e.target.value)}
-              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="Start date"
             />
             <span className="text-gray-500 dark:text-gray-400">to</span>
@@ -220,7 +220,7 @@ const AuditLogs: React.FC = () => {
               type="date"
               value={dateTo}
               onChange={(e) => setDateTo(e.target.value)}
-              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+              className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               aria-label="End date"
             />
           </div>
@@ -235,10 +235,10 @@ const AuditLogs: React.FC = () => {
       </div>
 
       {/* Logs Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">Timestamp</th>
                 <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">User</th>
@@ -253,7 +253,7 @@ const AuditLogs: React.FC = () => {
                 <tr>
                   <td colSpan={6} className="px-6 py-12 text-center">
                     <div className="flex items-center justify-center">
-                      <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+                      <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600"></div>
                     </div>
                   </td>
                 </tr>
@@ -301,7 +301,7 @@ const AuditLogs: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+        <div className="px-6 py-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Page {page} of {totalPages}
           </p>
@@ -309,7 +309,7 @@ const AuditLogs: React.FC = () => {
             <button
               onClick={() => setPage(Math.max(1, page - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="p-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -324,7 +324,7 @@ const AuditLogs: React.FC = () => {
                   className={`w-10 h-10 rounded-lg ${
                     page === pageNum
                       ? 'bg-primary-600 text-white'
-                 : 'border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
+                 : 'border dark:border-gray-700 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
                   {pageNum}
@@ -334,7 +334,7 @@ const AuditLogs: React.FC = () => {
             <button
               onClick={() => setPage(Math.min(totalPages, page + 1))}
               disabled={page === totalPages}
-         className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
+         className="p-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed"
               title="Next page"
               aria-label="Next page"
             >
@@ -356,7 +356,7 @@ const AuditLogs: React.FC = () => {
             className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-6 border-b border-gray-100 dark:border-gray-700">
+            <div className="p-6 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Audit Log Details</h2>
             </div>
             <div className="p-6 space-y-4">
@@ -416,7 +416,7 @@ const AuditLogs: React.FC = () => {
                 </div>
               )}
             </div>
-            <div className="p-6 border-t border-gray-100 dark:border-gray-700 flex justify-end">
+            <div className="p-6 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex justify-end">
               <button
                 onClick={() => setSelectedLog(null)}
                 className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"

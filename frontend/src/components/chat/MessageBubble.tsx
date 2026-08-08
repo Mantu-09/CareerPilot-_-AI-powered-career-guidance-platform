@@ -92,7 +92,7 @@ const MarkdownRenderer: React.FC<{ content: string }> = ({ content }) => {
       // Tables
       table: ({ children }) => (
         <div className="overflow-x-auto my-3">
-          <table className="min-w-full border-collapse border border-gray-200 dark:border-gray-700 rounded-lg text-sm">
+          <table className="min-w-full border-collapse border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm">
             {children}
           </table>
         </div>
@@ -269,13 +269,13 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
                         <a
                           key={i}
                           href={src.url}
-                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-colors text-left max-w-xs group"
+                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:border-blue-700 dark:hover:border-blue-500 transition-colors text-left max-w-xs group"
                         >
                           <span className="text-base flex-shrink-0">
                             {meta?.icon || '📄'}
                           </span>
                           <div className="min-w-0">
-                            <p className="text-xs font-medium text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                            <p className="text-xs font-medium text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 dark:group-hover:text-blue-400">
                               {src.title}
                             </p>
                             <p className="text-[10px] text-gray-500 dark:text-gray-400">

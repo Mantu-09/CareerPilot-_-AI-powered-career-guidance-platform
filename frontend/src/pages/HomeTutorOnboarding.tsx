@@ -544,7 +544,7 @@ const HomeTutorOnboarding: React.FC = () => {
   if (checkingProfile) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t dark:border-gray-700-transparent"></div>
       </div>
     );
   }
@@ -557,8 +557,8 @@ const HomeTutorOnboarding: React.FC = () => {
           animate={{ scale: 1, opacity: 1 }}
           className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-md text-center"
         >
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+          <div className="w-20 h-20 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Registration Successful!</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -615,10 +615,10 @@ const HomeTutorOnboarding: React.FC = () => {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3"
+              className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-lg flex items-center gap-3"
             >
               <AlertCircle className="w-5 h-5 text-red-500" />
-              <p className="text-red-700">{error}</p>
+              <p className="text-red-700 dark:text-red-300">{error}</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -628,10 +628,10 @@ const HomeTutorOnboarding: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg flex items-center gap-3"
+            className="mb-6 p-4 bg-green-50 dark:bg-green-900/30 border dark:border-gray-700 border-green-200 dark:border-green-800 rounded-lg flex items-center gap-3"
           >
             <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
-            <p className="text-green-700 text-sm">
+            <p className="text-green-700 dark:text-green-300 text-sm">
               <span className="font-semibold">{preFilledFields.size} fields</span> have been pre-filled from your student profile. You can edit them if needed.
             </p>
           </motion.div>
@@ -649,8 +649,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 1 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center">
-                  <User className="w-6 h-6 text-indigo-600" />
+                <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/40 rounded-xl flex items-center justify-center">
+                  <User className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Personal Information</h2>
@@ -691,7 +691,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="full_name"
                     value={formData.full_name}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Enter your full name"
                   />
                 </div>
@@ -704,7 +704,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="gender"
                     value={formData.gender}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select gender"
                   >
                     <option value="">Select Gender</option>
@@ -723,7 +723,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -737,7 +737,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="9876543210"
                   />
                 </div>
@@ -751,7 +751,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="alternate_phone"
                     value={formData.alternate_phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Optional"
                   />
                 </div>
@@ -765,7 +765,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="date_of_birth"
                     value={formData.date_of_birth}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select date of birth"
                   />
                 </div>
@@ -777,8 +777,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 2 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-                  <Briefcase className="w-6 h-6 text-purple-600" />
+                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-xl flex items-center justify-center">
+                  <Briefcase className="w-6 h-6 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Tutor Type</h2>
@@ -793,7 +793,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     onClick={() => setFormData(prev => ({ ...prev, tutor_type: type.value }))}
                     className={`p-4 border-2 rounded-xl cursor-pointer transition ${
                       formData.tutor_type === type.value
-                        ? 'border-indigo-500 bg-indigo-50'
+                        ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-900/30'
                         : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                     }`}
                   >
@@ -803,7 +803,7 @@ const HomeTutorOnboarding: React.FC = () => {
                         <p className="text-sm text-gray-500 dark:text-gray-400">{type.desc}</p>
                       </div>
                       {formData.tutor_type === type.value && (
-                        <CheckCircle className="w-5 h-5 text-indigo-600" />
+                        <CheckCircle className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                       )}
                     </div>
                   </div>
@@ -821,7 +821,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       name="current_occupation"
                       value={formData.current_occupation}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       placeholder="e.g., B.Tech 3rd Year, Retired School Teacher"
                     />
                   </div>
@@ -835,7 +835,7 @@ const HomeTutorOnboarding: React.FC = () => {
                       name="institution_name"
                       value={formData.institution_name}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       placeholder="Name of your college or school"
                     />
                   </div>
@@ -848,8 +848,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 3 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-                  <MapPin className="w-6 h-6 text-green-600" />
+                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+                  <MapPin className="w-6 h-6 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Location Details</h2>
@@ -866,7 +866,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select state"
                   >
                     <option value="">Select State</option>
@@ -885,7 +885,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Enter your city"
                   />
                 </div>
@@ -899,7 +899,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="area"
                     value={formData.area}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="e.g., Koramangala, Andheri East"
                   />
                 </div>
@@ -913,7 +913,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="pincode"
                     value={formData.pincode}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="6 digit pincode"
                     maxLength={6}
                   />
@@ -927,7 +927,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="full_address"
                     value={formData.full_address}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Complete address (optional)"
                     rows={2}
                   />
@@ -960,8 +960,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 4 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-                  <GraduationCap className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+                  <GraduationCap className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Teaching & Qualifications</h2>
@@ -1070,7 +1070,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="highest_qualification"
                     value={formData.highest_qualification}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Select highest qualification"
                   >
                     <option value="">Select Qualification</option>
@@ -1091,7 +1091,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     min="0"
                     max="50"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Years of teaching experience"
                     placeholder="0"
                   />
@@ -1127,8 +1127,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 5 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-                  <IndianRupee className="w-6 h-6 text-yellow-600" />
+                <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/40 rounded-xl flex items-center justify-center">
+                  <IndianRupee className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Fees & Availability</h2>
@@ -1147,7 +1147,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     value={formData.hourly_rate}
                     onChange={handleInputChange}
                     min="100"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     title="Enter hourly rate"
                     placeholder="500"
                   />
@@ -1163,7 +1163,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     value={formData.monthly_rate}
                     onChange={handleInputChange}
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     placeholder="Optional"
                   />
                 </div>
@@ -1176,7 +1176,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="is_negotiable"
                     checked={formData.is_negotiable}
                     onChange={handleInputChange}
-                    className="w-4 h-4 text-indigo-600 rounded"
+                    className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">Fees Negotiable</span>
                 </label>
@@ -1187,7 +1187,7 @@ const HomeTutorOnboarding: React.FC = () => {
                     name="demo_class_free"
                     checked={formData.demo_class_free}
                     onChange={handleInputChange}
-                    className="w-4 h-4 text-indigo-600 rounded"
+                    className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">Free Demo Class</span>
                 </label>
@@ -1255,7 +1255,7 @@ const HomeTutorOnboarding: React.FC = () => {
                   onChange={handleInputChange}
                   min="1"
                   max="50"
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   title="Maximum number of students"
                   placeholder="10"
                 />
@@ -1268,8 +1268,8 @@ const HomeTutorOnboarding: React.FC = () => {
           {currentStep === 6 && (
             <div className="space-y-6">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center">
-                  <FileText className="w-6 h-6 text-pink-600" />
+                <div className="w-12 h-12 bg-pink-100 dark:bg-pink-900/40 rounded-xl flex items-center justify-center">
+                  <FileText className="w-6 h-6 text-pink-600 dark:text-pink-400" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">Profile & Bio</h2>
@@ -1285,11 +1285,11 @@ const HomeTutorOnboarding: React.FC = () => {
                   name="bio"
                   value={formData.bio}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Write about yourself, your background, and teaching passion (min 50 characters)"
                   rows={4}
                 />
-                <p className={`text-xs mt-1 ${formData.bio.length >= 50 ? 'text-green-600' : 'text-gray-500 dark:text-gray-400'}`}>
+                <p className={`text-xs mt-1 ${formData.bio.length >= 50 ? 'text-green-600 dark:text-green-400' : 'text-gray-500 dark:text-gray-400'}`}>
                   {formData.bio.length}/50 characters minimum
                 </p>
               </div>
@@ -1302,7 +1302,7 @@ const HomeTutorOnboarding: React.FC = () => {
                   name="teaching_methodology"
                   value={formData.teaching_methodology}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Describe your teaching style and methods"
                   rows={3}
                 />
@@ -1316,7 +1316,7 @@ const HomeTutorOnboarding: React.FC = () => {
                   name="why_choose_me"
                   value={formData.why_choose_me}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="What makes you stand out as a tutor?"
                   rows={3}
                 />
@@ -1330,14 +1330,14 @@ const HomeTutorOnboarding: React.FC = () => {
                   name="achievements"
                   value={formData.achievements}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                   placeholder="Any notable achievements or student success stories"
                   rows={2}
                 />
               </div>
 
               {/* Summary Card */}
-              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 border border-indigo-100">
+              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 border dark:border-gray-700 border-indigo-100">
                 <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Profile Summary</h3>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
                   <div>
@@ -1362,7 +1362,7 @@ const HomeTutorOnboarding: React.FC = () => {
           )}
 
           {/* Navigation */}
-          <div className="flex justify-between mt-8 pt-6 border-t">
+          <div className="flex justify-between mt-8 pt-6 border-t dark:border-gray-700">
             <button
               type="button"
               onClick={prevStep}
@@ -1395,7 +1395,7 @@ const HomeTutorOnboarding: React.FC = () => {
               >
                 {loading ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                     Submitting...
                   </>
                 ) : (

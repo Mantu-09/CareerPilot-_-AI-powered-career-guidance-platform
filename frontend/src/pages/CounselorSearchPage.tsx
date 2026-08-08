@@ -395,7 +395,7 @@ const CounselorSearchPage: React.FC = () => {
                     className="w-full py-3 outline-none text-gray-700 dark:text-gray-300"
                   />
                 </div>
-                <div className="flex items-center gap-2 px-4 border-t md:border-t-0 md:border-l border-gray-200 dark:border-gray-700">
+                <div className="flex items-center gap-2 px-4 border-t dark:border-gray-700 md:border-t-0 md:border-l border-gray-200 dark:border-gray-700">
                   <MapPin className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
                   <select
                     value={selectedCity}
@@ -421,7 +421,7 @@ const CounselorSearchPage: React.FC = () => {
       </section>
 
       {/* Stats Bar */}
-      <section className="bg-white dark:bg-gray-800 border-b">
+      <section className="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
@@ -436,7 +436,7 @@ const CounselorSearchPage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
               >
-                <div className="text-2xl font-bold text-teal-600">{stat.value}</div>
+                <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">{stat.value}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
               </motion.div>
             ))}
@@ -463,12 +463,12 @@ const CounselorSearchPage: React.FC = () => {
               <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                    <Filter className="w-5 h-5 text-teal-600" />
+                    <Filter className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                     Filters
                   </h3>
                   <button
                     onClick={clearFilters}
-                    className="text-sm text-teal-600 hover:underline"
+                    className="text-sm text-teal-600 dark:text-teal-400 hover:underline"
                   >
                     Clear All
                   </button>
@@ -501,7 +501,7 @@ const CounselorSearchPage: React.FC = () => {
                           value={mode.value}
                           checked={selectedMode === mode.value}
                           onChange={(e) => setSelectedMode(e.target.value)}
-                          className="w-4 h-4 text-teal-600 focus:ring-teal-500"
+                          className="w-4 h-4 text-teal-600 dark:text-teal-400 focus:ring-teal-500"
                         />
                         <span className="text-gray-700 dark:text-gray-300">{mode.label}</span>
                       </label>
@@ -510,7 +510,7 @@ const CounselorSearchPage: React.FC = () => {
                 </div>
 
                 {/* Why Choose Us */}
-                <div className="pt-6 border-t border-gray-100 dark:border-gray-700">
+                <div className="pt-6 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
                   <h4 className="font-medium text-gray-800 dark:text-gray-100 mb-3">Why Our Counselors?</h4>
                   <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
                     <li className="flex items-center gap-2">
@@ -548,7 +548,7 @@ const CounselorSearchPage: React.FC = () => {
               {/* Results Count */}
               <div className="flex items-center justify-between mb-6">
                 <p className="text-gray-600 dark:text-gray-300">
-                  Showing <span className="font-semibold text-teal-600">{filteredCounselors.length}</span> counselors
+                  Showing <span className="font-semibold text-teal-600 dark:text-teal-400">{filteredCounselors.length}</span> counselors
                 </p>
               </div>
 
@@ -570,7 +570,7 @@ const CounselorSearchPage: React.FC = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.1 }}
-                      className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 border-l-4 border-teal-500"
+                      className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 border-l dark:border-gray-700-4 border-teal-500"
                     >
                       <div className="flex gap-4">
                         <img
@@ -621,14 +621,14 @@ const CounselorSearchPage: React.FC = () => {
                         {parseJSON(counselor.specializations).slice(0, 3).map((spec: string) => (
                           <span
                             key={spec}
-                            className="px-3 py-1 bg-teal-50 text-teal-700 text-sm rounded-full"
+                            className="px-3 py-1 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-sm rounded-full"
                           >
                             {spec}
                           </span>
                         ))}
                       </div>
 
-                      <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                      <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
                         <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
                           <span className="flex items-center gap-1">
                             <Briefcase className="w-4 h-4" />
@@ -645,7 +645,7 @@ const CounselorSearchPage: React.FC = () => {
                             {counselor.session_mode === 'both' ? 'Online & In-Person' : counselor.session_mode}
                           </span>
                         </div>
-                        <div className="text-teal-600 font-semibold flex items-center">
+                        <div className="text-teal-600 dark:text-teal-400 font-semibold flex items-center">
                           <IndianRupee className="w-4 h-4" />
                           {counselor.fee_range_min}-{counselor.fee_range_max}
                         </div>
@@ -733,13 +733,13 @@ const CounselorSearchPage: React.FC = () => {
             </div>
 
             {/* Tabs */}
-            <div className="border-b bg-gray-50 dark:bg-gray-900">
+            <div className="border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
               <div className="flex">
                 <button
                   onClick={() => setActiveTab('details')}
-                  className={`flex-1 py-3.5 text-sm font-semibold transition-all duration-200 border-b-2 ${
+                  className={`flex-1 py-3.5 text-sm font-semibold transition-all duration-200 border-b dark:border-gray-700-2 ${
                     activeTab === 'details'
-                      ? 'text-teal-600 border-teal-600 bg-white dark:bg-gray-800'
+                      ? 'text-teal-600 dark:text-teal-400 border-teal-600 bg-white dark:bg-gray-800'
                       : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
@@ -750,9 +750,9 @@ const CounselorSearchPage: React.FC = () => {
                 </button>
                 <button
                   onClick={() => setActiveTab('reviews')}
-                  className={`flex-1 py-3.5 text-sm font-semibold transition-all duration-200 border-b-2 ${
+                  className={`flex-1 py-3.5 text-sm font-semibold transition-all duration-200 border-b dark:border-gray-700-2 ${
                     activeTab === 'reviews'
-                      ? 'text-teal-600 border-teal-600 bg-white dark:bg-gray-800'
+                      ? 'text-teal-600 dark:text-teal-400 border-teal-600 bg-white dark:bg-gray-800'
                       : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
@@ -771,7 +771,7 @@ const CounselorSearchPage: React.FC = () => {
                   {/* About */}
                   <div>
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-2 flex items-center gap-2">
-                      <MessageCircle className="w-5 h-5 text-teal-600" />
+                      <MessageCircle className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                       About
                     </h3>
                     <p className="text-gray-600 dark:text-gray-300 leading-relaxed">{selectedCounselor.bio || 'No bio provided.'}</p>
@@ -779,23 +779,23 @@ const CounselorSearchPage: React.FC = () => {
 
                   {/* Stats Grid */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <div className="bg-teal-50 rounded-xl p-4 text-center">
-                      <Briefcase className="w-5 h-5 text-teal-600 mx-auto mb-1" />
+                    <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-4 text-center">
+                      <Briefcase className="w-5 h-5 text-teal-600 dark:text-teal-400 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.experience_years}</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">Years Exp</div>
                     </div>
-                    <div className="bg-teal-50 rounded-xl p-4 text-center">
-                      <Users className="w-5 h-5 text-teal-600 mx-auto mb-1" />
+                    <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-4 text-center">
+                      <Users className="w-5 h-5 text-teal-600 dark:text-teal-400 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.total_clients}</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">Clients</div>
                     </div>
-                    <div className="bg-teal-50 rounded-xl p-4 text-center">
-                      <Calendar className="w-5 h-5 text-teal-600 mx-auto mb-1" />
+                    <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-4 text-center">
+                      <Calendar className="w-5 h-5 text-teal-600 dark:text-teal-400 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{selectedCounselor.total_sessions}</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">Sessions</div>
                     </div>
-                    <div className="bg-teal-50 rounded-xl p-4 text-center">
-                      <Star className="w-5 h-5 text-teal-600 mx-auto mb-1" />
+                    <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-4 text-center">
+                      <Star className="w-5 h-5 text-teal-600 dark:text-teal-400 mx-auto mb-1" />
                       <div className="text-lg font-bold text-gray-800 dark:text-gray-100">{Number(selectedCounselor.rating).toFixed(1)}</div>
                       <div className="text-xs text-gray-500 dark:text-gray-400">Rating</div>
                     </div>
@@ -806,42 +806,42 @@ const CounselorSearchPage: React.FC = () => {
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Location</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium">
-                        <MapPin className="w-4 h-4 text-teal-600" />
+                        <MapPin className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         {selectedCounselor.city}{selectedCounselor.state ? `, ${selectedCounselor.state}` : ''}
                       </div>
                     </div>
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Session Mode</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium capitalize">
-                        <Video className="w-4 h-4 text-teal-600" />
+                        <Video className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         {selectedCounselor.session_mode === 'both' ? 'Online & In-Person' : selectedCounselor.session_mode}
                       </div>
                     </div>
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Session Fee</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium">
-                        <IndianRupee className="w-4 h-4 text-teal-600" />
+                        <IndianRupee className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         ₹{selectedCounselor.fee_range_min} - ₹{selectedCounselor.fee_range_max} / hr
                       </div>
                     </div>
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Timezone</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium">
-                        <Globe className="w-4 h-4 text-teal-600" />
+                        <Globe className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         {selectedCounselor.timezone}
                       </div>
                     </div>
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Email</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium">
-                        <MessageCircle className="w-4 h-4 text-teal-600" />
+                        <MessageCircle className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         {selectedCounselor.email}
                       </div>
                     </div>
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4">
                       <div className="text-xs text-gray-400 uppercase tracking-wide mb-1">Phone</div>
                       <div className="flex items-center gap-2 text-gray-800 dark:text-gray-100 font-medium">
-                        <Phone className="w-4 h-4 text-teal-600" />
+                        <Phone className="w-4 h-4 text-teal-600 dark:text-teal-400" />
                         {selectedCounselor.phone || 'Not provided'}
                       </div>
                     </div>
@@ -850,12 +850,12 @@ const CounselorSearchPage: React.FC = () => {
                   {/* Specializations */}
                   <div>
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
-                      <Brain className="w-5 h-5 text-teal-600" />
+                      <Brain className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                       Specializations
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {parseJSON(selectedCounselor.specializations).map((spec: string) => (
-                        <span key={spec} className="px-3 py-1.5 bg-teal-100 text-teal-700 rounded-full text-sm font-medium">
+                        <span key={spec} className="px-3 py-1.5 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm font-medium">
                           {spec}
                         </span>
                       ))}
@@ -869,7 +869,7 @@ const CounselorSearchPage: React.FC = () => {
                   {selectedCounselor.qualifications && (
                     <div>
                       <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
-                        <Award className="w-5 h-5 text-teal-600" />
+                        <Award className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                         Qualifications
                       </h3>
                       <div className="flex flex-wrap gap-2">
@@ -877,12 +877,12 @@ const CounselorSearchPage: React.FC = () => {
                           const quals = parseJSON(selectedCounselor.qualifications);
                           if (Array.isArray(quals) && quals.length > 0) {
                             return quals.map((q: string, i: number) => (
-                              <span key={i} className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">
+                              <span key={i} className="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">
                                 {q}
                               </span>
                             ));
                           }
-                          return <span className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-medium">{selectedCounselor.qualifications}</span>;
+                          return <span className="px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">{selectedCounselor.qualifications}</span>;
                         })()}
                       </div>
                     </div>
@@ -892,12 +892,12 @@ const CounselorSearchPage: React.FC = () => {
                   {selectedCounselor.certifications && parseJSON(selectedCounselor.certifications).length > 0 && (
                     <div>
                       <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
-                        <Award className="w-5 h-5 text-emerald-600" />
+                        <Award className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                         Certifications
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {parseJSON(selectedCounselor.certifications).map((cert: string, i: number) => (
-                          <span key={i} className="px-3 py-1.5 bg-emerald-50 text-emerald-700 rounded-full text-sm font-medium">
+                          <span key={i} className="px-3 py-1.5 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 rounded-full text-sm font-medium">
                             {cert}
                           </span>
                         ))}
@@ -909,12 +909,12 @@ const CounselorSearchPage: React.FC = () => {
                   {selectedCounselor.languages && parseJSON(selectedCounselor.languages).length > 0 && (
                     <div>
                       <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
-                        <Languages className="w-5 h-5 text-teal-600" />
+                        <Languages className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                         Languages
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {parseJSON(selectedCounselor.languages).map((lang: string, i: number) => (
-                          <span key={i} className="px-3 py-1.5 bg-violet-50 text-violet-700 rounded-full text-sm font-medium">
+                          <span key={i} className="px-3 py-1.5 bg-violet-50 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-full text-sm font-medium">
                             {lang}
                           </span>
                         ))}
@@ -923,7 +923,7 @@ const CounselorSearchPage: React.FC = () => {
                   )}
 
                   {/* Action Buttons */}
-                  <div className="flex gap-3 pt-4 border-t">
+                  <div className="flex gap-3 pt-4 border-t dark:border-gray-700">
                     <button
                       onClick={() => {
                         if (!user) {
@@ -940,7 +940,7 @@ const CounselorSearchPage: React.FC = () => {
                     </button>
                     <a
                       href={`tel:${selectedCounselor.phone}`}
-                      className="flex-1 border-2 border-teal-200 text-teal-700 py-3 px-4 rounded-xl font-semibold hover:bg-teal-50 flex items-center justify-center gap-2 transition-colors"
+                      className="flex-1 border-2 border-teal-200 dark:border-teal-800 text-teal-700 dark:text-teal-300 py-3 px-4 rounded-xl font-semibold hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 flex items-center justify-center gap-2 transition-colors"
                     >
                       <Phone className="w-5 h-5" />
                       Call Now
@@ -953,7 +953,7 @@ const CounselorSearchPage: React.FC = () => {
                   {/* Rating Summary */}
                   <div className="bg-gradient-to-r from-teal-50 to-emerald-50 rounded-xl p-5 flex items-center gap-6">
                     <div className="text-center">
-                      <div className="text-4xl font-bold text-teal-700">{Number(selectedCounselor.rating).toFixed(1)}</div>
+                      <div className="text-4xl font-bold text-teal-700 dark:text-teal-300">{Number(selectedCounselor.rating).toFixed(1)}</div>
                       <div className="mt-1">{renderStars(Math.round(selectedCounselor.rating), 'w-5 h-5')}</div>
                       <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">{reviews.length} review{reviews.length !== 1 ? 's' : ''}</div>
                     </div>
@@ -977,9 +977,9 @@ const CounselorSearchPage: React.FC = () => {
 
                   {/* Write Review Section */}
                   {user ? (
-                    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+                    <div className="bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5">
                       <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-3 flex items-center gap-2">
-                        <Star className="w-5 h-5 text-teal-600" />
+                        <Star className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                         Write a Review
                       </h4>
 
@@ -1006,7 +1006,7 @@ const CounselorSearchPage: React.FC = () => {
                           ))}
                         </div>
                         {reviewRating > 0 && (
-                          <span className="text-sm font-medium text-teal-600">
+                          <span className="text-sm font-medium text-teal-600 dark:text-teal-400">
                             {['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'][reviewRating]}
                           </span>
                         )}
@@ -1018,7 +1018,7 @@ const CounselorSearchPage: React.FC = () => {
                         value={reviewTitle}
                         onChange={(e) => setReviewTitle(e.target.value)}
                         placeholder="Review title (optional)"
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none mb-3"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none mb-3"
                       />
 
                       {/* Review Text */}
@@ -1027,7 +1027,7 @@ const CounselorSearchPage: React.FC = () => {
                         onChange={(e) => setReviewText(e.target.value)}
                         placeholder="Share your experience with this counselor..."
                         rows={3}
-                        className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none resize-none mb-3"
+                        className="w-full px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none resize-none mb-3"
                       />
 
                       <button
@@ -1040,9 +1040,9 @@ const CounselorSearchPage: React.FC = () => {
                       </button>
                     </div>
                   ) : (
-                    <div className="bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl p-5 text-center">
+                    <div className="bg-gray-50 dark:bg-gray-900 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5 text-center">
                       <p className="text-gray-600 dark:text-gray-300">
-                        <a href="/signin" className="text-teal-600 font-semibold hover:underline">Sign in</a>
+                        <a href="/signin" className="text-teal-600 dark:text-teal-400 font-semibold hover:underline">Sign in</a>
                         {' '}to write a review for this counselor
                       </p>
                     </div>
@@ -1063,7 +1063,7 @@ const CounselorSearchPage: React.FC = () => {
                     ) : (
                       <div className="space-y-4">
                         {reviews.map((rev) => (
-                          <div key={rev.id} className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
+                          <div key={rev.id} className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                             <div className="flex items-start justify-between">
                               <div>
                                 <div className="flex items-center gap-2 mb-1">
@@ -1082,7 +1082,7 @@ const CounselorSearchPage: React.FC = () => {
                               {user && user.id === rev.clientId && (
                                 <button
                                   onClick={() => handleDeleteReview(rev.id)}
-                                  className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                                  className="p-1.5 text-red-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg transition-colors"
                                   title="Delete your review"
                                 >
                                   <Trash2 className="w-4 h-4" />
@@ -1113,10 +1113,10 @@ const CounselorSearchPage: React.FC = () => {
           >
             {bookingSuccess ? (
               <div className="text-center py-10 px-6">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-8 h-8 text-green-600" />
+                <div className="w-16 h-16 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h4 className="text-xl font-bold text-green-700 mb-2">Session Booked!</h4>
+                <h4 className="text-xl font-bold text-green-700 dark:text-green-300 mb-2">Session Booked!</h4>
                 <p className="text-sm text-gray-600 dark:text-gray-300 mb-6">Your appointment has been scheduled. The counselor will confirm shortly.</p>
                 <button
                   onClick={() => { setShowBookingForm(false); setBookingSuccess(false); }}
@@ -1130,7 +1130,7 @@ const CounselorSearchPage: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-center justify-between mb-5">
                   <h4 className="text-lg font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                    <Calendar className="w-5 h-5 text-teal-600" />
+                    <Calendar className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                     Book a Session
                   </h4>
                   <button
@@ -1143,7 +1143,7 @@ const CounselorSearchPage: React.FC = () => {
                 </div>
 
                 {/* Counselor name */}
-                <div className="bg-teal-50 rounded-xl p-3 mb-5 flex items-center gap-3">
+                <div className="bg-teal-50 dark:bg-teal-900/30 rounded-xl p-3 mb-5 flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center text-white font-bold text-sm">
                     {selectedCounselor.name?.split(' ').map((n: string) => n[0]).join('')}
                   </div>
@@ -1163,7 +1163,7 @@ const CounselorSearchPage: React.FC = () => {
                       onChange={(e) => setBookingDate(e.target.value)}
                       min={new Date().toISOString().split('T')[0]}
                       title="Select date"
-                      className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
+                      className="w-full px-3 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
                     />
                   </div>
                   {/* Time */}
@@ -1174,7 +1174,7 @@ const CounselorSearchPage: React.FC = () => {
                       value={bookingTime}
                       onChange={(e) => setBookingTime(e.target.value)}
                       title="Select time"
-                      className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
+                      className="w-full px-3 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
                     />
                   </div>
                   {/* Session Type */}
@@ -1183,7 +1183,7 @@ const CounselorSearchPage: React.FC = () => {
                     <select
                       value={bookingSessionType}
                       onChange={(e) => setBookingSessionType(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
+                      className="w-full px-3 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
                       title="Session mode"
                     >
                       <option value="video">Video Call</option>
@@ -1198,7 +1198,7 @@ const CounselorSearchPage: React.FC = () => {
                     <select
                       value={bookingAppointmentType}
                       onChange={(e) => setBookingAppointmentType(e.target.value)}
-                      className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
+                      className="w-full px-3 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none bg-white dark:bg-gray-800"
                       title="Appointment type"
                     >
                       <option value="initial_consultation">Initial Consultation</option>
@@ -1218,14 +1218,14 @@ const CounselorSearchPage: React.FC = () => {
                     onChange={(e) => setBookingNotes(e.target.value)}
                     placeholder="Describe what you'd like to discuss in this session..."
                     rows={2}
-                    className="w-full px-3 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none resize-none bg-white dark:bg-gray-800"
+                    className="w-full px-3 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none resize-none bg-white dark:bg-gray-800"
                   />
                 </div>
 
                 {/* Fee Info */}
-                <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3 mb-5 flex items-center justify-between border border-gray-100 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-3 mb-5 flex items-center justify-between border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                   <span className="text-sm text-gray-600 dark:text-gray-300">Session Fee (1 hr)</span>
-                  <span className="text-lg font-bold text-teal-700 flex items-center">
+                  <span className="text-lg font-bold text-teal-700 dark:text-teal-300 flex items-center">
                     <IndianRupee className="w-4 h-4" />
                     {selectedCounselor.fee_range_min || '500'}.00
                   </span>

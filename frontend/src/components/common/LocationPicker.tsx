@@ -296,7 +296,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
                   onKeyDown={(e) => e.key === 'Enter' && handleSearch()}
                   onFocus={() => searchResults.length > 0 && setShowResults(true)}
                   placeholder={placeholder}
-                  className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white"
+                  className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-800 dark:border-gray-600 dark:text-white"
                 />
               </div>
               <button
@@ -346,7 +346,7 @@ export const LocationPicker: React.FC<LocationPickerProps> = ({
       <div className="relative" style={heightStyle}>
         {!isLoaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800 z-10">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-blue-500"></div>
           </div>
         )}
         <div ref={mapContainer} className="w-full h-full" />

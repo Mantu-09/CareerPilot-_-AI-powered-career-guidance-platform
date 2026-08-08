@@ -79,7 +79,7 @@ const StudyGroupCreatePage: React.FC = () => {
     return (
       <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4 pb-24 md:pb-0">
         <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-          className="bg-slate-800 border border-slate-700 rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
+          className="bg-slate-800 border dark:border-gray-700 border-slate-700 rounded-2xl p-8 max-w-md w-full text-center shadow-2xl">
 
           <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
             <Trophy className="w-8 h-8 text-white" />
@@ -148,7 +148,7 @@ const StudyGroupCreatePage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#0f172a] flex items-center justify-center p-4 pb-24 md:pb-0">
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-        className="bg-slate-800 border border-slate-700 rounded-2xl p-8 max-w-md w-full shadow-2xl">
+        className="bg-slate-800 border dark:border-gray-700 border-slate-700 rounded-2xl p-8 max-w-md w-full shadow-2xl">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center">
             <Trophy className="w-5 h-5 text-white" />
@@ -164,14 +164,14 @@ const StudyGroupCreatePage: React.FC = () => {
             <label className="block text-sm text-slate-300 mb-1">Paper ID *</label>
             <input value={paperId} onChange={e => setPaperId(e.target.value)}
               placeholder="Paste the paper UUID"
-              className="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
+              className="w-full bg-slate-900 border dark:border-gray-700 border-slate-600 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
           </div>
 
           <div>
             <label className="block text-sm text-slate-300 mb-1">Group Name (optional)</label>
             <input value={groupName} onChange={e => setGroupName(e.target.value)}
               placeholder="e.g. JEE Revision Squad"
-              className="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
+              className="w-full bg-slate-900 border dark:border-gray-700 border-slate-600 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500 transition-colors" />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -181,7 +181,7 @@ const StudyGroupCreatePage: React.FC = () => {
                 {(['en', 'hi'] as const).map(l => (
                   <button key={l} type="button" onClick={() => setLanguage(l)}
                     className={`flex-1 py-2 rounded-lg text-sm font-medium transition-colors ${
-                      language === l ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-400 border border-slate-600'
+                      language === l ? 'bg-blue-600 text-white' : 'bg-slate-900 text-slate-400 border dark:border-gray-700 border-slate-600'
                     }`}>
                     {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
                   </button>
@@ -193,7 +193,7 @@ const StudyGroupCreatePage: React.FC = () => {
                 <Clock className="w-3 h-3 inline mr-1" />Duration (min)
               </label>
               <select value={duration} onChange={e => setDuration(Number(e.target.value))}
-                className="w-full bg-slate-900 border border-slate-600 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
+                className="w-full bg-slate-900 border dark:border-gray-700 border-slate-600 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-blue-500">
                 {[30, 45, 60, 90, 120, 180].map(d => <option key={d} value={d}>{d} min</option>)}
               </select>
             </div>
@@ -203,7 +203,7 @@ const StudyGroupCreatePage: React.FC = () => {
 
           <button type="submit" disabled={loading}
             className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
-            {loading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Trophy className="w-4 h-4" /> Create Challenge</>}
+            {loading ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> : <><Trophy className="w-4 h-4" /> Create Challenge</>}
           </button>
         </form>
       </motion.div>

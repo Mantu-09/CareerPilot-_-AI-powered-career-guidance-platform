@@ -261,8 +261,8 @@ const CounselorOnboarding: React.FC = () => {
           animate={{ opacity: 1, scale: 1 }}
           className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-lg w-full text-center"
         >
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+          <div className="w-20 h-20 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">
             Application Submitted Successfully!
@@ -271,12 +271,12 @@ const CounselorOnboarding: React.FC = () => {
             Thank you for applying to become a counselor on CareerPilot. Our team will review your 
             application and verify your credentials within 2-3 business days.
           </p>
-          <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+          <div className="bg-yellow-50 dark:bg-yellow-900/30 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800 rounded-xl p-4 mb-6">
             <div className="flex items-start gap-3">
-              <AlertCircle className="w-5 h-5 text-yellow-600 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400 mt-0.5" />
               <div className="text-left">
-                <h3 className="font-semibold text-yellow-800">Verification Pending</h3>
-                <p className="text-sm text-yellow-700">
+                <h3 className="font-semibold text-yellow-800 dark:text-yellow-200">Verification Pending</h3>
+                <p className="text-sm text-yellow-700 dark:text-yellow-300">
                   Your profile will be visible to clients only after verification is complete.
                   You'll receive an email notification once approved.
                 </p>
@@ -292,7 +292,7 @@ const CounselorOnboarding: React.FC = () => {
             </button>
             <button
               onClick={() => navigate('/')}
-              className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+              className="w-full py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
             >
               Back to Home
             </button>
@@ -307,8 +307,8 @@ const CounselorOnboarding: React.FC = () => {
       <div className="max-w-3xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-100 rounded-full mb-4">
-            <Brain className="w-8 h-8 text-teal-600" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-teal-100 dark:bg-teal-900/40 rounded-full mb-4">
+            <Brain className="w-8 h-8 text-teal-600 dark:text-teal-400" />
           </div>
           <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100 mb-2">Counselor Application</h1>
           <p className="text-gray-600 dark:text-gray-400">Complete your profile to start counseling on CareerPilot</p>
@@ -336,10 +336,10 @@ const CounselorOnboarding: React.FC = () => {
 
         {/* Step Labels */}
         <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-8 px-4">
-          <span className={step === 1 ? 'text-teal-600 font-semibold' : ''}>Personal Info</span>
-          <span className={step === 2 ? 'text-teal-600 font-semibold' : ''}>Qualifications</span>
-          <span className={step === 3 ? 'text-teal-600 font-semibold' : ''}>Counseling Details</span>
-          <span className={step === 4 ? 'text-teal-600 font-semibold' : ''}>Verification</span>
+          <span className={step === 1 ? 'text-teal-600 dark:text-teal-400 font-semibold' : ''}>Personal Info</span>
+          <span className={step === 2 ? 'text-teal-600 dark:text-teal-400 font-semibold' : ''}>Qualifications</span>
+          <span className={step === 3 ? 'text-teal-600 dark:text-teal-400 font-semibold' : ''}>Counseling Details</span>
+          <span className={step === 4 ? 'text-teal-600 dark:text-teal-400 font-semibold' : ''}>Verification</span>
         </div>
 
         {/* Form Card */}
@@ -351,7 +351,7 @@ const CounselorOnboarding: React.FC = () => {
           className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-8"
         >
           {errors.submit && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-4 mb-6">
+            <div className="bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-xl p-4 mb-6">
               {errors.submit}
             </div>
           )}
@@ -360,7 +360,7 @@ const CounselorOnboarding: React.FC = () => {
           {step === 1 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <User className="w-5 h-5 text-teal-600" />
+                <User className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 Personal Information
               </h2>
 
@@ -372,7 +372,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                       errors.firstName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter first name"
@@ -386,7 +386,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                       errors.lastName ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter last name"
@@ -404,7 +404,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                    className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                       errors.phone ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter phone number"
@@ -423,7 +423,7 @@ const CounselorOnboarding: React.FC = () => {
                       name="city"
                       value={formData.city}
                       onChange={handleInputChange}
-                      className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                      className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                         errors.city ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                       }`}
                       placeholder="Enter city"
@@ -437,7 +437,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
-                    className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                    className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                       errors.state ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                   >
@@ -476,7 +476,7 @@ const CounselorOnboarding: React.FC = () => {
           {step === 2 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <Award className="w-5 h-5 text-teal-600" />
+                <Award className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 Professional Qualifications
               </h2>
 
@@ -486,7 +486,7 @@ const CounselorOnboarding: React.FC = () => {
                   name="qualifications"
                   value={formData.qualifications}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                     errors.qualifications ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
@@ -505,7 +505,7 @@ const CounselorOnboarding: React.FC = () => {
                   name="institution"
                   value={formData.institution}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                   placeholder="Enter institution name"
                 />
               </div>
@@ -517,7 +517,7 @@ const CounselorOnboarding: React.FC = () => {
                   name="licenseNumber"
                   value={formData.licenseNumber}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                   placeholder="e.g., RCI Registration Number"
                 />
               </div>
@@ -528,7 +528,7 @@ const CounselorOnboarding: React.FC = () => {
                   name="experience"
                   value={formData.experience}
                   onChange={handleInputChange}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                     errors.experience ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                 >
@@ -590,7 +590,7 @@ const CounselorOnboarding: React.FC = () => {
           {step === 3 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-teal-600" />
+                <MessageCircle className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 Counseling Details
               </h2>
 
@@ -608,7 +608,7 @@ const CounselorOnboarding: React.FC = () => {
                       onClick={() => handleMultiSelect('sessionModes', mode.value)}
                       className={`flex flex-col items-center gap-2 p-4 rounded-xl border-2 transition-colors ${
                         formData.sessionModes.includes(mode.value)
-                          ? 'border-teal-600 bg-teal-50 text-teal-700'
+                          ? 'border-teal-600 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
@@ -626,7 +626,7 @@ const CounselorOnboarding: React.FC = () => {
                   name="availability"
                   value={formData.availability}
                   onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500"
                 >
                   <option value="">Select availability</option>
                   <option value="weekdays">Weekdays Only</option>
@@ -645,7 +645,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="hourlyRate"
                     value={formData.hourlyRate}
                     onChange={handleInputChange}
-                    className={`w-full pl-12 pr-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
+                    className={`w-full pl-12 pr-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 ${
                       errors.hourlyRate ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                     }`}
                     placeholder="Enter session fee"
@@ -662,7 +662,7 @@ const CounselorOnboarding: React.FC = () => {
                   value={formData.bio}
                   onChange={handleInputChange}
                   rows={5}
-                  className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none ${
+                  className={`w-full px-4 py-3 border dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-teal-500 resize-none ${
                     errors.bio ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
                   }`}
                   placeholder="Tell clients about yourself, your counseling approach, specializations, and how you can help them..."
@@ -679,12 +679,12 @@ const CounselorOnboarding: React.FC = () => {
           {step === 4 && (
             <div className="space-y-6">
               <h2 className="text-xl font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-teal-600" />
+                <FileText className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                 Verification Documents
               </h2>
 
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-6">
-                <p className="text-blue-800 text-sm">
+              <div className="bg-blue-50 dark:bg-blue-900/30 border dark:border-gray-700 border-blue-200 dark:border-blue-800 rounded-xl p-4 mb-6">
+                <p className="text-blue-800 dark:text-blue-200 text-sm">
                   <strong>Why verification?</strong> We verify all counselors to ensure quality and safety for our clients. 
                   Your profile will only be visible after successful verification.
                 </p>
@@ -694,7 +694,7 @@ const CounselorOnboarding: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">ID Proof *</label>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Aadhar Card, PAN Card, Passport, or Driving License</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-teal-400 transition-colors cursor-pointer ${
-                  errors.idProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
+                  errors.idProof ? 'border-red-300 dark:border-red-700' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -717,7 +717,7 @@ const CounselorOnboarding: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Qualification Certificate *</label>
                 <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Degree certificate, diploma, or certification</p>
                 <div className={`border-2 border-dashed rounded-xl p-6 text-center hover:border-teal-400 transition-colors cursor-pointer ${
-                  errors.qualificationProof ? 'border-red-300' : 'border-gray-300 dark:border-gray-600'
+                  errors.qualificationProof ? 'border-red-300 dark:border-red-700' : 'border-gray-300 dark:border-gray-600'
                 }`}>
                   <input
                     type="file"
@@ -756,18 +756,18 @@ const CounselorOnboarding: React.FC = () => {
                 </div>
               </div>
 
-              <div className="space-y-3 pt-4 border-t">
+              <div className="space-y-3 pt-4 border-t dark:border-gray-700">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
                     name="agreeTerms"
                     checked={formData.agreeTerms}
                     onChange={handleInputChange}
-                    className="w-5 h-5 text-teal-600 rounded mt-0.5"
+                    className="w-5 h-5 text-teal-600 dark:text-teal-400 rounded mt-0.5"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">
-                    I agree to the <a href="/terms" className="text-teal-600 hover:underline">Terms of Service</a> and 
-                    <a href="/privacy" className="text-teal-600 hover:underline"> Privacy Policy</a>
+                    I agree to the <a href="/terms" className="text-teal-600 dark:text-teal-400 hover:underline">Terms of Service</a> and 
+                    <a href="/privacy" className="text-teal-600 dark:text-teal-400 hover:underline"> Privacy Policy</a>
                   </span>
                 </label>
                 {errors.agreeTerms && <p className="text-red-500 text-sm ml-8">{errors.agreeTerms}</p>}
@@ -778,7 +778,7 @@ const CounselorOnboarding: React.FC = () => {
                     name="agreeVerification"
                     checked={formData.agreeVerification}
                     onChange={handleInputChange}
-                    className="w-5 h-5 text-teal-600 rounded mt-0.5"
+                    className="w-5 h-5 text-teal-600 dark:text-teal-400 rounded mt-0.5"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">
                     I authorize CareerPilot to verify my documents and credentials. I confirm that all information 
@@ -791,12 +791,12 @@ const CounselorOnboarding: React.FC = () => {
           )}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-8 pt-6 border-t">
+          <div className="flex justify-between mt-8 pt-6 border-t dark:border-gray-700">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={prevStep}
-                className="flex items-center gap-2 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                className="flex items-center gap-2 px-6 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
               >
                 <ArrowLeft className="w-5 h-5" />
                 Previous

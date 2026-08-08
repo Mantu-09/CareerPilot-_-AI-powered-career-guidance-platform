@@ -75,7 +75,7 @@ const TeacherAnalytics: React.FC = () => {
               </button>
             ))}
           </div>
-          <button className="flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Download size={18} />
             Export
           </button>
@@ -84,13 +84,13 @@ const TeacherAnalytics: React.FC = () => {
 
       {/* Key Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <div className="p-2 bg-indigo-100 rounded-lg">
-              <Users className="w-5 h-5 text-indigo-600" />
+            <div className="p-2 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg">
+              <Users className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
             </div>
             <span className={`flex items-center gap-1 text-sm ${
-              analytics.studentGrowth >= 0 ? 'text-green-600' : 'text-red-600'
+              analytics.studentGrowth >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
             }`}>
               {analytics.studentGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
               {Math.abs(analytics.studentGrowth)}%
@@ -100,13 +100,13 @@ const TeacherAnalytics: React.FC = () => {
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Total Students</p>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <div className="p-2 bg-green-100 rounded-lg">
-              <Calendar className="w-5 h-5 text-green-600" />
+            <div className="p-2 bg-green-100 dark:bg-green-900/40 rounded-lg">
+              <Calendar className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
             <span className={`flex items-center gap-1 text-sm ${
-              analytics.sessionGrowth >= 0 ? 'text-green-600' : 'text-red-600'
+              analytics.sessionGrowth >= 0 ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
             }`}>
               {analytics.sessionGrowth >= 0 ? <ArrowUpRight size={16} /> : <ArrowDownRight size={16} />}
               {Math.abs(analytics.sessionGrowth)}%
@@ -116,12 +116,12 @@ const TeacherAnalytics: React.FC = () => {
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Total Sessions</p>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <div className="p-2 bg-yellow-100 rounded-lg">
-              <Star className="w-5 h-5 text-yellow-600" />
+            <div className="p-2 bg-yellow-100 dark:bg-yellow-900/40 rounded-lg">
+              <Star className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
             </div>
-            <span className="flex items-center gap-1 text-sm text-green-600">
+            <span className="flex items-center gap-1 text-sm text-green-600 dark:text-green-400">
               <ArrowUpRight size={16} />
               +{analytics.ratingChange}
             </span>
@@ -130,12 +130,12 @@ const TeacherAnalytics: React.FC = () => {
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Avg Rating</p>
         </div>
 
-        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-sm">
+        <div className="bg-white dark:bg-gray-800 p-5 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between mb-3">
-            <div className="p-2 bg-purple-100 rounded-lg">
-              <Target className="w-5 h-5 text-purple-600" />
+            <div className="p-2 bg-purple-100 dark:bg-purple-900/40 rounded-lg">
+              <Target className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             </div>
-            <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs rounded-full">Excellent</span>
+            <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-xs rounded-full">Excellent</span>
           </div>
           <p className="text-3xl font-bold text-gray-800 dark:text-gray-100">{analytics.completionRate}%</p>
           <p className="text-gray-500 dark:text-gray-400 text-sm mt-1">Completion Rate</p>
@@ -145,7 +145,7 @@ const TeacherAnalytics: React.FC = () => {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Main Chart */}
-        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
+        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Growth Overview</h3>
             <div className="flex items-center gap-2 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
@@ -186,7 +186,7 @@ const TeacherAnalytics: React.FC = () => {
         </div>
 
         {/* Conversion Stats */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Key Rates</h3>
           
           <div className="space-y-4">
@@ -229,7 +229,7 @@ const TeacherAnalytics: React.FC = () => {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
+            <div className="pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <div className="flex items-center gap-3">
                 <Clock className="w-5 h-5 text-gray-400" />
                 <div>
@@ -245,13 +245,13 @@ const TeacherAnalytics: React.FC = () => {
       {/* Subject Performance & Retention */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Subject Performance */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Subject Performance</h3>
           <div className="space-y-4">
             {subjectPerformance.map((subject, index) => (
               <div key={index} className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center">
-                  <BookOpen className="w-6 h-6 text-indigo-600" />
+                <div className="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center">
+                  <BookOpen className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between mb-1">
@@ -273,7 +273,7 @@ const TeacherAnalytics: React.FC = () => {
         </div>
 
         {/* Student Retention */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
+        <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-5">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-4">Student Retention</h3>
           <div className="flex items-center justify-center h-48">
             <div className="relative w-40 h-40">
@@ -320,10 +320,10 @@ const TeacherAnalytics: React.FC = () => {
       </div>
 
       {/* Recent Reviews */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm p-5">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm p-5">
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Recent Reviews</h3>
-          <button className="text-indigo-600 hover:text-indigo-800 text-sm">View All</button>
+          <button className="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 dark:text-indigo-200 text-sm">View All</button>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {recentReviews.map((review) => (

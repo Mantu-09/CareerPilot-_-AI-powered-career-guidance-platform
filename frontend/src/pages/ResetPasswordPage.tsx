@@ -91,7 +91,7 @@ const ResetPasswordPage: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-8">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 mb-6"
+            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to sign in
@@ -105,13 +105,13 @@ const ResetPasswordPage: React.FC = () => {
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm">
+            <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm">
               {error}
             </div>
           )}
 
           {successMessage && (
-            <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl p-3 mb-4 text-sm">
+            <div className="bg-green-50 dark:bg-green-900/20 border dark:border-gray-700 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl p-3 mb-4 text-sm">
               <p>{successMessage}</p>
               <Link to="/login" className="inline-block mt-2 font-semibold underline">
                 Return to sign in
@@ -170,7 +170,7 @@ const ResetPasswordPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 p-4">
+            <div className="rounded-xl bg-gray-50 dark:bg-gray-900/50 border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">
                 Password requirements
               </p>

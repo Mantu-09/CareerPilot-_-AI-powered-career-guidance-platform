@@ -27,7 +27,7 @@ const SoftProtectedRoute: React.FC<SoftProtectedRouteProps> = ({ children }) => 
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4" />
+          <div className="w-12 h-12 border-4 border-indigo-200 dark:border-indigo-800 border-t dark:border-gray-700-indigo-600 rounded-full animate-spin mx-auto mb-4" />
           <p className="text-gray-500 dark:text-gray-400 text-sm">Loading...</p>
         </div>
       </div>
@@ -75,7 +75,7 @@ const SoftProtectedRoute: React.FC<SoftProtectedRouteProps> = ({ children }) => 
 
           <button
             onClick={() => navigate(`/register?redirectTo=${redirectTo}`)}
-            className="w-full px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 font-medium rounded-xl transition-colors"
+            className="w-full px-6 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 font-medium rounded-xl transition-colors"
           >
             Create Free Account
           </button>

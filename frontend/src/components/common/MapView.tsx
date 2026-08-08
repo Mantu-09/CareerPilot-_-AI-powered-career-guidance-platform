@@ -322,7 +322,7 @@ export const MapView: React.FC<MapViewProps> = ({
       {/* Loading state */}
       {!isLoaded && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-100 dark:bg-gray-800 z-10">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
+          <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-blue-500"></div>
         </div>
       )}
       

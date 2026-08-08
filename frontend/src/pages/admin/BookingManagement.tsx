@@ -86,11 +86,11 @@ const BookingManagement: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'upcoming': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'completed': return 'bg-green-100 text-green-700 border-green-200';
-      case 'cancelled': return 'bg-red-100 text-red-700 border-red-200';
-      case 'no_show': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-      case 'rescheduled': return 'bg-purple-100 text-purple-700 border-purple-200';
+      case 'upcoming': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      case 'completed': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800';
+      case 'cancelled': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800';
+      case 'no_show': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+      case 'rescheduled': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
@@ -130,23 +130,23 @@ const BookingManagement: React.FC = () => {
           <p className="text-gray-600 dark:text-gray-400">Manage counseling session bookings</p>
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+          <div className="flex border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
             <button
               onClick={() => setViewMode('list')}
-              className={`px-3 py-2 text-sm ${viewMode === 'list' ? 'bg-primary-100 text-primary-600' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
+              className={`px-3 py-2 text-sm ${viewMode === 'list' ? 'bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
             >
               List
             </button>
             <button
               onClick={() => setViewMode('calendar')}
-              className={`px-3 py-2 text-sm ${viewMode === 'calendar' ? 'bg-primary-100 text-primary-600' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
+              className={`px-3 py-2 text-sm ${viewMode === 'calendar' ? 'bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300'}`}
             >
               Calendar
             </button>
           </div>
           <button
             onClick={fetchBookings}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -159,15 +159,15 @@ const BookingManagement: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Today's Bookings</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{stats.todayBookings}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <Calendar className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+              <Calendar className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
         </motion.div>
@@ -176,15 +176,15 @@ const BookingManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Upcoming</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.upcoming}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.upcoming}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <Clock className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+              <Clock className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
         </motion.div>
@@ -193,15 +193,15 @@ const BookingManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Completed</p>
-              <p className="text-2xl font-bold text-green-600">{stats.completed}</p>
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.completed}</p>
             </div>
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
+            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+              <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </motion.div>
@@ -210,22 +210,22 @@ const BookingManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Total Revenue</p>
               <p className="text-2xl font-bold text-gray-900 dark:text-white">{formatCurrency(stats.revenue)}</p>
             </div>
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <IndianRupee className="w-6 h-6 text-green-600" />
+            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+              <IndianRupee className="w-6 h-6 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -234,13 +234,13 @@ const BookingManagement: React.FC = () => {
               placeholder="Search by booking ID, student, or counselor..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
           </div>
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+            className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
             title="Filter by status"
             aria-label="Filter by status"
           >
@@ -254,7 +254,7 @@ const BookingManagement: React.FC = () => {
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+            className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
             title="Filter by type"
             aria-label="Filter by type"
           >
@@ -267,10 +267,10 @@ const BookingManagement: React.FC = () => {
       </div>
 
       {/* Bookings Table/List */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600"></div>
           </div>
         ) : filteredBookings.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
@@ -303,8 +303,8 @@ const BookingManagement: React.FC = () => {
                       </td>
                       <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center">
-                            <span className="text-xs font-medium text-primary-600">
+                          <div className="w-8 h-8 bg-primary-100 dark:bg-primary-900/40 rounded-full flex items-center justify-center">
+                            <span className="text-xs font-medium text-primary-600 dark:text-primary-400">
                               {booking.student.name.split(' ').map(n => n[0]).join('')}
                             </span>
                           </div>
@@ -344,14 +344,14 @@ const BookingManagement: React.FC = () => {
                         <span className="font-medium text-gray-900 dark:text-white">{formatCurrency(booking.amount)}</span>
                       </td>
                       <td className="px-4 py-4">
-                        <span className={`px-2 py-1 text-xs font-medium rounded-full border ${getStatusColor(booking.status)}`}>
+                        <span className={`px-2 py-1 text-xs font-medium rounded-full border dark:border-gray-700 ${getStatusColor(booking.status)}`}>
                           {booking.status.replace('_', ' ')}
                         </span>
                       </td>
                       <td className="px-4 py-4">
                         <button
                           onClick={() => { setSelectedBooking(booking); setShowModal(true); }}
-                          className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-600 rounded-lg"
+                          className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 rounded-lg"
                           title="View Details"
                         >
                           <Eye className="w-4 h-4" />
@@ -383,13 +383,13 @@ const BookingManagement: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-lg w-full max-h-[90vh] overflow-y-auto"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-200 dark:border-gray-700">
+              <div className="p-6 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Booking Details</h2>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{selectedBooking.bookingId}</p>
                   </div>
-                  <span className={`px-3 py-1 text-sm font-medium rounded-full border ${getStatusColor(selectedBooking.status)}`}>
+                  <span className={`px-3 py-1 text-sm font-medium rounded-full border dark:border-gray-700 ${getStatusColor(selectedBooking.status)}`}>
                     {selectedBooking.status.replace('_', ' ')}
                   </span>
                 </div>
@@ -400,8 +400,8 @@ const BookingManagement: React.FC = () => {
                 <div>
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Student Information</h3>
                   <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                    <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5 text-primary-600" />
+                    <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/40 rounded-full flex items-center justify-center">
+                      <User className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.student.name}</p>
@@ -415,8 +415,8 @@ const BookingManagement: React.FC = () => {
                 <div>
                   <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Counselor Information</h3>
                   <div className="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
-                    <div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
-                      <User className="w-5 h-5 text-green-600" />
+                    <div className="w-10 h-10 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center">
+                      <User className="w-5 h-5 text-green-600 dark:text-green-400" />
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{selectedBooking.counselor.name}</p>
@@ -448,7 +448,7 @@ const BookingManagement: React.FC = () => {
                     </div>
                     <div className="p-3 bg-gray-50 dark:bg-gray-900 rounded-xl">
                       <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Amount</p>
-                      <p className="font-medium text-green-600">{formatCurrency(selectedBooking.amount)}</p>
+                      <p className="font-medium text-green-600 dark:text-green-400">{formatCurrency(selectedBooking.amount)}</p>
                     </div>
                   </div>
                 </div>
@@ -457,7 +457,7 @@ const BookingManagement: React.FC = () => {
                 {selectedBooking.notes && (
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Notes</h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400 p-3 bg-yellow-50 rounded-xl">{selectedBooking.notes}</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 p-3 bg-yellow-50 dark:bg-yellow-900/30 rounded-xl">{selectedBooking.notes}</p>
                   </div>
                 )}
 
@@ -465,7 +465,7 @@ const BookingManagement: React.FC = () => {
                 {selectedBooking.feedback && (
                   <div>
                     <h3 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Student Feedback</h3>
-                    <div className="p-3 bg-green-50 rounded-xl">
+                    <div className="p-3 bg-green-50 dark:bg-green-900/30 rounded-xl">
                       <div className="flex items-center gap-1 mb-2">
                         {[...Array(5)].map((_, i) => (
                           <Star
@@ -480,7 +480,7 @@ const BookingManagement: React.FC = () => {
                 )}
               </div>
 
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => setShowModal(false)}
                   className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 rounded-xl hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600"
@@ -489,7 +489,7 @@ const BookingManagement: React.FC = () => {
                 </button>
                 {selectedBooking.status === 'upcoming' && (
                   <>
-                    <button className="px-4 py-2 text-red-600 bg-red-50 rounded-xl hover:bg-red-100">
+                    <button className="px-4 py-2 text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/30 rounded-xl hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40">
                       Cancel Booking
                     </button>
                     <button className="px-4 py-2 text-white bg-primary-600 rounded-xl hover:bg-primary-700">

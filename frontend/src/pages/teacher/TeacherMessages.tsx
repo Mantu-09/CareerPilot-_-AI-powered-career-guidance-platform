@@ -58,13 +58,13 @@ const TeacherMessages: React.FC = () => {
 
   return (
     <div className="h-[calc(100dvh-12rem)] md:h-[calc(100vh-12rem)]">
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 shadow-sm h-full flex overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-sm h-full flex overflow-hidden">
         {/* Conversations List */}
-        <div className={`w-full md:w-80 lg:w-96 border-r border-gray-100 dark:border-gray-700 flex flex-col ${
+        <div className={`w-full md:w-80 lg:w-96 border-r dark:border-gray-700 border-gray-100 dark:border-gray-700 flex flex-col ${
           showMobileChat ? 'hidden md:flex' : 'flex'
         }`}>
           {/* Search Header */}
-          <div className="p-4 border-b border-gray-100 dark:border-gray-700">
+          <div className="p-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
             <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">Messages</h2>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
@@ -73,7 +73,7 @@ const TeacherMessages: React.FC = () => {
                 placeholder="Search conversations..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
           </div>
@@ -85,15 +85,15 @@ const TeacherMessages: React.FC = () => {
                 key={conv.id}
                 onClick={() => handleConversationClick(conv)}
                 className={`p-4 flex items-center gap-3 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors relative ${
-                  selectedConversation?.id === conv.id ? 'bg-indigo-50' : ''
+                  selectedConversation?.id === conv.id ? 'bg-indigo-50 dark:bg-indigo-900/30' : ''
                 }`}
               >
                 {conv.pinned && (
                   <Pin className="absolute top-2 right-2 w-3 h-3 text-indigo-500" />
                 )}
                 <div className="relative">
-                  <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
-                    <User className="w-6 h-6 text-indigo-600" />
+                  <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                    <User className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
                   </div>
                   {conv.online && (
                     <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
@@ -125,7 +125,7 @@ const TeacherMessages: React.FC = () => {
           {selectedConversation ? (
             <>
               {/* Chat Header */}
-              <div className="p-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+              <div className="p-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <button 
                     onClick={() => setShowMobileChat(false)}
@@ -134,8 +134,8 @@ const TeacherMessages: React.FC = () => {
                     <ChevronLeft size={20} />
                   </button>
                   <div className="relative">
-                    <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                      <User className="w-5 h-5 text-indigo-600" />
+                    <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                      <User className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                     </div>
                     {selectedConversation.online && (
                       <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-white"></div>
@@ -163,7 +163,7 @@ const TeacherMessages: React.FC = () => {
                       <MoreVertical size={20} />
                     </button>
                     {showContextMenu === 'header' && (
-                      <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700 py-2 z-10">
+                      <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700 py-2 z-10">
                         <button className="w-full px-4 py-2 text-left text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 flex items-center gap-2">
                           <Pin size={16} />
                           Pin conversation
@@ -176,7 +176,7 @@ const TeacherMessages: React.FC = () => {
                           <Archive size={16} />
                           Archive chat
                         </button>
-                        <button className="w-full px-4 py-2 text-left text-red-600 hover:bg-red-50 flex items-center gap-2">
+                        <button className="w-full px-4 py-2 text-left text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 flex items-center gap-2">
                           <Trash2 size={16} />
                           Delete chat
                         </button>
@@ -224,7 +224,7 @@ const TeacherMessages: React.FC = () => {
               </div>
 
               {/* Message Input */}
-              <div className="p-4 border-t border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
+              <div className="p-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800">
                 <div className="flex items-center gap-3">
  <button className="p-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                     <Paperclip size={20} />
@@ -239,7 +239,7 @@ const TeacherMessages: React.FC = () => {
                       value={messageText}
                       onChange={(e) => setMessageText(e.target.value)}
                       onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent pr-12"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-full focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent pr-12"
                     />
                     <button className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 dark:text-gray-300">
                       <Smile size={20} />

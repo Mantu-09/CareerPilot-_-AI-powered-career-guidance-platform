@@ -419,7 +419,7 @@ const StudyPlannerPage: React.FC = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-2xl p-4 border border-white/20"
+                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-2xl p-4 border dark:border-gray-700 border-white/20"
               >
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-r ${stat.color} flex items-center justify-center mb-2`}>
                   <stat.icon className="w-5 h-5 text-white" />
@@ -464,7 +464,7 @@ const StudyPlannerPage: React.FC = () => {
       </AnimatePresence>
 
       {/* Navigation Tabs */}
-      <div className="sticky top-16 z-30 bg-white dark:bg-gray-800/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
+      <div className="sticky top-16 z-30 bg-white dark:bg-gray-800/80 backdrop-blur-sm border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex gap-1 py-2 overflow-x-auto">
             {[
@@ -479,7 +479,7 @@ const StudyPlannerPage: React.FC = () => {
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-lg font-medium whitespace-nowrap transition-all touch-manipulation ${
                   activeTab === tab.id
-                    ? 'bg-primary-100 text-primary-600'
+                    ? 'bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                 }`}
               >
@@ -514,7 +514,7 @@ const StudyPlannerPage: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center py-16 bg-white dark:bg-gray-800 rounded-3xl shadow-soft"
               >
-                <div className="w-20 h-20 mx-auto bg-primary-100 rounded-full flex items-center justify-center mb-4">
+                <div className="w-20 h-20 mx-auto bg-primary-100 dark:bg-primary-900/40 rounded-full flex items-center justify-center mb-4">
                   <Target className="w-10 h-10 text-primary-500" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">No Goals Yet</h3>
@@ -547,7 +547,7 @@ const StudyPlannerPage: React.FC = () => {
                         <div className="flex gap-2">
                           <button
                             onClick={() => deleteGoal(goal.id)}
-                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg transition-colors"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -558,7 +558,7 @@ const StudyPlannerPage: React.FC = () => {
                       <div className="mb-4">
                         <div className="flex items-center justify-between text-sm mb-2">
                           <span className="text-gray-600 dark:text-gray-300">Progress</span>
-                          <span className="font-semibold text-primary-600">{goal.progress}%</span>
+                          <span className="font-semibold text-primary-600 dark:text-primary-400">{goal.progress}%</span>
                         </div>
                         <div className="h-3 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                           <motion.div
@@ -577,7 +577,7 @@ const StudyPlannerPage: React.FC = () => {
                             key={milestone.id}
                             onClick={() => toggleMilestone(goal.id, milestone.id)}
                             className={`flex items-center gap-3 p-2 rounded-lg cursor-pointer transition-colors ${
-                              milestone.completed ? 'bg-green-50' : 'bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
+                              milestone.completed ? 'bg-green-50 dark:bg-green-900/30' : 'bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                             }`}
                           >
                             <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
@@ -595,7 +595,7 @@ const StudyPlannerPage: React.FC = () => {
                         {goal.milestones.length > 3 && (
                           <button
                             onClick={() => setSelectedGoal(goal)}
-                            className="text-sm text-primary-600 hover:text-primary-700"
+                            className="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 dark:text-primary-300"
                           >
                             +{goal.milestones.length - 3} more milestones
                           </button>
@@ -615,7 +615,7 @@ const StudyPlannerPage: React.FC = () => {
                         )}
                         <button
                           onClick={() => setSelectedGoal(goal)}
-                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                          className="flex-1 flex items-center justify-center gap-2 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-xl transition-colors"
                         >
                           <Edit3 className="w-4 h-4" />
                           View Details
@@ -624,15 +624,15 @@ const StudyPlannerPage: React.FC = () => {
                     </div>
 
                     {/* Footer Stats */}
-                    <div className="px-6 py-3 bg-gray-50 dark:bg-gray-900 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between text-sm">
+                    <div className="px-6 py-3 bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between text-sm">
                       <span className="text-gray-600 dark:text-gray-300">
                         <Calendar className="w-4 h-4 inline mr-1" />
                         Target: {new Date(goal.targetDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                       </span>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${
-                        goal.priority === 'high' ? 'bg-red-100 text-red-600' :
-                        goal.priority === 'medium' ? 'bg-yellow-100 text-yellow-600' :
-                        'bg-green-100 text-green-600'
+                        goal.priority === 'high' ? 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400' :
+                        goal.priority === 'medium' ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-600 dark:text-yellow-400' :
+                        'bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400'
                       }`}>
                         {goal.priority.charAt(0).toUpperCase() + goal.priority.slice(1)} Priority
                       </span>
@@ -741,7 +741,7 @@ const StudyPlannerPage: React.FC = () => {
 
             {sessions.length === 0 ? (
               <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-3xl shadow-soft">
-                <div className="w-20 h-20 mx-auto bg-purple-100 rounded-full flex items-center justify-center mb-4">
+                <div className="w-20 h-20 mx-auto bg-purple-100 dark:bg-purple-900/40 rounded-full flex items-center justify-center mb-4">
                   <BarChart3 className="w-10 h-10 text-purple-500" />
                 </div>
                 <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">No Study Sessions Yet</h3>
@@ -793,7 +793,7 @@ const StudyPlannerPage: React.FC = () => {
                           className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-xl"
                         >
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-primary-100 rounded-xl flex items-center justify-center">
+                            <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
                               <BookOpen className="w-5 h-5 text-primary-500" />
                             </div>
                             <div>
@@ -836,7 +836,7 @@ const StudyPlannerPage: React.FC = () => {
                     >
                       <div className="flex items-center gap-3 mb-2">
                         <span className="text-2xl">{item.icon}</span>
-                        <h4 className="font-medium text-gray-800 dark:text-gray-100 group-hover:text-primary-600 transition-colors">
+                        <h4 className="font-medium text-gray-800 dark:text-gray-100 group-hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 transition-colors">
                           {item.name}
                         </h4>
                       </div>
@@ -851,11 +851,11 @@ const StudyPlannerPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-3xl p-8 border border-yellow-200"
+              className="bg-gradient-to-r from-yellow-50 to-orange-50 rounded-3xl p-8 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Lightbulb className="w-6 h-6 text-yellow-600" />
+                <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/40 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Lightbulb className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-3">Study Tips for Success</h3>
@@ -895,7 +895,7 @@ const StudyPlannerPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-6 flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300"
+              className="mb-6 flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-300"
             >
               <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
               <p className="text-sm">{aiPlanError}</p>
@@ -1001,13 +1001,13 @@ const StudyPlannerPage: React.FC = () => {
                         className={`flex-shrink-0 px-4 py-2 min-h-[44px] rounded-xl font-medium text-sm transition-all touch-manipulation ${
                           isActive
                             ? 'bg-violet-600 text-white shadow-md shadow-violet-500/30'
-                            : 'bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-violet-400 hover:text-violet-600'
+                            : 'bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:border-violet-400 hover:text-violet-600 dark:hover:text-violet-300 dark:text-violet-400'
                         }`}
                       >
                         Week {w.week}
                         {wDone > 0 && (
                           <span className={`ml-1.5 text-[10px] px-1.5 py-0.5 rounded-full ${
-                            isActive ? 'bg-white dark:bg-gray-800/20 text-white' : 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
+                            isActive ? 'bg-white dark:bg-gray-800/20 text-white' : 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 dark:bg-green-900/30 dark:text-green-400'
                           }`}>
                             {wDone}/{wTasks.length}
                           </span>
@@ -1026,14 +1026,14 @@ const StudyPlannerPage: React.FC = () => {
                     className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden"
                   >
                     {/* Week header */}
-                    <div className="px-6 py-4 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+                    <div className="px-6 py-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
                       <div>
                         <h3 className="font-bold text-gray-800 dark:text-gray-100 text-lg">Week {currentWeekData.week}</h3>
                         <p className="text-sm text-gray-500 dark:text-gray-400">{currentWeekData.theme}</p>
                       </div>
                       <div className="text-right">
                         <span className={`text-sm font-semibold ${
-                          completedCount === weekTasks.length && weekTasks.length > 0 ? 'text-green-600' : 'text-violet-600'
+                          completedCount === weekTasks.length && weekTasks.length > 0 ? 'text-green-600 dark:text-green-400' : 'text-violet-600 dark:text-violet-400'
                         }`}>
                           {completedCount}/{weekTasks.length} tasks
                         </span>
@@ -1061,7 +1061,7 @@ const StudyPlannerPage: React.FC = () => {
                               animate={{ opacity: 1 }}
                               transition={{ delay: idx * 0.04 }}
                               className={`flex items-start gap-4 px-6 py-4 transition-colors ${
-                                done ? 'bg-green-50/60 dark:bg-green-900/10' : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/30'
+                                done ? 'bg-green-50 dark:bg-green-900/30/60 dark:bg-green-900/10' : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700/30'
                               }`}
                             >
                               <button
@@ -1116,7 +1116,7 @@ const StudyPlannerPage: React.FC = () => {
                 <div className="text-center pt-2">
                   <button
                     onClick={() => navigate('/ai-chat?q=Create+a+detailed+study+plan+for+me+with+weekly+tasks')}
-                    className="text-sm text-violet-600 hover:text-violet-700 dark:text-violet-400 font-medium underline underline-offset-2"
+                    className="text-sm text-violet-600 dark:text-violet-400 hover:text-violet-700 dark:hover:text-violet-300 dark:text-violet-400 font-medium underline underline-offset-2"
                   >
                     Ask AI for a new plan
                   </button>
@@ -1179,7 +1179,7 @@ const StudyPlannerPage: React.FC = () => {
                       type="text"
                       name="title"
                       required
-                      className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-4 py-2 text-base border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="e.g., Complete JEE Preparation"
                     />
                   </div>
@@ -1189,7 +1189,7 @@ const StudyPlannerPage: React.FC = () => {
                     <textarea
                       name="description"
                       rows={3}
-                      className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="w-full px-4 py-2 text-base border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       placeholder="Describe your goal..."
                     ></textarea>
                   </div>
@@ -1201,14 +1201,14 @@ const StudyPlannerPage: React.FC = () => {
                         type="date"
                         name="targetDate"
                         required
-                        className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        className="w-full px-4 py-2 text-base border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       />
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
                       <select
                         name="category"
-                        className="w-full px-4 py-2 text-base border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                        className="w-full px-4 py-2 text-base border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       >
                         <option value="Engineering">Engineering</option>
                         <option value="Medical">Medical</option>
@@ -1230,7 +1230,7 @@ const StudyPlannerPage: React.FC = () => {
                             name="priority"
                             value={priority}
                             defaultChecked={priority === 'medium'}
-                            className="text-primary-600 focus:ring-primary-500"
+                            className="text-primary-600 dark:text-primary-400 focus:ring-primary-500"
                           />
                           <span className="capitalize">{priority}</span>
                         </label>
@@ -1242,7 +1242,7 @@ const StudyPlannerPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowAddGoal(false)}
-                      className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                      className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                     >
                       Cancel
                     </button>
@@ -1295,7 +1295,7 @@ const StudyPlannerPage: React.FC = () => {
                 <div className="mb-6">
                   <div className="flex items-center justify-between text-sm mb-2">
                     <span className="font-medium text-gray-700 dark:text-gray-300">Overall Progress</span>
-                    <span className="font-bold text-primary-600">{selectedGoal.progress}%</span>
+                    <span className="font-bold text-primary-600 dark:text-primary-400">{selectedGoal.progress}%</span>
                   </div>
                   <div className="h-4 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
                     <div
@@ -1314,7 +1314,7 @@ const StudyPlannerPage: React.FC = () => {
                         key={milestone.id}
                         onClick={() => toggleMilestone(selectedGoal.id, milestone.id)}
                         className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-colors dark:hover:bg-gray-700 ${
-                          milestone.completed ? 'bg-green-50' : 'bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
+                          milestone.completed ? 'bg-green-50 dark:bg-green-900/30' : 'bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700'
                         }`}
                       >
                         <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${
@@ -1353,7 +1353,7 @@ const StudyPlannerPage: React.FC = () => {
                   )}
                   <button
                     onClick={() => setSelectedGoal(null)}
-                    className="flex-1 px-4 py-3 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-xl transition-colors"
+                    className="flex-1 px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-xl transition-colors"
                   >
                     Close
                   </button>

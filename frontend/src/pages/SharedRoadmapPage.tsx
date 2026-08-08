@@ -35,7 +35,7 @@ const SharedRoadmapPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-violet-50/40 to-purple-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 pb-24 md:pb-0">
       {/* â”€â”€ Minimal Header â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
-      <header className="bg-white dark:bg-gray-800/80 dark:bg-gray-900/80 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20">
+      <header className="bg-white dark:bg-gray-800/80 dark:bg-gray-900/80 backdrop-blur-sm border-b dark:border-gray-700 border-gray-200 dark:border-gray-800 sticky top-0 z-20">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
           <Link to="/" className="flex items-center gap-2 group touch-manipulation">
             <div className="w-8 h-8 bg-gradient-to-br from-violet-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-violet-400/30 transition-shadow">
@@ -119,7 +119,7 @@ const SharedRoadmapPage: React.FC = () => {
             </div>
 
             {/* CTA Banner */}
-            <div className="mt-8 rounded-2xl border border-violet-200 dark:border-violet-800/50 bg-gradient-to-br from-violet-600 to-purple-700 p-6 text-center shadow-lg shadow-violet-500/10">
+            <div className="mt-8 rounded-2xl border dark:border-gray-700 border-violet-200 dark:border-violet-800/50 bg-gradient-to-br from-violet-600 to-purple-700 p-6 text-center shadow-lg shadow-violet-500/10">
               <p className="text-violet-100 text-xs font-medium uppercase tracking-wider mb-1">
                 This career roadmap was created with
               </p>
@@ -129,7 +129,7 @@ const SharedRoadmapPage: React.FC = () => {
               </p>
               <Link
                 to="/ai-chat"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-violet-700 font-bold text-sm hover:bg-violet-50 transition-colors shadow-md touch-manipulation h-11"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-gray-800 text-violet-700 dark:text-violet-300 font-bold text-sm hover:bg-violet-50 dark:hover:bg-violet-900/30 dark:bg-violet-900/30 transition-colors shadow-md touch-manipulation h-11"
               >
                 Get Your Free Career Guidance
                 <ArrowRight className="w-4 h-4" />

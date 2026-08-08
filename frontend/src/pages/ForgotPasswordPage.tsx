@@ -53,7 +53,7 @@ const ForgotPasswordPage: React.FC = () => {
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-8">
           <Link
             to="/login"
-            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 mb-6"
+            className="inline-flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to sign in
@@ -61,7 +61,7 @@ const ForgotPasswordPage: React.FC = () => {
 
           <div className="mb-6">
             <div className="w-12 h-12 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center mb-4">
-              <ShieldCheck className="w-6 h-6 text-primary-600" />
+              <ShieldCheck className="w-6 h-6 text-primary-600 dark:text-primary-400" />
             </div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Reset your password</h1>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
@@ -70,13 +70,13 @@ const ForgotPasswordPage: React.FC = () => {
           </div>
 
           {error && (
-            <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm">
+            <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-700 dark:text-red-400 rounded-xl p-3 mb-4 text-sm">
               {error}
             </div>
           )}
 
           {successMessage && (
-            <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl p-3 mb-4 text-sm space-y-2">
+            <div className="bg-green-50 dark:bg-green-900/20 border dark:border-gray-700 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-xl p-3 mb-4 text-sm space-y-2">
               <p>{successMessage}</p>
               {devResetUrl && (
                 <p>

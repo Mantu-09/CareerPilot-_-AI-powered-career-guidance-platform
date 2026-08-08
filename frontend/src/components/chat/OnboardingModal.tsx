@@ -58,7 +58,7 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({
       animate={{ opacity: 1, scale: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.92, y: 20 }}
       transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-      className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-md overflow-hidden"
+      className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 w-full max-w-md overflow-hidden"
     >
       {/* Progress bar */}
       <div className="h-1 bg-gray-100 dark:bg-gray-800">
@@ -147,7 +147,7 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({
                   value={data.city}
                   onChange={(e) => onSelect('city', e.target.value)}
                   placeholder="e.g., Mumbai, Delhi, Kota..."
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-sm"
+                  className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all text-sm"
                   autoFocus
                 />
                 <button
@@ -173,7 +173,7 @@ const OnboardingModal: React.FC<OnboardingModalProps> = ({
         </AnimatePresence>
 
         {/* Footer */}
-        <div className="flex items-center justify-between mt-5 pt-4 border-t border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between mt-5 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-800">
           {step > 1 ? (
             <button
               onClick={onBack}

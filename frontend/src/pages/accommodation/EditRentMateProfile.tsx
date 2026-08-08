@@ -64,9 +64,9 @@ const EMPTY: FormData = {
 };
 
 // ── Shared input styles ──────────────────────────────────────────────────────
-const inputCls = 'w-full px-3 py-2.5 bg-slate-50 dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm transition-all';
+const inputCls = 'w-full px-3 py-2.5 bg-slate-50 dark:bg-gray-700 border dark:border-gray-700 border-slate-200 dark:border-gray-600 rounded-xl text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm transition-all';
 const labelCls = 'block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide mb-1.5';
-const sectionCls = 'bg-white dark:bg-gray-800 rounded-2xl p-5 border border-slate-100 dark:border-gray-700 shadow-sm';
+const sectionCls = 'bg-white dark:bg-gray-800 rounded-2xl p-5 border dark:border-gray-700 border-slate-100 dark:border-gray-700 shadow-sm';
 const sectionTitle = 'text-base font-bold text-slate-800 dark:text-white mb-4 flex items-center gap-2';
 
 const SelectField: React.FC<{ label: string; value: string; onChange: (v: string) => void; options: { v: string; l: string }[] }> =
@@ -364,7 +364,7 @@ const EditRentMateProfile: React.FC = () => {
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-xl bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-gray-600 transition-colors flex-shrink-0">
+          <button onClick={() => navigate(-1)} className="p-2 rounded-xl bg-slate-100 dark:bg-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 dark:bg-slate-900/50 dark:hover:bg-gray-600 transition-colors flex-shrink-0">
             <ArrowLeft size={18} />
           </button>
           <div className="flex-1 min-w-0">
@@ -374,7 +374,7 @@ const EditRentMateProfile: React.FC = () => {
           {/* Save / Cancel in header */}
           <div className="flex gap-2 flex-shrink-0">
             <button type="button" onClick={() => navigate(-1)}
-              className="px-3 py-2 rounded-xl border border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-700 transition-colors">
+              className="px-3 py-2 rounded-xl border dark:border-gray-700 border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700 transition-colors">
               Cancel
             </button>
             <button type="button" onClick={handleSave} disabled={saving}
@@ -389,7 +389,7 @@ const EditRentMateProfile: React.FC = () => {
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl mb-5 text-sm text-red-700 dark:text-red-300">
+              className="flex items-start gap-3 p-4 bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-2xl mb-5 text-sm text-red-700 dark:text-red-300">
               <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
               <span>{error}</span>
               <button onClick={() => setError('')} className="ml-auto"><X size={14} /></button>
@@ -397,7 +397,7 @@ const EditRentMateProfile: React.FC = () => {
           )}
           {success && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-200 dark:border-emerald-800 rounded-2xl mb-5 text-sm text-emerald-700 dark:text-emerald-300">
+              className="flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-900/20 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-2xl mb-5 text-sm text-emerald-700 dark:text-emerald-300">
               <Check size={16} />
               {success}
             </motion.div>
@@ -534,7 +534,7 @@ const EditRentMateProfile: React.FC = () => {
                 { v: 'rarely', l: 'Rarely' }, { v: 'never', l: 'Never' },
               ]} />
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100 dark:border-gray-700">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t dark:border-gray-700 border-slate-100 dark:border-gray-700">
               <Toggle label="Work from Home" desc="I primarily work from home" value={form.work_from_home} onChange={v => set('work_from_home', v)} />
               <Toggle label="Pet Friendly" desc="OK with roommate having pets" value={form.pet_friendly} onChange={v => set('pet_friendly', v)} />
               <Toggle label="I Have Pets" value={form.has_pets} onChange={v => set('has_pets', v)} />
@@ -555,7 +555,7 @@ const EditRentMateProfile: React.FC = () => {
               <div className="flex gap-3 flex-wrap">
                 {(['introvert', 'ambivert', 'extrovert'] as const).map(p => (
                   <button key={p} type="button" onClick={() => set('personality_type', p)}
-                    className={`px-4 py-2 rounded-xl text-sm font-medium capitalize transition-all border ${form.personality_type === p ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200 dark:shadow-indigo-900' : 'border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 hover:border-indigo-400'}`}>
+                    className={`px-4 py-2 rounded-xl text-sm font-medium capitalize transition-all border dark:border-gray-700 ${form.personality_type === p ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-200 dark:shadow-indigo-900' : 'border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 hover:border-indigo-400'}`}>
                     {p}
                   </button>
                 ))}
@@ -590,7 +590,7 @@ const EditRentMateProfile: React.FC = () => {
         {/* Bottom Save button (secondary — for convenience after scrolling) */}
         <div className="mt-6 flex gap-3">
           <button type="button" onClick={() => navigate(-1)}
-            className="flex-1 py-3 rounded-xl border border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-700 transition-colors">
+            className="flex-1 py-3 rounded-xl border dark:border-gray-700 border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700 transition-colors">
             Cancel
           </button>
           <button type="button" onClick={handleSave} disabled={saving}

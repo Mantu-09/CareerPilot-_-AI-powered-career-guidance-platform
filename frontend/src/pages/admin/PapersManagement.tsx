@@ -23,7 +23,7 @@ const CATS = [
     accentText: 'text-blue-600 dark:text-blue-400',
     accentBtn: 'bg-blue-600 hover:bg-blue-700',
     description: 'Class 10, 11 & 12 papers from CBSE, ICSE and State Boards',
-    badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
+    badge: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 dark:bg-blue-900/40 dark:text-blue-300',
   },
   {
     slug: 'competitive',
@@ -37,7 +37,7 @@ const CATS = [
     accentText: 'text-orange-600 dark:text-orange-400',
     accentBtn: 'bg-orange-600 hover:bg-orange-700',
     description: 'JEE, NEET, UPSC, SSC, Banking and more',
-    badge: 'bg-orange-100 text-orange-800 dark:bg-orange-900/40 dark:text-orange-300',
+    badge: 'bg-orange-100 dark:bg-orange-900/40 text-orange-800 dark:text-orange-200 dark:bg-orange-900/40 dark:text-orange-300',
   },
   {
     slug: 'college',
@@ -51,7 +51,7 @@ const CATS = [
     accentText: 'text-purple-600 dark:text-purple-400',
     accentBtn: 'bg-purple-600 hover:bg-purple-700',
     description: 'B.Tech, BCA, MBA, MCA, B.Sc semester papers',
-    badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300',
+    badge: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-200 dark:bg-purple-900/40 dark:text-purple-300',
   },
 ];
 
@@ -117,7 +117,7 @@ const PapersManagement: React.FC = () => {
 
   if (loading) return (
     <div className="flex items-center justify-center h-96">
-      <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600" />
+      <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-indigo-600" />
     </div>
   );
 
@@ -137,7 +137,7 @@ const PapersManagement: React.FC = () => {
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <button onClick={() => { setActiveView('overview'); setSearch(''); }}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 text-sm transition-all">
+              className="flex items-center gap-2 px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 text-sm transition-all">
               ← Back
             </button>
             <div>
@@ -158,13 +158,13 @@ const PapersManagement: React.FC = () => {
         <div className="relative max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
           <input type="text" placeholder="Search papers..." value={search} onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+            className="w-full pl-10 pr-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
 
         {/* Table */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden shadow-sm">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-900/50 border-b border-gray-100 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-900/50 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <tr>
                 {['Title', 'Subject / Board', 'Year', 'Language', 'Practice', 'Downloads', 'Status', 'Actions'].map(h => (
                   <th key={h} className={`px-4 py-3 text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider ${h === 'Actions' ? 'text-right' : 'text-left'}`}>{h}</th>
@@ -197,14 +197,14 @@ const PapersManagement: React.FC = () => {
                   </td>
                   <td className="px-4 py-4">
                     {paper.hasDigitalExam
-                      ? <span className="px-2 py-0.5 rounded-full text-xs bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300 font-semibold">✓ Yes</span>
+                      ? <span className="px-2 py-0.5 rounded-full text-xs bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 dark:bg-violet-900/40 dark:text-violet-300 font-semibold">✓ Yes</span>
                       : <span className="px-2 py-0.5 rounded-full text-xs bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400">No</span>}
                   </td>
                   <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{(paper.downloadCount || 0).toLocaleString()}</td>
                   <td className="px-4 py-4">
                     <button onClick={() => handleToggleStatus(paper)}
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${paper.isActive
-                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 hover:bg-emerald-200'
+                        ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800 dark:bg-emerald-900/50'
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600'}`}>
                       {paper.isActive ? 'Active' : 'Draft'}
                     </button>
@@ -212,15 +212,15 @@ const PapersManagement: React.FC = () => {
                   <td className="px-4 py-4">
                     <div className="flex items-center justify-end gap-1">
                       <button onClick={() => navigate(`/admin/papers/${paper.id}/edit`)}
-                        className="p-2 text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/30 rounded-lg transition-all" title="Edit">
+                        className="p-2 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950/30 rounded-lg transition-all" title="Edit">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button onClick={() => navigate(`/admin/papers/${paper.id}/questions`)}
-                        className="p-2 text-gray-400 hover:text-violet-600 hover:bg-violet-50 dark:hover:bg-violet-950/30 rounded-lg transition-all" title="Manage Questions">
+                        className="p-2 text-gray-400 hover:text-violet-600 dark:hover:text-violet-300 dark:text-violet-400 hover:bg-violet-50 dark:hover:bg-violet-900/30 dark:bg-violet-900/30 dark:hover:bg-violet-950/30 rounded-lg transition-all" title="Manage Questions">
                         <BookOpen className="w-4 h-4" />
                       </button>
                       <button onClick={() => handleDelete(paper.id)}
-                        className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 rounded-lg transition-all" title="Delete">
+                        className="p-2 text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 dark:hover:bg-red-950/30 rounded-lg transition-all" title="Delete">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -334,7 +334,7 @@ const PapersManagement: React.FC = () => {
       </div>
 
       {/* Analytics mini-panel */}
-      <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
         <h3 className="font-bold text-gray-800 dark:text-gray-100 mb-5 flex items-center gap-2">
           <BarChart3 size={18} className="text-indigo-500" /> Top Downloads
         </h3>

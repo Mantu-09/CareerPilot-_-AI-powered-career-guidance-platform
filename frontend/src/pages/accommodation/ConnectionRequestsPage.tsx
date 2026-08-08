@@ -131,7 +131,7 @@ const ConnectionRequestsPage: React.FC = () => {
         key={req.id}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
+        className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
       >
         <div className="flex-shrink-0">{renderAvatar(profile)}</div>
         <div className="flex-1 min-w-0">
@@ -149,7 +149,7 @@ const ConnectionRequestsPage: React.FC = () => {
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 italic truncate">"{req.message}"</p>
           )}
           {profile.user_id && (
-            <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
+            <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 mt-1">
               <ExternalLink size={10} /> View Profile
             </Link>
           )}
@@ -191,7 +191,7 @@ const ConnectionRequestsPage: React.FC = () => {
         key={req.id}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
+        className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
       >
         <div className="flex-shrink-0">{renderAvatar(profile)}</div>
         <div className="flex-1 min-w-0">
@@ -206,7 +206,7 @@ const ConnectionRequestsPage: React.FC = () => {
           {sentAgo && (
             <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Sent {sentAgo}</p>
           )}
-          <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
+          <Link to={`/rentmate/profile/${profile.user_id}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 mt-1">
             <ExternalLink size={10} /> View Profile
           </Link>
         </div>
@@ -228,7 +228,7 @@ const ConnectionRequestsPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
             >
               {chatLoading === req.receiver_id
-                ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ? <div className="w-3 h-3 border-2 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin" />
                 : <MessageSquare size={13} />}
               Message
             </button>
@@ -249,7 +249,7 @@ const ConnectionRequestsPage: React.FC = () => {
         key={conn.id}
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
+        className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 p-5 flex items-center gap-4 shadow-sm hover:shadow-md transition-all"
       >
         <div className="flex-shrink-0">{renderAvatar(profile)}</div>
         <div className="flex-1 min-w-0">
@@ -258,7 +258,7 @@ const ConnectionRequestsPage: React.FC = () => {
             {profile.occupation && <span className="capitalize">{profile.occupation.replace(/_/g, ' ')}</span>}
             {profile.preferred_city && <span> · {profile.preferred_city}</span>}
           </p>
-          <Link to={`/rentmate/profile/${userId}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 mt-1">
+          <Link to={`/rentmate/profile/${userId}`} className="inline-flex items-center gap-1 text-[11px] text-indigo-500 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 mt-1">
             <ExternalLink size={10} /> View Profile
           </Link>
         </div>
@@ -269,7 +269,7 @@ const ConnectionRequestsPage: React.FC = () => {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-xl text-xs font-medium shadow-sm transition-all disabled:opacity-60"
           >
             {chatLoading === userId
-              ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+              ? <div className="w-3 h-3 border-2 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin" />
               : <MessageSquare size={13} />}
             Message
           </button>
@@ -317,7 +317,7 @@ const ConnectionRequestsPage: React.FC = () => {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all flex-1 justify-center ${
                 activeTab === tab.id
                   ? 'bg-white dark:bg-gray-700 text-slate-900 dark:text-white shadow-sm'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200'
+                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 dark:hover:text-slate-200'
               }`}
             >
               <tab.icon size={16} />
@@ -337,7 +337,7 @@ const ConnectionRequestsPage: React.FC = () => {
 
         {isLoading ? (
           <div className="flex justify-center py-12">
-            <div className="w-8 h-8 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-indigo-200 dark:border-indigo-800 border-t dark:border-gray-700-indigo-600 rounded-full animate-spin" />
           </div>
         ) : (
           <div className="space-y-3">

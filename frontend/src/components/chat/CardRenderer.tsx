@@ -146,7 +146,7 @@ function renderCard(data: CardData, index: number): React.ReactNode | null {
  * so users at least see the data even if parsing fails
  */
 const FallbackCodeBlock: React.FC<{ content: string }> = ({ content }) => (
-  <pre className="my-3 p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs text-gray-700 dark:text-gray-300 overflow-x-auto font-mono border border-gray-200 dark:border-gray-600">
+  <pre className="my-3 p-3 rounded-lg bg-gray-100 dark:bg-gray-700 text-xs text-gray-700 dark:text-gray-300 overflow-x-auto font-mono border dark:border-gray-700 border-gray-200 dark:border-gray-600">
     <code>{content}</code>
   </pre>
 );

@@ -35,9 +35,9 @@ interface PaperRequestItem {
 const StatusPill: React.FC<{ status: string }> = ({ status }) => {
   const config: Record<string, { label: string; class: string }> = {
     pending: { label: 'Requested', class: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-300' },
-    in_progress: { label: '🔄 In Progress', class: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300' },
-    fulfilled: { label: '✅ Available', class: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' },
-    rejected: { label: 'Not Available', class: 'bg-red-100 text-red-600 dark:bg-red-900/40 dark:text-red-400' },
+    in_progress: { label: '🔄 In Progress', class: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 dark:bg-blue-900/40 dark:text-blue-300' },
+    fulfilled: { label: '✅ Available', class: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-300' },
+    rejected: { label: 'Not Available', class: 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 dark:bg-red-900/40 dark:text-red-400' },
   };
   const c = config[status] || config.pending;
   return (
@@ -83,7 +83,7 @@ const RequestFormModal: React.FC<{
     setLoading(false);
   };
 
-  const inputClass = "w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500";
+  const inputClass = "w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500";
 
   return (
     <motion.div
@@ -97,12 +97,12 @@ const RequestFormModal: React.FC<{
         className="w-full max-w-lg bg-white dark:bg-gray-900 rounded-3xl shadow-2xl overflow-hidden"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 dark:border-gray-800">
+        <div className="flex items-center justify-between px-6 py-5 border-b dark:border-gray-700 border-gray-100 dark:border-gray-800">
           <div>
             <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100">Request a Paper</h2>
             <p className="text-xs text-gray-400 mt-0.5">Tell us what you need — community upvotes help us prioritize</p>
           </div>
-          <button onClick={onClose} className="w-8 h-8 rounded-xl border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-300">
+          <button onClick={onClose} className="w-8 h-8 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 dark:hover:text-gray-300">
             <X size={16} />
           </button>
         </div>
@@ -161,7 +161,7 @@ const RequestFormModal: React.FC<{
           </div>
 
           {error && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-xl text-sm text-red-700 dark:text-red-400">
+            <div className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-950/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl text-sm text-red-700 dark:text-red-400">
               <AlertCircle size={14} /> {error}
             </div>
           )}
@@ -189,7 +189,7 @@ const RequestRow: React.FC<{
       layout
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 overflow-hidden"
+      className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden"
     >
       <div className="flex items-center gap-3 p-4">
         {/* Upvote */}
@@ -199,7 +199,7 @@ const RequestRow: React.FC<{
           className={`flex flex-col items-center gap-0.5 min-w-[48px] py-2 px-3 rounded-xl border-2 transition-all ${
             req.hasUpvoted
               ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400'
-              : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:border-indigo-400 hover:text-indigo-600'
+              : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400'
           } ${upvoting ? 'opacity-50 cursor-wait' : ''}`}
         >
           <ThumbsUp size={13} className={req.hasUpvoted ? 'fill-current' : ''} />
@@ -239,13 +239,13 @@ const RequestRow: React.FC<{
             initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
             className="overflow-hidden"
           >
-            <div className="px-4 pb-4 space-y-2 border-t border-gray-50 dark:border-gray-700 pt-3">
+            <div className="px-4 pb-4 space-y-2 border-t dark:border-gray-700 border-gray-50 dark:border-gray-700 pt-3">
               {req.description && (
                 <p className="text-sm text-gray-600 dark:text-gray-400">{req.description}</p>
               )}
               {req.adminNote && (
                 <div className="flex items-start gap-2 bg-blue-50 dark:bg-blue-950/20 rounded-xl p-3">
-                  <CheckCircle size={14} className="text-blue-600 mt-0.5 flex-shrink-0" />
+                  <CheckCircle size={14} className="text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
                   <p className="text-sm text-blue-700 dark:text-blue-300">{req.adminNote}</p>
                 </div>
               )}
@@ -302,9 +302,9 @@ const PaperRequestBoard: React.FC = () => {
     : requests;
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-3xl border dark:border-gray-700 border-gray-100 dark:border-gray-800 overflow-hidden">
       {/* Header */}
-      <div className="px-5 pt-5 pb-4 border-b border-gray-100 dark:border-gray-800">
+      <div className="px-5 pt-5 pb-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between mb-1">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-violet-100 dark:bg-violet-900/30 rounded-xl flex items-center justify-center">
@@ -339,8 +339,8 @@ const PaperRequestBoard: React.FC = () => {
         {showSuccess && (
           <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
             className="overflow-hidden">
-            <div className="mx-5 mt-4 flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl">
-              <CheckCircle size={20} className="text-emerald-600 flex-shrink-0" />
+            <div className="mx-5 mt-4 flex items-center gap-3 p-4 bg-emerald-50 dark:bg-emerald-950/30 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-2xl">
+              <CheckCircle size={20} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
               <div>
                 <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">Request submitted! 🎉</p>
                 <p className="text-xs text-emerald-600 dark:text-emerald-400">You've been auto-upvoted. Share this page to get more votes!</p>

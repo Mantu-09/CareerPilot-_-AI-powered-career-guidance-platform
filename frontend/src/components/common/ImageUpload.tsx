@@ -238,7 +238,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
           className={`
             relative w-16 h-16 rounded-lg overflow-hidden cursor-pointer
             border-2 border-dashed transition-all duration-300
-            ${isDragging ? 'border-blue-500 bg-blue-50' : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'}
+            ${isDragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30' : 'border-gray-300 dark:border-gray-600 hover:border-blue-400'}
           `}
         >
           {previewUrl ? (
@@ -265,7 +265,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
 
         <div className="flex-1 min-w-0">
           {uploadedUrl ? (
-            <div className="flex items-center gap-2 text-green-600 text-sm">
+            <div className="flex items-center gap-2 text-green-600 dark:text-green-400 text-sm">
               <Check className="w-4 h-4" />
               <span>Uploaded successfully</span>
             </div>
@@ -382,7 +382,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
             initial={{ opacity: 0, y: -5 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-2 flex items-center gap-2 text-green-600 text-sm"
+            className="mt-2 flex items-center gap-2 text-green-600 dark:text-green-400 text-sm"
           >
             <Check className="w-4 h-4" />
             <span>Image uploaded successfully</span>

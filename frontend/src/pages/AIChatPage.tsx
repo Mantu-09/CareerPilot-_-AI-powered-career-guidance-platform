@@ -848,7 +848,7 @@ const AIChatPage: React.FC = () => {
                 </div>
                 <button
                   onClick={endInterview}
-                  className="flex items-center gap-1 px-2.5 py-1 bg-indigo-500 hover:bg-indigo-400 rounded-lg text-xs font-medium transition-colors flex-shrink-0"
+                  className="flex items-center gap-1 px-2.5 py-1 bg-indigo-500 hover:bg-indigo-400 dark:hover:bg-indigo-600 rounded-lg text-xs font-medium transition-colors flex-shrink-0"
                 >
                   <X className="w-3 h-3" />
                   End Interview

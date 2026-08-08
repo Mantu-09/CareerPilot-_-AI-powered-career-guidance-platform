@@ -177,7 +177,7 @@ const CollegeDetailPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex items-center justify-center">
-        <RefreshCw className="h-8 w-8 animate-spin text-blue-600" />
+        <RefreshCw className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
       </div>
     );
   }
@@ -258,9 +258,9 @@ const CollegeDetailPage: React.FC = () => {
                 <div className="flex-shrink-0">
                   <button
                     onClick={handleSaveCollege}
-                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors border ${
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors border dark:border-gray-700 ${
                       savedColleges.includes(college.id)
-                        ? 'text-red-500 border-red-200 bg-red-50 hover:bg-red-100'
+                        ? 'text-red-500 border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/30 hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40'
                         : 'text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-700'
                     }`}
                   >
@@ -279,7 +279,7 @@ const CollegeDetailPage: React.FC = () => {
                   {college.category.charAt(0).toUpperCase() + college.category.slice(1)}
                 </span>
                 {college.establishedYear && (
-                  <span className="px-4 py-1.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800 flex items-center gap-1.5">
+                  <span className="px-4 py-1.5 rounded-full text-sm font-medium bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 flex items-center gap-1.5">
                     <Calendar size={14} /> Established {college.establishedYear}
                   </span>
                 )}
@@ -288,31 +288,31 @@ const CollegeDetailPage: React.FC = () => {
               {/* Quick Stats */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10">
                 {college.nirfRanking && (
-                  <div className="bg-amber-50 rounded-xl p-5 text-center">
+                  <div className="bg-amber-50 dark:bg-amber-900/30 rounded-xl p-5 text-center">
                     <Award className="h-8 w-8 text-amber-500 mx-auto mb-2" />
-                    <p className="text-3xl font-bold text-amber-700">#{college.nirfRanking}</p>
-                    <p className="text-sm font-medium text-amber-600 mt-1">NIRF Ranking</p>
+                    <p className="text-3xl font-bold text-amber-700 dark:text-amber-300">#{college.nirfRanking}</p>
+                    <p className="text-sm font-medium text-amber-600 dark:text-amber-400 mt-1">NIRF Ranking</p>
                   </div>
                 )}
                 {college.overallRating > 0 && (
-                  <div className="bg-yellow-50 rounded-xl p-5 text-center">
+                  <div className="bg-yellow-50 dark:bg-yellow-900/30 rounded-xl p-5 text-center">
                     <Star className="h-8 w-8 text-yellow-500 mx-auto mb-2 fill-current" />
-                    <p className="text-3xl font-bold text-yellow-700">{Number(college.overallRating || 0).toFixed(1)}</p>
-                    <p className="text-sm font-medium text-yellow-600 mt-1">{college.totalReviews} Reviews</p>
+                    <p className="text-3xl font-bold text-yellow-700 dark:text-yellow-300">{Number(college.overallRating || 0).toFixed(1)}</p>
+                    <p className="text-sm font-medium text-yellow-600 dark:text-yellow-400 mt-1">{college.totalReviews} Reviews</p>
                   </div>
                 )}
                 {college.placementPercentage && (
-                  <div className="bg-green-50 rounded-xl p-5 text-center">
+                  <div className="bg-green-50 dark:bg-green-900/30 rounded-xl p-5 text-center">
                     <Briefcase className="h-8 w-8 text-green-500 mx-auto mb-2" />
-                    <p className="text-3xl font-bold text-green-700">{college.placementPercentage}%</p>
-                    <p className="text-sm font-medium text-green-600 mt-1">Placements</p>
+                    <p className="text-3xl font-bold text-green-700 dark:text-green-300">{college.placementPercentage}%</p>
+                    <p className="text-sm font-medium text-green-600 dark:text-green-400 mt-1">Placements</p>
                   </div>
                 )}
                 {college.averagePackage && (
-                  <div className="bg-blue-50 rounded-xl p-5 text-center">
+                  <div className="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-5 text-center">
                     <DollarSign className="h-8 w-8 text-blue-500 mx-auto mb-2" />
-                    <p className="text-2xl font-bold text-blue-700">{formatCurrency(college.averagePackage)}</p>
-                    <p className="text-sm font-medium text-blue-600 mt-1">Avg Package</p>
+                    <p className="text-2xl font-bold text-blue-700 dark:text-blue-300">{formatCurrency(college.averagePackage)}</p>
+                    <p className="text-sm font-medium text-blue-600 dark:text-blue-400 mt-1">Avg Package</p>
                   </div>
                 )}
               </div>
@@ -332,7 +332,7 @@ const CollegeDetailPage: React.FC = () => {
 
                 <div className="space-y-6">
                   {/* Key Stats Sidebar */}
-                  <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
+                  <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                     <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Campus Overview</h3>
                     <div className="space-y-4">
                       {college.totalStudents && (
@@ -376,7 +376,7 @@ const CollegeDetailPage: React.FC = () => {
 
                   {/* Facilities Sidebar */}
                   {(college.hostelAvailable || college.wifiAvailable) && (
-                    <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 border border-gray-100 dark:border-gray-700">
+                    <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                       <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-4">Facilities</h3>
                       <div className="space-y-3">
                         {college.hostelAvailable && (

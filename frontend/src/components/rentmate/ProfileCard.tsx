@@ -65,7 +65,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -2 }}
       transition={{ duration: 0.2 }}
-      className="bg-white dark:bg-gray-800 rounded-2xl border border-slate-100 dark:border-gray-700 shadow-sm hover:shadow-lg dark:hover:shadow-gray-900/40 transition-all duration-300 flex flex-col"
+      className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 shadow-sm hover:shadow-lg dark:hover:shadow-gray-900/40 transition-all duration-300 flex flex-col"
     >
       {/* Card Header */}
       <div className="p-5 flex-1">
@@ -94,7 +94,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
             <div className="flex items-center gap-2">
               <Link
                 to={`/rentmate/profile/${profile.user_id}`}
-                className="font-semibold text-slate-900 dark:text-white truncate hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                className="font-semibold text-slate-900 dark:text-white truncate hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 dark:hover:text-indigo-400 transition-colors"
               >
                 {profile.display_name}
               </Link>
@@ -172,7 +172,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
           <div className="mt-3">
             <div className="flex items-center justify-between text-xs mb-1">
               <span className="text-slate-500 dark:text-slate-400">Compatibility</span>
-              <span className={`font-bold ${score >= 80 ? 'text-emerald-600' : score >= 60 ? 'text-amber-600' : 'text-slate-500'}`}>
+              <span className={`font-bold ${score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : score >= 60 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500'}`}>
                 {score}%
               </span>
             </div>
@@ -198,7 +198,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
       </div>
 
       {/* Actions */}
-      <div className="px-5 pb-4 flex flex-col gap-2 border-t border-slate-50 dark:border-gray-700/50 pt-3">
+      <div className="px-5 pb-4 flex flex-col gap-2 border-t dark:border-gray-700 border-slate-50 dark:border-gray-700/50 pt-3">
         {/* View Profile */}
         <button
           onClick={() =>
@@ -206,7 +206,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
               ? onGatedAction('view this profile')
               : navigate(`/rentmate/profile/${profile.user_id}`)
           }
-          className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/20 rounded-lg transition-colors"
+          className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 dark:hover:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/20 rounded-lg transition-colors"
         >
           <ExternalLink size={12} />
           {isGated ? 'View Profile · Create Profile First' : 'View Profile'}
@@ -217,7 +217,7 @@ const ProfileCard: React.FC<ProfileCardProps> = ({
           isGated ? (
             <button
               onClick={() => onGatedAction('send a connection request')}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/20 hover:text-indigo-600 transition-colors border border-dashed border-slate-200 dark:border-slate-700"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/20 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 transition-colors border dark:border-gray-700 border-dashed border-slate-200 dark:border-slate-700"
             >
               🔒 Connect — Create Profile First
             </button>

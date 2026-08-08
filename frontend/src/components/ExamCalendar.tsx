@@ -8,8 +8,8 @@ type CategoryFilter = 'all' | 'competitive' | 'school' | 'college';
 const UrgencyBadge: React.FC<{ days: number }> = ({ days }) => {
   if (days < 0) return <span className="text-xs text-gray-400">Past</span>;
   if (days === 0) return <span className="px-2 py-0.5 bg-red-500 text-white rounded-full text-xs font-bold animate-pulse">TODAY</span>;
-  if (days <= 7) return <span className="px-2 py-0.5 bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300 rounded-full text-xs font-bold">{days}d left</span>;
-  if (days <= 30) return <span className="px-2 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 rounded-full text-xs font-medium">{days}d</span>;
+  if (days <= 7) return <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 dark:bg-red-900/40 dark:text-red-300 rounded-full text-xs font-bold">{days}d left</span>;
+  if (days <= 30) return <span className="px-2 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 dark:bg-amber-900/40 dark:text-amber-300 rounded-full text-xs font-medium">{days}d</span>;
   return <span className="px-2 py-0.5 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-800 rounded-full text-xs">{days}d</span>;
 };
 
@@ -26,7 +26,7 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`group relative bg-white dark:bg-gray-800 rounded-2xl border p-4 hover:shadow-md transition-all duration-200 ${
+      className={`group relative bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 p-4 hover:shadow-md transition-all duration-200 ${
         isPast ? 'opacity-50 border-gray-100 dark:border-gray-800' :
         isUrgent ? 'border-red-200 dark:border-red-800/50 shadow-sm' :
         'border-gray-100 dark:border-gray-700'
@@ -62,9 +62,9 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
               {formatDate(exam.date)}{exam.endDate && ` – ${formatDate(exam.endDate)}`}
             </span>
             <span className={`px-1.5 py-0.5 rounded text-xs ${
-              exam.mode === 'online' ? 'bg-blue-50 text-blue-600 dark:bg-blue-950/30' :
-              exam.mode === 'offline' ? 'bg-amber-50 text-amber-600 dark:bg-amber-950/30' :
-              'bg-purple-50 text-purple-600 dark:bg-purple-950/30'
+              exam.mode === 'online' ? 'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 dark:bg-blue-950/30' :
+              exam.mode === 'offline' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 dark:bg-amber-950/30' :
+              'bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 dark:bg-purple-950/30'
             }`}>
               {exam.mode === 'both' ? 'Online + Offline' : exam.mode.charAt(0).toUpperCase() + exam.mode.slice(1)}
             </span>
@@ -124,9 +124,9 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-3xl border dark:border-gray-700 border-gray-100 dark:border-gray-800 overflow-hidden">
       {/* Header */}
-      <div className="px-5 pt-5 pb-4 border-b border-gray-100 dark:border-gray-800">
+      <div className="px-5 pt-5 pb-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-800">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 bg-indigo-100 dark:bg-indigo-900/30 rounded-xl flex items-center justify-center">
@@ -141,7 +141,7 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
             <div className="text-right hidden sm:block">
               <p className="text-xs text-gray-400">Next up</p>
               <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">{nextExam.shortName}</p>
-              <p className="text-xs text-indigo-600 font-medium">in {daysUntil(nextExam.date)} days</p>
+              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">in {daysUntil(nextExam.date)} days</p>
             </div>
           )}
         </div>
@@ -188,7 +188,7 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
         <div className="px-4 pb-4">
           <button
             onClick={() => setShowAll(!showAll)}
-            className="w-full flex items-center justify-center gap-1.5 py-2.5 border border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all"
+            className="w-full flex items-center justify-center gap-1.5 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all"
           >
             {showAll ? 'Show less' : `View all ${upcomingExams.length} exams`}
             <ChevronRight size={14} className={`transition-transform ${showAll ? 'rotate-90' : ''}`} />

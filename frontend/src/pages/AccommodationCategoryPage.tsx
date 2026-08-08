@@ -112,7 +112,7 @@ const AccommodationCategoryPage: React.FC = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <RefreshCw className="h-10 w-10 animate-spin text-blue-600" />
+              <RefreshCw className="h-10 w-10 animate-spin text-blue-600 dark:text-blue-400" />
             </div>
           ) : accommodations.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700">
@@ -134,7 +134,7 @@ const AccommodationCategoryPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border transition-all cursor-pointer overflow-hidden flex flex-col h-full"
+                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border dark:border-gray-700 transition-all cursor-pointer overflow-hidden flex flex-col h-full"
                   onClick={() => navigate(`/find-pg/property/${acc.id}`)}
                 >
                   <div className="relative h-48 bg-gray-200 dark:bg-gray-700">
@@ -199,7 +199,7 @@ const AccommodationCategoryPage: React.FC = () => {
                           ₹{acc.pricing.minPrice.toLocaleString()}<span className="text-sm text-gray-500 dark:text-gray-400 font-normal">/mo</span>
                         </p>
                       </div>
-                      <ArrowRight size={20} className="text-gray-300 group-hover:text-blue-600 transition-colors" />
+                      <ArrowRight size={20} className="text-gray-300 group-hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 transition-colors" />
                     </div>
                   </div>
                 </motion.div>

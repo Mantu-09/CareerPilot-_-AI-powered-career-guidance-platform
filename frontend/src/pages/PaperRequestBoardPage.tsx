@@ -250,7 +250,7 @@ const PaperRequestBoardPage: React.FC = () => {
               <button
                 id="new-request-btn"
                 onClick={() => setShowNewRequestForm(true)}
-                className="flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-800 text-violet-700 rounded-xl font-semibold hover:shadow-lg transition-all whitespace-nowrap self-start sm:self-auto"
+                className="flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-800 text-violet-700 dark:text-violet-300 rounded-xl font-semibold hover:shadow-lg transition-all whitespace-nowrap self-start sm:self-auto"
               >
                 <Plus className="w-5 h-5" />
                 Request a Paper
@@ -279,7 +279,7 @@ const PaperRequestBoardPage: React.FC = () => {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8">
         {/* Filters */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-5 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5 mb-8">
           <div className="flex flex-col sm:flex-row gap-4">
             {/* Search */}
             <div className="relative flex-1">
@@ -290,7 +290,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 placeholder="Search requests... (JEE 2023, NEET Physics, GATE CS)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
               />
             </div>
 
@@ -300,7 +300,7 @@ const PaperRequestBoardPage: React.FC = () => {
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="pl-9 pr-8 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 appearance-none cursor-pointer"
+                className="pl-9 pr-8 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 appearance-none cursor-pointer"
               >
                 <option value="upvotes">Most Upvoted</option>
                 <option value="createdAt">Newest First</option>
@@ -318,10 +318,10 @@ const PaperRequestBoardPage: React.FC = () => {
                 <button
                   key={s}
                   onClick={() => { setStatusFilter(s); setCurrentPage(1); }}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium border transition-all ${
+                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium border dark:border-gray-700 transition-all ${
                     isActive
                       ? 'bg-violet-600 text-white border-violet-600 shadow-md'
-                      : `${s === 'all' ? 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400' : `${cfg?.bg} ${cfg?.color} border`} hover:shadow-sm`
+                      : `${s === 'all' ? 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400' : `${cfg?.bg} ${cfg?.color} border dark:border-gray-700`} hover:shadow-sm`
                   }`}
                 >
                   {cfg?.icon}
@@ -343,10 +343,10 @@ const PaperRequestBoardPage: React.FC = () => {
               <button
                 key={exam}
                 onClick={() => setSearchQuery(exam)}
-                className={`px-3 py-1 text-xs rounded-lg border transition-all ${
+                className={`px-3 py-1 text-xs rounded-lg border dark:border-gray-700 transition-all ${
                   searchQuery === exam
                     ? 'bg-violet-600 text-white border-violet-600'
-                    : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-600 dark:hover:text-violet-400'
+                    : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border-gray-200 dark:border-gray-700 hover:border-violet-300 dark:border-violet-700 dark:hover:border-violet-700 hover:text-violet-600 dark:hover:text-violet-300 dark:text-violet-400 dark:hover:text-violet-400'
                 }`}
               >
                 {exam}
@@ -355,7 +355,7 @@ const PaperRequestBoardPage: React.FC = () => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="px-3 py-1 text-xs rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 border border-red-200 dark:border-red-800 flex items-center gap-1"
+                className="px-3 py-1 text-xs rounded-lg bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border dark:border-gray-700 border-red-200 dark:border-red-800 flex items-center gap-1"
               >
                 <X className="w-3 h-3" />
                 Clear
@@ -368,7 +368,7 @@ const PaperRequestBoardPage: React.FC = () => {
         {isLoading ? (
           <div className="grid sm:grid-cols-2 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-5 animate-pulse border border-gray-100 dark:border-gray-700">
+              <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-5 animate-pulse border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                 <div className="flex gap-4">
                   <div className="w-14 h-16 bg-gray-200 dark:bg-gray-700 rounded-xl" />
                   <div className="flex-1 space-y-2">
@@ -384,7 +384,7 @@ const PaperRequestBoardPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700"
+            className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700"
           >
             <FileQuestion className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
@@ -416,7 +416,7 @@ const PaperRequestBoardPage: React.FC = () => {
                       initial={{ opacity: 0, y: 16 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: Math.min(i * 0.04, 0.3) }}
-                      className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 shadow-soft hover:shadow-md transition-all p-5 flex gap-4"
+                      className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-soft hover:shadow-md transition-all p-5 flex gap-4"
                     >
                       {/* Upvote Column */}
                       <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
@@ -427,7 +427,7 @@ const PaperRequestBoardPage: React.FC = () => {
                           className={`flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl border-2 transition-all min-w-[52px] ${
                             req.hasUpvoted
                               ? 'bg-violet-600 border-violet-600 text-white shadow-md shadow-violet-500/25'
-                              : 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-violet-300 dark:hover:border-violet-700 hover:text-violet-600 dark:hover:text-violet-400'
+                              : 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-violet-300 dark:border-violet-700 dark:hover:border-violet-700 hover:text-violet-600 dark:hover:text-violet-300 dark:text-violet-400 dark:hover:text-violet-400'
                           }`}
                         >
                           {isUpvoting ? (
@@ -446,7 +446,7 @@ const PaperRequestBoardPage: React.FC = () => {
                             {req.title}
                           </h3>
                           <span
-                            className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border flex-shrink-0 ${statusCfg.bg} ${statusCfg.color}`}
+                            className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full border dark:border-gray-700 flex-shrink-0 ${statusCfg.bg} ${statusCfg.color}`}
                           >
                             {statusCfg.icon}
                             {statusCfg.label}
@@ -497,7 +497,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 <button
                   onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                   disabled={currentPage === 1}
-                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   Previous
                 </button>
@@ -507,7 +507,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 <button
                   onClick={() => setCurrentPage(Math.min(pagination.totalPages, currentPage + 1))}
                   disabled={currentPage === pagination.totalPages}
-                  className="px-4 py-2 rounded-lg border border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                  className="px-4 py-2 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                 >
                   Next
                 </button>
@@ -566,7 +566,7 @@ const PaperRequestBoardPage: React.FC = () => {
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     placeholder="e.g., JEE Main 2023 January Session 1 Paper"
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
                     required
                     minLength={5}
                   />
@@ -584,7 +584,7 @@ const PaperRequestBoardPage: React.FC = () => {
                       onChange={(e) => setForm({ ...form, examName: e.target.value })}
                       placeholder="e.g., JEE Main"
                       list="exam-suggestions"
-                      className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
+                      className="w-full px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
                     />
                     <datalist id="exam-suggestions">
                       {POPULAR_EXAMS.map(e => <option key={e} value={e} />)}
@@ -599,7 +599,7 @@ const PaperRequestBoardPage: React.FC = () => {
                       value={form.subject}
                       onChange={(e) => setForm({ ...form, subject: e.target.value })}
                       placeholder="e.g., Physics"
-                      className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
+                      className="w-full px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
                     />
                   </div>
                 </div>
@@ -615,7 +615,7 @@ const PaperRequestBoardPage: React.FC = () => {
                     placeholder="e.g., 2023"
                     min={1990}
                     max={new Date().getFullYear()}
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
+                    className="w-full px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400"
                   />
                 </div>
 
@@ -628,12 +628,12 @@ const PaperRequestBoardPage: React.FC = () => {
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                     placeholder="Any specific details — shift, region, paper code, or why this paper matters..."
                     rows={3}
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400 resize-none"
+                    className="w-full px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent placeholder-gray-400 resize-none"
                   />
                 </div>
 
                 {/* Note */}
-                <div className="flex items-start gap-2 p-3 bg-violet-50 dark:bg-violet-900/20 rounded-xl border border-violet-200 dark:border-violet-800">
+                <div className="flex items-start gap-2 p-3 bg-violet-50 dark:bg-violet-900/20 rounded-xl border dark:border-gray-700 border-violet-200 dark:border-violet-800">
                   <AlertCircle className="w-4 h-4 text-violet-600 dark:text-violet-400 flex-shrink-0 mt-0.5" />
                   <p className="text-xs text-violet-700 dark:text-violet-300">
                     Your request starts with 1 upvote. Encourage others to upvote if they need the same paper!
@@ -644,7 +644,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowNewRequestForm(false)}
-                    className="flex-1 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                   >
                     Cancel
                   </button>

@@ -254,11 +254,11 @@ useEffect(() => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-      case 'under_review': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'approved': return 'bg-green-100 text-green-700 border-green-200';
-      case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
-      case 'suspended': return 'bg-orange-100 text-orange-700 border-orange-200';
+      case 'pending': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+      case 'under_review': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      case 'approved': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800';
+      case 'rejected': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800';
+      case 'suspended': return 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
@@ -316,7 +316,7 @@ useEffect(() => {
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700"
         >
           <div className="flex items-center gap-3">
             <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
@@ -331,15 +331,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-yellow-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-yellow-100 cursor-pointer"
           onClick={() => setStatusFilter('pending')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-yellow-100 rounded-lg">
-              <Clock className="w-5 h-5 text-yellow-600" />
+            <div className="p-2 bg-yellow-100 dark:bg-yellow-900/40 rounded-lg">
+              <Clock className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
+              <p className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">{stats.pending}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Pending</p>
             </div>
           </div>
@@ -347,15 +347,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-blue-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-blue-100 cursor-pointer"
           onClick={() => setStatusFilter('under_review')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-blue-100 rounded-lg">
-              <Eye className="w-5 h-5 text-blue-600" />
+            <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+              <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-blue-600">{stats.under_review}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.under_review}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Under Review</p>
             </div>
           </div>
@@ -363,15 +363,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-green-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-green-100 cursor-pointer"
           onClick={() => setStatusFilter('approved')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-green-100 rounded-lg">
-              <UserCheck className="w-5 h-5 text-green-600" />
+            <div className="p-2 bg-green-100 dark:bg-green-900/40 rounded-lg">
+              <UserCheck className="w-5 h-5 text-green-600 dark:text-green-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.approved}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Approved</p>
             </div>
           </div>
@@ -379,15 +379,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-red-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-red-100 cursor-pointer"
           onClick={() => setStatusFilter('rejected')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-red-100 rounded-lg">
-              <UserX className="w-5 h-5 text-red-600" />
+            <div className="p-2 bg-red-100 dark:bg-red-900/40 rounded-lg">
+              <UserX className="w-5 h-5 text-red-600 dark:text-red-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
+              <p className="text-2xl font-bold text-red-600 dark:text-red-400">{stats.rejected}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Rejected</p>
             </div>
           </div>
@@ -395,15 +395,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-orange-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-orange-100 cursor-pointer"
           onClick={() => setStatusFilter('suspended')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-orange-100 rounded-lg">
-              <Ban className="w-5 h-5 text-orange-600" />
+            <div className="p-2 bg-orange-100 dark:bg-orange-900/40 rounded-lg">
+              <Ban className="w-5 h-5 text-orange-600 dark:text-orange-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-orange-600">{stats.suspended}</p>
+              <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{stats.suspended}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Suspended</p>
             </div>
           </div>
@@ -411,15 +411,15 @@ useEffect(() => {
 
         <motion.div
           whileHover={{ scale: 1.02 }}
-          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-emerald-100 cursor-pointer"
+          className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-emerald-100 cursor-pointer"
           onClick={() => setStatusFilter('all')}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-emerald-100 rounded-lg">
-              <ShieldCheck className="w-5 h-5 text-emerald-600" />
+            <div className="p-2 bg-emerald-100 dark:bg-emerald-900/40 rounded-lg">
+              <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
             </div>
             <div>
-              <p className="text-2xl font-bold text-emerald-600">{stats.active}</p>
+              <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{stats.active}</p>
               <p className="text-sm text-gray-500 dark:text-gray-400">Active</p>
             </div>
           </div>
@@ -427,7 +427,7 @@ useEffect(() => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -436,7 +436,7 @@ useEffect(() => {
               placeholder="Search by name, email, city, or subject..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
             />
           </div>
           <div className="flex items-center gap-2">
@@ -444,7 +444,7 @@ useEffect(() => {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+              className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
               title="Filter by status"
             >
               <option value="all">All Status</option>
@@ -459,10 +459,10 @@ useEffect(() => {
       </div>
 
       {/* Tutors Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-indigo-600"></div>
           </div>
         ) : filteredTutors.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-64 text-gray-500 dark:text-gray-400">
@@ -473,7 +473,7 @@ useEffect(() => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
+              <thead className="bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
                 <tr>
                   <th className="px-6 py-3 text-left text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider">
                     Tutor
@@ -514,8 +514,8 @@ useEffect(() => {
                               className="w-10 h-10 rounded-full object-cover"
                             />
                           ) : (
-                            <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                              <span className="text-indigo-600 font-semibold">
+                            <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                                 {tutor.full_name.charAt(0).toUpperCase()}
                               </span>
                             </div>
@@ -542,7 +542,7 @@ useEffect(() => {
                           {tutor.subjects.slice(0, 3).map((subject, idx) => (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 bg-indigo-50 text-indigo-600 text-xs rounded-full"
+                              className="px-2 py-0.5 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-xs rounded-full"
                             >
                               {subject}
                             </span>
@@ -561,7 +561,7 @@ useEffect(() => {
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border ${getStatusColor(tutor.verification_status)}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border dark:border-gray-700 ${getStatusColor(tutor.verification_status)}`}>
                           {getStatusIcon(tutor.verification_status)}
                           {tutor.verification_status.replace('_', ' ')}
                         </span>
@@ -576,7 +576,7 @@ useEffect(() => {
                               setSelectedTutor(tutor);
                               setShowViewModal(true);
                             }}
-                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 rounded-lg transition-colors"
                             title="View Details"
                           >
                             <Eye className="w-4 h-4" />
@@ -588,7 +588,7 @@ useEffect(() => {
                               setReviewNotes(tutor.admin_notes || '');
                               setShowReviewModal(true);
                             }}
-                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                            className="p-2 text-gray-500 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-300 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 rounded-lg transition-colors"
                             title="Review"
                           >
                             <ShieldCheck className="w-4 h-4" />
@@ -661,7 +661,7 @@ useEffect(() => {
                                   <h4 className="font-semibold text-gray-900 dark:text-white flex items-center gap-2">
                                     <MessageSquare className="w-4 h-4" /> Admin Notes
                                   </h4>
-                                  <p className="text-sm text-gray-600 dark:text-gray-300 bg-yellow-50 p-2 rounded">{tutor.admin_notes}</p>
+                                  <p className="text-sm text-gray-600 dark:text-gray-300 bg-yellow-50 dark:bg-yellow-900/30 p-2 rounded">{tutor.admin_notes}</p>
                                 </div>
                               )}
                             </motion.div>
@@ -703,8 +703,8 @@ useEffect(() => {
                       className="w-20 h-20 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="w-20 h-20 rounded-full bg-indigo-100 flex items-center justify-center">
-                      <span className="text-indigo-600 font-bold text-2xl">
+                    <div className="w-20 h-20 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                      <span className="text-indigo-600 dark:text-indigo-400 font-bold text-2xl">
                         {selectedTutor.full_name.charAt(0).toUpperCase()}
                       </span>
                     </div>
@@ -712,7 +712,7 @@ useEffect(() => {
                   <div>
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedTutor.full_name}</h2>
                     <p className="text-gray-500 dark:text-gray-400">{getTutorTypeLabel(selectedTutor.tutor_type)}</p>
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border mt-2 ${getStatusColor(selectedTutor.verification_status)}`}>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border dark:border-gray-700 mt-2 ${getStatusColor(selectedTutor.verification_status)}`}>
                       {getStatusIcon(selectedTutor.verification_status)}
                       {selectedTutor.verification_status.replace('_', ' ')}
                     </span>
@@ -730,7 +730,7 @@ useEffect(() => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Contact Information */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Contact Information</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Contact Information</h3>
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center gap-2">
                       <Mail className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -755,7 +755,7 @@ useEffect(() => {
 
                 {/* Teaching Information */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Teaching Information</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Teaching Information</h3>
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center gap-2">
                       <Briefcase className="w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -778,10 +778,10 @@ useEffect(() => {
 
                 {/* Subjects */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Subjects</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Subjects</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.subjects.map((subject, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-full text-sm">
+                      <span key={idx} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-full text-sm">
                         {subject}
                       </span>
                     ))}
@@ -790,10 +790,10 @@ useEffect(() => {
 
                 {/* Classes */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Classes</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Classes</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.classes.map((cls, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-sm">
+                      <span key={idx} className="px-3 py-1 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full text-sm">
                         {cls}
                       </span>
                     ))}
@@ -802,10 +802,10 @@ useEffect(() => {
 
                 {/* Boards */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Boards</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Boards</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.boards.map((board, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-sm">
+                      <span key={idx} className="px-3 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 rounded-full text-sm">
                         {board}
                       </span>
                     ))}
@@ -814,10 +814,10 @@ useEffect(() => {
 
                 {/* Languages */}
                 <div className="space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Languages</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Languages</h3>
                   <div className="flex flex-wrap gap-2">
                     {selectedTutor.languages.map((lang, idx) => (
-                      <span key={idx} className="px-3 py-1 bg-orange-50 text-orange-600 rounded-full text-sm">
+                      <span key={idx} className="px-3 py-1 bg-orange-50 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-full text-sm">
                         {lang}
                       </span>
                     ))}
@@ -826,21 +826,21 @@ useEffect(() => {
 
                 {/* Bio */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Bio</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Bio</h3>
                   <p className="text-sm text-gray-600 dark:text-gray-400">{selectedTutor.bio}</p>
                 </div>
 
                 {/* Teaching Methodology */}
                 {selectedTutor.teaching_methodology && (
                   <div className="md:col-span-2 space-y-4">
-                    <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Teaching Methodology</h3>
+                    <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Teaching Methodology</h3>
                     <p className="text-sm text-gray-600 dark:text-gray-400">{selectedTutor.teaching_methodology}</p>
                   </div>
                 )}
 
                 {/* Documents */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Documents</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Documents</h3>
                   <div className="grid grid-cols-3 gap-4">
                     {selectedTutor.id_proof_image && (
                       <a 
@@ -849,7 +849,7 @@ useEffect(() => {
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 dark:hover:bg-gray-700 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
                       >
-                        <FileText className="w-5 h-5 text-indigo-600" />
+                        <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
                         <span className="text-sm">ID Proof</span>
                       </a>
                     )}
@@ -860,7 +860,7 @@ useEffect(() => {
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
                       >
-                        <GraduationCap className="w-5 h-5 text-emerald-600" />
+                        <GraduationCap className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                         <span className="text-sm">Education Proof</span>
                       </a>
                     )}
@@ -871,7 +871,7 @@ useEffect(() => {
                         rel="noopener noreferrer"
                         className="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-900 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors"
                       >
-                        <MapPinned className="w-5 h-5 text-purple-600" />
+                        <MapPinned className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                         <span className="text-sm">Address Proof</span>
                       </a>
                     )}
@@ -880,31 +880,31 @@ useEffect(() => {
 
                 {/* Activity Stats */}
                 <div className="md:col-span-2 space-y-4">
-                  <h3 className="font-semibold text-gray-900 dark:text-white border-b pb-2">Activity</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white border-b dark:border-gray-700 pb-2">Activity</h3>
                   <div className="grid grid-cols-4 gap-4">
                     <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                      <p className="text-2xl font-bold text-indigo-600">{selectedTutor.profile_views}</p>
+                      <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{selectedTutor.profile_views}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Profile Views</p>
                     </div>
                     <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                      <p className="text-2xl font-bold text-emerald-600">{selectedTutor.contact_requests}</p>
+                      <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{selectedTutor.contact_requests}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Contact Requests</p>
                     </div>
                     <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                      <p className="text-2xl font-bold text-yellow-600 flex items-center justify-center gap-1">
+                      <p className="text-2xl font-bold text-yellow-600 dark:text-yellow-400 flex items-center justify-center gap-1">
                         <Star className="w-5 h-5 fill-current" /> {Number(selectedTutor.rating || 0).toFixed(1)}
                       </p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">{selectedTutor.total_reviews} Reviews</p>
                     </div>
                     <div className="text-center p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                      <p className="text-2xl font-bold text-blue-600">{selectedTutor.current_students}/{selectedTutor.max_students}</p>
+                      <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{selectedTutor.current_students}/{selectedTutor.max_students}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Students</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 mt-6 pt-4 border-t">
+              <div className="flex justify-end gap-3 mt-6 pt-4 border-t dark:border-gray-700">
                 <button
                   onClick={() => setShowViewModal(false)}
                   className="px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors"
@@ -955,8 +955,8 @@ useEffect(() => {
                     className="w-12 h-12 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
-                    <span className="text-indigo-600 font-semibold">
+                  <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                    <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                       {selectedTutor.full_name.charAt(0).toUpperCase()}
                     </span>
                   </div>
@@ -977,8 +977,8 @@ useEffect(() => {
                       onClick={() => setReviewAction('approved')}
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'approved'
-                          ? 'border-green-500 bg-green-50 text-green-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-green-300'
+                          ? 'border-green-500 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-green-300 dark:border-green-700'
                       }`}
                     >
                       <Check className="w-4 h-4" />
@@ -988,8 +988,8 @@ useEffect(() => {
                       onClick={() => setReviewAction('rejected')}
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'rejected'
-                          ? 'border-red-500 bg-red-50 text-red-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-red-300'
+                          ? 'border-red-500 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-red-300 dark:border-red-700'
                       }`}
                     >
                       <X className="w-4 h-4" />
@@ -999,8 +999,8 @@ useEffect(() => {
                       onClick={() => setReviewAction('under_review')}
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'under_review'
-                          ? 'border-blue-500 bg-blue-50 text-blue-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-blue-300'
+                          ? 'border-blue-500 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:border-blue-700'
                       }`}
                     >
                       <Eye className="w-4 h-4" />
@@ -1010,8 +1010,8 @@ useEffect(() => {
                       onClick={() => setReviewAction('suspended')}
                       className={`p-3 rounded-lg border-2 transition-all flex items-center justify-center gap-2 ${
                         reviewAction === 'suspended'
-                          ? 'border-orange-500 bg-orange-50 text-orange-700'
-                          : 'border-gray-200 dark:border-gray-700 hover:border-orange-300'
+                          ? 'border-orange-500 bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300'
+                          : 'border-gray-200 dark:border-gray-700 hover:border-orange-300 dark:border-orange-700'
                       }`}
                     >
                       <Ban className="w-4 h-4" />
@@ -1028,7 +1028,7 @@ useEffect(() => {
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
                     rows={4}
-                    className="w-full px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
+                    className="w-full px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none resize-none"
                     placeholder={reviewAction === 'rejected' 
                       ? 'Please provide a reason for rejection...' 
                       : 'Add any notes about this tutor...'
@@ -1037,8 +1037,8 @@ useEffect(() => {
                 </div>
 
                 {reviewAction === 'approved' && (
-                  <div className="p-3 bg-green-50 border border-green-200 rounded-lg">
-                    <p className="text-sm text-green-700 flex items-center gap-2">
+                  <div className="p-3 bg-green-50 dark:bg-green-900/30 border dark:border-gray-700 border-green-200 dark:border-green-800 rounded-lg">
+                    <p className="text-sm text-green-700 dark:text-green-300 flex items-center gap-2">
                       <AlertCircle className="w-4 h-4" />
                       This tutor will be visible in public search after approval.
                     </p>
@@ -1046,8 +1046,8 @@ useEffect(() => {
                 )}
 
                 {reviewAction === 'rejected' && (
-                  <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-                    <p className="text-sm text-red-700 flex items-center gap-2">
+                  <div className="p-3 bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-lg">
+                    <p className="text-sm text-red-700 dark:text-red-300 flex items-center gap-2">
                       <AlertCircle className="w-4 h-4" />
                       The tutor will be notified about the rejection reason.
                     </p>
@@ -1074,7 +1074,7 @@ useEffect(() => {
                   }`}
                 >
                   {reviewSubmitting && (
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin"></div>
                   )}
                   {reviewAction === 'approved' ? 'Approve Tutor' :
                    reviewAction === 'rejected' ? 'Reject Tutor' :

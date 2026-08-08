@@ -171,9 +171,9 @@ const TabButton: React.FC<{ active: boolean; onClick: () => void; icon: React.Re
   ({ active, onClick, icon, label, count }) => (
   <button
     onClick={onClick}
-    className={`flex items-center gap-2 px-4 py-3 font-medium transition-all border-b-2 ${
+    className={`flex items-center gap-2 px-4 py-3 font-medium transition-all border-b dark:border-gray-700-2 ${
       active 
-        ? 'border-purple-600 text-purple-600 bg-purple-50' 
+        ? 'border-purple-600 text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/30' 
         : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:border-gray-600'
     }`}
   >
@@ -192,7 +192,7 @@ const StatCard: React.FC<{ title: string; value: number | string; icon: React.Re
   <motion.div
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
-    className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6 ${color}`}
+    className={`bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6 ${color}`}
   >
     <div className="flex items-center justify-between">
       <div>
@@ -200,7 +200,7 @@ const StatCard: React.FC<{ title: string; value: number | string; icon: React.Re
         <p className="text-3xl font-bold mt-1">{value}</p>
         {subtitle && <p className="text-xs text-gray-400 mt-1">{subtitle}</p>}
       </div>
-      <div className={`p-3 rounded-xl ${color.replace('border-l-4', 'bg').replace('border-', 'bg-')}/10`}>
+      <div className={`p-3 rounded-xl ${color.replace('border-l dark:border-gray-700-4', 'bg').replace('border-', 'bg-')}/10`}>
         {icon}
       </div>
     </div>
@@ -250,7 +250,7 @@ const Modal: React.FC<{ isOpen: boolean; onClose: () => void; title: string; chi
           className={`bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full ${sizeClasses[size]} max-h-[90vh] overflow-hidden`}
           onClick={e => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between p-6 border-b">
+          <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">{title}</h2>
             <button onClick={onClose} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors">
               <X className="w-5 h-5" />
@@ -622,13 +622,13 @@ const CoachingManagement: React.FC = () => {
               placeholder="Search coaching institutes..."
               value={institutesSearch}
               onChange={(e) => { setInstitutesSearch(e.target.value); setInstitutesPage(1); }}
-              className="pl-10 pr-4 py-2 border rounded-lg w-64 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+              className="pl-10 pr-4 py-2 border dark:border-gray-700 rounded-lg w-64 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
             />
           </div>
           <select
             value={institutesTypeFilter}
             onChange={(e) => { setInstitutesTypeFilter(e.target.value); setInstitutesPage(1); }}
-            className="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
           >
             <option value="">All Types</option>
             {COACHING_TYPES.map(type => (
@@ -638,7 +638,7 @@ const CoachingManagement: React.FC = () => {
           <select
             value={institutesCategoryFilter}
             onChange={(e) => { setInstitutesCategoryFilter(e.target.value); setInstitutesPage(1); }}
-            className="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+            className="px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
           >
             <option value="">All Categories</option>
             {COACHING_CATEGORIES.map(cat => (
@@ -656,10 +656,10 @@ const CoachingManagement: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-900 border-b">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Institute</th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Type / Category</th>
@@ -718,14 +718,14 @@ const CoachingManagement: React.FC = () => {
                     <div className="flex items-center justify-end gap-2">
                       <button
                         onClick={() => handleToggleInstituteStatus(institute.id, 'isFeatured')}
-                        className={`p-2 rounded-lg transition-colors ${institute.isFeatured ? 'bg-yellow-100 text-yellow-60 dark:hover:bg-gray-7000' : 'hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'}`}
+                        className={`p-2 rounded-lg transition-colors ${institute.isFeatured ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-60 dark:hover:bg-gray-7000' : 'hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'}`}
                         title="Toggle Featured"
                       >
                         <Star className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleToggleInstituteStatus(institute.id, 'isVerified')}
-                        className={`p-2 rounded-lg transition-colors ${institute.isVerified ? 'bg-blue-100 text-blue-600' : 'hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'}`}
+                        className={`p-2 rounded-lg transition-colors ${institute.isVerified ? 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400' : 'hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400'}`}
                         title="Toggle Verified"
                       >
                         <CheckCircle className="w-4 h-4" />
@@ -739,10 +739,10 @@ const CoachingManagement: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleDeleteInstitute(institute.id)}
-                        className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+                        className="p-2 hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40 rounded-lg transition-colors"
                         title="Delete"
                       >
-                        <Trash2 className="w-4 h-4 text-red-600" />
+                        <Trash2 className="w-4 h-4 text-red-600 dark:text-red-400" />
                       </button>
                     </div>
                   </td>
@@ -753,7 +753,7 @@ const CoachingManagement: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-6 py-4 border-t bg-gray-50 dark:bg-gray-900">
+        <div className="flex items-center justify-between px-6 py-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {((institutesPage - 1) * 10) + 1} to {Math.min(institutesPage * 10, institutesTotal)} of {institutesTotal} institutes
           </p>
@@ -765,7 +765,7 @@ const CoachingManagement: React.FC = () => {
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <span className="px-4 py-2 bg-white dark:bg-gray-800 border rounded-lg font-medium">
+            <span className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg font-medium">
               {institutesPage} / {institutesTotalPages}
             </span>
             <button
@@ -793,7 +793,7 @@ const CoachingManagement: React.FC = () => {
             placeholder="Search courses..."
             value={coursesSearch}
             onChange={(e) => { setCoursesSearch(e.target.value); setCoursesPage(1); }}
-            className="pl-10 pr-4 py-2 border rounded-lg w-64 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
+            className="pl-10 pr-4 py-2 border dark:border-gray-700 rounded-lg w-64 focus:ring-2 focus:ring-purple-500 focus:border-purple-500"
           />
         </div>
         <button
@@ -806,10 +806,10 @@ const CoachingManagement: React.FC = () => {
       </div>
 
       {/* Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-900 border-b">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Course</th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">Institute</th>
@@ -847,7 +847,7 @@ const CoachingManagement: React.FC = () => {
                     <div>
                       <p className="font-medium">₹{course.fees.toLocaleString()}</p>
                       {course.discountedFees && (
-                        <p className="text-sm text-green-600">₹{course.discountedFees.toLocaleString()}</p>
+                        <p className="text-sm text-green-600 dark:text-green-400">₹{course.discountedFees.toLocaleString()}</p>
                       )}
                     </div>
                   </td>
@@ -869,10 +869,10 @@ const CoachingManagement: React.FC = () => {
                       </button>
                       <button
                         onClick={() => handleDeleteCourse(course.id)}
-                        className="p-2 hover:bg-red-100 rounded-lg transition-colors"
+                        className="p-2 hover:bg-red-100 dark:hover:bg-red-900/40 dark:bg-red-900/40 rounded-lg transition-colors"
                         title="Delete"
                       >
-                        <Trash2 className="w-4 h-4 text-red-600" />
+                        <Trash2 className="w-4 h-4 text-red-600 dark:text-red-400" />
                       </button>
                     </div>
                   </td>
@@ -883,7 +883,7 @@ const CoachingManagement: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between px-6 py-4 border-t bg-gray-50 dark:bg-gray-900">
+        <div className="flex items-center justify-between px-6 py-4 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {((coursesPage - 1) * 10) + 1} to {Math.min(coursesPage * 10, coursesTotal)} of {coursesTotal} courses
           </p>
@@ -895,7 +895,7 @@ const CoachingManagement: React.FC = () => {
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <span className="px-4 py-2 bg-white dark:bg-gray-800 border rounded-lg font-medium">
+            <span className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg font-medium">
               {coursesPage} / {coursesTotalPages}
             </span>
             <button
@@ -938,7 +938,7 @@ const CoachingManagement: React.FC = () => {
             key={review.id}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6"
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6"
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
@@ -972,7 +972,7 @@ const CoachingManagement: React.FC = () => {
                   <>
                     <button
                       onClick={() => handleApproveReview(review.id)}
-                      className="p-2 bg-green-100 text-green-600 rounded-lg hover:bg-green-200 transition-colors"
+                      className="p-2 bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 rounded-lg hover:bg-green-200 dark:hover:bg-green-800 dark:bg-green-900/50 transition-colors"
                       title="Approve"
                     >
                       <Check className="w-5 h-5" />
@@ -982,7 +982,7 @@ const CoachingManagement: React.FC = () => {
                         const reason = prompt('Rejection reason:');
                         if (reason) handleRejectReview(review.id, reason);
                       }}
-                      className="p-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 transition-colors"
+                      className="p-2 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-200 dark:hover:bg-red-800 dark:bg-red-900/50 transition-colors"
                       title="Reject"
                     >
                       <X className="w-5 h-5" />
@@ -1003,7 +1003,7 @@ const CoachingManagement: React.FC = () => {
               <div className="mt-2">
                 <Badge variant="error">Rejected</Badge>
                 {review.rejectionReason && (
-                  <p className="text-sm text-red-600 mt-1">Reason: {review.rejectionReason}</p>
+                  <p className="text-sm text-red-600 dark:text-red-400 mt-1">Reason: {review.rejectionReason}</p>
                 )}
               </div>
             )}
@@ -1024,7 +1024,7 @@ const CoachingManagement: React.FC = () => {
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <span className="px-4 py-2 bg-white dark:bg-gray-800 border rounded-lg font-medium">
+          <span className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg font-medium">
             {reviewsPage} / {reviewsTotalPages}
           </span>
           <button
@@ -1050,65 +1050,65 @@ const CoachingManagement: React.FC = () => {
           <StatCard
             title="Total Institutes"
             value={statistics.institutes.total}
-            icon={<Building2 className="w-6 h-6 text-purple-600" />}
-            color="border-l-4 border-purple-600"
+            icon={<Building2 className="w-6 h-6 text-purple-600 dark:text-purple-400" />}
+            color="border-l dark:border-gray-700-4 border-purple-600"
             subtitle={`${statistics.institutes.active} active`}
           />
           <StatCard
             title="Total Courses"
             value={statistics.courses.total}
-            icon={<BookOpen className="w-6 h-6 text-blue-600" />}
-            color="border-l-4 border-blue-600"
+            icon={<BookOpen className="w-6 h-6 text-blue-600 dark:text-blue-400" />}
+            color="border-l dark:border-gray-700-4 border-blue-600"
             subtitle={`${statistics.courses.enrollmentOpen} open`}
           />
           <StatCard
             title="Total Reviews"
             value={statistics.reviews.total}
-            icon={<Star className="w-6 h-6 text-yellow-600" />}
-            color="border-l-4 border-yellow-600"
+            icon={<Star className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />}
+            color="border-l dark:border-gray-700-4 border-yellow-600"
             subtitle={`${statistics.reviews.pending} pending`}
           />
           <StatCard
             title="Average Rating"
             value={Number(statistics.averageRating).toFixed(1)}
-            icon={<TrendingUp className="w-6 h-6 text-green-600" />}
-            color="border-l-4 border-green-600"
+            icon={<TrendingUp className="w-6 h-6 text-green-600 dark:text-green-400" />}
+            color="border-l dark:border-gray-700-4 border-green-600"
           />
         </div>
 
         {/* Status Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-green-100 rounded-lg">
-                <CheckCircle className="w-5 h-5 text-green-600" />
+              <div className="p-2 bg-green-100 dark:bg-green-900/40 rounded-lg">
+                <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
               </div>
               <span className="font-medium text-gray-700 dark:text-gray-300">Verified</span>
             </div>
             <p className="text-3xl font-bold">{statistics.institutes.verified}</p>
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-yellow-100 rounded-lg">
-                <Star className="w-5 h-5 text-yellow-600" />
+              <div className="p-2 bg-yellow-100 dark:bg-yellow-900/40 rounded-lg">
+                <Star className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
               </div>
               <span className="font-medium text-gray-700 dark:text-gray-300">Featured</span>
             </div>
             <p className="text-3xl font-bold">{statistics.institutes.featured}</p>
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-purple-100 rounded-lg">
-                <Award className="w-5 h-5 text-purple-600" />
+              <div className="p-2 bg-purple-100 dark:bg-purple-900/40 rounded-lg">
+                <Award className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               </div>
               <span className="font-medium text-gray-700 dark:text-gray-300">Premium</span>
             </div>
             <p className="text-3xl font-bold">{statistics.institutes.premium}</p>
           </div>
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 bg-blue-100 rounded-lg">
-                <Users className="w-5 h-5 text-blue-600" />
+              <div className="p-2 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                <Users className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               </div>
               <span className="font-medium text-gray-700 dark:text-gray-300">Saved by Users</span>
             </div>
@@ -1119,7 +1119,7 @@ const CoachingManagement: React.FC = () => {
         {/* Distribution Charts */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* By Type */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">By Exam Type</h3>
             <div className="space-y-3">
               {statistics.distribution.byType.slice(0, 8).map((item) => (
@@ -1140,7 +1140,7 @@ const CoachingManagement: React.FC = () => {
           </div>
 
           {/* By Category */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">By Category</h3>
             <div className="space-y-3">
               {statistics.distribution.byCategory.slice(0, 8).map((item) => (
@@ -1161,7 +1161,7 @@ const CoachingManagement: React.FC = () => {
           </div>
 
           {/* By State */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">By State (Top 10)</h3>
             <div className="space-y-3">
               {statistics.distribution.byState.map((item) => (
@@ -1180,7 +1180,7 @@ const CoachingManagement: React.FC = () => {
           </div>
 
           {/* By Course Mode */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">By Course Mode</h3>
             <div className="grid grid-cols-3 gap-4">
               {statistics.distribution.byCourseMode.map((item) => (
@@ -1204,7 +1204,7 @@ const CoachingManagement: React.FC = () => {
 
         {/* Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">Recent Institutes</h3>
             <div className="space-y-4">
               {statistics.recentActivity.institutes.map((institute) => (
@@ -1224,7 +1224,7 @@ const CoachingManagement: React.FC = () => {
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6">
             <h3 className="text-lg font-bold mb-4">Recent Reviews</h3>
             <div className="space-y-4">
               {statistics.recentActivity.reviews.map((review) => (
@@ -1283,7 +1283,7 @@ const CoachingManagement: React.FC = () => {
           {/* Basic Info */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <Building2 className="w-5 h-5 text-purple-600" />
+              <Building2 className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Basic Information
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1293,7 +1293,7 @@ const CoachingManagement: React.FC = () => {
                   type="text"
                   value={formData.name || ''}
                   onChange={(e) => handleChange('name', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 />
               </div>
@@ -1303,7 +1303,7 @@ const CoachingManagement: React.FC = () => {
                   type="text"
                   value={formData.shortName || ''}
                   onChange={(e) => handleChange('shortName', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1311,7 +1311,7 @@ const CoachingManagement: React.FC = () => {
                 <select
                   value={formData.type || ''}
                   onChange={(e) => handleChange('type', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 >
                   {COACHING_TYPES.map(type => (
@@ -1324,7 +1324,7 @@ const CoachingManagement: React.FC = () => {
                 <select
                   value={formData.category || ''}
                   onChange={(e) => handleChange('category', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 >
                   {COACHING_CATEGORIES.map(cat => (
@@ -1338,7 +1338,7 @@ const CoachingManagement: React.FC = () => {
                   type="text"
                   value={formData.tagline || ''}
                   onChange={(e) => handleChange('tagline', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
             </div>
@@ -1347,7 +1347,7 @@ const CoachingManagement: React.FC = () => {
           {/* Location */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <MapPin className="w-5 h-5 text-purple-600" />
+              <MapPin className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Location
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1357,7 +1357,7 @@ const CoachingManagement: React.FC = () => {
                   type="text"
                   value={formData.city || ''}
                   onChange={(e) => handleChange('city', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 />
               </div>
@@ -1367,7 +1367,7 @@ const CoachingManagement: React.FC = () => {
                   type="text"
                   value={formData.state || ''}
                   onChange={(e) => handleChange('state', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 />
               </div>
@@ -1376,7 +1376,7 @@ const CoachingManagement: React.FC = () => {
                 <textarea
                   value={formData.address || ''}
                   onChange={(e) => handleChange('address', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   rows={2}
                 />
               </div>
@@ -1386,7 +1386,7 @@ const CoachingManagement: React.FC = () => {
           {/* Contact */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <Phone className="w-5 h-5 text-purple-600" />
+              <Phone className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Contact Information
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1396,7 +1396,7 @@ const CoachingManagement: React.FC = () => {
                   type="tel"
                   value={formData.phone || ''}
                   onChange={(e) => handleChange('phone', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1405,7 +1405,7 @@ const CoachingManagement: React.FC = () => {
                   type="email"
                   value={formData.email || ''}
                   onChange={(e) => handleChange('email', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1414,7 +1414,7 @@ const CoachingManagement: React.FC = () => {
                   type="url"
                   value={formData.website || ''}
                   onChange={(e) => handleChange('website', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
             </div>
@@ -1423,7 +1423,7 @@ const CoachingManagement: React.FC = () => {
           {/* Course Mode */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <Layers className="w-5 h-5 text-purple-600" />
+              <Layers className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Course Mode
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1432,7 +1432,7 @@ const CoachingManagement: React.FC = () => {
                 <select
                   value={formData.courseMode || 'offline'}
                   onChange={(e) => handleChange('courseMode', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 >
                   {COURSE_MODES.map(mode => (
                     <option key={mode.value} value={mode.value}>{mode.label}</option>
@@ -1445,7 +1445,7 @@ const CoachingManagement: React.FC = () => {
                     type="checkbox"
                     checked={formData.hasOnlineClasses || false}
                     onChange={(e) => handleChange('hasOnlineClasses', e.target.checked)}
-                    className="w-4 h-4 text-purple-600 rounded"
+                    className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                   />
                   Online Classes
                 </label>
@@ -1454,7 +1454,7 @@ const CoachingManagement: React.FC = () => {
                     type="checkbox"
                     checked={formData.hasOfflineClasses !== false}
                     onChange={(e) => handleChange('hasOfflineClasses', e.target.checked)}
-                    className="w-4 h-4 text-purple-600 rounded"
+                    className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                   />
                   Offline Classes
                 </label>
@@ -1465,7 +1465,7 @@ const CoachingManagement: React.FC = () => {
           {/* Fees & Scholarships */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <Target className="w-5 h-5 text-purple-600" />
+              <Target className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Fees & Scholarships
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1476,7 +1476,7 @@ const CoachingManagement: React.FC = () => {
                   value={formData.feeRange || ''}
                   onChange={(e) => handleChange('feeRange', e.target.value)}
                   placeholder="₹50,000 - ₹2,00,000"
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1485,7 +1485,7 @@ const CoachingManagement: React.FC = () => {
                   type="number"
                   value={formData.averageFees || ''}
                   onChange={(e) => handleChange('averageFees', parseInt(e.target.value))}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div className="flex items-center pt-6">
@@ -1494,7 +1494,7 @@ const CoachingManagement: React.FC = () => {
                     type="checkbox"
                     checked={formData.scholarshipAvailable || false}
                     onChange={(e) => handleChange('scholarshipAvailable', e.target.checked)}
-                    className="w-4 h-4 text-purple-600 rounded"
+                    className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                   />
                   Scholarship Available
                 </label>
@@ -1505,7 +1505,7 @@ const CoachingManagement: React.FC = () => {
           {/* Results */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <Award className="w-5 h-5 text-purple-600" />
+              <Award className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Results & Achievements
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1515,7 +1515,7 @@ const CoachingManagement: React.FC = () => {
                   type="number"
                   value={formData.totalSelections || ''}
                   onChange={(e) => handleChange('totalSelections', parseInt(e.target.value))}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1525,7 +1525,7 @@ const CoachingManagement: React.FC = () => {
                   step="0.01"
                   value={formData.successRate || ''}
                   onChange={(e) => handleChange('successRate', parseFloat(e.target.value))}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
               <div>
@@ -1534,7 +1534,7 @@ const CoachingManagement: React.FC = () => {
                   type="number"
                   value={formData.nationalRank || ''}
                   onChange={(e) => handleChange('nationalRank', parseInt(e.target.value))}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 />
               </div>
             </div>
@@ -1543,7 +1543,7 @@ const CoachingManagement: React.FC = () => {
           {/* Status Flags */}
           <div>
             <h4 className="font-semibold mb-4 flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-purple-600" />
+              <CheckCircle className="w-5 h-5 text-purple-600 dark:text-purple-400" />
               Status
             </h4>
             <div className="flex flex-wrap gap-6">
@@ -1552,7 +1552,7 @@ const CoachingManagement: React.FC = () => {
                   type="checkbox"
                   checked={formData.isActive !== false}
                   onChange={(e) => handleChange('isActive', e.target.checked)}
-                  className="w-4 h-4 text-purple-600 rounded"
+                  className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                 />
                 Active
               </label>
@@ -1561,7 +1561,7 @@ const CoachingManagement: React.FC = () => {
                   type="checkbox"
                   checked={formData.isFeatured || false}
                   onChange={(e) => handleChange('isFeatured', e.target.checked)}
-                  className="w-4 h-4 text-purple-600 rounded"
+                  className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                 />
                 Featured
               </label>
@@ -1570,7 +1570,7 @@ const CoachingManagement: React.FC = () => {
                   type="checkbox"
                   checked={formData.isVerified || false}
                   onChange={(e) => handleChange('isVerified', e.target.checked)}
-                  className="w-4 h-4 text-purple-600 rounded"
+                  className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                 />
                 Verified
               </label>
@@ -1579,7 +1579,7 @@ const CoachingManagement: React.FC = () => {
                   type="checkbox"
                   checked={formData.isPremium || false}
                   onChange={(e) => handleChange('isPremium', e.target.checked)}
-                  className="w-4 h-4 text-purple-600 rounded"
+                  className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                 />
                 Premium
               </label>
@@ -1592,17 +1592,17 @@ const CoachingManagement: React.FC = () => {
             <textarea
               value={formData.description || ''}
               onChange={(e) => handleChange('description', e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
               rows={4}
             />
           </div>
 
           {/* Submit */}
-          <div className="flex justify-end gap-4 pt-4 border-t">
+          <div className="flex justify-end gap-4 pt-4 border-t dark:border-gray-700">
             <button
               type="button"
               onClick={() => setShowInstituteModal(false)}
-              className="px-6 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+              className="px-6 py-2 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
             >
               Cancel
             </button>
@@ -1654,7 +1654,7 @@ const CoachingManagement: React.FC = () => {
                 <select
                   value={formData.coachingId || ''}
                   onChange={(e) => handleChange('coachingId', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                   required
                 >
                   <option value="">Select Institute</option>
@@ -1670,7 +1670,7 @@ const CoachingManagement: React.FC = () => {
                 type="text"
                 value={formData.name || ''}
                 onChange={(e) => handleChange('name', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 required
               />
             </div>
@@ -1681,7 +1681,7 @@ const CoachingManagement: React.FC = () => {
                 value={formData.examType || ''}
                 onChange={(e) => handleChange('examType', e.target.value)}
                 placeholder="e.g., JEE Main + Advanced"
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 required
               />
             </div>
@@ -1692,7 +1692,7 @@ const CoachingManagement: React.FC = () => {
                 value={formData.duration || ''}
                 onChange={(e) => handleChange('duration', e.target.value)}
                 placeholder="e.g., 2 Years"
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 required
               />
             </div>
@@ -1702,7 +1702,7 @@ const CoachingManagement: React.FC = () => {
                 type="number"
                 value={formData.durationMonths || ''}
                 onChange={(e) => handleChange('durationMonths', parseInt(e.target.value))}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 required
               />
             </div>
@@ -1711,7 +1711,7 @@ const CoachingManagement: React.FC = () => {
               <select
                 value={formData.mode || 'offline'}
                 onChange={(e) => handleChange('mode', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
               >
                 {COURSE_MODES.map(mode => (
                   <option key={mode.value} value={mode.value}>{mode.label}</option>
@@ -1723,7 +1723,7 @@ const CoachingManagement: React.FC = () => {
               <select
                 value={formData.batchType || 'regular'}
                 onChange={(e) => handleChange('batchType', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
               >
                 {BATCH_TYPES.map(type => (
                   <option key={type.value} value={type.value}>{type.label}</option>
@@ -1736,7 +1736,7 @@ const CoachingManagement: React.FC = () => {
                 type="number"
                 value={formData.fees || ''}
                 onChange={(e) => handleChange('fees', parseInt(e.target.value))}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                 required
               />
             </div>
@@ -1746,7 +1746,7 @@ const CoachingManagement: React.FC = () => {
                 type="number"
                 value={formData.discountedFees || ''}
                 onChange={(e) => handleChange('discountedFees', parseInt(e.target.value))}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
               />
             </div>
           </div>
@@ -1757,7 +1757,7 @@ const CoachingManagement: React.FC = () => {
                 type="checkbox"
                 checked={formData.isActive !== false}
                 onChange={(e) => handleChange('isActive', e.target.checked)}
-                className="w-4 h-4 text-purple-600 rounded"
+                className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
               />
               Active
             </label>
@@ -1766,7 +1766,7 @@ const CoachingManagement: React.FC = () => {
                 type="checkbox"
                 checked={formData.enrollmentOpen !== false}
                 onChange={(e) => handleChange('enrollmentOpen', e.target.checked)}
-                className="w-4 h-4 text-purple-600 rounded"
+                className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
               />
               Enrollment Open
             </label>
@@ -1775,17 +1775,17 @@ const CoachingManagement: React.FC = () => {
                 type="checkbox"
                 checked={formData.isPopular || false}
                 onChange={(e) => handleChange('isPopular', e.target.checked)}
-                className="w-4 h-4 text-purple-600 rounded"
+                className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
               />
               Popular
             </label>
           </div>
 
-          <div className="flex justify-end gap-4 pt-4 border-t">
+          <div className="flex justify-end gap-4 pt-4 border-t dark:border-gray-700">
             <button
               type="button"
               onClick={() => setShowCourseModal(false)}
- className="px-6 py-2 border rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+ className="px-6 py-2 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
             >
               Cancel
             </button>
@@ -1804,7 +1804,7 @@ const CoachingManagement: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-800 border-b sticky top-0 z-10">
+      <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700 sticky top-0 z-10">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div>
@@ -1828,7 +1828,7 @@ const CoachingManagement: React.FC = () => {
 
         {/* Tabs */}
         <div className="max-w-7xl mx-auto px-6">
-          <div className="flex gap-2 border-t">
+          <div className="flex gap-2 border-t dark:border-gray-700">
             <TabButton
               active={activeTab === 'institutes'}
               onClick={() => setActiveTab('institutes')}
@@ -1867,12 +1867,12 @@ const CoachingManagement: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-center gap-3"
+            className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-lg flex items-center gap-3"
           >
-            <AlertCircle className="w-5 h-5 text-red-600" />
-            <p className="text-red-700">{error}</p>
+            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+            <p className="text-red-700 dark:text-red-300">{error}</p>
             <button onClick={() => setError(null)} className="ml-auto">
-              <X className="w-5 h-5 text-red-600" />
+              <X className="w-5 h-5 text-red-600 dark:text-red-400" />
             </button>
           </motion.div>
         )}
@@ -1880,7 +1880,7 @@ const CoachingManagement: React.FC = () => {
         {/* Loading Overlay */}
         {loading && (
           <div className="flex items-center justify-center py-12">
-            <RefreshCw className="w-8 h-8 text-purple-600 animate-spin" />
+            <RefreshCw className="w-8 h-8 text-purple-600 dark:text-purple-400 animate-spin" />
           </div>
         )}
 

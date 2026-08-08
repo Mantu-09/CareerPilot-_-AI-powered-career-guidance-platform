@@ -244,7 +244,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
           onClick={onNewChat}
           className="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium
             text-gray-400 hover:text-white hover:bg-[#1e1e1e]
-            border border-[#2a2a2a] hover:border-[#333]
+            border dark:border-gray-700 border-[#2a2a2a] hover:border-[#333]
             transition-all duration-150 group"
         >
           <Plus className="w-4 h-4 group-hover:text-white transition-colors" />
@@ -272,7 +272,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       </div>
 
       {/* Divider */}
-      <div className="mx-4 border-t border-[#1e1e1e] mb-3 flex-shrink-0" />
+      <div className="mx-4 border-t dark:border-gray-700 border-[#1e1e1e] mb-3 flex-shrink-0" />
 
       {/* Session list */}
       <div className="flex-1 overflow-hidden flex flex-col min-h-0">
@@ -288,7 +288,7 @@ const SidebarContent: React.FC<Omit<ChatSidebarProps, 'isOpen' | 'isMobileOpen' 
       </div>
 
       {/* Bottom user area */}
-      <div className="px-3 py-3 border-t border-[#1e1e1e] flex-shrink-0">
+      <div className="px-3 py-3 border-t dark:border-gray-700 border-[#1e1e1e] flex-shrink-0">
         <div className="flex items-center gap-2.5 px-2 py-2 rounded-lg hover:bg-[#1e1e1e] transition-colors cursor-pointer">
           <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
             CP
