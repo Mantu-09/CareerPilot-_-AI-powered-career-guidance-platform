@@ -105,7 +105,40 @@ html {
   .dark [class*="rounded-full"][class*="bg-gray-200"] {
     @apply bg-gray-700 text-gray-200;
   }
+
+  /* ── Global Dark Mode Input Fix ─────────────────────────────────────────────
+     Inputs that don't use .input-field class inherit the body's white text
+     but keep the browser's default white background → invisible typed text.
+     This rule forces ALL inputs to be dark-bg + light-text in dark mode.
+  ────────────────────────────────────────────────────────────────────────── */
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  .dark textarea {
+    background-color: rgb(31 41 55);   /* gray-800 */
+    color: rgb(229 231 235);           /* gray-200 */
+    border-color: rgb(75 85 99);       /* gray-600 */
+  }
+
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"])::placeholder,
+  .dark textarea::placeholder {
+    color: rgb(107 114 128);           /* gray-500 */
+  }
+
+  /* Focus ring in dark mode */
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+  .dark textarea:focus {
+    outline: none;
+    border-color: rgb(99 102 241);     /* indigo-500 */
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+
+  /* Select dropdowns (override earlier rule with more specific dark styling) */
+  .dark select {
+    background-color: rgb(31 41 55);   /* gray-800 */
+    color: rgb(229 231 235);           /* gray-200 */
+    border-color: rgb(75 85 99);       /* gray-600 */
+  }
 }
+
 
 
 /* Custom Component Styles */
