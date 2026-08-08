@@ -70,7 +70,7 @@ const CounselorProfile: React.FC = () => {
       </div>
 
       {/* Profile Card */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
         <div className="flex flex-col md:flex-row gap-6">
           <div className="flex flex-col items-center">
             <div className="relative">
@@ -83,12 +83,12 @@ const CounselorProfile: React.FC = () => {
             </div>
             <div className="mt-4 flex items-center space-x-1">
               <CheckCircle className="w-5 h-5 text-green-500" />
-              <span className="text-sm font-medium text-green-600">Verified</span>
+              <span className="text-sm font-medium text-green-600 dark:text-green-400">Verified</span>
             </div>
           </div>
           <div className="flex-1">
             <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">{profile.firstName} {profile.lastName}</h2>
-            <p className="text-teal-600 font-medium">{profile.headline}</p>
+            <p className="text-teal-600 dark:text-teal-400 font-medium">{profile.headline}</p>
             <div className="flex items-center space-x-4 mt-3 text-sm text-gray-500 dark:text-gray-400">
               <span className="flex items-center">
                 <MapPin className="w-4 h-4 mr-1" />
@@ -105,7 +105,7 @@ const CounselorProfile: React.FC = () => {
             </div>
             <div className="flex flex-wrap gap-2 mt-4">
               {professional.specializations.slice(0, 4).map((spec, idx) => (
-                <span key={idx} className="px-3 py-1 bg-teal-50 text-teal-700 rounded-full text-sm">
+                <span key={idx} className="px-3 py-1 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-sm">
                   {spec}
                 </span>
               ))}
@@ -115,8 +115,8 @@ const CounselorProfile: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700">
-        <div className="border-b border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
+        <div className="border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <nav className="flex overflow-x-auto">
             {[
               { id: 'basic', label: 'Basic Info', icon: User },
@@ -127,9 +127,9 @@ const CounselorProfile: React.FC = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center px-6 py-4 border-b-2 whitespace-nowrap transition-colors ${
+                className={`flex items-center px-6 py-4 border-b dark:border-gray-700-2 whitespace-nowrap transition-colors ${
                   activeTab === tab.id
-                    ? 'border-teal-500 text-teal-600'
+                    ? 'border-teal-500 text-teal-600 dark:text-teal-400'
                     : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
                 }`}
               >
@@ -151,7 +151,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={profile.firstName}
                     onChange={(e) => setProfile({...profile, firstName: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -160,7 +160,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={profile.lastName}
                     onChange={(e) => setProfile({...profile, lastName: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -171,7 +171,7 @@ const CounselorProfile: React.FC = () => {
                   type="text"
                   value={profile.headline}
                   onChange={(e) => setProfile({...profile, headline: e.target.value})}
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
 
@@ -181,7 +181,7 @@ const CounselorProfile: React.FC = () => {
                   rows={4}
                   value={profile.bio}
                   onChange={(e) => setProfile({...profile, bio: e.target.value})}
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{profile.bio.length}/500 characters</p>
               </div>
@@ -195,7 +195,7 @@ const CounselorProfile: React.FC = () => {
                     type="email"
                     value={profile.email}
                     onChange={(e) => setProfile({...profile, email: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -206,7 +206,7 @@ const CounselorProfile: React.FC = () => {
                     type="tel"
                     value={profile.phone}
                     onChange={(e) => setProfile({...profile, phone: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -218,7 +218,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={profile.city}
                     onChange={(e) => setProfile({...profile, city: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -227,7 +227,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={profile.state}
                     onChange={(e) => setProfile({...profile, state: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -236,7 +236,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={profile.country}
                     onChange={(e) => setProfile({...profile, country: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -254,7 +254,7 @@ const CounselorProfile: React.FC = () => {
                       </button>
                     </span>
                   ))}
-                  <button className="inline-flex items-center px-3 py-1.5 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
+                  <button className="inline-flex items-center px-3 py-1.5 border dark:border-gray-700 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
                     <Plus className="w-4 h-4 mr-1" /> Add
                   </button>
                 </div>
@@ -268,7 +268,7 @@ const CounselorProfile: React.FC = () => {
                   type="url"
                   value={profile.website}
                   onChange={(e) => setProfile({...profile, website: e.target.value})}
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
             </div>
@@ -284,7 +284,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={professional.licenseNumber}
                     onChange={(e) => setProfessional({...professional, licenseNumber: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -293,7 +293,7 @@ const CounselorProfile: React.FC = () => {
                     type="text"
                     value={professional.licenseAuthority}
                     onChange={(e) => setProfessional({...professional, licenseAuthority: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ const CounselorProfile: React.FC = () => {
                     type="date"
                     value={professional.licenseExpiry}
                     onChange={(e) => setProfessional({...professional, licenseExpiry: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
                 <div>
@@ -314,7 +314,7 @@ const CounselorProfile: React.FC = () => {
                     type="number"
                     value={professional.experience}
                     onChange={(e) => setProfessional({...professional, experience: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 </div>
               </div>
@@ -323,7 +323,7 @@ const CounselorProfile: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Specializations</label>
                 <div className="flex flex-wrap gap-2 mb-3">
                   {professional.specializations.map((spec, idx) => (
-                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-teal-50 text-teal-700 rounded-lg text-sm">
+                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-lg text-sm">
                       {spec}
                       <button className="ml-2 text-teal-400 hover:text-red-500">
                         <X className="w-4 h-4" />
@@ -331,7 +331,7 @@ const CounselorProfile: React.FC = () => {
                     </span>
                   ))}
                 </div>
-                <select className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <select className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="">Add specialization...</option>
                   {allSpecializations.filter(s => !professional.specializations.includes(s)).map((spec, idx) => (
                     <option key={idx} value={spec}>{spec}</option>
@@ -343,14 +343,14 @@ const CounselorProfile: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Therapeutic Approaches</label>
                 <div className="flex flex-wrap gap-2">
                   {professional.approaches.map((approach, idx) => (
-                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-cyan-50 text-cyan-700 rounded-lg text-sm">
+                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded-lg text-sm">
                       {approach}
                       <button className="ml-2 text-cyan-400 hover:text-red-500">
                         <X className="w-4 h-4" />
                       </button>
                     </span>
                   ))}
-                  <button className="inline-flex items-center px-3 py-1.5 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
+                  <button className="inline-flex items-center px-3 py-1.5 border dark:border-gray-700 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
                     <Plus className="w-4 h-4 mr-1" /> Add
                   </button>
                 </div>
@@ -360,14 +360,14 @@ const CounselorProfile: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Target Audience</label>
                 <div className="flex flex-wrap gap-2">
                   {professional.targetAudience.map((audience, idx) => (
-                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-blue-50 text-blue-700 rounded-lg text-sm">
+                    <span key={idx} className="inline-flex items-center px-3 py-1.5 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-lg text-sm">
                       {audience}
                       <button className="ml-2 text-blue-400 hover:text-red-500">
                         <X className="w-4 h-4" />
                       </button>
                     </span>
                   ))}
-                  <button className="inline-flex items-center px-3 py-1.5 border border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
+                  <button className="inline-flex items-center px-3 py-1.5 border dark:border-gray-700 border-dashed border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-500 dark:text-gray-400 hover:border-teal-500 hover:text-teal-500">
                     <Plus className="w-4 h-4 mr-1" /> Add
                   </button>
                 </div>
@@ -381,16 +381,16 @@ const CounselorProfile: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100">Education</h3>
-                  <button className="inline-flex items-center px-3 py-1.5 text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                  <button className="inline-flex items-center px-3 py-1.5 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg transition-colors">
                     <Plus className="w-4 h-4 mr-1" /> Add Education
                   </button>
                 </div>
                 <div className="space-y-3">
                   {qualifications.map((qual) => (
-                    <div key={qual.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+                    <div key={qual.id} className="flex items-start justify-between p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
-                        <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
-                          <GraduationCap className="w-5 h-5 text-teal-600" />
+                        <div className="w-10 h-10 bg-teal-100 dark:bg-teal-900/40 rounded-lg flex items-center justify-center">
+                          <GraduationCap className="w-5 h-5 text-teal-600 dark:text-teal-400" />
                         </div>
                         <div>
                           <p className="font-medium text-gray-800 dark:text-gray-100">{qual.degree}</p>
@@ -400,7 +400,7 @@ const CounselorProfile: React.FC = () => {
                       </div>
                       <div className="flex items-center space-x-2">
                         {qual.verified && (
-                          <span className="inline-flex items-center px-2 py-1 bg-green-50 text-green-600 text-xs rounded-full">
+                          <span className="inline-flex items-center px-2 py-1 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs rounded-full">
                             <CheckCircle className="w-3 h-3 mr-1" /> Verified
                           </span>
                         )}
@@ -413,16 +413,16 @@ const CounselorProfile: React.FC = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100">Certifications</h3>
-                  <button className="inline-flex items-center px-3 py-1.5 text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                  <button className="inline-flex items-center px-3 py-1.5 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg transition-colors">
                     <Plus className="w-4 h-4 mr-1" /> Add Certification
                   </button>
                 </div>
                 <div className="space-y-3">
                   {certifications.map((cert) => (
-                    <div key={cert.id} className="flex items-start justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+                    <div key={cert.id} className="flex items-start justify-between p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                       <div className="flex items-start space-x-3">
-                        <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-                          <Award className="w-5 h-5 text-amber-600" />
+                        <div className="w-10 h-10 bg-amber-100 dark:bg-amber-900/40 rounded-lg flex items-center justify-center">
+                          <Award className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                         </div>
                         <div>
                           <p className="font-medium text-gray-800 dark:text-gray-100">{cert.name}</p>
@@ -432,7 +432,7 @@ const CounselorProfile: React.FC = () => {
                       </div>
                       <div className="flex items-center space-x-2">
                         {cert.verified && (
-                          <span className="inline-flex items-center px-2 py-1 bg-green-50 text-green-600 text-xs rounded-full">
+                          <span className="inline-flex items-center px-2 py-1 bg-green-50 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs rounded-full">
                             <CheckCircle className="w-3 h-3 mr-1" /> Verified
                           </span>
                         )}
@@ -456,7 +456,7 @@ const CounselorProfile: React.FC = () => {
 
               <div className="space-y-3">
                 {services.map((service) => (
-                  <div key={service.id} className={`p-4 border rounded-lg ${service.active ? 'border-gray-100 dark:border-gray-700' : 'border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900'}`}>
+                  <div key={service.id} className={`p-4 border dark:border-gray-700 rounded-lg ${service.active ? 'border-gray-100 dark:border-gray-700' : 'border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900'}`}>
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center space-x-2">
@@ -470,7 +470,7 @@ const CounselorProfile: React.FC = () => {
                             <Clock className="w-4 h-4 mr-1" />
                             {service.duration} mins
                           </span>
-                          <span className="font-semibold text-teal-600">₹{service.price}</span>
+                          <span className="font-semibold text-teal-600 dark:text-teal-400">₹{service.price}</span>
                         </div>
                       </div>
                       <div className="flex items-center space-x-2">

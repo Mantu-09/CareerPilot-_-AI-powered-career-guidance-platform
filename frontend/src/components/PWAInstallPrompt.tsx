@@ -242,7 +242,7 @@ const PWAInstallPrompt: React.FC = () => {
           <div className="flex gap-3">
             <button
               onClick={handleNeverAsk}
-              className="flex-1 py-3 border border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-colors"
+              className="flex-1 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-colors"
             >
               Maybe later
             </button>
@@ -252,7 +252,7 @@ const PWAInstallPrompt: React.FC = () => {
               className="flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/30 disabled:opacity-70"
             >
               {installing ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <div className="w-4 h-4 border-2 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin" />
               ) : (
                 <Download className="w-4 h-4" />
               )}

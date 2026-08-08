@@ -41,14 +41,14 @@ const PageLoader: React.FC = () => {
             className="absolute inset-0 rounded-2xl"
             style={{ padding: 3 }}
           >
-            <div className="w-full h-full rounded-2xl border-2 border-transparent border-t-indigo-500 border-r-violet-500" />
+            <div className="w-full h-full rounded-2xl border-2 border-transparent border-t dark:border-gray-700-indigo-500 border-r dark:border-gray-700-violet-500" />
           </motion.div>
         </div>
 
         {/* Wordmark */}
         <div className="text-center">
           <p className="text-lg font-bold text-gray-800 dark:text-white tracking-tight">
-            Career<span className="text-indigo-600">Pilot</span>
+            Career<span className="text-indigo-600 dark:text-indigo-400">Pilot</span>
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-0.5 tracking-wide">
             Loading...

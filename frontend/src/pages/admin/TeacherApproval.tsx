@@ -345,10 +345,10 @@ const TeacherApproval: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'pending': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-      case 'under_review': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'approved': return 'bg-green-100 text-green-700 border-green-200';
-      case 'rejected': return 'bg-red-100 text-red-700 border-red-200';
+      case 'pending': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+      case 'under_review': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      case 'approved': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800';
+      case 'rejected': return 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
   };
@@ -541,15 +541,15 @@ const TeacherApproval: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Pending Review</p>
-              <p className="text-2xl font-bold text-yellow-600">{stats.pending}</p>
+              <p className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">{stats.pending}</p>
             </div>
-            <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-              <Clock className="w-6 h-6 text-yellow-600" />
+            <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/40 rounded-xl flex items-center justify-center">
+              <Clock className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
             </div>
           </div>
         </motion.div>
@@ -558,15 +558,15 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Under Review</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.underReview}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.underReview}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <Eye className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+              <Eye className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
         </motion.div>
@@ -575,15 +575,15 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Approved</p>
-              <p className="text-2xl font-bold text-green-600">{stats.approved}</p>
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.approved}</p>
             </div>
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <UserCheck className="w-6 h-6 text-green-600" />
+            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+              <UserCheck className="w-6 h-6 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </motion.div>
@@ -592,22 +592,22 @@ const TeacherApproval: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4"
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Rejected</p>
-              <p className="text-2xl font-bold text-red-600">{stats.rejected}</p>
+              <p className="text-2xl font-bold text-red-600 dark:text-red-400">{stats.rejected}</p>
             </div>
-            <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-              <UserX className="w-6 h-6 text-red-600" />
+            <div className="w-12 h-12 bg-red-100 dark:bg-red-900/40 rounded-xl flex items-center justify-center">
+              <UserX className="w-6 h-6 text-red-600 dark:text-red-400" />
             </div>
           </div>
         </motion.div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -616,7 +616,7 @@ const TeacherApproval: React.FC = () => {
               placeholder="Search by name, email, or specialization..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+              className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
             />
           </div>
           <div className="flex gap-2">
@@ -638,10 +638,10 @@ const TeacherApproval: React.FC = () => {
       </div>
 
       {/* Applications List */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden">
         {loading ? (
           <div className="flex items-center justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600"></div>
           </div>
         ) : filteredApplications.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
@@ -655,8 +655,8 @@ const TeacherApproval: React.FC = () => {
                 {/* Main Row */}
                 <div className="p-4 flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
-                      <span className="text-lg font-semibold text-primary-600">
+                    <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
+                      <span className="text-lg font-semibold text-primary-600 dark:text-primary-400">
                         {application.name.split(' ').map(n => n[0]).join('')}
                       </span>
                     </div>
@@ -679,18 +679,18 @@ const TeacherApproval: React.FC = () => {
                       <p className="text-sm font-medium text-gray-900 dark:text-white">₹{application.hourlyRate}/hr</p>
                       <p className="text-xs text-gray-500 dark:text-gray-400">{application.applicationDate}</p>
                     </div>
-                    <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(application.status)}`}>
+                    <span className={`px-3 py-1 text-xs font-medium rounded-full border dark:border-gray-700 ${getStatusColor(application.status)}`}>
                       {application.status.replace('_', ' ')}
                     </span>
                     
                     {/* CRUD Action Buttons */}
-                    <div className="flex items-center gap-1 border-l border-gray-200 dark:border-gray-700 pl-3 ml-1">
+                    <div className="flex items-center gap-1 border-l dark:border-gray-700 border-gray-200 dark:border-gray-700 pl-3 ml-1">
                       <button
                         onClick={() => {
                           setSelectedApplication(application);
                           setShowViewModal(true);
                         }}
-                        className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded-lg transition-colors"
                         title="View Details"
                       >
                         <Eye className="w-4 h-4" />
@@ -701,7 +701,7 @@ const TeacherApproval: React.FC = () => {
                           setEditForm(application);
                           setShowEditModal(true);
                         }}
-                        className="p-2 text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"
+                        className="p-2 text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 dark:bg-amber-900/30 rounded-lg transition-colors"
                         title="Edit Teacher"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -711,7 +711,7 @@ const TeacherApproval: React.FC = () => {
                           setSelectedApplication(application);
                           setShowDeleteModal(true);
                         }}
-                        className="p-2 text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                        className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg transition-colors"
                         title="Delete Teacher"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -723,7 +723,7 @@ const TeacherApproval: React.FC = () => {
                             setReviewAction('approve');
                             setShowReviewModal(true);
                           }}
-                          className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                          className="p-2 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 rounded-lg transition-colors"
                           title="Reactivate Teacher"
                         >
                           <RotateCcw className="w-4 h-4" />
@@ -739,7 +739,7 @@ const TeacherApproval: React.FC = () => {
                             setReviewAction('approve');
                             setShowReviewModal(true);
                           }}
-                          className="p-2 text-green-600 hover:bg-green-50 rounded-lg"
+                          className="p-2 text-green-600 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 rounded-lg"
                           title="Approve"
                         >
                           <Check className="w-5 h-5" />
@@ -750,7 +750,7 @@ const TeacherApproval: React.FC = () => {
                             setReviewAction('reject');
                             setShowReviewModal(true);
                           }}
-                          className="p-2 text-red-600 hover:bg-red-50 rounded-lg"
+                          className="p-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg"
                           title="Reject"
                         >
                           <X className="w-5 h-5" />
@@ -778,7 +778,7 @@ const TeacherApproval: React.FC = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      className="overflow-hidden bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700"
+                      className="overflow-hidden bg-gray-50 dark:bg-gray-900 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700"
                     >
                       <div className="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {/* Contact Info */}
@@ -816,7 +816,7 @@ const TeacherApproval: React.FC = () => {
                           <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Specializations</h4>
                           <div className="flex flex-wrap gap-2">
                             {application.specialization.map((spec, i) => (
-                              <span key={i} className="px-2 py-1 text-xs bg-primary-100 text-primary-700 rounded-full">
+                              <span key={i} className="px-2 py-1 text-xs bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full">
                                 {spec}
                               </span>
                             ))}
@@ -835,7 +835,7 @@ const TeacherApproval: React.FC = () => {
                           {application.certifications.length > 0 ? (
                             <div className="flex flex-wrap gap-2">
                               {application.certifications.map((cert, i) => (
-                                <span key={i} className="px-2 py-1 text-xs bg-green-100 text-green-700 rounded-full">
+                                <span key={i} className="px-2 py-1 text-xs bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-full">
                                   {cert}
                                 </span>
                               ))}
@@ -865,7 +865,7 @@ const TeacherApproval: React.FC = () => {
                                 href={application.documents.resume}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400"
                               >
                                 <FileText className="w-4 h-4" />
                                 Resume
@@ -877,7 +877,7 @@ const TeacherApproval: React.FC = () => {
                                 href={application.documents.idProof}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400"
                               >
                                 <FileText className="w-4 h-4" />
                                 ID Proof
@@ -890,7 +890,7 @@ const TeacherApproval: React.FC = () => {
                                 href={cert}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600"
+                                className="flex items-center gap-2 px-3 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm text-gray-600 dark:text-gray-300 hover:border-primary-300 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400"
                               >
                                 <Award className="w-4 h-4" />
                                 Certificate {i + 1}
@@ -905,7 +905,7 @@ const TeacherApproval: React.FC = () => {
 
                         {/* Review Notes */}
                         {application.reviewNotes && (
-                          <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+                          <div className="md:col-span-3 bg-white dark:bg-gray-800 rounded-lg p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                             <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Review Notes</h4>
                             <p className="text-sm text-gray-600 dark:text-gray-400">{application.reviewNotes}</p>
                             {application.reviewedBy && (
@@ -942,17 +942,17 @@ const TeacherApproval: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full"
               onClick={e => e.stopPropagation()}
             >
-              <div className={`p-6 border-b ${
-                reviewAction === 'approve' ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'
+              <div className={`p-6 border-b dark:border-gray-700 ${
+                reviewAction === 'approve' ? 'bg-green-50 dark:bg-green-900/30 border-green-200 dark:border-green-800' : 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800'
               }`}>
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                    reviewAction === 'approve' ? 'bg-green-100' : 'bg-red-100'
+                    reviewAction === 'approve' ? 'bg-green-100 dark:bg-green-900/40' : 'bg-red-100 dark:bg-red-900/40'
                   }`}>
                     {reviewAction === 'approve' ? (
-                      <UserCheck className="w-6 h-6 text-green-600" />
+                      <UserCheck className="w-6 h-6 text-green-600 dark:text-green-400" />
                     ) : (
-                      <UserX className="w-6 h-6 text-red-600" />
+                      <UserX className="w-6 h-6 text-red-600 dark:text-red-400" />
                     )}
                   </div>
                   <div>
@@ -974,10 +974,10 @@ const TeacherApproval: React.FC = () => {
                     ? 'Add any notes (optional)...'
                     : 'Please provide a reason for rejection...'}
                   rows={4}
-                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                 />
               </div>
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowReviewModal(false);
@@ -1020,7 +1020,7 @@ const TeacherApproval: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-6 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-primary-600 to-primary-700">
+              <div className="p-6 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 bg-gradient-to-r from-primary-600 to-primary-700">
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-xl font-bold text-white">Add Teacher Directly</h2>
@@ -1046,8 +1046,8 @@ const TeacherApproval: React.FC = () => {
               {createdTeacherCredentials ? (
                 <div className="p-6">
                   <div className="text-center mb-6">
-                    <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Check className="w-8 h-8 text-green-600" />
+                    <div className="w-16 h-16 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
                     </div>
                     <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Teacher Added Successfully!</h3>
                     <p className="text-gray-600 dark:text-gray-400 text-sm mt-1">
@@ -1061,11 +1061,11 @@ const TeacherApproval: React.FC = () => {
                       Login Credentials
                     </h4>
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
+                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border dark:border-gray-700">
                         <span className="text-sm text-gray-600 dark:text-gray-400">Email:</span>
                         <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.email}</span>
                       </div>
-                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border">
+                      <div className="flex items-center justify-between bg-white dark:bg-gray-800 p-3 rounded-lg border dark:border-gray-700">
                         <span className="text-sm text-gray-600 dark:text-gray-400">Password:</span>
                         <span className="font-mono text-sm text-gray-900 dark:text-white">{createdTeacherCredentials.password}</span>
                       </div>
@@ -1079,7 +1079,7 @@ const TeacherApproval: React.FC = () => {
                     </button>
                   </div>
 
-                  <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
+                  <div className="bg-yellow-50 dark:bg-yellow-900/30 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800 rounded-xl p-4 text-sm text-yellow-800 dark:text-yellow-200">
                     <strong>Important:</strong> Please share these credentials with the teacher securely. 
                     They should change their password after first login.
                   </div>
@@ -1121,7 +1121,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.name}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, name: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Enter full name"
                           />
                         </div>
@@ -1131,7 +1131,7 @@ const TeacherApproval: React.FC = () => {
                             type="email"
                             value={addTeacherForm.email}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, email: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="teacher@email.com"
                           />
                         </div>
@@ -1141,7 +1141,7 @@ const TeacherApproval: React.FC = () => {
                             type="tel"
                             value={addTeacherForm.phone}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, phone: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="10-digit mobile number"
                           />
                         </div>
@@ -1153,7 +1153,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.password}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, password: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Teacher@123"
                           />
                         </div>
@@ -1166,7 +1166,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.coachingName}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, coachingName: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., Sharma Coaching Classes, ABC Academy"
                           />
                           <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-1">Name of coaching center or institute (helps students find you easily)</p>
@@ -1278,7 +1278,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.city}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, city: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="Enter city"
                           />
                         </div>
@@ -1287,7 +1287,7 @@ const TeacherApproval: React.FC = () => {
                           <select
                             value={addTeacherForm.state}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, state: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           >
                             <option value="">Select State</option>
                             {INDIAN_STATES.map(state => (
@@ -1311,7 +1311,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.education}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, education: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., M.Sc Mathematics"
                           />
                         </div>
@@ -1321,7 +1321,7 @@ const TeacherApproval: React.FC = () => {
                             type="text"
                             value={addTeacherForm.institution}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, institution: e.target.value }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             placeholder="e.g., Delhi University"
                           />
                         </div>
@@ -1333,7 +1333,7 @@ const TeacherApproval: React.FC = () => {
                             max="50"
                             value={addTeacherForm.experience}
                             onChange={(e) => setAddTeacherForm(prev => ({ ...prev, experience: parseInt(e.target.value) || 0 }))}
-                            className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                            className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           />
                         </div>
                         <div>
@@ -1344,13 +1344,13 @@ const TeacherApproval: React.FC = () => {
                               min="0"
                               value={addTeacherForm.hourlyRate}
                               onChange={(e) => setAddTeacherForm(prev => ({ ...prev, hourlyRate: parseInt(e.target.value) || 0 }))}
-                              className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                              className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                               placeholder="e.g., 500"
                             />
                             <select
                               value={addTeacherForm.rateType}
                               onChange={(e) => setAddTeacherForm(prev => ({ ...prev, rateType: e.target.value as 'hourly' | 'monthly' | 'yearly' | 'per_class' }))}
-                              className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800"
+                              className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white dark:bg-gray-800"
                             >
                               <option value="hourly">Per Hour</option>
                               <option value="per_class">Per Class</option>
@@ -1380,7 +1380,7 @@ const TeacherApproval: React.FC = () => {
                           value={specializationInput}
                           onChange={(e) => setSpecializationInput(e.target.value)}
                           onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addSpecialization())}
-                          className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                          className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                           placeholder="Type subject and press Enter"
                         />
                         <button
@@ -1393,9 +1393,9 @@ const TeacherApproval: React.FC = () => {
                       </div>
                       <div className="flex flex-wrap gap-2 mb-3">
                         {addTeacherForm.specializations.map(spec => (
-                          <span key={spec} className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
+                          <span key={spec} className="inline-flex items-center gap-1 px-3 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm">
                             {spec}
-                            <button onClick={() => removeSpecialization(spec)} className="hover:text-primary-900">
+                            <button onClick={() => removeSpecialization(spec)} className="hover:text-primary-900 dark:hover:text-primary-300">
                               <X className="w-3 h-3" />
                             </button>
                           </span>
@@ -1431,7 +1431,7 @@ const TeacherApproval: React.FC = () => {
                               value={mode}
                               checked={addTeacherForm.teachingMode === mode}
                               onChange={(e) => setAddTeacherForm(prev => ({ ...prev, teachingMode: e.target.value }))}
-                              className="text-primary-600 focus:ring-primary-500"
+                              className="text-primary-600 dark:text-primary-400 focus:ring-primary-500"
                             />
                             <span className="text-sm capitalize">{mode === 'both' ? 'Both Online & Offline' : mode}</span>
                           </label>
@@ -1446,17 +1446,17 @@ const TeacherApproval: React.FC = () => {
                         value={addTeacherForm.bio}
                         onChange={(e) => setAddTeacherForm(prev => ({ ...prev, bio: e.target.value }))}
                         rows={3}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                         placeholder="Brief introduction about the teacher..."
                       />
                     </div>
                   </div>
 
                   {/* Form Actions */}
-                  <div className="p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex justify-end gap-3">
+                  <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 flex justify-end gap-3">
                     <button
                       onClick={() => setShowAddTeacherModal(false)}
-                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                      className="px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                     >
                       Cancel
                     </button>
@@ -1467,7 +1467,7 @@ const TeacherApproval: React.FC = () => {
                     >
                       {addTeacherSubmitting ? (
                         <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b dark:border-gray-700-2 border-white"></div>
                           Adding...
                         </>
                       ) : (
@@ -1500,7 +1500,7 @@ const TeacherApproval: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b bg-gradient-to-r from-blue-600 to-blue-700 text-white">
+              <div className="p-6 border-b dark:border-gray-700 bg-gradient-to-r from-blue-600 to-blue-700 text-white">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
@@ -1552,7 +1552,7 @@ const TeacherApproval: React.FC = () => {
                     <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Specializations</h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedApplication.specialization.map((spec, i) => (
-                        <span key={i} className="px-3 py-1 bg-primary-100 text-primary-700 rounded-full text-sm">
+                        <span key={i} className="px-3 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm">
                           {spec}
                         </span>
                       ))}
@@ -1572,7 +1572,7 @@ const TeacherApproval: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-1">Status</h4>
-                    <span className={`px-3 py-1 text-xs font-medium rounded-full border ${getStatusColor(selectedApplication.status)}`}>
+                    <span className={`px-3 py-1 text-xs font-medium rounded-full border dark:border-gray-700 ${getStatusColor(selectedApplication.status)}`}>
                       {selectedApplication.status.replace('_', ' ')}
                     </span>
                   </div>
@@ -1582,14 +1582,14 @@ const TeacherApproval: React.FC = () => {
                   </div>
                 </div>
               </div>
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowViewModal(false);
                     setEditForm(selectedApplication);
                     setShowEditModal(true);
                   }}
-                  className="px-4 py-2 text-amber-600 bg-amber-50 border border-amber-200 rounded-xl hover:bg-amber-100 flex items-center gap-2"
+                  className="px-4 py-2 text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/30 border dark:border-gray-700 border-amber-200 dark:border-amber-800 rounded-xl hover:bg-amber-100 dark:hover:bg-amber-900/40 dark:bg-amber-900/40 flex items-center gap-2"
                 >
                   <Edit2 className="w-4 h-4" />
                   Edit
@@ -1621,7 +1621,7 @@ const TeacherApproval: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-2xl w-full max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b bg-gradient-to-r from-amber-500 to-amber-600 text-white">
+              <div className="p-6 border-b dark:border-gray-700 bg-gradient-to-r from-amber-500 to-amber-600 text-white">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Edit2 className="w-6 h-6" />
@@ -1647,7 +1647,7 @@ const TeacherApproval: React.FC = () => {
                       type="text"
                       value={editForm.name}
                       onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Full name"
                     />
                   </div>
@@ -1657,7 +1657,7 @@ const TeacherApproval: React.FC = () => {
                       type="email"
                       value={editForm.email}
                       onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Email address"
                     />
                   </div>
@@ -1667,7 +1667,7 @@ const TeacherApproval: React.FC = () => {
                       type="tel"
                       value={editForm.phone}
                       onChange={(e) => setEditForm({ ...editForm, phone: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Phone number"
                     />
                   </div>
@@ -1677,7 +1677,7 @@ const TeacherApproval: React.FC = () => {
                       type="number"
                       value={editForm.experience}
                       onChange={(e) => setEditForm({ ...editForm, experience: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       min="0"
                     />
                   </div>
@@ -1687,7 +1687,7 @@ const TeacherApproval: React.FC = () => {
                       type="text"
                       value={editForm.city}
                       onChange={(e) => setEditForm({ ...editForm, city: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="City"
                     />
                   </div>
@@ -1697,7 +1697,7 @@ const TeacherApproval: React.FC = () => {
                       type="text"
                       value={editForm.state}
                       onChange={(e) => setEditForm({ ...editForm, state: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="State"
                     />
                   </div>
@@ -1707,7 +1707,7 @@ const TeacherApproval: React.FC = () => {
                       type="text"
                       value={editForm.education}
                       onChange={(e) => setEditForm({ ...editForm, education: e.target.value })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       placeholder="Education qualification"
                     />
                   </div>
@@ -1717,7 +1717,7 @@ const TeacherApproval: React.FC = () => {
                       type="number"
                       value={editForm.hourlyRate}
                       onChange={(e) => setEditForm({ ...editForm, hourlyRate: parseInt(e.target.value) || 0 })}
-                      className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                       min="0"
                     />
                   </div>
@@ -1728,7 +1728,7 @@ const TeacherApproval: React.FC = () => {
                     type="text"
                     value={editForm.institution}
                     onChange={(e) => setEditForm({ ...editForm, institution: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                     placeholder="Institution name"
                   />
                 </div>
@@ -1738,7 +1738,7 @@ const TeacherApproval: React.FC = () => {
                     type="text"
                     value={editForm.coachingName || ''}
                     onChange={(e) => setEditForm({ ...editForm, coachingName: e.target.value })}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent"
                     placeholder="e.g., ABC Coaching Center"
                   />
                 </div>
@@ -1748,12 +1748,12 @@ const TeacherApproval: React.FC = () => {
                     value={editForm.bio}
                     onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
                     rows={3}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent resize-none"
                     placeholder="Brief bio..."
                   />
                 </div>
               </div>
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowEditModal(false);
@@ -1771,7 +1771,7 @@ const TeacherApproval: React.FC = () => {
                 >
                   {editSubmitting ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b dark:border-gray-700-2 border-white"></div>
                       Saving...
                     </>
                   ) : (
@@ -1802,10 +1802,10 @@ const TeacherApproval: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 max-w-md w-full"
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-6 border-b bg-red-50 border-red-200">
+              <div className="p-6 border-b dark:border-gray-700 bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
-                    <Trash2 className="w-6 h-6 text-red-600" />
+                  <div className="w-12 h-12 bg-red-100 dark:bg-red-900/40 rounded-xl flex items-center justify-center">
+                    <Trash2 className="w-6 h-6 text-red-600 dark:text-red-400" />
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900 dark:text-white">Delete Teacher</h2>
@@ -1821,7 +1821,7 @@ const TeacherApproval: React.FC = () => {
                   This will permanently remove the teacher's profile, application, and all associated data from the system.
                 </p>
               </div>
-              <div className="p-6 border-t border-gray-200 dark:border-gray-700 flex justify-end gap-3">
+              <div className="p-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 flex justify-end gap-3">
                 <button
                   onClick={() => {
                     setShowDeleteModal(false);
@@ -1839,7 +1839,7 @@ const TeacherApproval: React.FC = () => {
                 >
                   {deleteSubmitting ? (
                     <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                      <div className="animate-spin rounded-full h-4 w-4 border-b dark:border-gray-700-2 border-white"></div>
                       Deleting...
                     </>
                   ) : (

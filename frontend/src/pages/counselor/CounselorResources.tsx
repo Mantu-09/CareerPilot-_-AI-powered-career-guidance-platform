@@ -154,11 +154,11 @@ const CounselorResources: React.FC = () => {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'document': return 'bg-blue-100 text-blue-600';
-      case 'video': return 'bg-red-100 text-red-600';
-      case 'image': return 'bg-green-100 text-green-600';
-      case 'link': return 'bg-purple-100 text-purple-600';
-      case 'template': return 'bg-amber-100 text-amber-600';
+      case 'document': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400';
+      case 'video': return 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400';
+      case 'image': return 'bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400';
+      case 'link': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400';
+      case 'template': return 'bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300';
     }
   };
@@ -192,10 +192,10 @@ const CounselorResources: React.FC = () => {
 
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-teal-100 rounded-lg flex items-center justify-center">
-              <FileText className="w-5 h-5 text-teal-600" />
+            <div className="w-10 h-10 bg-teal-100 dark:bg-teal-900/40 rounded-lg flex items-center justify-center">
+              <FileText className="w-5 h-5 text-teal-600 dark:text-teal-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">24</p>
@@ -203,10 +203,10 @@ const CounselorResources: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
-              <Download className="w-5 h-5 text-cyan-600" />
+            <div className="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/40 rounded-lg flex items-center justify-center">
+              <Download className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">933</p>
@@ -214,10 +214,10 @@ const CounselorResources: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <Eye className="w-5 h-5 text-blue-600" />
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center">
+              <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">1.9K</p>
@@ -225,10 +225,10 @@ const CounselorResources: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border border-gray-100 dark:border-gray-700">
+        <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center">
-              <Users className="w-5 h-5 text-amber-600" />
+            <div className="w-10 h-10 bg-amber-100 dark:bg-amber-900/40 rounded-lg flex items-center justify-center">
+              <Users className="w-5 h-5 text-amber-600 dark:text-amber-400" />
             </div>
             <div>
               <p className="text-2xl font-bold text-gray-800 dark:text-gray-100">547</p>
@@ -241,7 +241,7 @@ const CounselorResources: React.FC = () => {
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Categories Sidebar */}
         <div className="lg:w-64 flex-shrink-0">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-4">
             <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Categories</h3>
             <div className="space-y-1">
               {categories.map((cat) => (
@@ -250,20 +250,20 @@ const CounselorResources: React.FC = () => {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg transition-colors ${
                     selectedCategory === cat.id
-                      ? 'bg-teal-50 text-teal-700'
+                      ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300'
                       : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                   }`}
                 >
                   <span>{cat.name}</span>
                   <span className={`text-sm ${
-                    selectedCategory === cat.id ? 'text-teal-600' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
+                    selectedCategory === cat.id ? 'text-teal-600 dark:text-teal-400' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
                   }`}>{cat.count}</span>
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mt-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-4 mt-4">
             <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-3">Quick Actions</h3>
             <div className="space-y-2">
               <button className="w-full flex items-center px-3 py-2 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 rounded-lg transition-colors">
@@ -285,7 +285,7 @@ const CounselorResources: React.FC = () => {
         {/* Resources List */}
         <div className="flex-1">
           {/* Filters */}
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4 mb-4">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-4 mb-4">
             <div className="flex flex-col md:flex-row md:items-center gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
@@ -294,14 +294,14 @@ const CounselorResources: React.FC = () => {
                   placeholder="Search resources..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
               </div>
               <div className="flex items-center space-x-3">
                 <select
                   value={selectedType}
                   onChange={(e) => setSelectedType(e.target.value)}
-                  className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >
                   <option value="all">All Types</option>
                   <option value="document">Documents</option>
@@ -333,7 +333,7 @@ const CounselorResources: React.FC = () => {
               {filteredResources.map((resource) => {
                 const TypeIcon = getTypeIcon(resource.type);
                 return (
-                  <div key={resource.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-5 hover:shadow-md transition-shadow">
+                  <div key={resource.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5 hover:shadow-md transition-shadow">
                     <div className="flex items-start justify-between">
                       <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${getTypeColor(resource.type)}`}>
                         <TypeIcon className="w-6 h-6" />
@@ -356,7 +356,7 @@ const CounselorResources: React.FC = () => {
                         </span>
                       ))}
                     </div>
-                    <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+                    <div className="flex items-center justify-between mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
                       <div className="flex items-center space-x-4 text-sm text-gray-500 dark:text-gray-400">
                         <span className="flex items-center">
                           <Eye className="w-4 h-4 mr-1" />
@@ -368,10 +368,10 @@ const CounselorResources: React.FC = () => {
                         </span>
                       </div>
                       <div className="flex items-center space-x-2">
-                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-300 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg transition-colors">
                           <Share2 className="w-4 h-4" />
                         </button>
-                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg transition-colors">
+                        <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-300 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg transition-colors">
                           <Download className="w-4 h-4" />
                         </button>
                       </div>
@@ -381,7 +381,7 @@ const CounselorResources: React.FC = () => {
               })}
             </div>
           ) : (
-            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+            <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
               <table className="w-full">
                 <thead className="bg-gray-50 dark:bg-gray-900">
                   <tr>
@@ -417,13 +417,13 @@ const CounselorResources: React.FC = () => {
                         <td className="px-6 py-4 text-gray-600 dark:text-gray-300">{resource.downloads}</td>
                         <td className="px-6 py-4">
                           <div className="flex items-center space-x-2">
-                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded-lg">
                               <Eye className="w-4 h-4" />
                             </button>
-                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 hover:bg-teal-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-300 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg">
                               <Share2 className="w-4 h-4" />
                             </button>
-                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg">
+                            <button className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg">
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
@@ -443,7 +443,7 @@ const CounselorResources: React.FC = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-lg mx-4 p-6">
             <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-4">Upload Resource</h2>
-            <div className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-8 text-center hover:border-teal-300 transition-colors">
+            <div className="border-2 border-dashed border-gray-200 dark:border-gray-700 rounded-xl p-8 text-center hover:border-teal-300 dark:border-teal-700 transition-colors">
               <Upload className="w-12 h-12 text-gray-400 mx-auto mb-3" />
               <p className="text-gray-600 dark:text-gray-300">Drag and drop files here, or click to browse</p>
               <p className="text-sm text-gray-400 mt-1">PDF, DOC, PPT, MP4 up to 50MB</p>
@@ -456,13 +456,13 @@ const CounselorResources: React.FC = () => {
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Title</label>
                 <input
                   type="text"
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   placeholder="Resource title"
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Category</label>
-                <select className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <select className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option>Select category...</option>
                   {categories.slice(1).map(cat => (
                     <option key={cat.id} value={cat.id}>{cat.name}</option>

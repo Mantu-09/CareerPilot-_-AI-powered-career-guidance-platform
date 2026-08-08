@@ -241,7 +241,7 @@ const CollegesPage: React.FC = () => {
       iit: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
       iim: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
       nit: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
-      iiit: 'bg-cyan-100 text-cyan-800',
+      iiit: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200',
       medical: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
       university: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
       deemed: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
@@ -307,7 +307,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedType}
                       onChange={(e) => setSelectedType(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All Types</option>
                       {(filterOptions.types || []).map(type => (
@@ -317,7 +317,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedCategory}
                       onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All Categories</option>
                       {(filterOptions.categories || []).map(cat => (
@@ -327,7 +327,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={selectedState}
                       onChange={(e) => setSelectedState(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="" className="text-gray-800 dark:text-gray-100">All States</option>
                       {(filterOptions.states || []).map(state => (
@@ -337,7 +337,7 @@ const CollegesPage: React.FC = () => {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                     >
                       <option value="ranking" className="text-gray-800 dark:text-gray-100">NIRF Ranking</option>
                       <option value="rating" className="text-gray-800 dark:text-gray-100">Highest Rating</option>
@@ -386,7 +386,7 @@ const CollegesPage: React.FC = () => {
                       <img src={college.coverImage} alt="" className="w-full h-full object-cover" />
                     )}
                     <div className="absolute top-3 right-3">
-                      <span className="px-2 py-1 bg-yellow-400 text-yellow-900 rounded-full text-xs font-medium flex items-center gap-1">
+                      <span className="px-2 py-1 bg-yellow-400 text-yellow-900 dark:text-yellow-200 rounded-full text-xs font-medium flex items-center gap-1">
                         <Star size={12} className="fill-current" /> Featured
                       </span>
                     </div>
@@ -412,8 +412,8 @@ const CollegesPage: React.FC = () => {
                         onClick={(e) => { e.stopPropagation(); handleSaveCollege(college.id); }}
                         className={`p-2 rounded-full transition-colors ${
                           savedColleges.includes(college.id)
-                            ? 'text-red-500 bg-red-50'
-                            : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50'
+                            ? 'text-red-500 bg-red-50 dark:bg-red-900/30'
+                            : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30'
                         }`}
                       >
                         <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
@@ -456,7 +456,7 @@ const CollegesPage: React.FC = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-12">
-              <RefreshCw className="h-8 w-8 animate-spin text-blue-600" />
+              <RefreshCw className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
             </div>
           ) : (colleges?.length || 0) === 0 ? (
             <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-xl">
@@ -504,8 +504,8 @@ const CollegesPage: React.FC = () => {
                           onClick={(e) => { e.stopPropagation(); handleSaveCollege(college.id); }}
                           className={`p-2 rounded-full transition-colors ${
                             savedColleges.includes(college.id)
-                              ? 'text-red-500 bg-red-50'
-                              : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50'
+                              ? 'text-red-500 bg-red-50 dark:bg-red-900/30'
+                              : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30'
                           }`}
                         >
                           <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
@@ -551,17 +551,17 @@ const CollegesPage: React.FC = () => {
                       {(college.hostelAvailable || college.wifiAvailable || college.scholarshipsAvailable) && (
                         <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t dark:border-gray-700">
                           {college.hostelAvailable && (
-                            <span className="px-2 py-1 bg-green-50 text-green-700 rounded text-xs flex items-center gap-1">
+                            <span className="px-2 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded text-xs flex items-center gap-1">
                               <Home size={12} /> Hostel
                             </span>
                           )}
                           {college.wifiAvailable && (
-                            <span className="px-2 py-1 bg-blue-50 text-blue-700 rounded text-xs flex items-center gap-1">
+                            <span className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs flex items-center gap-1">
                               <Wifi size={12} /> WiFi
                             </span>
                           )}
                           {college.scholarshipsAvailable && (
-                            <span className="px-2 py-1 bg-amber-50 text-amber-700 rounded text-xs flex items-center gap-1">
+                            <span className="px-2 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded text-xs flex items-center gap-1">
                               <Award size={12} /> Scholarships
                             </span>
                           )}

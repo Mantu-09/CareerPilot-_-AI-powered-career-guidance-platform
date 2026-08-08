@@ -343,7 +343,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="text"
                   value={formData.firstName}
                   onChange={(e) => updateField('firstName', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                   placeholder="Enter first name"
                 />
               </div>
@@ -355,7 +355,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="text"
                   value={formData.lastName}
                   onChange={(e) => updateField('lastName', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                   placeholder="Enter last name"
                 />
               </div>
@@ -370,7 +370,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="date"
                   value={formData.dateOfBirth}
                   onChange={(e) => updateField('dateOfBirth', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 />
               </div>
               <div>
@@ -380,7 +380,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 <select
                   value={formData.gender}
                   onChange={(e) => updateField('gender', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 >
                   <option value="">Select gender</option>
                   <option value="male">Male</option>
@@ -398,7 +398,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 type="text"
                 value={formData.city}
                 onChange={(e) => updateField('city', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 placeholder="Enter your city"
               />
             </div>
@@ -411,7 +411,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 <select
                   value={formData.state}
                   onChange={(e) => updateField('state', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 >
                   <option value="">Select state</option>
                   {indianStates.map(state => (
@@ -427,7 +427,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="text"
                   value={formData.pincode}
                   onChange={(e) => updateField('pincode', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                   placeholder="Enter pincode"
                   maxLength={6}
                 />
@@ -446,7 +446,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               <select
                 value={formData.educationLevel}
                 onChange={(e) => updateField('educationLevel', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
               >
                 <option value="">Select level</option>
                 <option value="10th">Class 10th</option>
@@ -465,7 +465,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 <select
                   value={formData.board}
                   onChange={(e) => updateField('board', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 >
                   <option value="">Select board</option>
                   <option value="CBSE">CBSE</option>
@@ -485,7 +485,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   <select
                     value={formData.stream}
                     onChange={(e) => updateField('stream', e.target.value)}
-                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                   >
                     <option value="">Select stream</option>
                     <option value="Science (PCM)">Science (PCM)</option>
@@ -507,7 +507,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 type="text"
                 value={formData.schoolCollege}
                 onChange={(e) => updateField('schoolCollege', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 placeholder="Enter school/college name"
               />
             </div>
@@ -534,7 +534,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     type="number"
                     value={formData.percentage10th}
                     onChange={(e) => updateField('percentage10th', e.target.value)}
-                    className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                     placeholder="0-100"
                     min="0"
                     max="100"
@@ -550,7 +550,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                       type="number"
                       value={formData.percentage12th}
                       onChange={(e) => updateField('percentage12th', e.target.value)}
-                      className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                      className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                       placeholder="0-100"
                       min="0"
                       max="100"
@@ -567,7 +567,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                       type="number"
                       value={formData.graduationCgpa}
                       onChange={(e) => updateField('graduationCgpa', e.target.value)}
-                      className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                      className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                       placeholder="0-10"
                       min="0"
                       max="10"
@@ -592,7 +592,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="text"
                   value={formData.graduationField}
                   onChange={(e) => updateField('graduationField', e.target.value)}
-                  className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                  className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                   placeholder="e.g., B.Tech Computer Science, B.Com, BA English"
                 />
               </div>
@@ -687,7 +687,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               <textarea
                 value={formData.careerGoals}
                 onChange={(e) => updateField('careerGoals', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
                 placeholder="What do you want to achieve in your career? What's your dream job?"
                 rows={3}
               />
@@ -842,7 +842,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               <select
                 value={formData.category}
                 onChange={(e) => updateField('category', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
               >
                 <option value="">Select category</option>
                 <option value="General">General</option>
@@ -860,7 +860,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               <select
                 value={formData.familyIncomeRange}
                 onChange={(e) => updateField('familyIncomeRange', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
               >
                 <option value="">Select range</option>
                 <option value="below_1_lakh">Below ₹1 Lakh</option>
@@ -878,7 +878,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
               <select
                 value={formData.budgetForEducation}
                 onChange={(e) => updateField('budgetForEducation', e.target.value)}
-                className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+                className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:text-white"
               >
                 <option value="">Select budget</option>
                 <option value="below_50k">Below ₹50,000</option>
@@ -895,7 +895,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.needScholarship}
                   onChange={(e) => updateField('needScholarship', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 dark:text-blue-400 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I need scholarship information</span>
               </label>
@@ -905,7 +905,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.needEducationLoan}
                   onChange={(e) => updateField('needEducationLoan', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 dark:text-blue-400 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I may need education loan</span>
               </label>
@@ -915,7 +915,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                   type="checkbox"
                   checked={formData.canRelocate}
                   onChange={(e) => updateField('canRelocate', e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
+                  className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 dark:text-blue-400 focus:ring-blue-500"
                 />
                 <span className="text-gray-700 dark:text-gray-300">I can relocate to another city for education</span>
               </label>
@@ -990,7 +990,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                 type="checkbox"
                 checked={formData.mentorshipNeeded}
                 onChange={(e) => updateField('mentorshipNeeded', e.target.checked)}
-                className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 focus:ring-blue-500"
+                className="w-5 h-5 rounded border-gray-300 dark:border-gray-600 text-blue-600 dark:text-blue-400 focus:ring-blue-500"
               />
               <span className="text-gray-700 dark:text-gray-300">I would like mentorship/counseling sessions</span>
             </label>
@@ -1037,7 +1037,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
                     {isCompleted ? <Check size={20} /> : <Icon size={20} />}
                   </div>
                   <span className={`text-xs mt-1 text-center ${
-                    isCurrent ? 'text-blue-600 font-medium' : 'text-gray-500 dark:text-gray-400'
+                    isCurrent ? 'text-blue-600 dark:text-blue-400 font-medium' : 'text-gray-500 dark:text-gray-400'
                   }`}>
                     {step.title}
                   </span>
@@ -1070,7 +1070,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
           </div>
           
           {error && (
-            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-red-700 dark:text-red-400">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 text-red-700 dark:text-red-400">
               <AlertCircle size={18} />
               {error}
             </div>
@@ -1111,7 +1111,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
             >
               {saving ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                   Saving...
                 </>
               ) : currentStep === 7 ? (

@@ -52,7 +52,7 @@ const InterviewSetupModal: React.FC<InterviewSetupModalProps> = ({ onStart, onCl
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 24 }}
         transition={{ type: 'spring', damping: 25, stiffness: 280 }}
-        className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-gray-700 w-full max-w-lg overflow-hidden"
+        className="relative bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 w-full max-w-lg overflow-hidden"
       >
         {/* Header */}
         <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-5 flex items-center justify-between">
@@ -105,7 +105,7 @@ const InterviewSetupModal: React.FC<InterviewSetupModalProps> = ({ onStart, onCl
               value={target}
               onChange={(e) => setTarget(e.target.value)}
               placeholder={placeholders[interviewType]}
-              className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm"
+              className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all text-sm"
             />
           </div>
 

@@ -103,7 +103,7 @@ const CounselorLayout: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
             <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Clock className="w-10 h-10 text-yellow-600" />
+              <Clock className="w-10 h-10 text-yellow-600 dark:text-yellow-400" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Under Review</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -125,7 +125,7 @@ const CounselorLayout: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
             <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-              <X className="w-10 h-10 text-red-600" />
+              <X className="w-10 h-10 text-red-600 dark:text-red-400" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Not Approved</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -151,7 +151,7 @@ const CounselorLayout: React.FC = () => {
   const getVerificationBadge = () => {
     if (isCounselorVerified) {
       return (
-        <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+        <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
           <CheckCircle size={12} />
           Verified
         </span>
@@ -170,7 +170,7 @@ const CounselorLayout: React.FC = () => {
         } ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Logo */}
-        <div className="flex items-center justify-between h-16 px-4 border-b bg-gradient-to-r from-teal-500 to-cyan-600">
+        <div className="flex items-center justify-between h-16 px-4 border-b dark:border-gray-700 bg-gradient-to-r from-teal-500 to-cyan-600">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-xl flex items-center justify-center">
               <Heart className="w-6 h-6 text-white" />
@@ -192,7 +192,7 @@ const CounselorLayout: React.FC = () => {
 
         {/* User Info */}
         {sidebarOpen && (
-          <div className="p-4 border-b bg-gradient-to-r from-teal-50 to-cyan-50">
+          <div className="p-4 border-b dark:border-gray-700 bg-gradient-to-r from-teal-50 to-cyan-50">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
                 {user?.firstName?.[0] || 'C'}{user?.lastName?.[0] || 'P'}
@@ -237,7 +237,7 @@ const CounselorLayout: React.FC = () => {
         </nav>
 
         {/* Sidebar Toggle & Logout */}
-        <div className="p-3 border-t">
+        <div className="p-3 border-t dark:border-gray-700">
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="hidden lg:flex items-center justify-center w-full px-4 py-2 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl mb-2"
@@ -247,7 +247,7 @@ const CounselorLayout: React.FC = () => {
           </button>
           <button
             onClick={handleLogout}
-            className="flex items-center space-x-3 w-full px-4 py-2.5 text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+            className="flex items-center space-x-3 w-full px-4 py-2.5 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-xl transition-colors"
           >
             <LogOut className="w-5 h-5 flex-shrink-0" />
             {sidebarOpen && <span className="font-medium">Logout</span>}
@@ -258,7 +258,7 @@ const CounselorLayout: React.FC = () => {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Header */}
-        <header className="sticky top-0 z-40 bg-white dark:bg-gray-800 border-b shadow-sm">
+        <header className="sticky top-0 z-40 bg-white dark:bg-gray-800 border-b dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between px-4 h-16">
             {/* Mobile menu button */}
             <button
@@ -296,8 +296,8 @@ const CounselorLayout: React.FC = () => {
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
-                    <div className="px-4 py-2 border-b">
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 py-2 z-50">
+                    <div className="px-4 py-2 border-b dark:border-gray-700">
                       <h3 className="font-semibold text-gray-800 dark:text-gray-100">Notifications</h3>
                     </div>
                     <div className="max-h-96 overflow-y-auto">
@@ -305,7 +305,7 @@ const CounselorLayout: React.FC = () => {
                         <div
                           key={notification.id}
                           className={`px-4 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer ${
-                            !notification.read ? 'bg-teal-50' : ''
+                            !notification.read ? 'bg-teal-50 dark:bg-teal-900/30' : ''
                           }`}
                         >
                           <div className="flex items-start space-x-3">
@@ -318,8 +318,8 @@ const CounselorLayout: React.FC = () => {
                         </div>
                       ))}
                     </div>
-                    <div className="px-4 py-2 border-t">
-                      <button className="text-sm text-teal-600 hover:text-teal-700 font-medium">
+                    <div className="px-4 py-2 border-t dark:border-gray-700">
+                      <button className="text-sm text-teal-600 dark:text-teal-400 hover:text-teal-700 dark:hover:text-teal-300 dark:text-teal-300 font-medium">
                         View all notifications
                       </button>
                     </div>
@@ -346,7 +346,7 @@ const CounselorLayout: React.FC = () => {
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border py-2 z-50">
+                  <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 py-2 z-50">
                     <NavLink
                       to="/counselor/profile"
                       className="flex items-center space-x-2 px-4 py-2 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
@@ -366,7 +366,7 @@ const CounselorLayout: React.FC = () => {
                     <hr className="my-2" />
                     <button
                       onClick={handleLogout}
-                      className="flex items-center space-x-2 px-4 py-2 text-red-600 hover:bg-red-50 w-full"
+                      className="flex items-center space-x-2 px-4 py-2 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 w-full"
                     >
                       <LogOut size={16} />
                       <span>Logout</span>

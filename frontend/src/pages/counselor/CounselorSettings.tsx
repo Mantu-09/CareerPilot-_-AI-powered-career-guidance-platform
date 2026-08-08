@@ -88,14 +88,14 @@ const CounselorSettings: React.FC = () => {
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Sidebar */}
         <div className="lg:w-64 flex-shrink-0">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-2">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-2">
             {sections.map((section) => (
               <button
                 key={section.id}
                 onClick={() => setActiveSection(section.id as any)}
                 className={`w-full flex items-center px-4 py-3 rounded-lg transition-colors ${
                   activeSection === section.id
-                    ? 'bg-teal-50 text-teal-700'
+                    ? 'bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
@@ -107,7 +107,7 @@ const CounselorSettings: React.FC = () => {
         </div>
 
         {/* Content */}
-        <div className="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        <div className="flex-1 bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
           {/* Notifications */}
           {activeSection === 'notifications' && (
             <div className="space-y-6">
@@ -206,7 +206,7 @@ const CounselorSettings: React.FC = () => {
                 <select
                   value={privacy.profileVisibility}
                   onChange={(e) => setPrivacy({...privacy, profileVisibility: e.target.value})}
-                  className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >
                   <option value="public">Public - Anyone can view</option>
                   <option value="registered">Registered Users Only</option>
@@ -266,10 +266,10 @@ const CounselorSettings: React.FC = () => {
             <div className="space-y-6">
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Security Settings</h2>
 
-              <div className="p-4 bg-teal-50 rounded-lg border border-teal-100">
+              <div className="p-4 bg-teal-50 dark:bg-teal-900/30 rounded-lg border dark:border-gray-700 border-teal-100">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-3">
-                    <Shield className="w-6 h-6 text-teal-600" />
+                    <Shield className="w-6 h-6 text-teal-600 dark:text-teal-400" />
                     <div>
                       <p className="font-medium text-gray-800 dark:text-gray-100">Two-Factor Authentication</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Extra security for your account</p>
@@ -294,7 +294,7 @@ const CounselorSettings: React.FC = () => {
                     <label className="block text-sm text-gray-600 dark:text-gray-400 mb-2">Current Password</label>
                     <input
                       type="password"
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                       placeholder="Enter current password"
                     />
                   </div>
@@ -302,7 +302,7 @@ const CounselorSettings: React.FC = () => {
                     <label className="block text-sm text-gray-600 dark:text-gray-300 mb-2">New Password</label>
                     <input
                       type="password"
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                       placeholder="Enter new password"
                     />
                   </div>
@@ -310,7 +310,7 @@ const CounselorSettings: React.FC = () => {
                     <label className="block text-sm text-gray-600 dark:text-gray-300 mb-2">Confirm New Password</label>
                     <input
                       type="password"
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                       placeholder="Confirm new password"
                     />
                   </div>
@@ -339,7 +339,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={security.sessionTimeout}
                     onChange={(e) => setSecurity({...security, sessionTimeout: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="15">15 minutes</option>
                     <option value="30">30 minutes</option>
@@ -349,9 +349,9 @@ const CounselorSettings: React.FC = () => {
                 </div>
               </div>
 
-              <div className="pt-6 border-t border-gray-200 dark:border-gray-700">
-                <h3 className="font-medium text-red-600 mb-2">Danger Zone</h3>
-                <button className="inline-flex items-center px-4 py-2 border border-red-200 text-red-600 rounded-lg hover:bg-red-50 transition-colors">
+              <div className="pt-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700">
+                <h3 className="font-medium text-red-600 dark:text-red-400 mb-2">Danger Zone</h3>
+                <button className="inline-flex items-center px-4 py-2 border dark:border-gray-700 border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 transition-colors">
                   <Trash2 className="w-4 h-4 mr-2" />
                   Delete Account
                 </button>
@@ -364,7 +364,7 @@ const CounselorSettings: React.FC = () => {
             <div className="space-y-6">
               <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">Payment Settings</h2>
 
-              <div className="p-4 bg-green-50 rounded-lg border border-green-100">
+              <div className="p-4 bg-green-50 dark:bg-green-900/30 rounded-lg border dark:border-gray-700 border-green-100">
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-6 h-6 text-green-500" />
                   <div>
@@ -382,7 +382,7 @@ const CounselorSettings: React.FC = () => {
                     <input
                       type="number"
                       defaultValue="1000"
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                     />
                   </div>
                   <div>
@@ -390,7 +390,7 @@ const CounselorSettings: React.FC = () => {
                     <input
                       type="number"
                       defaultValue="1800"
-                      className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                      className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                     />
                   </div>
                 </div>
@@ -398,7 +398,7 @@ const CounselorSettings: React.FC = () => {
 
               <div>
                 <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4">Payout Schedule</h3>
-                <select className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <select className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="weekly">Weekly (Every Monday)</option>
                   <option value="biweekly">Bi-weekly</option>
                   <option value="monthly">Monthly (1st of month)</option>
@@ -407,7 +407,7 @@ const CounselorSettings: React.FC = () => {
 
               <div>
                 <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4">Minimum Payout Amount</h3>
-                <select className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <select className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
                   <option value="500">₹500</option>
                   <option value="1000">₹1,000</option>
                   <option value="2000">₹2,000</option>
@@ -430,7 +430,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={preferences.language}
                     onChange={(e) => setPreferences({...preferences, language: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="en">English</option>
                     <option value="hi">Hindi</option>
@@ -446,7 +446,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={preferences.timezone}
                     onChange={(e) => setPreferences({...preferences, timezone: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="Asia/Kolkata">India Standard Time (IST)</option>
                     <option value="Asia/Dubai">Gulf Standard Time (GST)</option>
@@ -460,7 +460,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={preferences.currency}
                     onChange={(e) => setPreferences({...preferences, currency: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="INR">Indian Rupee (₹)</option>
                     <option value="USD">US Dollar ($)</option>
@@ -474,7 +474,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={preferences.dateFormat}
                     onChange={(e) => setPreferences({...preferences, dateFormat: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="DD/MM/YYYY">DD/MM/YYYY</option>
                     <option value="MM/DD/YYYY">MM/DD/YYYY</option>
@@ -495,11 +495,11 @@ const CounselorSettings: React.FC = () => {
                       onClick={() => setPreferences({...preferences, theme: theme.value})}
                       className={`flex items-center px-4 py-3 rounded-lg border-2 transition-colors ${
                         preferences.theme === theme.value
-                          ? 'border-teal-500 bg-teal-50'
+                          ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/30'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
-                      <theme.icon className={`w-5 h-5 mr-2 ${preferences.theme === theme.value ? 'text-teal-600' : 'text-gray-500 dark:text-gray-400'}`} />
+                      <theme.icon className={`w-5 h-5 mr-2 ${preferences.theme === theme.value ? 'text-teal-600 dark:text-teal-400' : 'text-gray-500 dark:text-gray-400'}`} />
                       {theme.label}
                     </button>
                   ))}
@@ -519,7 +519,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={calendarSettings.bufferTime}
                     onChange={(e) => setCalendarSettings({...calendarSettings, bufferTime: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="0">No buffer</option>
                     <option value="15">15 minutes</option>
@@ -533,7 +533,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={calendarSettings.minNotice}
                     onChange={(e) => setCalendarSettings({...calendarSettings, minNotice: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="2">2 hours</option>
                     <option value="6">6 hours</option>
@@ -547,7 +547,7 @@ const CounselorSettings: React.FC = () => {
                   <select
                     value={calendarSettings.maxAdvance}
                     onChange={(e) => setCalendarSettings({...calendarSettings, maxAdvance: e.target.value})}
-                    className="w-full px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                    className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="7">1 week</option>
                     <option value="14">2 weeks</option>
@@ -581,9 +581,9 @@ const CounselorSettings: React.FC = () => {
               <div>
                 <h3 className="font-medium text-gray-700 dark:text-gray-300 mb-4">Calendar Sync</h3>
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center justify-between p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700 rounded-lg">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-red-100 dark:bg-red-900/40 rounded-lg flex items-center justify-center">
                         <Calendar className="w-5 h-5 text-red-500" />
                       </div>
                       <div>
@@ -601,9 +601,9 @@ const CounselorSettings: React.FC = () => {
                       <div className="w-11 h-6 bg-gray-200 dark:bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-teal-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white dark:bg-gray-800 after:border-gray-300 dark:border-gray-600 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-teal-500"></div>
                     </label>
                   </div>
-                  <div className="flex items-center justify-between p-4 border border-gray-100 dark:border-gray-700 rounded-lg">
+                  <div className="flex items-center justify-between p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700 rounded-lg">
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center">
                         <Calendar className="w-5 h-5 text-blue-500" />
                       </div>
                       <div>

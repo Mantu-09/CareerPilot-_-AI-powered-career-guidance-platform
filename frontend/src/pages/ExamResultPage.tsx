@@ -135,12 +135,12 @@ const AnswerReviewItem: React.FC<{
             {isUnattempted ? (
               <span className="flex items-center gap-1 text-gray-500 dark:text-gray-400"><MinusCircle size={11} /> Not attempted</span>
             ) : isCorrect ? (
-              <span className="flex items-center gap-1 text-emerald-600"><CheckCircle size={11} /> Correct</span>
+              <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><CheckCircle size={11} /> Correct</span>
             ) : (
-              <span className="flex items-center gap-1 text-red-600"><XCircle size={11} /> Wrong</span>
+              <span className="flex items-center gap-1 text-red-600 dark:text-red-400"><XCircle size={11} /> Wrong</span>
             )}
             {!isUnattempted && <span>Your: {userAnswer}</span>}
-            <span className="text-emerald-600">Correct: {question.correctOption}</span>
+            <span className="text-emerald-600 dark:text-emerald-400">Correct: {question.correctOption}</span>
           </div>
         </div>
         {expanded ? <ChevronUp size={16} className="text-gray-400 flex-shrink-0" /> : <ChevronDown size={16} className="text-gray-400 flex-shrink-0" />}
@@ -261,7 +261,7 @@ const ExamResultPage: React.FC = () => {
   if (loading) return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
       <div className="text-center">
-        <div className="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-4" />
+        <div className="w-12 h-12 border-4 border-indigo-200 dark:border-indigo-800 border-t dark:border-gray-700-indigo-600 rounded-full animate-spin mx-auto mb-4" />
         <p className="text-gray-600 dark:text-gray-400">Loading your results...</p>
       </div>
     </div>
@@ -374,9 +374,9 @@ const ExamResultPage: React.FC = () => {
         {/* Section performance */}
         {result.sectionScores && Object.keys(result.sectionScores).length > 0 && (
           <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="bg-white dark:bg-gray-900 rounded-3xl border border-gray-100 dark:border-gray-800 p-6 shadow-sm">
+            className="bg-white dark:bg-gray-900 rounded-3xl border dark:border-gray-700 border-gray-100 dark:border-gray-800 p-6 shadow-sm">
             <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 mb-6 flex items-center gap-2">
-              <BarChart2 size={20} className="text-indigo-600" /> Section-wise Performance
+              <BarChart2 size={20} className="text-indigo-600 dark:text-indigo-400" /> Section-wise Performance
             </h2>
             <SectionBarChart sections={result.sectionScores} />
           </motion.section>
@@ -386,7 +386,7 @@ const ExamResultPage: React.FC = () => {
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
-              <BookOpen size={20} className="text-indigo-600" /> Answer Review
+              <BookOpen size={20} className="text-indigo-600 dark:text-indigo-400" /> Answer Review
             </h2>
             <div className="flex gap-1 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
               {(['en', 'hi'] as const).map(l => (
@@ -407,7 +407,7 @@ const ExamResultPage: React.FC = () => {
               { key: 'unattempted', label: `— Skipped (${result.unattemptedCount})` },
             ] as const).map(({ key, label }) => (
               <button key={key} onClick={() => setFilter(key)}
-                className={`flex-shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all ${filter === key ? 'bg-indigo-600 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700 hover:border-indigo-300'}`}>
+                className={`flex-shrink-0 px-4 py-2 rounded-xl text-sm font-medium transition-all ${filter === key ? 'bg-indigo-600 text-white shadow-md' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-400 border dark:border-gray-700 border-gray-200 dark:border-gray-700 hover:border-indigo-300 dark:border-indigo-700'}`}>
                 {label}
               </button>
             ))}
@@ -440,7 +440,7 @@ const ExamResultPage: React.FC = () => {
             <ArrowLeft size={16} /> Browse More Papers
           </button>
           <button onClick={handleDownload}
-            className="px-6 py-3 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-semibold flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
+            className="px-6 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-xl font-semibold flex items-center gap-2 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
             <Download size={16} /> Download Result Card
           </button>
           <button onClick={handleShareTwitter}

@@ -149,7 +149,7 @@ const CounselorReviews: React.FC = () => {
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Reviews</h1>
           <p className="text-gray-500 dark:text-gray-400 mt-1">Manage and respond to client feedback</p>
         </div>
-        <button className="inline-flex items-center px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
+        <button className="inline-flex items-center px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
           <Share2 className="w-5 h-5 mr-2" />
           Share Reviews
         </button>
@@ -158,7 +158,7 @@ const CounselorReviews: React.FC = () => {
       {/* Stats Overview */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Rating Summary */}
-        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        <div className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="flex flex-col items-center justify-center">
               <div className="text-5xl font-bold text-gray-800 dark:text-gray-100">{stats.average}</div>
@@ -170,7 +170,7 @@ const CounselorReviews: React.FC = () => {
                 <div key={item.stars} className="flex items-center space-x-3">
                   <button
                     onClick={() => setFilter(item.stars.toString() as any)}
-                    className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-300 hover:text-teal-600 w-12"
+                    className="flex items-center space-x-1 text-sm text-gray-600 dark:text-gray-300 hover:text-teal-600 dark:hover:text-teal-300 dark:text-teal-400 w-12"
                   >
                     <span>{item.stars}</span>
                     <Star className="w-4 h-4 text-amber-400 fill-amber-400" />
@@ -189,7 +189,7 @@ const CounselorReviews: React.FC = () => {
         </div>
 
         {/* Review Trends */}
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
           <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-4">This Month</h3>
           <div className="flex items-center justify-between">
             <div>
@@ -197,33 +197,33 @@ const CounselorReviews: React.FC = () => {
               <p className="text-gray-500 dark:text-gray-400 text-sm">new reviews</p>
             </div>
             <div className={`flex items-center px-3 py-1 rounded-full ${
-              stats.trends.growth >= 0 ? 'bg-green-100 text-green-600' : 'bg-red-100 text-red-600'
+              stats.trends.growth >= 0 ? 'bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400' : 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400'
             }`}>
               {stats.trends.growth >= 0 ? <TrendingUp className="w-4 h-4 mr-1" /> : <TrendingDown className="w-4 h-4 mr-1" />}
               {stats.trends.growth}%
             </div>
           </div>
-          <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+          <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
             <div className="flex items-center justify-between text-sm">
               <span className="text-gray-500 dark:text-gray-400">Response rate</span>
-              <span className="font-medium text-teal-600">85%</span>
+              <span className="font-medium text-teal-600 dark:text-teal-400">85%</span>
             </div>
             <div className="flex items-center justify-between text-sm mt-2">
               <span className="text-gray-500 dark:text-gray-400">Avg. response time</span>
               <span className="font-medium text-gray-800 dark:text-gray-100">4 hours</span>
             </div>
           </div>
-          <div className="mt-4 p-3 bg-teal-50 rounded-lg">
+          <div className="mt-4 p-3 bg-teal-50 dark:bg-teal-900/30 rounded-lg">
             <div className="flex items-center space-x-2">
-              <Award className="w-5 h-5 text-teal-600" />
-              <span className="text-sm text-teal-700 font-medium">Top Rated Counselor</span>
+              <Award className="w-5 h-5 text-teal-600 dark:text-teal-400" />
+              <span className="text-sm text-teal-700 dark:text-teal-300 font-medium">Top Rated Counselor</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-4">
         <div className="flex flex-col md:flex-row md:items-center gap-4">
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
@@ -232,14 +232,14 @@ const CounselorReviews: React.FC = () => {
               placeholder="Search reviews..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
           <div className="flex items-center space-x-3">
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value as any)}
-              className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
             >
               <option value="all">All Ratings</option>
               <option value="5">5 Stars</option>
@@ -251,7 +251,7 @@ const CounselorReviews: React.FC = () => {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
-              className="px-4 py-2.5 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+              className="px-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
             >
               <option value="recent">Most Recent</option>
               <option value="highest">Highest Rated</option>
@@ -265,7 +265,7 @@ const CounselorReviews: React.FC = () => {
       {/* Reviews List */}
       <div className="space-y-4">
         {filteredReviews.map((review) => (
-          <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+          <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
             <div className="flex items-start justify-between">
               <div className="flex items-start space-x-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-semibold">
@@ -275,7 +275,7 @@ const CounselorReviews: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <h4 className="font-semibold text-gray-800 dark:text-gray-100">{review.clientName}</h4>
                     {review.verified && (
-                      <span className="px-2 py-0.5 bg-green-100 text-green-600 text-xs rounded-full">Verified</span>
+                      <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 text-xs rounded-full">Verified</span>
                     )}
                   </div>
                   <div className="flex items-center space-x-3 mt-1">
@@ -283,7 +283,7 @@ const CounselorReviews: React.FC = () => {
                     <span className="text-sm text-gray-400">•</span>
                     <span className="text-sm text-gray-500 dark:text-gray-400">{review.date}</span>
                     <span className="text-sm text-gray-400">•</span>
-                    <span className="text-sm text-teal-600">{review.sessionType}</span>
+                    <span className="text-sm text-teal-600 dark:text-teal-400">{review.sessionType}</span>
                   </div>
                 </div>
               </div>
@@ -295,15 +295,15 @@ const CounselorReviews: React.FC = () => {
             <p className="mt-4 text-gray-600 dark:text-gray-300 leading-relaxed">{review.comment}</p>
 
             {review.replied && review.replyContent && (
-              <div className="mt-4 ml-6 pl-4 border-l-2 border-teal-200 bg-teal-50 rounded-r-lg p-4">
-                <p className="text-sm font-medium text-teal-700 mb-1">Your Response:</p>
+              <div className="mt-4 ml-6 pl-4 border-l dark:border-gray-700-2 border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-900/30 rounded-r-lg p-4">
+                <p className="text-sm font-medium text-teal-700 dark:text-teal-300 mb-1">Your Response:</p>
                 <p className="text-gray-600 dark:text-gray-300 text-sm">{review.replyContent}</p>
               </div>
             )}
 
-            <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+            <div className="flex items-center justify-between mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <div className="flex items-center space-x-4">
-                <button className="flex items-center space-x-1 text-gray-500 dark:text-gray-400 hover:text-teal-600 transition-colors">
+                <button className="flex items-center space-x-1 text-gray-500 dark:text-gray-400 hover:text-teal-600 dark:hover:text-teal-300 dark:text-teal-400 transition-colors">
                   <ThumbsUp className="w-4 h-4" />
                   <span className="text-sm">{review.helpful} found helpful</span>
                 </button>
@@ -315,7 +315,7 @@ const CounselorReviews: React.FC = () => {
               {!review.replied && (
                 <button
                   onClick={() => setReplyingTo(review.id)}
-                  className="inline-flex items-center px-3 py-1.5 text-teal-600 hover:bg-teal-50 rounded-lg transition-colors"
+                  className="inline-flex items-center px-3 py-1.5 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/30 dark:bg-teal-900/30 rounded-lg transition-colors"
                 >
                   <Reply className="w-4 h-4 mr-1" />
                   Reply
@@ -324,13 +324,13 @@ const CounselorReviews: React.FC = () => {
             </div>
 
             {replyingTo === review.id && (
-              <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+              <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
                 <textarea
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
                   placeholder="Write your response..."
                   rows={3}
-                  className="w-full px-4 py-3 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                 />
                 <div className="flex justify-end space-x-3 mt-3">
                   <button

@@ -498,7 +498,7 @@ const AddPropertyPage: React.FC = () => {
   if (loadingOwner) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-indigo-600 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -506,7 +506,7 @@ const AddPropertyPage: React.FC = () => {
   if (ownerLookupError) {
     return (
       <div className="p-6 max-w-2xl mx-auto text-center">
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-12">
           <span className="text-5xl mb-4 block">⚠️</span>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Service Temporarily Unavailable</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6">{ownerLookupError}</p>
@@ -525,7 +525,7 @@ const AddPropertyPage: React.FC = () => {
   if (!ownerId) {
     return (
       <div className="p-6 max-w-2xl mx-auto text-center">
-        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-12">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-12">
           <span className="text-5xl mb-4 block">🚫</span>
           <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Owner Profile Not Found</h2>
           <p className="text-gray-500 dark:text-gray-400 mb-6">Please complete your PG Owner onboarding before adding a property.</p>
@@ -555,11 +555,11 @@ const AddPropertyPage: React.FC = () => {
             <button
               onClick={() => { if (i < step) setStep(i); }}
               className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
-                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400'
+                i === step ? 'bg-indigo-600 text-white' : i < step ? 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 dark:bg-indigo-900/40 dark:text-indigo-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400'
               }`}
             >
               <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${
-                i === step ? 'bg-white dark:bg-gray-800 text-indigo-600' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:text-gray-400 dark:bg-gray-600 dark:text-gray-300'
+                i === step ? 'bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400' : i < step ? 'bg-indigo-600 text-white' : 'bg-gray-300 text-gray-600 dark:text-gray-400 dark:bg-gray-600 dark:text-gray-300'
               }`}>{i < step ? '✓' : i + 1}</span>
               {label}
             </button>
@@ -569,13 +569,13 @@ const AddPropertyPage: React.FC = () => {
 
       {/* Error */}
       {error && (
-        <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-sm font-medium">
+        <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-lg text-red-700 dark:text-red-300 text-sm font-medium">
           {error}
         </div>
       )}
 
       {/* Step Content */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
         {step === 0 && <StepBasicDetails basic={basic} setBasic={setBasic} />}
         {step === 1 && (
           <StepRooms
@@ -611,7 +611,7 @@ const AddPropertyPage: React.FC = () => {
         <button
           onClick={prevStep}
           disabled={step === 0}
-          className="px-6 py-2.5 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 font-medium"
+          className="px-6 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-40 font-medium"
         >
           ← Back
         </button>
@@ -626,7 +626,7 @@ const AddPropertyPage: React.FC = () => {
             disabled={saving}
             className="px-8 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 font-medium flex items-center gap-2"
           >
-            {saving && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
+            {saving && <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />}
             {saving ? 'Creating Property...' : '✓ Create Property'}
           </button>
         )}
@@ -648,13 +648,13 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Property Name *</label>
-        <input type="text" value={basic.property_name} onChange={set('property_name')} placeholder="e.g. Sunrise PG for Boys" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <input type="text" value={basic.property_name} onChange={set('property_name')} placeholder="e.g. Sunrise PG for Boys" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Property Type</label>
-          <select value={basic.property_type} onChange={set('property_type')} title="Property Type" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+          <select value={basic.property_type} onChange={set('property_type')} title="Property Type" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
             <option value="pg">PG (Paying Guest)</option>
             <option value="hostel">Hostel</option>
             <option value="apartment">Apartment</option>
@@ -665,7 +665,7 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gender Preference</label>
-          <select value={basic.gender_preference} onChange={set('gender_preference')} title="Gender Preference" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+          <select value={basic.gender_preference} onChange={set('gender_preference')} title="Gender Preference" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
             <option value="male">Boys Only</option>
             <option value="female">Girls Only</option>
             <option value="coed">Co-Ed (Both)</option>
@@ -675,7 +675,7 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Description</label>
-        <textarea rows={3} value={basic.description} onChange={set('description')} placeholder="Describe your property, facilities, and surrounding area..." className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <textarea rows={3} value={basic.description} onChange={set('description')} placeholder="Describe your property, facilities, and surrounding area..." className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
 
       <hr className="border-gray-200 dark:border-gray-700" />
@@ -684,15 +684,15 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Owner Name *</label>
-          <input type="text" value={basic.owner_name} onChange={set('owner_name')} placeholder="e.g. Raushan Kumar" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          <input type="text" value={basic.owner_name} onChange={set('owner_name')} placeholder="e.g. Raushan Kumar" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Contact Number *</label>
-          <input type="tel" value={basic.owner_phone} onChange={set('owner_phone')} placeholder="e.g. 9876543210" maxLength={10} className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          <input type="tel" value={basic.owner_phone} onChange={set('owner_phone')} placeholder="e.g. 9876543210" maxLength={10} className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience (Years)</label>
-          <input type="number" min={0} max={50} value={basic.experience_years} onChange={set('experience_years')} placeholder="e.g. 5" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+          <input type="number" min={0} max={50} value={basic.experience_years} onChange={set('experience_years')} placeholder="e.g. 5" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
       </div>
 
@@ -701,32 +701,32 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Address Line 1 *</label>
-        <input type="text" value={basic.address_line1} onChange={set('address_line1')} placeholder="House/Building number, Street name" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <input type="text" value={basic.address_line1} onChange={set('address_line1')} placeholder="House/Building number, Street name" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Locality / Area</label>
-          <input type="text" value={basic.locality} onChange={set('locality')} placeholder="e.g. Koramangala" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.locality} onChange={set('locality')} placeholder="e.g. Koramangala" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Landmark</label>
-          <input type="text" value={basic.landmark} onChange={set('landmark')} placeholder="Near any famous place" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.landmark} onChange={set('landmark')} placeholder="Near any famous place" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">City *</label>
-          <input type="text" value={basic.city} onChange={set('city')} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.city} onChange={set('city')} placeholder="e.g. Bangalore" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">State *</label>
-          <input type="text" value={basic.state} onChange={set('state')} placeholder="e.g. Karnataka" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.state} onChange={set('state')} placeholder="e.g. Karnataka" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Pincode *</label>
-          <input type="text" value={basic.pincode} onChange={set('pincode')} placeholder="6-digit pincode" maxLength={6} className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.pincode} onChange={set('pincode')} placeholder="6-digit pincode" maxLength={6} className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
       </div>
 
@@ -736,28 +736,28 @@ const StepBasicDetails: React.FC<{ basic: any; setBasic: (fn: any) => void }> = 
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearby Universities / Colleges</label>
-        <input type="text" value={basic.nearby_colleges} onChange={set('nearby_colleges')} placeholder="e.g. LPU - 2km, CT University - 5km (comma separated)" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <input type="text" value={basic.nearby_colleges} onChange={set('nearby_colleges')} placeholder="e.g. LPU - 2km, CT University - 5km (comma separated)" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         <p className="text-xs text-gray-400 mt-1">Separate multiple entries with commas</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Metro Station</label>
-          <input type="text" value={basic.nearby_metro} onChange={set('nearby_metro')} placeholder="e.g. Phagwara Metro - 1km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.nearby_metro} onChange={set('nearby_metro')} placeholder="e.g. Phagwara Metro - 1km" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Bus Stand</label>
-          <input type="text" value={basic.nearby_bus_stand} onChange={set('nearby_bus_stand')} placeholder="e.g. Phagwara Bus Stand - 3km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.nearby_bus_stand} onChange={set('nearby_bus_stand')} placeholder="e.g. Phagwara Bus Stand - 3km" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nearest Railway Station</label>
-          <input type="text" value={basic.nearby_railway} onChange={set('nearby_railway')} placeholder="e.g. Phagwara Jn - 4km" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+          <input type="text" value={basic.nearby_railway} onChange={set('nearby_railway')} placeholder="e.g. Phagwara Jn - 4km" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
         </div>
       </div>
 
       <div>
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Google Maps Link</label>
-        <input type="url" value={basic.google_maps_link} onChange={set('google_maps_link')} placeholder="Paste your Google Maps location link" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+        <input type="url" value={basic.google_maps_link} onChange={set('google_maps_link')} placeholder="Paste your Google Maps location link" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
       </div>
 
       {/* Custom Nearby Places */}
@@ -799,7 +799,7 @@ const CustomNearbyPlaces: React.FC<{ basic: any; setBasic: (fn: any) => void }> 
         <button
           type="button"
           onClick={addEntry}
-          className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-1 transition"
+          className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 flex items-center gap-1 transition"
         >
           + Add Place
         </button>
@@ -814,19 +814,19 @@ const CustomNearbyPlaces: React.FC<{ basic: any; setBasic: (fn: any) => void }> 
             value={entry.place}
             onChange={e => updateEntry(idx, 'place', e.target.value)}
             placeholder="e.g. City Hospital, D-Mart, Park"
-            className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+            className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
           />
           <input
             type="text"
             value={entry.distance}
             onChange={e => updateEntry(idx, 'distance', e.target.value)}
             placeholder="e.g. 500m, 2km"
-            className="w-28 px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
+            className="w-28 px-3 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm"
           />
           <button
             type="button"
             onClick={() => removeEntry(idx)}
-            className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition"
+            className="p-2 text-red-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 dark:hover:bg-red-900/20 rounded-lg transition"
             title="Remove"
           >
             ✕
@@ -886,13 +886,13 @@ const RoomCard: React.FC<{
   const fileRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 space-y-4 bg-gray-50 dark:bg-gray-900/50">
+    <div className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5 space-y-4 bg-gray-50 dark:bg-gray-900/50">
       <div className="flex items-center justify-between">
         <h3 className="font-semibold text-gray-900 dark:text-white">
           {ROOM_TYPE_LABELS[room.room_type]?.icon} Room Type {index + 1}
         </h3>
         {total > 1 && (
-          <button onClick={() => removeRoom(index)} className="text-red-500 hover:text-red-700 text-sm font-medium">
+          <button onClick={() => removeRoom(index)} className="text-red-500 hover:text-red-700 dark:hover:text-red-300 dark:text-red-300 text-sm font-medium">
             Remove
           </button>
         )}
@@ -905,7 +905,7 @@ const RoomCard: React.FC<{
             value={room.room_type}
             onChange={e => updateRoom(index, 'room_type', e.target.value)}
             title="Room Type"
-            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+            className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
           >
             {Object.entries(ROOM_TYPE_LABELS).map(([val, { label }]) => (
               <option key={val} value={val}>{label}</option>
@@ -918,7 +918,7 @@ const RoomCard: React.FC<{
             type="number" min={1} value={room.count}
             onChange={e => updateRoom(index, 'count', parseInt(e.target.value) || 1)}
             placeholder="How many rooms of this type"
-            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+            className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
           />
         </div>
         <div>
@@ -927,7 +927,7 @@ const RoomCard: React.FC<{
             type="number" min={0} value={room.rent_per_bed || ''}
             onChange={e => updateRoom(index, 'rent_per_bed', parseInt(e.target.value) || 0)}
             placeholder="e.g. 5000"
-            className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
+            className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white"
           />
         </div>
       </div>
@@ -944,7 +944,7 @@ const RoomCard: React.FC<{
               type="checkbox"
               checked={(room as any)[key]}
               onChange={e => updateRoom(index, key, e.target.checked)}
-              className="w-4 h-4 text-indigo-600 rounded border-gray-300 dark:border-gray-600"
+              className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded border-gray-300 dark:border-gray-600"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">{label}</span>
           </label>
@@ -956,7 +956,7 @@ const RoomCard: React.FC<{
         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Room Photos</label>
         <div className="flex flex-wrap gap-3">
           {room.images.map((img, imgIdx) => (
-            <div key={imgIdx} className="relative w-24 h-24 rounded-lg overflow-hidden border border-gray-200 dark:border-gray-600 group">
+            <div key={imgIdx} className="relative w-24 h-24 rounded-lg overflow-hidden border dark:border-gray-700 border-gray-200 dark:border-gray-600 group">
               <img src={img.preview} alt="Room" className="w-full h-full object-cover" />
               <button
                 onClick={() => removeImage(index, imgIdx)}
@@ -966,7 +966,7 @@ const RoomCard: React.FC<{
           ))}
           <button
             onClick={() => fileRef.current?.click()}
-            className="w-24 h-24 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-colors"
+            className="w-24 h-24 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:border-indigo-400 transition-colors"
           >
             <span className="text-2xl">+</span>
             <span className="text-xs">Photo</span>
@@ -1084,7 +1084,7 @@ const StepAmenities: React.FC<{
                     <button
                       key={amenity.id}
                       onClick={() => toggleAmenity(amenity.id)}
-                      className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors ${
+                      className={`px-3 py-1.5 rounded-full text-sm font-medium border dark:border-gray-700 transition-colors ${
                         selectedAmenities.includes(amenity.id)
                           ? 'bg-indigo-600 text-white border-indigo-600'
                           : 'bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-indigo-400'
@@ -1106,7 +1106,7 @@ const StepAmenities: React.FC<{
       <div>
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Food & Meals</h2>
         <label className="flex items-center gap-3 mb-4 cursor-pointer">
-          <input type="checkbox" checked={rules.food_available} onChange={e => setRule('food_available', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+          <input type="checkbox" checked={rules.food_available} onChange={e => setRule('food_available', e.target.checked)} className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded" />
           <span className="text-gray-700 dark:text-gray-300 font-medium">Food / Meals Available</span>
         </label>
         {rules.food_available && (
@@ -1114,7 +1114,7 @@ const StepAmenities: React.FC<{
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Food Type</label>
-                <select value={rules.food_type} onChange={e => setRule('food_type', e.target.value)} title="Food Type" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+                <select value={rules.food_type} onChange={e => setRule('food_type', e.target.value)} title="Food Type" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
                   <option value="veg">Vegetarian</option>
                   <option value="non_veg">Non-Vegetarian</option>
                   <option value="both">Both</option>
@@ -1123,7 +1123,7 @@ const StepAmenities: React.FC<{
               </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Monthly Food Charges (₹)</label>
-                <input type="number" min={0} value={rules.food_charges || ''} onChange={e => setRule('food_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 3000" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+                <input type="number" min={0} value={rules.food_charges || ''} onChange={e => setRule('food_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 3000" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
               </div>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -1133,7 +1133,7 @@ const StepAmenities: React.FC<{
                     type="checkbox"
                     checked={rules.meals_provided[meal]}
                     onChange={e => setRule('meals_provided', { ...rules.meals_provided, [meal]: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded"
+                    className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded"
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300 capitalize">{meal}</span>
                 </label>
@@ -1151,15 +1151,15 @@ const StepAmenities: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Security Deposit (₹)</label>
-            <input type="number" min={0} value={rules.security_deposit || ''} onChange={e => setRule('security_deposit', parseInt(e.target.value) || 0)} placeholder="e.g. 10000" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+            <input type="number" min={0} value={rules.security_deposit || ''} onChange={e => setRule('security_deposit', parseInt(e.target.value) || 0)} placeholder="e.g. 10000" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Maintenance Charges (₹/month)</label>
-            <input type="number" min={0} value={rules.maintenance_charges || ''} onChange={e => setRule('maintenance_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 500" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+            <input type="number" min={0} value={rules.maintenance_charges || ''} onChange={e => setRule('maintenance_charges', parseInt(e.target.value) || 0)} placeholder="e.g. 500" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Electricity Charges</label>
-            <select value={rules.electricity_charges} onChange={e => setRule('electricity_charges', e.target.value)} title="Electricity Charges" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+            <select value={rules.electricity_charges} onChange={e => setRule('electricity_charges', e.target.value)} title="Electricity Charges" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
               <option value="included">Included in Rent</option>
               <option value="extra">Extra (As per usage)</option>
               <option value="fixed">Fixed Amount</option>
@@ -1167,7 +1167,7 @@ const StepAmenities: React.FC<{
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Water Charges</label>
-            <select value={rules.water_charges} onChange={e => setRule('water_charges', e.target.value)} title="Water Charges" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
+            <select value={rules.water_charges} onChange={e => setRule('water_charges', e.target.value)} title="Water Charges" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white">
               <option value="included">Included in Rent</option>
               <option value="extra">Extra</option>
             </select>
@@ -1183,20 +1183,20 @@ const StepAmenities: React.FC<{
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Gate Closing Time</label>
-            <input type="time" value={rules.gate_closing_time} onChange={e => setRule('gate_closing_time', e.target.value)} title="Gate Closing Time" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+            <input type="time" value={rules.gate_closing_time} onChange={e => setRule('gate_closing_time', e.target.value)} title="Gate Closing Time" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
           </div>
           <div>
             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Notice Period (days)</label>
-            <input type="number" min={0} value={rules.notice_period_days} onChange={e => setRule('notice_period_days', parseInt(e.target.value) || 0)} placeholder="e.g. 30" className="w-full px-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
+            <input type="number" min={0} value={rules.notice_period_days} onChange={e => setRule('notice_period_days', parseInt(e.target.value) || 0)} placeholder="e.g. 30" className="w-full px-4 py-2.5 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-900 dark:text-white" />
           </div>
         </div>
         <div className="flex flex-wrap gap-6 mt-4">
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={rules.visitor_allowed} onChange={e => setRule('visitor_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+            <input type="checkbox" checked={rules.visitor_allowed} onChange={e => setRule('visitor_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded" />
             <span className="text-sm text-gray-700 dark:text-gray-300">Visitors Allowed</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={rules.opposite_gender_allowed} onChange={e => setRule('opposite_gender_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 rounded" />
+            <input type="checkbox" checked={rules.opposite_gender_allowed} onChange={e => setRule('opposite_gender_allowed', e.target.checked)} className="w-4 h-4 text-indigo-600 dark:text-indigo-400 rounded" />
             <span className="text-sm text-gray-700 dark:text-gray-300">Opposite Gender Visitors Allowed</span>
           </label>
         </div>
@@ -1227,7 +1227,7 @@ const StepImages: React.FC<{
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
         {images.map((img, idx) => (
-          <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border border-gray-200 dark:border-gray-600 group">
+          <div key={idx} className="relative aspect-square rounded-xl overflow-hidden border dark:border-gray-700 border-gray-200 dark:border-gray-600 group">
             <img src={img.preview} alt={`Property ${idx + 1}`} className="w-full h-full object-cover" />
             <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
               <button
@@ -1260,7 +1260,7 @@ const StepImages: React.FC<{
         {/* Upload button */}
         <button
           onClick={() => fileRef.current?.click()}
-          className="aspect-square border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-colors cursor-pointer"
+          className="aspect-square border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl flex flex-col items-center justify-center text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:border-indigo-400 transition-colors cursor-pointer"
         >
           <span className="text-4xl mb-1">📷</span>
           <span className="text-sm font-medium">Add Photos</span>

@@ -126,7 +126,7 @@ const StudyGroupLobbyPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0f172a] flex items-center justify-center pb-24 md:pb-0">
-        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-blue-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -164,8 +164,8 @@ const StudyGroupLobbyPage: React.FC = () => {
 
           {/* ── Leaderboard ── */}
           <div className="lg:col-span-2">
-            <div ref={leaderboardRef} className="bg-slate-800 border border-slate-700 rounded-2xl overflow-hidden">
-              <div className="p-4 border-b border-slate-700 flex items-center justify-between">
+            <div ref={leaderboardRef} className="bg-slate-800 border dark:border-gray-700 border-slate-700 rounded-2xl overflow-hidden">
+              <div className="p-4 border-b dark:border-gray-700 border-slate-700 flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Trophy className="w-5 h-5 text-yellow-400" />
                   <span className="font-semibold">Leaderboard</span>
@@ -186,7 +186,7 @@ const StudyGroupLobbyPage: React.FC = () => {
 
               {/* Progress bar */}
               {(isActive || isCompleted) && (
-                <div className="px-4 py-2 bg-slate-900/40 border-b border-slate-700/50">
+                <div className="px-4 py-2 bg-slate-900/40 border-b dark:border-gray-700 border-slate-700/50">
                   <div className="flex justify-between text-xs text-slate-400 mb-1">
                     <span>Submitted</span>
                     <span>{submittedCount}/{leaderboard.length}</span>
@@ -253,11 +253,11 @@ const StudyGroupLobbyPage: React.FC = () => {
               {isWaiting && isCreator && (
                 <button onClick={handleStart} disabled={starting}
                   className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
-                  {starting ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : '🚀 Start Exam'}
+                  {starting ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> : '🚀 Start Exam'}
                 </button>
               )}
               {isWaiting && !isCreator && (
-                <div className="flex-1 bg-slate-800 border border-slate-700 text-slate-400 py-3 rounded-xl text-center text-sm">
+                <div className="flex-1 bg-slate-800 border dark:border-gray-700 border-slate-700 text-slate-400 py-3 rounded-xl text-center text-sm">
                   ⏳ Waiting for host to start…
                 </div>
               )}
@@ -279,8 +279,8 @@ const StudyGroupLobbyPage: React.FC = () => {
           </div>
 
           {/* ── Chat Sidebar ── */}
-          <div className="bg-slate-800 border border-slate-700 rounded-2xl flex flex-col h-[500px]">
-            <div className="p-4 border-b border-slate-700 flex items-center gap-2">
+          <div className="bg-slate-800 border dark:border-gray-700 border-slate-700 rounded-2xl flex flex-col h-[500px]">
+            <div className="p-4 border-b dark:border-gray-700 border-slate-700 flex items-center gap-2">
               <Send className="w-4 h-4 text-blue-400" />
               <span className="font-semibold text-sm">Group Chat</span>
             </div>
@@ -301,13 +301,13 @@ const StudyGroupLobbyPage: React.FC = () => {
               ))}
             </div>
 
-            <div className="p-3 border-t border-slate-700 flex gap-2">
+            <div className="p-3 border-t dark:border-gray-700 border-slate-700 flex gap-2">
               <input
                 value={chatInput}
                 onChange={e => setChatInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleSendChat()}
                 placeholder="Type a message…"
-                className="flex-1 bg-slate-900 border border-slate-600 text-white text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-blue-500"
+                className="flex-1 bg-slate-900 border dark:border-gray-700 border-slate-600 text-white text-sm rounded-xl px-3 py-2 focus:outline-none focus:border-blue-500"
               />
               <button onClick={handleSendChat}
                 className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded-xl transition-colors">

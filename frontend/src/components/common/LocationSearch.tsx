@@ -220,7 +220,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
           type="text"
           disabled
           placeholder="Location search unavailable"
-          className="w-full px-4 py-2 border rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400 cursor-not-allowed"
+          className="w-full px-4 py-2 border dark:border-gray-700 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-500 dark:text-gray-400 cursor-not-allowed"
         />
       </div>
     );
@@ -254,7 +254,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
           placeholder={placeholder}
           disabled={disabled}
           className={`
-            w-full pl-10 pr-20 py-2.5 border rounded-lg
+            w-full pl-10 pr-20 py-2.5 border dark:border-gray-700 rounded-lg
             focus:ring-2 focus:ring-blue-500 focus:border-blue-500
             dark:bg-gray-800 dark:border-gray-600 dark:text-white
             disabled:bg-gray-100 dark:bg-gray-800 disabled:cursor-not-allowed

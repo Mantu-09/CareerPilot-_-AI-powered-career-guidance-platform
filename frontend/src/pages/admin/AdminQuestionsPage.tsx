@@ -10,10 +10,10 @@ import papersApi from '../../services/papersApi';
 
 const OPTIONS = ['A', 'B', 'C', 'D'] as const;
 const OPTION_COLORS: Record<string, string> = {
-  A: 'border-blue-400 bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-300',
-  B: 'border-emerald-400 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300',
-  C: 'border-orange-400 bg-orange-50 text-orange-700 dark:bg-orange-950/30 dark:text-orange-300',
-  D: 'border-red-400 bg-red-50 text-red-700 dark:bg-red-950/30 dark:text-red-300',
+  A: 'border-blue-400 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 dark:bg-blue-950/30 dark:text-blue-300',
+  B: 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 dark:bg-emerald-950/30 dark:text-emerald-300',
+  C: 'border-orange-400 bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 dark:bg-orange-950/30 dark:text-orange-300',
+  D: 'border-red-400 bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 dark:bg-red-950/30 dark:text-red-300',
 };
 
 // ─── Blank question form ──────────────────────────────────────────────────────
@@ -62,7 +62,7 @@ const QuestionForm: React.FC<{
   };
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 space-y-5">
+    <div className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 space-y-5">
       {/* Question number header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -75,20 +75,20 @@ const QuestionForm: React.FC<{
         </div>
         <div className="flex items-center gap-3">
           <button onClick={() => setShowHindi(!showHindi)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all ${showHindi ? 'border-orange-400 bg-orange-50 text-orange-700' : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400'}`}>
+            className={`px-3 py-1.5 rounded-lg text-xs font-medium border dark:border-gray-700 transition-all ${showHindi ? 'border-orange-400 bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300' : 'border-gray-200 dark:border-gray-600 text-gray-500 dark:text-gray-400'}`}>
             🇮🇳 Hindi Fields
           </button>
           <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
             <span>Marks:</span>
             <input type="number" value={form.marks} onChange={e => setField('marks', Number(e.target.value))}
-              className="w-14 px-2 py-1 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-center text-sm" min="0" />
+              className="w-14 px-2 py-1 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-center text-sm" min="0" />
             <span>Neg:</span>
             <input type="number" value={form.negativeMarks} onChange={e => setField('negativeMarks', Number(e.target.value))}
-              step="0.25" className="w-16 px-2 py-1 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-center text-sm" min="0" />
+              step="0.25" className="w-16 px-2 py-1 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-center text-sm" min="0" />
           </div>
           <input value={form.section} onChange={e => setField('section', e.target.value)}
             placeholder="Section (optional)"
-            className="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-700 dark:text-gray-300 w-36" />
+            className="px-3 py-1.5 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm text-gray-700 dark:text-gray-300 w-36" />
         </div>
       </div>
 
@@ -98,14 +98,14 @@ const QuestionForm: React.FC<{
           <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Question (English) *</label>
           <textarea value={form.questionTextEn} onChange={e => setField('questionTextEn', e.target.value)}
             rows={3} placeholder="Enter question text in English..."
-            className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+            className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         {showHindi && (
           <div>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Question (Hindi)</label>
             <textarea value={form.questionTextHi} onChange={e => setField('questionTextHi', e.target.value)}
               rows={3} placeholder="प्रश्न हिंदी में लिखें..."
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
+              className="w-full px-4 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
           </div>
         )}
       </div>
@@ -123,13 +123,13 @@ const QuestionForm: React.FC<{
             >
               {opt}
             </button>
-            {form.correctOption === opt && <Check size={14} className="text-emerald-600 flex-shrink-0" />}
+            {form.correctOption === opt && <Check size={14} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0" />}
             {/* Option text EN */}
             <input
               value={(form as any)[`option${opt}En`]}
               onChange={e => setField(`option${opt}En`, e.target.value)}
               placeholder={`Option ${opt} (English)`}
-              className={`flex-1 px-3 py-2.5 rounded-xl border text-sm ${form.correctOption === opt ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20 focus:ring-emerald-500' : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-indigo-500'} text-gray-800 dark:text-gray-100 focus:ring-2 focus:border-transparent`}
+              className={`flex-1 px-3 py-2.5 rounded-xl border dark:border-gray-700 text-sm ${form.correctOption === opt ? 'border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20 focus:ring-emerald-500' : 'border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 focus:ring-indigo-500'} text-gray-800 dark:text-gray-100 focus:ring-2 focus:border-transparent`}
             />
             {/* Option text HI */}
             {showHindi && (
@@ -137,7 +137,7 @@ const QuestionForm: React.FC<{
                 value={(form as any)[`option${opt}Hi`]}
                 onChange={e => setField(`option${opt}Hi`, e.target.value)}
                 placeholder={`विकल्प ${opt} (हिंदी)`}
-                className="flex-1 px-3 py-2.5 rounded-xl border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/10 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                className="flex-1 px-3 py-2.5 rounded-xl border dark:border-gray-700 border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/10 text-sm text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-orange-500 focus:border-transparent"
               />
             )}
           </div>
@@ -151,14 +151,14 @@ const QuestionForm: React.FC<{
           <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Explanation (English)</label>
           <textarea value={form.explanationEn} onChange={e => setField('explanationEn', e.target.value)}
             rows={2} placeholder="Explain why this is the correct answer..."
-            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
+            className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent" />
         </div>
         {showHindi && (
           <div>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-1.5">Explanation (Hindi)</label>
             <textarea value={form.explanationHi} onChange={e => setField('explanationHi', e.target.value)}
               rows={2} placeholder="हिंदी में व्याख्या..."
-              className="w-full px-4 py-2.5 rounded-xl border border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/10 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
+              className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-orange-200 dark:border-orange-800 bg-orange-50 dark:bg-orange-950/10 text-gray-800 dark:text-gray-100 text-sm resize-none focus:ring-2 focus:ring-orange-500 focus:border-transparent" />
           </div>
         )}
       </div>
@@ -166,13 +166,13 @@ const QuestionForm: React.FC<{
       {/* Actions */}
       <div className="flex items-center justify-end gap-3 pt-2">
         {onCancel && (
-          <button onClick={onCancel} className="px-4 py-2 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 rounded-xl text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
+          <button onClick={onCancel} className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 rounded-xl text-sm font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
             Cancel
           </button>
         )}
         {!initial && (
           <button onClick={() => handleSave(true)} disabled={saving}
-            className="px-4 py-2 border border-indigo-400 text-indigo-600 dark:text-indigo-400 rounded-xl text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-950/30 transition-all disabled:opacity-60">
+            className="px-4 py-2 border dark:border-gray-700 border-indigo-400 text-indigo-600 dark:text-indigo-400 rounded-xl text-sm font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950/30 transition-all disabled:opacity-60">
             Save & Add Next
           </button>
         )}
@@ -239,7 +239,7 @@ const BulkImportTab: React.FC<{ paperId: string; onImported: () => void }> = ({ 
   return (
     <div className="space-y-6">
       {/* Download template */}
-      <div className="flex items-center justify-between p-4 bg-indigo-50 dark:bg-indigo-950/30 rounded-2xl border border-indigo-200 dark:border-indigo-800">
+      <div className="flex items-center justify-between p-4 bg-indigo-50 dark:bg-indigo-950/30 rounded-2xl border dark:border-gray-700 border-indigo-200 dark:border-indigo-800">
         <div>
           <p className="font-semibold text-indigo-800 dark:text-indigo-300 text-sm">Step 1: Download Template</p>
           <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-0.5">Fill in the CSV template with your questions</p>
@@ -277,7 +277,7 @@ const BulkImportTab: React.FC<{ paperId: string; onImported: () => void }> = ({ 
       {preview.length > 0 && (
         <div>
           <p className="font-semibold text-gray-700 dark:text-gray-300 text-sm mb-3">Preview (first 5 rows)</p>
-          <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+          <div className="overflow-x-auto rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
             <table className="text-xs w-full">
               <thead className="bg-gray-50 dark:bg-gray-800">
                 <tr>
@@ -288,7 +288,7 @@ const BulkImportTab: React.FC<{ paperId: string; onImported: () => void }> = ({ 
               </thead>
               <tbody>
                 {preview.slice(1).map((row, ri) => (
-                  <tr key={ri} className="border-t border-gray-100 dark:border-gray-700">
+                  <tr key={ri} className="border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
                     {row.map((cell, ci) => (
                       <td key={ci} className="px-3 py-2 text-gray-700 dark:text-gray-300 whitespace-nowrap max-w-xs truncate">{cell}</td>
                     ))}
@@ -302,7 +302,7 @@ const BulkImportTab: React.FC<{ paperId: string; onImported: () => void }> = ({ 
 
       {/* Error display */}
       {errors.length > 0 && (
-        <div className="p-4 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800 rounded-2xl space-y-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-2xl space-y-2">
           <p className="font-semibold text-red-700 dark:text-red-400 flex items-center gap-2 text-sm">
             <AlertCircle size={16} /> Import Failed — {errors.length} error(s) found
           </p>
@@ -318,13 +318,13 @@ const BulkImportTab: React.FC<{ paperId: string; onImported: () => void }> = ({ 
       )}
 
       {success && (
-        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-center gap-3">
-          <CheckCircle size={20} className="text-emerald-600" />
+        <div className="p-4 bg-emerald-50 dark:bg-emerald-950/30 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-2xl flex items-center gap-3">
+          <CheckCircle size={20} className="text-emerald-600 dark:text-emerald-400" />
           <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">All questions imported successfully!</p>
         </div>
       )}
 
-      <div className="p-3 bg-amber-50 dark:bg-amber-950/20 rounded-xl border border-amber-200 dark:border-amber-800">
+      <div className="p-3 bg-amber-50 dark:bg-amber-950/20 rounded-xl border dark:border-gray-700 border-amber-200 dark:border-amber-800">
         <p className="text-xs text-amber-700 dark:text-amber-400">
           ⚠️ Strict mode: If <strong>any row</strong> has an error, the entire import will be rejected. No partial imports.
         </p>
@@ -390,7 +390,7 @@ const AdminQuestionsPage: React.FC = () => {
 
   if (loading) return (
     <div className="flex items-center justify-center h-64">
-      <Loader2 className="animate-spin text-indigo-600" size={32} />
+      <Loader2 className="animate-spin text-indigo-600 dark:text-indigo-400" size={32} />
     </div>
   );
 
@@ -398,7 +398,7 @@ const AdminQuestionsPage: React.FC = () => {
     <div className="max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex items-start gap-4 mb-8">
-        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all mt-1">
+        <button onClick={() => navigate('/admin/papers')} className="p-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all mt-1">
           <ArrowLeft size={18} />
         </button>
         <div className="flex-1 min-w-0">
@@ -407,11 +407,11 @@ const AdminQuestionsPage: React.FC = () => {
         </div>
         <div className="flex items-center gap-3 flex-shrink-0">
           <div className="text-center">
-            <div className="text-2xl font-bold text-indigo-600">{questions.length}</div>
+            <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{questions.length}</div>
             <div className="text-xs text-gray-500 dark:text-gray-400">Questions</div>
           </div>
           <div className="text-center">
-            <div className="text-2xl font-bold text-emerald-600">{totalMarks}</div>
+            <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400">{totalMarks}</div>
             <div className="text-xs text-gray-500 dark:text-gray-400">Total Marks</div>
           </div>
         </div>
@@ -465,7 +465,7 @@ const AdminQuestionsPage: React.FC = () => {
                       onCancel={() => setEditingId(null)}
                     />
                   ) : (
-                    <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 flex items-start gap-3">
                       <div className="w-8 h-8 bg-indigo-600 text-white rounded-lg flex items-center justify-center text-sm font-bold flex-shrink-0">
                         {q.questionNumber || i + 1}
                       </div>
@@ -482,11 +482,11 @@ const AdminQuestionsPage: React.FC = () => {
                       </div>
                       <div className="flex gap-1 flex-shrink-0">
                         <button onClick={() => setEditingId(q.id)}
-                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:border-indigo-400 transition-all">
+                          className="w-8 h-8 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:border-indigo-400 transition-all">
                           <Edit2 size={14} />
                         </button>
                         <button onClick={() => handleDelete(q.id)}
-                          className="w-8 h-8 rounded-lg border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-red-600 hover:border-red-400 transition-all">
+                          className="w-8 h-8 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:border-red-400 transition-all">
                           <Trash2 size={14} />
                         </button>
                       </div>

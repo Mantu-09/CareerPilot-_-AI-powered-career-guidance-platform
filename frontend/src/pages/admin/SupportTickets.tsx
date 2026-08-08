@@ -81,10 +81,10 @@ const SupportTickets: React.FC = () => {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'open': return 'bg-blue-100 text-blue-700 border-blue-200';
-      case 'in_progress': return 'bg-yellow-100 text-yellow-700 border-yellow-200';
-      case 'waiting_customer': return 'bg-purple-100 text-purple-700 border-purple-200';
-      case 'resolved': return 'bg-green-100 text-green-700 border-green-200';
+      case 'open': return 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800';
+      case 'in_progress': return 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800';
+      case 'waiting_customer': return 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800';
+      case 'resolved': return 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border-green-200 dark:border-green-800';
       case 'closed': return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
       default: return 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-700';
     }
@@ -159,7 +159,7 @@ const SupportTickets: React.FC = () => {
         </div>
         <button
           onClick={fetchTickets}
-          className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+          className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
         >
           <RefreshCw className="w-4 h-4" />
           Refresh
@@ -171,16 +171,16 @@ const SupportTickets: React.FC = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-blue-300"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-blue-300 dark:border-blue-700"
           onClick={() => setStatusFilter('open')}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Open</p>
-              <p className="text-2xl font-bold text-blue-600">{stats.open}</p>
+              <p className="text-2xl font-bold text-blue-600 dark:text-blue-400">{stats.open}</p>
             </div>
-            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-              <MessageSquare className="w-6 h-6 text-blue-600" />
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center">
+              <MessageSquare className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
         </motion.div>
@@ -189,16 +189,16 @@ const SupportTickets: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-yellow-300"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-yellow-300 dark:border-yellow-700"
           onClick={() => setStatusFilter('in_progress')}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">In Progress</p>
-              <p className="text-2xl font-bold text-yellow-600">{stats.inProgress}</p>
+              <p className="text-2xl font-bold text-yellow-600 dark:text-yellow-400">{stats.inProgress}</p>
             </div>
-            <div className="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
-              <Clock className="w-6 h-6 text-yellow-600" />
+            <div className="w-12 h-12 bg-yellow-100 dark:bg-yellow-900/40 rounded-xl flex items-center justify-center">
+              <Clock className="w-6 h-6 text-yellow-600 dark:text-yellow-400" />
             </div>
           </div>
         </motion.div>
@@ -207,16 +207,16 @@ const SupportTickets: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-purple-300"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-purple-300 dark:border-purple-700"
           onClick={() => setStatusFilter('waiting_customer')}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Waiting Response</p>
-              <p className="text-2xl font-bold text-purple-600">{stats.waitingCustomer}</p>
+              <p className="text-2xl font-bold text-purple-600 dark:text-purple-400">{stats.waitingCustomer}</p>
             </div>
-            <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
-              <User className="w-6 h-6 text-purple-600" />
+            <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-xl flex items-center justify-center">
+              <User className="w-6 h-6 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
         </motion.div>
@@ -225,16 +225,16 @@ const SupportTickets: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-green-300"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-4 cursor-pointer hover:border-green-300 dark:border-green-700"
           onClick={() => setStatusFilter('resolved')}
         >
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-gray-500 dark:text-gray-400">Resolved</p>
-              <p className="text-2xl font-bold text-green-600">{stats.resolved}</p>
+              <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.resolved}</p>
             </div>
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-green-600" />
+            <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-xl flex items-center justify-center">
+              <CheckCircle className="w-6 h-6 text-green-600 dark:text-green-400" />
             </div>
           </div>
         </motion.div>
@@ -242,9 +242,9 @@ const SupportTickets: React.FC = () => {
 
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Tickets List */}
-        <div className={`bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden ${showTicketDetail ? 'lg:w-1/2' : 'w-full'}`}>
+        <div className={`bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden ${showTicketDetail ? 'lg:w-1/2' : 'w-full'}`}>
           {/* Filters */}
-          <div className="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+          <div className="p-4 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
             <div className="flex flex-col sm:flex-row gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
@@ -253,14 +253,14 @@ const SupportTickets: React.FC = () => {
                   placeholder="Search tickets..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 />
               </div>
               <div className="flex gap-2">
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value)}
-                  className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+                  className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                   title="Filter by status"
                   aria-label="Filter by status"
                 >
@@ -274,7 +274,7 @@ const SupportTickets: React.FC = () => {
                 <select
                   value={priorityFilter}
                   onChange={(e) => setPriorityFilter(e.target.value)}
-                  className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+                  className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                   title="Filter by priority"
                   aria-label="Filter by priority"
                 >
@@ -292,7 +292,7 @@ const SupportTickets: React.FC = () => {
           <div className="divide-y divide-gray-200 dark:divide-gray-700 max-h-[600px] overflow-y-auto">
             {loading ? (
               <div className="flex items-center justify-center py-12">
-                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600"></div>
+                <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600"></div>
               </div>
             ) : filteredTickets.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-12">
@@ -310,18 +310,18 @@ const SupportTickets: React.FC = () => {
                       setShowTicketDetail(true);
                     }}
                     className={`p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors ${
-                      selectedTicket?.id === ticket.id ? 'bg-primary-50 border-l-4 border-primary-600' : ''
+                      selectedTicket?.id === ticket.id ? 'bg-primary-50 dark:bg-primary-900/30 border-l dark:border-gray-700-4 border-primary-600' : ''
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-3">
                         <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                          ticket.priority === 'urgent' ? 'bg-red-100' :
-                          ticket.priority === 'high' ? 'bg-orange-100' : 'bg-gray-100 dark:bg-gray-800'
+                          ticket.priority === 'urgent' ? 'bg-red-100 dark:bg-red-900/40' :
+                          ticket.priority === 'high' ? 'bg-orange-100 dark:bg-orange-900/40' : 'bg-gray-100 dark:bg-gray-800'
                         }`}>
                           <CategoryIcon className={`w-5 h-5 ${
-                            ticket.priority === 'urgent' ? 'text-red-600' :
-                            ticket.priority === 'high' ? 'text-orange-600' : 'text-gray-600 dark:text-gray-300'
+                            ticket.priority === 'urgent' ? 'text-red-600 dark:text-red-400' :
+                            ticket.priority === 'high' ? 'text-orange-600 dark:text-orange-400' : 'text-gray-600 dark:text-gray-300'
                           }`} />
                         </div>
                         <div className="flex-1">
@@ -336,7 +336,7 @@ const SupportTickets: React.FC = () => {
                         </div>
                       </div>
                       <div className="text-right flex-shrink-0">
-                        <span className={`px-2 py-1 text-xs font-medium rounded-full border ${getStatusColor(ticket.status)}`}>
+                        <span className={`px-2 py-1 text-xs font-medium rounded-full border dark:border-gray-700 ${getStatusColor(ticket.status)}`}>
                           {ticket.status.replace('_', ' ')}
                         </span>
                         <p className="text-xs text-gray-400 dark:text-gray-500 dark:text-gray-400 mt-2">{ticket.createdAt}</p>
@@ -356,10 +356,10 @@ const SupportTickets: React.FC = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="lg:w-1/2 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
+              className="lg:w-1/2 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col"
             >
               {/* Header */}
-              <div className="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+              <div className="p-4 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="font-semibold text-gray-900 dark:text-white">{selectedTicket.ticketNumber}</h2>
@@ -380,12 +380,12 @@ const SupportTickets: React.FC = () => {
               </div>
 
               {/* Status Bar */}
-              <div className="px-4 py-3 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+              <div className="px-4 py-3 bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <select
                     value={selectedTicket.status}
                     onChange={(e) => handleStatusChange(selectedTicket.id, e.target.value as Ticket['status'])}
-                    className="px-3 py-1.5 text-sm border border-gray-200 dark:border-gray-700 rounded-lg"
+                    className="px-3 py-1.5 text-sm border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg"
                     title="Change ticket status"
                     aria-label="Change ticket status"
                   >
@@ -425,14 +425,14 @@ const SupportTickets: React.FC = () => {
 
               {/* Reply Box */}
               {selectedTicket.status !== 'closed' && (
-                <div className="p-4 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+                <div className="p-4 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={replyMessage}
                       onChange={(e) => setReplyMessage(e.target.value)}
                       placeholder="Type your reply..."
-                      className="flex-1 px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                      className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                       onKeyPress={(e) => e.key === 'Enter' && handleSendReply()}
                     />
                     <button
@@ -452,7 +452,7 @@ const SupportTickets: React.FC = () => {
                     </button>
                     <button 
                       onClick={() => handleStatusChange(selectedTicket.id, 'resolved')}
-                      className="flex items-center gap-1 text-sm text-green-600 hover:text-green-700"
+                      className="flex items-center gap-1 text-sm text-green-600 dark:text-green-400 hover:text-green-700 dark:hover:text-green-300 dark:text-green-300"
                     >
                       <CheckCircle className="w-4 h-4" />
                       Mark Resolved

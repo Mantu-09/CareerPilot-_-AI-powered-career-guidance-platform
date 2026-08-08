@@ -47,7 +47,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30"
+        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border dark:border-gray-700 border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30"
       >
         {/* Animated Icon */}
         <motion.div
@@ -116,7 +116,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-100 dark:border-gray-700 mb-6"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <Clock className="w-4 h-4 text-indigo-500" />
           <span className="text-sm text-gray-600 dark:text-gray-300">We're collecting data to provide you the best results</span>
@@ -138,7 +138,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           {onRefresh && (
             <button
               onClick={onRefresh}
-              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-xl border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 hover:shadow transition-all flex items-center gap-2"
+              className="px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 hover:shadow transition-all flex items-center gap-2"
             >
               <RefreshCw className="w-4 h-4" />
               Check Again
@@ -176,7 +176,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
+        className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700"
       >
         <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
           {icon || <Search className="w-10 h-10 text-gray-400" />}
@@ -218,7 +218,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border border-gray-100 dark:border-gray-700"
+      className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700"
     >
       <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
         {icon || <Search className="w-10 h-10 text-gray-400" />}

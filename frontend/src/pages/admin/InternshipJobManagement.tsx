@@ -390,7 +390,7 @@ const InternshipJobManagement: React.FC = () => {
       pending: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
       reviewing: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
       shortlisted: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
-      interviewed: 'bg-cyan-100 text-cyan-800',
+      interviewed: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200',
       offered: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
       hired: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
       rejected: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
@@ -455,7 +455,7 @@ const InternshipJobManagement: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-gray-200 dark:border-gray-700">
+      <div className="flex border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
         {[
           { id: 'jobs', label: 'All Jobs', icon: Briefcase },
           { id: 'applications', label: 'Applications', icon: FileText },
@@ -466,7 +466,7 @@ const InternshipJobManagement: React.FC = () => {
             onClick={() => setActiveTab(tab.id as any)}
             className={`flex items-center gap-2 px-6 py-3 font-medium transition-colors ${
               activeTab === tab.id
-                ? 'text-indigo-600 border-b-2 border-indigo-600'
+                ? 'text-indigo-600 dark:text-indigo-400 border-b dark:border-gray-700-2 border-indigo-600'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
             }`}
           >
@@ -486,14 +486,14 @@ const InternshipJobManagement: React.FC = () => {
               placeholder={activeTab === 'jobs' ? 'Search jobs...' : 'Search applications...'}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
             />
           </div>
           {activeTab === 'jobs' && (
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
             >
               <option value="">All Types</option>
               <option value="full-time">Full Time</option>
@@ -506,7 +506,7 @@ const InternshipJobManagement: React.FC = () => {
           <select
             value={filterStatus}
             onChange={(e) => setFilterStatus(e.target.value)}
-            className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+            className="px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
           >
             <option value="">All Status</option>
             {activeTab === 'jobs' ? (
@@ -535,7 +535,7 @@ const InternshipJobManagement: React.FC = () => {
       {/* Content */}
       {loading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t dark:border-gray-700-transparent"></div>
         </div>
       ) : (
         <>
@@ -567,8 +567,8 @@ const InternshipJobManagement: React.FC = () => {
                         <tr key={job.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center">
-                                <Briefcase className="text-indigo-600" size={20} />
+                              <div className="w-10 h-10 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                                <Briefcase className="text-indigo-600 dark:text-indigo-400" size={20} />
                               </div>
                               <div>
                                 <div className="flex items-center gap-2">
@@ -610,21 +610,21 @@ const InternshipJobManagement: React.FC = () => {
                             <div className="flex items-center gap-2">
                               <button
                                 onClick={() => handleViewJob(job)}
-                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 transition-colors"
                                 title="View"
                               >
                                 <Eye size={18} />
                               </button>
                               <button
                                 onClick={() => handleEditJob(job)}
-                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 transition-colors"
                                 title="Edit"
                               >
                                 <Edit size={18} />
                               </button>
                               <button
                                 onClick={() => handleDeleteJob(job.id)}
-                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 transition-colors"
+                                className="p-1 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 transition-colors"
                                 title="Delete"
                               >
                                 <Trash2 size={18} />
@@ -692,7 +692,7 @@ const InternshipJobManagement: React.FC = () => {
                                 setSelectedApplication(app);
                                 setShowApplicationModal(true);
                               }}
-                              className="px-3 py-1 text-sm bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100"
+                              className="px-3 py-1 text-sm bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-900/40 dark:bg-indigo-900/40"
                             >
                               Review
                             </button>
@@ -713,8 +713,8 @@ const InternshipJobManagement: React.FC = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-blue-100 rounded-lg">
-                      <Briefcase className="text-blue-600" size={24} />
+                    <div className="p-3 bg-blue-100 dark:bg-blue-900/40 rounded-lg">
+                      <Briefcase className="text-blue-600 dark:text-blue-400" size={24} />
                     </div>
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Jobs</p>
@@ -724,8 +724,8 @@ const InternshipJobManagement: React.FC = () => {
                 </div>
                 <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-green-100 rounded-lg">
-                      <CheckCircle className="text-green-600" size={24} />
+                    <div className="p-3 bg-green-100 dark:bg-green-900/40 rounded-lg">
+                      <CheckCircle className="text-green-600 dark:text-green-400" size={24} />
                     </div>
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Active Jobs</p>
@@ -735,8 +735,8 @@ const InternshipJobManagement: React.FC = () => {
                 </div>
                 <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-purple-100 rounded-lg">
-                      <FileText className="text-purple-600" size={24} />
+                    <div className="p-3 bg-purple-100 dark:bg-purple-900/40 rounded-lg">
+                      <FileText className="text-purple-600 dark:text-purple-400" size={24} />
                     </div>
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Total Applications</p>
@@ -746,8 +746,8 @@ const InternshipJobManagement: React.FC = () => {
                 </div>
                 <div className="bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-yellow-100 rounded-lg">
-                      <Target className="text-yellow-600" size={24} />
+                    <div className="p-3 bg-yellow-100 dark:bg-yellow-900/40 rounded-lg">
+                      <Target className="text-yellow-600 dark:text-yellow-400" size={24} />
                     </div>
                     <div>
                       <p className="text-sm text-gray-500 dark:text-gray-400">Hired</p>
@@ -822,7 +822,7 @@ const InternshipJobManagement: React.FC = () => {
               onClick={e => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="flex items-center justify-between p-6 border-b">
+              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">
                   {modalMode === 'create' ? 'Create New Job' : modalMode === 'edit' ? 'Edit Job' : 'Job Details'}
                 </h2>
@@ -837,8 +837,8 @@ const InternshipJobManagement: React.FC = () => {
                   // View Mode
                   <div className="space-y-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-16 h-16 rounded-xl bg-indigo-100 flex items-center justify-center">
-                        <Briefcase className="text-indigo-600" size={32} />
+                      <div className="w-16 h-16 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                        <Briefcase className="text-indigo-600 dark:text-indigo-400" size={32} />
                       </div>
                       <div>
                         <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{selectedJob.title}</h3>
@@ -851,7 +851,7 @@ const InternshipJobManagement: React.FC = () => {
                             {selectedJob.status}
                           </span>
                           {selectedJob.isFeatured && (
-                            <span className="px-3 py-1 text-sm bg-yellow-100 text-yellow-800 rounded-full flex items-center gap-1">
+                            <span className="px-3 py-1 text-sm bg-yellow-100 dark:bg-yellow-900/40 text-yellow-800 dark:text-yellow-200 rounded-full flex items-center gap-1">
                               <Star size={14} /> Featured
                             </span>
                           )}
@@ -907,7 +907,7 @@ const InternshipJobManagement: React.FC = () => {
                         <h4 className="font-semibold mb-2">Skills</h4>
                         <div className="flex flex-wrap gap-2">
                           {selectedJob.skills.map((skill, i) => (
-                            <span key={i} className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">
+                            <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">
                               {skill}
                             </span>
                           ))}
@@ -925,7 +925,7 @@ const InternshipJobManagement: React.FC = () => {
                   // Create/Edit Mode
                   <div className="space-y-6">
                     {/* Basic Information */}
-                    <div className="border rounded-lg">
+                    <div className="border dark:border-gray-700 rounded-lg">
                       <button
                         onClick={() => toggleSection('basic')}
                         className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
@@ -942,7 +942,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="text"
                                 value={formData.title || ''}
                                 onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., Software Developer Intern"
                               />
                             </div>
@@ -952,7 +952,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="text"
                                 value={formData.company || ''}
                                 onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., TechCorp Solutions"
                               />
                             </div>
@@ -963,7 +963,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.type || 'full-time'}
                                 onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 <option value="full-time">Full Time</option>
                                 <option value="part-time">Part Time</option>
@@ -977,7 +977,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.category || 'Technology'}
                                 onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 {JOB_CATEGORIES.map(cat => (
                                   <option key={cat} value={cat}>{cat}</option>
@@ -989,7 +989,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.industry || 'Information Technology'}
                                 onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 {INDUSTRIES.map(ind => (
                                   <option key={ind} value={ind}>{ind}</option>
@@ -1003,7 +1003,7 @@ const InternshipJobManagement: React.FC = () => {
                               value={formData.description || ''}
                               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                               rows={4}
-                              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               placeholder="Provide a detailed description of the job role..."
                             />
                           </div>
@@ -1012,7 +1012,7 @@ const InternshipJobManagement: React.FC = () => {
                     </div>
 
                     {/* Location & Salary */}
-                    <div className="border rounded-lg">
+                    <div className="border dark:border-gray-700 rounded-lg">
                       <button
                         onClick={() => toggleSection('salary')}
                         className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
@@ -1029,7 +1029,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="text"
                                 value={formData.location || ''}
                                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., Bangalore, Karnataka"
                               />
                             </div>
@@ -1038,7 +1038,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.locationType || 'onsite'}
                                 onChange={(e) => setFormData({ ...formData, locationType: e.target.value as any })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 <option value="onsite">On-site</option>
                                 <option value="remote">Remote</option>
@@ -1053,7 +1053,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="number"
                                 value={formData.salaryMin || ''}
                                 onChange={(e) => setFormData({ ...formData, salaryMin: e.target.value ? Number(e.target.value) : undefined })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., 500000"
                               />
                             </div>
@@ -1063,7 +1063,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="number"
                                 value={formData.salaryMax || ''}
                                 onChange={(e) => setFormData({ ...formData, salaryMax: e.target.value ? Number(e.target.value) : undefined })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., 1000000"
                               />
                             </div>
@@ -1072,7 +1072,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.salaryType || 'monthly'}
                                 onChange={(e) => setFormData({ ...formData, salaryType: e.target.value as any })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 <option value="monthly">Monthly</option>
                                 <option value="yearly">Yearly</option>
@@ -1085,7 +1085,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.currency || 'INR'}
                                 onChange={(e) => setFormData({ ...formData, currency: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 <option value="INR">INR (₹)</option>
                                 <option value="USD">USD ($)</option>
@@ -1098,7 +1098,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.experience || '0-1 years'}
                                 onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 {EXPERIENCE_LEVELS.map(exp => (
                                   <option key={exp} value={exp}>{exp}</option>
@@ -1112,7 +1112,7 @@ const InternshipJobManagement: React.FC = () => {
                                 min="1"
                                 value={formData.openings || 1}
                                 onChange={(e) => setFormData({ ...formData, openings: Number(e.target.value) })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               />
                             </div>
                             <div>
@@ -1121,7 +1121,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="text"
                                 value={formData.duration || ''}
                                 onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., 3 months"
                               />
                             </div>
@@ -1131,7 +1131,7 @@ const InternshipJobManagement: React.FC = () => {
                     </div>
 
                     {/* Requirements & Skills */}
-                    <div className="border rounded-lg">
+                    <div className="border dark:border-gray-700 rounded-lg">
                       <button
                         onClick={() => toggleSection('requirements')}
      className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
@@ -1150,7 +1150,7 @@ const InternshipJobManagement: React.FC = () => {
                                 value={tempInputs.responsibilities}
                                 onChange={(e) => setTempInputs({ ...tempInputs, responsibilities: e.target.value })}
                                 onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addArrayItem('responsibilities'))}
-                                className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="Add a responsibility and press Enter"
                               />
                               <button
@@ -1182,7 +1182,7 @@ const InternshipJobManagement: React.FC = () => {
                                 value={tempInputs.requirements}
                                 onChange={(e) => setTempInputs({ ...tempInputs, requirements: e.target.value })}
                                 onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addArrayItem('requirements'))}
-                                className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="Add a requirement and press Enter"
                               />
                               <button
@@ -1214,7 +1214,7 @@ const InternshipJobManagement: React.FC = () => {
                                 value={tempInputs.skills}
                                 onChange={(e) => setTempInputs({ ...tempInputs, skills: e.target.value })}
                                 onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addArrayItem('skills'))}
-                                className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="Add a skill (e.g., JavaScript, Python)"
                               />
                               <button
@@ -1227,7 +1227,7 @@ const InternshipJobManagement: React.FC = () => {
                             </div>
                             <div className="flex flex-wrap gap-2 mt-2">
                               {(formData.skills || []).map((item, i) => (
-                                <span key={i} className="flex items-center gap-1 px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">
+                                <span key={i} className="flex items-center gap-1 px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">
                                   {item}
                                   <button onClick={() => removeArrayItem('skills', i)} className="text-indigo-400 hover:text-red-500">
                                     <X size={14} />
@@ -1246,7 +1246,7 @@ const InternshipJobManagement: React.FC = () => {
                                 value={tempInputs.benefits}
                                 onChange={(e) => setTempInputs({ ...tempInputs, benefits: e.target.value })}
                                 onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addArrayItem('benefits'))}
-                                className="flex-1 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="Add a benefit (e.g., Health Insurance)"
                               />
                               <button
@@ -1259,7 +1259,7 @@ const InternshipJobManagement: React.FC = () => {
                             </div>
                             <div className="flex flex-wrap gap-2 mt-2">
                               {(formData.benefits || []).map((item, i) => (
-                                <span key={i} className="flex items-center gap-1 px-3 py-1 bg-green-50 text-green-700 rounded-full text-sm">
+                                <span key={i} className="flex items-center gap-1 px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">
                                   {item}
                                   <button onClick={() => removeArrayItem('benefits', i)} className="text-green-400 hover:text-red-500">
                                     <X size={14} />
@@ -1273,7 +1273,7 @@ const InternshipJobManagement: React.FC = () => {
                     </div>
 
                     {/* Status & Settings */}
-                    <div className="border rounded-lg">
+                    <div className="border dark:border-gray-700 rounded-lg">
                       <button
                         onClick={() => toggleSection('details')}
                         className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
@@ -1289,7 +1289,7 @@ const InternshipJobManagement: React.FC = () => {
                               <select
                                 value={formData.status || 'draft'}
                                 onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               >
                                 <option value="draft">Draft</option>
                                 <option value="active">Active</option>
@@ -1303,7 +1303,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="date"
                                 value={formData.applicationDeadline ? new Date(formData.applicationDeadline).toISOString().split('T')[0] : ''}
                                 onChange={(e) => setFormData({ ...formData, applicationDeadline: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               />
                             </div>
                             <div>
@@ -1312,7 +1312,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="date"
                                 value={formData.startDate ? new Date(formData.startDate).toISOString().split('T')[0] : ''}
                                 onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                               />
                             </div>
                           </div>
@@ -1322,7 +1322,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="checkbox"
                                 checked={formData.isFeatured || false}
                                 onChange={(e) => setFormData({ ...formData, isFeatured: e.target.checked })}
-                                className="w-5 h-5 text-indigo-600 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
+                                className="w-5 h-5 text-indigo-600 dark:text-indigo-400 border-gray-300 dark:border-gray-600 rounded focus:ring-indigo-500"
                               />
                               <span className="text-sm text-gray-700 dark:text-gray-300">Featured Job</span>
                             </label>
@@ -1331,7 +1331,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="checkbox"
                                 checked={formData.isUrgent || false}
                                 onChange={(e) => setFormData({ ...formData, isUrgent: e.target.checked })}
-                                className="w-5 h-5 text-red-600 border-gray-300 dark:border-gray-600 rounded focus:ring-red-500"
+                                className="w-5 h-5 text-red-600 dark:text-red-400 border-gray-300 dark:border-gray-600 rounded focus:ring-red-500"
                               />
                               <span className="text-sm text-gray-700 dark:text-gray-300">Urgent Hiring</span>
                             </label>
@@ -1343,7 +1343,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="email"
                                 value={formData.contactEmail || ''}
                                 onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="hr@company.com"
                               />
                             </div>
@@ -1353,7 +1353,7 @@ const InternshipJobManagement: React.FC = () => {
                                 type="url"
                                 value={formData.applyLink || ''}
                                 onChange={(e) => setFormData({ ...formData, applyLink: e.target.value })}
-                                className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="https://careers.company.com/apply"
                               />
                             </div>
@@ -1367,10 +1367,10 @@ const InternshipJobManagement: React.FC = () => {
 
               {/* Modal Footer */}
               {modalMode !== 'view' && (
-                <div className="flex items-center justify-end gap-3 p-6 border-t bg-gray-50 dark:bg-gray-900">
+                <div className="flex items-center justify-end gap-3 p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                    className="px-4 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Cancel
                   </button>
@@ -1405,7 +1405,7 @@ const InternshipJobManagement: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b">
+              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white">Review Application</h2>
                 <button onClick={() => setShowApplicationModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
                   <X size={20} />
@@ -1413,8 +1413,8 @@ const InternshipJobManagement: React.FC = () => {
               </div>
               <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-4">
                 <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-gray-900 rounded-lg">
-                  <div className="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
-                    <span className="text-xl font-bold text-indigo-600">
+                  <div className="w-12 h-12 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                    <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
                       {selectedApplication.applicantName.charAt(0)}
                     </span>
                   </div>
@@ -1456,7 +1456,7 @@ const InternshipJobManagement: React.FC = () => {
                     <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">Skills</p>
                     <div className="flex flex-wrap gap-2">
                       {selectedApplication.skills.map((skill, i) => (
-                        <span key={i} className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-sm">
+                        <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">
                           {skill}
                         </span>
                       ))}
@@ -1476,14 +1476,14 @@ const InternshipJobManagement: React.FC = () => {
                     href={selectedApplication.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-indigo-600 hover:text-indigo-700"
+                    className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300"
                   >
                     <FileText size={18} />
                     View Resume
                   </a>
                 )}
 
-                <div className="pt-4 border-t">
+                <div className="pt-4 border-t dark:border-gray-700">
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Update Status</p>
                   <div className="flex flex-wrap gap-2">
                     {['reviewing', 'shortlisted', 'interviewed', 'offered', 'hired', 'rejected'].map(status => (

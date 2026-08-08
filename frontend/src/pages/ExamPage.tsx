@@ -89,9 +89,9 @@ function examReducer(state: ExamState, action: ExamAction): ExamState {
 // ─── Question Status Colors ───────────────────────────────────────────────────
 const STATUS_CLASSES: Record<QuestionStatus, string> = {
   'not-visited': 'bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400',
-  'visited': 'bg-orange-50 border-orange-400 text-orange-700 dark:bg-orange-900/30 dark:border-orange-500 dark:text-orange-400',
+  'visited': 'bg-orange-50 dark:bg-orange-900/30 border-orange-400 text-orange-700 dark:text-orange-300 dark:bg-orange-900/30 dark:border-orange-500 dark:text-orange-400',
   'answered': 'bg-green-500 border-green-600 text-white',
-  'marked-review': 'bg-purple-50 border-purple-400 text-purple-700 dark:bg-purple-900/30 dark:border-purple-500 dark:text-purple-400',
+  'marked-review': 'bg-purple-50 dark:bg-purple-900/30 border-purple-400 text-purple-700 dark:text-purple-300 dark:bg-purple-900/30 dark:border-purple-500 dark:text-purple-400',
   'answered-marked': 'bg-purple-500 border-purple-600 text-white',
 };
 
@@ -257,7 +257,7 @@ const ExamPage: React.FC = () => {
   if (loading) return (
     <div className="fixed inset-0 bg-gray-900 flex items-center justify-center">
       <div className="text-center text-white">
-        <div className="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4" />
+        <div className="w-12 h-12 border-4 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin mx-auto mb-4" />
         <p className="text-lg font-medium">Loading exam...</p>
       </div>
     </div>
@@ -281,7 +281,7 @@ const ExamPage: React.FC = () => {
   return (
     <div className="fixed inset-0 bg-gray-50 dark:bg-gray-950 flex flex-col overflow-hidden">
       {/* Top Bar */}
-      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between flex-shrink-0 z-10">
+      <header className="bg-white dark:bg-gray-900 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 px-4 py-3 flex items-center justify-between flex-shrink-0 z-10">
         <div className="flex items-center gap-3 min-w-0">
           <button onClick={() => setPaletteOpen(!paletteOpen)} className="lg:hidden p-2 text-gray-600 dark:text-gray-400">
             <Menu size={20} />
@@ -315,7 +315,7 @@ const ExamPage: React.FC = () => {
           </div>
 
           {/* Timer */}
-          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-bold text-sm ${isTimeLow ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-400 animate-pulse' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'}`}>
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-bold text-sm ${isTimeLow ? 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 dark:bg-red-900/40 dark:text-red-400 animate-pulse' : 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100'}`}>
             <Clock size={14} />
             {formatTime(state.timeRemaining)}
           </div>
@@ -329,11 +329,11 @@ const ExamPage: React.FC = () => {
 
       <div className="flex flex-1 overflow-hidden">
         {/* Question Palette — desktop sidebar */}
-        <aside className={`hidden lg:flex flex-col w-72 bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-700 overflow-y-auto flex-shrink-0`}>
-          <div className="p-4 border-b border-gray-100 dark:border-gray-800">
+        <aside className={`hidden lg:flex flex-col w-72 bg-white dark:bg-gray-900 border-r dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-y-auto flex-shrink-0`}>
+          <div className="p-4 border-b dark:border-gray-700 border-gray-100 dark:border-gray-800">
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-green-500" /><span className="text-gray-600 dark:text-gray-400">Answered ({answeredCount})</span></div>
-              <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-orange-400 bg-orange-50" /><span className="text-gray-600 dark:text-gray-400">Visited ({Object.values(state.questionStatus).filter(s => s === 'visited').length})</span></div>
+              <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-orange-400 bg-orange-50 dark:bg-orange-900/30" /><span className="text-gray-600 dark:text-gray-400">Visited ({Object.values(state.questionStatus).filter(s => s === 'visited').length})</span></div>
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded bg-purple-500" /><span className="text-gray-600 dark:text-gray-400">Marked ({markedCount})</span></div>
               <div className="flex items-center gap-2"><div className="w-4 h-4 rounded border-2 border-gray-300 dark:border-gray-600" /><span className="text-gray-600 dark:text-gray-400">Not visited ({Object.values(state.questionStatus).filter(s => s === 'not-visited').length})</span></div>
             </div>
@@ -358,7 +358,7 @@ const ExamPage: React.FC = () => {
           </div>
 
           {/* Submit section in sidebar */}
-          <div className="p-4 border-t border-gray-100 dark:border-gray-800">
+          <div className="p-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-800">
             <div className="text-xs text-gray-500 dark:text-gray-400 mb-3 text-center">
               {answeredCount}/{questions.length} answered · {unattemptedCount} remaining
             </div>
@@ -392,11 +392,11 @@ const ExamPage: React.FC = () => {
                 <div className="flex gap-2">
                   <button onClick={() => dispatch({ type: 'CLEAR_ANSWER', questionId: currentQ.id })}
                     disabled={!state.answers[currentQ.id]}
-                    className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600 rounded-lg disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
+                    className="flex items-center gap-1 px-3 py-1.5 text-xs text-gray-600 dark:text-gray-400 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-lg disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
                     <RotateCcw size={12} /> Clear
                   </button>
                   <button onClick={() => dispatch({ type: 'MARK_REVIEW', questionId: currentQ.id })}
-                    className={`flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg border transition-all ${state.markedForReview.has(currentQ.id) ? 'bg-purple-100 border-purple-400 text-purple-700 dark:bg-purple-900/40 dark:text-purple-400' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800'}`}>
+                    className={`flex items-center gap-1 px-3 py-1.5 text-xs rounded-lg border dark:border-gray-700 transition-all ${state.markedForReview.has(currentQ.id) ? 'bg-purple-100 dark:bg-purple-900/40 border-purple-400 text-purple-700 dark:text-purple-300 dark:bg-purple-900/40 dark:text-purple-400' : 'border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800'}`}>
                     <Flag size={12} /> {state.markedForReview.has(currentQ.id) ? 'Unmark' : 'Mark Review'}
                   </button>
                 </div>
@@ -408,7 +408,7 @@ const ExamPage: React.FC = () => {
                   initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.15 }}
                 >
-                  <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm">
+                  <div className="bg-white dark:bg-gray-900 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 mb-6 shadow-sm">
                     <p className="text-gray-800 dark:text-gray-100 text-base leading-relaxed whitespace-pre-wrap">
                       {getQuestionText(currentQ)}
                     </p>
@@ -427,7 +427,7 @@ const ExamPage: React.FC = () => {
                           className={`w-full flex items-center gap-4 p-4 rounded-2xl border-2 text-left transition-all ${
                             isSelected
                               ? 'border-indigo-500 bg-indigo-50 dark:bg-indigo-950/40 dark:border-indigo-400'
-                              : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-indigo-300 dark:hover:border-indigo-600 hover:bg-indigo-50/50 dark:hover:bg-indigo-950/20'
+                              : 'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 hover:border-indigo-300 dark:border-indigo-700 dark:hover:border-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30/50 dark:hover:bg-indigo-950/20'
                           }`}
                         >
                           <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0 transition-all ${
@@ -448,11 +448,11 @@ const ExamPage: React.FC = () => {
               </AnimatePresence>
 
               {/* Navigation */}
-              <div className="flex items-center justify-between mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+              <div className="flex items-center justify-between mt-8 pt-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700">
                 <button
                   onClick={() => dispatch({ type: 'NAVIGATE', questionIndex: state.currentQuestion - 1 })}
                   disabled={state.currentQuestion === 0}
-                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all font-medium"
+                  className="flex items-center gap-2 px-5 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all font-medium"
                 >
                   <ChevronLeft size={18} /> Previous
                 </button>
@@ -530,21 +530,21 @@ const ExamPage: React.FC = () => {
               </div>
               <div className="grid grid-cols-3 gap-3 mb-6 text-center">
                 <div className="bg-green-50 dark:bg-green-900/20 rounded-xl p-3">
-                  <div className="text-2xl font-bold text-green-600">{answeredCount}</div>
+                  <div className="text-2xl font-bold text-green-600 dark:text-green-400">{answeredCount}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">Answered</div>
                 </div>
                 <div className="bg-orange-50 dark:bg-orange-900/20 rounded-xl p-3">
-                  <div className="text-2xl font-bold text-orange-600">{unattemptedCount}</div>
+                  <div className="text-2xl font-bold text-orange-600 dark:text-orange-400">{unattemptedCount}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">Unattempted</div>
                 </div>
                 <div className="bg-purple-50 dark:bg-purple-900/20 rounded-xl p-3">
-                  <div className="text-2xl font-bold text-purple-600">{markedCount}</div>
+                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">{markedCount}</div>
                   <div className="text-xs text-gray-500 dark:text-gray-400">Marked</div>
                 </div>
               </div>
               <div className="flex gap-3">
                 <button onClick={() => dispatch({ type: 'HIDE_CONFIRM_SUBMIT' })}
-                  className="flex-1 py-3 rounded-xl border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
+                  className="flex-1 py-3 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-all">
                   Continue Exam
                 </button>
                 <button onClick={() => handleSubmit()}

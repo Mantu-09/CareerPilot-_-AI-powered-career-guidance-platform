@@ -179,7 +179,7 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                   onClick={() => setShowUploadSheet(false)}
                 />
                 {/* Sheet */}
-                <div className="absolute bottom-full mb-2 left-0 z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden w-52">
+                <div className="absolute bottom-full mb-2 left-0 z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden w-52">
                   <p className="px-4 pt-3 pb-2 text-[11px] font-semibold text-gray-400 dark:text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                     Upload Marksheet
                   </p>

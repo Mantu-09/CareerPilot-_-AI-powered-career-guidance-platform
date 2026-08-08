@@ -47,7 +47,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({
           }`}
         >
           {isDark ? (
-            <Moon className="w-4 h-4 text-primary-600" />
+            <Moon className="w-4 h-4 text-primary-600 dark:text-primary-400" />
           ) : (
             <Sun className="w-4 h-4 text-yellow-500" />
           )}
@@ -64,7 +64,7 @@ const ThemeToggle: React.FC<ThemeToggleProps> = ({
       onClick={toggleTheme}
       className={`${sizeClasses[size]} rounded-xl flex items-center justify-center gap-2 transition-all duration-300 
         bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-700 
-        text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-700
+        text-gray-700 dark:text-gray-200 border dark:border-gray-700 border-gray-200 dark:border-gray-700
         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${className}`}
       aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
       title={`Switch to ${isDark ? 'light' : 'dark'} mode`}

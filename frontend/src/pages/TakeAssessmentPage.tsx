@@ -365,7 +365,7 @@ const TakeAssessmentPage: React.FC = () => {
           <button
             onClick={goBack}
             disabled={state.currentSection === 0}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-colors disabled:opacity-30 disabled:cursor-not-allowed text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
@@ -425,7 +425,7 @@ const Section1Riasec: React.FC<{ answers: Record<string, number>; onAnswer: (id:
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: idx * 0.03 }}
-          className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm"
+          className="bg-white dark:bg-gray-800 rounded-xl p-5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 shadow-sm"
         >
           <p className="text-sm font-medium text-gray-800 dark:text-gray-200 mb-3">
             {idx + 1}. {q.text}
@@ -438,7 +438,7 @@ const Section1Riasec: React.FC<{ answers: Record<string, number>; onAnswer: (id:
                 <button
                   key={value}
                   onClick={() => onAnswer(q.id, value)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border dark:border-gray-700 ${
                     isSelected
                       ? 'bg-primary-600 text-white border-primary-600 shadow-md shadow-primary-500/20'
                       : 'bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:border-primary-300 dark:hover:border-primary-600'
@@ -501,7 +501,7 @@ const Section2Aptitude: React.FC<{
         {APTITUDE_QUESTIONS.map((q, idx) => (
           <div
             key={q.id}
-            className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm"
+            className="bg-white dark:bg-gray-800 rounded-xl p-5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 shadow-sm"
           >
             <div className="flex items-center gap-2 mb-2">
               <span
@@ -527,7 +527,7 @@ const Section2Aptitude: React.FC<{
                     key={i}
                     onClick={() => onAnswer(q.id, i)}
                     disabled={timeLeft <= 0}
-                    className={`text-left px-3 py-2 rounded-lg text-sm border transition-all disabled:opacity-50 ${
+                    className={`text-left px-3 py-2 rounded-lg text-sm border dark:border-gray-700 transition-all disabled:opacity-50 ${
                       isSelected
                         ? 'bg-primary-50 dark:bg-primary-900/30 border-primary-400 dark:border-primary-500 text-primary-700 dark:text-primary-300 font-medium'
                         : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-primary-300'
@@ -567,7 +567,7 @@ const Section3LearningStyle: React.FC<{
       {LEARNING_STYLE_QUESTIONS.map((q, idx) => (
         <div
           key={q.id}
-          className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm"
+          className="bg-white dark:bg-gray-800 rounded-xl p-5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 shadow-sm"
         >
           <p className="text-sm font-medium text-gray-800 dark:text-gray-200 mb-3">
             {idx + 1}. {q.question}
@@ -579,10 +579,10 @@ const Section3LearningStyle: React.FC<{
                 <button
                   key={opt.style}
                   onClick={() => onAnswer(q.id, opt.style)}
-                  className={`w-full text-left px-4 py-2.5 rounded-lg text-sm border transition-all ${
+                  className={`w-full text-left px-4 py-2.5 rounded-lg text-sm border dark:border-gray-700 transition-all ${
                     isSelected
                       ? 'bg-green-50 dark:bg-green-900/30 border-green-400 dark:border-green-500 text-green-700 dark:text-green-300 font-medium'
-                      : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-green-300'
+                      : 'bg-gray-50 dark:bg-gray-700/50 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-green-300 dark:border-green-700'
                   }`}
                 >
                   {opt.label}
@@ -617,7 +617,7 @@ const Section4WorkValues: React.FC<{
       {WORK_VALUE_SLIDERS.map((slider) => (
         <div
           key={slider.id}
-          className="bg-white dark:bg-gray-800 rounded-xl p-5 border border-gray-200 dark:border-gray-700 shadow-sm"
+          className="bg-white dark:bg-gray-800 rounded-xl p-5 border dark:border-gray-700 border-gray-200 dark:border-gray-700 shadow-sm"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{slider.leftLabel}</span>

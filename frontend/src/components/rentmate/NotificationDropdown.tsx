@@ -140,7 +140,7 @@ const NotificationDropdown: React.FC = () => {
         onClick={() => setIsOpen(!isOpen)}
         animate={shake ? { rotate: [0, -10, 10, -10, 10, 0] } : {}}
         transition={{ duration: 0.5 }}
-        className="relative p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+        className="relative p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 dark:bg-slate-900/50 dark:hover:bg-slate-700 transition-colors"
         aria-label="Notifications"
       >
         <Bell size={20} className="text-slate-600 dark:text-slate-300" />
@@ -159,17 +159,17 @@ const NotificationDropdown: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-gray-700 overflow-hidden z-50"
+            className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border dark:border-gray-700 border-slate-200 dark:border-gray-700 overflow-hidden z-50"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-gray-700">
+            <div className="flex items-center justify-between px-4 py-3 border-b dark:border-gray-700 border-slate-100 dark:border-gray-700">
               <div className="flex items-center gap-2">
                 <h3 className="font-bold text-slate-900 dark:text-white">Notifications</h3>
               </div>
               {unreadCount > 0 && (
                 <button
                   onClick={handleMarkAllRead}
-                  className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 flex items-center gap-1"
+                  className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300 flex items-center gap-1"
                 >
                   <CheckCheck size={14} />
                   Mark all read
@@ -181,7 +181,7 @@ const NotificationDropdown: React.FC = () => {
             <div className="max-h-[400px] overflow-y-auto">
               {notifications.length === 0 ? (
                 <div className="py-12 text-center">
-                  <Bell size={32} className="mx-auto text-slate-300 dark:text-slate-600 mb-3" />
+                  <Bell size={32} className="mx-auto text-slate-300 dark:text-slate-600 dark:text-slate-400 mb-3" />
                   <p className="text-sm text-slate-500 dark:text-slate-400">No notifications yet</p>
                 </div>
               ) : (
@@ -193,8 +193,8 @@ const NotificationDropdown: React.FC = () => {
                       if (!n.is_read) handleMarkRead(n.id);
                       setIsOpen(false);
                     }}
-                    className={`flex items-start gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-gray-700/50 transition-colors border-b border-slate-50 dark:border-gray-700/50 ${
-                      !n.is_read ? 'bg-indigo-50/50 dark:bg-indigo-900/10 border-l-2 border-l-indigo-500' : ''
+                    className={`flex items-start gap-3 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700/50 transition-colors border-b dark:border-gray-700 border-slate-50 dark:border-gray-700/50 ${
+                      !n.is_read ? 'bg-indigo-50 dark:bg-indigo-900/30/50 dark:bg-indigo-900/10 border-l dark:border-gray-700-2 border-l dark:border-gray-700-indigo-500' : ''
                     }`}
                   >
                     <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -219,7 +219,7 @@ const NotificationDropdown: React.FC = () => {
               <Link
                 to="/rentmate/notifications"
                 onClick={() => setIsOpen(false)}
-                className="block text-center py-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-gray-700/50 transition-colors border-t border-slate-100 dark:border-gray-700"
+                className="block text-center py-3 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700/50 transition-colors border-t dark:border-gray-700 border-slate-100 dark:border-gray-700"
               >
                 View all notifications
               </Link>

@@ -131,7 +131,7 @@ const TeacherLayout: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
             <div className="w-20 h-20 bg-yellow-100 dark:bg-yellow-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Clock className="w-10 h-10 text-yellow-600" />
+              <Clock className="w-10 h-10 text-yellow-600 dark:text-yellow-400" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Under Review</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -153,7 +153,7 @@ const TeacherLayout: React.FC = () => {
         <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 flex items-center justify-center p-4">
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 max-w-md text-center">
             <div className="w-20 h-20 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-              <X className="w-10 h-10 text-red-600" />
+              <X className="w-10 h-10 text-red-600 dark:text-red-400" />
             </div>
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Not Approved</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -178,7 +178,7 @@ const TeacherLayout: React.FC = () => {
 
   const getVerificationBadge = () => {
     return (
-      <span className="flex items-center gap-1 text-xs text-green-600 bg-green-50 px-2 py-0.5 rounded-full">
+      <span className="flex items-center gap-1 text-xs text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-2 py-0.5 rounded-full">
         <CheckCircle size={12} />
         Verified
       </span>
@@ -216,7 +216,7 @@ const TeacherLayout: React.FC = () => {
           ${mobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Logo */}
-        <div className="flex items-center justify-between h-16 px-4 border-b border-indigo-700/50">
+        <div className="flex items-center justify-between h-16 px-4 border-b dark:border-gray-700 border-indigo-700/50">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-white dark:bg-gray-800/10 rounded-lg flex items-center justify-center">
               <GraduationCap className="w-6 h-6 text-indigo-200" />
@@ -248,7 +248,7 @@ const TeacherLayout: React.FC = () => {
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all duration-200 group ${
                   isActive
-                    ? 'bg-white dark:bg-gray-800 text-indigo-900 shadow-lg dark:shadow-gray-900/30'
+                    ? 'bg-white dark:bg-gray-800 text-indigo-900 dark:text-indigo-200 shadow-lg dark:shadow-gray-900/30'
                     : 'text-indigo-100 hover:bg-white dark:bg-gray-800/10'
                 }`
               }
@@ -261,8 +261,8 @@ const TeacherLayout: React.FC = () => {
 
         {/* Quick Actions */}
         {sidebarOpen && (
-          <div className="px-4 py-3 border-t border-indigo-700/50">
-            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 text-indigo-900 rounded-lg font-medium hover:bg-indigo-50 transition-colors">
+          <div className="px-4 py-3 border-t dark:border-gray-700 border-indigo-700/50">
+            <button className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-white dark:bg-gray-800 text-indigo-900 dark:text-indigo-200 rounded-lg font-medium hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 transition-colors">
               <Video size={18} />
               Start Live Class
             </button>
@@ -270,7 +270,7 @@ const TeacherLayout: React.FC = () => {
         )}
 
         {/* User Section */}
-        <div className="p-4 border-t border-indigo-700/50">
+        <div className="p-4 border-t dark:border-gray-700 border-indigo-700/50">
           <div className={`flex items-center gap-3 ${sidebarOpen ? '' : 'justify-center'}`}>
             <div className="w-10 h-10 bg-white dark:bg-gray-800/20 rounded-full flex items-center justify-center ring-2 ring-white/30">
               <span className="font-semibold text-white">
@@ -292,7 +292,7 @@ const TeacherLayout: React.FC = () => {
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? 'lg:ml-64' : 'lg:ml-20'}`}>
         {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-sm">
+        <header className="sticky top-0 z-30 bg-white dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 shadow-sm">
           <div className="flex items-center justify-between h-16 px-4 lg:px-8">
             <div className="flex items-center gap-4 ml-12 lg:ml-0">
               <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
@@ -314,7 +314,7 @@ const TeacherLayout: React.FC = () => {
                 <div className="w-px h-8 bg-gray-200 dark:bg-gray-700"></div>
                 <div className="text-right">
                   <p className="text-xs text-gray-500 dark:text-gray-400">This Month</p>
-                  <p className="text-sm font-semibold text-green-600">₹24,500</p>
+                  <p className="text-sm font-semibold text-green-600 dark:text-green-400">₹24,500</p>
                 </div>
               </div>
 
@@ -334,17 +334,17 @@ const TeacherLayout: React.FC = () => {
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-gray-200 dark:border-gray-700 py-2 z-50">
-                    <div className="px-4 py-2 border-b border-gray-100 flex items-center justify-between">
+                  <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border dark:border-gray-700 border-gray-200 dark:border-gray-700 py-2 z-50">
+                    <div className="px-4 py-2 border-b dark:border-gray-700 border-gray-100 flex items-center justify-between">
                       <h3 className="font-semibold text-gray-800 dark:text-gray-100">Notifications</h3>
-                      <button className="text-xs text-indigo-600 hover:text-indigo-800">Mark all read</button>
+                      <button className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 dark:text-indigo-200">Mark all read</button>
                     </div>
                     <div className="max-h-80 overflow-y-auto">
                       {notifications.map((notification) => (
                         <div
                           key={notification.id}
                           className={`px- dark:hover:bg-gray-7004 py-3 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer flex items-start gap-3 ${
-                            !notification.read ? 'bg-indigo-50/50' : ''
+                            !notification.read ? 'bg-indigo-50 dark:bg-indigo-900/30/50' : ''
                           }`}
                         >
                           <div className="mt-0.5">{getNotificationIcon(notification.type)}</div>
@@ -358,8 +358,8 @@ const TeacherLayout: React.FC = () => {
                         </div>
                       ))}
                     </div>
-                    <div className="px-4 py-2 border-t border-gray-100 dark:border-gray-700">
-                      <button className="w-full text-center text-sm text-indigo-600 hover:text-indigo-800 font-medium">
+                    <div className="px-4 py-2 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
+                      <button className="w-full text-center text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 dark:text-indigo-200 font-medium">
                         View all notifications
                       </button>
                     </div>
@@ -382,9 +382,9 @@ const TeacherLayout: React.FC = () => {
 
                 {dropdownOpen && (
                   <div 
-                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border border-gray-200 dark:border-gray-700 py-2 z-[200]"
+                    className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border dark:border-gray-700 border-gray-200 dark:border-gray-700 py-2 z-[200]"
                   >
-                    <div className="px-4 py-3 border-b border-gray-100">
+                    <div className="px-4 py-3 border-b dark:border-gray-700 border-gray-100">
                       <p className="font-medium text-gray-800 dark:text-gray-100">
                         {user.firstName ? `${user.firstName} ${user.lastName || ''}` : user.email}
                       </p>
@@ -405,7 +405,7 @@ const TeacherLayout: React.FC = () => {
                       <Settings size={16} />
                       Settings
                     </button>
-                    <div className="border-t border-gray-100 dark:border-gray-700 my-1"></div>
+                    <div className="border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 my-1"></div>
                     <button
                       onClick={() => { setDropdownOpen(false); navigate('/'); }}
                      className="flex w-full px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 cursor-pointer"
@@ -414,7 +414,7 @@ const TeacherLayout: React.FC = () => {
                     </button>
                     <button
                       onClick={() => { setDropdownOpen(false); logout(); navigate('/login'); }}
-                      className="flex w-full px-4 py-2 text-sm text-red-600 hover:bg-red-50 items-center gap-2 cursor-pointer"
+                      className="flex w-full px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 items-center gap-2 cursor-pointer"
                     >
                       <LogOut size={16} />
                       Logout

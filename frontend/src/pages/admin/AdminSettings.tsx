@@ -168,7 +168,7 @@ const AdminSettings: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
-              className="flex items-center gap-2 text-green-600"
+              className="flex items-center gap-2 text-green-600 dark:text-green-400"
             >
               <CheckCircle size={18} />
               <span>Settings saved!</span>
@@ -188,14 +188,14 @@ const AdminSettings: React.FC = () => {
       <div className="flex gap-6">
         {/* Sidebar Tabs */}
         <div className="w-64 shrink-0">
-          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`w-full px-4 py-3 text-left flex items-center gap-3 transition-colors ${
                   activeTab === tab.id
-                    ? 'bg-primary-50 text-primary-700 border-l-4 border-primary-600'
+                    ? 'bg-primary-50 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 border-l dark:border-gray-700-4 border-primary-600'
                     : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
@@ -206,12 +206,12 @@ const AdminSettings: React.FC = () => {
           </div>
 
           {/* Warning Box */}
-          <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-xl">
+          <div className="mt-4 p-4 bg-yellow-50 dark:bg-yellow-900/30 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800 rounded-xl">
             <div className="flex items-start gap-3">
-              <AlertTriangle size={20} className="text-yellow-600 shrink-0 mt-0.5" />
+              <AlertTriangle size={20} className="text-yellow-600 dark:text-yellow-400 shrink-0 mt-0.5" />
               <div>
-                <p className="text-sm font-medium text-yellow-800">Caution</p>
-                <p className="text-xs text-yellow-700 mt-1">
+                <p className="text-sm font-medium text-yellow-800 dark:text-yellow-200">Caution</p>
+                <p className="text-xs text-yellow-700 dark:text-yellow-300 mt-1">
                   Changes to these settings may affect all users. Proceed carefully.
                 </p>
               </div>
@@ -225,7 +225,7 @@ const AdminSettings: React.FC = () => {
             key={activeTab}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 p-6"
+            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
           >
             {/* General Settings */}
             {activeTab === 'general' && (
@@ -240,7 +240,7 @@ const AdminSettings: React.FC = () => {
                         type="text"
                         value={settings.general.siteName}
                         onChange={(e) => updateSettings('general', 'siteName', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -250,7 +250,7 @@ const AdminSettings: React.FC = () => {
                         type="url"
                         value={settings.general.siteUrl}
                         onChange={(e) => updateSettings('general', 'siteUrl', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div className="col-span-2">
@@ -260,7 +260,7 @@ const AdminSettings: React.FC = () => {
                         type="email"
                         value={settings.general.supportEmail}
                         onChange={(e) => updateSettings('general', 'supportEmail', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -269,7 +269,7 @@ const AdminSettings: React.FC = () => {
                         id="settings-defaultRole"
                         value={settings.general.defaultRole}
                         onChange={(e) => updateSettings('general', 'defaultRole', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       >
                         <option value="student">Student</option>
                         <option value="teacher">Teacher</option>
@@ -279,7 +279,7 @@ const AdminSettings: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="border-t border-gray-100 dark:border-gray-700 pt-6">
+                <div className="border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 pt-6">
                   <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-4">Platform Status</h4>
                   <div className="space-y-4">
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -291,7 +291,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.general.maintenanceMode}
                         onChange={(e) => updateSettings('general', 'maintenanceMode', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -303,7 +303,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.general.allowRegistration}
                         onChange={(e) => updateSettings('general', 'allowRegistration', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                   </div>
@@ -326,7 +326,7 @@ const AdminSettings: React.FC = () => {
                         max="1440"
                         value={settings.security.sessionTimeout}
                         onChange={(e) => updateSettings('security', 'sessionTimeout', parseInt(e.target.value))}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -338,7 +338,7 @@ const AdminSettings: React.FC = () => {
                         max="10"
                         value={settings.security.maxLoginAttempts}
                         onChange={(e) => updateSettings('security', 'maxLoginAttempts', parseInt(e.target.value))}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -350,13 +350,13 @@ const AdminSettings: React.FC = () => {
                         max="32"
                         value={settings.security.passwordMinLength}
                         onChange={(e) => updateSettings('security', 'passwordMinLength', parseInt(e.target.value))}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="border-t border-gray-100 dark:border-gray-700 pt-6">
+                <div className="border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 pt-6">
                   <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-4">Authentication Options</h4>
                   <div className="space-y-4">
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -368,7 +368,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.security.requireEmailVerification}
                         onChange={(e) => updateSettings('security', 'requireEmailVerification', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -380,7 +380,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.security.twoFactorAuth}
                         onChange={(e) => updateSettings('security', 'twoFactorAuth', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -392,7 +392,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.security.passwordRequireSpecial}
                         onChange={(e) => updateSettings('security', 'passwordRequireSpecial', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                   </div>
@@ -415,7 +415,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.notifications.emailNotifications}
                         onChange={(e) => updateSettings('notifications', 'emailNotifications', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -427,7 +427,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.notifications.pushNotifications}
                         onChange={(e) => updateSettings('notifications', 'pushNotifications', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -439,7 +439,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.notifications.adminAlerts}
                         onChange={(e) => updateSettings('notifications', 'adminAlerts', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                     <label className="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-900 rounded-lg cursor-pointer">
@@ -451,7 +451,7 @@ const AdminSettings: React.FC = () => {
                         type="checkbox"
                         checked={settings.notifications.weeklyReports}
                         onChange={(e) => updateSettings('notifications', 'weeklyReports', e.target.checked)}
-                        className="w-5 h-5 text-primary-600 rounded"
+                        className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                       />
                     </label>
                   </div>
@@ -473,7 +473,7 @@ const AdminSettings: React.FC = () => {
                           type={showSecrets['openai'] ? 'text' : 'password'}
                           value={settings.integrations.openaiApiKey}
                           onChange={(e) => updateSettings('integrations', 'openaiApiKey', e.target.value)}
-                          className="w-full px-4 py-2 pr-12 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                          className="w-full px-4 py-2 pr-12 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
                         <button
                           type="button"
@@ -491,14 +491,14 @@ const AdminSettings: React.FC = () => {
                         type="text"
                         value={settings.integrations.analyticsId}
                         onChange={(e) => updateSettings('integrations', 'analyticsId', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         placeholder="G-XXXXXXXXXX"
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="border-t border-gray-100 dark:border-gray-700 pt-6">
+                <div className="border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 pt-6">
                   <h4 className="text-md font-semibold text-gray-900 dark:text-white mb-4">SMTP Configuration</h4>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -508,7 +508,7 @@ const AdminSettings: React.FC = () => {
                         type="text"
                         value={settings.integrations.smtpHost}
                         onChange={(e) => updateSettings('integrations', 'smtpHost', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -518,7 +518,7 @@ const AdminSettings: React.FC = () => {
                         type="number"
                         value={settings.integrations.smtpPort}
                         onChange={(e) => updateSettings('integrations', 'smtpPort', parseInt(e.target.value))}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -528,7 +528,7 @@ const AdminSettings: React.FC = () => {
                         type="email"
                         value={settings.integrations.smtpUser}
                         onChange={(e) => updateSettings('integrations', 'smtpUser', e.target.value)}
-                        className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                     </div>
                     <div>
@@ -539,7 +539,7 @@ const AdminSettings: React.FC = () => {
                           type={showSecrets['smtp'] ? 'text' : 'password'}
                           value={settings.integrations.smtpPassword}
                           onChange={(e) => updateSettings('integrations', 'smtpPassword', e.target.value)}
-                          className="w-full px-4 py-2 pr-12 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                          className="w-full px-4 py-2 pr-12 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
                         <button
                           type="button"
@@ -553,11 +553,11 @@ const AdminSettings: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg flex items-start gap-3">
-                  <Info size={20} className="text-blue-600 shrink-0 mt-0.5" />
+                <div className="p-4 bg-blue-50 dark:bg-blue-900/30 border dark:border-gray-700 border-blue-200 dark:border-blue-800 rounded-lg flex items-start gap-3">
+                  <Info size={20} className="text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm font-medium text-blue-800">API Keys Security</p>
-                    <p className="text-xs text-blue-700 mt-1">
+                    <p className="text-sm font-medium text-blue-800 dark:text-blue-200">API Keys Security</p>
+                    <p className="text-xs text-blue-700 dark:text-blue-300 mt-1">
                       API keys are encrypted before storage. Never share these credentials with anyone.
                     </p>
                   </div>

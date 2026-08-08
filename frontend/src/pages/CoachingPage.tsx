@@ -337,7 +337,7 @@ const CoachingPage: React.FC = () => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
-      className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 overflow-hidden group"
+      className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 overflow-hidden group"
     >
       {/* Cover Image */}
       <div className="relative h-40 bg-gradient-to-br from-purple-500 to-indigo-600">
@@ -383,11 +383,11 @@ const CoachingPage: React.FC = () => {
       {/* Content */}
       <div className="p-5 pt-8">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="font-bold text-gray-900 dark:text-white line-clamp-1 group-hover:text-purple-600 transition-colors">
+          <h3 className="font-bold text-gray-900 dark:text-white line-clamp-1 group-hover:text-purple-600 dark:hover:text-purple-300 dark:text-purple-400 transition-colors">
             {institute.shortName || institute.name}
           </h3>
           {institute.nationalRank && (
-            <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
+            <span className="text-xs font-medium text-purple-600 dark:text-purple-400 bg-purple-50 dark:bg-purple-900/30 px-2 py-0.5 rounded">
               #{institute.nationalRank}
             </span>
           )}
@@ -419,7 +419,7 @@ const CoachingPage: React.FC = () => {
         )}
 
         {/* Stats */}
-        <div className="grid grid-cols-2 gap-3 mb-4 py-3 border-y">
+        <div className="grid grid-cols-2 gap-3 mb-4 py-3 border-y dark:border-gray-700">
           <div className="text-center">
             <p className="text-lg font-bold text-gray-900 dark:text-white">{institute.totalSelections?.toLocaleString() || '-'}</p>
             <p className="text-xs text-gray-500 dark:text-gray-400">Selections</p>
@@ -518,7 +518,7 @@ const CoachingPage: React.FC = () => {
                       />
                     ) : (
                       <div className="w-20 h-20 rounded-xl bg-white dark:bg-gray-800 shadow-lg dark:shadow-gray-900/30 flex items-center justify-center">
-                        <Building2 className="w-10 h-10 text-purple-600" />
+                        <Building2 className="w-10 h-10 text-purple-600 dark:text-purple-400" />
                       </div>
                     )}
                     <div className="text-white">
@@ -533,29 +533,29 @@ const CoachingPage: React.FC = () => {
               <div className="p-6 overflow-y-auto max-h-[calc(90vh-192px)]">
                 {/* Quick Stats */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-                  <div className="bg-purple-50 rounded-xl p-4 text-center">
-                    <Award className="w-8 h-8 text-purple-600 mx-auto mb-2" />
+                  <div className="bg-purple-50 dark:bg-purple-900/30 rounded-xl p-4 text-center">
+                    <Award className="w-8 h-8 text-purple-600 dark:text-purple-400 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.totalSelections?.toLocaleString() || '-'}
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Total Selections</p>
                   </div>
-                  <div className="bg-green-50 rounded-xl p-4 text-center">
-                    <TrendingUp className="w-8 h-8 text-green-600 mx-auto mb-2" />
+                  <div className="bg-green-50 dark:bg-green-900/30 rounded-xl p-4 text-center">
+                    <TrendingUp className="w-8 h-8 text-green-600 dark:text-green-400 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.successRate ? `${selectedInstitute.successRate}%` : '-'}
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">Success Rate</p>
                   </div>
-                  <div className="bg-yellow-50 rounded-xl p-4 text-center">
-                    <Star className="w-8 h-8 text-yellow-600 mx-auto mb-2" />
+                  <div className="bg-yellow-50 dark:bg-yellow-900/30 rounded-xl p-4 text-center">
+                    <Star className="w-8 h-8 text-yellow-600 dark:text-yellow-400 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {Number(selectedInstitute.overallRating).toFixed(1)}
                     </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">{selectedInstitute.totalReviews} Reviews</p>
                   </div>
-                  <div className="bg-blue-50 rounded-xl p-4 text-center">
-                    <Users className="w-8 h-8 text-blue-600 mx-auto mb-2" />
+                  <div className="bg-blue-50 dark:bg-blue-900/30 rounded-xl p-4 text-center">
+                    <Users className="w-8 h-8 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
                     <p className="text-2xl font-bold text-gray-900 dark:text-white">
                       {selectedInstitute.totalFaculty || '-'}
                     </p>
@@ -585,7 +585,7 @@ const CoachingPage: React.FC = () => {
                       {selectedInstitute.phone && (
                         <div className="flex items-center gap-3">
                           <Phone className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
-                          <a href={`tel:${selectedInstitute.phone}`} className="text-purple-600 hover:underline">
+                          <a href={`tel:${selectedInstitute.phone}`} className="text-purple-600 dark:text-purple-400 hover:underline">
                             {selectedInstitute.phone}
                           </a>
                         </div>
@@ -593,7 +593,7 @@ const CoachingPage: React.FC = () => {
                       {selectedInstitute.email && (
                         <div className="flex items-center gap-3">
                           <Mail className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
-                          <a href={`mailto:${selectedInstitute.email}`} className="text-purple-600 hover:underline">
+                          <a href={`mailto:${selectedInstitute.email}`} className="text-purple-600 dark:text-purple-400 hover:underline">
                             {selectedInstitute.email}
                           </a>
                         </div>
@@ -601,7 +601,7 @@ const CoachingPage: React.FC = () => {
                       {selectedInstitute.website && (
                         <div className="flex items-center gap-3">
                           <Globe className="w-5 h-5 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
-                          <a href={selectedInstitute.website} target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline flex items-center gap-1">
+                          <a href={selectedInstitute.website} target="_blank" rel="noopener noreferrer" className="text-purple-600 dark:text-purple-400 hover:underline flex items-center gap-1">
                             Visit Website <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
@@ -684,7 +684,7 @@ const CoachingPage: React.FC = () => {
                             <div>
                               <span className="text-lg font-bold text-gray-900 dark:text-white">₹{course.fees.toLocaleString()}</span>
                               {course.discountedFees && (
-                                <span className="ml-2 text-sm text-green-600">
+                                <span className="ml-2 text-sm text-green-600 dark:text-green-400">
                                   ₹{course.discountedFees.toLocaleString()}
                                 </span>
                               )}
@@ -731,7 +731,7 @@ const CoachingPage: React.FC = () => {
                 )}
 
                 {/* Actions */}
-                <div className="flex gap-4 mt-8 pt-6 border-t">
+                <div className="flex gap-4 mt-8 pt-6 border-t dark:border-gray-700">
                   <button
                     onClick={() => handleToggleSave(selectedInstitute.id)}
                     className={`flex-1 py-3 rounded-xl font-medium flex items-center justify-center gap-2 transition-colors ${
@@ -829,7 +829,7 @@ const CoachingPage: React.FC = () => {
                   setSortOrder(order);
                   setPage(1);
                 }}
-                className="px-4 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                className="px-4 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
               >
                 <option value="overallRating-DESC">Highest Rated</option>
                 <option value="totalReviews-DESC">Most Reviewed</option>
@@ -842,9 +842,9 @@ const CoachingPage: React.FC = () => {
               {/* Filter Toggle */}
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className={`flex items-center gap-2 px-4 py-2 border rounded-lg transition-colors ${
+                className={`flex items-center gap-2 px-4 py-2 border dark:border-gray-700 rounded-lg transition-colors ${
                   showFilters || activeFiltersCount > 0
-                    ? 'bg-purple-50 border-purple-300 text-purple-700'
+                    ? 'bg-purple-50 dark:bg-purple-900/30 border-purple-300 dark:border-purple-700 text-purple-700 dark:text-purple-300'
                     : 'hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
@@ -869,14 +869,14 @@ const CoachingPage: React.FC = () => {
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border p-6 mb-6">
+                <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 p-6 mb-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Exam Type</label>
                       <select
                         value={selectedType}
                         onChange={(e) => { setSelectedType(e.target.value); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Types</option>
                         {filterOptions?.types.map(type => (
@@ -889,7 +889,7 @@ const CoachingPage: React.FC = () => {
                       <select
                         value={selectedCategory}
                         onChange={(e) => { setSelectedCategory(e.target.value); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Categories</option>
                         {filterOptions?.categories.map(cat => (
@@ -902,7 +902,7 @@ const CoachingPage: React.FC = () => {
                       <select
                         value={selectedState}
                         onChange={(e) => { setSelectedState(e.target.value); setSelectedCity(''); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All States</option>
                         {filterOptions?.states.map(state => (
@@ -915,7 +915,7 @@ const CoachingPage: React.FC = () => {
                       <select
                         value={selectedCity}
                         onChange={(e) => { setSelectedCity(e.target.value); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Cities</option>
                         {filterOptions?.cities.map(city => (
@@ -928,7 +928,7 @@ const CoachingPage: React.FC = () => {
                       <select
                         value={selectedCourseMode}
                         onChange={(e) => { setSelectedCourseMode(e.target.value); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">All Modes</option>
                         {filterOptions?.courseModes.map(mode => (
@@ -941,7 +941,7 @@ const CoachingPage: React.FC = () => {
                       <select
                         value={minRating}
                         onChange={(e) => { setMinRating(e.target.value); setPage(1); }}
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500"
+                        className="w-full px-3 py-2 border dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-purple-500"
                       >
                         <option value="">Any Rating</option>
                         <option value="4.5">4.5+</option>
@@ -953,13 +953,13 @@ const CoachingPage: React.FC = () => {
                   </div>
 
                   {/* Checkboxes */}
-                  <div className="flex flex-wrap gap-6 mt-4 pt-4 border-t">
+                  <div className="flex flex-wrap gap-6 mt-4 pt-4 border-t dark:border-gray-700">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input
                         type="checkbox"
                         checked={hasOnline}
                         onChange={(e) => { setHasOnline(e.target.checked); setPage(1); }}
-                        className="w-4 h-4 text-purple-600 rounded"
+                        className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                       />
                       <span className="text-sm text-gray-700 dark:text-gray-300">Online Classes</span>
                     </label>
@@ -968,7 +968,7 @@ const CoachingPage: React.FC = () => {
                         type="checkbox"
                         checked={hasHostel}
                         onChange={(e) => { setHasHostel(e.target.checked); setPage(1); }}
-                        className="w-4 h-4 text-purple-600 rounded"
+                        className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                       />
                       <span className="text-sm text-gray-700 dark:text-gray-300">Hostel Available</span>
                     </label>
@@ -977,7 +977,7 @@ const CoachingPage: React.FC = () => {
                         type="checkbox"
                         checked={hasScholarship}
                         onChange={(e) => { setHasScholarship(e.target.checked); setPage(1); }}
-                        className="w-4 h-4 text-purple-600 rounded"
+                        className="w-4 h-4 text-purple-600 dark:text-purple-400 rounded"
                       />
                       <span className="text-sm text-gray-700 dark:text-gray-300">Scholarship Available</span>
                     </label>
@@ -985,7 +985,7 @@ const CoachingPage: React.FC = () => {
                     {activeFiltersCount > 0 && (
                       <button
                         onClick={clearFilters}
-                        className="ml-auto text-sm text-purple-600 hover:underline"
+                        className="ml-auto text-sm text-purple-600 dark:text-purple-400 hover:underline"
                       >
                         Clear all filters
                       </button>
@@ -999,7 +999,7 @@ const CoachingPage: React.FC = () => {
           {/* Loading State */}
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t dark:border-gray-700-transparent"></div>
             </div>
           ) : institutes.length === 0 ? (
             <div className="text-center py-20">

@@ -131,7 +131,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
-      className="my-4 rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg overflow-hidden"
+      className="my-4 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-lg overflow-hidden"
     >
       {/* Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-5 py-4 flex items-center gap-3">
@@ -178,7 +178,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
               {strengths.map((s, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-medium rounded-full border border-green-200 dark:border-green-800"
+                  className="px-3 py-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 text-xs font-medium rounded-full border dark:border-gray-700 border-green-200 dark:border-green-800"
                 >
                   {s}
                 </span>
@@ -216,7 +216,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
               {next_steps.map((ns, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-2.5 p-2.5 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800"
+                  className="flex items-start gap-2.5 p-2.5 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border dark:border-gray-700 border-indigo-100 dark:border-indigo-800"
                 >
                   <span className="text-indigo-500 dark:text-indigo-400 font-bold text-sm flex-shrink-0">→</span>
                   <span className="text-sm text-gray-700 dark:text-gray-300">{ns}</span>
@@ -232,7 +232,7 @@ const InterviewReportCard: React.FC<InterviewReportCardProps> = ({
         </p>
 
         {/* Action buttons */}
-        <div className="flex gap-3 pt-2 border-t border-gray-100 dark:border-gray-700">
+        <div className="flex gap-3 pt-2 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
           <button
             onClick={handleShare}
             className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-colors"

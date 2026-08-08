@@ -218,7 +218,7 @@ const DiscoverPage: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex items-center gap-3 p-4 mb-5 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-2xl"
+            className="flex items-center gap-3 p-4 mb-5 bg-indigo-50 dark:bg-indigo-900/20 border dark:border-gray-700 border-indigo-200 dark:border-indigo-800 rounded-2xl"
           >
             <div className="w-9 h-9 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 flex items-center justify-center flex-shrink-0">
               <Lock size={16} className="text-indigo-600 dark:text-indigo-400" />
@@ -245,12 +245,12 @@ const DiscoverPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, city, or university..."
-              className="w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+              className="w-full pl-10 pr-10 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 border-slate-200 dark:border-gray-700 rounded-xl text-sm text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <X size={15} />
               </button>
@@ -258,10 +258,10 @@ const DiscoverPage: React.FC = () => {
           </div>
           <button
             onClick={() => { setDraftFilters(activeFilters); setShowFilters(!showFilters); }}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border text-sm font-medium transition-all ${
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border dark:border-gray-700 text-sm font-medium transition-all ${
               showFilters || activeFilterCount > 0
                 ? 'bg-indigo-50 dark:bg-indigo-900/20 border-indigo-300 dark:border-indigo-700 text-indigo-700 dark:text-indigo-300'
-                : 'bg-white dark:bg-gray-800 border-slate-200 dark:border-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-gray-700'
+                : 'bg-white dark:bg-gray-800 border-slate-200 dark:border-gray-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700'
             }`}
           >
             <SlidersHorizontal size={16} />
@@ -286,14 +286,14 @@ const DiscoverPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-medium"
                 >
                   {filterChipLabel(key, value)}
-                  <button onClick={() => removeFilter(key)} className="hover:text-indigo-900 dark:hover:text-white">
+                  <button onClick={() => removeFilter(key)} className="hover:text-indigo-900 dark:hover:text-indigo-300 dark:text-indigo-200 dark:hover:text-white">
                     <X size={12} />
                   </button>
                 </span>
               ))}
             <button
               onClick={clearAllFilters}
-              className="text-xs text-rose-500 dark:text-rose-400 hover:text-rose-700 font-medium px-2"
+              className="text-xs text-rose-500 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 dark:text-rose-300 font-medium px-2"
             >
               Clear all
             </button>
@@ -309,7 +309,7 @@ const DiscoverPage: React.FC = () => {
               exit={{ opacity: 0, height: 0 }}
               className="overflow-hidden mb-6"
             >
-              <div className="bg-white dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-2xl p-5 shadow-sm">
+              <div className="bg-white dark:bg-gray-800 border dark:border-gray-700 border-slate-200 dark:border-gray-700 rounded-2xl p-5 shadow-sm">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   {/* City */}
                   <div>
@@ -321,7 +321,7 @@ const DiscoverPage: React.FC = () => {
                       value={draftFilters.city || ''}
                       onChange={(e) => setDraftFilters((prev) => ({ ...prev, city: e.target.value || undefined }))}
                       placeholder="e.g. Delhi, Chennai"
-                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border dark:border-gray-700 border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
                     />
                   </div>
 
@@ -335,7 +335,7 @@ const DiscoverPage: React.FC = () => {
                       value={draftFilters.university || ''}
                       onChange={(e) => setDraftFilters((prev) => ({ ...prev, university: e.target.value || undefined }))}
                       placeholder="e.g. IIT, LPU"
-                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border dark:border-gray-700 border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
                     />
                   </div>
 
@@ -351,7 +351,7 @@ const DiscoverPage: React.FC = () => {
                       value={draftFilters.budget_min || ''}
                       onChange={(e) => setDraftFilters((prev) => ({ ...prev, budget_min: e.target.value || undefined }))}
                       placeholder="e.g. 3000"
-                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border dark:border-gray-700 border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
                     />
                   </div>
 
@@ -367,7 +367,7 @@ const DiscoverPage: React.FC = () => {
                       value={draftFilters.budget_max || ''}
                       onChange={(e) => setDraftFilters((prev) => ({ ...prev, budget_max: e.target.value || undefined }))}
                       placeholder="e.g. 10000"
-                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
+                      className="w-full px-3 py-2 text-sm bg-slate-50 dark:bg-gray-700 border dark:border-gray-700 border-slate-200 dark:border-gray-600 rounded-lg text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:ring-2 focus:ring-indigo-400 focus:border-transparent outline-none"
                     />
                   </div>
                 </div>
@@ -390,10 +390,10 @@ const DiscoverPage: React.FC = () => {
                               [opt.filterKey]: isActive ? undefined : opt.value,
                             }))
                           }
-                          className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${
+                          className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border dark:border-gray-700 ${
                             isActive
                               ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm shadow-indigo-500/30'
-                              : 'bg-slate-50 dark:bg-gray-700 border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:hover:border-indigo-600'
+                              : 'bg-slate-50 dark:bg-gray-700 border-slate-200 dark:border-gray-600 text-slate-600 dark:text-slate-300 hover:border-indigo-300 dark:border-indigo-700 dark:hover:border-indigo-600'
                           }`}
                         >
                           {opt.label}
@@ -404,10 +404,10 @@ const DiscoverPage: React.FC = () => {
                 </div>
 
                 {/* Panel actions */}
-                <div className="flex justify-end gap-3 mt-5 pt-4 border-t border-slate-100 dark:border-gray-700">
+                <div className="flex justify-end gap-3 mt-5 pt-4 border-t dark:border-gray-700 border-slate-100 dark:border-gray-700">
                   <button
                     onClick={clearAllFilters}
-                    className="px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white transition-colors"
+                    className="px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-slate-300 dark:text-slate-200 dark:hover:text-white transition-colors"
                   >
                     Clear All
                   </button>
@@ -462,7 +462,7 @@ const DiscoverPage: React.FC = () => {
         {/* Loading spinner */}
         {isLoading && (
           <div className="flex justify-center py-10">
-            <div className="w-8 h-8 border-4 border-indigo-200 dark:border-indigo-800 border-t-indigo-600 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-indigo-200 dark:border-indigo-800 border-t dark:border-gray-700-indigo-600 rounded-full animate-spin" />
           </div>
         )}
 

@@ -149,7 +149,7 @@ const UserManagement: React.FC = () => {
       parent: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
       counselor: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
       admin: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
-      super_admin: 'bg-red-200 text-red-900'
+      super_admin: 'bg-red-200 dark:bg-red-900/50 text-red-900 dark:text-red-200'
     };
     return badges[role] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
@@ -172,7 +172,7 @@ const UserManagement: React.FC = () => {
       </div>
 
       {/* Filters */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border border-gray-100 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-4 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
         <form onSubmit={handleSearch} className="flex flex-wrap gap-4">
           <div className="flex-1 min-w-[200px]">
             <div className="relative">
@@ -182,14 +182,14 @@ const UserManagement: React.FC = () => {
                 placeholder="Search by email or phone..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+                className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               />
             </div>
           </div>
           <select
             value={roleFilter}
             onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
-            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Filter by role"
           >
             <option value="">All Roles</option>
@@ -201,7 +201,7 @@ const UserManagement: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+            className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
             aria-label="Filter by status"
           >
             <option value="">All Status</option>
@@ -221,10 +221,10 @@ const UserManagement: React.FC = () => {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 overflow-hidden">
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 dark:bg-gray-900 border-b border-gray-100 dark:border-gray-700">
+            <thead className="bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">User</th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">Role</th>
@@ -239,7 +239,7 @@ const UserManagement: React.FC = () => {
               {loading ? (
                 <tr>
                   <td colSpan={7} className="px-6 py-12 text-center">
-                    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600 mx-auto"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-b dark:border-gray-700-2 border-primary-600 mx-auto"></div>
                   </td>
                 </tr>
               ) : users.length === 0 ? (
@@ -253,8 +253,8 @@ const UserManagement: React.FC = () => {
                   <tr key={user.id} className="hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
-                          <span className="text-primary-600 font-medium">
+                        <div className="w-10 h-10 bg-primary-100 dark:bg-primary-900/40 rounded-full flex items-center justify-center">
+                          <span className="text-primary-600 dark:text-primary-400 font-medium">
                             {user.email.charAt(0).toUpperCase()}
                           </span>
                         </div>
@@ -276,7 +276,7 @@ const UserManagement: React.FC = () => {
                     </td>
                     <td className="px-6 py-4">
                       {user.emailVerified ? (
-                        <UserCheck className="w-5 h-5 text-green-600" />
+                        <UserCheck className="w-5 h-5 text-green-600 dark:text-green-400" />
                       ) : (
                         <UserX className="w-5 h-5 text-gray-400" />
                       )}
@@ -298,7 +298,7 @@ const UserManagement: React.FC = () => {
                           <MoreVertical size={18} className="text-gray-500 dark:text-gray-400" />
                         </button>
                         {actionMenuId === user.id && (
-                          <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border border-gray-200 dark:border-gray-700 py-1 z-10">
+                          <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-200 dark:border-gray-700 py-1 z-10">
                             <button
                               onClick={() => { setSelectedUser(user); setModalMode('view'); setShowModal(true); setActionMenuId(null); }}
                               className="w-full px-4 py-2 text-left text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 flex items-center gap-2"
@@ -313,7 +313,7 @@ const UserManagement: React.FC = () => {
                             </button>
                             <button
                               onClick={() => { handleDeleteUser(user.id); setActionMenuId(null); }}
-                              className="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
+                              className="w-full px-4 py-2 text-left text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 flex items-center gap-2"
                             >
                               <Trash2 size={16} /> Delete User
                             </button>
@@ -329,7 +329,7 @@ const UserManagement: React.FC = () => {
         </div>
 
         {/* Pagination */}
-        <div className="px-6 py-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between">
+        <div className="px-6 py-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Showing {(page - 1) * 20 + 1} to {Math.min(page * 20, total)} of {total} users
           </p>
@@ -337,7 +337,7 @@ const UserManagement: React.FC = () => {
             <button
               onClick={() => setPage(p => Math.max(1, p - 1))}
               disabled={page === 1}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+              className="p-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               title="Previous page"
               aria-label="Previous page"
             >
@@ -349,7 +349,7 @@ const UserManagement: React.FC = () => {
             <button
               onClick={() => setPage(p => Math.min(totalPages, p + 1))}
               disabled={page === totalPages}
-              className="p-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+              className="p-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg disabled:opacity-5 dark:hover:bg-gray-7000 disabled:cursor-not-allowed hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
               title="Next page"
               aria-label="Next page"
             >
@@ -376,7 +376,7 @@ const UserManagement: React.FC = () => {
               className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 max-w-lg w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="p-6 border-b border-gray-100 dark:border-gray-700 flex items-center justify-between">
+              <div className="p-6 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center justify-between">
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {modalMode === 'view' ? 'User Details' : 'Edit User'}
                 </h2>
@@ -392,7 +392,7 @@ const UserManagement: React.FC = () => {
                     type="email"
                     value={selectedUser.email}
                     disabled
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg bg-gray-50 dark:bg-gray-900"
                   />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ const UserManagement: React.FC = () => {
                     value={selectedUser.role}
                     onChange={(e) => setSelectedUser({ ...selectedUser, role: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
                   >
                     <option value="student">Student</option>
                     <option value="parent">Parent</option>
@@ -417,7 +417,7 @@ const UserManagement: React.FC = () => {
                     value={selectedUser.status}
                     onChange={(e) => setSelectedUser({ ...selectedUser, status: e.target.value })}
                     disabled={modalMode === 'view'}
-                    className="w-full px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg disabled:bg-gray-50 dark:bg-gray-900"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -432,16 +432,16 @@ const UserManagement: React.FC = () => {
                     checked={selectedUser.emailVerified}
                     onChange={(e) => setSelectedUser({ ...selectedUser, emailVerified: e.target.checked })}
                     disabled={modalMode === 'view'}
-                    className="w-4 h-4 text-primary-600 rounded"
+                    className="w-4 h-4 text-primary-600 dark:text-primary-400 rounded"
                   />
                   <label htmlFor="user-email-verified" className="text-sm text-gray-700 dark:text-gray-300">Email Verified</label>
                 </div>
               </div>
               {modalMode === 'edit' && (
-                <div className="p-6 border-t border-gray-100 flex justify-end gap-3">
+                <div className="p-6 border-t dark:border-gray-700 border-gray-100 flex justify-end gap-3">
                   <button
                     onClick={() => setShowModal(false)}
-                    className="px-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+                    className="px-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
                   >
                     Cancel
                   </button>

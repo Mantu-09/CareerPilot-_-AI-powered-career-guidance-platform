@@ -50,7 +50,7 @@ const RentMateGate: React.FC<RentMateGateProps> = ({
             transition={{ type: 'spring', stiffness: 400, damping: 28 }}
             className="fixed z-50 inset-0 flex items-center justify-center p-4 pointer-events-none"
           >
-            <div className="pointer-events-auto w-full max-w-sm bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-gray-700 overflow-hidden">
+            <div className="pointer-events-auto w-full max-w-sm bg-white dark:bg-gray-900 rounded-3xl shadow-2xl border dark:border-gray-700 border-slate-100 dark:border-gray-700 overflow-hidden">
 
               {/* Purple gradient header */}
               <div className="relative bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 text-center">
@@ -67,7 +67,7 @@ const RentMateGate: React.FC<RentMateGateProps> = ({
                     <Lock size={28} className="text-white" />
                   </div>
                   <span className="absolute -top-1 -right-1 w-6 h-6 bg-yellow-400 rounded-full flex items-center justify-center">
-                    <Sparkles size={12} className="text-yellow-900" />
+                    <Sparkles size={12} className="text-yellow-900 dark:text-yellow-200" />
                   </span>
                 </div>
 
@@ -108,7 +108,7 @@ const RentMateGate: React.FC<RentMateGateProps> = ({
 
                 <button
                   onClick={onClose}
-                  className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-gray-700 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
+                  className="w-full py-2.5 rounded-xl border dark:border-gray-700 border-slate-200 dark:border-gray-700 text-slate-500 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-800 transition-colors"
                 >
                   Maybe Later
                 </button>

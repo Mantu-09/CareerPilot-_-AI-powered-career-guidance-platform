@@ -40,9 +40,9 @@ interface Room {
 }
 
 const ROOM_STATUSES = [
-  { value: 'available', label: 'Available', icon: CheckCircle, color: 'text-green-600', bg: 'bg-green-100 dark:bg-green-900/40', textColor: 'text-green-700 dark:text-green-300' },
-  { value: 'booked', label: 'Fully Booked', icon: XCircle, color: 'text-red-600', bg: 'bg-red-100 dark:bg-red-900/40', textColor: 'text-red-700 dark:text-red-300' },
-  { value: 'maintenance', label: 'Under Maintenance', icon: Wrench, color: 'text-amber-600', bg: 'bg-amber-100 dark:bg-amber-900/40', textColor: 'text-amber-700 dark:text-amber-300' },
+  { value: 'available', label: 'Available', icon: CheckCircle, color: 'text-green-600 dark:text-green-400', bg: 'bg-green-100 dark:bg-green-900/40', textColor: 'text-green-700 dark:text-green-300' },
+  { value: 'booked', label: 'Fully Booked', icon: XCircle, color: 'text-red-600 dark:text-red-400', bg: 'bg-red-100 dark:bg-red-900/40', textColor: 'text-red-700 dark:text-red-300' },
+  { value: 'maintenance', label: 'Under Maintenance', icon: Wrench, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-100 dark:bg-amber-900/40', textColor: 'text-amber-700 dark:text-amber-300' },
 ];
 
 interface RoomManagementProps {
@@ -286,7 +286,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="bg-red-50 text-red-700 px-4 py-3 rounded-lg"
+            className="bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 px-4 py-3 rounded-lg"
           >
             {error}
           </motion.div>
@@ -296,7 +296,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="bg-green-50 text-green-700 px-4 py-3 rounded-lg"
+            className="bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 px-4 py-3 rounded-lg"
           >
             {successMessage}
           </motion.div>
@@ -310,7 +310,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-6 shadow-sm"
+            className="bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-6 shadow-sm"
           >
             <div className="flex items-center justify-between mb-4">
               <h4 className="font-semibold text-gray-900 dark:text-white">
@@ -335,7 +335,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       onClick={() => handleRoomTypeChange(type.value as Room['room_type'])}
                       className={`p-4 rounded-xl border-2 text-center transition ${
                         formData.room_type === type.value
-                          ? 'border-indigo-600 bg-indigo-50'
+                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
@@ -358,7 +358,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.room_name || ''}
                     onChange={e => setFormData(prev => ({ ...prev, room_name: e.target.value }))}
                     placeholder="e.g., Room 101, Deluxe Room"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -368,7 +368,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                   <select
                     value={formData.floor_number}
                     onChange={e => setFormData(prev => ({ ...prev, floor_number: parseInt(e.target.value) }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     title="Floor Number"
                   >
                     <option value={0}>Ground Floor</option>
@@ -386,7 +386,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.room_size_sqft || ''}
                     onChange={e => setFormData(prev => ({ ...prev, room_size_sqft: parseInt(e.target.value) || undefined }))}
                     placeholder="e.g., 150"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -407,7 +407,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       total_beds: parseInt(e.target.value) || 1,
                       available_beds: Math.min(prev.available_beds, parseInt(e.target.value) || 1)
                     }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="1"
                   />
                 </div>
@@ -421,7 +421,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     max={formData.total_beds}
                     value={formData.available_beds}
                     onChange={e => setFormData(prev => ({ ...prev, available_beds: parseInt(e.target.value) || 0 }))}
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     placeholder="0"
                   />
                 </div>
@@ -435,7 +435,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.rent_per_bed || ''}
                     onChange={e => setFormData(prev => ({ ...prev, rent_per_bed: parseInt(e.target.value) || 0 }))}
                     placeholder="e.g., 5000"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                     required
                   />
                 </div>
@@ -449,7 +449,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                     value={formData.rent_per_room || ''}
                     onChange={e => setFormData(prev => ({ ...prev, rent_per_room: parseInt(e.target.value) || undefined }))}
                     placeholder="Optional"
-                    className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
+                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-700 text-gray-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -470,7 +470,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       key={feature.key}
                       className={`flex items-center gap-3 p-4 border-2 rounded-xl cursor-pointer transition ${
                         formData[feature.key as keyof Room]
-                          ? 'border-indigo-600 bg-indigo-50'
+                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-900/30'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
@@ -480,8 +480,8 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                         onChange={e => setFormData(prev => ({ ...prev, [feature.key]: e.target.checked }))}
                         className="sr-only"
                       />
-                      <feature.icon className={`w-5 h-5 ${formData[feature.key as keyof Room] ? 'text-indigo-600' : 'text-gray-400'}`} />
-                      <span className={`text-sm font-medium ${formData[feature.key as keyof Room] ? 'text-indigo-700' : 'text-gray-600 dark:text-gray-300'}`}>
+                      <feature.icon className={`w-5 h-5 ${formData[feature.key as keyof Room] ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-400'}`} />
+                      <span className={`text-sm font-medium ${formData[feature.key as keyof Room] ? 'text-indigo-700 dark:text-indigo-300' : 'text-gray-600 dark:text-gray-300'}`}>
                         {feature.label}
                       </span>
                     </label>
@@ -490,7 +490,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
               </div>
 
               {/* Submit Buttons */}
-              <div className="flex items-center justify-end gap-3 pt-4 border-t">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t dark:border-gray-700">
                 <button
                   type="button"
                   onClick={cancelForm}
@@ -531,7 +531,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
       ) : (
         <div className="space-y-4">
           {ROOM_TYPES.filter(type => roomsByType[type.value]).map(type => (
-            <div key={type.value} className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+            <div key={type.value} className="bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
               {/* Type Header */}
               <div className="bg-gray-50 dark:bg-gray-900 px-4 py-3 border-b dark:border-gray-700">
                 <div className="flex items-center justify-between">
@@ -545,7 +545,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                       </p>
                     </div>
                   </div>
-                  <p className="text-lg font-bold text-indigo-600">
+                  <p className="text-lg font-bold text-indigo-600 dark:text-indigo-400">
                     ₹{Math.min(...roomsByType[type.value].map(r => r.rent_per_bed)).toLocaleString()}/bed
                   </p>
                 </div>
@@ -597,10 +597,10 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                             <button
                               onClick={() => setStatusMenuOpen(statusMenuOpen === room.id ? null : room.id!)}
                               disabled={updatingStatus === room.id}
-                              className={`flex items-center gap-1 px-2 py-1.5 text-xs font-medium rounded-lg border transition ${
-                                getRoomStatus(room) === 'available' ? 'border-green-300 dark:border-green-700 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30' :
-                                getRoomStatus(room) === 'booked' ? 'border-red-300 dark:border-red-700 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30' :
-                                'border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30'
+                              className={`flex items-center gap-1 px-2 py-1.5 text-xs font-medium rounded-lg border dark:border-gray-700 transition ${
+                                getRoomStatus(room) === 'available' ? 'border-green-300 dark:border-green-700 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-900/30 dark:bg-green-900/30 dark:hover:bg-green-900/30' :
+                                getRoomStatus(room) === 'booked' ? 'border-red-300 dark:border-red-700 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 dark:hover:bg-red-900/30' :
+                                'border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-amber-900/30 dark:bg-amber-900/30 dark:hover:bg-amber-900/30'
                               }`}
                               title="Change room status"
                             >
@@ -608,7 +608,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                               Status
                             </button>
                             {statusMenuOpen === room.id && (
-                              <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 py-1">
+                              <div className="absolute right-0 top-full mt-1 w-48 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg shadow-lg z-20 py-1">
                                 {ROOM_STATUSES.map(st => (
                                   <button
                                     key={st.value}
@@ -619,7 +619,7 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                                   >
                                     <st.icon className={`w-4 h-4 ${st.color}`} />
                                     <span className="text-gray-700 dark:text-gray-300">{st.label}</span>
-                                    {getRoomStatus(room) === st.value && <CheckCircle className="w-3 h-3 ml-auto text-indigo-600" />}
+                                    {getRoomStatus(room) === st.value && <CheckCircle className="w-3 h-3 ml-auto text-indigo-600 dark:text-indigo-400" />}
                                   </button>
                                 ))}
                               </div>
@@ -627,14 +627,14 @@ const RoomManagement: React.FC<RoomManagementProps> = ({ propertyId, onRoomsChan
                           </div>
                           <button
                             onClick={() => startEdit(room)}
-                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition"
+                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 rounded-lg transition"
                             title="Edit room"
                           >
                             <Edit2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => room.id && handleDelete(room.id)}
-                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                            className="p-2 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded-lg transition"
                             title="Delete room"
                           >
                             <Trash2 className="w-4 h-4" />

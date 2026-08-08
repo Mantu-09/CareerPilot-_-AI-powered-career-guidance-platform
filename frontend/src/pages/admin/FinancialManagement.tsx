@@ -132,13 +132,13 @@ const FinancialManagement: React.FC = () => {
           <p className="text-gray-600 dark:text-gray-400">Monitor revenue, transactions, and payouts</p>
         </div>
         <div className="flex items-center gap-3">
-          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+          <button className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
             <Download className="w-4 h-4" />
             Export
           </button>
           <button
             onClick={fetchData}
-            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
+            className="flex items-center gap-2 px-4 py-2 text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
           >
             <RefreshCw className="w-4 h-4" />
             Refresh
@@ -170,11 +170,11 @@ const FinancialManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-blue-600" />
+            <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900/40 rounded-lg flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
           </div>
           <p className="text-sm text-gray-500 dark:text-gray-400">Monthly Revenue</p>
@@ -185,11 +185,11 @@ const FinancialManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-              <Users className="w-5 h-5 text-purple-600" />
+            <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/40 rounded-lg flex items-center justify-center">
+              <Users className="w-5 h-5 text-purple-600 dark:text-purple-400" />
             </div>
           </div>
           <p className="text-sm text-gray-500 dark:text-gray-400">Active Subscriptions</p>
@@ -200,11 +200,11 @@ const FinancialManagement: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-5"
         >
           <div className="flex items-center justify-between mb-3">
-            <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-orange-600" />
+            <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900/40 rounded-lg flex items-center justify-center">
+              <Wallet className="w-5 h-5 text-orange-600 dark:text-orange-400" />
             </div>
           </div>
           <p className="text-sm text-gray-500 dark:text-gray-400">Pending Payouts</p>
@@ -213,16 +213,16 @@ const FinancialManagement: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
-        <div className="border-b border-gray-200 dark:border-gray-700">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
           <div className="flex overflow-x-auto">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`px-6 py-4 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${
+                className={`px-6 py-4 text-sm font-medium border-b dark:border-gray-700-2 transition-colors whitespace-nowrap ${
                   activeTab === tab.id
-                    ? 'border-primary-600 text-primary-600 bg-primary-50'
+                    ? 'border-primary-600 text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30'
                     : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
                 }`}
               >
@@ -237,7 +237,7 @@ const FinancialManagement: React.FC = () => {
           <div className="p-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Revenue Chart Placeholder */}
-              <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+              <div className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Revenue Trend</h3>
                 <div className="h-64 flex items-center justify-center bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <p className="text-gray-400">Revenue chart will be displayed here</p>
@@ -245,19 +245,19 @@ const FinancialManagement: React.FC = () => {
               </div>
 
               {/* Recent Transactions */}
-              <div className="border border-gray-200 dark:border-gray-700 rounded-xl p-5">
+              <div className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5">
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Recent Transactions</h3>
                 <div className="space-y-3">
                   {transactions.slice(0, 5).map(t => (
-                    <div key={t.id} className="flex items-center justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0">
+                    <div key={t.id} className="flex items-center justify-between py-2 border-b dark:border-gray-700 border-gray-100 dark:border-gray-700 last:border-0">
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
-                          t.type === 'refund' || t.type === 'payout' ? 'bg-red-100' : 'bg-green-100'
+                          t.type === 'refund' || t.type === 'payout' ? 'bg-red-100 dark:bg-red-900/40' : 'bg-green-100 dark:bg-green-900/40'
                         }`}>
                           {t.type === 'refund' || t.type === 'payout' ? (
-                            <ArrowDownRight className={`w-4 h-4 ${t.type === 'refund' ? 'text-red-600' : 'text-purple-600'}`} />
+                            <ArrowDownRight className={`w-4 h-4 ${t.type === 'refund' ? 'text-red-600 dark:text-red-400' : 'text-purple-600 dark:text-purple-400'}`} />
                           ) : (
-                            <ArrowUpRight className="w-4 h-4 text-green-600" />
+                            <ArrowUpRight className="w-4 h-4 text-green-600 dark:text-green-400" />
                           )}
                         </div>
                         <div>
@@ -267,7 +267,7 @@ const FinancialManagement: React.FC = () => {
                       </div>
                       <div className="text-right">
                         <p className={`font-medium ${
-                          t.type === 'refund' || t.type === 'payout' ? 'text-red-600' : 'text-green-600'
+                          t.type === 'refund' || t.type === 'payout' ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'
                         }`}>
                           {t.type === 'refund' || t.type === 'payout' ? '-' : '+'}
                           {formatCurrency(t.amount)}
@@ -294,13 +294,13 @@ const FinancialManagement: React.FC = () => {
                   placeholder="Search by ID, name, or description..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                 />
               </div>
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+                className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                 title="Filter by type"
                 aria-label="Filter by type"
               >
@@ -313,7 +313,7 @@ const FinancialManagement: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 border border-gray-200 dark:border-gray-700 rounded-lg text-sm"
+                className="px-3 py-2 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg text-sm"
                 title="Filter by status"
                 aria-label="Filter by status"
               >
@@ -359,7 +359,7 @@ const FinancialManagement: React.FC = () => {
                       </td>
                       <td className="px-4 py-4">
                         <span className={`font-medium ${
-                          t.type === 'refund' || t.type === 'payout' ? 'text-red-600' : 'text-green-600'
+                          t.type === 'refund' || t.type === 'payout' ? 'text-red-600 dark:text-red-400' : 'text-green-600 dark:text-green-400'
                         }`}>
                           {t.type === 'refund' || t.type === 'payout' ? '-' : '+'}
                           {formatCurrency(t.amount)}
@@ -372,7 +372,7 @@ const FinancialManagement: React.FC = () => {
                       </td>
                       <td className="px-4 py-4 text-sm text-gray-600 dark:text-gray-300">{t.createdAt}</td>
                       <td className="px-4 py-4">
-                        <button className="p-2 text-gray-400 hover:text-primary-600 rounded-lg" title="View Details">
+                        <button className="p-2 text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 rounded-lg" title="View Details">
                           <Eye className="w-4 h-4" />
                         </button>
                       </td>
@@ -389,7 +389,7 @@ const FinancialManagement: React.FC = () => {
           <div className="p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {subscriptions.map(plan => (
-                <div key={plan.id} className="border border-gray-200 dark:border-gray-700 rounded-xl p-5 hover:border-primary-300 transition-colors">
+                <div key={plan.id} className="border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl p-5 hover:border-primary-300 transition-colors">
                   <div className="flex items-start justify-between mb-4">
                     <div>
                       <h3 className="font-semibold text-gray-900 dark:text-white">{plan.name}</h3>
@@ -408,7 +408,7 @@ const FinancialManagement: React.FC = () => {
                     </div>
                     <div className="text-right">
                       <p className="text-sm text-gray-500 dark:text-gray-400">Revenue</p>
-                      <p className="font-semibold text-green-600">{formatCurrency(plan.revenue)}</p>
+                      <p className="font-semibold text-green-600 dark:text-green-400">{formatCurrency(plan.revenue)}</p>
                     </div>
                   </div>
                 </div>
@@ -420,14 +420,14 @@ const FinancialManagement: React.FC = () => {
         {/* Payouts Tab */}
         {activeTab === 'payouts' && (
           <div className="p-6">
-            <div className="mb-6 p-4 bg-orange-50 border border-orange-200 rounded-xl">
+            <div className="mb-6 p-4 bg-orange-50 dark:bg-orange-900/30 border dark:border-gray-700 border-orange-200 dark:border-orange-800 rounded-xl">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <Wallet className="w-5 h-5 text-orange-600" />
+                <div className="w-10 h-10 bg-orange-100 dark:bg-orange-900/40 rounded-lg flex items-center justify-center">
+                  <Wallet className="w-5 h-5 text-orange-600 dark:text-orange-400" />
                 </div>
                 <div>
-                  <p className="font-medium text-orange-900">Pending Payouts</p>
-                  <p className="text-2xl font-bold text-orange-600">{formatCurrency(stats.pendingPayouts)}</p>
+                  <p className="font-medium text-orange-900 dark:text-orange-200">Pending Payouts</p>
+                  <p className="text-2xl font-bold text-orange-600 dark:text-orange-400">{formatCurrency(stats.pendingPayouts)}</p>
                 </div>
                 <button className="ml-auto px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700">
                   Process All Payouts
@@ -437,10 +437,10 @@ const FinancialManagement: React.FC = () => {
 
             <div className="space-y-4">
               {transactions.filter(t => t.type === 'payout').map(payout => (
-                <div key={payout.id} className="flex items-center justify-between p-4 border border-gray-200 dark:border-gray-700 rounded-xl">
+                <div key={payout.id} className="flex items-center justify-between p-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-xl">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                      <DollarSign className="w-5 h-5 text-purple-600" />
+                    <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/40 rounded-lg flex items-center justify-center">
+                      <DollarSign className="w-5 h-5 text-purple-600 dark:text-purple-400" />
                     </div>
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{payout.user.name}</p>

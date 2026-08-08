@@ -40,7 +40,7 @@ const ExamCard: React.FC<ExamCardProps> = ({
 
   return (
     <div
-      className={`my-3 rounded-xl border shadow-sm hover:shadow-md transition-shadow overflow-hidden ${
+      className={`my-3 rounded-xl border dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow overflow-hidden ${
         isUrgent
           ? 'border-red-300 dark:border-red-700/60 bg-gradient-to-br from-red-50 via-white to-orange-50 dark:from-red-950/40 dark:via-gray-800 dark:to-orange-950/30'
           : 'border-orange-200 dark:border-orange-800/60 bg-gradient-to-br from-orange-50 via-white to-amber-50 dark:from-orange-950/40 dark:via-gray-800 dark:to-amber-950/30'
@@ -76,7 +76,7 @@ const ExamCard: React.FC<ExamCardProps> = ({
 
         {/* Date chips */}
         <div className="flex flex-wrap gap-2 mb-3">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-medium border border-orange-200 dark:border-orange-800/50">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-medium border dark:border-gray-700 border-orange-200 dark:border-orange-800/50">
             <Calendar className="w-3 h-3" />
             Exam: {formatDate(exam_date)}
             {examDays >= 0 && examDays <= 90 && (
@@ -85,7 +85,7 @@ const ExamCard: React.FC<ExamCardProps> = ({
           </span>
           {registration_deadline && (
             <span
-              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border ${
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border dark:border-gray-700 ${
                 isUrgent
                   ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800/50'
                   : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 border-gray-200 dark:border-gray-600'
@@ -96,7 +96,7 @@ const ExamCard: React.FC<ExamCardProps> = ({
             </span>
           )}
           {seats && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-medium border border-purple-200 dark:border-purple-800/50">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-medium border dark:border-gray-700 border-purple-200 dark:border-purple-800/50">
               <Users className="w-3 h-3" />
               {seats}
             </span>

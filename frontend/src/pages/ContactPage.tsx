@@ -144,11 +144,11 @@ const ContactPage: React.FC = () => {
                   <motion.div
                     initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="bg-green-50 rounded-xl p-6 text-center"
+                    className="bg-green-50 dark:bg-green-900/30 rounded-xl p-6 text-center"
                   >
                     <CheckCircle className="w-12 h-12 mx-auto text-green-500 mb-4" />
-                    <h3 className="text-xl font-semibold text-green-700 mb-2">Message Sent!</h3>
-                    <p className="text-green-600">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+                    <h3 className="text-xl font-semibold text-green-700 dark:text-green-300 mb-2">Message Sent!</h3>
+                    <p className="text-green-600 dark:text-green-400">Thank you for reaching out. We'll get back to you within 24 hours.</p>
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -267,8 +267,8 @@ const ContactPage: React.FC = () => {
                 <div className="space-y-6">
                   {contactInfo.map((info, index) => (
                     <div key={index} className="flex gap-4">
-                      <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center flex-shrink-0">
-                        <info.icon className="w-6 h-6 text-primary-600" />
+                      <div className="w-12 h-12 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center flex-shrink-0">
+                        <info.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                       </div>
                       <div>
                         <h3 className="font-semibold text-gray-800 dark:text-gray-100 mb-1">{info.title}</h3>
@@ -330,7 +330,7 @@ const ContactPage: React.FC = () => {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm mb-4">
               <HelpCircle className="w-4 h-4" />
               Frequently Asked Questions
             </div>
@@ -351,7 +351,7 @@ const ContactPage: React.FC = () => {
               >
                 <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
                   <span className="font-semibold text-gray-800 dark:text-gray-100">{faq.question}</span>
-                  <span className="text-primary-600 group-open:rotate-180 transition-transform">
+                  <span className="text-primary-600 dark:text-primary-400 group-open:rotate-180 transition-transform">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                     </svg>
@@ -377,7 +377,7 @@ const ContactPage: React.FC = () => {
               viewport={{ once: true }}
               className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center"
             >
-              <MessageCircle className="w-12 h-12 mx-auto text-primary-600 mb-4" />
+              <MessageCircle className="w-12 h-12 mx-auto text-primary-600 dark:text-primary-400 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Live Chat Support</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Chat with our support team for instant help
@@ -394,7 +394,7 @@ const ContactPage: React.FC = () => {
               viewport={{ once: true }}
               className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center"
             >
-              <Phone className="w-12 h-12 mx-auto text-secondary-600 mb-4" />
+              <Phone className="w-12 h-12 mx-auto text-secondary-600 dark:text-secondary-400 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Call Us</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Speak directly with our team for urgent queries

@@ -124,7 +124,7 @@ const NewMatchesBanner: React.FC<{
     transition={{ duration: 0.22 }}
     className="relative flex items-center gap-3 px-4 py-3 mb-4
       bg-gradient-to-r from-indigo-600/90 to-purple-700/90 backdrop-blur-sm
-      border border-indigo-400/30 rounded-2xl shadow-lg shadow-indigo-900/30"
+      border dark:border-gray-700 border-indigo-400/30 rounded-2xl shadow-lg shadow-indigo-900/30"
   >
     {/* Pulsing dot */}
     <div className="shrink-0 relative w-3 h-3">
@@ -144,8 +144,8 @@ const NewMatchesBanner: React.FC<{
     <div className="flex items-center gap-2 shrink-0">
       <button
         onClick={onRefresh}
-        className="px-3 py-1.5 bg-white dark:bg-gray-800 text-indigo-700 text-xs font-bold
-          rounded-lg hover:bg-indigo-50 transition-colors shadow-sm"
+        className="px-3 py-1.5 bg-white dark:bg-gray-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold
+          rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 transition-colors shadow-sm"
       >
         Refresh Now
       </button>
@@ -246,7 +246,7 @@ const CTAButton: React.FC<{
   const handleMsg = async () => { setState('loading'); await onMessage(match); setState('idle'); };
 
   const spinner = (
-    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+    <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
   );
 
   if (match.connection_status === 'connected') {
@@ -263,7 +263,7 @@ const CTAButton: React.FC<{
   if (match.connection_status === 'pending_sent') {
     return (
       <div className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2
-        bg-amber-500/15 border border-amber-500/30 text-amber-400 text-sm font-medium rounded-xl">
+        bg-amber-500/15 border dark:border-gray-700 border-amber-500/30 text-amber-400 text-sm font-medium rounded-xl">
         <Hourglass size={13} /><span>Request Sent</span>
       </div>
     );
@@ -315,7 +315,7 @@ const MatchCard: React.FC<{
 
   return (
     <div className="relative bg-gradient-to-br from-[#1e2d3d] to-[#1a2332]
-      border border-white/10 rounded-2xl overflow-hidden
+      border dark:border-gray-700 border-white/10 rounded-2xl overflow-hidden
       hover:border-indigo-500/40 transition-all duration-300
       hover:shadow-xl hover:shadow-indigo-900/20">
 
@@ -391,7 +391,7 @@ const MatchCard: React.FC<{
           <div className="flex flex-wrap gap-1.5 mt-3">
             {match.shared_traits.map(trait => (
               <span key={trait}
-                className="px-2 py-0.5 bg-indigo-500/15 border border-indigo-500/25
+                className="px-2 py-0.5 bg-indigo-500/15 border dark:border-gray-700 border-indigo-500/25
                   text-indigo-300 text-[10px] font-medium rounded-full">
                 ✦ {trait}
               </span>
@@ -420,7 +420,7 @@ const MatchCard: React.FC<{
               transition={{ duration: 0.2 }}
               className="overflow-hidden"
             >
-              <div className="mt-3 space-y-1.5 border-t border-white/5 pt-3">
+              <div className="mt-3 space-y-1.5 border-t dark:border-gray-700 border-white/5 pt-3">
                 <ScoreBar label="Lifestyle" value={match.compatibility.lifestyle} />
                 <ScoreBar label="Habits" value={match.compatibility.habits} />
                 <ScoreBar label="Social" value={match.compatibility.social} />
@@ -435,7 +435,7 @@ const MatchCard: React.FC<{
           <CTAButton match={match} onSendRequest={onSendRequest} onMessage={onMessage} />
           <Link to={`/rentmate/profile/${profile.user_id}`}
             className="shrink-0 flex items-center justify-center w-9 h-9
-              bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border border-white/10 rounded-xl transition-colors">
+              bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border dark:border-gray-700 border-white/10 rounded-xl transition-colors">
             <span className="text-slate-300 text-sm">👤</span>
           </Link>
         </div>
@@ -484,7 +484,7 @@ const EmptyState: React.FC = () => (
   <div className="flex flex-col items-center justify-center py-24 px-6 text-center">
     <div className="relative mb-6">
       <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-600/20
-        flex items-center justify-center border border-white/10">
+        flex items-center justify-center border dark:border-gray-700 border-white/10">
         <Sparkles size={36} className="text-indigo-400" strokeWidth={1.5} />
       </div>
       <div className="absolute -bottom-1 -right-1 w-8 h-8 bg-rose-600/80 rounded-full
@@ -507,13 +507,13 @@ const EmptyState: React.FC = () => (
       </Link>
       <Link to="/rentmate/profile/edit"
         className="flex items-center gap-2 px-5 py-2.5
-          bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border border-white/10 hover:border-indigo-500/40
+          bg-white dark:bg-gray-800/5 hover:bg-white dark:bg-gray-800/10 border dark:border-gray-700 border-white/10 hover:border-indigo-500/40
           text-slate-300 hover:text-white text-sm font-semibold rounded-xl transition-all">
         <SlidersHorizontal size={16} />
         Complete My Profile
       </Link>
     </div>
-    <p className="text-xs text-slate-600 mt-6 max-w-[280px]">
+    <p className="text-xs text-slate-600 dark:text-slate-400 mt-6 max-w-[280px]">
       Tip: A fully completed profile gets significantly higher compatibility scores
     </p>
   </div>
@@ -735,7 +735,7 @@ const MatchesPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-bold text-white">Your Matches</h1>
                 {!isLoading && displayMatches.length > 0 && (
-                  <span className="px-2 py-0.5 bg-rose-500/20 border border-rose-500/30
+                  <span className="px-2 py-0.5 bg-rose-500/20 border dark:border-gray-700 border-rose-500/30
                     text-rose-400 text-xs font-bold rounded-full">
                     {displayMatches.length}
                   </span>
@@ -753,7 +753,7 @@ const MatchesPage: React.FC = () => {
           <div className="flex flex-col items-end gap-1.5">
             <div className="flex items-center gap-2">
               {/* Sort tabs — Best Match / Newest (client-side re-sort) */}
-              <div className="flex items-center gap-1 bg-white dark:bg-gray-800/5 border border-white/10 rounded-xl p-1">
+              <div className="flex items-center gap-1 bg-white dark:bg-gray-800/5 border dark:border-gray-700 border-white/10 rounded-xl p-1">
                 <button
                   onClick={() => handleSortChange('score')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -783,9 +783,9 @@ const MatchesPage: React.FC = () => {
                 whileTap={!isRefreshDisabled ? { scale: 0.93 } : {}}
                 title="Shuffle — see profiles in a new random order"
                 className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium
-                  border transition-all ${
+                  border dark:border-gray-700 transition-all ${
                     isRefreshDisabled
-                      ? 'bg-white dark:bg-gray-800/5 border-white/10 text-slate-600 cursor-not-allowed'
+                      ? 'bg-white dark:bg-gray-800/5 border-white/10 text-slate-600 dark:text-slate-400 cursor-not-allowed'
                       : 'bg-white dark:bg-gray-800/5 border-white/10 text-slate-300 hover:bg-white dark:bg-gray-800/10 hover:text-white hover:border-indigo-500/40'
                   }`}
               >
@@ -804,7 +804,7 @@ const MatchesPage: React.FC = () => {
             </div>
 
             {/* Last refreshed timestamp */}
-            <p className="text-[11px] text-slate-600 flex items-center gap-1">
+            <p className="text-[11px] text-slate-600 dark:text-slate-400 flex items-center gap-1">
               <Clock size={9} />
               Last updated: {timeAgoFromDate(lastRefreshed)}
             </p>
@@ -893,7 +893,7 @@ const MatchesPage: React.FC = () => {
                 },
               ].map(stat => (
                 <div key={stat.label}
-                  className={`${stat.bg} border border-white/5 rounded-2xl p-3 text-center`}>
+                  className={`${stat.bg} border dark:border-gray-700 border-white/5 rounded-2xl p-3 text-center`}>
                   <stat.icon size={16} className={`${stat.color} mx-auto mb-1`} />
                   <div className={`text-xl font-bold ${stat.color}`}>{stat.value}</div>
                   <div className="text-[10px] text-slate-500 mt-0.5">{stat.label}</div>

@@ -68,7 +68,7 @@ const RentMateNav: React.FC = () => {
   };
 
   return (
-    <div className="sticky top-[72px] z-40 bg-white dark:bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-gray-700 mb-6">
+    <div className="sticky top-[72px] z-40 bg-white dark:bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-sm border-b dark:border-gray-700 border-slate-200 dark:border-gray-700 mb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="flex items-center gap-1 overflow-x-auto scrollbar-none" aria-label="RentMate navigation">
           {NAV_TABS.map((tab) => {
@@ -78,10 +78,10 @@ const RentMateNav: React.FC = () => {
               <NavLink
                 key={tab.path}
                 to={tab.path}
-                className={`relative flex items-center gap-2 px-4 py-3.5 text-sm font-medium whitespace-nowrap transition-colors border-b-2 -mb-px ${
+                className={`relative flex items-center gap-2 px-4 py-3.5 text-sm font-medium whitespace-nowrap transition-colors border-b dark:border-gray-700-2 -mb-px ${
                   active
                     ? 'border-indigo-600 text-indigo-600 dark:text-indigo-400 dark:border-indigo-400'
-                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-600'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300 dark:text-slate-300 dark:hover:text-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600'
                 }`}
               >
                 <tab.icon size={16} className="flex-shrink-0" />

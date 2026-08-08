@@ -309,7 +309,7 @@ const RoommateOnboarding: React.FC = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-indigo-600 mx-auto"></div>
           <p className="mt-4 text-gray-600 dark:text-gray-300">Checking your profile...</p>
         </div>
       </div>
@@ -351,7 +351,7 @@ const RoommateOnboarding: React.FC = () => {
         {/* Form Card */}
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8">
           {error && (
-            <div className="mb-6 bg-red-50 border-l-4 border-red-500 p-4 rounded">
+            <div className="mb-6 bg-red-50 dark:bg-red-900/30 border-l dark:border-gray-700-4 border-red-500 p-4 rounded">
               <div className="flex">
                 <div className="flex-shrink-0">
                   <svg className="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
@@ -359,7 +359,7 @@ const RoommateOnboarding: React.FC = () => {
                   </svg>
                 </div>
                 <div className="ml-3">
-                  <p className="text-sm text-red-700">{error}</p>
+                  <p className="text-sm text-red-700 dark:text-red-300">{error}</p>
                 </div>
               </div>
             </div>
@@ -381,7 +381,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="firstName"
                       value={formData.firstName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -395,7 +395,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="lastName"
                       value={formData.lastName}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -411,7 +411,7 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="18"
                       max="100"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -424,7 +424,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="gender"
                       value={formData.gender}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Gender</option>
@@ -445,7 +445,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.phoneNumber}
                       onChange={handleInputChange}
                       placeholder="+91 XXXXX XXXXX"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -468,7 +468,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.currentCity}
                       onChange={handleInputChange}
                       placeholder="e.g., Mumbai"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -483,7 +483,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.preferredCity}
                       onChange={handleInputChange}
                       placeholder="e.g., Pune"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -498,7 +498,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.preferredArea}
                       onChange={handleInputChange}
                       placeholder="e.g., Koregaon Park, Viman Nagar"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
 
@@ -513,7 +513,7 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="0"
                       step="1000"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -529,7 +529,7 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       min="0"
                       step="1000"
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     />
                   </div>
@@ -544,7 +544,7 @@ const RoommateOnboarding: React.FC = () => {
                       value={formData.moveInDate}
                       onChange={handleInputChange}
                       min={new Date().toISOString().split('T')[0]}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     />
                   </div>
                 </div>
@@ -565,7 +565,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="roomType"
                       value={formData.roomType}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Room Type</option>
@@ -586,7 +586,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="sharingPreference"
                       value={formData.sharingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Sharing Preference</option>
@@ -605,7 +605,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="furnishingPreference"
                       value={formData.furnishingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Furnishing</option>
                       <option value="fully_furnished">Fully Furnished</option>
@@ -632,7 +632,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="occupation"
                       value={formData.occupation}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Occupation</option>
@@ -652,7 +652,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="workSchedule"
                       value={formData.workSchedule}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Work Schedule</option>
                       <option value="day_shift">Day Shift (9 AM - 6 PM)</option>
@@ -670,7 +670,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="sleepSchedule"
                       value={formData.sleepSchedule}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Sleep Schedule</option>
@@ -688,7 +688,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="foodPreference"
                       value={formData.foodPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Food Preference</option>
@@ -708,7 +708,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="cookingHabits"
                       value={formData.cookingHabits}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="">Select Cooking Habits</option>
                       <option value="cook_daily">Cook Daily</option>
@@ -735,7 +735,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="smokingPreference"
                       value={formData.smokingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -754,7 +754,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="drinkingPreference"
                       value={formData.drinkingPreference}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -773,7 +773,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="petFriendly"
                       value={formData.petFriendly}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Preference</option>
@@ -801,7 +801,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="personalityType"
                       value={formData.personalityType}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     >
                       <option value="">Select Personality Type</option>
@@ -860,7 +860,7 @@ const RoommateOnboarding: React.FC = () => {
                       onChange={handleInputChange}
                       rows={6}
                       placeholder="Tell potential roommates about yourself, your interests, daily routine, and what you're looking for in a roommate..."
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                       required
                     ></textarea>
                     <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">{formData.bio.length} characters</p>
@@ -874,7 +874,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="privacyLevel"
                       value={formData.privacyLevel}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
                     >
                       <option value="public">Public (Anyone can see my profile)</option>
                       <option value="moderate">Moderate (Only matched users can see details)</option>
@@ -888,7 +888,7 @@ const RoommateOnboarding: React.FC = () => {
                       name="showPhoneNumber"
                       checked={formData.showPhoneNumber}
                       onChange={handleInputChange}
-                      className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 dark:border-gray-600 rounded"
+                      className="h-4 w-4 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500 border-gray-300 dark:border-gray-600 rounded"
                     />
                     <label className="ml-2 block text-sm text-gray-700 dark:text-gray-300">
                       Show phone number to matched users
@@ -926,7 +926,7 @@ const RoommateOnboarding: React.FC = () => {
                 >
                   {loading ? (
                     <>
-                      <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                      <div className="animate-spin rounded-full h-5 w-5 border-b dark:border-gray-700-2 border-white"></div>
                       <span>Creating Profile...</span>
                     </>
                   ) : (

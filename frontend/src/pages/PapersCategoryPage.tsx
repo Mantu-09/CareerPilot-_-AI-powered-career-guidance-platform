@@ -39,9 +39,9 @@ const CATEGORY_CONFIG: Record<string, {
 const DifficultyBadge: React.FC<{ difficulty?: string }> = ({ difficulty }) => {
   if (!difficulty) return null;
   const map: Record<string, string> = {
-    easy: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
-    medium: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
-    hard: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+    easy: 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 dark:bg-emerald-900/40 dark:text-emerald-300',
+    medium: 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 dark:bg-amber-900/40 dark:text-amber-300',
+    hard: 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 dark:bg-red-900/40 dark:text-red-300',
   };
   return (
     <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${map[difficulty] || 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400'}`}>
@@ -52,7 +52,7 @@ const DifficultyBadge: React.FC<{ difficulty?: string }> = ({ difficulty }) => {
 
 // ─── Skeleton Card ────────────────────────────────────────────────────────────
 const SkeletonCard = () => (
-  <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 animate-pulse">
+  <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border dark:border-gray-700 border-gray-100 dark:border-gray-700 animate-pulse">
     <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-3" />
     <div className="h-3 bg-gray-200 dark:bg-gray-700 rounded w-1/2 mb-4" />
     <div className="flex gap-2 mb-4">
@@ -175,7 +175,7 @@ const PracticeStartModal: React.FC<{
             ))}
           </div>
         </div>
-        <div className="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-xl p-3 mb-5 flex items-start gap-2">
+        <div className="bg-amber-50 dark:bg-amber-950/30 border dark:border-gray-700 border-amber-200 dark:border-amber-800 rounded-xl p-3 mb-5 flex items-start gap-2">
           <AlertCircle size={15} className="text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
           <p className="text-amber-700 dark:text-amber-300 text-xs">⚠️ Once started, the timer cannot be paused. Ensure you have a stable connection.</p>
         </div>
@@ -226,9 +226,9 @@ const PaperCard: React.FC<PaperCardProps> = ({
     competitive: 'bg-orange-600 hover:bg-orange-700',
   };
   const accentOutline: Record<string, string> = {
-    school: 'border-blue-500 text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950',
-    college: 'border-purple-500 text-purple-600 hover:bg-purple-50 dark:hover:bg-purple-950',
-    competitive: 'border-orange-500 text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950',
+    school: 'border-blue-500 text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 dark:hover:bg-blue-950',
+    college: 'border-purple-500 text-purple-600 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30 dark:bg-purple-900/30 dark:hover:bg-purple-950',
+    competitive: 'border-orange-500 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/30 dark:bg-orange-900/30 dark:hover:bg-orange-950',
   };
 
   return (
@@ -245,7 +245,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
           <button
             id={`bookmark-${paper.id}`}
             onClick={(e) => { e.stopPropagation(); onBookmark(paper.id); }}
-            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${bookmarked ? 'bg-indigo-100 text-indigo-600 dark:bg-indigo-900/50 dark:text-indigo-400' : 'text-gray-400 hover:text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'}`}
+            className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all ${bookmarked ? 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 dark:bg-indigo-900/50 dark:text-indigo-400' : 'text-gray-400 hover:text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/30'}`}
             title={bookmarked ? 'Remove bookmark' : 'Bookmark paper'}
           >
             {bookmarked ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
@@ -319,7 +319,7 @@ const PaperCard: React.FC<PaperCardProps> = ({
       <div className="px-3 pb-3 flex gap-2 relative" onClick={(e) => e.stopPropagation()}>
         {/* VIEW */}
         <button id={`view-${paper.id}`} onClick={() => onView(paper)}
-          className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border-2 text-xs font-semibold transition-all ${accentOutline[category] || 'border-indigo-500 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950'}`}
+          className={`flex-1 flex items-center justify-center gap-1 py-2 rounded-xl border-2 text-xs font-semibold transition-all ${accentOutline[category] || 'border-indigo-500 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-950'}`}
           title="View PDF">
           <Eye size={13} /> View
         </button>
@@ -332,14 +332,14 @@ const PaperCard: React.FC<PaperCardProps> = ({
             <Download size={13} /> DL {hasHindi && <ChevronDown size={11} className="ml-0.5" />}
           </button>
           {downloadOpenId === paper.id && (
-            <div className="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border border-gray-100 dark:border-gray-700 overflow-hidden z-50">
+            <div className="absolute bottom-full mb-2 left-0 right-0 bg-white dark:bg-gray-800 rounded-xl shadow-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 overflow-hidden z-50">
               <button onClick={() => { onDownload(paper, 'en'); setDownloadOpenId(null); }}
-                className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-950/30 text-left transition-colors">
+                className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 dark:hover:bg-blue-950/30 text-left transition-colors">
                 📄 English PDF
               </button>
               {hasHindi && (
                 <button onClick={() => { onDownload(paper, 'hi'); setDownloadOpenId(null); }}
-                  className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-orange-950/30 text-left border-t border-gray-100 dark:border-gray-700 transition-colors">
+                  className="w-full flex items-center gap-2 px-3 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-orange-50 dark:hover:bg-orange-900/30 dark:bg-orange-900/30 dark:hover:bg-orange-950/30 text-left border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 transition-colors">
                   📄 Hindi PDF
                 </button>
               )}
@@ -459,7 +459,7 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
 
           {/* Practice Section */}
           {(paper as any).hasDigitalExam && (
-            <div className="bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 rounded-2xl p-5">
+            <div className="bg-violet-50 dark:bg-violet-950/30 border dark:border-gray-700 border-violet-200 dark:border-violet-800 rounded-2xl p-5">
               <h3 className="text-sm font-bold text-violet-800 dark:text-violet-300 mb-3 flex items-center gap-2">
                 <PlayCircle size={14} /> Practice Exam
               </h3>
@@ -481,7 +481,7 @@ const PaperDetailModal: React.FC<DetailModalProps> = ({ paper, category, onClose
                 <span className="text-sm text-gray-600 dark:text-gray-400 self-center">Language:</span>
                 <div className="flex gap-2">
                   {(['en', 'hi'] as const).map((l) => (
-                    <button key={l} onClick={() => setLang(l)} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${lang === l ? 'bg-violet-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-600'}`}>
+                    <button key={l} onClick={() => setLang(l)} className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${lang === l ? 'bg-violet-600 text-white' : 'bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 border dark:border-gray-700 border-gray-200 dark:border-gray-600'}`}>
                       {l === 'en' ? '🇬🇧 English' : '🇮🇳 Hindi'}
                     </button>
                   ))}
@@ -718,7 +718,7 @@ const PapersCategoryPage: React.FC = () => {
           )}
         </span>
         {activeFilterCount > 0 && (
-          <button onClick={clearFilters} className="text-xs text-red-500 hover:text-red-600 font-medium">Clear all</button>
+          <button onClick={clearFilters} className="text-xs text-red-500 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 font-medium">Clear all</button>
         )}
       </div>
 
@@ -732,7 +732,7 @@ const PapersCategoryPage: React.FC = () => {
               {['10', '11', '12'].map(cls => (
                 <button key={cls} id={`filter-class-${cls}`}
                   onClick={() => setFilter('classLevel', getFilter('classLevel') === cls ? '' : cls)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${getFilter('classLevel') === cls ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border dark:border-gray-700 ${getFilter('classLevel') === cls ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
                 >Class {cls}</button>
               ))}
             </div>
@@ -745,7 +745,7 @@ const PapersCategoryPage: React.FC = () => {
               {[['science', 'Science'], ['commerce', 'Commerce'], ['arts', 'Arts']].map(([val, label]) => (
                 <button key={val} id={`filter-stream-${val}`}
                   onClick={() => setFilter('stream', getFilter('stream') === val ? '' : val)}
-                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border ${getFilter('stream') === val ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all border dark:border-gray-700 ${getFilter('stream') === val ? 'bg-blue-600 border-blue-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-blue-400'}`}
                 >{label}</button>
               ))}
             </div>
@@ -755,7 +755,7 @@ const PapersCategoryPage: React.FC = () => {
           <div>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Board</label>
             <select id="filter-board" value={getFilter('board')} onChange={e => setFilter('board', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent">
               <option value="">All Boards</option>
               {boards.filter(b => b.type === 'central' || b.type === 'state').map(b => (
                 <option key={b.id} value={b.slug}>{b.shortName}</option>
@@ -771,7 +771,7 @@ const PapersCategoryPage: React.FC = () => {
           <div>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Course</label>
             <select id="filter-course" value={getFilter('examType')} onChange={e => setFilter('examType', e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+              className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent">
               <option value="">All Courses</option>
               {['btech', 'bca', 'mba', 'mca', 'bsc', 'bcom', 'ba'].map(c => (
                 <option key={c} value={c}>{c.toUpperCase()}</option>
@@ -785,7 +785,7 @@ const PapersCategoryPage: React.FC = () => {
               {[1,2,3,4,5,6,7,8].map(sem => (
                 <button key={sem} id={`filter-sem-${sem}`}
                   onClick={() => setFilter('semester', getFilter('semester') === String(sem) ? '' : String(sem))}
-                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-all border ${getFilter('semester') === String(sem) ? 'bg-purple-600 border-purple-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-purple-400'}`}
+                  className={`w-9 h-9 rounded-lg text-sm font-medium transition-all border dark:border-gray-700 ${getFilter('semester') === String(sem) ? 'bg-purple-600 border-purple-600 text-white' : 'border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:border-purple-400'}`}
                 >{sem}</button>
               ))}
             </div>
@@ -798,7 +798,7 @@ const PapersCategoryPage: React.FC = () => {
         <div>
           <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Exam</label>
           <select id="filter-exam" value={getFilter('examType')} onChange={e => setFilter('examType', e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent">
+            className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-orange-500 focus:border-transparent">
             <option value="">All Exams</option>
             <optgroup label="Engineering">
               <option value="jee-main">JEE Main</option>
@@ -825,7 +825,7 @@ const PapersCategoryPage: React.FC = () => {
       <div>
         <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Subject</label>
         <select id="filter-subject" value={getFilter('subject')} onChange={e => setFilter('subject', e.target.value)}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+          className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
           <option value="">All Subjects</option>
           {subjects.map(s => <option key={s.id} value={s.slug}>{s.name}</option>)}
         </select>
@@ -834,7 +834,7 @@ const PapersCategoryPage: React.FC = () => {
       <div>
         <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Year</label>
         <select id="filter-year" value={getFilter('year')} onChange={e => setFilter('year', e.target.value)}
-          className="w-full px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+          className="w-full px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
           <option value="">All Years</option>
           {yearOptions.map(y => <option key={y} value={y}>{y}</option>)}
         </select>
@@ -891,7 +891,7 @@ const PapersCategoryPage: React.FC = () => {
         <div className="flex gap-8">
           {/* Sidebar — desktop */}
           <aside className="hidden lg:block w-72 flex-shrink-0">
-            <div className="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-6">
+            <div className="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <FilterSidebar />
             </div>
           </aside>
@@ -907,7 +907,7 @@ const PapersCategoryPage: React.FC = () => {
                 <select
                   value={sortBy}
                   onChange={e => { setSortBy(e.target.value); setFilter('sort', e.target.value); }}
-                  className="px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500"
+                  className="px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300 focus:ring-2 focus:ring-indigo-500"
                 >
                   <option value="year">Newest First</option>
                   <option value="downloads">Most Downloaded</option>
@@ -915,7 +915,7 @@ const PapersCategoryPage: React.FC = () => {
                 </select>
                 <button
                   onClick={() => setSidebarOpen(true)}
-                  className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300"
+                  className="lg:hidden flex items-center gap-2 px-3 py-2 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300"
                 >
                   <SlidersHorizontal size={16} />
                   Filters {activeFilterCount > 0 && <span className="bg-indigo-600 text-white rounded-full w-5 h-5 text-xs flex items-center justify-center">{activeFilterCount}</span>}
@@ -967,7 +967,7 @@ const PapersCategoryPage: React.FC = () => {
                     {examStarting === paper.id && (
                       <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center">
                         <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 flex flex-col items-center gap-4">
-                          <Loader2 className="animate-spin text-indigo-600" size={32} />
+                          <Loader2 className="animate-spin text-indigo-600 dark:text-indigo-400" size={32} />
                           <p className="font-semibold text-gray-800 dark:text-gray-100">Starting exam...</p>
                         </div>
                       </div>
@@ -981,7 +981,7 @@ const PapersCategoryPage: React.FC = () => {
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mt-10">
                 <button onClick={() => handlePageChange(currentPage - 1)} disabled={currentPage === 1}
-                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
+                  className="w-10 h-10 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
                   <ChevronLeft size={18} />
                 </button>
                 {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -990,13 +990,13 @@ const PapersCategoryPage: React.FC = () => {
                   if (page > totalPages) return null;
                   return (
                     <button key={page} onClick={() => handlePageChange(page)}
-                      className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${page === currentPage ? 'bg-indigo-600 text-white shadow-md' : 'border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}>
+                      className={`w-10 h-10 rounded-xl text-sm font-medium transition-all ${page === currentPage ? 'bg-indigo-600 text-white shadow-md' : 'border dark:border-gray-700 border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}>
                       {page}
                     </button>
                   );
                 })}
                 <button onClick={() => handlePageChange(currentPage + 1)} disabled={currentPage === totalPages}
-                  className="w-10 h-10 rounded-xl border border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
+                  className="w-10 h-10 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-600 flex items-center justify-center text-gray-600 dark:text-gray-400 disabled:opacity-40 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-all">
                   <ChevronRight size={18} />
                 </button>
               </div>

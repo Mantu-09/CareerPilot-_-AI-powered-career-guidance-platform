@@ -111,7 +111,7 @@ const TeacherCategoryPage: React.FC = () => {
 
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <RefreshCw className="h-10 w-10 animate-spin text-primary-600" />
+              <RefreshCw className="h-10 w-10 animate-spin text-primary-600 dark:text-primary-400" />
             </div>
           ) : teachers.length === 0 ? (
             <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700">
@@ -133,7 +133,7 @@ const TeacherCategoryPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border transition-all cursor-pointer overflow-hidden flex flex-col h-full"
+                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm hover:shadow-xl dark:border-gray-700 border dark:border-gray-700 transition-all cursor-pointer overflow-hidden flex flex-col h-full"
                   onClick={() => navigate(`/teachers/${teacher.id}`)}
                 >
                   <div className="p-6 flex flex-col items-center border-b dark:border-gray-700 relative">
@@ -191,7 +191,7 @@ const TeacherCategoryPage: React.FC = () => {
                     <span className="text-sm font-medium text-primary-600 dark:text-primary-400 uppercase tracking-wider">
                       {teacher.teaching_mode}
                     </span>
-                    <ArrowRight size={18} className="text-gray-400 group-hover:text-primary-600 transform group-hover:translate-x-1 transition-all" />
+                    <ArrowRight size={18} className="text-gray-400 group-hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 transform group-hover:translate-x-1 transition-all" />
                   </div>
                 </motion.div>
               ))}

@@ -5,11 +5,11 @@ import { useAuth } from '../../context/AuthContext';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 
 const statusColors: Record<string, string> = {
-  pending:   'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400',
-  responded: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
-  scheduled: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400',
+  pending:   'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 dark:bg-amber-900/30 dark:text-amber-400',
+  responded: 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 dark:bg-green-900/30 dark:text-green-400',
+  scheduled: 'bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 dark:bg-blue-900/30 dark:text-blue-400',
   completed: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 dark:bg-gray-700 dark:text-gray-400',
-  cancelled: 'bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400',
+  cancelled: 'bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 dark:bg-red-900/30 dark:text-red-400',
 };
 
 const typeLabels: Record<string, string> = {
@@ -81,14 +81,14 @@ const MyInquiriesPage: React.FC = () => {
 
         {loading ? (
           <div className="flex justify-center py-20">
-            <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
           </div>
         ) : error ? (
-          <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
+          <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
             {error}
           </div>
         ) : inquiries.length === 0 ? (
-          <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-12 text-center">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-800 p-12 text-center">
             <div className="text-5xl mb-4">💬</div>
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">No Inquiries Yet</h3>
             <p className="text-gray-500 dark:text-gray-400 mb-6">
@@ -136,11 +136,11 @@ const MyInquiriesPage: React.FC = () => {
                     layout
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className={`bg-white dark:bg-gray-900 rounded-2xl border ${hasResponse ? 'border-green-300 dark:border-green-800' : 'border-gray-100 dark:border-gray-800'} overflow-hidden shadow-sm`}
+                    className={`bg-white dark:bg-gray-900 rounded-2xl border dark:border-gray-700 ${hasResponse ? 'border-green-300 dark:border-green-800' : 'border-gray-100 dark:border-gray-800'} overflow-hidden shadow-sm`}
                   >
                     {/* New response badge */}
                     {hasResponse && (
-                      <div className="bg-green-50 dark:bg-green-900/30 border-b border-green-200 dark:border-green-800 px-4 py-1.5 flex items-center gap-2">
+                      <div className="bg-green-50 dark:bg-green-900/30 border-b dark:border-gray-700 border-green-200 dark:border-green-800 px-4 py-1.5 flex items-center gap-2">
                         <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                         <span className="text-xs font-semibold text-green-700 dark:text-green-400">Owner has responded</span>
                       </div>
@@ -154,7 +154,7 @@ const MyInquiriesPage: React.FC = () => {
                             {propertyId ? (
                               <Link
                                 to={`/accommodation/${propertyId}`}
-                                className="font-semibold text-gray-900 dark:text-white text-sm hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                className="font-semibold text-gray-900 dark:text-white text-sm hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400 dark:hover:text-indigo-400 transition-colors"
                               >
                                 {propertyName} ↗
                               </Link>
@@ -196,7 +196,7 @@ const MyInquiriesPage: React.FC = () => {
 
                       {/* Owner response — highlighted prominently */}
                       {hasResponse && (
-                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/10 border border-green-200 dark:border-green-800 rounded-xl p-4">
+                        <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/10 border dark:border-gray-700 border-green-200 dark:border-green-800 rounded-xl p-4">
                           <div className="flex items-center gap-2 mb-2">
                             <div className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
                               <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -225,7 +225,7 @@ const MyInquiriesPage: React.FC = () => {
                             exit={{ opacity: 0, height: 0 }}
                             className="mt-3 overflow-hidden"
                           >
-                            <div className="grid grid-cols-2 gap-2 pt-3 border-t border-gray-100 dark:border-gray-800">
+                            <div className="grid grid-cols-2 gap-2 pt-3 border-t dark:border-gray-700 border-gray-100 dark:border-gray-800">
                               {inquiry.preferred_visit_date && (
                                 <div className="bg-blue-50 dark:bg-blue-900/20 rounded-lg p-2.5">
                                   <p className="text-xs text-gray-500 dark:text-gray-400">Preferred Visit</p>

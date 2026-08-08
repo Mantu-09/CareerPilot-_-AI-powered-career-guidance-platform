@@ -224,8 +224,8 @@ const PGOwnerOnboarding: React.FC = () => {
     return (
       <div className="min-h-screen bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 flex items-center justify-center p-4">
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 max-w-md text-center">
-          <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="w-10 h-10 text-green-600" />
+          <div className="w-20 h-20 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-green-600 dark:text-green-400" />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Application Submitted!</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -266,7 +266,7 @@ const PGOwnerOnboarding: React.FC = () => {
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center">
               <div className={`flex items-center gap-2 ${
-                currentStep >= step.id ? 'text-orange-600' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
+                currentStep >= step.id ? 'text-orange-600 dark:text-orange-400' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'
               }`}>
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                   currentStep >= step.id 
@@ -293,7 +293,7 @@ const PGOwnerOnboarding: React.FC = () => {
         {/* Form Content */}
         <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-6 md:p-8">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-center gap-3 text-red-700">
+            <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/30 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl flex items-center gap-3 text-red-700 dark:text-red-300">
               <AlertCircle className="w-5 h-5" />
               {error}
             </div>
@@ -312,7 +312,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -323,7 +323,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -337,7 +337,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -349,7 +349,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     value={formData.experience}
                     onChange={handleInputChange}
                     min="0"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -364,7 +364,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     maxLength={12}
                     placeholder="XXXX XXXX XXXX"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -377,7 +377,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     maxLength={10}
                     placeholder="ABCDE1234F"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   />
                 </div>
               </div>
@@ -397,7 +397,7 @@ const PGOwnerOnboarding: React.FC = () => {
                   value={formData.pgName}
                   onChange={handleInputChange}
                   placeholder="e.g., Sunshine PG for Boys"
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   required
                 />
               </div>
@@ -409,7 +409,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="pgType"
                     value={formData.pgType}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   >
                     <option value="boys">Boys Only</option>
                     <option value="girls">Girls Only</option>
@@ -422,7 +422,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="propertyType"
                     value={formData.propertyType}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   >
                     <option value="apartment">Apartment</option>
                     <option value="pg">PG</option>
@@ -440,7 +440,7 @@ const PGOwnerOnboarding: React.FC = () => {
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Enter complete address with building name, street, etc."
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   required
                 />
               </div>
@@ -453,7 +453,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="city"
                     value={formData.city}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -463,7 +463,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="state"
                     value={formData.state}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   >
                     <option value="">Select State</option>
@@ -480,7 +480,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     value={formData.pincode}
                     onChange={handleInputChange}
                     maxLength={6}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -495,7 +495,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     value={formData.landmark}
                     onChange={handleInputChange}
                     placeholder="e.g., Near Metro Station"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   />
                 </div>
                 <div>
@@ -507,7 +507,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     onChange={handleInputChange}
                     min="1"
                     placeholder="e.g., 20"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -521,7 +521,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     min="0"
                     max={formData.totalRooms || undefined}
                     placeholder="e.g., 5"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -545,7 +545,7 @@ const PGOwnerOnboarding: React.FC = () => {
                           setFormData(prev => ({ ...prev, nearbyPlaces: updated }));
                         }}
                         placeholder="e.g., Punjab University"
-                        className="flex-1 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                        className="flex-1 px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                       />
                       <input
                         type="text"
@@ -556,7 +556,7 @@ const PGOwnerOnboarding: React.FC = () => {
                           setFormData(prev => ({ ...prev, nearbyPlaces: updated }));
                         }}
                         placeholder="e.g., 2 km"
-                        className="w-32 px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                        className="w-32 px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                       />
                       <button
                         type="button"
@@ -566,7 +566,7 @@ const PGOwnerOnboarding: React.FC = () => {
                             nearbyPlaces: prev.nearbyPlaces.filter((_, i) => i !== index)
                           }));
                         }}
-                        className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        className="p-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 dark:hover:bg-red-900/20 rounded-lg transition-colors"
                       >
                         <Trash2 className="w-5 h-5" />
                       </button>
@@ -580,7 +580,7 @@ const PGOwnerOnboarding: React.FC = () => {
                         nearbyPlaces: [...prev.nearbyPlaces, { name: '', distance: '' }]
                       }));
                     }}
-                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-orange-600 border border-orange-300 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-900/20 transition-colors"
+                    className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-orange-600 dark:text-orange-400 border dark:border-gray-700 border-orange-300 dark:border-orange-700 rounded-xl hover:bg-orange-50 dark:hover:bg-orange-900/30 dark:bg-orange-900/30 dark:hover:bg-orange-900/20 transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     Add Nearby Place
@@ -605,7 +605,7 @@ const PGOwnerOnboarding: React.FC = () => {
                       onClick={() => toggleAmenity(amenity.id)}
                       className={`flex items-center gap-2 p-3 rounded-xl border-2 transition-all ${
                         formData.amenities.includes(amenity.id)
-                          ? 'border-orange-500 bg-orange-50 text-orange-700'
+                          ? 'border-orange-500 bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300'
                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:border-gray-600'
                       }`}
                     >
@@ -643,7 +643,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     name="foodIncluded"
                     checked={formData.foodIncluded}
                     onChange={handleInputChange}
-                    className="w-5 h-5 text-orange-600 border-gray-300 dark:border-gray-600 rounded focus:ring-orange-500"
+                    className="w-5 h-5 text-orange-600 dark:text-orange-400 border-gray-300 dark:border-gray-600 rounded focus:ring-orange-500"
                   />
                   <span className="font-medium text-gray-700 dark:text-gray-300">Food/Meals Included</span>
                 </label>
@@ -680,7 +680,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     value={formData.priceRangeMin}
                     onChange={handleInputChange}
                     placeholder="e.g., 5000"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -692,7 +692,7 @@ const PGOwnerOnboarding: React.FC = () => {
                     value={formData.priceRangeMax}
                     onChange={handleInputChange}
                     placeholder="e.g., 12000"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                    className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                     required
                   />
                 </div>
@@ -706,7 +706,7 @@ const PGOwnerOnboarding: React.FC = () => {
                   onChange={handleInputChange}
                   rows={4}
                   placeholder="Describe your PG/Hostel, its features, and what makes it special..."
-                  className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+                  className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-transparent"
                   required
                 />
               </div>
@@ -714,7 +714,7 @@ const PGOwnerOnboarding: React.FC = () => {
           )}
 
           {/* Navigation Buttons */}
-          <div className="flex justify-between mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+          <div className="flex justify-between mt-8 pt-6 border-t dark:border-gray-700 border-gray-200 dark:border-gray-700">
             <button
               onClick={prevStep}
               disabled={currentStep === 1}

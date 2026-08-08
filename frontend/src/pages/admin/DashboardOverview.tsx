@@ -321,7 +321,7 @@ const DashboardOverview: React.FC = () => {
     return (
       <div className="flex items-center justify-center h-96">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-primary-600"></div>
           <p className="text-gray-500 dark:text-gray-400">Loading dashboard...</p>
         </div>
       </div>
@@ -338,7 +338,7 @@ const DashboardOverview: React.FC = () => {
       isPositive: true,
       icon: Users,
       color: 'from-blue-500 to-blue-600',
-      bgLight: 'bg-blue-50',
+      bgLight: 'bg-blue-50 dark:bg-blue-900/30',
       sparkData: [30, 40, 35, 50, 49, 60, 70]
     },
     {
@@ -348,7 +348,7 @@ const DashboardOverview: React.FC = () => {
       isPositive: true,
       icon: Activity,
       color: 'from-green-500 to-green-600',
-      bgLight: 'bg-green-50',
+      bgLight: 'bg-green-50 dark:bg-green-900/30',
       sparkData: [40, 45, 42, 55, 58, 62, 68]
     },
     {
@@ -358,7 +358,7 @@ const DashboardOverview: React.FC = () => {
       isPositive: true,
       icon: Target,
       color: 'from-purple-500 to-purple-600',
-      bgLight: 'bg-purple-50',
+      bgLight: 'bg-purple-50 dark:bg-purple-900/30',
       sparkData: [20, 35, 45, 40, 55, 60, 75]
     },
     {
@@ -368,7 +368,7 @@ const DashboardOverview: React.FC = () => {
       isPositive: true,
       icon: GraduationCap,
       color: 'from-orange-500 to-orange-600',
-      bgLight: 'bg-orange-50',
+      bgLight: 'bg-orange-50 dark:bg-orange-900/30',
       sparkData: [25, 30, 28, 35, 40, 38, 45]
     },
     {
@@ -378,7 +378,7 @@ const DashboardOverview: React.FC = () => {
       isPositive: false,
       icon: Calendar,
       color: 'from-pink-500 to-pink-600',
-      bgLight: 'bg-pink-50',
+      bgLight: 'bg-pink-50 dark:bg-pink-900/30',
       sparkData: [50, 48, 45, 42, 40, 38, 35]
     },
     {
@@ -388,15 +388,15 @@ const DashboardOverview: React.FC = () => {
       isPositive: true,
       icon: DollarSign,
       color: 'from-emerald-500 to-emerald-600',
-      bgLight: 'bg-emerald-50',
+      bgLight: 'bg-emerald-50 dark:bg-emerald-900/30',
       sparkData: [30, 35, 40, 50, 55, 65, 80]
     }
   ];
 
   const quickActions = [
-    { label: 'Add User', icon: UserPlus, color: 'bg-blue-100 text-blue-600 hover:bg-blue-200' },
-    { label: 'View Reports', icon: FileText, color: 'bg-green-100 text-green-600 hover:bg-green-200' },
-    { label: 'Manage Teachers', icon: GraduationCap, color: 'bg-purple-100 text-purple-600 hover:bg-purple-200' },
+    { label: 'Add User', icon: UserPlus, color: 'bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 hover:bg-blue-200 dark:hover:bg-blue-800 dark:bg-blue-900/50' },
+    { label: 'View Reports', icon: FileText, color: 'bg-green-100 dark:bg-green-900/40 text-green-600 dark:text-green-400 hover:bg-green-200 dark:hover:bg-green-800 dark:bg-green-900/50' },
+    { label: 'Manage Teachers', icon: GraduationCap, color: 'bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 hover:bg-purple-200 dark:hover:bg-purple-800 dark:bg-purple-900/50' },
     { label: 'Settings', icon: Settings, color: 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600' }
   ];
 
@@ -419,7 +419,7 @@ const DashboardOverview: React.FC = () => {
             whileTap={{ scale: 0.95 }}
             onClick={fetchDashboardStats}
             disabled={refreshing}
-            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
           >
             <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
@@ -435,14 +435,14 @@ const DashboardOverview: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: index * 0.1 }}
-            className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300"
+            className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300"
           >
             <div className="flex items-start justify-between mb-4">
               <div className={`p-3 rounded-xl bg-gradient-to-br ${stat.color}`}>
                 <stat.icon className="w-6 h-6 text-white" />
               </div>
               <span className={`flex items-center gap-1 text-sm font-medium ${
-                stat.isPositive ? 'text-green-600' : 'text-red-600'
+                stat.isPositive ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
               }`}>
                 {stat.isPositive ? (
                   <ArrowUpRight className="w-4 h-4" />
@@ -456,7 +456,7 @@ const DashboardOverview: React.FC = () => {
               <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</h3>
               <p className="text-sm text-gray-500 dark:text-gray-400">{stat.title}</p>
             </div>
-            <div className="mt-4 pt-4 border-t border-gray-100 dark:border-gray-700">
+            <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700">
               <MiniLineChart 
                 data={stat.sparkData} 
                 color={stat.isPositive ? '#10b981' : '#ef4444'} 
@@ -472,7 +472,7 @@ const DashboardOverview: React.FC = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3, delay: 0.3 }}
-        className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+        className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
       >
         <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Quick Actions</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -497,14 +497,14 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.4 }}
-          className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="lg:col-span-2 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Weekly Signups</h2>
               <p className="text-sm text-gray-500 dark:text-gray-400">User registrations over the past week</p>
             </div>
-            <div className="flex items-center gap-2 text-green-600 bg-green-50 px-3 py-1 rounded-full">
+            <div className="flex items-center gap-2 text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-full">
               <TrendingUp className="w-4 h-4" />
               <span className="text-sm font-medium">+18.4%</span>
             </div>
@@ -521,7 +521,7 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.5 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">Platform Health</h2>
           <div className="space-y-6">
@@ -530,7 +530,7 @@ const DashboardOverview: React.FC = () => {
                 <CircularProgress value={stats.platformHealth.uptime} color="#10b981" />
                 <div>
                   <p className="text-sm font-medium text-gray-900 dark:text-white">Uptime</p>
-                  <p className="text-2xl font-bold text-green-600">{stats.platformHealth.uptime}%</p>
+                  <p className="text-2xl font-bold text-green-600 dark:text-green-400">{stats.platformHealth.uptime}%</p>
                 </div>
               </div>
             </div>
@@ -550,11 +550,11 @@ const DashboardOverview: React.FC = () => {
                 <p className="text-lg font-bold text-gray-900 dark:text-white">{stats.platformHealth.errorRate}%</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 p-4 bg-blue-50 rounded-xl">
-              <Activity className="w-5 h-5 text-blue-600" />
+            <div className="flex items-center gap-2 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-xl">
+              <Activity className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <div>
-                <p className="text-sm text-blue-600">Active Connections</p>
-                <p className="text-xl font-bold text-blue-700">{stats.platformHealth.activeConnections}</p>
+                <p className="text-sm text-blue-600 dark:text-blue-400">Active Connections</p>
+                <p className="text-xl font-bold text-blue-700 dark:text-blue-300">{stats.platformHealth.activeConnections}</p>
               </div>
             </div>
           </div>
@@ -568,7 +568,7 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.6 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">User Distribution</h2>
           <div className="space-y-4">
@@ -612,11 +612,11 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.7 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Top Colleges</h2>
-            <button className="text-sm text-primary-600 hover:text-primary-700">View All</button>
+            <button className="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 dark:text-primary-300">View All</button>
           </div>
           <div className="space-y-4">
             {stats.topColleges.map((college, index) => (
@@ -625,7 +625,7 @@ const DashboardOverview: React.FC = () => {
                   index === 0 ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300' :
                   index === 1 ? 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300' :
                   index === 2 ? 'bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300' :
-                  'bg-blue-50 text-blue-600'
+                  'bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'
                 }`}>
                   {index + 1}
                 </div>
@@ -655,11 +655,11 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.8 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">Recent Activity</h2>
-            <button className="text-sm text-primary-600 hover:text-primary-700">View All</button>
+            <button className="text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 dark:text-primary-300">View All</button>
           </div>
           <div className="space-y-4">
             {stats.recentActivity.slice(0, 5).map((activity) => (
@@ -684,21 +684,21 @@ const DashboardOverview: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3, delay: 0.9 }}
-          className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 p-6"
+          className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6"
         >
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-white">System Notifications</h2>
-            <span className="px-2 py-1 bg-red-100 text-red-600 text-xs font-medium rounded-full">
+            <span className="px-2 py-1 bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-400 text-xs font-medium rounded-full">
               {stats.notifications.length} new
             </span>
           </div>
           <div className="space-y-4">
             {stats.notifications.map((notification) => (
               <div key={notification.id} className={`flex items-start gap-4 p-3 rounded-lg ${
-                notification.type === 'success' ? 'bg-green-50' :
-                notification.type === 'warning' ? 'bg-yellow-50' :
-                notification.type === 'error' ? 'bg-red-50' :
-                'bg-blue-50'
+                notification.type === 'success' ? 'bg-green-50 dark:bg-green-900/30' :
+                notification.type === 'warning' ? 'bg-yellow-50 dark:bg-yellow-900/30' :
+                notification.type === 'error' ? 'bg-red-50 dark:bg-red-900/30' :
+                'bg-blue-50 dark:bg-blue-900/30'
               }`}>
                 {getNotificationIcon(notification.type)}
                 <div className="flex-1 min-w-0">

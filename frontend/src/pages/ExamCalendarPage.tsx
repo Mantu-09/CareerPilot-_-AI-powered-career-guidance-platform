@@ -577,10 +577,10 @@ function getDaysUntil(dateStr: string): number {
 
 function getCountdownLabel(days: number): { label: string; color: string } {
   if (days < 0) return { label: 'Past', color: 'text-gray-400' };
-  if (days === 0) return { label: 'TODAY', color: 'text-red-600 font-bold' };
+  if (days === 0) return { label: 'TODAY', color: 'text-red-600 dark:text-red-400 font-bold' };
   if (days <= 7) return { label: `${days}d left`, color: 'text-red-500 font-semibold' };
   if (days <= 30) return { label: `${days}d left`, color: 'text-orange-500 font-medium' };
-  if (days <= 90) return { label: `${days}d left`, color: 'text-yellow-600' };
+  if (days <= 90) return { label: `${days}d left`, color: 'text-yellow-600 dark:text-yellow-400' };
   return { label: `${days}d left`, color: 'text-gray-500 dark:text-gray-400' };
 }
 
@@ -671,7 +671,7 @@ const ExamCalendarPage: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Filters */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-5 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5 mb-8">
           <div className="flex flex-col sm:flex-row gap-4">
             {/* Search */}
             <div className="relative flex-1">
@@ -682,7 +682,7 @@ const ExamCalendarPage: React.FC = () => {
                 placeholder="Search exams... (JEE, NEET, CAT, GATE)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
               />
             </div>
             {/* Toggles */}
@@ -698,7 +698,7 @@ const ExamCalendarPage: React.FC = () => {
                 </div>
                 Upcoming only
               </label>
-              <div className="flex rounded-lg border border-gray-200 dark:border-gray-600 overflow-hidden">
+              <div className="flex rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 overflow-hidden">
                 <button
                   onClick={() => setViewMode('cards')}
                   className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-600'}`}
@@ -727,7 +727,7 @@ const ExamCalendarPage: React.FC = () => {
                   className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium touch-manipulation transition-all ${
                     isActive
                       ? `${colors.bg} text-white shadow-md`
-                      : `${colors.light} ${colors.text} border ${colors.border} hover:shadow-sm`
+                      : `${colors.light} ${colors.text} border dark:border-gray-700 ${colors.border} hover:shadow-sm`
                   }`}
                 >
                   {cat.icon}
@@ -767,7 +767,7 @@ const ExamCalendarPage: React.FC = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                    className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border ${colors.border} overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group`}
+                    className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 ${colors.border} overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group`}
                     onClick={() => setSelectedExam(exam)}
                   >
                     {/* Color bar */}
@@ -780,7 +780,7 @@ const ExamCalendarPage: React.FC = () => {
                           <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${colors.light} ${colors.text} capitalize`}>
                             {exam.category}
                           </span>
-                          <h3 className="text-base font-bold text-gray-900 dark:text-white mt-2 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                          <h3 className="text-base font-bold text-gray-900 dark:text-white mt-2 group-hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 dark:group-hover:text-primary-400 transition-colors">
                             {exam.name}
                           </h3>
                         </div>
@@ -843,7 +843,7 @@ const ExamCalendarPage: React.FC = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+                          className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 dark:hover:text-primary-400 transition-colors"
                         >
                           Official site
                           <ExternalLink className="w-3 h-3" />
@@ -897,7 +897,7 @@ const ExamCalendarPage: React.FC = () => {
                     return (
                       <div
                         key={exam.id}
-                        className={`flex gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border ${colors.border} cursor-pointer hover:shadow-md transition-all`}
+                        className={`flex gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 ${colors.border} cursor-pointer hover:shadow-md transition-all`}
                         onClick={() => setSelectedExam(exam)}
                       >
                         <div className={`w-1 rounded-full flex-shrink-0 ${colors.bg}`} />
@@ -983,7 +983,7 @@ const ExamCalendarPage: React.FC = () => {
                             const days = getDaysUntil(item.date);
                             const isPast = days < 0;
                             return (
-                              <div key={i} className={`p-3 rounded-xl ${colors.light} border ${colors.border}`}>
+                              <div key={i} className={`p-3 rounded-xl ${colors.light} border dark:border-gray-700 ${colors.border}`}>
                                 <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{item.label}</p>
                                 <p className={`font-semibold text-sm ${isPast ? 'text-gray-400 line-through' : 'text-gray-800 dark:text-gray-200'}`}>
                                   {formatDate(item.date)}

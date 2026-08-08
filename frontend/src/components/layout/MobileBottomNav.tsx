@@ -142,7 +142,7 @@ const MobileBottomNav: React.FC = () => {
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       {/* Glassmorphism container */}
-      <div className="bg-white dark:bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-xl border-t border-gray-200 dark:border-gray-700/80 dark:border-gray-700/80 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
+      <div className="bg-white dark:bg-gray-800/95 dark:bg-gray-900/95 backdrop-blur-xl border-t dark:border-gray-700 border-gray-200 dark:border-gray-700/80 dark:border-gray-700/80 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] dark:shadow-[0_-4px_24px_rgba(0,0,0,0.4)]">
         <div className="flex items-stretch justify-around h-[60px]">
           {TABS.map(({ to, label, Icon, showBadge }) => {
             const active = isActive(to);

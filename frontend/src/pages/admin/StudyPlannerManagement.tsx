@@ -328,7 +328,7 @@ const StudyPlannerManagement: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b dark:border-gray-700-2 border-primary-600"></div>
       </div>
     );
   }
@@ -416,7 +416,7 @@ const StudyPlannerManagement: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="border-b border-gray-200 dark:border-gray-700">
+      <div className="border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
         <div className="flex gap-4">
           {[
             { id: 'overview', label: 'Overview', icon: BarChart3 },
@@ -427,9 +427,9 @@ const StudyPlannerManagement: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-3 border-b-2 transition-colors ${
+              className={`flex items-center gap-2 px-4 py-3 border-b dark:border-gray-700-2 transition-colors ${
                 activeTab === tab.id
-                  ? 'border-primary-600 text-primary-600'
+                  ? 'border-primary-600 text-primary-600 dark:text-primary-400'
                   : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:text-gray-300'
               }`}
             >
@@ -450,7 +450,7 @@ const StudyPlannerManagement: React.FC = () => {
               {templates.slice(0, 5).map((template, index) => (
                 <div key={template.id} className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg">
                   <div className="flex items-center gap-3">
-                    <span className="w-6 h-6 bg-primary-100 text-primary-600 rounded-full flex items-center justify-center text-sm font-medium">
+                    <span className="w-6 h-6 bg-primary-100 dark:bg-primary-900/40 text-primary-600 dark:text-primary-400 rounded-full flex items-center justify-center text-sm font-medium">
                       {index + 1}
                     </span>
                     <div>
@@ -493,7 +493,7 @@ const StudyPlannerManagement: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-2">
                       <Zap className="w-4 h-4 text-orange-500" />
-                      <span className="font-bold text-orange-600">{plan.streak} days</span>
+                      <span className="font-bold text-orange-600 dark:text-orange-400">{plan.streak} days</span>
                     </div>
                   </div>
                 ))}
@@ -533,13 +533,13 @@ const StudyPlannerManagement: React.FC = () => {
                   placeholder="Search templates..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
               <select
                 value={filterCategory}
                 onChange={(e) => setFilterCategory(e.target.value)}
-                className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                className="px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
               >
                 <option value="all">All Categories</option>
                 <option value="Engineering">Engineering</option>
@@ -577,7 +577,7 @@ const StudyPlannerManagement: React.FC = () => {
                   <h4 className="font-semibold text-gray-800 dark:text-gray-100 mb-2 pr-6">{template.name}</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">{template.description}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
-                    <span className="px-2 py-1 bg-primary-100 text-primary-700 rounded text-xs">
+                    <span className="px-2 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded text-xs">
                       {template.targetExam}
                     </span>
                     <span className={`px-2 py-1 rounded text-xs ${getDifficultyColor(template.difficulty)}`}>
@@ -614,12 +614,12 @@ const StudyPlannerManagement: React.FC = () => {
                       >
                         <Star className={`w-4 h-4 ${template.isFeatured ? 'fill-yellow-500' : ''}`} />
                       </button>
-                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
+                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded">
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteTemplate(template.id)}
-                        className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"
+                        className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -634,24 +634,24 @@ const StudyPlannerManagement: React.FC = () => {
       {/* User Plans Tab */}
       {activeTab === 'user-plans' && (
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm overflow-hidden">
-          <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+          <div className="p-4 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700">
             <div className="flex gap-4">
               <div className="relative flex-1">
                 <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400 w-5 h-5" />
                 <input
                   type="text"
                   placeholder="Search users or plans..."
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full pl-10 pr-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
-              <select className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg">
+              <select className="px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg">
                 <option value="all">All Status</option>
                 <option value="active">Active</option>
                 <option value="paused">Paused</option>
                 <option value="completed">Completed</option>
                 <option value="abandoned">Abandoned</option>
               </select>
-              <button className="flex items-center gap-2 px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+              <button className="flex items-center gap-2 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
                 <Download className="w-4 h-4" />
                 Export
               </button>
@@ -707,7 +707,7 @@ const StudyPlannerManagement: React.FC = () => {
                     {plan.streak > 0 ? (
                       <div className="flex items-center gap-1">
                         <Zap className="w-4 h-4 text-orange-500" />
-                        <span className="font-bold text-orange-600">{plan.streak}</span>
+                        <span className="font-bold text-orange-600 dark:text-orange-400">{plan.streak}</span>
                       </div>
                     ) : (
                       <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400">—</span>
@@ -720,10 +720,10 @@ const StudyPlannerManagement: React.FC = () => {
                   </td>
                   <td className="px-4 py-4">
                     <div className="flex items-center justify-end gap-2">
-                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-primary-600 hover:bg-primary-50 rounded">
+                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 dark:bg-primary-900/30 rounded">
                         <Eye className="w-4 h-4" />
                       </button>
-                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded">
+                      <button className="p-1 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/30 dark:bg-blue-900/30 rounded">
                         <Edit className="w-4 h-4" />
                       </button>
                     </div>
@@ -748,7 +748,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="number"
                   value={settings.defaultStudyHoursPerDay}
                   onChange={(e) => setSettings({ ...settings, defaultStudyHoursPerDay: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                   min="1"
                   max="12"
                 />
@@ -759,7 +759,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="number"
                   value={settings.maxActiveGoals}
                   onChange={(e) => setSettings({ ...settings, maxActiveGoals: parseInt(e.target.value) })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                   min="1"
                   max="10"
                 />
@@ -770,7 +770,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="time"
                   value={settings.reminderTime}
                   onChange={(e) => setSettings({ ...settings, reminderTime: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg"
+                  className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg"
                 />
               </div>
             </div>
@@ -782,7 +782,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.reminderEnabled}
                   onChange={(e) => setSettings({ ...settings, reminderEnabled: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Reminders</span>
@@ -794,7 +794,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.streakBonusEnabled}
                   onChange={(e) => setSettings({ ...settings, streakBonusEnabled: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Streak Bonus</span>
@@ -806,7 +806,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.gamificationEnabled}
                   onChange={(e) => setSettings({ ...settings, gamificationEnabled: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Gamification</span>
@@ -818,7 +818,7 @@ const StudyPlannerManagement: React.FC = () => {
                   type="checkbox"
                   checked={settings.aiSuggestionsEnabled}
                   onChange={(e) => setSettings({ ...settings, aiSuggestionsEnabled: e.target.checked })}
-                  className="w-5 h-5 text-primary-600 rounded"
+                  className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
                 />
                 <div>
                   <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">AI Suggestions</span>
@@ -832,7 +832,7 @@ const StudyPlannerManagement: React.FC = () => {
                 type="checkbox"
                 checked={settings.autoRescheduleEnabled}
                 onChange={(e) => setSettings({ ...settings, autoRescheduleEnabled: e.target.checked })}
-                className="w-5 h-5 text-primary-600 rounded"
+                className="w-5 h-5 text-primary-600 dark:text-primary-400 rounded"
               />
               <div>
                 <span className="text-sm font-medium text-gray-700 dark:text-gray-300 block">Auto Reschedule</span>

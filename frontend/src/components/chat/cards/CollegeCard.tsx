@@ -19,7 +19,7 @@ const CollegeCard: React.FC<CollegeCardProps> = ({
   apply_link,
 }) => {
   return (
-    <div className="my-3 rounded-xl border border-blue-200 dark:border-blue-800/60 bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-blue-950/40 dark:via-gray-800 dark:to-indigo-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden group">
+    <div className="my-3 rounded-xl border dark:border-gray-700 border-blue-200 dark:border-blue-800/60 bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-blue-950/40 dark:via-gray-800 dark:to-indigo-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden group">
       {/* Accent bar */}
       <div className="h-1 bg-gradient-to-r from-blue-500 to-indigo-500" />
 
@@ -42,18 +42,18 @@ const CollegeCard: React.FC<CollegeCardProps> = ({
 
         {/* Stats row */}
         <div className="flex flex-wrap gap-2 mb-3">
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs font-medium border border-green-200 dark:border-green-800/50">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs font-medium border dark:border-gray-700 border-green-200 dark:border-green-800/50">
             <IndianRupee className="w-3 h-3" />
             {fees}
           </span>
           {nirf_rank && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-medium border border-amber-200 dark:border-amber-800/50">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-medium border dark:border-gray-700 border-amber-200 dark:border-amber-800/50">
               <Trophy className="w-3 h-3" />
               NIRF #{nirf_rank}
             </span>
           )}
           {seats && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-medium border border-purple-200 dark:border-purple-800/50">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-medium border dark:border-gray-700 border-purple-200 dark:border-purple-800/50">
               <Users className="w-3 h-3" />
               {seats.toLocaleString('en-IN')} seats
             </span>

@@ -136,7 +136,7 @@ const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Left Content */}
             <div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 text-primary-700 rounded-full text-sm font-medium mb-6">
+              <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
                 <Sparkles className="w-4 h-4" />
                 #1 Career Guidance Platform in India
               </div>
@@ -178,7 +178,7 @@ const HomePage: React.FC = () => {
               <a                 href="https://www.lpu.in"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
+                className="mt-5 relative z-30 inline-flex items-center gap-3 px-5 py-2.5 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 group"
               >
                 <img src="/images/lpu-logo.png" alt="LPU" className="w-9 h-9 rounded-full object-contain flex-shrink-0" />
                 <div className="flex flex-col">
@@ -208,8 +208,8 @@ const HomePage: React.FC = () => {
               {/* Floating Cards */}
               <div className="absolute -top-4 -right-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
               >
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <Star className="w-6 h-6 text-green-600" />
+                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/40 rounded-full flex items-center justify-center">
+                  <Star className="w-6 h-6 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
@@ -219,8 +219,8 @@ const HomePage: React.FC = () => {
 
               <div className="absolute -bottom-4 -left-4 bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-4 flex items-center gap-3 z-20"
               >
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                  <Users className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-full flex items-center justify-center">
+                  <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
                   <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
@@ -246,8 +246,8 @@ const HomePage: React.FC = () => {
             {stats.map((stat, index) => (
               <div className="text-center"
               >
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-2xl flex items-center justify-center">
-                  <stat.icon className="w-8 h-8 text-primary-600" />
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900/40 rounded-2xl flex items-center justify-center">
+                  <stat.icon className="w-8 h-8 text-primary-600 dark:text-primary-400" />
                 </div>
                 <div className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-1">{stat.value}</div>
                 <div className="text-gray-500 dark:text-gray-400">{stat.label}</div>
@@ -276,13 +276,13 @@ const HomePage: React.FC = () => {
                   <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300`}>
                     <feature.icon className="w-7 h-7 text-white" />
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-primary-600 transition-colors">
+                  <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3 group-hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 transition-colors">
                     {feature.title}
                   </h3>
                   <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
                     {feature.description}
                   </p>
-                  <div className="mt-4 flex items-center gap-2 text-primary-600 font-medium md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                  <div className="mt-4 flex items-center gap-2 text-primary-600 dark:text-primary-400 font-medium md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                     Learn More <ArrowRight className="w-4 h-4" />
                   </div>
                 </Link>
@@ -325,8 +325,8 @@ const HomePage: React.FC = () => {
                 <div className="w-16 h-16 mx-auto mb-6 bg-primary-600 rounded-full flex items-center justify-center text-white text-2xl font-bold relative z-10 shadow-lg dark:shadow-gray-900/30">
                   {item.step}
                 </div>
-                <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 rounded-2xl flex items-center justify-center">
-                  <item.icon className="w-8 h-8 text-primary-600" />
+                <div className="w-16 h-16 mx-auto mb-4 bg-primary-100 dark:bg-primary-900/40 rounded-2xl flex items-center justify-center">
+                  <item.icon className="w-8 h-8 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 dark:text-gray-100 mb-3">{item.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400">{item.description}</p>

@@ -140,7 +140,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
   };
 
   return (
-    <div className="my-3 rounded-xl border border-violet-200 dark:border-violet-800/60 bg-gradient-to-br from-violet-50 via-white to-purple-50 dark:from-violet-950/40 dark:via-gray-800 dark:to-purple-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <div className="my-3 rounded-xl border dark:border-gray-700 border-violet-200 dark:border-violet-800/60 bg-gradient-to-br from-violet-50 via-white to-purple-50 dark:from-violet-950/40 dark:via-gray-800 dark:to-purple-950/30 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
       {/* Accent bar */}
       <div className="h-1 bg-gradient-to-r from-violet-500 to-purple-500" />
 
@@ -216,12 +216,12 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
               <button
                 onClick={handleShare}
                 disabled={shareState === 'loading'}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all border ${
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all border dark:border-gray-700 ${
                   shareState === 'error'
-                    ? 'border-red-300 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
+                    ? 'border-red-300 dark:border-red-700 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
                     : shareState === 'success'
-                    ? 'border-green-300 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
-                    : 'border-violet-200 dark:border-violet-700 bg-white dark:bg-gray-800 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/20'
+                    ? 'border-green-300 dark:border-green-700 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400'
+                    : 'border-violet-200 dark:border-violet-700 bg-white dark:bg-gray-800 text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/30 dark:bg-violet-900/30 dark:hover:bg-violet-900/20'
                 }`}
               >
                 {shareState === 'loading' ? (
@@ -236,9 +236,9 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
 
               {/* Share URL Popover */}
               {showPopover && shareState === 'success' && (
-                <div className="absolute bottom-full mb-2 left-0 z-50 w-72 bg-white dark:bg-gray-800 rounded-xl shadow-xl border border-gray-200 dark:border-gray-700 p-3">
+                <div className="absolute bottom-full mb-2 left-0 z-50 w-72 bg-white dark:bg-gray-800 rounded-xl shadow-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-3">
                   {/* Arrow */}
-                  <div className="absolute -bottom-1.5 left-4 w-3 h-3 bg-white dark:bg-gray-800 border-r border-b border-gray-200 dark:border-gray-700 rotate-45" />
+                  <div className="absolute -bottom-1.5 left-4 w-3 h-3 bg-white dark:bg-gray-800 border-r dark:border-gray-700 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 rotate-45" />
 
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-semibold text-gray-700 dark:text-gray-300">
@@ -256,7 +256,7 @@ const RoadmapCard: React.FC<RoadmapCardProps> = ({ title, steps, exam_date, week
                     <input
                       readOnly
                       value={shareUrl}
-                      className="flex-1 text-xs px-2 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 truncate focus:outline-none"
+                      className="flex-1 text-xs px-2 py-1.5 rounded-lg bg-gray-50 dark:bg-gray-700 border dark:border-gray-700 border-gray-200 dark:border-gray-600 text-gray-700 dark:text-gray-300 truncate focus:outline-none"
                       onClick={(e) => (e.target as HTMLInputElement).select()}
                     />
                     <button

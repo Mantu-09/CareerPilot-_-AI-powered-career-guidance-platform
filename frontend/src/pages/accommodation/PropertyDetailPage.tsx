@@ -411,7 +411,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
             >
               📬 View My Inquiries
             </a>
-            <button onClick={onClose} className="w-full py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
+            <button onClick={onClose} className="w-full py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700">
               Close
             </button>
           </div>
@@ -452,7 +452,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               required
               value={formData.name}
               onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
               placeholder="Your name"
             />
           </div>
@@ -464,7 +464,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               required
               value={formData.phone}
               onChange={(e) => setFormData(prev => ({ ...prev, phone: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
               placeholder="10-digit mobile number"
             />
           </div>
@@ -475,7 +475,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               type="email"
               value={formData.email}
               onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
               placeholder="your@email.com"
             />
           </div>
@@ -487,7 +487,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               aria-label="Preferred Room Type"
               value={formData.roomType}
               onChange={(e) => setFormData(prev => ({ ...prev, roomType: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
             >
               <option value="">Select room type</option>
               <option value="single">Single Occupancy</option>
@@ -505,7 +505,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               aria-label="Preferred Move-in Date"
               value={formData.preferredMoveIn}
               onChange={(e) => setFormData(prev => ({ ...prev, preferredMoveIn: e.target.value }))}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
             />
           </div>
 
@@ -515,7 +515,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
               value={formData.message}
               onChange={(e) => setFormData(prev => ({ ...prev, message: e.target.value }))}
               rows={3}
-              className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 resize-none"
+              className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 resize-none"
               placeholder="Any specific requirements or questions?"
             />
           </div>
@@ -527,7 +527,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
           >
             {submitting ? (
               <>
-                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
                 Sending...
               </>
             ) : (
@@ -535,7 +535,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
             )}
           </button>
           {submitError && (
-            <p className="text-red-600 text-sm text-center mt-2">{submitError}</p>
+            <p className="text-red-600 dark:text-red-400 text-sm text-center mt-2">{submitError}</p>
           )}
         </form>
       </motion.div>
@@ -927,7 +927,7 @@ const PropertyDetailPage: React.FC = () => {
           className="max-w-md w-full"
         >
           {/* Card */}
-          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border border-gray-200 dark:border-gray-700">
+          <div className="bg-white dark:bg-gray-800 rounded-3xl shadow-2xl overflow-hidden border dark:border-gray-700 border-gray-200 dark:border-gray-700">
             {/* Gradient header */}
             <div className="bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 p-10 text-center relative overflow-hidden">
               <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
@@ -1048,11 +1048,11 @@ const PropertyDetailPage: React.FC = () => {
       <div className="bg-white dark:bg-gray-800 border-b dark:border-gray-700">
         <div className="max-w-7xl mx-auto px-4 py-3">
           <nav className="flex items-center gap-2 text-sm">
-            <Link to="/" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">Home</Link>
+            <Link to="/" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400">Home</Link>
             <span className="text-gray-400">/</span>
-            <Link to="/accommodation" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">PG & Hostels</Link>
+            <Link to="/accommodation" className="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400">PG & Hostels</Link>
             <span className="text-gray-400">/</span>
-            <Link to={`/accommodation?city=${property.city}`} className="text-gray-500 dark:text-gray-400 hover:text-indigo-600">{property.city}</Link>
+            <Link to={`/accommodation?city=${property.city}`} className="text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400">{property.city}</Link>
             <span className="text-gray-400">/</span>
             <span className="text-gray-900 dark:text-white">{property.property_name}</span>
           </nav>
@@ -1107,7 +1107,7 @@ const PropertyDetailPage: React.FC = () => {
             <button
               onClick={() => requireAuth(() => setIsWishlisted(!isWishlisted))}
               aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-              className={`p-3 rounded-full border ${isWishlisted ? 'bg-red-50 border-red-200 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
+              className={`p-3 rounded-full border dark:border-gray-700 ${isWishlisted ? 'bg-red-50 dark:bg-red-900/30 border-red-200 dark:border-red-800 text-red-500' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
             >
               <HeartIcon filled={isWishlisted} />
             </button>
@@ -1115,7 +1115,7 @@ const PropertyDetailPage: React.FC = () => {
               <button 
                 onClick={handleShareProperty}
                 aria-label="Share property" 
-                className={`p-3 rounded-full border transition-all ${shareSuccess ? 'bg-green-50 border-green-300 text-green-600' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
+                className={`p-3 rounded-full border dark:border-gray-700 transition-all ${shareSuccess ? 'bg-green-50 dark:bg-green-900/30 border-green-300 dark:border-green-700 text-green-600 dark:text-green-400' : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'}`}
               >
                 {shareSuccess ? (
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1126,7 +1126,7 @@ const PropertyDetailPage: React.FC = () => {
                 )}
               </button>
               {shareSuccess && (
-                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs text-green-600 whitespace-nowrap bg-green-50 px-2 py-1 rounded">
+                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-xs text-green-600 dark:text-green-400 whitespace-nowrap bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded">
                   Link copied!
                 </span>
               )}
@@ -1138,14 +1138,14 @@ const PropertyDetailPage: React.FC = () => {
           {/* Main Content */}
           <div className="lg:col-span-2 space-y-8">
             {/* Tabs */}
-            <div className="flex gap-4 border-b border-gray-200 dark:border-gray-700 overflow-x-auto">
+            <div className="flex gap-4 border-b dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-x-auto">
               {(['overview', 'rooms', 'amenities', 'location', 'reviews'] as const).map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-4 py-3 font-medium whitespace-nowrap border-b-2 transition-colors ${
+                  className={`px-4 py-3 font-medium whitespace-nowrap border-b dark:border-gray-700-2 transition-colors ${
                     activeTab === tab
-                      ? 'text-indigo-600 border-indigo-600'
+                      ? 'text-indigo-600 dark:text-indigo-400 border-indigo-600'
                       : 'text-gray-500 dark:text-gray-400 border-transparent hover:text-gray-700 dark:text-gray-300'
                   }`}
                 >
@@ -1170,7 +1170,7 @@ const PropertyDetailPage: React.FC = () => {
                       <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Highlights</h3>
                       <div className="flex flex-wrap gap-3">
                         {property.highlights.map((highlight, idx) => (
-                          <span key={idx} className="px-4 py-2 bg-white dark:bg-gray-800 text-indigo-700 rounded-full text-sm font-medium shadow-sm">
+                          <span key={idx} className="px-4 py-2 bg-white dark:bg-gray-800 text-indigo-700 dark:text-indigo-300 rounded-full text-sm font-medium shadow-sm">
                             ✨ {highlight}
                           </span>
                         ))}
@@ -1186,21 +1186,21 @@ const PropertyDetailPage: React.FC = () => {
 
                   {/* Quick Info */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                       <p className="text-gray-500 dark:text-gray-400 text-sm">Available Beds</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.available_beds}</p>
                       <p className="text-gray-400 text-sm">of {property.total_beds} total</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                       <p className="text-gray-500 dark:text-gray-400 text-sm">Available Rooms</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.available_rooms}</p>
                       <p className="text-gray-400 text-sm">of {property.total_rooms} total</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                       <p className="text-gray-500 dark:text-gray-400 text-sm">Total Floors</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">{property.total_floors}</p>
                     </div>
-                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                    <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                       <p className="text-gray-500 dark:text-gray-400 text-sm">Security Deposit</p>
                       <p className="text-2xl font-bold text-gray-900 dark:text-white">₹{property.security_deposit?.toLocaleString()}</p>
                       <p className="text-gray-400 text-sm">{property.security_deposit_months} month(s)</p>
@@ -1208,7 +1208,7 @@ const PropertyDetailPage: React.FC = () => {
                   </div>
 
                   {/* Rules */}
-                  <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+                  <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4">House Rules</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {property.gate_closing_time && (
@@ -1283,7 +1283,7 @@ const PropertyDetailPage: React.FC = () => {
                       <span className="w-3 h-3 rounded-full bg-green-500"></span>
                       <span className="text-gray-600 dark:text-gray-300">Available</span>
                       <span className="mx-2 text-gray-300">|</span>
-                      <span className="text-indigo-600 font-medium">{property.available_beds} beds available</span>
+                      <span className="text-indigo-600 dark:text-indigo-400 font-medium">{property.available_beds} beds available</span>
                     </div>
                   </div>
 
@@ -1319,7 +1319,7 @@ const PropertyDetailPage: React.FC = () => {
                           const isFurnished = rooms.some(r => r.is_furnished);
 
                           return (
-                            <div key={roomType} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
+                            <div key={roomType} className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                               {/* Room Type Header */}
                               <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6">
                                 <div className="flex items-start justify-between">
@@ -1339,7 +1339,7 @@ const PropertyDetailPage: React.FC = () => {
                                   </div>
                                   <div className="text-right">
                                     <p className="text-sm text-gray-500 dark:text-gray-400">Starting from</p>
-                                    <p className="text-2xl font-bold text-indigo-600">
+                                    <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">
                                       ₹{minRent.toLocaleString()}
                                       {maxRent > minRent && <span className="text-sm font-normal text-gray-500 dark:text-gray-400"> - ₹{maxRent.toLocaleString()}</span>}
                                     </p>
@@ -1351,13 +1351,13 @@ const PropertyDetailPage: React.FC = () => {
                                 <div className="mt-4 flex items-center gap-3">
                                   <span className={`px-4 py-2 rounded-full text-sm font-semibold ${
                                     availableBeds > 0 
-                                      ? 'bg-green-100 text-green-700 border border-green-200' 
-                                      : 'bg-red-100 text-red-700 border border-red-200'
+                                      ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border dark:border-gray-700 border-green-200 dark:border-green-800' 
+                                      : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border dark:border-gray-700 border-red-200 dark:border-red-800'
                                   }`}>
                                     {availableBeds > 0 ? `✅ ${availableBeds} bed(s) available` : '❌ No vacancy'}
                                   </span>
                                   {availableBeds > 1 && (
-                                    <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">
+                                    <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-sm">
                                       👥 Good for groups!
                                     </span>
                                   )}
@@ -1390,7 +1390,7 @@ const PropertyDetailPage: React.FC = () => {
                                   {rooms.map((room, idx) => (
                                     <div 
                                       key={room.id} 
-                                      className={`flex items-center justify-between p-4 rounded-xl border ${
+                                      className={`flex items-center justify-between p-4 rounded-xl border dark:border-gray-700 ${
                                         room.available_beds > 0 
                                           ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' 
                                           : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 opacity-60'
@@ -1416,7 +1416,7 @@ const PropertyDetailPage: React.FC = () => {
                                       <div className="text-right">
                                         <p className="font-bold text-gray-900 dark:text-white">₹{room.rent_per_bed.toLocaleString()}/month</p>
                                         <p className={`text-sm font-medium ${
-                                          room.available_beds > 0 ? 'text-green-600' : 'text-red-500'
+                                          room.available_beds > 0 ? 'text-green-600 dark:text-green-400' : 'text-red-500'
                                         }`}>
                                           {room.available_beds > 0 
                                             ? `${Math.min(room.available_beds, bedsPerRoom)}/${bedsPerRoom} available` 
@@ -1443,7 +1443,7 @@ const PropertyDetailPage: React.FC = () => {
                           </div>
                           <button
                             onClick={() => requireAuth(() => setShowInquiryModal(true))}
-                            className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap"
+                            className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 font-semibold rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 transition-colors whitespace-nowrap"
                           >
                             Inquire for Group
                           </button>
@@ -1476,7 +1476,7 @@ const PropertyDetailPage: React.FC = () => {
                             const syntheticRooms = Array.from({ length: rt.total }, (_, i) => ({ idx: i, isAvailable: i < rt.available }));
 
                             return (
-                              <div key={cfg.key} className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
+                              <div key={cfg.key} className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                                 {/* Header - matches PG-owner rich card */}
                                 <div className="bg-gradient-to-r from-indigo-50 to-purple-50 p-6">
                                   <div className="flex items-start justify-between">
@@ -1491,17 +1491,17 @@ const PropertyDetailPage: React.FC = () => {
                                     </div>
                                     <div className="text-right">
                                       <p className="text-sm text-gray-500 dark:text-gray-400">Starting from</p>
-                                      <p className="text-2xl font-bold text-indigo-600">&#x20B9;{rent.toLocaleString()}</p>
+                                      <p className="text-2xl font-bold text-indigo-600 dark:text-indigo-400">&#x20B9;{rent.toLocaleString()}</p>
                                       <p className="text-sm text-gray-500 dark:text-gray-400">per month</p>
                                     </div>
                                   </div>
 
                                   {/* Availability badges */}
                                   <div className="mt-4 flex items-center gap-3">
-                                    <span className={`px-4 py-2 rounded-full text-sm font-semibold ${availBeds > 0 ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'}`}>
+                                    <span className={`px-4 py-2 rounded-full text-sm font-semibold ${availBeds > 0 ? 'bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 border dark:border-gray-700 border-green-200 dark:border-green-800' : 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 border dark:border-gray-700 border-red-200 dark:border-red-800'}`}>
                                       {availBeds > 0 ? `✅ ${availBeds} bed(s) available` : '❌ No vacancy'}
                                     </span>
-                                    {availBeds > 1 && <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm">👥 Good for groups!</span>}
+                                    {availBeds > 1 && <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-sm">👥 Good for groups!</span>}
                                   </div>
 
                                   {/* Feature badges */}
@@ -1516,7 +1516,7 @@ const PropertyDetailPage: React.FC = () => {
                                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Room Details:</p>
                                   <div className="grid gap-3">
                                     {syntheticRooms.map(({ idx, isAvailable }) => (
-                                      <div key={idx} className={`flex items-center justify-between p-4 rounded-xl border ${isAvailable ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 opacity-60'}`}>
+                                      <div key={idx} className={`flex items-center justify-between p-4 rounded-xl border dark:border-gray-700 ${isAvailable ? 'bg-green-50 dark:bg-green-900/20 border-green-200 dark:border-green-800' : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-700 opacity-60'}`}>
                                         <div className="flex items-center gap-3">
                                           <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold ${isAvailable ? 'bg-green-500' : 'bg-gray-400'}`}>{idx + 1}</div>
                                           <div>
@@ -1526,7 +1526,7 @@ const PropertyDetailPage: React.FC = () => {
                                         </div>
                                         <div className="text-right">
                                           <p className="font-bold text-gray-900 dark:text-white">&#x20B9;{rent.toLocaleString()}/month</p>
-                                          <p className={`text-sm font-medium ${isAvailable ? 'text-green-600' : 'text-red-500'}`}>{isAvailable ? `${bpr}/${bpr} available` : 'Booked'}</p>
+                                          <p className={`text-sm font-medium ${isAvailable ? 'text-green-600 dark:text-green-400' : 'text-red-500'}`}>{isAvailable ? `${bpr}/${bpr} available` : 'Booked'}</p>
                                         </div>
                                       </div>
                                     ))}
@@ -1544,7 +1544,7 @@ const PropertyDetailPage: React.FC = () => {
                             <h4 className="text-xl font-bold mb-1">Planning with Friends?</h4>
                             <p className="text-indigo-100">Book multiple beds together and save! Contact the owner to discuss group discounts.</p>
                           </div>
-                          <button onClick={() => requireAuth(() => setShowInquiryModal(true))} className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 font-semibold rounded-xl hover:bg-indigo-50 transition-colors whitespace-nowrap">
+                          <button onClick={() => requireAuth(() => setShowInquiryModal(true))} className="px-6 py-3 bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 font-semibold rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 transition-colors whitespace-nowrap">
                             Inquire for Group
                           </button>
                         </div>
@@ -1582,7 +1582,7 @@ const PropertyDetailPage: React.FC = () => {
                   ) : (
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                       {property.amenities.map((amenity) => (
-                        <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div key={amenity.name} className="flex items-center gap-3 p-3 bg-white dark:bg-gray-800 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                           <span className="text-2xl">{amenityIcons[amenity.name] || '✨'}</span>
                           <span className="text-gray-700 dark:text-gray-300 text-sm">{amenity.display_name || amenity.name?.replace(/_/g, ' ')}</span>
                         </div>
@@ -1604,7 +1604,7 @@ const PropertyDetailPage: React.FC = () => {
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Location</h3>
                     
                     {/* Google Map */}
-                    <div className="rounded-xl overflow-hidden mb-4 border border-gray-200 dark:border-gray-700">
+                    <div className="rounded-xl overflow-hidden mb-4 border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                       <div className="h-[400px] bg-gray-100 dark:bg-gray-800 relative overflow-hidden">
                         <iframe
                           title="Property Location Map"
@@ -1628,8 +1628,8 @@ const PropertyDetailPage: React.FC = () => {
                     {/* Address Details */}
                     <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-4 mb-4">
                       <div className="flex items-start gap-3">
-                        <div className="p-2 bg-indigo-100 rounded-lg">
-                          <svg className="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <div className="p-2 bg-indigo-100 dark:bg-indigo-900/40 rounded-lg">
+                          <svg className="w-5 h-5 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                           </svg>
@@ -1681,17 +1681,17 @@ const PropertyDetailPage: React.FC = () => {
                   {/* Nearby */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {property.nearby_metro && (
-                      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                         <p className="text-gray-500 dark:text-gray-400 text-sm">Nearest Metro</p>
                         <p className="font-medium text-gray-900 dark:text-white">{property.nearby_metro}</p>
-                        <p className="text-indigo-600">{property.metro_distance_km} km away</p>
+                        <p className="text-indigo-600 dark:text-indigo-400">{property.metro_distance_km} km away</p>
                       </div>
                     )}
                     {property.nearby_railway && (
-                      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+                      <div className="bg-white dark:bg-gray-800 p-4 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                         <p className="text-gray-500 dark:text-gray-400 text-sm">Nearest Railway Station</p>
                         <p className="font-medium text-gray-900 dark:text-white">{property.nearby_railway}</p>
-                        <p className="text-indigo-600">{property.railway_distance_km} km away</p>
+                        <p className="text-indigo-600 dark:text-indigo-400">{property.railway_distance_km} km away</p>
                       </div>
                     )}
                   </div>
@@ -1701,9 +1701,9 @@ const PropertyDetailPage: React.FC = () => {
                       <h4 className="font-medium text-gray-900 dark:text-white mb-3">Nearby Colleges & Institutes</h4>
                       <div className="space-y-2">
                         {property.nearby_colleges.map((college, idx) => (
-                          <div key={idx} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
+                          <div key={idx} className="flex items-center justify-between p-3 bg-white dark:bg-gray-800 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-700">
                             <span className="text-gray-700 dark:text-gray-300">🎓 {college.name}</span>
-                            <span className="text-indigo-600 font-medium">
+                            <span className="text-indigo-600 dark:text-indigo-400 font-medium">
                               {college.distance_km || college.distance || '?'} {college.unit || 'km'}
                             </span>
                           </div>
@@ -1745,7 +1745,7 @@ const PropertyDetailPage: React.FC = () => {
                     {/* Rating Overview */}
                     <div className="flex items-center gap-8">
                       <div className="text-center">
-                        <div className="text-5xl font-bold text-indigo-600">{property.rating || 0}</div>
+                        <div className="text-5xl font-bold text-indigo-600 dark:text-indigo-400">{property.rating || 0}</div>
                         <div className="flex items-center justify-center gap-1 my-2">
                           {[1, 2, 3, 4, 5].map((star) => (
                             <svg
@@ -1788,7 +1788,7 @@ const PropertyDetailPage: React.FC = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 overflow-hidden"
+                        className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 overflow-hidden"
                       >
                         <h4 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">Write Your Review</h4>
                         
@@ -1862,7 +1862,7 @@ const PropertyDetailPage: React.FC = () => {
                             onChange={(e) => setNewReview({ ...newReview, comment: e.target.value })}
                             placeholder="Share your experience about the property, rooms, staff, food quality, and neighborhood..."
                             rows={4}
-                            className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
+                            className="w-full px-4 py-3 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none"
                           />
                           <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{newReview.comment.length}/500 characters</p>
                         </div>
@@ -1903,7 +1903,7 @@ const PropertyDetailPage: React.FC = () => {
                   {/* Reviews Loading */}
                   {reviewsLoading && (
                     <div className="flex justify-center py-8">
-                      <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+                      <div className="w-8 h-8 border-4 border-indigo-600 border-t dark:border-gray-700-transparent rounded-full animate-spin"></div>
                     </div>
                   )}
 
@@ -1911,11 +1911,11 @@ const PropertyDetailPage: React.FC = () => {
                   {!reviewsLoading && reviews.length > 0 ? (
                     <div className="space-y-4">
                       {reviews.map((review) => (
-                        <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-5">
+                        <div key={review.id} className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-5">
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-3">
-                              <div className="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center">
-                                <span className="text-indigo-600 font-semibold">{review.user_name[0]?.toUpperCase() || 'A'}</span>
+                              <div className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                                <span className="text-indigo-600 dark:text-indigo-400 font-semibold">{review.user_name[0]?.toUpperCase() || 'A'}</span>
                               </div>
                               <div>
                                 <h4 className="font-medium text-gray-900 dark:text-white">{review.user_name}</h4>
@@ -1939,7 +1939,7 @@ const PropertyDetailPage: React.FC = () => {
                                   {/* Edit button */}
                                   <button
                                     onClick={() => editingReview?.id === review.id ? setEditingReview(null) : handleStartEdit(review)}
-                                    className={`p-1.5 rounded-lg transition-colors ${editingReview?.id === review.id ? 'bg-indigo-100 text-indigo-600' : 'text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30'}`}
+                                    className={`p-1.5 rounded-lg transition-colors ${editingReview?.id === review.id ? 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400' : 'text-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/30'}`}
                                     title="Edit your review"
                                   >
                                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1950,7 +1950,7 @@ const PropertyDetailPage: React.FC = () => {
                                   <button
                                     onClick={() => handleDeleteReview(review.id)}
                                     disabled={deletingReviewId === review.id}
-                                    className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50"
+                                    className="p-1.5 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 dark:hover:bg-red-900/20 rounded-lg transition-colors disabled:opacity-50"
                                     title="Delete your review"
                                   >
                                     {deletingReviewId === review.id ? (
@@ -1970,7 +1970,7 @@ const PropertyDetailPage: React.FC = () => {
                           </div>
                           <p className="text-gray-700 dark:text-gray-300 mb-3">{review.review_text || review.comment}</p>
                           <div className="flex items-center gap-4 text-sm">
-                            <button className="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-indigo-600">
+                            <button className="flex items-center gap-1 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-300 dark:text-indigo-400">
                               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5" />
                               </svg>
@@ -1985,7 +1985,7 @@ const PropertyDetailPage: React.FC = () => {
                                 initial={{ opacity: 0, height: 0 }}
                                 animate={{ opacity: 1, height: 'auto' }}
                                 exit={{ opacity: 0, height: 0 }}
-                                className="mt-4 pt-4 border-t border-indigo-100 dark:border-indigo-900/30 overflow-hidden"
+                                className="mt-4 pt-4 border-t dark:border-gray-700 border-indigo-100 dark:border-indigo-900/30 overflow-hidden"
                               >
                                 <p className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 mb-3">✏️ Edit Your Review</p>
 
@@ -2035,7 +2035,7 @@ const PropertyDetailPage: React.FC = () => {
                                   value={editingReview.comment}
                                   onChange={(e) => setEditingReview({ ...editingReview, comment: e.target.value })}
                                   rows={3}
-                                  className="w-full px-3 py-2 text-sm border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none dark:bg-gray-900 dark:text-white mb-3"
+                                  className="w-full px-3 py-2 text-sm border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-none dark:bg-gray-900 dark:text-white mb-3"
                                   placeholder="Update your experience..."
                                 />
 
@@ -2086,9 +2086,9 @@ const PropertyDetailPage: React.FC = () => {
           <div className="lg:col-span-1">
             <div className="sticky top-4 space-y-4">
               {/* Price Card */}
-              <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6 shadow-lg dark:shadow-gray-900/30">
+              <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6 shadow-lg dark:shadow-gray-900/30">
                 <div className="flex items-baseline gap-2 mb-4">
-                  <span className="text-3xl font-bold text-indigo-600">₹{property.min_rent.toLocaleString()}</span>
+                  <span className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">₹{property.min_rent.toLocaleString()}</span>
                   {property.max_rent !== property.min_rent && (
                     <span className="text-lg text-gray-400">- ₹{property.max_rent.toLocaleString()}</span>
                   )}
@@ -2143,10 +2143,10 @@ const PropertyDetailPage: React.FC = () => {
 
               {/* Owner Card */}
               {property.owner && (
-                <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 p-6">
+                <div className="bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 p-6">
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-4">Property Owner</h3>
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold text-xl">
+                    <div className="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xl">
                       {property.owner.owner_name.charAt(0)}
                     </div>
                     <div>
@@ -2168,7 +2168,7 @@ const PropertyDetailPage: React.FC = () => {
 
                   {property.owner.response_rate != null && property.owner.response_rate > 0 && (
                     <p className="text-gray-500 dark:text-gray-400 text-sm">
-                      Response rate: <span className="font-medium text-green-600">{property.owner.response_rate}%</span>
+                      Response rate: <span className="font-medium text-green-600 dark:text-green-400">{property.owner.response_rate}%</span>
                     </p>
                   )}
 
@@ -2179,7 +2179,7 @@ const PropertyDetailPage: React.FC = () => {
               )}
 
               {/* Safety Tips */}
-              <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 border border-yellow-200 dark:border-yellow-800">
+              <div className="bg-yellow-50 dark:bg-yellow-900/20 rounded-xl p-4 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800">
                 <h4 className="font-semibold text-yellow-800 dark:text-yellow-300 mb-2">🔒 Safety Tips</h4>
                 <ul className="text-yellow-700 dark:text-yellow-400 text-sm space-y-1">
                   <li>• Visit the property before making any payment</li>
