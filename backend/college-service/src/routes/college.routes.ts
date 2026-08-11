@@ -59,26 +59,22 @@ router.get('/', async (req: Request, res: Response) => {
       where.country = country;
     }
 
-    const offset = (Number(page) - 1) * Number(limit);
+    // Allowlist sortBy to prevent SQL column injection via user-controlled order clause
+    const ALLOWED_SORT_COLUMNS = [
+      'ranking_india', 'ranking_world', 'name', 'established_year',
+      'total_students', 'created_at', 'updated_at'
+    ];
+    const ALLOWED_SORT_ORDERS = ['ASC', 'DESC'];
+    const safeSortBy = ALLOWED_SORT_COLUMNS.includes(String(sortBy)) ? String(sortBy) : 'ranking_india';
+    const safeSortOrder = ALLOWED_SORT_ORDERS.includes(String(sortOrder).toUpperCase()) ? String(sortOrder).toUpperCase() : 'ASC';
 
     const { count, rows: colleges } = await College.findAndCountAll({
       where,
       include: [
-        {
-          model: CollegeCourse,
-          as: 'courses',
-          required: false,
-          limit: 5,
-        },
-        {
-          model: CollegePlacement,
-          as: 'placements',
-          required: false,
-          limit: 1,
-          order: [['year', 'DESC']],
-        },
+        { model: CollegeCourse, as: 'courses', required: false, limit: 5 },
+        { model: CollegePlacement, as: 'placements', required: false, limit: 1, order: [['year', 'DESC']] },
       ],
-      order: [[String(sortBy), String(sortOrder)]],
+      order: [[safeSortBy, safeSortOrder]],
       limit: Number(limit),
       offset,
     });

@@ -85,11 +85,12 @@ app.use('/api/v1/accommodation', routes);
 
 // ─── Global Error Handler ──────────────────────────────────────────────────────
 app.use((err: any, _req: Request, res: Response, _next: any) => {
+  // Log full details server-side only (never expose DB internals to client)
   console.error('Unhandled error:', err.name, '|', err.message, '| constraint:', err.parent?.constraint || 'none');
   res.status(err.status || 500).json({
     success: false,
-    message: 'Internal server error',
-    _debug: err.parent?.constraint || err.parent?.message || err.message,
+    message: err.status && err.status < 500 ? err.message : 'Internal server error',
+    // _debug field removed — never expose DB constraint names or internal messages to clients
   });
 });
 
@@ -128,8 +129,18 @@ const startServer = async () => {
       console.log(`🔌 Socket connected: ${socket.id}`);
 
       // ── join:user ──────────────────────────────────────────────────────────
+      // SECURITY: Only allow joining a user room if the socket has already
+      // authenticated via the 'authenticate' event (token validated against JWT).
+      // Prevents unauthenticated sockets from joining any user's notification room.
       socket.on('join:user', async ({ userId }: { userId: string }) => {
         if (!userId) return;
+
+        // Require prior JWT authentication — socket.data.userId is set by 'authenticate' event
+        if (!socket.data.userId || socket.data.userId !== userId) {
+          socket.emit('auth:error', { message: 'Authentication required before joining user room' });
+          return;
+        }
+
         socket.join(`user:${userId}`);
         console.log(`👤 Socket ${socket.id} joined room user:${userId}`);
 

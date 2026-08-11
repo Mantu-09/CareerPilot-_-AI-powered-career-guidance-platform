@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { authenticate } from '../middleware/auth.middleware';
 import {
   getDashboard,
   getAnalytics,
@@ -61,6 +62,14 @@ import {
 } from '../controllers/promotion.controller';
 
 const router = Router();
+
+// ============================================================
+// ALL teacher portal routes require authentication.
+// Controllers are additionally responsible for verifying that
+// req.user.userId matches the :teacherId parameter to prevent
+// one teacher from accessing another teacher's data (IDOR).
+// ============================================================
+router.use(authenticate);
 
 // ==================== Dashboard Routes ====================
 router.get('/:teacherId/dashboard', getDashboard);
