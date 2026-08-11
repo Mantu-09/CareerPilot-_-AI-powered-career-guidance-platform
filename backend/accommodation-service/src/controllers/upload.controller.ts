@@ -43,7 +43,7 @@ async function uploadToCloudinary(
       (error, result) => {
         if (error) {
           console.error('Cloudinary upload error:', error.message);
-          resolve({ success: false, error: error.message });
+          resolve({ success: false });
         } else if (result) {
           resolve({ success: true, url: result.secure_url });
         } else {
@@ -165,7 +165,7 @@ export const uploadProfilePhoto = async (req: Request, res: Response): Promise<v
           allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
         },
         (error, r) => {
-          if (error) resolve({ success: false, error: error.message });
+          if (error) resolve({ success: false });
           else if (r) resolve({ success: true, url: r.secure_url });
           else resolve({ success: false, error: 'Unknown error' });
         }
@@ -217,7 +217,7 @@ export const uploadCoverPhoto = async (req: Request, res: Response): Promise<voi
           allowed_formats: ['jpg', 'jpeg', 'png', 'webp'],
         },
         (error, r) => {
-          if (error) resolve({ success: false, error: error.message });
+          if (error) resolve({ success: false });
           else if (r) resolve({ success: true, url: r.secure_url });
           else resolve({ success: false, error: 'Unknown error' });
         }

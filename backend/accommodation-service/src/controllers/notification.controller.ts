@@ -46,7 +46,7 @@ export const getNotifications = async (req: Request, res: Response): Promise<voi
       },
     });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch notifications', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch notifications' });
   }
 };
 
@@ -67,7 +67,7 @@ export const markAllRead = async (req: Request, res: Response): Promise<void> =>
 
     res.json({ success: true, message: 'All notifications marked as read' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to mark notifications', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to mark notifications' });
   }
 };
 
@@ -94,7 +94,7 @@ export const markRead = async (req: Request, res: Response): Promise<void> => {
 
     res.json({ success: true, data: notification });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to mark notification', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to mark notification' });
   }
 };
 
@@ -116,7 +116,7 @@ export const deleteNotification = async (req: Request, res: Response): Promise<v
 
     res.json({ success: true, message: 'Notification deleted' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to delete notification', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to delete notification' });
   }
 };
 
@@ -133,7 +133,7 @@ export const getUnreadCount = async (req: Request, res: Response): Promise<void>
 
     res.json({ success: true, data: { unread_count: count } });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to get count', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to get count' });
   }
 };
 

@@ -47,7 +47,6 @@ export const getClasses = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get classes',
-      error: error.message,
     });
   }
 };
@@ -83,7 +82,6 @@ export const getClassById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get class',
-      error: error.message,
     });
   }
 };
@@ -125,7 +123,6 @@ export const createClass = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to create class',
-      error: error.message,
     });
   }
 };
@@ -175,7 +172,6 @@ export const updateClass = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update class',
-      error: error.message,
     });
   }
 };
@@ -221,7 +217,6 @@ export const deleteClass = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to delete class',
-      error: error.message,
     });
   }
 };
@@ -264,7 +259,6 @@ export const toggleClassPublish = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to toggle publish status',
-      error: error.message,
     });
   }
 };
@@ -300,7 +294,6 @@ export const getClassStats = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get class statistics',
-      error: error.message,
     });
   }
 };

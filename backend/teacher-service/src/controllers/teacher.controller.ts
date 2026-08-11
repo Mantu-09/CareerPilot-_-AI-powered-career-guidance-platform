@@ -99,7 +99,6 @@ export const searchTeachers = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to search teachers',
-      error: error.message,
     });
   }
 };
@@ -129,7 +128,6 @@ export const getTeacherById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get teacher',
-      error: error.message,
     });
   }
 };
@@ -164,7 +162,6 @@ export const createTeacher = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to create teacher profile',
-      error: error.message,
     });
   }
 };
@@ -194,7 +191,6 @@ export const getCities = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get cities',
-      error: error.message,
     });
   }
 };

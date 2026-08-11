@@ -157,7 +157,7 @@ export const discoverProfiles = async (req: Request, res: Response): Promise<voi
     });
   } catch (error: any) {
     console.error('Error discovering profiles:', error);
-    res.status(500).json({ success: false, message: 'Failed to discover profiles', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to discover profiles' });
   }
 };
 
@@ -214,7 +214,7 @@ export const getPublicProfile = async (req: Request, res: Response): Promise<voi
 
     res.json({ success: true, data });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch profile', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch profile' });
   }
 };
 

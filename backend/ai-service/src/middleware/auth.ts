@@ -55,6 +55,19 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
 }
 
 /**
+ * Admin authorization — must be used AFTER requireAuth.
+ * Rejects requests from non-admin roles.
+ */
+export function requireAdmin(req: Request, res: Response, next: NextFunction) {
+  const user = (req as any).user;
+  const adminRoles = ['admin', 'super_admin', 'platform_admin'];
+  if (!user || !adminRoles.includes(user.role)) {
+    return res.status(403).json({ success: false, message: 'Admin access required' });
+  }
+  next();
+}
+
+/**
  * Optional auth — extracts user identity if a valid token is present,
  * but does NOT reject the request if no token or an invalid token is sent.
  * Use for endpoints that work for both anonymous and authenticated users

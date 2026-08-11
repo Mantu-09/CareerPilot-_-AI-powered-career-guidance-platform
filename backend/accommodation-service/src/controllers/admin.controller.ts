@@ -329,8 +329,7 @@ export const getAdminProperties = async (req: Request, res: Response) => {
     console.error('Error fetching admin properties:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch properties',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch properties'
     });
   }
 };
@@ -365,8 +364,7 @@ export const verifyProperty = async (req: Request, res: Response) => {
     console.error('Error verifying property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to verify property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to verify property'
     });
   }
 };
@@ -406,8 +404,7 @@ export const togglePropertyStatus = async (req: Request, res: Response) => {
     console.error('Error updating property status:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update property status',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to update property status'
     });
   }
 };
@@ -448,8 +445,7 @@ export const deleteProperty = async (req: Request, res: Response) => {
     console.error('Error deleting property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to delete property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to delete property'
     });
   }
 };
@@ -748,8 +744,7 @@ export const getOwners = async (req: Request, res: Response) => {
     console.error('Error fetching owners:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch owners',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch owners'
     });
   }
 };
@@ -784,8 +779,7 @@ export const verifyOwner = async (req: Request, res: Response) => {
     console.error('Error verifying owner:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to verify owner',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to verify owner'
     });
   }
 };
@@ -824,8 +818,7 @@ export const deleteOwner = async (req: Request, res: Response) => {
     console.error('Error deleting owner:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to delete owner',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to delete owner'
     });
   }
 };
@@ -895,8 +888,7 @@ export const getAdminStats = async (req: Request, res: Response) => {
     console.error('Error fetching admin stats:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch stats',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch stats'
     });
   }
 };
@@ -943,8 +935,7 @@ export const activateAllDraftProperties = async (req: Request, res: Response) =>
     console.error('Error activating draft properties:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to activate properties',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to activate properties'
     });
   }
 };

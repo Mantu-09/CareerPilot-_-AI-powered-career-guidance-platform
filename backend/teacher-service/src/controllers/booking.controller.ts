@@ -53,7 +53,6 @@ export const getBookings = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get bookings',
-      error: error.message,
     });
   }
 };
@@ -82,7 +81,6 @@ export const getPendingBookings = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get pending bookings',
-      error: error.message,
     });
   }
 };
@@ -114,7 +112,6 @@ export const getTodaySessions = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get today\'s sessions',
-      error: error.message,
     });
   }
 };
@@ -146,7 +143,6 @@ export const getBookingById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get booking',
-      error: error.message,
     });
   }
 };
@@ -187,7 +183,6 @@ export const acceptBooking = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to accept booking',
-      error: error.message,
     });
   }
 };
@@ -226,7 +221,6 @@ export const rejectBooking = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to reject booking',
-      error: error.message,
     });
   }
 };
@@ -269,7 +263,6 @@ export const cancelBooking = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to cancel booking',
-      error: error.message,
     });
   }
 };
@@ -317,7 +310,6 @@ export const completeSession = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to complete session',
-      error: error.message,
     });
   }
 };
@@ -353,7 +345,6 @@ export const updateBookingNotes = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update notes',
-      error: error.message,
     });
   }
 };
@@ -421,7 +412,6 @@ export const rescheduleBooking = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to reschedule booking',
-      error: error.message,
     });
   }
 };
@@ -504,7 +494,6 @@ export const getBookingStats = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get booking statistics',
-      error: error.message,
     });
   }
 };
