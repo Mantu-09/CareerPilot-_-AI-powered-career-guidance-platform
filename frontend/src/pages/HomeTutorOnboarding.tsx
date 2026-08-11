@@ -98,27 +98,33 @@ const HomeTutorOnboarding: React.FC = () => {
   };
 
   const refreshAccessToken = useCallback(async (): Promise<string | null> => {
-    const storedRefreshToken = localStorage.getItem('refreshToken');
-    if (!storedRefreshToken) return null;
+    // Only attempt refresh if there's evidence of a prior session in localStorage.
+    // The actual refresh token is stored as an HttpOnly cookie (not in localStorage),
+    // so we use stored user/token data as a session hint before hitting the endpoint.
+    const hasSession = !!(
+      localStorage.getItem('authUser') ||
+      localStorage.getItem('token') ||
+      localStorage.getItem('authToken')
+    );
+    if (!hasSession) return null;
 
     try {
+      // Send with credentials:include so the browser attaches the HttpOnly cookie
       const refreshRes = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
         method: 'POST',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken: storedRefreshToken }),
       });
 
       const refreshData = await refreshRes.json();
       if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
         const newAccessToken = refreshData.data.token;
         localStorage.setItem('token', newAccessToken);
-        if (refreshData.data.refreshToken) {
-          localStorage.setItem('refreshToken', refreshData.data.refreshToken);
-        }
+        localStorage.setItem('authToken', newAccessToken);
         return newAccessToken;
       }
     } catch {
-      // Ignore and return null to trigger logout flow
+      // Network error — return null to trigger logout flow
     }
 
     return null;
