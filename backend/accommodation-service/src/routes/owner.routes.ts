@@ -1,19 +1,23 @@
 import { Router } from 'express';
 import * as ownerController from '../controllers/owner.controller';
+import { authenticate } from '../middleware/auth.middleware';
 
 const router = Router();
 
-// Owner registration & profile
-router.post('/register', ownerController.registerOwner);
-router.get('/user/:userId', ownerController.getOwnerByUserId);
+// Public: anyone can view a public owner profile (no PII beyond name/photo)
 router.get('/:id', ownerController.getOwnerProfile);
-router.put('/:id', ownerController.updateOwnerProfile);
 
-// Dashboard
-router.get('/:id/dashboard', ownerController.getOwnerDashboard);
-router.get('/:id/properties', ownerController.getOwnerProperties);
+// Authenticated: personal data or write operations
+router.post('/register', authenticate, ownerController.registerOwner);
+// /user/:userId returns full owner profile including contact — require auth
+router.get('/user/:userId', authenticate, ownerController.getOwnerByUserId);
+router.put('/:id', authenticate, ownerController.updateOwnerProfile);
 
-// Verification
-router.post('/:id/verify', ownerController.submitVerification);
+// Dashboard and properties data — auth required
+router.get('/:id/dashboard', authenticate, ownerController.getOwnerDashboard);
+router.get('/:id/properties', authenticate, ownerController.getOwnerProperties);
+
+// Verification — auth required
+router.post('/:id/verify', authenticate, ownerController.submitVerification);
 
 export default router;

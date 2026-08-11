@@ -508,6 +508,21 @@ router.patch('/teacher-photos', authenticate, async (req, res) => {
       return res.status(400).json({ success: false, message: 'No image URLs provided' });
     }
 
+    // Validate that provided values are valid HTTPS URLs (prevents javascript: XSS, arbitrary strings)
+    const isValidHttpsUrl = (url: string): boolean => {
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === 'https:';
+      } catch { return false; }
+    };
+
+    if (profileImage && !isValidHttpsUrl(profileImage)) {
+      return res.status(400).json({ success: false, message: 'profileImage must be a valid HTTPS URL' });
+    }
+    if (coverImage && !isValidHttpsUrl(coverImage)) {
+      return res.status(400).json({ success: false, message: 'coverImage must be a valid HTTPS URL' });
+    }
+
     // Build dynamic SET clause
     const setClauses: string[] = [];
     const replacements: any = { userId };
