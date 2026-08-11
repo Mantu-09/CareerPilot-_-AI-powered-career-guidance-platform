@@ -107,7 +107,8 @@ export async function uploadImage(
           if (error) {
             console.error('Cloudinary upload error:', error);
             resolve({
-              success: false || 'Upload failed'
+              success: false,
+              error: 'Upload failed'
             });
           } else if (result) {
             resolve({
