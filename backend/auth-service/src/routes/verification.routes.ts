@@ -156,7 +156,10 @@ router.post('/send-email-otp', authenticate, async (req: Request, res: Response)
     res.json({
       success: true,
       message: `OTP sent to ${user.email}`,
-      data: { email: user.email, expiresInMinutes: OTP_EXPIRY_MINUTES, ...(process.env.NODE_ENV !== 'production' && { devOtp: otp }) },
+      // devOtp intentionally removed — OTP is logged to server console above for dev debugging.
+      // Returning the OTP in the HTTP response body creates an account-takeover vector
+      // on any internet-accessible staging/QA server where NODE_ENV is not 'production'.
+      data: { email: user.email, expiresInMinutes: OTP_EXPIRY_MINUTES },
     });
   } catch (error) {
     logger.error('Error sending email OTP:', error);
@@ -213,7 +216,8 @@ router.post('/send-phone-otp', authenticate, async (req: Request, res: Response)
     res.json({
       success: true,
       message: `OTP sent to ${user.phone}`,
-      data: { phone: user.phone, expiresInMinutes: OTP_EXPIRY_MINUTES, ...(process.env.NODE_ENV !== 'production' && { devOtp: otp }) },
+      // devOtp intentionally removed — see send-email-otp comment above.
+      data: { phone: user.phone, expiresInMinutes: OTP_EXPIRY_MINUTES },
     });
   } catch (error) {
     logger.error('Error sending phone OTP:', error);

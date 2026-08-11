@@ -100,9 +100,9 @@ router.use(authorize(
 ));
 
 /**
- * Dashboard
+ * Dashboard — requires VIEW_ANALYTICS (filters out SUPPORT, MODERATOR roles)
  */
-router.get('/dashboard', getDashboardStats);
+router.get('/dashboard', requirePermission(Permission.VIEW_ANALYTICS), getDashboardStats);
 
 /**
  * User Management Routes
@@ -188,12 +188,15 @@ router.put('/pg-owners/applications/:id/status', requirePermission(Permission.ED
 
 /**
  * Financial Management Routes
+ * Restricted to roles with EXPORT_REPORTS permission:
+ * SUPER_ADMIN, PLATFORM_ADMIN, ADMIN — NOT DEVELOPER, SUPPORT, CONTENT_MANAGER, MODERATOR
  */
-router.get('/financial/transactions', requirePermission(Permission.VIEW_USERS), getAllTransactions);
-router.get('/financial/transactions/stats', requirePermission(Permission.VIEW_USERS), getFinancialStats);
-router.get('/financial/transactions/:id', requirePermission(Permission.VIEW_USERS), getTransactionById);
-router.get('/financial/payouts', requirePermission(Permission.VIEW_USERS), getAllPayouts);
-router.post('/financial/payouts/:id/process', requirePermission(Permission.EDIT_USERS), processPayout);
+router.get('/financial/transactions', requirePermission(Permission.EXPORT_REPORTS), getAllTransactions);
+router.get('/financial/transactions/stats', requirePermission(Permission.EXPORT_REPORTS), getFinancialStats);
+router.get('/financial/transactions/:id', requirePermission(Permission.EXPORT_REPORTS), getTransactionById);
+router.get('/financial/payouts', requirePermission(Permission.EXPORT_REPORTS), getAllPayouts);
+// Payout processing is a privileged write — requires MANAGE_SETTINGS (SUPER_ADMIN, PLATFORM_ADMIN, ADMIN only)
+router.post('/financial/payouts/:id/process', requirePermission(Permission.MANAGE_SETTINGS), processPayout);
 
 /**
  * Content Management Routes - Announcements
@@ -221,9 +224,11 @@ router.delete('/content/careers/:id', requirePermission(Permission.DELETE_USERS)
 
 /**
  * Reports & Export Routes
+ * generate/export-csv require EXPORT_REPORTS (not VIEW_USERS) to prevent
+ * SUPPORT/MODERATOR from bulk-exporting all user PII in one request.
  */
-router.get('/reports/generate', requirePermission(Permission.VIEW_USERS), generateReport);
-router.get('/reports/export-csv', requirePermission(Permission.VIEW_USERS), exportReportCSV);
+router.get('/reports/generate', requirePermission(Permission.EXPORT_REPORTS), generateReport);
+router.get('/reports/export-csv', requirePermission(Permission.EXPORT_REPORTS), exportReportCSV);
 router.get('/reports/audit-logs', requirePermission(Permission.VIEW_AUDIT_LOGS), getAuditLogReport);
 
 export default router;
