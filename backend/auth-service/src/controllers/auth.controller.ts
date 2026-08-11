@@ -35,7 +35,9 @@ const generateToken = (userId: string, role: UserRole, email: string, sessionVer
 const generateRefreshToken = (userId: string, sessionVersion: number): string => {
   const secret = process.env.JWT_REFRESH_SECRET;
   if (!secret) throw new Error('JWT_REFRESH_SECRET environment variable is not set');
-  const options: SignOptions = { expiresIn: '30d' };
+  // 7-day sliding expiry: each refresh call rotates this token,
+  // so the user stays logged in as long as they are active at least once/week.
+  const options: SignOptions = { expiresIn: '7d' };
   return jwt.sign({ userId, sessionVersion }, secret, options);
 };
 
@@ -48,7 +50,7 @@ const setRefreshCookie = (res: Response, refreshToken: string): void => {
     httpOnly: true,                                     // JS cannot read this cookie
     secure: true,                                       // HTTPS only
     sameSite: 'none',                                   // Required for cross-origin requests
-    maxAge: 30 * 24 * 60 * 60 * 1000,                  // 30 days
+    maxAge: 7 * 24 * 60 * 60 * 1000,                   // 7 days — matches inactivity policy
     path: '/',
   });
 };
