@@ -195,17 +195,17 @@ router.delete('/faqs/:id', authenticate, requireAdmin, async (req: Request, res:
 // Create support ticket — require auth so userId comes from JWT, not body
 router.post('/tickets', authenticate, async (req: Request, res: Response) => {
   try {
-    const userId = (req as AuthRequest).user!.userId;
+    const userIdStr = (req as AuthRequest).user!.userId;
     const { subject, description, category, priority, attachments } = req.body;
     const ticket = await SupportTicket.create({
       ticketNumber: '',
-      userId,          // always from JWT, never from body
+      userId: Number(userIdStr),   // model expects number; JWT gives string
       subject, description,
       category: category || 'other',
       priority: priority || 'medium',
       attachments
     });
-    await TicketMessage.create({ ticketId: ticket.id, senderId: userId, senderType: 'user', message: description });
+    await TicketMessage.create({ ticketId: ticket.id, senderId: Number(userIdStr), senderType: 'user', message: description });
     res.status(201).json({ success: true, message: `Support ticket created. Your ticket number is ${ticket.ticketNumber}`, data: ticket });
   } catch (error: any) {
     res.status(500).json({ success: false, message: 'Failed to create ticket' });
@@ -215,16 +215,16 @@ router.post('/tickets', authenticate, async (req: Request, res: Response) => {
 // Get user's tickets — auth required, only own tickets
 router.get('/tickets/user/:userId', authenticate, async (req: Request, res: Response) => {
   try {
-    const callerUserId = (req as AuthRequest).user!.userId;
+    const callerUserIdStr = (req as AuthRequest).user!.userId;
     const callerRole = (req as AuthRequest).user!.role;
     const { userId } = req.params;
     // Users can only see their own tickets; admins/support can see any
-    if (callerUserId !== userId && !['admin', 'super_admin', 'platform_admin', 'support'].includes(callerRole)) {
+    if (callerUserIdStr !== userId && !['admin', 'super_admin', 'platform_admin', 'support'].includes(callerRole)) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
     const { status, page = 1, limit = 10 } = req.query;
     const offset = (Number(page) - 1) * Number(limit);
-    const where: any = { userId };
+    const where: any = { userId: Number(userId) }; // model expects number
     if (status) where.status = status;
     const { count, rows } = await SupportTicket.findAndCountAll({ where, order: [['createdAt', 'DESC']], limit: Number(limit), offset });
     res.json({ success: true, data: rows, pagination: { total: count, page: Number(page), totalPages: Math.ceil(count / Number(limit)) } });
@@ -236,15 +236,15 @@ router.get('/tickets/user/:userId', authenticate, async (req: Request, res: Resp
 // Get ticket by number — auth required to prevent enumeration of ticket contents
 router.get('/tickets/:ticketNumber', authenticate, async (req: Request, res: Response) => {
   try {
-    const callerUserId = (req as AuthRequest).user!.userId;
+    const callerUserIdStr = (req as AuthRequest).user!.userId;
     const callerRole = (req as AuthRequest).user!.role;
     const ticket = await SupportTicket.findOne({
       where: { ticketNumber: req.params.ticketNumber },
       include: [{ model: TicketMessage, as: 'messages', where: { isInternal: false }, required: false, order: [['createdAt', 'ASC']] }]
     });
     if (!ticket) return res.status(404).json({ success: false, message: 'Ticket not found' });
-    // Only ticket owner or admin/support can view
-    if (ticket.userId !== callerUserId && !['admin', 'super_admin', 'platform_admin', 'support'].includes(callerRole)) {
+    // Only ticket owner or admin/support can view — compare number vs number
+    if (ticket.userId !== Number(callerUserIdStr) && !['admin', 'super_admin', 'platform_admin', 'support'].includes(callerRole)) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
     res.json({ success: true, data: ticket });
@@ -256,12 +256,12 @@ router.get('/tickets/:ticketNumber', authenticate, async (req: Request, res: Res
 // Add message to ticket — auth required; isInternal flag only settable by staff
 router.post('/tickets/:ticketNumber/messages', authenticate, async (req: Request, res: Response) => {
   try {
-    const callerUserId = (req as AuthRequest).user!.userId;
+    const callerUserIdStr = (req as AuthRequest).user!.userId;
     const callerRole = (req as AuthRequest).user!.role;
     const isStaff = ['admin', 'super_admin', 'platform_admin', 'support'].includes(callerRole);
     const ticket = await SupportTicket.findOne({ where: { ticketNumber: req.params.ticketNumber } });
     if (!ticket) return res.status(404).json({ success: false, message: 'Ticket not found' });
-    if (ticket.userId !== callerUserId && !isStaff) {
+    if (ticket.userId !== Number(callerUserIdStr) && !isStaff) {
       return res.status(403).json({ success: false, message: 'Access denied' });
     }
     const { message, attachments } = req.body;
@@ -269,8 +269,8 @@ router.post('/tickets/:ticketNumber/messages', authenticate, async (req: Request
     const isInternal = isStaff ? (req.body.isInternal || false) : false;
     const ticketMessage = await TicketMessage.create({
       ticketId: ticket.id,
-      senderId: callerUserId,
-      senderType: isStaff ? 'staff' : 'user',
+      senderId: Number(callerUserIdStr),
+      senderType: isStaff ? 'support' : 'user',   // enum: 'user'|'support'|'system' (not 'staff')
       message, attachments, isInternal
     });
     if (!isStaff && ticket.status === 'pending_user') {
@@ -302,10 +302,10 @@ router.patch('/tickets/:ticketNumber/status', authenticate, requireAdmin, async 
 // Submit satisfaction rating — auth required (only ticket owner)
 router.post('/tickets/:ticketNumber/rating', authenticate, async (req: Request, res: Response) => {
   try {
-    const callerUserId = (req as AuthRequest).user!.userId;
+    const callerUserIdStr = (req as AuthRequest).user!.userId;
     const ticket = await SupportTicket.findOne({ where: { ticketNumber: req.params.ticketNumber } });
     if (!ticket) return res.status(404).json({ success: false, message: 'Ticket not found' });
-    if (ticket.userId !== callerUserId) return res.status(403).json({ success: false, message: 'Access denied' });
+    if (ticket.userId !== Number(callerUserIdStr)) return res.status(403).json({ success: false, message: 'Access denied' });
     await ticket.update({ satisfactionRating: req.body.rating, satisfactionFeedback: req.body.feedback });
     res.json({ success: true, message: 'Thank you for your feedback!' });
   } catch (error: any) {

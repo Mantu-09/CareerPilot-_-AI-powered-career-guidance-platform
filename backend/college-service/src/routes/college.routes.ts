@@ -67,6 +67,7 @@ router.get('/', async (req: Request, res: Response) => {
     const ALLOWED_SORT_ORDERS = ['ASC', 'DESC'];
     const safeSortBy = ALLOWED_SORT_COLUMNS.includes(String(sortBy)) ? String(sortBy) : 'ranking_india';
     const safeSortOrder = ALLOWED_SORT_ORDERS.includes(String(sortOrder).toUpperCase()) ? String(sortOrder).toUpperCase() : 'ASC';
+    const offset = (Number(page) - 1) * Number(limit);
 
     const { count, rows: colleges } = await College.findAndCountAll({
       where,

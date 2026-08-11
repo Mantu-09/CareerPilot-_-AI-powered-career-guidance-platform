@@ -71,14 +71,23 @@ export async function saveSubscription(
 // ── Remove stale subscription ─────────────────────────────────────────────────
 
 /**
- * Remove a subscription by endpoint — called when push returns 410 Gone.
+ * Remove a subscription by endpoint.
+ * When userId is provided, only deletes the row if it belongs to that user
+ * (prevents one user from unsubscribing another user's notifications).
  */
-export async function removeSubscription(endpoint: string): Promise<void> {
-  await pool.query(
-    `DELETE FROM push_subscriptions WHERE subscription->>'endpoint' = $1`,
-    [endpoint],
-  );
-  console.log(`[Push] Removed stale subscription: ${endpoint.slice(0, 60)}…`);
+export async function removeSubscription(endpoint: string, userId?: string): Promise<void> {
+  if (userId) {
+    await pool.query(
+      `DELETE FROM push_subscriptions WHERE subscription->>'endpoint' = $1 AND user_id = $2`,
+      [endpoint, userId],
+    );
+  } else {
+    await pool.query(
+      `DELETE FROM push_subscriptions WHERE subscription->>'endpoint' = $1`,
+      [endpoint],
+    );
+  }
+  console.log(`[Push] Removed subscription: ${endpoint.slice(0, 60)}…`);
 }
 
 // ── Send push to one user ─────────────────────────────────────────────────────

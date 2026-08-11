@@ -496,8 +496,7 @@ export const updateProperty = async (req: Request, res: Response) => {
     console.error('Error updating property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update property',
-      error: error?.message || 'Unknown error'
+      message: 'Failed to update property'
     });
   }
 };
@@ -552,8 +551,7 @@ export const addPropertyImages = async (req: Request, res: Response) => {
     console.error('Error adding property images:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to add images',
-      error: error?.message || 'Unknown error'
+      message: 'Failed to add images'
     });
   }
 };
@@ -623,8 +621,7 @@ export const updatePropertyAmenities = async (req: Request, res: Response) => {
     console.error('Error updating property amenities:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update amenities',
-      error: error?.message || 'Unknown error'
+      message: 'Failed to update amenities'
     });
   }
 };
@@ -694,8 +691,7 @@ export const addPropertyRoom = async (req: Request, res: Response) => {
     console.error('Error adding room:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to add room',
-      error: error?.message || 'Unknown error'
+      message: 'Failed to add room'
     });
   }
 };
