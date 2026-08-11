@@ -75,14 +75,12 @@ router.post('/goals', async (req: Request, res: Response) => {
     const { userId } = getUser(req);
     // Destructure only known safe fields — prevents mass assignment
     const {
-      title, description, target_date, category, priority,
-      template_id, color, icon,
+      title, description, target_date, category, priority, template_id,
     } = req.body;
 
     const goal = await StudyGoal.create({
       user_id: userId, // always from JWT, never from body
-      title, description, target_date, category, priority,
-      template_id, color, icon,
+      title, description, target_date, category, priority, template_id,
     });
 
     // If template_id provided, create milestones from template
@@ -120,10 +118,10 @@ router.put('/goals/:id', async (req: Request, res: Response) => {
     // Destructure only known safe fields — prevents mass assignment of user_id etc.
     const {
       title, description, target_date, category, priority,
-      status, progress, color, icon,
+      status, progress,
     } = req.body;
 
-    await goal.update({ title, description, target_date, category, priority, status, progress, color, icon });
+    await goal.update({ title, description, target_date, category, priority, status, progress });
     res.json({ success: true, message: 'Goal updated successfully', data: goal });
   } catch (error) {
     console.error('Error updating goal:', error);
@@ -227,7 +225,7 @@ router.get('/tasks', async (req: Request, res: Response) => {
 router.post('/tasks', async (req: Request, res: Response) => {
   try {
     const { userId } = getUser(req);
-    const { goal_id, title, description, scheduled_date, duration_minutes, priority, subject } = req.body;
+    const { goal_id, title, description, scheduled_date, duration_minutes, priority } = req.body;
 
     // If goal_id provided, verify ownership
     if (goal_id) {
@@ -237,7 +235,7 @@ router.post('/tasks', async (req: Request, res: Response) => {
 
     const task = await Task.create({
       user_id: userId, // always from JWT
-      goal_id, title, description, scheduled_date, duration_minutes, priority, subject,
+      goal_id, title, description, scheduled_date, duration_minutes, priority,
     });
     res.status(201).json({ success: true, message: 'Task created successfully', data: task });
   } catch (error) {
@@ -252,8 +250,8 @@ router.put('/tasks/:id', async (req: Request, res: Response) => {
     const task = await Task.findOne({ where: { id: req.params.id, user_id: userId } });
     if (!task) return res.status(404).json({ success: false, message: 'Task not found' });
 
-    const { title, description, scheduled_date, duration_minutes, priority, subject, completed } = req.body;
-    const updateData: any = { title, description, scheduled_date, duration_minutes, priority, subject };
+    const { title, description, scheduled_date, duration_minutes, priority, completed } = req.body;
+    const updateData: any = { title, description, scheduled_date, duration_minutes, priority };
     if (completed !== undefined) {
       updateData.completed = completed;
       if (completed && !task.completed) updateData.completed_at = new Date();
@@ -308,7 +306,7 @@ router.get('/sessions', async (req: Request, res: Response) => {
 router.post('/sessions', async (req: Request, res: Response) => {
   try {
     const { userId } = getUser(req);
-    const { goal_id, start_time, subject, notes } = req.body;
+    const { goal_id, start_time, notes } = req.body;
 
     // If goal_id provided, verify ownership
     if (goal_id) {
@@ -318,7 +316,7 @@ router.post('/sessions', async (req: Request, res: Response) => {
 
     const session = await StudySession.create({
       user_id: userId, // always from JWT
-      goal_id, start_time, subject, notes,
+      goal_id, start_time, notes,
     });
     res.status(201).json({ success: true, message: 'Session started successfully', data: session });
   } catch (error) {
@@ -333,8 +331,8 @@ router.put('/sessions/:id', async (req: Request, res: Response) => {
     const session = await StudySession.findOne({ where: { id: req.params.id, user_id: userId } });
     if (!session) return res.status(404).json({ success: false, message: 'Session not found' });
 
-    const { end_time, notes, subject } = req.body;
-    const updateData: any = { notes, subject };
+    const { end_time, notes } = req.body;
+    const updateData: any = { notes };
     if (end_time) {
       updateData.end_time = end_time;
       if (!session.duration_seconds) {

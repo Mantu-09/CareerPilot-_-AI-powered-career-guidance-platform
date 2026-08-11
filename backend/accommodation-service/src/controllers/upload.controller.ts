@@ -125,8 +125,7 @@ export const uploadPropertyImages = async (req: Request, res: Response) => {
     console.error('Error uploading images:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to upload images',
-      error: error?.message || 'Unknown error'
+      message: 'Failed to upload images'
     });
   }
 };
