@@ -833,7 +833,7 @@ export const getPublicCoachingReviews = async (req: Request, res: Response) => {
 // Submit coaching review (User)
 export const submitCoachingReview = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { coachingId } = req.params;
     const data = req.body;
 
@@ -877,7 +877,7 @@ export const submitCoachingReview = async (req: Request, res: Response) => {
 // Get user's saved coaching institutes
 export const getSavedCoachingInstitutes = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const savedItems = await SavedCoaching.findAll({
       where: { userId },
@@ -905,7 +905,7 @@ export const getSavedCoachingInstitutes = async (req: Request, res: Response) =>
 // Save/unsave coaching institute
 export const toggleSaveCoaching = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { coachingId } = req.params;
     const { notes, interestedCourse, priority } = req.body;
 
@@ -943,7 +943,7 @@ export const toggleSaveCoaching = async (req: Request, res: Response) => {
 // Update saved coaching notes
 export const updateSavedCoaching = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { id } = req.params;
     const { notes, interestedCourse, priority } = req.body;
 
