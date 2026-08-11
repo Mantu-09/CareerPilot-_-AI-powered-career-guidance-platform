@@ -106,8 +106,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
         return refreshData.data.token;
       }
+      // 400 = no cookie present (not logged in), 401 = expired/invalid — both are expected,
+      // not real errors. Only log if it's an unexpected server-side failure.
+      if (refreshRes.status >= 500) {
+        console.error('Token refresh server error:', refreshRes.status, refreshData?.message);
+      }
     } catch (err) {
-      console.error('Token refresh failed:', err);
+      console.error('Token refresh network error:', err);
     }
     return null;
   }, []);
@@ -117,6 +122,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
    * Access token expires in 15 minutes; refresh every 12 minutes to keep it alive.
    */
   const scheduleTokenRefresh = useCallback((currentToken: string) => {
+    // Don't schedule if there's no real token — avoids firing with empty string
+    if (!currentToken) return;
     if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
     const TWELVE_MINUTES = 12 * 60 * 1000;
     refreshTimerRef.current = setInterval(async () => {
@@ -263,8 +270,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setToken(authToken);
             setUser(userData);
             localStorage.setItem('authUser', JSON.stringify(userData));
+            setStoredToken(authToken);
           }
-          scheduleTokenRefresh(data.data?.token || '');
+          // Only schedule refresh if a real token was issued
+          if (data.data?.token) {
+            scheduleTokenRefresh(data.data.token);
+          }
 
           return { success: true };
         } else {

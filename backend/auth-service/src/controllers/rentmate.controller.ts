@@ -32,7 +32,7 @@ const ConnectionStatus = MatchStatus;
 // Check if user has a rentmate profile
 export const checkRentmateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     if (!userId) {
       return res.status(401).json({
@@ -63,7 +63,7 @@ export const checkRentmateProfile = async (req: Request, res: Response) => {
 // Create rentmate profile
 export const createRentmateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     if (!userId) {
       return res.status(401).json({
@@ -203,7 +203,7 @@ export const createRentmateProfile = async (req: Request, res: Response) => {
 // Get own rentmate profile
 export const getMyRentmateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const profile = await RentmateProfile.findOne({
       where: { userId },
@@ -242,7 +242,7 @@ export const getMyRentmateProfile = async (req: Request, res: Response) => {
 // Update rentmate profile
 export const updateRentmateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const profile = await RentmateProfile.findOne({ where: { userId } });
 
@@ -290,7 +290,7 @@ export const updateRentmateProfile = async (req: Request, res: Response) => {
 // Search rentmates
 export const searchRentmates = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     
     const {
       city,
@@ -417,7 +417,7 @@ export const searchRentmates = async (req: Request, res: Response) => {
 export const getRentmateProfileById = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const profile = await RentmateProfile.findByPk(id, {
       attributes: {
@@ -488,7 +488,7 @@ export const getRentmateProfileById = async (req: Request, res: Response) => {
 // Send connection request
 export const sendConnectionRequest = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { receiverId, message } = req.body;
 
     // Get sender's profile
@@ -558,7 +558,7 @@ export const sendConnectionRequest = async (req: Request, res: Response) => {
 // Respond to connection request
 export const respondToConnection = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { connectionId } = req.params;
     const { action } = req.body; // 'accept' or 'reject'
 
@@ -620,7 +620,7 @@ export const respondToConnection = async (req: Request, res: Response) => {
 // Get my connections
 export const getMyConnections = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
     const { status, type } = req.query; // type: 'sent' | 'received' | 'all'
 
     const myProfile = await RentmateProfile.findOne({ where: { userId } });
@@ -682,7 +682,7 @@ export const getMyConnections = async (req: Request, res: Response) => {
 // Delete/Deactivate rentmate profile
 export const deleteRentmateProfile = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const profile = await RentmateProfile.findOne({ where: { userId } });
     if (!profile) {
@@ -711,7 +711,7 @@ export const deleteRentmateProfile = async (req: Request, res: Response) => {
 // Get rentmate stats (for dashboard)
 export const getRentmateStats = async (req: Request, res: Response) => {
   try {
-    const userId = (req as any).user?.id;
+    const userId = (req as any).user?.userId;
 
     const myProfile = await RentmateProfile.findOne({ where: { userId } });
     if (!myProfile) {
