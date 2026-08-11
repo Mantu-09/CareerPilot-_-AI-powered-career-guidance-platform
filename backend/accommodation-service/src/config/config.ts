@@ -17,8 +17,8 @@ export const config = {
     useSQLite: process.env.USE_SQLITE === 'true'
   },
   
-  // CORS
-  corsOrigin: process.env.CORS_ORIGIN?.split(',') || '*',
+  // CORS — fallback to false (deny all) if CORS_ORIGIN is not set, never '*'
+  corsOrigin: process.env.CORS_ORIGIN?.split(',').map(o => o.trim()).filter(Boolean) || false,
   
   // File Upload
   upload: {

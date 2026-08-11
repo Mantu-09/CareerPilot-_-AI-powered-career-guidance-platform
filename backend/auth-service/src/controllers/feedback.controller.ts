@@ -67,7 +67,7 @@ export const getAllFeedback = async (req: Request, res: Response) => {
 
     const data = rows.map(f => ({
       id:           f.id,
-      userId:       f.user_id,
+      // userId intentionally omitted from public response — prevents internal UUID enumeration
       userName:     f.user_name,
       userRole:     f.user_role,
       rating:       f.rating,
@@ -75,7 +75,8 @@ export const getAllFeedback = async (req: Request, res: Response) => {
       message:      f.message,
       category:     f.category,
       helpfulCount: f.helpful_count,
-      helpfulBy:    helpfulMap[f.id] || [],
+      // helpfulBy user ID array intentionally omitted — exposes private user UUIDs at scale
+      // Frontend should use helpfulCount + per-item POST to check/toggle helpful status
       createdAt:    f.created_at,
       updatedAt:    f.updated_at,
     }));
