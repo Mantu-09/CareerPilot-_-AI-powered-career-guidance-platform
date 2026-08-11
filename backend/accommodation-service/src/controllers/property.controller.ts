@@ -188,8 +188,7 @@ export const getProperties = async (req: Request, res: Response) => {
     console.error('Error fetching properties:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch properties',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch properties'
     });
   }
 };
@@ -333,8 +332,7 @@ export const getPropertyById = async (req: Request, res: Response) => {
     console.error('Error fetching property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch property'
     });
   }
 };
@@ -475,8 +473,7 @@ export const createProperty = async (req: Request, res: Response) => {
     console.error('Error creating property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to create property'
     });
   }
 };
@@ -557,8 +554,7 @@ export const updateProperty = async (req: Request, res: Response) => {
     console.error('Error updating property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to update property'
     });
   }
 };
@@ -595,8 +591,7 @@ export const deleteProperty = async (req: Request, res: Response) => {
     console.error('Error deleting property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to delete property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to delete property'
     });
   }
 };
@@ -642,8 +637,7 @@ export const publishProperty = async (req: Request, res: Response) => {
     console.error('Error publishing property:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to publish property',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to publish property'
     });
   }
 };

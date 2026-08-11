@@ -133,7 +133,6 @@ export const sendRequest = async (req: Request, res: Response): Promise<void> =>
     res.status(500).json({
       success: false,
       message: 'Failed to send request',
-      error: error.message,
     });
   }
 };
@@ -187,7 +186,7 @@ export const getReceivedRequests = async (req: Request, res: Response): Promise<
 
     res.json({ success: true, data: enriched });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch requests', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch requests' });
   }
 };
 
@@ -227,7 +226,7 @@ export const getSentRequests = async (req: Request, res: Response): Promise<void
 
     res.json({ success: true, data: enriched });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch sent requests', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch sent requests' });
   }
 };
 
@@ -278,7 +277,7 @@ export const acceptRequest = async (req: Request, res: Response): Promise<void> 
       data: request,
     });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to accept request', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to accept request' });
   }
 };
 
@@ -311,7 +310,7 @@ export const declineRequest = async (req: Request, res: Response): Promise<void>
 
     res.json({ success: true, message: 'Connection declined', data: request });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to decline request', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to decline request' });
   }
 };
 
@@ -343,7 +342,7 @@ export const withdrawRequest = async (req: Request, res: Response): Promise<void
 
     res.json({ success: true, message: 'Request withdrawn' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to withdraw request', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to withdraw request' });
   }
 };
 
@@ -388,7 +387,7 @@ export const getConnections = async (req: Request, res: Response): Promise<void>
 
     res.json({ success: true, data: enriched });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch connections', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch connections' });
   }
 };
 
@@ -435,7 +434,7 @@ export const getConnectionStatus = async (req: Request, res: Response): Promise<
       },
     });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to check status', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to check status' });
   }
 };
 
@@ -465,7 +464,7 @@ export const removeConnection = async (req: Request, res: Response): Promise<voi
     await request.destroy();
     res.json({ success: true, message: 'Connection removed' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to remove connection', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to remove connection' });
   }
 };
 

@@ -172,7 +172,7 @@ router.get('/:id',
   papersController.getPaper.bind(papersController));
 
 router.post('/:id/download',
-  optionalAuth, downloadLimiter,
+  authenticateToken, downloadLimiter,
   papersController.downloadPaper.bind(papersController));
 
 router.post('/:id/save',

@@ -154,7 +154,6 @@ export const getDashboard = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get dashboard data',
-      error: error.message,
     });
   }
 };
@@ -304,7 +303,6 @@ export const getAnalytics = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get analytics',
-      error: error.message,
     });
   }
 };
@@ -424,7 +422,6 @@ export const getEarnings = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get earnings',
-      error: error.message,
     });
   }
 };
@@ -472,7 +469,6 @@ export const getSchedule = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get schedule',
-      error: error.message,
     });
   }
 };
@@ -507,7 +503,6 @@ export const updateAvailability = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update availability',
-      error: error.message,
     });
   }
 };

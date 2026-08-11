@@ -305,8 +305,7 @@ export const searchProperties = async (req: Request, res: Response) => {
     console.error('Error searching properties:', error);
     res.status(500).json({
       success: false,
-      message: 'Search failed',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Search failed'
     });
   }
 };

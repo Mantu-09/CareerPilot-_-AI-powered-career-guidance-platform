@@ -1,4 +1,4 @@
-﻿import { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { Op, literal } from 'sequelize';
 import { RoommateProfile, RoommateMatch, ConnectionRequest } from '../models';
 import { v4 as uuidv4 } from 'uuid';
@@ -267,8 +267,7 @@ export const createOrUpdateProfile = async (req: Request, res: Response): Promis
     console.error('Error creating/updating profile:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to save profile',
-      error: error.message
+      message: 'Failed to save profile'
     });
   }
 };
@@ -299,8 +298,7 @@ export const getMyProfile = async (req: Request, res: Response): Promise<void> =
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch profile',
-      error: error.message
+      message: 'Failed to fetch profile'
     });
   }
 };
@@ -359,8 +357,7 @@ export const getProfileById = async (req: Request, res: Response): Promise<void>
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch profile',
-      error: error.message
+      message: 'Failed to fetch profile'
     });
   }
 };
@@ -384,7 +381,7 @@ export const findMatches = async (req: Request, res: Response): Promise<void> =>
     }
 
     // Get blocked profile IDs
-    // Deploy: 2026-05-22 â€” fix: remove overall_score>=40 filter that blocked all matches
+    // Deploy: 2026-05-22 — fix: remove overall_score>=40 filter that blocked all matches
     const blockedMatches = await RoommateMatch.findAll({
       where: {
         [Op.or]: [
@@ -458,8 +455,7 @@ export const findMatches = async (req: Request, res: Response): Promise<void> =>
     console.error('Error finding matches:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to find matches',
-      error: error.message
+      message: 'Failed to find matches'
     });
   }
 };
@@ -562,7 +558,7 @@ export const likeOrPass = async (req: Request, res: Response): Promise<void> => 
 
     res.json({
       success: true,
-      message: match.is_mutual ? "It's a match! ðŸŽ‰" : 
+      message: match.is_mutual ? "It's a match! 🎉" : 
                action === 'liked' ? 'Interest sent!' : 'Profile passed',
       data: {
         match_id: match.id,
@@ -574,8 +570,7 @@ export const likeOrPass = async (req: Request, res: Response): Promise<void> => 
     console.error('Error processing action:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to process action',
-      error: error.message
+      message: 'Failed to process action'
     });
   }
 };
@@ -631,8 +626,7 @@ export const shareContact = async (req: Request, res: Response): Promise<void> =
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to share contact',
-      error: error.message
+      message: 'Failed to share contact'
     });
   }
 };
@@ -698,8 +692,7 @@ export const reportProfile = async (req: Request, res: Response): Promise<void> 
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to report profile',
-      error: error.message
+      message: 'Failed to report profile'
     });
   }
 };
@@ -746,8 +739,7 @@ export const updatePrivacySettings = async (req: Request, res: Response): Promis
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to update privacy settings',
-      error: error.message
+      message: 'Failed to update privacy settings'
     });
   }
 };
@@ -778,8 +770,7 @@ export const toggleActiveStatus = async (req: Request, res: Response): Promise<v
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to update status',
-      error: error.message
+      message: 'Failed to update status'
     });
   }
 };
@@ -849,7 +840,7 @@ export const updateMyProfile = async (req: Request, res: Response): Promise<void
     res.json({ success: true, message: 'Profile updated successfully', data });
   } catch (error: any) {
     console.error('updateMyProfile error:', error);
-    res.status(500).json({ success: false, message: 'Failed to update profile', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to update profile' });
   }
 };
 
@@ -901,9 +892,9 @@ import ComputedMatch from '../models/ComputedMatch.model';
  * is empty (e.g. before first recompute-all run).
  *
  * Query params:
- *   sort  â€” 'score' (default) | 'newest' | 'random'
- *   seed  â€” integer seed for deterministic md5 shuffle (used with sort=random)
- *   since â€” ISO date: only return matches computed after this date
+ *   sort  — 'score' (default) | 'newest' | 'random'
+ *   seed  — integer seed for deterministic md5 shuffle (used with sort=random)
+ *   since — ISO date: only return matches computed after this date
  */
 export const getMyMatchesMutual = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -927,7 +918,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    // â”€â”€ WHERE clause â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── WHERE clause ──────────────────────────────────────────────────────
     const whereClause: any = { profile_id: myProfile.id };
     if (since) {
       const sinceDate = new Date(since);
@@ -936,7 +927,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       }
     }
 
-    // â”€â”€ ORDER clause â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── ORDER clause ──────────────────────────────────────────────────────
     let orderClause: any;
     if (sort === 'random') {
       orderClause = [[literal(`md5(computed_matches.id::text || '${seed}'::text)`), 'ASC']];
@@ -946,7 +937,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       orderClause = [['compatibility_score', 'DESC']];
     }
 
-    // â”€â”€ Fetch computed matches â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Fetch computed matches ─────────────────────────────────────────────
     let computed = await ComputedMatch.findAll({
       where: whereClause,
       include: [{ model: RoommateProfile, as: 'matched_profile', required: true }],
@@ -955,13 +946,13 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
 
     console.log(
       `[getMyMatchesMutual] profile=${myProfile.id} sort=${sort} since=${since || 'none'} ` +
-      `â†’ ${computed.length} computed matches found`
+      `→ ${computed.length} computed matches found`
     );
 
-    // â”€â”€ Live fallback: if no computed matches exist, compute on-the-fly â”€â”€â”€
+    // ── Live fallback: if no computed matches exist, compute on-the-fly ───
     // This handles the period before recompute-all has been run.
     if (computed.length === 0 && !since) {
-      console.log('[getMyMatchesMutual] computed_matches empty â€” using live fallback');
+      console.log('[getMyMatchesMutual] computed_matches empty — using live fallback');
 
       const blockedMatches = await RoommateMatch.findAll({
         where: {
@@ -1057,7 +1048,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
       return;
     }
 
-    // â”€â”€ Build connection status map (batch) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Build connection status map (batch) ───────────────────────────────
     const matchedUserIds = computed
       .map((c) => (c as any).matched_profile?.user_id)
       .filter(Boolean);
@@ -1073,7 +1064,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
         })
       : [];
 
-    // â”€â”€ Format results â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Format results ────────────────────────────────────────────────────
     const results = computed
       .map((m) => {
         const profile: any = (m as any).matched_profile;
@@ -1129,7 +1120,7 @@ export const getMyMatchesMutual = async (req: Request, res: Response): Promise<v
     res.json({ success: true, data: { matches: results, total: results.length } });
   } catch (error: any) {
     console.error('getMyMatchesMutual error:', error);
-    res.status(500).json({ success: false, message: 'Failed to fetch matches', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch matches' });
   }
 };
 
@@ -1173,7 +1164,7 @@ export const getNewMatchesSince = async (req: Request, res: Response): Promise<v
     res.json({ success: true, data: { count, latest_score: 0 } });
   } catch (error: any) {
     console.error('getNewMatchesSince error:', error);
-    res.status(500).json({ success: false, message: 'Failed to check new matches', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to check new matches' });
   }
 };
 
@@ -1190,7 +1181,7 @@ export const recomputeAllMatches = async (req: Request, res: Response): Promise<
   try {
     const secret = process.env.ADMIN_SECRET;
     if (secret && req.headers['x-admin-secret'] !== secret) {
-      res.status(403).json({ success: false, message: 'Forbidden â€” invalid admin secret' });
+      res.status(403).json({ success: false, message: 'Forbidden — invalid admin secret' });
       return;
     }
 
@@ -1252,7 +1243,7 @@ export const recomputeAllMatches = async (req: Request, res: Response): Promise<
       }
     }
 
-    console.log(`[recomputeAllMatches] Done â€” ${totalInserted} rows inserted/updated`);
+    console.log(`[recomputeAllMatches] Done — ${totalInserted} rows inserted/updated`);
     res.json({
       success: true,
       message: `Recomputed matches for ${allProfiles.length} profiles`,
@@ -1260,7 +1251,7 @@ export const recomputeAllMatches = async (req: Request, res: Response): Promise<
     });
   } catch (error: any) {
     console.error('recomputeAllMatches error:', error);
-    res.status(500).json({ success: false, message: 'Failed to recompute matches', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to recompute matches' });
   }
 };
 

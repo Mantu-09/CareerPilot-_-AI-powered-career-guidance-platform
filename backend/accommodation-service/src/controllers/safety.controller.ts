@@ -44,7 +44,7 @@ export const blockUser = async (req: Request, res: Response): Promise<void> => {
     res.json({ success: true, message: 'User blocked successfully' });
   } catch (error: any) {
     console.error('Error blocking user:', error);
-    res.status(500).json({ success: false, message: 'Failed to block user', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to block user' });
   }
 };
 
@@ -67,7 +67,7 @@ export const unblockUser = async (req: Request, res: Response): Promise<void> =>
 
     res.json({ success: true, message: 'User unblocked' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to unblock user', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to unblock user' });
   }
 };
 
@@ -100,7 +100,7 @@ export const reportUser = async (req: Request, res: Response): Promise<void> => 
 
     res.json({ success: true, message: 'Report submitted. Thank you for helping keep our community safe.' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to submit report', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to submit report' });
   }
 };
 
@@ -134,7 +134,7 @@ export const getBlockedUsers = async (req: Request, res: Response): Promise<void
 
     res.json({ success: true, data: enriched });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch blocked users', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch blocked users' });
   }
 };
 

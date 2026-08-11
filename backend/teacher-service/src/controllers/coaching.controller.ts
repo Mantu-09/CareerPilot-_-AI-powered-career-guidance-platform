@@ -103,7 +103,6 @@ export const searchCoachingInstitutes = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to search coaching institutes',
-      error: error.message,
     });
   }
 };
@@ -136,7 +135,6 @@ export const getCoachingInstituteById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get coaching institute',
-      error: error.message,
     });
   }
 };
@@ -160,7 +158,6 @@ export const getCoachingCities = async (_req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get cities',
-      error: error.message,
     });
   }
 };

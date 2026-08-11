@@ -82,8 +82,7 @@ export const registerOwner = async (req: Request, res: Response) => {
     console.error('Error registering owner:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to register owner',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to register owner'
     });
   }
 };

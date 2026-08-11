@@ -106,7 +106,7 @@ export const listConversations = async (req: Request, res: Response): Promise<vo
     res.json({ success: true, data: { conversations: enriched, total: enriched.length } });
   } catch (error: any) {
     console.error('Error listing conversations:', error);
-    res.status(500).json({ success: false, message: 'Failed to list conversations', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to list conversations' });
   }
 };
 
@@ -131,7 +131,7 @@ export const getConversation = async (req: Request, res: Response): Promise<void
     res.json({ success: true, data: enriched });
   } catch (error: any) {
     console.error('Error fetching conversation:', error);
-    res.status(500).json({ success: false, message: 'Failed to fetch conversation', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch conversation' });
   }
 };
 
@@ -184,7 +184,7 @@ export const createConversation = async (req: Request, res: Response): Promise<v
     res.json({ success: true, data: conversation });
   } catch (error: any) {
     console.error('Error creating conversation:', error);
-    res.status(500).json({ success: false, message: 'Failed to create conversation', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to create conversation' });
   }
 };
 
@@ -230,7 +230,7 @@ export const getMessages = async (req: Request, res: Response): Promise<void> =>
       },
     });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to fetch messages', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to fetch messages' });
   }
 };
 
@@ -308,7 +308,7 @@ export const sendMessage = async (req: Request, res: Response): Promise<void> =>
     res.status(201).json({ success: true, data: message });
   } catch (error: any) {
     console.error('Error sending message:', error);
-    res.status(500).json({ success: false, message: 'Failed to send message', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to send message' });
   }
 };
 
@@ -344,7 +344,7 @@ export const markAsRead = async (req: Request, res: Response): Promise<void> => 
 
     res.json({ success: true, message: 'Messages marked as read' });
   } catch (error: any) {
-    res.status(500).json({ success: false, message: 'Failed to mark as read', error: error.message });
+    res.status(500).json({ success: false, message: 'Failed to mark as read' });
   }
 };
 

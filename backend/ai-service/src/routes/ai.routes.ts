@@ -20,7 +20,7 @@ import {
   getSharedRoadmap,
   analyzeMarksheetFile,
 } from '../controllers/ai.controller';
-import { requireAuth, optionalAuth } from '../middleware/auth';
+import { requireAuth, optionalAuth, requireAdmin } from '../middleware/auth';
 
 const router = Router();
 
@@ -100,7 +100,8 @@ router.delete('/notifications/subscribe', requireAuth, async (req: any, res: any
     if (!endpoint) {
       return res.status(400).json({ success: false, message: 'endpoint required' });
     }
-    await removeSubscription(endpoint);
+    // Pass userId so removeSubscription can verify ownership before deleting
+    await removeSubscription(endpoint, req.user.id || req.user.userId);
     return res.json({ success: true, message: 'Push subscription removed' });
   } catch (err: any) {
     console.error('[Route] DELETE /notifications/subscribe error:', err);
@@ -115,14 +116,14 @@ router.get('/stats', requireAuth, getDashboardStats);
 router.post('/roadmaps/share', requireAuth, shareRoadmap);
 
 // ============================================================
-// ADMIN ROUTES
+// ADMIN ROUTES — require authentication AND admin role
 // ============================================================
 
-// Trigger embedding sync
-router.post('/admin/sync', requireAuth, triggerSync);
+// Trigger embedding sync — expensive operation, admin only
+router.post('/admin/sync', requireAuth, requireAdmin, triggerSync);
 
-// Get sync status
-router.get('/admin/sync-status', requireAuth, getSyncStatus);
+// Get sync status — admin only
+router.get('/admin/sync-status', requireAuth, requireAdmin, getSyncStatus);
 
 export default router;
 

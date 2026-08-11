@@ -56,7 +56,6 @@ export const getStudents = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get students',
-      error: error.message,
     });
   }
 };
@@ -118,7 +117,6 @@ export const getStudentById = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get student',
-      error: error.message,
     });
   }
 };
@@ -168,7 +166,6 @@ export const addStudent = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to add student',
-      error: error.message,
     });
   }
 };
@@ -204,7 +201,6 @@ export const updateStudent = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update student',
-      error: error.message,
     });
   }
 };
@@ -252,7 +248,6 @@ export const updateStudentStatus = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update student status',
-      error: error.message,
     });
   }
 };
@@ -304,7 +299,6 @@ export const recordAttendance = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to record attendance',
-      error: error.message,
     });
   }
 };
@@ -345,7 +339,6 @@ export const updateProgress = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update progress',
-      error: error.message,
     });
   }
 };
@@ -399,7 +392,6 @@ export const getStudentStats = async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to get student statistics',
-      error: error.message,
     });
   }
 };

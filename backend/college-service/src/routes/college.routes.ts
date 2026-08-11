@@ -96,7 +96,6 @@ router.get('/', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch colleges',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -139,7 +138,6 @@ router.get('/:id', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -183,7 +181,6 @@ router.get('/slug/:slug', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -213,7 +210,6 @@ router.post('/', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to create college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -248,7 +244,6 @@ router.put('/:id', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to update college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -297,7 +292,6 @@ router.post('/:id/save', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to save college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -338,7 +332,6 @@ router.delete('/:id/save', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to unsave college',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -379,7 +372,6 @@ router.get('/saved/:userId', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch saved colleges',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });
@@ -428,7 +420,6 @@ router.get('/filters/options', async (req: Request, res: Response) => {
     res.status(500).json({
       success: false,
       message: 'Failed to fetch filter options',
-      error: error instanceof Error ? error.message : 'Unknown error',
     });
   }
 });

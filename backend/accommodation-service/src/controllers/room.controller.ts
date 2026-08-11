@@ -53,8 +53,7 @@ export const getRoomsByProperty = async (req: Request, res: Response) => {
     console.error('Error fetching rooms:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch rooms',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch rooms'
     });
   }
 };
@@ -175,8 +174,7 @@ export const getRoomSummary = async (req: Request, res: Response) => {
     console.error('Error fetching room summary:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch room summary',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch room summary'
     });
   }
 };
@@ -211,8 +209,7 @@ export const getRoomById = async (req: Request, res: Response) => {
     console.error('Error fetching room:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch room',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to fetch room'
     });
   }
 };
@@ -285,8 +282,7 @@ export const createRoom = async (req: Request, res: Response) => {
     console.error('Error creating room:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create room',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to create room'
     });
   }
 };
@@ -329,8 +325,7 @@ export const updateRoom = async (req: Request, res: Response) => {
     console.error('Error updating room:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update room',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to update room'
     });
   }
 };
@@ -364,8 +359,7 @@ export const deleteRoom = async (req: Request, res: Response) => {
     console.error('Error deleting room:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to delete room',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to delete room'
     });
   }
 };
@@ -428,8 +422,7 @@ export const createBulkRooms = async (req: Request, res: Response) => {
     console.error('Error creating bulk rooms:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create rooms',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to create rooms'
     });
   }
 };
@@ -474,8 +467,7 @@ export const updateRoomAvailability = async (req: Request, res: Response) => {
     console.error('Error updating room availability:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to update room availability',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to update room availability'
     });
   }
 };

@@ -72,8 +72,7 @@ export const createBooking = async (req: Request, res: Response) => {
     console.error('Error creating booking:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to create booking',
-      error: error instanceof Error ? error.message : 'Unknown error'
+      message: 'Failed to create booking'
     });
   }
 };
