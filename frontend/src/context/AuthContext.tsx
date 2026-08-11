@@ -64,6 +64,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const refreshTimerRef = useRef<NodeJS.Timeout | null>(null);
+  // Tracks whether a real session is active — gates the periodic refresh timer
+  const sessionEstablishedRef = useRef<boolean>(false);
+
+  /**
+   * Returns true if localStorage contains any evidence of a prior session.
+   * Used to decide whether to attempt a silent token refresh on page load.
+   * We cannot read HttpOnly cookies from JS, so we use the presence of
+   * stored user data / token as a reliable proxy.
+   */
+  const hasSessionHint = (): boolean => {
+    return !!(localStorage.getItem('authUser') ||
+              localStorage.getItem('token') ||
+              localStorage.getItem('authToken'));
+  };
 
   /**
    * Force logout & redirect to login page.
@@ -72,6 +86,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const forceLogout = useCallback((message?: string) => {
     setUser(null);
     setToken(null);
+    sessionEstablishedRef.current = false;
     // Clear user data and token from localStorage (both keys)
     localStorage.removeItem('authUser');
     clearStoredToken();
@@ -127,6 +142,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
     const TWELVE_MINUTES = 12 * 60 * 1000;
     refreshTimerRef.current = setInterval(async () => {
+      // Only refresh if a session is actually established — prevents
+      // the timer from firing after logout or on non-authenticated pages
+      if (!sessionEstablishedRef.current) {
+        clearInterval(refreshTimerRef.current!);
+        refreshTimerRef.current = null;
+        return;
+      }
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
@@ -156,6 +178,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             if (redirectResult.data.isNewUser) {
               sessionStorage.setItem('google_new_user', 'true');
             }
+            sessionEstablishedRef.current = true;
             scheduleTokenRefresh(authToken);
             setIsLoading(false);
             return;
@@ -165,11 +188,23 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
       }
 
-      // 2. Try silent refresh using HttpOnly cookie (restores session on page reload)
+      // 2. Only attempt a silent refresh if localStorage shows a prior session.
+      //    Without this guard, every unauthenticated page load hits the endpoint
+      //    and the browser always logs "Failed to load resource: 400" — there is
+      //    no way to suppress that browser-level console entry except by not
+      //    making the request at all when we know there's no session.
+      if (!hasSessionHint()) {
+        // No prior session — skip the refresh entirely, stay logged out silently
+        setIsLoading(false);
+        return;
+      }
+
+      // 3. Try silent refresh using HttpOnly cookie (restores session on page reload)
       const newToken = await tryRefreshToken();
       if (newToken) {
         setToken(newToken);
         setStoredToken(newToken);
+        sessionEstablishedRef.current = true;
         // Restore user data from localStorage (non-sensitive UX data)
         const storedUser = localStorage.getItem('authUser');
         if (storedUser) {
@@ -195,8 +230,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
         } catch {}
         scheduleTokenRefresh(newToken);
+      } else {
+        // Cookie is gone / expired — clear stale localStorage so the next
+        // page load also skips the refresh call (no more 400s after logout)
+        clearStoredToken();
+        localStorage.removeItem('authUser');
       }
-      // If no cookie or invalid — user stays logged out (no forceLogout, just show login)
 
       setIsLoading(false);
     };
@@ -233,6 +272,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         // Store user data in localStorage for UX (non-sensitive — no tokens)
         localStorage.setItem('authUser', JSON.stringify(userData));
 
+        sessionEstablishedRef.current = true;
         scheduleTokenRefresh(authToken);
 
         return { success: true };
@@ -275,6 +315,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           // Only schedule refresh if a real token was issued
           if (data.data?.token) {
             scheduleTokenRefresh(data.data.token);
+            sessionEstablishedRef.current = true;
           }
 
           return { success: true };
@@ -317,6 +358,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         localStorage.setItem('authUser', JSON.stringify(userData));
 
         scheduleTokenRefresh(authToken);
+        sessionEstablishedRef.current = true;
         return { success: true, isNewUser };
       }
 
