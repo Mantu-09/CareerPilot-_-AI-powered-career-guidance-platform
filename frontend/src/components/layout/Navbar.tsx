@@ -395,7 +395,7 @@ const Navbar: React.FC = () => {
                 )}
               </div>
 
-              {/* Mobile Menu Button */}
+              {/* Mobile Top-Right Actions */}
               <div className="flex items-center gap-2 lg:hidden">
                 {/* Theme Toggle - Mobile */}
                 <button
@@ -409,6 +409,10 @@ const Navbar: React.FC = () => {
                     <Moon className="w-5 h-5 text-slate-600 dark:text-gray-300" />
                   )}
                 </button>
+                {/* Notification Bell - Mobile */}
+                {isAuthenticated && (
+                  <Suspense fallback={null}><NotificationDropdown /></Suspense>
+                )}
                 <Link to="/ai-chat" className="p-2 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-lg shadow-lg dark:shadow-gray-900/30">
                   <Bot className="w-5 h-5" />
                 </Link>
@@ -416,6 +420,7 @@ const Navbar: React.FC = () => {
                   {isOpen ? <X className="w-6 h-6 text-slate-700 dark:text-slate-200" /> : <Menu className="w-6 h-6 text-slate-700 dark:text-slate-200" />}
                 </button>
               </div>
+
             </div>
           </div>
             {/* Blue accent line like Snowflake */}

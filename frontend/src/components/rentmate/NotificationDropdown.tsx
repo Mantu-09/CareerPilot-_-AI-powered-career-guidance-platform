@@ -101,16 +101,21 @@ const NotificationDropdown: React.FC = () => {
     fetchNotifications();
   }, [isOpen, isAuthenticated]);
 
-  // ── Close on click outside ────────────────────────────────────────────────
+  // ── Close on click / touch outside ───────────────────────────────────────
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
+    const handleOutside = (e: MouseEvent | TouchEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         setIsOpen(false);
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('touchstart', handleOutside);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('touchstart', handleOutside);
+    };
   }, []);
+
 
   const handleMarkAllRead = async () => {
     await notificationApi.markAllRead();
@@ -159,7 +164,7 @@ const NotificationDropdown: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.95 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border dark:border-gray-700 border-slate-200 dark:border-gray-700 overflow-hidden z-50"
+            className="absolute right-0 top-full mt-2 w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border dark:border-gray-700 border-slate-200 overflow-hidden z-[9999]"
           >
             {/* Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b dark:border-gray-700 border-slate-100 dark:border-gray-700">
