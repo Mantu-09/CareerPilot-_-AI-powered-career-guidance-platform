@@ -143,7 +143,7 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
     const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
-    // Set refresh token as HttpOnly cookie — JavaScript cannot access this
+    // Set refresh token as HttpOnly cookie (works when frontend and backend share same domain)
     setRefreshCookie(res, refreshToken);
 
     logger.info(`New user registered: ${normalizedEmail}`);
@@ -157,7 +157,9 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
           firstName: firstName || '',
           lastName: lastName || '',
         },
-        token, // Access token only — refresh token is in HttpOnly cookie
+        token,          // Short-lived access token (15 min)
+        refreshToken,   // 7-day refresh token — stored in localStorage by the SPA
+                        // because cross-origin HttpOnly cookies are blocked by browsers
       },
     });
   } catch (error: any) {
@@ -262,7 +264,7 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
     const token = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const refreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
-    // Set refresh token as HttpOnly cookie
+    // Set refresh token as HttpOnly cookie (works if same-origin or cookie-sharing allowed)
     setRefreshCookie(res, refreshToken);
 
     logger.info(`User logged in: ${normalizedEmail}`);
@@ -276,7 +278,9 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
           firstName: userProfile?.firstName || '',
           lastName: userProfile?.lastName || '',
         },
-        token,
+        token,          // Short-lived access token (15 min)
+        refreshToken,   // 7-day refresh token — stored in localStorage by the SPA
+                        // because cross-origin HttpOnly cookies are blocked in modern browsers
       },
     });
   } catch (error: any) {
@@ -304,11 +308,14 @@ export const login = async (req: Request, res: Response, next: NextFunction) => 
 
 /**
  * Refresh Token
+ * Accepts refresh token from:
+ *   1. Request body { refreshToken: "..." }  — primary path for cross-origin SPAs
+ *   2. HttpOnly cookie                        — fallback for same-origin / mobile
  */
 export const refreshToken = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    // Read refresh token from HttpOnly cookie (preferred) or body (legacy fallback)
-    const token = req.cookies?.refreshToken || req.body?.refreshToken;
+    // Prefer body over cookie — cross-origin SPAs cannot send cookies cross-domain
+    const token = req.body?.refreshToken || req.cookies?.refreshToken;
 
     if (!token) {
       return res.status(400).json({
@@ -345,17 +352,18 @@ export const refreshToken = async (req: Request, res: Response, next: NextFuncti
       });
     }
 
-    // Generate new tokens
-    const newToken = generateToken(user.id, user.role, user.email, user.sessionVersion);
+    // Generate new tokens (rotate refresh token on each use — sliding expiry)
+    const newAccessToken = generateToken(user.id, user.role, user.email, user.sessionVersion);
     const newRefreshToken = generateRefreshToken(user.id, user.sessionVersion);
 
-    // Rotate the refresh cookie
+    // Rotate cookie (works for same-origin setups)
     setRefreshCookie(res, newRefreshToken);
 
     res.json({
       success: true,
       data: {
-        token: newToken,
+        token: newAccessToken,
+        refreshToken: newRefreshToken, // Also return in body for cross-origin SPAs
       },
     });
   } catch (error) {
@@ -737,6 +745,7 @@ export const googleSignIn = async (req: Request, res: Response, next: NextFuncti
           lastName: userProfile?.lastName || lastName,
         },
         token,
+        refreshToken: refreshTokenStr, // Return in body — cross-origin cookies don't work
         isNewUser,
       },
     });
