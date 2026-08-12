@@ -30,20 +30,30 @@ app.use(
 );
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
+// Always allow the production domain. Additional origins can be added via the
+// CORS_ORIGIN env var as a comma-separated list (useful for staging/preview URLs).
+const PROD_ORIGINS = ['https://careerpilot.software', 'https://www.careerpilot.software'];
 const allowedOrigins = isProd
-  ? (process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean)
+  ? [
+      ...PROD_ORIGINS,
+      ...(process.env.CORS_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean),
+    ]
   : ['http://localhost:3000', 'http://localhost:3001'];
 
 app.use(
   cors({
     origin: isProd
       ? (origin, callback) => {
+          // Allow server-to-server requests (no origin) and whitelisted origins
           if (!origin || allowedOrigins.includes(origin)) callback(null, true);
-          else callback(new Error('Not allowed by CORS'));
+          else {
+            logger.warn(`[CORS] Blocked request from origin: ${origin}`);
+            callback(new Error('Not allowed by CORS'));
+          }
         }
       : true,
     credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowedHeaders: ['Content-Type', 'Authorization'],
     maxAge: 86400,
   })
