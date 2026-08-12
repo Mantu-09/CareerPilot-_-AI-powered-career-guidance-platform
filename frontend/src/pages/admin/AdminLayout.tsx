@@ -27,7 +27,8 @@ import {
   BookOpen,
   Brain,
   Building2,
-  Briefcase
+  Briefcase,
+  NotebookPen
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -59,6 +60,9 @@ import CollegeManagement from './CollegeManagement';
 import CoachingManagement from './CoachingManagement';
 import HomeTutorApproval from './HomeTutorApproval';
 import { getSEOMetadata, useSEO } from '../../seo';
+import NotesManagement from './NotesManagement';
+import NotesSettings from './NotesSettings';
+import NotesAnalytics from './NotesAnalytics';
 
 // Admin roles that can access the dashboard
 const ADMIN_ROLES = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator', 'admin'];
@@ -70,7 +74,10 @@ const getMenuItems = (role: string) => {
     { path: '/admin/users', icon: Users, label: 'Users', roles: ['super_admin', 'platform_admin', 'support', 'moderator', 'admin'] },
     { path: '/admin/employees', icon: UserCog, label: 'Employees', roles: ['super_admin', 'platform_admin'] },
     { path: '/admin/content', icon: GraduationCap, label: 'Content', roles: ['super_admin', 'platform_admin', 'content_manager'] },
-    { path: '/admin/papers', icon: FileQuestion, label: 'Papers', roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/papers',          icon: FileQuestion,  label: 'Papers',             roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/notes-mgmt',      icon: NotebookPen,   label: 'Handwritten Notes',  roles: ['super_admin', 'platform_admin', 'content_manager'] },
+    { path: '/admin/notes-settings',  icon: IndianRupee,   label: 'Notes Pricing',      roles: ['super_admin', 'platform_admin'] },
+    { path: '/admin/notes-analytics', icon: BarChart3,     label: 'Notes Analytics',    roles: ['super_admin', 'platform_admin', 'content_manager'] },
     { path: '/admin/jobs', icon: Briefcase, label: 'Jobs & Internships', roles: ['super_admin', 'platform_admin', 'content_manager'] },
     { path: '/admin/colleges', icon: GraduationCap, label: 'Colleges', roles: ['super_admin', 'platform_admin', 'content_manager'] },
     { path: '/admin/coaching', icon: Brain, label: 'Coaching', roles: ['super_admin', 'platform_admin', 'content_manager'] },
@@ -289,6 +296,10 @@ const AdminLayout: React.FC = () => {
             <Route path="papers/new" element={<AdminPaperFormPage />} />
             <Route path="papers/:id/edit" element={<AdminPaperFormPage />} />
             <Route path="papers/:paperId/questions" element={<AdminQuestionsPage />} />
+            {/* Handwritten Notes admin screens */}
+            <Route path="notes-mgmt"      element={<NotesManagement />} />
+            <Route path="notes-settings"  element={<NotesSettings />} />
+            <Route path="notes-analytics" element={<NotesAnalytics />} />
             <Route path="jobs" element={<InternshipJobManagement />} />
             <Route path="colleges" element={<CollegeManagement />} />
             <Route path="coaching" element={<CoachingManagement />} />

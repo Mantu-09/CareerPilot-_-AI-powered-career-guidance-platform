@@ -30,6 +30,7 @@ import {
   Camera,
   Loader2,
   ShieldCheck,
+  Home,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -40,6 +41,8 @@ import {
   verifyFirebasePhoneOtp,
 } from '../services/firebaseVerification';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { notesPaymentApi, PurchasedNote } from '../services/notesApi';
+import { useRoommateProfile } from '../hooks/useRoommateProfile';
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -72,7 +75,72 @@ const educationLabel = (level?: string) => {
 
 // ── Sub-components ───────────────────────────────────────────────────────────
 
-/** Colored tag list for arrays */
+/** RentMate profile card — visible on mobile (no Navbar dropdown on mobile) */
+const RentMateProfileBanner: React.FC<{ navigate: ReturnType<typeof useNavigate> }> = ({ navigate }) => {
+  const { hasProfile, loading } = useRoommateProfile();
+
+  if (loading) return null; // Don't flash while checking
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="mb-6"
+    >
+      {hasProfile ? (
+        /* User has a RentMate profile — show manage card */
+        <div className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 rounded-2xl p-5 text-white shadow-xl dark:shadow-gray-900/40 overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+          <div className="relative flex items-center gap-4">
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <Home className="w-6 h-6" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <CheckCircle className="w-4 h-4 text-green-300" />
+                <span className="text-green-300 text-xs font-semibold">Profile Active</span>
+              </div>
+              <h3 className="text-base font-bold leading-tight">My RentMate Profile</h3>
+              <p className="text-white/80 text-xs mt-0.5">Find compatible roommates near you</p>
+            </div>
+            <button
+              onClick={() => navigate('/rentmate/my-profile')}
+              className="flex-shrink-0 px-4 py-2 bg-white text-purple-600 rounded-xl font-semibold text-sm hover:bg-purple-50 transition-colors flex items-center gap-1.5 shadow-lg"
+            >
+              Manage <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      ) : (
+        /* No RentMate profile — prompt to create one */
+        <div className="bg-gradient-to-r from-violet-600 via-purple-600 to-indigo-600 rounded-2xl p-5 text-white shadow-xl dark:shadow-gray-900/40 overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-48 h-48 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+          <div className="relative flex items-center gap-4">
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+              <Home className="w-6 h-6" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-0.5">
+                <Sparkles className="w-4 h-4 text-yellow-300" />
+                <span className="text-yellow-300 text-xs font-semibold">New Feature</span>
+              </div>
+              <h3 className="text-base font-bold leading-tight">Find Your Roommate</h3>
+              <p className="text-white/80 text-xs mt-0.5">Create a RentMate profile to connect with compatible roommates</p>
+            </div>
+            <button
+              onClick={() => navigate('/rentmate/onboarding')}
+              className="flex-shrink-0 px-4 py-2 bg-white text-purple-600 rounded-xl font-semibold text-sm hover:bg-purple-50 transition-colors flex items-center gap-1.5 shadow-lg"
+            >
+              Create <ArrowRight size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+    </motion.div>
+  );
+};
+
+
 const TagList: React.FC<{ items: string[]; color?: string }> = ({ items, color = 'blue' }) => {
   if (!items.length) return <span className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm italic">Not specified</span>;
   const colorMap: Record<string, string> = {
@@ -911,6 +979,9 @@ const ProfilePage: React.FC = () => {
           </motion.div>
         )}
 
+        {/* ── RentMate Profile Section (all users, mobile-first) ───────── */}
+        <RentMateProfileBanner navigate={navigate} />
+
         {/* ── Layout ────────────────────────────────────────────────── */}
         <div className="grid lg:grid-cols-3 gap-8">
           {/* ── Left Column ─────────────────────────────────────────── */}
@@ -1685,9 +1756,130 @@ const ProfilePage: React.FC = () => {
             </div>}
           </motion.div>
         </div>
+
+        {/* ── My Purchased Notes ─────────────────────────────────────────── */}
+        <PurchasedNotesSection />
+
       </div>
     </div>
   );
 };
 
 export default ProfilePage;
+
+// ─── My Purchased Notes section ───────────────────────────────────────────────────
+// This is a standalone exported component used by ProfilePage at the bottom.
+export const PurchasedNotesSection: React.FC = () => {
+  const [purchases, setPurchases] = React.useState<PurchasedNote[]>([]);
+  const [loading, setLoading]     = React.useState(true);
+  const [downloading, setDownloading] = React.useState<string | null>(null);
+  const [error, setError]         = React.useState('');
+
+  React.useEffect(() => {
+    notesPaymentApi.getMyPurchases()
+      .then(setPurchases)
+      .catch(() => setError('Could not load purchased notes'))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleDownload = async (noteId: string, title: string) => {
+    setDownloading(noteId);
+    try {
+      const result = await notesPaymentApi.downloadNote(noteId);
+      const a = document.createElement('a');
+      a.href = result.downloadUrl;
+      a.download = `${result.noteTitle || title}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch {
+      alert('Download failed. Please try again.');
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="mt-8 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+          <div className="h-5 w-40 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" />
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
+          {[1,2,3].map(i => (
+            <div key={i} className="rounded-xl border border-gray-100 dark:border-gray-700 p-4 animate-pulse">
+              <div className="h-32 bg-gray-200 dark:bg-gray-700 rounded-lg mb-3" />
+              <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-3/4 mb-2" />
+              <div className="h-3 bg-gray-100 dark:bg-gray-600 rounded w-1/2" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mt-8 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 p-8">
+      <h2 className="text-lg font-bold text-gray-800 dark:text-white flex items-center gap-2 mb-6">
+        <span className="text-2xl">📄</span> My Purchased Notes
+      </h2>
+
+      {error && (
+        <p className="text-red-500 text-sm">{error}</p>
+      )}
+
+      {!error && purchases.length === 0 && (
+        <div className="text-center py-12 text-gray-400 dark:text-gray-500">
+          <p className="text-4xl mb-3">📝</p>
+          <p className="font-medium">No purchased notes yet</p>
+          <p className="text-sm mt-1">Download a note PDF from the viewer to unlock it here.</p>
+        </div>
+      )}
+
+      {purchases.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {purchases.map(p => (
+            <div
+              key={p.purchaseId}
+              className="rounded-xl border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-md transition-shadow"
+            >
+              {/* Thumbnail / fallback */}
+              <div className="h-32 bg-gradient-to-br from-teal-50 to-emerald-50 dark:from-teal-900/20 dark:to-emerald-900/20 flex items-center justify-center">
+                {p.note.thumbnailUrl ? (
+                  <img src={p.note.thumbnailUrl} alt={p.note.title} className="w-full h-full object-cover" />
+                ) : (
+                  <span className="text-4xl">📄</span>
+                )}
+              </div>
+
+              <div className="p-4">
+                <p className="font-semibold text-gray-800 dark:text-white text-sm line-clamp-2 mb-1">
+                  {p.note.title}
+                </p>
+                <p className="text-xs text-gray-400 mb-1">
+                  {p.note.streamName} › {p.note.subjectName}
+                </p>
+                <p className="text-xs text-gray-400 mb-3">
+                  Purchased {new Date(p.purchasedAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' })}
+                  {' · '}₹{Math.round(p.amountInPaise / 100)}
+                </p>
+                <button
+                  onClick={() => handleDownload(p.noteId, p.note.title)}
+                  disabled={downloading === p.noteId}
+                  className="w-full flex items-center justify-center gap-2 py-2 px-4 bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white rounded-lg text-sm font-semibold transition-colors"
+                >
+                  {downloading === p.noteId ? (
+                    <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" /> Downloading…</>
+                  ) : (
+                    <>⬇ Download Again</>
+                  )}
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};

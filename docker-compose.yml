@@ -264,6 +264,47 @@ services:
         limits:
           memory: 256M
 
+  # ─── Notes Service (Handwritten Notes Module) ──────────────────────
+  notes-service:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    command: ["node", "backend/notes-service/dist/index.js"]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      NOTES_SERVICE_PORT: 3015
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-carrierpilot}
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_SSL: "false"
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      SUPABASE_URL: ${SUPABASE_URL}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_KEY}
+      NOTES_BUCKET_NAME: ${NOTES_BUCKET_NAME:-notes-pdfs}
+      NOTES_SIGNED_URL_TTL: ${NOTES_SIGNED_URL_TTL:-300}
+      NOTES_RATE_LIMIT_VIEWER: ${NOTES_RATE_LIMIT_VIEWER:-30}
+      NOTES_RATE_LIMIT_GENERAL: ${NOTES_RATE_LIMIT_GENERAL:-200}
+    ports:
+      - "3015:3015"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3015/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - backend_net
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
   # ─── Chatbot Service ───────────────────────────────────────────────
   chatbot-service:
     build:

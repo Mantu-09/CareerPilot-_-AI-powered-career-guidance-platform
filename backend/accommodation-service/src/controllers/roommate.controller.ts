@@ -237,37 +237,49 @@ const applyPrivacyFilters = (profile: any, viewerProfile: any, isMatched: boolea
  */
 export const createOrUpdateProfile = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.body.user_id || uuidv4(); // In real app, get from auth
-    
+    // SECURITY + MOBILE FIX: ALWAYS use JWT userId — NEVER from body.
+    // On mobile the app sends only the JWT; req.body.user_id is undefined.
+    // Using req.body.user_id || uuidv4() was creating profiles with random UUIDs
+    // that could never be looked up again by the real user, making the profile
+    // invisible on mobile and causing a new orphaned profile every POST.
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
+
+    // Prevent the caller from overwriting protected fields
+    const { user_id: _uid, id: _id, trust_score, is_verified, ...safeBody } = req.body;
+
     // Check if profile exists
     let profile = await RoommateProfile.findOne({ where: { user_id: userId } });
-    
+
     if (profile) {
-      // Update existing
-      await profile.update(req.body);
+      // Update existing — use safe body (no user_id/id override possible)
+      await profile.update(safeBody);
       res.json({
         success: true,
         message: 'Profile updated successfully',
-        data: profile
+        data: profile,
       });
     } else {
-      // Create new
+      // Create new — user_id comes from JWT, id is a new UUID
       profile = await RoommateProfile.create({
-        ...req.body,
+        ...safeBody,
         user_id: userId,
-        id: uuidv4()
+        id: uuidv4(),
       });
       res.status(201).json({
         success: true,
         message: 'Profile created successfully',
-        data: profile
+        data: profile,
       });
     }
   } catch (error: any) {
     console.error('Error creating/updating profile:', error);
     res.status(500).json({
       success: false,
-      message: 'Failed to save profile'
+      message: 'Failed to save profile',
     });
   }
 };
@@ -277,8 +289,15 @@ export const createOrUpdateProfile = async (req: Request, res: Response): Promis
  */
 export const getMyProfile = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.query.user_id as string || req.body.user_id;
-    
+    // MOBILE FIX: use JWT userId exclusively.
+    // Old code used req.query.user_id or req.body.user_id which the mobile app
+    // never sends (it only sends the JWT Authorization header) → always 404 on mobile.
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
+
     const profile = await RoommateProfile.findOne({
       where: { user_id: userId }
     });
@@ -286,19 +305,19 @@ export const getMyProfile = async (req: Request, res: Response): Promise<void> =
     if (!profile) {
       res.status(404).json({
         success: false,
-        message: 'Profile not found. Please create your roommate profile first.'
+        message: 'Profile not found. Please create your roommate profile first.',
       });
       return;
     }
 
     res.json({
       success: true,
-      data: profile
+      data: profile,
     });
   } catch (error: any) {
     res.status(500).json({
       success: false,
-      message: 'Failed to fetch profile'
+      message: 'Failed to fetch profile',
     });
   }
 };
@@ -466,7 +485,12 @@ export const findMatches = async (req: Request, res: Response): Promise<void> =>
 export const likeOrPass = async (req: Request, res: Response): Promise<void> => {
   try {
     const { target_profile_id, action, is_super_like = false } = req.body;
-    const userId = req.body.user_id;
+    // SECURITY FIX: use JWT userId — never req.body.user_id
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
 
     // Get my profile
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
@@ -585,7 +609,12 @@ export const likeOrPass = async (req: Request, res: Response): Promise<void> => 
 export const shareContact = async (req: Request, res: Response): Promise<void> => {
   try {
     const { match_id } = req.params;
-    const userId = req.body.user_id;
+    // SECURITY FIX: use JWT userId — never req.body.user_id
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {
@@ -638,7 +667,13 @@ export const reportProfile = async (req: Request, res: Response): Promise<void> 
   try {
     const { profile_id } = req.params;
     const { reason } = req.body;
-    const userId = req.body.user_id;
+    // SECURITY FIX: always use JWT userId — never trust req.body.user_id
+    // Mobile apps send only the JWT; req.body.user_id was undefined → profile not found
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {
@@ -702,7 +737,12 @@ export const reportProfile = async (req: Request, res: Response): Promise<void> 
  */
 export const updatePrivacySettings = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.body.user_id;
+    // SECURITY FIX: always use JWT userId — never trust req.body.user_id
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
     const privacyFields = [
       'privacy_level', 'show_photo_to', 'show_contact_to',
       'anonymous_until_match', 'show_institution', 'show_exact_location'
@@ -749,7 +789,12 @@ export const updatePrivacySettings = async (req: Request, res: Response): Promis
  */
 export const toggleActiveStatus = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.body.user_id;
+    // SECURITY FIX: always use JWT userId — never trust req.body.user_id
+    const userId = (req as AuthRequest).user?.userId;
+    if (!userId) {
+      res.status(401).json({ success: false, message: 'Authentication required' });
+      return;
+    }
 
     const myProfile = await RoommateProfile.findOne({ where: { user_id: userId } });
     if (!myProfile) {

@@ -159,3 +159,121 @@ export async function isCurrentlySubscribed(): Promise<boolean> {
   const sub = await registration.pushManager.getSubscription().catch(() => null);
   return sub !== null;
 }
+
+// ── FCM Token Registration (for mobile/PWA push when offline) ─────────────────
+
+import { ACCOM_API_BASE_URL } from '../config/apiBaseUrl';
+
+const FCM_VAPID_KEY = process.env.REACT_APP_FCM_VAPID_KEY || '';
+
+const getDeviceType = (): 'web' | 'android' | 'ios' => {
+  const ua = navigator.userAgent.toLowerCase();
+  if (/iphone|ipad|ipod/.test(ua)) return 'ios';
+  if (/android/.test(ua)) return 'android';
+  return 'web';
+};
+
+const getDeviceName = (): string => {
+  const ua = navigator.userAgent;
+  if (/iPhone/.test(ua)) return `iPhone — ${/OS ([\d_]+)/.exec(ua)?.[1]?.replace(/_/g, '.') || 'iOS'}`;
+  if (/iPad/.test(ua))   return `iPad — ${/OS ([\d_]+)/.exec(ua)?.[1]?.replace(/_/g, '.') || 'iPadOS'}`;
+  if (/Android/.test(ua)) return `Android — ${/Android ([\d.]+)/.exec(ua)?.[1] || ''}`.trimEnd();
+  const browser = /Edg/.test(ua) ? 'Edge' : /Chrome/.test(ua) ? 'Chrome' : /Firefox/.test(ua) ? 'Firefox' : /Safari/.test(ua) ? 'Safari' : 'Browser';
+  return `${browser} — Web`;
+};
+
+/**
+ * Register this device's FCM token with the backend.
+ * Call this after login — enables push notifications when the app is in background/closed.
+ * Requires REACT_APP_FCM_VAPID_KEY and Firebase config env vars.
+ */
+export async function registerFCMToken(accessToken: string): Promise<boolean> {
+  try {
+    if (!isPushSupported()) return false;
+    if (!FCM_VAPID_KEY) {
+      console.warn('[FCM] REACT_APP_FCM_VAPID_KEY not set — skipping FCM registration');
+      return false;
+    }
+
+    const permission = await Notification.requestPermission();
+    if (permission !== 'granted') return false;
+
+    // Dynamic import to avoid bundle bloat when FCM is not used
+    const { getMessaging, getToken } = await import('firebase/messaging');
+    const { getApps, initializeApp } = await import('firebase/app');
+
+    const firebaseConfig = {
+      apiKey:            process.env.REACT_APP_FIREBASE_API_KEY             || '',
+      authDomain:        process.env.REACT_APP_FIREBASE_AUTH_DOMAIN         || '',
+      projectId:         process.env.REACT_APP_FIREBASE_PROJECT_ID          || '',
+      storageBucket:     process.env.REACT_APP_FIREBASE_STORAGE_BUCKET      || '',
+      messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID || '',
+      appId:             process.env.REACT_APP_FIREBASE_APP_ID              || '',
+    };
+
+    const app = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+    const messaging = getMessaging(app);
+    const registration = await navigator.serviceWorker.ready;
+
+    const fcm_token = await getToken(messaging, {
+      vapidKey: FCM_VAPID_KEY,
+      serviceWorkerRegistration: registration,
+    });
+
+    if (!fcm_token) {
+      console.warn('[FCM] Empty token returned');
+      return false;
+    }
+
+    // Send token to backend
+    const res = await fetch(`${ACCOM_API_BASE_URL}/devices/register`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({
+        fcm_token,
+        device_type: getDeviceType(),
+        device_name: getDeviceName(),
+      }),
+    });
+
+    if (res.ok) {
+      localStorage.setItem('fcm_token', fcm_token);
+      console.log('[FCM] Device registered for push notifications ✅');
+      return true;
+    }
+
+    console.warn('[FCM] Backend registration failed:', res.status);
+    return false;
+  } catch (err: any) {
+    console.warn('[FCM] Registration error (non-fatal):', err.message);
+    return false;
+  }
+}
+
+/**
+ * Unregister FCM token on logout.
+ */
+export async function unregisterFCMToken(accessToken: string): Promise<void> {
+  try {
+    const fcm_token = localStorage.getItem('fcm_token');
+    if (!fcm_token || !accessToken) return;
+
+    await fetch(`${ACCOM_API_BASE_URL}/devices/unregister`, {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({ fcm_token }),
+    }).catch(() => {});
+
+    localStorage.removeItem('fcm_token');
+    console.log('[FCM] Device unregistered ✓');
+  } catch (err: any) {
+    console.warn('[FCM] Unregister error:', err.message);
+  }
+}
+
