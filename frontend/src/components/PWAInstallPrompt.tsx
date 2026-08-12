@@ -99,166 +99,100 @@ const PWAInstallPrompt: React.FC = () => {
 
   if (!visible) return null;
 
-  // ── iOS Safari — Share button guide ──────────────────────────────────────
+  // ── iOS Safari — Share button guide ──────────────────────────────────────────────
   if (platform === 'ios') {
     return (
       <div
-        className="fixed bottom-20 left-4 right-4 z-[60] md:hidden"
+        className="fixed bottom-[76px] left-3 right-3 z-[9998] md:hidden"
         role="dialog"
         aria-label="Install CareerPilot"
       >
-        {/* Tooltip bubble */}
-        <div className="relative bg-gray-900 dark:bg-gray-800 text-white rounded-2xl p-4 shadow-2xl">
+        <div className="relative bg-gray-900 dark:bg-gray-800 text-white rounded-2xl p-4 shadow-2xl border border-white/10">
           {/* Close */}
           <button
             onClick={handleDismiss}
-            className="absolute top-3 right-3 p-1.5 rounded-full hover:bg-white dark:bg-gray-800/10 transition-colors"
+            className="absolute top-3 right-3 p-1.5 rounded-full hover:bg-white/10 transition-colors"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
 
-          <div className="flex items-start gap-3 pr-6">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-lg">
+          <div className="flex items-center gap-3 pr-6">
+            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center flex-shrink-0 shadow-lg">
               <img
                 src="/cp-brand.png"
                 alt="CareerPilot"
                 className="w-8 h-8 rounded-lg"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).style.display = 'none';
-                }}
+                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
               />
             </div>
-            <div>
-              <p className="font-semibold text-sm text-white">Install CareerPilot</p>
-              <p className="text-xs text-gray-300 mt-1 leading-relaxed">
-                Get instant career guidance — no browser needed.
-              </p>
+            <div className="flex-1">
+              <p className="font-bold text-sm text-white">Install CareerPilot App</p>
+              <div className="mt-1.5 flex items-center gap-2 bg-white/10 rounded-lg px-2.5 py-1.5">
+                <Share className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
+                <p className="text-xs text-gray-200 leading-snug">
+                  Tap <span className="font-semibold text-white">Share</span> → <span className="font-semibold text-white">"Add to Home Screen"</span>
+                </p>
+              </div>
             </div>
           </div>
 
-          <div className="mt-3 flex items-center gap-2 bg-white dark:bg-gray-800/10 rounded-xl px-3 py-2.5">
-            <Share className="w-4 h-4 text-blue-400 flex-shrink-0" />
-            <p className="text-xs text-gray-200 leading-snug">
-              Tap <span className="font-semibold text-white">Share</span> below, then{' '}
-              <span className="font-semibold text-white">"Add to Home Screen"</span>
-            </p>
-          </div>
-
-          {/* Dismiss options */}
           <div className="flex gap-2 mt-3">
-            <button
-              onClick={handleDismiss}
-              className="flex-1 py-2 text-xs text-gray-400 hover:text-white transition-colors"
-            >
-              Maybe later
+            <button onClick={handleDismiss} className="flex-1 py-1.5 text-xs text-gray-400 hover:text-white transition-colors">
+              Later
             </button>
-            <button
-              onClick={handleNeverAsk}
-              className="flex-1 py-2 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-300 transition-colors"
-            >
+            <button onClick={handleNeverAsk} className="flex-1 py-1.5 text-xs text-gray-500 hover:text-gray-300 transition-colors">
               Don't show again
             </button>
           </div>
-
-          {/* Arrow pointing down to share button */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-gray-900 dark:bg-gray-800 rotate-45 rounded-sm" />
         </div>
       </div>
     );
   }
 
-  // ── Android Chrome — Native install bottom sheet ──────────────────────────
+  // ── Android Chrome — Compact sticky banner above bottom nav ──────────────
   return (
     <div
-      className="fixed bottom-0 left-0 right-0 z-[60] md:hidden"
+      className="fixed bottom-[76px] left-3 right-3 z-[9998] md:hidden"
       role="dialog"
       aria-label="Install CareerPilot"
     >
-      {/* Backdrop */}
-      <div
-        className="absolute inset-0 -top-[100vh] bg-black/20"
-        onClick={handleDismiss}
-      />
-
-      {/* Bottom sheet */}
-      <div
-        className="relative bg-white dark:bg-gray-900 rounded-t-3xl shadow-2xl pt-3"
-        style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom, 1.5rem))' }}
-      >
-        {/* Handle bar */}
-        <div className="w-10 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mb-4" />
-
-        <div className="px-5 pb-2">
-          {/* Header */}
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                <img
-                  src="/cp-brand.png"
-                  alt="CareerPilot"
-                  className="w-10 h-10 rounded-xl"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              </div>
-              <div>
-                <p className="font-bold text-gray-900 dark:text-white text-base">CareerPilot</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                  <Smartphone className="w-3 h-3" />
-                  Add to Home Screen
-                </p>
-              </div>
-            </div>
-            <button
-              onClick={handleDismiss}
-              className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-800 transition-colors"
-              aria-label="Close"
-            >
-              <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
-            </button>
+      <div className="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 rounded-2xl p-4 shadow-2xl shadow-purple-900/40 border border-white/10">
+        <div className="flex items-center gap-3">
+          {/* Icon */}
+          <div className="w-11 h-11 bg-white/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <img
+              src="/cp-brand.png"
+              alt="CareerPilot"
+              className="w-8 h-8 rounded-lg"
+              onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+            />
           </div>
 
-          {/* Description */}
-          <p className="text-sm text-gray-600 dark:text-gray-300 mb-5 leading-relaxed">
-            Get instant AI career guidance — works offline, loads instantly,
-            and feels like a native app. No Play Store needed.
-          </p>
-
-          {/* Feature pills */}
-          <div className="flex flex-wrap gap-2 mb-5">
-            {['⚡ Instant load', '📶 Works offline', '🔔 Notifications', '🚀 No Play Store'].map((f) => (
-              <span
-                key={f}
-                className="px-2.5 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-medium"
-              >
-                {f}
-              </span>
-            ))}
+          {/* Text */}
+          <div className="flex-1 min-w-0">
+            <p className="text-white font-bold text-sm leading-tight">Install CareerPilot</p>
+            <p className="text-white/75 text-xs mt-0.5">Fast • Works offline • No Play Store</p>
           </div>
 
-          {/* Action buttons */}
-          <div className="flex gap-3">
-            <button
-              onClick={handleNeverAsk}
-              className="flex-1 py-3 border dark:border-gray-700 border-gray-200 dark:border-gray-700 rounded-2xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-800 transition-colors"
-            >
-              Maybe later
-            </button>
-            <button
-              onClick={handleInstall}
-              disabled={installing}
-              className="flex-1 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl text-sm font-semibold flex items-center justify-center gap-2 hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/30 disabled:opacity-70"
-            >
-              {installing ? (
-                <div className="w-4 h-4 border-2 border-white/30 border-t dark:border-gray-700-white rounded-full animate-spin" />
-              ) : (
-                <Download className="w-4 h-4" />
-              )}
-              {installing ? 'Installing…' : 'Install App'}
-            </button>
-          </div>
+          {/* Install Button */}
+          <button
+            onClick={handleInstall}
+            disabled={installing}
+            className="flex-shrink-0 flex items-center gap-1.5 px-4 py-2 bg-white text-violet-700 rounded-xl font-bold text-sm shadow-lg hover:bg-violet-50 active:scale-95 transition-all disabled:opacity-70"
+          >
+            <Download className="w-4 h-4" />
+            {installing ? 'Installing…' : 'Install'}
+          </button>
+
+          {/* Dismiss */}
+          <button
+            onClick={handleNeverAsk}
+            className="flex-shrink-0 p-1.5 text-white/60 hover:text-white transition-colors"
+            aria-label="Dismiss"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
       </div>
     </div>
