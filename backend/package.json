@@ -21,6 +21,7 @@
     "contact-service",
     "counselor-service",
     "papers-service",
+    "notes-service",
     "teacher-service",
     "study-planner-service",
     "ai-service"

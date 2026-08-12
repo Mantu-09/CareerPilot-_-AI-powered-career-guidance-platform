@@ -399,6 +399,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
+        // Register FCM token for push notifications (fire-and-forget, non-fatal)
+        import('../services/pushNotifications').then(({ registerFCMToken }) => {
+          registerFCMToken(at).catch(() => {});
+        }).catch(() => {});
         return { success: true };
       }
       return { success: false, error: data.message || 'Login failed' };
@@ -461,6 +465,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
+        // Register FCM token for push notifications (fire-and-forget, non-fatal)
+        import('../services/pushNotifications').then(({ registerFCMToken }) => {
+          registerFCMToken(at).catch(() => {});
+        }).catch(() => {});
         return { success: true, isNewUser };
       }
       if (result.error?.includes('temporarily unavailable')) {
@@ -474,6 +482,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // ─── Logout ───────────────────────────────────────────────────────────────
   const logout = async () => {
+    // Unregister FCM token before clearing auth state (need token for auth header)
+    if (token) {
+      import('../services/pushNotifications').then(({ unregisterFCMToken }) => {
+        unregisterFCMToken(token).catch(() => {});
+      }).catch(() => {});
+    }
     try {
       await fetch(`${API_BASE_URL}/api/v1/auth/logout`, {
         method: 'POST',

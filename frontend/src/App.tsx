@@ -53,6 +53,11 @@ const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
 const ExamCalendarPage = lazy(() => import('./pages/ExamCalendarPage'));
 const PaperRequestBoardPage = lazy(() => import('./pages/PaperRequestBoardPage'));
 
+// Handwritten Notes
+const NotesPage = lazy(() => import('./pages/NotesPage'));
+const NotesStreamPage = lazy(() => import('./pages/NotesStreamPage'));
+const NoteViewerPage = lazy(() => import('./pages/NoteViewerPage'));
+
 const AccommodationSearchPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
 );
@@ -249,6 +254,12 @@ function App() {
 
             {/* Paper Request Board — students upvote papers */}
             <Route path="/paper-requests" element={<PaperRequestBoardPage />} />
+
+            {/* Handwritten Notes Routes */}
+            <Route path="/notes" element={<NotesPage />} />
+            <Route path="/notes/:slug" element={<NotesStreamPage />} />
+            {/* Viewer requires auth — 401 from the API redirects to /login */}
+            <Route path="/notes/:slug/:id" element={<ProtectedRoute><NoteViewerPage /></ProtectedRoute>} />
 
             {/* Study Groups — Join via invite code (public) */}
             <Route path="/join/:inviteCode" element={<StudyGroupJoinPage />} />

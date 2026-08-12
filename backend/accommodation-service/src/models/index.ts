@@ -21,6 +21,7 @@ import UserBlock from './UserBlock.model';
 import UserReport from './UserReport.model';
 import Notification from './Notification.model';
 import ComputedMatch from './ComputedMatch.model';
+import UserDevice from './UserDevice.model';
 
 // ============================================
 // Model Associations
@@ -189,7 +190,8 @@ export {
   UserBlock,
   UserReport,
   Notification,
-  ComputedMatch
+  ComputedMatch,
+  UserDevice,
 };
 
 export default {
@@ -211,5 +213,6 @@ export default {
   UserBlock,
   UserReport,
   Notification,
-  ComputedMatch
+  ComputedMatch,
+  UserDevice,
 };

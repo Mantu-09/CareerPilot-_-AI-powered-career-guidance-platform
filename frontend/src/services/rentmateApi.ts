@@ -166,14 +166,16 @@ export const notificationApi = {
 // ─── Existing Roommate API ────────────────────────────────────────────────────
 
 export const roommateApi = {
-  getMyProfile: (userId: string) =>
-    apiFetch(`/roommates/profile/me?user_id=${userId}`),
+  /** JWT-authenticated: user_id is read from JWT on server, no need to pass it */
+  getMyProfile: () =>
+    apiFetch(`/roommates/profile/me`),
 
   getProfileById: (id: string, viewerId?: string) =>
     apiFetch(`/roommates/profile/${id}${viewerId ? `?viewer_id=${viewerId}` : ''}`),
 
-  getMatches: (userId: string, status = 'all') =>
-    apiFetch(`/roommates/matches?user_id=${userId}&status=${status}`),
+  /** JWT-authenticated: user_id is read from JWT on server */
+  getMatches: (status = 'all') =>
+    apiFetch(`/roommates/matches?status=${status}`),
 };
 
 // ─── My Matches (mutual swipe-based) ─────────────────────────────────────────

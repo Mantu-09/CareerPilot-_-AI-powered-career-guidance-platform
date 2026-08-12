@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import papersApi, { 
   PaperCategory, 
   Board, 
@@ -11,6 +12,7 @@ import { getSEOMetadata, useSEO } from '../seo';
 import ExamCalendar from '../components/ExamCalendar';
 import PaperRequestBoard from '../components/PaperRequestBoard';
 import { AdBannerHorizontal } from '../components/ads/AdUnit';
+import notesApi from '../services/notesApi';
 
 // Category View Type
 type ViewMode = 'home' | 'school' | 'college' | 'competitive';
@@ -29,6 +31,7 @@ const PapersPage: React.FC = () => {
   const [pagination, setPagination] = useState({ currentPage: 1, totalPages: 1, totalItems: 0 });
   const [viewMode, setViewMode] = useState<ViewMode>('home');
   const [categoryCounts, setCategoryCounts] = useState<Record<string, number>>({});
+  const [notesCount, setNotesCount] = useState<number | null>(null);
 
   // Filters
   const [filters, setFilters] = useState<SearchParams>({
@@ -88,6 +91,12 @@ const PapersPage: React.FC = () => {
       setYears(yrs);
       setCategoryCounts(counts);
       setLoading(false);
+
+      // Load notes count in parallel (non-blocking — failure is silent)
+      notesApi.getStreams().then((streams) => {
+        const total = streams.reduce((acc, s) => acc + s.notesCount, 0);
+        setNotesCount(total);
+      }).catch(() => {});
     } catch (error) {
       console.error('Failed to load data:', error);
       setLoading(false);
@@ -274,7 +283,7 @@ const PapersPage: React.FC = () => {
 
         {/* Category Cards */}
         <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* School Board Exams */}
             <button
@@ -365,6 +374,33 @@ const PapersPage: React.FC = () => {
                 </div>
               )}
             </button>
+            {/* ── Handwritten Notes (4th card — navigates to /notes) ── */}
+            <Link
+              to="/notes"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-teal-500 block"
+            >
+              <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <span className="text-3xl">📒</span>
+              </div>
+              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Handwritten Notes</h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                Topper-quality handwritten notes across Engineering, Medical, Agriculture and more streams
+              </p>
+              <div className="flex flex-wrap gap-2 mb-4">
+                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Engineering</span>
+                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Medical</span>
+                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Agriculture</span>
+              </div>
+              <div className="flex items-center text-teal-600 dark:text-teal-400 font-semibold">
+                <span>Browse Notes</span>
+                <svg className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </div>
+              <div className="mt-3 text-sm text-teal-500 font-medium">
+                {notesCount === null ? 'Loading…' : `${notesCount.toLocaleString()} notes available`}
+              </div>
+            </Link>
           </div>
         </div>
 
@@ -394,7 +430,7 @@ const PapersPage: React.FC = () => {
         <div className="bg-gray-50 dark:bg-gray-800 py-16">
           <div className="max-w-6xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white mb-12">How to Find Your Papers</h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
               <div className="text-center">
                 <div className="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/40 rounded-full flex items-center justify-center mx-auto mb-4">
                   <span className="text-2xl">1️⃣</span>

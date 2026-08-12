@@ -44,7 +44,6 @@ export const requireRoommateProfile = async (
     res.status(500).json({
       success: false,
       message: 'Profile check failed.',
-      error: error.message,
     });
   }
 };

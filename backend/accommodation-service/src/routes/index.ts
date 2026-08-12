@@ -12,6 +12,7 @@ import discoverRoutes from './discover.routes';
 import chatRoutes from './chat.routes';
 import safetyRoutes from './safety.routes';
 import notificationRoutes from './notification.routes';
+import deviceRoutes from './device.routes';
 import { Amenity } from '../models';
 
 const router = Router();
@@ -34,6 +35,7 @@ router.use('/rentmate/discover', discoverRoutes); // Discover/browse profiles
 router.use('/chat', chatRoutes);                  // Chat/DM system
 router.use('/safety', safetyRoutes);              // Block & report
 router.use('/notifications', notificationRoutes); // Notifications
+router.use('/devices', deviceRoutes);             // FCM device token registration
 
 // Amenities route
 router.get('/amenities', async (req, res) => {
