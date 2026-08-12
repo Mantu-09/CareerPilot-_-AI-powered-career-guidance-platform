@@ -288,117 +288,134 @@ const PapersPage: React.FC = () => {
             {/* School Board Exams */}
             <button
               onClick={() => handleCategorySelect('school')}
-              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-blue-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-5 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 border-transparent hover:border-blue-500 flex flex-col"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <span className="text-3xl">🎓</span>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">School Board Exams</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                Previous year papers for Class 10, 11 & 12 from CBSE, ICSE, and State Boards
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-sm">Class 10</span>
-                <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-sm">Class 11</span>
-                <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-sm">Class 12</span>
-              </div>
-              <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold">
-                <span>Browse Papers</span>
-                <svg className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-              {categoryCounts['school'] !== undefined && (
-                <div className="mt-3 text-sm text-blue-500 font-medium">
-                  {categoryCounts['school'].toLocaleString()} papers available
+              <div>
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <span className="text-2xl">🎓</span>
                 </div>
-              )}
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">School Board Exams</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mb-3 leading-snug">
+                  CBSE, ICSE & State Board papers for Class 10, 11 & 12
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-xs">Class 10</span>
+                  <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-xs">Class 11</span>
+                  <span className="px-2 py-0.5 bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full text-xs">Class 12</span>
+                </div>
+              </div>
+              <div className="mt-auto">
+                <div className="flex items-center text-blue-600 dark:text-blue-400 font-semibold text-sm">
+                  <span>Browse Papers</span>
+                  <svg className="w-4 h-4 ml-1.5 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+                {categoryCounts['school'] !== undefined && (
+                  <div className="mt-1 text-xs text-blue-500 font-medium">
+                    {categoryCounts['school'].toLocaleString()} papers available
+                  </div>
+                )}
+              </div>
             </button>
 
             {/* College & University */}
             <button
               onClick={() => handleCategorySelect('college')}
-              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-purple-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-5 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 border-transparent hover:border-purple-500 flex flex-col"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <span className="text-3xl">🏛️</span>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">College & University</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                Semester papers from top universities for B.Tech, BCA, MBA, MCA and more
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-sm">B.Tech</span>
-                <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-sm">BCA</span>
-                <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-sm">MBA</span>
-              </div>
-              <div className="flex items-center text-purple-600 dark:text-purple-400 font-semibold">
-                <span>Browse Papers</span>
-                <svg className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-              {categoryCounts['college'] !== undefined && (
-                <div className="mt-3 text-sm text-purple-500 font-medium">
-                  {categoryCounts['college'].toLocaleString()} papers available
+              <div>
+                <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <span className="text-2xl">🏛️</span>
                 </div>
-              )}
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">College & University</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mb-3 leading-snug">
+                  Semester papers for B.Tech, BCA, MBA, MCA and more
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-xs">B.Tech</span>
+                  <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-xs">BCA</span>
+                  <span className="px-2 py-0.5 bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full text-xs">MBA</span>
+                </div>
+              </div>
+              <div className="mt-auto">
+                <div className="flex items-center text-purple-600 dark:text-purple-400 font-semibold text-sm">
+                  <span>Browse Papers</span>
+                  <svg className="w-4 h-4 ml-1.5 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+                {categoryCounts['college'] !== undefined && (
+                  <div className="mt-1 text-xs text-purple-500 font-medium">
+                    {categoryCounts['college'].toLocaleString()} papers available
+                  </div>
+                )}
+              </div>
             </button>
 
             {/* Competitive Exams */}
             <button
               onClick={() => handleCategorySelect('competitive')}
-              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-orange-500"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-5 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 border-transparent hover:border-orange-500 flex flex-col"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <span className="text-3xl">🏆</span>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Competitive Exams</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                Previous year papers for JEE, NEET, UPSC, SSC, Banking and more
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-sm">JEE</span>
-                <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-sm">NEET</span>
-                <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-sm">SSC</span>
-              </div>
-              <div className="flex items-center text-orange-600 dark:text-orange-400 font-semibold">
-                <span>Browse Papers</span>
-                <svg className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-              {categoryCounts['competitive'] !== undefined && (
-                <div className="mt-3 text-sm text-orange-500 font-medium">
-                  {categoryCounts['competitive'].toLocaleString()} papers available
+              <div>
+                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <span className="text-2xl">🏆</span>
                 </div>
-              )}
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">Competitive Exams</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mb-3 leading-snug">
+                  JEE, NEET, UPSC, SSC, Banking & more
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-xs">JEE</span>
+                  <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-xs">NEET</span>
+                  <span className="px-2 py-0.5 bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 rounded-full text-xs">SSC</span>
+                </div>
+              </div>
+              <div className="mt-auto">
+                <div className="flex items-center text-orange-600 dark:text-orange-400 font-semibold text-sm">
+                  <span>Browse Papers</span>
+                  <svg className="w-4 h-4 ml-1.5 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+                {categoryCounts['competitive'] !== undefined && (
+                  <div className="mt-1 text-xs text-orange-500 font-medium">
+                    {categoryCounts['competitive'].toLocaleString()} papers available
+                  </div>
+                )}
+              </div>
             </button>
+
             {/* ── Handwritten Notes (4th card — navigates to /notes) ── */}
             <Link
               to="/notes"
-              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-8 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border-2 border-transparent hover:border-teal-500 block"
+              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-xl dark:shadow-gray-900/40 p-5 text-left hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 border-transparent hover:border-teal-500 flex flex-col"
             >
-              <div className="w-16 h-16 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <span className="text-3xl">📒</span>
+              <div>
+                <div className="w-12 h-12 bg-gradient-to-br from-teal-500 to-emerald-600 rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                  <span className="text-2xl">📒</span>
+                </div>
+                <h3 className="text-lg font-bold text-gray-800 dark:text-white mb-1">Handwritten Notes</h3>
+                <p className="text-gray-500 dark:text-gray-400 text-sm mb-3 leading-snug">
+                  Topper-quality notes for Engineering, Medical, Agriculture & more
+                </p>
+                <div className="flex flex-wrap gap-1.5 mb-3">
+                  <span className="px-2 py-0.5 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-xs">Engineering</span>
+                  <span className="px-2 py-0.5 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-xs">Medical</span>
+                  <span className="px-2 py-0.5 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-xs">Agriculture</span>
+                </div>
               </div>
-              <h3 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Handwritten Notes</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                Topper-quality handwritten notes across Engineering, Medical, Agriculture and more streams
-              </p>
-              <div className="flex flex-wrap gap-2 mb-4">
-                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Engineering</span>
-                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Medical</span>
-                <span className="px-3 py-1 bg-teal-100 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 rounded-full text-sm">Agriculture</span>
-              </div>
-              <div className="flex items-center text-teal-600 dark:text-teal-400 font-semibold">
-                <span>Browse Notes</span>
-                <svg className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-              <div className="mt-3 text-sm text-teal-500 font-medium">
-                {notesCount === null ? 'Loading…' : `${notesCount.toLocaleString()} notes available`}
+              <div className="mt-auto">
+                <div className="flex items-center text-teal-600 dark:text-teal-400 font-semibold text-sm">
+                  <span>Browse Notes</span>
+                  <svg className="w-4 h-4 ml-1.5 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                </div>
+                <div className="mt-1 text-xs text-teal-500 font-medium">
+                  {notesCount === null ? 'Loading…' : `${notesCount.toLocaleString()} notes available`}
+                </div>
               </div>
             </Link>
           </div>
