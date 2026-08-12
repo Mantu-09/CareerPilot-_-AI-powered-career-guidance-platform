@@ -12,12 +12,6 @@ import { connectDatabase } from './config/database';
 import routes from './routes';
 import uploadRoutes from './routes/upload.routes';
 import { config } from './config/config';
-// ─── Embedded Notes Service (loaded from pre-built dist at runtime) ──────────
-// notes-service is compiled FIRST in the build command, so its dist/ exists
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const notesRouter = require('../../notes-service/dist/routes/notes.routes').default || require('../../notes-service/dist/routes/notes.routes');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const paymentRouter = require('../../notes-service/dist/routes/payment.routes').default || require('../../notes-service/dist/routes/payment.routes');
 
 dotenv.config();
 
@@ -56,12 +50,7 @@ app.use(cors({
   maxAge: 86400,
 }));
 
-// ── Razorpay webhook must receive raw body for signature verification ──────────
-// Mount BEFORE express.json() so the body is not yet parsed
-app.use('/api/payments/razorpay/webhook',
-  express.raw({ type: 'application/json' }),
-  (req: Request, _res: Response, next: any) => { (req as any).rawBody = req.body; next(); }
-);
+
 
 app.use(compression({ level: 6, threshold: 1024 }));
 
@@ -107,10 +96,7 @@ app.get('/health', (_req: Request, res: Response) => {
 app.use('/api/v1/accommodation/upload', uploadRoutes);
 app.use('/api/v1/accommodation', routes);
 
-// ─── Notes Service (embedded) ─────────────────────────────────────────────────
-// Accessible at https://careerpilot-ai-powered-career-guidance.onrender.com/api/notes/*
-app.use('/api/notes', notesRouter);
-app.use('/api/payments', paymentRouter);
+
 
 // ─── Global Error Handler ──────────────────────────────────────────────────────
 app.use((err: any, _req: Request, res: Response, _next: any) => {

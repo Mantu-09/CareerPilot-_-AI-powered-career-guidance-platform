@@ -34,6 +34,14 @@ import papersRouter from './papers/routes';
 import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
 import { runPapersMigration } from './papers/migrate';
+// ─── Embedded Notes Service (loaded from pre-built dist at runtime) ──────────
+// notes-service is compiled FIRST in the build command, so its dist/ exists
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const notesRouter = require('../notes-service/dist/routes/notes.routes').default ||
+                    require('../notes-service/dist/routes/notes.routes');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const paymentRouter = require('../notes-service/dist/routes/payment.routes').default ||
+                      require('../notes-service/dist/routes/payment.routes');
 
 dotenv.config();
 
@@ -112,6 +120,17 @@ applySecurityMiddleware(app, {
   rateMax: 200,             // Auth service handles more varied requests
   rateWindowMinutes: 15,
 });
+
+// ── Razorpay webhook: needs raw body for HMAC signature — mount BEFORE express.json() ──
+// This path must be mounted before the generic json middleware on line below.
+app.use(
+  '/api/payments/razorpay/webhook',
+  express.raw({ type: 'application/json' }),
+  (req: Request, _res: Response, next: express.NextFunction) => {
+    (req as any).rawBody = req.body;
+    next();
+  }
+);
 
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
@@ -292,6 +311,14 @@ app.use('/api/groups', groupsRouter);
 // These coexist safely: /api/papers/* is handled by the mount above;
 // /api only handles paths that don't also match /api/papers/*.
 app.use('/api', papersRouter);
+
+// ─── Embedded Notes Service ─────────────────────────────────────────────────
+// GET  /api/notes/streams        → list streams
+// GET  /api/notes/:id/view       → signed PDF URL
+// POST /api/payments/razorpay/qr → create Razorpay QR
+// POST /api/payments/razorpay/webhook → payment webhook
+app.use('/api/notes', notesRouter);
+app.use('/api/payments', paymentRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
