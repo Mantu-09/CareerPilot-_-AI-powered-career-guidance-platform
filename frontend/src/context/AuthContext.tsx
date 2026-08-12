@@ -75,11 +75,16 @@ const isTokenValid = (jwt: string): boolean => {
 };
 
 // ─── Session helpers ──────────────────────────────────────────────────────────
-const saveSession = (accessToken: string, refreshToken: string, user: User) => {
+const saveSession = (accessToken: string, refreshToken: string | null | undefined, user: User) => {
   localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   accessToken);
   localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, accessToken);
-  localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  refreshToken);
-  localStorage.setItem(STORAGE_KEYS.USER,           JSON.stringify(user));
+  // Only save refreshToken if it's a real non-empty JWT string.
+  // NEVER store '' (empty string) — it breaks the falsy check in tryRefreshToken
+  // and causes the backend to return 400 → clearSession() → logout.
+  if (refreshToken && refreshToken.length > 10) {
+    localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, refreshToken);
+  }
+  localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
 };
 
 const clearSession = () => {
@@ -134,16 +139,20 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const tryRefreshToken = useCallback(async (retries = 2): Promise<{ accessToken: string; refreshToken: string } | null> => {
     const storedRefreshToken = getStoredRefreshToken();
 
+    // Short-circuit immediately — never send an empty body to /refresh-token.
+    // An empty body causes 400 which is treated as genuine expiry → clearSession → logout.
+    if (!storedRefreshToken || storedRefreshToken.length < 10) {
+      console.warn('[Auth] tryRefreshToken: no valid refresh token in storage');
+      return null;
+    }
+
     for (let attempt = 0; attempt <= retries; attempt++) {
       try {
-        const body: Record<string, string> = {};
-        if (storedRefreshToken) body.refreshToken = storedRefreshToken;
-
         const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
+          body: JSON.stringify({ refreshToken: storedRefreshToken }),
         });
 
         // 429 = rate limited → wait and retry
@@ -153,13 +162,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             continue;
           }
           console.warn('[Auth] Rate limited on refresh — will retry on next interval');
-          return 'rate_limited' as any; // special sentinel — do NOT clear session
+          return 'rate_limited' as any;
         }
 
-        // 401/400 = genuinely invalid token → session truly expired
+        // 401/400 = token is genuinely invalid or expired
         if (res.status === 401 || res.status === 400) return null;
 
-        // 5xx = server error → don't log out, return sentinel to keep session alive
+        // 5xx = server error → keep session alive, don't log out
         if (res.status >= 500) {
           console.error('[Auth] Server error on refresh:', res.status);
           return 'server_error' as any;
@@ -169,15 +178,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
         const data = await res.json();
 
-        // New backend returns both token + refreshToken
         if (data.success && data.data?.token) {
           return {
-            accessToken: data.data.token,
-            refreshToken: data.data.refreshToken || storedRefreshToken || '',
+            accessToken:  data.data.token,
+            refreshToken: data.data.refreshToken || storedRefreshToken,
           };
         }
       } catch (err) {
-        // Network error → don't log out (user might just be offline briefly)
         if (attempt < retries) {
           await new Promise(r => setTimeout(r, 1000));
           continue;
@@ -188,6 +195,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
     return null;
   }, []);
+
 
   // ─── Periodic Refresh (every 12 min — access token expires in 15 min) ────
   const scheduleTokenRefresh = useCallback((currentToken: string) => {
@@ -285,10 +293,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         return;
       }
 
-      // ── SLOW PATH: access token expired → need refresh ────────────────────
-      // Requires either a stored refreshToken (new sessions) OR a valid cookie (old sessions)
-      const hasAnySession = storedRefreshToken || storedUser || storedAccessToken;
-      if (!hasAnySession) {
+      // ── SLOW PATH: access token expired → must use refresh token ──────────
+      // If there is no stored refresh token we CANNOT restore the session.
+      // Don't send an empty-body request — backend returns 400, which would
+      // trigger clearSession() and wipe even the user data (very jarring UX).
+      // Instead, quietly clear stale data and let the user log in again.
+      if (!storedRefreshToken) {
+        if (storedUser || storedAccessToken) {
+          clearSession(); // remove stale data so next login starts clean
+        }
         setIsLoading(false);
         return;
       }

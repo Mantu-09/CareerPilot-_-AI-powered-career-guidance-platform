@@ -28,14 +28,19 @@ async function exchangeFirebaseCredential(credential: any): Promise<GoogleLoginR
 
   const response = await fetch(url, {
     method: 'POST',
+    credentials: 'include',                        // required for HttpOnly cookie defense-in-depth
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ idToken }),
   });
 
   const data = await response.json();
-  console.log('[GoogleAuth] Step 5: Backend response:', response.status, data.success, data.message);
+  console.log('[GoogleAuth] Step 5: Backend response:', response.status, data.success);
+  console.log('[GoogleAuth] Has token:', !!data.data?.token, '| Has refreshToken:', !!data.data?.refreshToken);
 
   if (response.ok && data.success) {
+    if (!data.data?.refreshToken) {
+      console.error('[GoogleAuth] ⚠️  Backend did NOT return refreshToken — session will NOT persist across reloads!');
+    }
     return {
       success: true,
       data: {
