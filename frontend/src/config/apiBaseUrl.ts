@@ -80,7 +80,7 @@ export const AI_API_BASE_URL = getAiApiBaseUrl();
 
 // Notes service — Handwritten Notes module (port 3015 locally)
 const LOCAL_NOTES_BASE_URL = 'http://localhost:3015/api/notes';
-const PROD_NOTES_BASE_URL  = 'https://careerpilot-notes.onrender.com/api/notes';
+const PROD_NOTES_BASE_URL  = 'https://careerpilot-ai-powered-career-guidance.onrender.com/api/notes';
 
 export const getNotesApiBaseUrl = (): string => {
   if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
