@@ -4,11 +4,9 @@ import {
   ChevronRight, FileText, Calendar, Globe, Eye, Lock,
   AlertCircle, Loader2, X, Download, CheckCircle
 } from 'lucide-react';
-import notesApi, { NoteDetail } from '../services/notesApi';
+import notesApi, { NoteDetail, notesPaymentApi } from '../services/notesApi';
 import { useAuth } from '../context/AuthContext';
 import { getSEOMetadata, useSEO } from '../seo';
-
-import { notesPaymentApi } from '../services/notesApi';
 
 type ModalState = 'idle' | 'loading' | 'qr_shown' | 'paid' | 'expired' | 'error' | 'already_paid';
 
