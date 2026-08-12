@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
-// googleAuth is loaded dynamically — only when user clicks 'Sign in with Google'
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface User {
@@ -45,299 +44,241 @@ interface RegisterData {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-// ─── Session Persistence Keys ─────────────────────────────────────────────────
-// 'authUser'  — stored in localStorage: non-sensitive user profile (name, email, role)
-//               persists across browser restarts
-// 'token'     — stored in localStorage: short-lived access token (15 min), used by
-//               other services that read this key for backward compat
-// 'sessionActive' — stored in sessionStorage: set on login/refresh, cleared on
-//               tab close. Used as primary "was I just logged in this tab?" hint.
-//               sessionStorage survives hard refresh (F5) but not tab close.
+// ─── Storage Keys ─────────────────────────────────────────────────────────────
+// WHY localStorage for refresh token:
+//   Frontend: careerpilot.software  |  Backend: careerpilot-apii.onrender.com
+//   These are DIFFERENT domains. Modern browsers (Chrome 80+, Safari ITP, Firefox)
+//   block SameSite=None cookies in third-party (cross-origin) contexts regardless
+//   of the Secure flag. The HttpOnly cookie approach CANNOT work in this architecture.
+//   localStorage is already used for the access token — storing the refresh token
+//   there doesn't change the security model meaningfully.
+const STORAGE_KEYS = {
+  ACCESS_TOKEN:   'token',
+  ACCESS_TOKEN_2: 'authToken',   // backward-compat alias for cached bundles
+  REFRESH_TOKEN:  'refreshToken',
+  USER:           'authUser',
+} as const;
 
-const SESSION_ACTIVE_KEY = 'sessionActive';
-const AUTH_USER_KEY = 'authUser';
-
-// Write access token to both keys for backward compat with older cached bundles
-const setStoredToken = (t: string) => {
-  localStorage.setItem('token', t);
-  localStorage.setItem('authToken', t);
-  // Mark active session in sessionStorage — survives hard refresh but not tab close
-  sessionStorage.setItem(SESSION_ACTIVE_KEY, '1');
+const saveSession = (accessToken: string, refreshToken: string, user: User) => {
+  localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   accessToken);
+  localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, accessToken);
+  localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  refreshToken);
+  localStorage.setItem(STORAGE_KEYS.USER,           JSON.stringify(user));
 };
 
-const clearStoredToken = () => {
-  localStorage.removeItem('token');
-  localStorage.removeItem('authToken');
-  sessionStorage.removeItem(SESSION_ACTIVE_KEY);
+const clearSession = () => {
+  localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+  localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN_2);
+  localStorage.removeItem(STORAGE_KEYS.REFRESH_TOKEN);
+  localStorage.removeItem(STORAGE_KEYS.USER);
 };
 
-// Read from either key (whichever exists)
-const getStoredToken = (): string | null =>
-  localStorage.getItem('token') || localStorage.getItem('authToken');
+const getStoredRefreshToken = (): string | null =>
+  localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN);
 
-/**
- * Determines whether we should attempt a silent refresh on page load.
- *
- * Strategy (ordered by reliability):
- * 1. sessionStorage.sessionActive — set on login, survives hard-refresh (F5),
- *    cleared on tab close. Most reliable indicator of "was just active".
- * 2. localStorage.authUser — persists across browser restarts for 7-day keep-alive.
- *    If user has profile data, they probably have an active refresh-token cookie.
- * 3. localStorage.token/authToken — legacy keys kept for backward compat.
- *
- * We attempt the refresh if ANY of these exist. The refresh endpoint itself
- * will return 400 if the cookie is gone (no session), so false positives are safe.
- */
-const hasSessionHint = (): boolean => {
-  return !!(
-    sessionStorage.getItem(SESSION_ACTIVE_KEY) ||
-    localStorage.getItem(AUTH_USER_KEY) ||
-    localStorage.getItem('token') ||
-    localStorage.getItem('authToken')
-  );
+const getStoredUser = (): User | null => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEYS.USER);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
 };
 
+// ─── Provider ─────────────────────────────────────────────────────────────────
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
+  const [user, setUser]       = useState<User | null>(null);
+  const [token, setToken]     = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const refreshTimerRef = useRef<NodeJS.Timeout | null>(null);
-  // Tracks whether a real session is active — gates the periodic refresh timer
-  const sessionEstablishedRef = useRef<boolean>(false);
-  // Tracks the last user activity time for inactivity-based logout
-  const lastActivityRef = useRef<number>(Date.now());
+
+  const refreshTimerRef    = useRef<NodeJS.Timeout | null>(null);
   const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const lastActivityRef    = useRef<number>(Date.now());
+  const sessionActiveRef   = useRef<boolean>(false);
 
-  // ─── Inactivity Detection ─────────────────────────────────────────────────
-  // Reset the inactivity clock on any user interaction.
-  // 7-day inactivity window = 7 * 24 * 60 * 60 * 1000 ms
-  const INACTIVITY_LIMIT_MS = 7 * 24 * 60 * 60 * 1000;
+  const INACTIVITY_LIMIT_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
-  /**
-   * Force logout & redirect to login page.
-   * Called when token is invalid/expired and refresh also fails,
-   * or when the inactivity window has been exceeded.
-   */
+  // ─── Force Logout ────────────────────────────────────────────────────────
   const forceLogout = useCallback((message?: string) => {
+    sessionActiveRef.current = false;
     setUser(null);
     setToken(null);
-    sessionEstablishedRef.current = false;
-    localStorage.removeItem(AUTH_USER_KEY);
-    clearStoredToken();
-    if (refreshTimerRef.current) {
-      clearInterval(refreshTimerRef.current);
-      refreshTimerRef.current = null;
-    }
-    if (inactivityTimerRef.current) {
-      clearInterval(inactivityTimerRef.current);
-      inactivityTimerRef.current = null;
-    }
-    // Only redirect if not already on login/register page
+    clearSession();
+    if (refreshTimerRef.current)    { clearInterval(refreshTimerRef.current);    refreshTimerRef.current = null; }
+    if (inactivityTimerRef.current) { clearInterval(inactivityTimerRef.current); inactivityTimerRef.current = null; }
+
     const path = window.location.pathname;
     if (!path.includes('/login') && !path.includes('/register')) {
-      if (message) {
-        sessionStorage.setItem('authMessage', message);
-      }
+      if (message) sessionStorage.setItem('authMessage', message);
       window.location.href = '/login';
     }
   }, []);
 
-  /**
-   * Silently refresh the access token using the HttpOnly refresh token cookie.
-   * The browser automatically sends the cookie — no token management needed.
-   * Returns the new access token on success, or null on failure.
-   */
-  const tryRefreshToken = useCallback(async (): Promise<string | null> => {
+  // ─── Silent Token Refresh ─────────────────────────────────────────────────
+  // Sends the stored refresh token in the request BODY (not as a cookie).
+  // This is required because the frontend (careerpilot.software) and backend
+  // (careerpilot-apii.onrender.com) are on different domains — browsers block
+  // cross-origin cookies, so the HttpOnly cookie approach doesn't work here.
+  const tryRefreshToken = useCallback(async (): Promise<{ accessToken: string; refreshToken: string } | null> => {
+    const storedRefreshToken = getStoredRefreshToken();
+    if (!storedRefreshToken) return null;
+
     try {
-      const refreshRes = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
         method: 'POST',
-        credentials: 'include', // Sends the HttpOnly refreshToken cookie automatically
+        credentials: 'include',  // Still include for forward-compat (same-origin)
         headers: { 'Content-Type': 'application/json' },
-        // No body needed — refresh token comes from HttpOnly cookie
+        body: JSON.stringify({ refreshToken: storedRefreshToken }),
       });
-      const refreshData = await refreshRes.json();
-      if (refreshRes.ok && refreshData.success && refreshData.data?.token) {
-        return refreshData.data.token;
+
+      if (!res.ok) {
+        if (res.status >= 500) console.error('[Auth] Refresh server error:', res.status);
+        return null;
       }
-      // 400 = no cookie present (not logged in) — expected, not an error
-      // 401 = expired/invalid — expected after 7 days inactivity
-      if (refreshRes.status >= 500) {
-        console.error('Token refresh server error:', refreshRes.status, refreshData?.message);
+
+      const data = await res.json();
+      if (data.success && data.data?.token && data.data?.refreshToken) {
+        return { accessToken: data.data.token, refreshToken: data.data.refreshToken };
       }
     } catch (err) {
-      console.error('Token refresh network error:', err);
+      console.error('[Auth] Refresh network error:', err);
     }
     return null;
   }, []);
 
-  /**
-   * Schedule periodic token refresh.
-   * Access token expires in 15 minutes; refresh every 12 minutes to keep it alive.
-   * This also resets the inactivity clock — as long as the browser tab stays open
-   * with the user active, the session stays alive.
-   */
+  // ─── Periodic Refresh (every 12 min — access token expires in 15 min) ────
   const scheduleTokenRefresh = useCallback((currentToken: string) => {
     if (!currentToken) return;
     if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
-    const TWELVE_MINUTES = 12 * 60 * 1000;
+
     refreshTimerRef.current = setInterval(async () => {
-      if (!sessionEstablishedRef.current) {
+      if (!sessionActiveRef.current) {
         clearInterval(refreshTimerRef.current!);
         refreshTimerRef.current = null;
         return;
       }
-      const newToken = await tryRefreshToken();
-      if (newToken) {
-        setToken(newToken);
-        setStoredToken(newToken);
+      const result = await tryRefreshToken();
+      if (result) {
+        // Update localStorage with new tokens (rotate refresh token)
+        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   result.accessToken);
+        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
+        localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  result.refreshToken);
+        setToken(result.accessToken);
       } else {
         forceLogout('Your session has expired. Please log in again.');
       }
-    }, TWELVE_MINUTES);
+    }, 12 * 60 * 1000);
   }, [tryRefreshToken, forceLogout]);
 
-  /**
-   * Start the inactivity watchdog.
-   * Checks every hour if the user has been inactive for >7 days.
-   * The lastActivityRef is updated on any user interaction (mousemove, keydown, etc.)
-   * If user closes the browser and reopens after 7 days, the refresh-token cookie
-   * will have expired on the backend (7-day maxAge) and tryRefreshToken will return null.
-   */
+  // ─── Inactivity Watchdog (7 days) ─────────────────────────────────────────
   const startInactivityWatchdog = useCallback(() => {
     if (inactivityTimerRef.current) clearInterval(inactivityTimerRef.current);
-    const CHECK_INTERVAL = 60 * 60 * 1000; // Check every hour
     inactivityTimerRef.current = setInterval(() => {
-      if (!sessionEstablishedRef.current) return;
-      const inactiveDuration = Date.now() - lastActivityRef.current;
-      if (inactiveDuration >= INACTIVITY_LIMIT_MS) {
+      if (!sessionActiveRef.current) return;
+      if (Date.now() - lastActivityRef.current >= INACTIVITY_LIMIT_MS) {
         forceLogout('You have been logged out due to 7 days of inactivity.');
       }
-    }, CHECK_INTERVAL);
+    }, 60 * 60 * 1000); // Check every hour
   }, [forceLogout, INACTIVITY_LIMIT_MS]);
 
-  /**
-   * Register DOM activity listeners to track last activity time.
-   * This runs once on mount and is cleaned up on unmount.
-   */
+  // ─── DOM Activity Listeners ───────────────────────────────────────────────
   useEffect(() => {
-    const updateActivity = () => {
-      lastActivityRef.current = Date.now();
-    };
-    // Throttle: only update every 30 seconds to avoid excessive writes
-    let throttleTimer: NodeJS.Timeout | null = null;
-    const throttledUpdate = () => {
-      if (!throttleTimer) {
-        updateActivity();
-        throttleTimer = setTimeout(() => { throttleTimer = null; }, 30_000);
+    let throttle: NodeJS.Timeout | null = null;
+    const tick = () => {
+      if (!throttle) {
+        lastActivityRef.current = Date.now();
+        throttle = setTimeout(() => { throttle = null; }, 30_000);
       }
     };
-
     const events = ['mousemove', 'keydown', 'mousedown', 'touchstart', 'scroll', 'click'];
-    events.forEach(evt => window.addEventListener(evt, throttledUpdate, { passive: true }));
-
+    events.forEach(e => window.addEventListener(e, tick, { passive: true }));
     return () => {
-      events.forEach(evt => window.removeEventListener(evt, throttledUpdate));
-      if (throttleTimer) clearTimeout(throttleTimer);
+      events.forEach(e => window.removeEventListener(e, tick));
+      if (throttle) clearTimeout(throttle);
     };
   }, []);
 
-  // ─── Initialize Auth on Mount ─────────────────────────────────────────────
-  // Check for existing session via silent token refresh on every page load.
-  // This is what makes hard-refresh (F5) work — the HttpOnly cookie is sent
-  // automatically, and we get a fresh access token without asking the user to login.
+  // ─── Init: Restore Session on Every Page Load ─────────────────────────────
+  // This runs once on mount (including F5/hard-refresh).
+  // The refresh token is read from localStorage (NOT a cookie) and sent to the
+  // backend in the request body. This is what makes the session persist on reload.
   useEffect(() => {
-    const initAuth = async () => {
-      // 1. Check if we're returning from a Google redirect sign-in
+    const init = async () => {
+      // Handle Google redirect result first
       if (sessionStorage.getItem('google_auth_redirect')) {
         try {
           const { handleGoogleRedirectResult } = await import('../services/googleAuth');
-          const redirectResult = await handleGoogleRedirectResult();
-          if (redirectResult?.success && redirectResult.data) {
-            const { token: authToken, user: userData } = redirectResult.data;
-            setToken(authToken);
-            setStoredToken(authToken);
-            setUser(userData);
-            localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
-
-            if (redirectResult.data.isNewUser) {
-              sessionStorage.setItem('google_new_user', 'true');
-            }
-            sessionEstablishedRef.current = true;
-            scheduleTokenRefresh(authToken);
+          const result = await handleGoogleRedirectResult();
+          if (result?.success && result.data) {
+            const { token: at, refreshToken: rt, user: u } = result.data;
+            if (rt) saveSession(at, rt, u);
+            setToken(at);
+            setUser(u);
+            if (result.data.isNewUser) sessionStorage.setItem('google_new_user', 'true');
+            sessionActiveRef.current = true;
+            scheduleTokenRefresh(at);
             startInactivityWatchdog();
             setIsLoading(false);
             return;
           }
         } catch (err) {
-          console.error('Google redirect handling failed:', err);
+          console.error('[Auth] Google redirect error:', err);
         }
       }
 
-      // 2. Skip silent refresh if there is absolutely no evidence of a prior session.
-      //    This prevents a 400 error appearing in the console for brand-new visitors
-      //    who have never logged in. All three storage hints must be absent.
-      if (!hasSessionHint()) {
+      // Check if we have a stored refresh token — the primary session indicator
+      const storedRefreshToken = getStoredRefreshToken();
+      if (!storedRefreshToken) {
+        // No stored refresh token means no previous session — stay logged out
         setIsLoading(false);
         return;
       }
 
-      // 3. Attempt a silent refresh using the HttpOnly refresh-token cookie.
-      //    This is the KEY step that keeps users logged in across hard refreshes.
-      //    The cookie is set with credentials: 'include' and SameSite=none so it
-      //    is sent cross-origin from the frontend domain to the API domain.
-      const newToken = await tryRefreshToken();
+      // We have a refresh token — try to get a fresh access token
+      const result = await tryRefreshToken();
 
-      if (newToken) {
-        // ✅ Success — session is alive
-        setToken(newToken);
-        setStoredToken(newToken);
-        sessionEstablishedRef.current = true;
+      if (result) {
+        // ✅ Session restored — store new tokens and set state
+        const storedUser = getStoredUser();
+        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   result.accessToken);
+        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
+        localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  result.refreshToken);
 
-        // Restore user profile from localStorage immediately for fast UX
-        const storedUser = localStorage.getItem(AUTH_USER_KEY);
-        if (storedUser) {
-          try {
-            setUser(JSON.parse(storedUser));
-          } catch { /* ignore parse errors */ }
-        }
+        setToken(result.accessToken);
+        // Use cached user data immediately for fast UX, then fetch fresh data
+        if (storedUser) setUser(storedUser);
 
-        // Fetch fresh profile from backend to catch any changes
+        sessionActiveRef.current = true;
+
+        // Fetch fresh user profile in the background
         try {
-          const response = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
-            headers: {
-              'Authorization': `Bearer ${newToken}`,
-              'Content-Type': 'application/json',
-            },
+          const profileRes = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
+            headers: { 'Authorization': `Bearer ${result.accessToken}` },
             credentials: 'include',
           });
-          if (response.ok) {
-            const data = await response.json();
-            if (data.success && data.data?.user) {
-              setUser(data.data.user);
-              localStorage.setItem(AUTH_USER_KEY, JSON.stringify(data.data.user));
+          if (profileRes.ok) {
+            const profileData = await profileRes.json();
+            if (profileData.success && profileData.data?.user) {
+              setUser(profileData.data.user);
+              localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(profileData.data.user));
             }
           }
         } catch { /* profile fetch failure is non-fatal */ }
 
-        scheduleTokenRefresh(newToken);
+        scheduleTokenRefresh(result.accessToken);
         startInactivityWatchdog();
       } else {
-        // ❌ Cookie is gone / expired — clear stale localStorage
-        // so next page load also skips the refresh call (no more 400s after logout)
-        clearStoredToken();
-        localStorage.removeItem(AUTH_USER_KEY);
-        // NOTE: We do NOT call forceLogout() here because this is the initial
-        // page load — the user may be on a public page (landing, pricing, etc.)
-        // and redirecting them to /login would be disruptive and incorrect.
+        // ❌ Refresh token expired or invalid — clear everything silently
+        // Do NOT call forceLogout() here (would redirect users on public pages)
+        clearSession();
       }
 
       setIsLoading(false);
     };
 
-    initAuth();
-
+    init();
     return () => {
-      if (refreshTimerRef.current) clearInterval(refreshTimerRef.current);
+      if (refreshTimerRef.current)    clearInterval(refreshTimerRef.current);
       if (inactivityTimerRef.current) clearInterval(inactivityTimerRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -346,41 +287,30 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   // ─── Login ────────────────────────────────────────────────────────────────
   const login = async (email: string, password: string): Promise<{ success: boolean; error?: string }> => {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
+      const res = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
         method: 'POST',
-        credentials: 'include', // Receives HttpOnly refreshToken cookie from backend
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
+      const data = await res.json();
 
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        const { token: authToken, user: userData } = data.data;
-
-        setToken(authToken);
-        setStoredToken(authToken);
-        setUser(userData);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
-        // Update last activity on login
+      if (res.ok && data.success) {
+        const { token: at, refreshToken: rt, user: u } = data.data;
+        saveSession(at, rt, u);
+        setToken(at);
+        setUser(u);
         lastActivityRef.current = Date.now();
-
-        sessionEstablishedRef.current = true;
-        scheduleTokenRefresh(authToken);
+        sessionActiveRef.current = true;
+        scheduleTokenRefresh(at);
         startInactivityWatchdog();
-
         return { success: true };
-      } else {
-        return { success: false, error: data.message || 'Login failed' };
       }
-    } catch (error: any) {
-      console.error('Login error:', error);
-      if (
-        error?.message?.includes('Failed to fetch') ||
-        error?.message?.includes('NetworkError') ||
-        error?.name === 'TypeError'
-      ) {
-        return { success: false, error: 'Cannot reach the server. Please check your internet connection and try again.' };
+      return { success: false, error: data.message || 'Login failed' };
+    } catch (err: any) {
+      console.error('[Auth] Login error:', err);
+      if (err?.name === 'TypeError' || err?.message?.includes('fetch')) {
+        return { success: false, error: 'Cannot reach the server. Please check your connection.' };
       }
       return { success: false, error: 'Network error. Please try again.' };
     }
@@ -390,49 +320,35 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const register = async (registerData: RegisterData, retries = 2): Promise<{ success: boolean; error?: string }> => {
     for (let attempt = 0; attempt <= retries; attempt++) {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/v1/auth/register`, {
+        const res = await fetch(`${API_BASE_URL}/api/v1/auth/register`, {
           method: 'POST',
           credentials: 'include',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(registerData),
         });
+        const data = await res.json();
 
-        const data = await response.json();
-
-        if (response.ok && data.success) {
-          if (data.data?.token) {
-            const { token: authToken, user: userData } = data.data;
-            setToken(authToken);
-            setUser(userData);
-            localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
-            setStoredToken(authToken);
+        if (res.ok && data.success) {
+          if (data.data?.token && data.data?.refreshToken) {
+            const { token: at, refreshToken: rt, user: u } = data.data;
+            saveSession(at, rt, u);
+            setToken(at);
+            setUser(u);
             lastActivityRef.current = Date.now();
-            scheduleTokenRefresh(authToken);
+            sessionActiveRef.current = true;
+            scheduleTokenRefresh(at);
             startInactivityWatchdog();
-            sessionEstablishedRef.current = true;
           }
           return { success: true };
-        } else {
-          if (response.status === 503 && attempt < retries) {
-            console.warn(`Registration got 503, retrying in 2s (attempt ${attempt + 1}/${retries})...`);
-            await new Promise(resolve => setTimeout(resolve, 2000));
-            continue;
-          }
-          return { success: false, error: data.message || 'Registration failed' };
         }
-      } catch (error: any) {
-        console.error(`Registration error (attempt ${attempt + 1}/${retries + 1}):`, error);
-        if (attempt < retries) {
-          await new Promise(resolve => setTimeout(resolve, 1000));
+        if (res.status === 503 && attempt < retries) {
+          await new Promise(r => setTimeout(r, 2000));
           continue;
         }
-        if (
-          error?.message?.includes('Failed to fetch') ||
-          error?.message?.includes('NetworkError') ||
-          error?.name === 'TypeError'
-        ) {
-          return { success: false, error: 'Cannot reach the server. Please check your internet connection and try again.' };
-        }
+        return { success: false, error: data.message || 'Registration failed' };
+      } catch (err: any) {
+        if (attempt < retries) { await new Promise(r => setTimeout(r, 1000)); continue; }
+        if (err?.name === 'TypeError') return { success: false, error: 'Cannot reach the server. Please check your connection.' };
         return { success: false, error: 'Network error. Please try again.' };
       }
     }
@@ -446,28 +362,29 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const result = await signInWithGoogle();
 
       if (result.success && result.data) {
-        const { token: authToken, user: userData, isNewUser } = result.data;
-
-        setToken(authToken);
-        setStoredToken(authToken);
-        setUser(userData);
-        localStorage.setItem(AUTH_USER_KEY, JSON.stringify(userData));
+        const { token: at, refreshToken: rt, user: u, isNewUser } = result.data;
+        if (rt) saveSession(at, rt, u);
+        else {
+          // Fallback if server didn't return refreshToken (old deploy)
+          localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   at);
+          localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, at);
+          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(u));
+        }
+        setToken(at);
+        setUser(u);
         lastActivityRef.current = Date.now();
-
-        scheduleTokenRefresh(authToken);
+        sessionActiveRef.current = true;
+        scheduleTokenRefresh(at);
         startInactivityWatchdog();
-        sessionEstablishedRef.current = true;
         return { success: true, isNewUser };
       }
-
-      if (result.error && result.error.includes('temporarily unavailable')) {
+      if (result.error?.includes('temporarily unavailable')) {
         return { success: false, error: 'Server is waking up. Please wait a moment and try again.' };
       }
-
       return { success: false, error: result.error || 'Google sign-in failed' };
-    } catch (error: any) {
-      console.error('Google login error:', error);
-      return { success: false, error: error.message || 'Google sign-in failed' };
+    } catch (err: any) {
+      console.error('[Auth] Google login error:', err);
+      return { success: false, error: err.message || 'Google sign-in failed' };
     }
   };
 
@@ -482,29 +399,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           'Content-Type': 'application/json',
         },
       });
-    } catch (error) {
-      console.error('Logout request failed:', error);
+    } catch (err) {
+      console.error('[Auth] Logout error:', err);
     } finally {
+      sessionActiveRef.current = false;
       setUser(null);
       setToken(null);
-      localStorage.removeItem(AUTH_USER_KEY);
-      clearStoredToken();
-      sessionEstablishedRef.current = false;
-      if (refreshTimerRef.current) {
-        clearInterval(refreshTimerRef.current);
-        refreshTimerRef.current = null;
-      }
-      if (inactivityTimerRef.current) {
-        clearInterval(inactivityTimerRef.current);
-        inactivityTimerRef.current = null;
-      }
+      clearSession();
+      if (refreshTimerRef.current)    { clearInterval(refreshTimerRef.current);    refreshTimerRef.current = null; }
+      if (inactivityTimerRef.current) { clearInterval(inactivityTimerRef.current); inactivityTimerRef.current = null; }
     }
   };
 
   // ─── Update User ──────────────────────────────────────────────────────────
   const updateUser = (updatedUser: User) => {
     setUser(updatedUser);
-    localStorage.setItem(AUTH_USER_KEY, JSON.stringify(updatedUser));
+    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(updatedUser));
   };
 
   return (
@@ -528,9 +438,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
 export const useAuth = (): AuthContextType => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (context === undefined) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };
 
