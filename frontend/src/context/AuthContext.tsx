@@ -45,20 +45,36 @@ interface RegisterData {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 // ─── Storage Keys ─────────────────────────────────────────────────────────────
-// WHY localStorage for refresh token:
+// ARCHITECTURE NOTE:
 //   Frontend: careerpilot.software  |  Backend: careerpilot-apii.onrender.com
-//   These are DIFFERENT domains. Modern browsers (Chrome 80+, Safari ITP, Firefox)
-//   block SameSite=None cookies in third-party (cross-origin) contexts regardless
-//   of the Secure flag. The HttpOnly cookie approach CANNOT work in this architecture.
-//   localStorage is already used for the access token — storing the refresh token
-//   there doesn't change the security model meaningfully.
+//   These are DIFFERENT domains. Chrome 80+, Safari ITP, Firefox ETP all block
+//   SameSite=None cookies in cross-origin contexts. We store tokens in localStorage
+//   and send the refreshToken in the request body (not as a cookie).
 const STORAGE_KEYS = {
   ACCESS_TOKEN:   'token',
-  ACCESS_TOKEN_2: 'authToken',   // backward-compat alias for cached bundles
+  ACCESS_TOKEN_2: 'authToken',   // backward-compat key kept for older cached pages
   REFRESH_TOKEN:  'refreshToken',
   USER:           'authUser',
 } as const;
 
+// ─── JWT Helpers (no library needed) ──────────────────────────────────────────
+const getTokenExpiry = (jwt: string): number => {
+  try {
+    const payloadB64 = jwt.split('.')[1];
+    const payload = JSON.parse(atob(payloadB64.replace(/-/g, '+').replace(/_/g, '/')));
+    return (payload.exp || 0) * 1000; // convert to ms
+  } catch {
+    return 0;
+  }
+};
+
+// Returns true if the token is still valid (with a 60s buffer)
+const isTokenValid = (jwt: string): boolean => {
+  if (!jwt) return false;
+  return Date.now() < getTokenExpiry(jwt) - 60_000;
+};
+
+// ─── Session helpers ──────────────────────────────────────────────────────────
 const saveSession = (accessToken: string, refreshToken: string, user: User) => {
   localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   accessToken);
   localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, accessToken);
@@ -73,16 +89,13 @@ const clearSession = () => {
   localStorage.removeItem(STORAGE_KEYS.USER);
 };
 
-const getStoredRefreshToken = (): string | null =>
-  localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN);
-
-const getStoredUser = (): User | null => {
+const getStoredToken     = (): string | null => localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+const getStoredRefreshToken = (): string | null => localStorage.getItem(STORAGE_KEYS.REFRESH_TOKEN);
+const getStoredUser      = (): User | null => {
   try {
     const raw = localStorage.getItem(STORAGE_KEYS.USER);
     return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 };
 
 // ─── Provider ─────────────────────────────────────────────────────────────────
@@ -115,33 +128,63 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, []);
 
   // ─── Silent Token Refresh ─────────────────────────────────────────────────
-  // Sends the stored refresh token in the request BODY (not as a cookie).
-  // This is required because the frontend (careerpilot.software) and backend
-  // (careerpilot-apii.onrender.com) are on different domains — browsers block
-  // cross-origin cookies, so the HttpOnly cookie approach doesn't work here.
-  const tryRefreshToken = useCallback(async (): Promise<{ accessToken: string; refreshToken: string } | null> => {
+  // Primary: reads refreshToken from localStorage, sends in request BODY.
+  // This works cross-origin because cookies are blocked cross-domain.
+  // Fallback: sends empty body so backend can try the cookie (same-origin compat).
+  const tryRefreshToken = useCallback(async (retries = 2): Promise<{ accessToken: string; refreshToken: string } | null> => {
     const storedRefreshToken = getStoredRefreshToken();
-    if (!storedRefreshToken) return null;
 
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
-        method: 'POST',
-        credentials: 'include',  // Still include for forward-compat (same-origin)
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refreshToken: storedRefreshToken }),
-      });
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const body: Record<string, string> = {};
+        if (storedRefreshToken) body.refreshToken = storedRefreshToken;
 
-      if (!res.ok) {
-        if (res.status >= 500) console.error('[Auth] Refresh server error:', res.status);
-        return null;
+        const res = await fetch(`${API_BASE_URL}/api/v1/auth/refresh-token`, {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+
+        // 429 = rate limited → wait and retry
+        if (res.status === 429) {
+          if (attempt < retries) {
+            await new Promise(r => setTimeout(r, (attempt + 1) * 2000));
+            continue;
+          }
+          console.warn('[Auth] Rate limited on refresh — will retry on next interval');
+          return 'rate_limited' as any; // special sentinel — do NOT clear session
+        }
+
+        // 401/400 = genuinely invalid token → session truly expired
+        if (res.status === 401 || res.status === 400) return null;
+
+        // 5xx = server error → don't log out, return sentinel to keep session alive
+        if (res.status >= 500) {
+          console.error('[Auth] Server error on refresh:', res.status);
+          return 'server_error' as any;
+        }
+
+        if (!res.ok) return null;
+
+        const data = await res.json();
+
+        // New backend returns both token + refreshToken
+        if (data.success && data.data?.token) {
+          return {
+            accessToken: data.data.token,
+            refreshToken: data.data.refreshToken || storedRefreshToken || '',
+          };
+        }
+      } catch (err) {
+        // Network error → don't log out (user might just be offline briefly)
+        if (attempt < retries) {
+          await new Promise(r => setTimeout(r, 1000));
+          continue;
+        }
+        console.error('[Auth] Refresh network error:', err);
+        return 'network_error' as any;
       }
-
-      const data = await res.json();
-      if (data.success && data.data?.token && data.data?.refreshToken) {
-        return { accessToken: data.data.token, refreshToken: data.data.refreshToken };
-      }
-    } catch (err) {
-      console.error('[Auth] Refresh network error:', err);
     }
     return null;
   }, []);
@@ -157,16 +200,21 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         refreshTimerRef.current = null;
         return;
       }
+
+      // If stored token is still valid, skip the network call
+      const stored = getStoredToken();
+      if (stored && isTokenValid(stored)) return;
+
       const result = await tryRefreshToken();
-      if (result) {
-        // Update localStorage with new tokens (rotate refresh token)
-        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   result.accessToken);
-        localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
-        localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  result.refreshToken);
-        setToken(result.accessToken);
-      } else {
-        forceLogout('Your session has expired. Please log in again.');
+      if (!result || result === 'rate_limited' as any || result === 'server_error' as any || result === 'network_error' as any) {
+        // Don't log out for transient errors — only for true 401
+        if (!result) forceLogout('Your session has expired. Please log in again.');
+        return;
       }
+      localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   result.accessToken);
+      localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
+      if (result.refreshToken) localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, result.refreshToken);
+      setToken(result.accessToken);
     }, 12 * 60 * 1000);
   }, [tryRefreshToken, forceLogout]);
 
@@ -178,7 +226,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (Date.now() - lastActivityRef.current >= INACTIVITY_LIMIT_MS) {
         forceLogout('You have been logged out due to 7 days of inactivity.');
       }
-    }, 60 * 60 * 1000); // Check every hour
+    }, 60 * 60 * 1000);
   }, [forceLogout, INACTIVITY_LIMIT_MS]);
 
   // ─── DOM Activity Listeners ───────────────────────────────────────────────
@@ -199,12 +247,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   }, []);
 
   // ─── Init: Restore Session on Every Page Load ─────────────────────────────
-  // This runs once on mount (including F5/hard-refresh).
-  // The refresh token is read from localStorage (NOT a cookie) and sent to the
-  // backend in the request body. This is what makes the session persist on reload.
   useEffect(() => {
     const init = async () => {
-      // Handle Google redirect result first
+      // ── Google redirect result ──────────────────────────────────────────────
       if (sessionStorage.getItem('google_auth_redirect')) {
         try {
           const { handleGoogleRedirectResult } = await import('../services/googleAuth');
@@ -221,39 +266,74 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             setIsLoading(false);
             return;
           }
-        } catch (err) {
-          console.error('[Auth] Google redirect error:', err);
-        }
+        } catch (err) { console.error('[Auth] Google redirect error:', err); }
       }
 
-      // Check if we have a stored refresh token — the primary session indicator
+      const storedUser         = getStoredUser();
+      const storedAccessToken  = getStoredToken();
       const storedRefreshToken = getStoredRefreshToken();
-      if (!storedRefreshToken) {
-        // No stored refresh token means no previous session — stay logged out
+
+      // ── FAST PATH: stored access token is still valid ─────────────────────
+      // No network call needed. This handles the F5 case when access token < 15 min old.
+      if (storedAccessToken && isTokenValid(storedAccessToken) && storedUser) {
+        setToken(storedAccessToken);
+        setUser(storedUser);
+        sessionActiveRef.current = true;
+        scheduleTokenRefresh(storedAccessToken);
+        startInactivityWatchdog();
         setIsLoading(false);
         return;
       }
 
-      // We have a refresh token — try to get a fresh access token
+      // ── SLOW PATH: access token expired → need refresh ────────────────────
+      // Requires either a stored refreshToken (new sessions) OR a valid cookie (old sessions)
+      const hasAnySession = storedRefreshToken || storedUser || storedAccessToken;
+      if (!hasAnySession) {
+        setIsLoading(false);
+        return;
+      }
+
       const result = await tryRefreshToken();
 
-      if (result) {
-        // ✅ Session restored — store new tokens and set state
-        const storedUser = getStoredUser();
+      const isTransient = result === 'rate_limited' as any
+                       || result === 'server_error' as any
+                       || result === 'network_error' as any;
+
+      if (isTransient && storedUser) {
+        // Transient error (rate limit, server down, offline) — use cached data temporarily
+        // DO NOT log out. Try again in 30 seconds.
+        setToken(storedAccessToken);
+        setUser(storedUser);
+        sessionActiveRef.current = true;
+        setTimeout(async () => {
+          const retry = await tryRefreshToken();
+          if (retry && retry !== 'rate_limited' as any && retry !== 'server_error' as any && retry !== 'network_error' as any) {
+            localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, retry.accessToken);
+            localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, retry.accessToken);
+            if (retry.refreshToken) localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, retry.refreshToken);
+            setToken(retry.accessToken);
+          }
+        }, 30_000);
+        scheduleTokenRefresh(storedAccessToken || '');
+        startInactivityWatchdog();
+        setIsLoading(false);
+        return;
+      }
+
+      if (result && result !== 'rate_limited' as any && result !== 'server_error' as any && result !== 'network_error' as any) {
+        // ✅ Session restored
         localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   result.accessToken);
         localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
-        localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN,  result.refreshToken);
+        if (result.refreshToken) localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, result.refreshToken);
 
         setToken(result.accessToken);
-        // Use cached user data immediately for fast UX, then fetch fresh data
         if (storedUser) setUser(storedUser);
-
         sessionActiveRef.current = true;
 
-        // Fetch fresh user profile in the background
+        // Fetch fresh profile in background
         try {
           const profileRes = await fetch(`${API_BASE_URL}/api/v1/auth/profile`, {
-            headers: { 'Authorization': `Bearer ${result.accessToken}` },
+            headers: { Authorization: `Bearer ${result.accessToken}` },
             credentials: 'include',
           });
           if (profileRes.ok) {
@@ -263,13 +343,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
               localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(profileData.data.user));
             }
           }
-        } catch { /* profile fetch failure is non-fatal */ }
+        } catch { /* non-fatal */ }
 
         scheduleTokenRefresh(result.accessToken);
         startInactivityWatchdog();
       } else {
-        // ❌ Refresh token expired or invalid — clear everything silently
-        // Do NOT call forceLogout() here (would redirect users on public pages)
+        // ❌ Refresh token genuinely expired — clear silently
+        // Don't redirect (user might be on a public page)
         clearSession();
       }
 
@@ -296,8 +376,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const data = await res.json();
 
       if (res.ok && data.success) {
-        const { token: at, refreshToken: rt, user: u } = data.data;
-        saveSession(at, rt, u);
+        const at = data.data.token;
+        const rt = data.data.refreshToken;
+        const u  = data.data.user;
+        saveSession(at, rt || '', u);
         setToken(at);
         setUser(u);
         lastActivityRef.current = Date.now();
@@ -308,10 +390,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
       return { success: false, error: data.message || 'Login failed' };
     } catch (err: any) {
-      console.error('[Auth] Login error:', err);
-      if (err?.name === 'TypeError' || err?.message?.includes('fetch')) {
-        return { success: false, error: 'Cannot reach the server. Please check your connection.' };
-      }
+      if (err?.name === 'TypeError') return { success: false, error: 'Cannot reach the server. Please check your connection.' };
       return { success: false, error: 'Network error. Please try again.' };
     }
   };
@@ -329,9 +408,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         const data = await res.json();
 
         if (res.ok && data.success) {
-          if (data.data?.token && data.data?.refreshToken) {
-            const { token: at, refreshToken: rt, user: u } = data.data;
-            saveSession(at, rt, u);
+          const at = data.data?.token;
+          const rt = data.data?.refreshToken;
+          const u  = data.data?.user;
+          if (at && u) {
+            saveSession(at, rt || '', u);
             setToken(at);
             setUser(u);
             lastActivityRef.current = Date.now();
@@ -341,14 +422,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           }
           return { success: true };
         }
-        if (res.status === 503 && attempt < retries) {
-          await new Promise(r => setTimeout(r, 2000));
-          continue;
-        }
+        if (res.status === 503 && attempt < retries) { await new Promise(r => setTimeout(r, 2000)); continue; }
         return { success: false, error: data.message || 'Registration failed' };
       } catch (err: any) {
         if (attempt < retries) { await new Promise(r => setTimeout(r, 1000)); continue; }
-        if (err?.name === 'TypeError') return { success: false, error: 'Cannot reach the server. Please check your connection.' };
+        if (err?.name === 'TypeError') return { success: false, error: 'Cannot reach the server.' };
         return { success: false, error: 'Network error. Please try again.' };
       }
     }
@@ -363,13 +441,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
       if (result.success && result.data) {
         const { token: at, refreshToken: rt, user: u, isNewUser } = result.data;
-        if (rt) saveSession(at, rt, u);
-        else {
-          // Fallback if server didn't return refreshToken (old deploy)
-          localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN,   at);
-          localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, at);
-          localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(u));
-        }
+        saveSession(at, rt || '', u);
         setToken(at);
         setUser(u);
         lastActivityRef.current = Date.now();
@@ -383,7 +455,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       }
       return { success: false, error: result.error || 'Google sign-in failed' };
     } catch (err: any) {
-      console.error('[Auth] Google login error:', err);
       return { success: false, error: err.message || 'Google sign-in failed' };
     }
   };
@@ -399,9 +470,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
           'Content-Type': 'application/json',
         },
       });
-    } catch (err) {
-      console.error('[Auth] Logout error:', err);
-    } finally {
+    } catch { /* non-fatal */ } finally {
       sessionActiveRef.current = false;
       setUser(null);
       setToken(null);
@@ -418,19 +487,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        isAuthenticated: !!token && !!user,
-        isLoading,
-        login,
-        register,
-        googleLogin,
-        logout,
-        updateUser,
-      }}
-    >
+    <AuthContext.Provider value={{ user, token, isAuthenticated: !!token && !!user, isLoading, login, register, googleLogin, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );
