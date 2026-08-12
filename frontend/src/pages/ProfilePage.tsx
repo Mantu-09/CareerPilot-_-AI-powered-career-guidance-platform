@@ -77,9 +77,10 @@ const educationLabel = (level?: string) => {
 
 /** RentMate profile card — visible on mobile (no Navbar dropdown on mobile) */
 const RentMateProfileBanner: React.FC<{ navigate: ReturnType<typeof useNavigate> }> = ({ navigate }) => {
-  const { hasProfile, loading } = useRoommateProfile();
+  const { hasProfile, isLoading } = useRoommateProfile();
 
-  if (loading) return null; // Don't flash while checking
+  if (isLoading) return null; // Don't flash while checking
+
 
   return (
     <motion.div
