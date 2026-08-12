@@ -19,17 +19,22 @@ import {
   Home,
   Linkedin,
   Twitter,
-  Mail
+  Mail,
+  Download,
+  Smartphone,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getSEOMetadata, useSEO } from '../seo';
+import { usePWAInstall } from '../hooks/usePWAInstall';
 
 const AdBanner = lazy(() => import('../components/ads/AdBanner'));
 const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
 
 const HomePage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
+  const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
   useSEO(getSEOMetadata('/'));
+  const showInstallBtn = (canInstall || isIOS) && !isInstalled;
   
   const features = [
     {
@@ -180,6 +185,16 @@ const HomePage: React.FC = () => {
                 <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
                   Find a Mentor
                 </Link>
+                {/* Install App CTA — visible on mobile browsers before installation */}
+                {showInstallBtn && (
+                  <button
+                    onClick={() => install()}
+                    className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-purple-500/30 hover:opacity-90 active:scale-95 transition-all"
+                  >
+                    <Download className="w-5 h-5" />
+                    {isIOS ? 'Add to Home Screen' : 'Install App'}
+                  </button>
+                )}
               </div>
 
               {/* Trust Badges */}

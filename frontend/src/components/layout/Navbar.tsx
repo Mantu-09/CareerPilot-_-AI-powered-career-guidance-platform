@@ -12,6 +12,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { prefetchRoute } from '../../App';
 const AISearchBar = lazy(() => import('../ai/AISearchBar'));
 const NotificationDropdown = lazy(() => import('../rentmate/NotificationDropdown'));
+const PWAInstallButton = lazy(() => import('../pwa/PWAInstallButton'));
 
 const isAdminRole = (role: string) => {
   const adminRoles = ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'];
@@ -283,6 +284,9 @@ const Navbar: React.FC = () => {
                     <Moon className="w-5 h-5 text-slate-600 dark:text-gray-300" />
                   )}
                 </button>
+
+                {/* Install App Button — Desktop */}
+                <Suspense fallback={null}><PWAInstallButton /></Suspense>
 
                 {/* Notifications Bell */}
                 {isAuthenticated && (
