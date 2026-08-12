@@ -202,7 +202,7 @@ services:
     region: singapore
     plan: starter
     rootDir: .
-    buildCommand: npm install && npm run build -w backend/accommodation-service
+    buildCommand: npm install && npm run build -w backend/notes-service && npm run build -w backend/accommodation-service
     startCommand: node backend/accommodation-service/dist/index.js
     healthCheckPath: /health
     envVars:
@@ -238,6 +238,23 @@ services:
         sync: false
       - key: FIREBASE_SERVICE_ACCOUNT_BASE64
         sync: false
+      # ── Notes module (embedded in this service) ────────────────────────────
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: NOTES_BUCKET_NAME
+        value: notes-pdfs
+      - key: NOTES_SIGNED_URL_TTL
+        value: "300"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: NOTES_QR_EXPIRY_MINUTES
+        value: "10"
 
   - type: web
     name: careerpilot-ai-service
