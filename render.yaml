@@ -325,6 +325,58 @@ services:
       - key: FRONTEND_URL
         sync: false
 
+  - type: web
+    name: careerpilot-notes-service
+    runtime: node
+    region: singapore
+    plan: starter
+    rootDir: .
+    buildCommand: npm install && npm run build -w backend/shared && npm run build -w backend/notes-service
+    startCommand: node backend/notes-service/dist/index.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NOTES_SERVICE_PORT
+        value: "3015"
+      - key: PORT
+        value: "3015"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_SSL_REJECT_UNAUTHORIZED
+        value: "false"
+      - key: JWT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_KEY
+        sync: false
+      - key: NOTES_BUCKET_NAME
+        value: notes-pdfs
+      - key: NOTES_SIGNED_URL_TTL
+        value: "300"
+      - key: CORS_ORIGIN
+        sync: false
+      # Razorpay — use TEST keys until sandbox QA is complete, then swap to live
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: NOTES_QR_EXPIRY_MINUTES
+        value: "10"
+
   - type: static
     name: careerpilot-frontend
     rootDir: frontend
