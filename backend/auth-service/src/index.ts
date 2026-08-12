@@ -173,8 +173,12 @@ app.use('/api', async (_req, _res, next) => {
   next();
 });
 
-// ─── Routes with targeted rate limiting ───────────────────────────────────────
-app.use('/api/v1/auth', authRateLimiter(), authRoutes);
+// ─── Routes ───────────────────────────────────────────────────────────────────
+// NOTE: login/register/password-reset all have their OWN dedicated rate limiters
+//       applied inside auth.routes.ts (loginRateLimiter=5/15min, etc.).
+//       Do NOT wrap the entire auth mount with authRateLimiter — that would share
+//       a 20/15min budget across /refresh-token, which is called on EVERY page load.
+app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/roommate', roommateRoutes);
