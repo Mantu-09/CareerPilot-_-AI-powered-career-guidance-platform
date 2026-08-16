@@ -10,6 +10,8 @@
     "test": "jest"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1111.0",
+    "@aws-sdk/s3-request-presigner": "^3.1111.0",
     "@careerpilot/shared": "^1.0.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/cookie-parser": "^1.4.10",
@@ -38,9 +40,8 @@
     "nodemailer": "^9.0.3",
     "pg": "^8.16.3",
     "pg-hstore": "^2.3.4",
-    "sequelize": "^6.37.8",
-    "@supabase/supabase-js": "^2.45.0",
     "razorpay": "^2.9.6",
+    "sequelize": "^6.37.8",
     "sharp": "^0.35.3",
     "sqlite3": "^6.0.1",
     "typescript": "^5.3.2",
