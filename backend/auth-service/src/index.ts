@@ -35,13 +35,16 @@ import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
 import { runPapersMigration } from './papers/migrate';
 // ─── Embedded Notes Service (loaded from pre-built dist at runtime) ──────────
-// notes-service is compiled FIRST in the build command, so its dist/ exists
+// notes-service is compiled FIRST in the build command, so its dist/ exists.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const notesRouter = require('../notes-service/dist/routes/notes.routes').default ||
                     require('../notes-service/dist/routes/notes.routes');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const paymentRouter = require('../notes-service/dist/routes/payment.routes').default ||
-                      require('../notes-service/dist/routes/payment.routes');
+const notesAdminRouter = require('../notes-service/dist/routes/admin.routes').default ||
+                         require('../notes-service/dist/routes/admin.routes');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const notesWebhookRouter = require('../notes-service/dist/routes/webhook.routes').default ||
+                           require('../notes-service/dist/routes/webhook.routes');
 
 dotenv.config();
 
@@ -313,12 +316,14 @@ app.use('/api/groups', groupsRouter);
 app.use('/api', papersRouter);
 
 // ─── Embedded Notes Service ─────────────────────────────────────────────────
-// GET  /api/notes/streams        → list streams
-// GET  /api/notes/:id/view       → signed PDF URL
-// POST /api/payments/razorpay/qr → create Razorpay QR
-// POST /api/payments/razorpay/webhook → payment webhook
+// IMPORTANT: /api/notes/admin must be mounted BEFORE /api/notes to prevent
+// Express matching 'admin' as the /:id wildcard parameter.
+app.use('/api/notes/admin', notesAdminRouter);
+// Public + authenticated note routes (streams, viewer, payment, download)
 app.use('/api/notes', notesRouter);
-app.use('/api/payments', paymentRouter);
+// Razorpay webhook — raw body already captured by the middleware above (line ~124)
+// webhookRoutes handles POST /webhook → full path: /api/payments/razorpay/webhook
+app.use('/api/payments/razorpay', notesWebhookRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });

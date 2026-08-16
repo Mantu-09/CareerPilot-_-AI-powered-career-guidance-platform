@@ -1,113 +1,138 @@
-import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { S3Client, PutObjectCommand, DeleteObjectCommand, GetObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedUrl as getS3SignedUrl } from '@aws-sdk/s3-request-presigner';
 import config from '../config/config';
 import { logger } from '../utils/logger';
 
 /**
  * StorageService
  * ──────────────
- * Generates short-lived Supabase signed URLs for private PDF assets.
+ * Generates short-lived Cloudflare R2 presigned URLs for private PDF assets.
+ * R2 is S3-compatible, so the AWS SDK works out of the box.
  *
  * SECURITY GUARANTEE:
  *   - The raw pdf_url (storage key) is NEVER forwarded to the client.
- *   - All signed URLs expire in config.supabase.signedUrlTtlSeconds (default 5 min).
- *   - The Supabase service-role key is server-side only.
+ *   - All presigned URLs expire in config.r2.signedUrlTtlSeconds (default 5 min).
+ *   - R2 credentials are server-side only.
+ *
+ * CLOUDINARY IS NOT TOUCHED — this service is only for handwritten notes PDFs.
  */
 class StorageService {
-  private client: SupabaseClient;
+  private client: S3Client;
   private bucket: string;
+  private thumbBucket: string;
+  private publicUrl: string;
   private ttl: number;
 
   constructor() {
-    if (!config.supabase.url || !config.supabase.serviceKey) {
+    if (!config.r2.accountId || !config.r2.accessKeyId || !config.r2.secretAccessKey) {
       logger.warn(
-        '[StorageService] SUPABASE_URL or SUPABASE_SERVICE_KEY not set. ' +
+        '[StorageService] CF_ACCOUNT_ID, R2_ACCESS_KEY_ID, or R2_SECRET_ACCESS_KEY not set. ' +
           'Signed URL generation will fail. Set these env vars for production.'
       );
     }
-    this.client = createClient(config.supabase.url, config.supabase.serviceKey, {
-      auth: { persistSession: false },
+
+    // Cloudflare R2 endpoint follows the pattern:
+    // https://<ACCOUNT_ID>.r2.cloudflarestorage.com
+    this.client = new S3Client({
+      region: 'auto',
+      endpoint: `https://${config.r2.accountId}.r2.cloudflarestorage.com`,
+      credentials: {
+        accessKeyId:     config.r2.accessKeyId,
+        secretAccessKey: config.r2.secretAccessKey,
+      },
     });
-    this.bucket = config.supabase.notesBucket;
-    this.ttl = config.supabase.signedUrlTtlSeconds;
+
+    this.bucket     = config.r2.bucket;
+    this.thumbBucket = config.r2.thumbBucket;
+    this.publicUrl  = config.r2.publicUrl;
+    this.ttl        = config.r2.signedUrlTtlSeconds;
   }
 
   /**
-   * Generate a signed URL for a private PDF.
+   * Generate a presigned URL for a private PDF.
    *
    * @param storagePath  The value stored in notes.pdf_url (e.g. "notes/uuid.pdf")
-   * @returns            A time-limited signed URL (expires in `ttl` seconds)
+   * @returns            A time-limited presigned URL (expires in `ttl` seconds)
    */
   async getSignedUrl(storagePath: string): Promise<string> {
-    const { data, error } = await this.client.storage
-      .from(this.bucket)
-      .createSignedUrl(storagePath, this.ttl);
-
-    if (error || !data?.signedUrl) {
+    try {
+      const command = new GetObjectCommand({
+        Bucket: this.bucket,
+        Key:    storagePath,
+      });
+      return await getS3SignedUrl(this.client, command, { expiresIn: this.ttl });
+    } catch (err: any) {
       throw new Error(
-        `Failed to generate signed URL for storage path "${storagePath}": ${error?.message ?? 'no URL returned'}`
+        `Failed to generate presigned URL for "${storagePath}": ${err.message}`
       );
     }
-
-    return data.signedUrl;
   }
 
   /**
-   * Upload a file buffer to the private notes bucket.
+   * Upload a file buffer to the private notes bucket (R2).
    *
    * @param buffer    Raw file bytes
-   * @param mimeType  MIME type (e.g. 'application/pdf', 'image/png')
+   * @param mimeType  MIME type (e.g. 'application/pdf')
    * @param destPath  Destination key inside the bucket (e.g. 'notes/uuid.pdf')
    * @returns         The storage key (destPath) — store this in notes.pdf_url
    */
   async uploadFile(buffer: Buffer, mimeType: string, destPath: string): Promise<string> {
-    const { error } = await this.client.storage
-      .from(this.bucket)
-      .upload(destPath, buffer, {
-        contentType: mimeType,
-        upsert: false,
-      });
-
-    if (error) {
-      throw new Error(`Failed to upload file to "${destPath}": ${error.message}`);
+    try {
+      await this.client.send(new PutObjectCommand({
+        Bucket:      this.bucket,
+        Key:         destPath,
+        Body:        buffer,
+        ContentType: mimeType,
+      }));
+      return destPath;
+    } catch (err: any) {
+      throw new Error(`Failed to upload file to "${destPath}": ${err.message}`);
     }
-    return destPath;
   }
 
   /**
-   * Upload a thumbnail image to the PUBLIC thumbnails bucket (separate bucket).
-   * Thumbnails are public — they are displayed directly in <img> tags on the card grid.
+   * Upload a thumbnail image to the PUBLIC thumbnails bucket.
+   * Thumbnails are public — displayed directly in <img> tags on the card grid.
+   * The public URL is constructed from R2_PUBLIC_URL env var (set to your R2
+   * bucket's public hostname or Cloudflare custom domain).
    *
    * @param buffer    PNG/JPEG bytes
    * @param destPath  Destination key (e.g. 'thumbnails/uuid.png')
    * @returns         Public URL of the uploaded thumbnail
    */
   async uploadThumbnail(buffer: Buffer, destPath: string): Promise<string> {
-    const thumbBucket = process.env.NOTES_THUMB_BUCKET || 'notes-thumbnails';
-    const { error } = await this.client.storage
-      .from(thumbBucket)
-      .upload(destPath, buffer, { contentType: 'image/png', upsert: true });
+    try {
+      await this.client.send(new PutObjectCommand({
+        Bucket:      this.thumbBucket,
+        Key:         destPath,
+        Body:        buffer,
+        ContentType: 'image/png',
+      }));
 
-    if (error) {
-      throw new Error(`Failed to upload thumbnail to "${destPath}": ${error.message}`);
+      // Construct public URL — R2_PUBLIC_URL is the public hostname of the
+      // thumbnails bucket (e.g. https://pub-xxxx.r2.dev or custom domain)
+      const base = this.publicUrl.replace(/\/+$/, '');
+      return `${base}/${destPath}`;
+    } catch (err: any) {
+      throw new Error(`Failed to upload thumbnail to "${destPath}": ${err.message}`);
     }
-
-    const { data } = this.client.storage.from(thumbBucket).getPublicUrl(destPath);
-    return data.publicUrl;
   }
 
   /**
    * Delete a file from the private bucket (used when deleting a note).
    */
   async deleteFile(storagePath: string): Promise<void> {
-    const { error } = await this.client.storage
-      .from(this.bucket)
-      .remove([storagePath]);
-    if (error) {
-      logger.warn(`[StorageService] Failed to delete "${storagePath}": ${error.message}`);
+    try {
+      await this.client.send(new DeleteObjectCommand({
+        Bucket: this.bucket,
+        Key:    storagePath,
+      }));
+    } catch (err: any) {
+      logger.warn(`[StorageService] Failed to delete "${storagePath}": ${err.message}`);
     }
   }
 
-  /** TTL in seconds (for including in API response so client knows when to re-fetch) */
+  /** TTL in seconds (included in API response so client knows when to re-fetch) */
   get urlTtlSeconds(): number {
     return this.ttl;
   }

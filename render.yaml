@@ -60,13 +60,19 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-      # ── Notes module (embedded — served at /api/notes and /api/payments) ─────────
-      - key: SUPABASE_URL
+      # ── Notes module — Cloudflare R2 storage (embedded at /api/notes) ────────
+      - key: CF_ACCOUNT_ID
         sync: false
-      - key: SUPABASE_SERVICE_KEY
+      - key: R2_ACCESS_KEY_ID
         sync: false
-      - key: NOTES_BUCKET_NAME
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET_NAME
         value: notes-pdfs
+      - key: R2_THUMB_BUCKET_NAME
+        value: notes-thumbnails
+      - key: R2_PUBLIC_URL
+        sync: false
       - key: NOTES_SIGNED_URL_TTL
         value: "300"
       - key: RAZORPAY_KEY_ID
