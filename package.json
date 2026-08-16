@@ -14,6 +14,7 @@
     "backend/teacher-service",
     "backend/chatbot-service",
     "backend/papers-service",
+    "backend/notes-service",
     "backend/study-planner-service",
     "backend/ai-service",
     "backend/study-groups-service",

@@ -8,7 +8,7 @@ services:
     region: singapore
     plan: starter
     rootDir: .
-    buildCommand: npm install && npm run build -w backend/shared && npm run build -w backend/notes-service && npm run build -w backend/auth-service
+    buildCommand: cd backend/notes-service && npm install && npm run build && cd ../../ && cd backend/auth-service && npm install && npm run build
     startCommand: node backend/auth-service/dist/index.js
     healthCheckPath: /health
     envVars:
