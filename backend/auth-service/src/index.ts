@@ -34,17 +34,18 @@ import papersRouter from './papers/routes';
 import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
 import { runPapersMigration } from './papers/migrate';
-// ─── Embedded Notes Service (loaded from pre-built dist at runtime) ──────────
-// notes-service is compiled FIRST in the build command, so its dist/ exists.
+// ─── Embedded Notes Service (loaded from dist/notes-service — copied by postbuild) ─
+// postbuild copies ../notes-service/dist → auth-service/dist/notes-service/
+// so everything is self-contained in auth-service/dist and always deployed.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const notesRouter = require('../notes-service/dist/routes/notes.routes').default ||
-                    require('../notes-service/dist/routes/notes.routes');
+const notesRouter = require('./notes-service/routes/notes.routes').default ||
+                    require('./notes-service/routes/notes.routes');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const notesAdminRouter = require('../notes-service/dist/routes/admin.routes').default ||
-                         require('../notes-service/dist/routes/admin.routes');
+const notesAdminRouter = require('./notes-service/routes/admin.routes').default ||
+                         require('./notes-service/routes/admin.routes');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
-const notesWebhookRouter = require('../notes-service/dist/routes/webhook.routes').default ||
-                           require('../notes-service/dist/routes/webhook.routes');
+const notesWebhookRouter = require('./notes-service/routes/webhook.routes').default ||
+                           require('./notes-service/routes/webhook.routes');
 
 dotenv.config();
 

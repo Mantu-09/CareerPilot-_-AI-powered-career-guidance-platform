@@ -6,6 +6,7 @@
   "scripts": {
     "prebuild": "cd ../notes-service && npm install && npx tsc",
     "build": "tsc",
+    "postbuild": "node -e \"require('fs').cpSync('../notes-service/dist', 'dist/notes-service', {recursive:true})\"",
     "dev": "nodemon --exec ts-node src/index.ts",
     "start": "node dist/index.js",
     "test": "jest"
