@@ -513,6 +513,91 @@ app.use(errorHandler);
       logger.warn('⚠️ Migration queries skipped:', migrationErr.message);
     }
 
+    // ─── Notes Service DB migration (021_handwritten_notes) ────────────────
+    // Embedded inline so tables auto-exist after any DB reset.
+    // ALL statements use IF NOT EXISTS / ON CONFLICT DO NOTHING — fully idempotent.
+    try {
+      await sequelize.query(`
+        DO $$ BEGIN
+          CREATE TYPE note_status AS ENUM ('draft', 'published', 'archived');
+        EXCEPTION WHEN duplicate_object THEN NULL;
+        END $$;
+
+        DO $$ BEGIN
+          CREATE TYPE note_payment_status AS ENUM ('pending', 'paid', 'expired', 'failed');
+        EXCEPTION WHEN duplicate_object THEN NULL;
+        END $$;
+      `);
+      await sequelize.query(`
+        CREATE TABLE IF NOT EXISTS streams (
+          id          UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
+          name        VARCHAR(150) NOT NULL,
+          slug        VARCHAR(150) NOT NULL,
+          icon        VARCHAR(100),
+          description TEXT,
+          "order"     SMALLINT     NOT NULL DEFAULT 0,
+          is_active   BOOLEAN      NOT NULL DEFAULT TRUE,
+          CONSTRAINT streams_slug_unique UNIQUE (slug)
+        );
+        CREATE TABLE IF NOT EXISTS note_subjects (
+          id        UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
+          stream_id UUID         NOT NULL
+                      REFERENCES streams(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+          name      VARCHAR(200) NOT NULL,
+          slug      VARCHAR(200) NOT NULL,
+          CONSTRAINT note_subjects_stream_slug_unique UNIQUE (stream_id, slug)
+        );
+        CREATE INDEX IF NOT EXISTS idx_note_subjects_stream_id ON note_subjects (stream_id);
+        CREATE TABLE IF NOT EXISTS notes (
+          id               UUID         PRIMARY KEY DEFAULT gen_random_uuid(),
+          subject_id       UUID         NOT NULL
+                             REFERENCES note_subjects(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+          title            VARCHAR(300) NOT NULL,
+          description      TEXT,
+          thumbnail_url    TEXT,
+          pdf_url          TEXT         NOT NULL,
+          pages            SMALLINT,
+          semester_or_year VARCHAR(50),
+          language         VARCHAR(80)  NOT NULL DEFAULT 'English',
+          status           note_status  NOT NULL DEFAULT 'draft',
+          view_count       INTEGER      NOT NULL DEFAULT 0,
+          download_count   INTEGER      NOT NULL DEFAULT 0,
+          created_at       TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+        );
+        CREATE INDEX IF NOT EXISTS idx_notes_subject_id     ON notes (subject_id);
+        CREATE INDEX IF NOT EXISTS idx_notes_status         ON notes (status);
+        CREATE INDEX IF NOT EXISTS idx_notes_subject_status ON notes (subject_id, status);
+        CREATE TABLE IF NOT EXISTS note_purchases (
+          id                   UUID        PRIMARY KEY DEFAULT gen_random_uuid(),
+          user_id              UUID        NOT NULL
+                                 REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+          note_id              UUID        NOT NULL
+                                 REFERENCES notes(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+          amount               INTEGER     NOT NULL,
+          razorpay_qr_code_id  VARCHAR(100),
+          razorpay_payment_id  VARCHAR(100),
+          payment_status       note_payment_status NOT NULL DEFAULT 'pending',
+          purchased_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+        CREATE INDEX IF NOT EXISTS idx_note_purchases_user_id          ON note_purchases (user_id);
+        CREATE INDEX IF NOT EXISTS idx_note_purchases_note_id          ON note_purchases (note_id);
+        CREATE INDEX IF NOT EXISTS idx_note_purchases_user_note_status ON note_purchases (user_id, note_id, payment_status);
+        CREATE TABLE IF NOT EXISTS app_settings (
+          key         VARCHAR(100) PRIMARY KEY,
+          value       TEXT         NOT NULL,
+          description TEXT,
+          updated_at  TIMESTAMPTZ  NOT NULL DEFAULT NOW()
+        );
+        INSERT INTO app_settings (key, value, description)
+        VALUES ('notes_download_price_paise', '4900',
+                'Flat price in paise for downloading a handwritten note. 4900 = ₹49.')
+        ON CONFLICT (key) DO NOTHING;
+      `);
+      logger.info('✅ Notes service tables ensured (021_handwritten_notes)');
+    } catch (notesErr: any) {
+      logger.warn('⚠️ Notes migration skipped:', notesErr.message);
+    }
+
     // Sync database tables (includes new dashboard models)
     await sequelize.sync();
     // Ensure dashboard tables exist
