@@ -4,8 +4,8 @@
   "description": "Authentication and User Management Service",
   "main": "dist/index.js",
   "scripts": {
-    "prebuild": "cd ../notes-service && npm install",
-    "build": "tsc --build",
+    "prebuild": "cd ../notes-service && npm install && npx tsc",
+    "build": "tsc",
     "dev": "nodemon --exec ts-node src/index.ts",
     "start": "node dist/index.js",
     "test": "jest"
