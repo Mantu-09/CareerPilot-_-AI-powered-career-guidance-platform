@@ -121,20 +121,20 @@ router.post('/logout', authenticate, logout);
  * @desc    Submit teacher application for verification
  * @access  Private (Teacher role only)
  */
-router.post('/teacher-application', authenticate, applicationUpload.any(), submitTeacherApplication);
+router.post('/teacher-application', authenticate, applicationUpload.fields([{ name: 'documents', maxCount: 5 }, { name: 'certificates', maxCount: 3 }, { name: 'profilePhoto', maxCount: 1 }]), submitTeacherApplication);
 
 /**
  * @route   POST /api/v1/auth/counselor-application
  * @desc    Submit counselor application for verification
  * @access  Private (Counselor role only)
  */
-router.post('/counselor-application', authenticate, applicationUpload.any(), submitCounselorApplication);
+router.post('/counselor-application', authenticate, applicationUpload.fields([{ name: 'documents', maxCount: 5 }, { name: 'certificates', maxCount: 3 }, { name: 'profilePhoto', maxCount: 1 }]), submitCounselorApplication);
 
 /**
  * @route   POST /api/v1/auth/pg-owner-application
  * @desc    Submit PG owner application for verification
  * @access  Private (PG Owner role only)
  */
-router.post('/pg-owner-application', authenticate, applicationUpload.any(), submitPGOwnerApplication);
+router.post('/pg-owner-application', authenticate, applicationUpload.fields([{ name: 'documents', maxCount: 5 }, { name: 'certificates', maxCount: 3 }, { name: 'profilePhoto', maxCount: 1 }]), submitPGOwnerApplication);
 
 export default router;

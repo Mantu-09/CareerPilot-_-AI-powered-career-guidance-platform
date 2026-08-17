@@ -71,7 +71,8 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
       await sequelize.authenticate();
       console.log(`✅ Auth Service: ${useSQLite ? 'SQLite' : 'PostgreSQL'} connected`);
       
-      await sequelize.sync({ alter: !isProduction });
+      // SECURITY: never auto-alter schema - use explicit SQL migrations instead
+      await sequelize.sync({ force: false, alter: false });
       console.log('📊 Auth Service: Database synchronized');
       return;
     } catch (error) {

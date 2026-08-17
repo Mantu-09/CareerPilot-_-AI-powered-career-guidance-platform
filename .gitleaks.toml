@@ -4,6 +4,21 @@ title = "CareerPilot Gitleaks Configuration"
 # Use the default gitleaks ruleset as base
 useDefault = true
 
+# ─── Historical commit allowlist ──────────────────────────────────────────────
+# These commits contained DB_PASSWORD fallback 'mantu3503' which has since been
+# removed in commit 583ac4b. The actual password has been rotated.
+# Commits are listed here so Gitleaks does not block CI on historical diffs.
+[allowlist]
+description = "Historical commits with rotated credentials — password changed, no longer valid"
+commits = [
+  "ff22a5f",  # Initial commit
+  "fa090a8",  # Major platform update
+  "305013e",  # feat: Add Mapbox integration
+  "c572986",  # Production-ready: security hardening
+  "583ac4b",  # security: fix — removal commit (shows diff of deleted string)
+  "3472c1d",  # security: remove uploaded images from git
+]
+
 # ─── CareerPilot-specific rules ───────────────────────────────────────────────
 [[rules]]
 id = "cloudinary-api-key"
