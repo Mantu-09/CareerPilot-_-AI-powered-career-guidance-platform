@@ -22,7 +22,9 @@ import { useAuth } from '../context/AuthContext';
 const RegisterPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const rawRedirect = searchParams.get('redirectTo') || '/';\n  // Security: only allow same-origin relative paths — block protocol-relative (//evil.com) and absolute URLs\n  const redirectTo = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
+  const rawRedirect = searchParams.get('redirectTo') || '/';
+  // Security: only allow same-origin relative paths — block protocol-relative (//evil.com) and absolute URLs
+  const redirectTo = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
   const { register, googleLogin, isAuthenticated } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
