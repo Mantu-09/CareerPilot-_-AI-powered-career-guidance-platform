@@ -77,7 +77,7 @@ router.get('/categories', async (_req, res) => {
   try {
     const cats = await PaperCategory.findAll({ where: { isActive: true }, order: [['order','ASC'],['name','ASC']] });
     res.json({ success: true, data: cats });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── EXAM TYPES ───────────────────────────────────────────────────────────────
@@ -91,7 +91,7 @@ router.get('/exam-types/:categorySlug?', async (req, res) => {
     }
     const types = await ExamType.findAll({ where, order: [['name','ASC']] });
     res.json({ success: true, data: types });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── BOARDS ───────────────────────────────────────────────────────────────────
@@ -101,7 +101,7 @@ router.get('/boards', async (req, res) => {
     if (req.query.type) where.type = req.query.type;
     const boards = await Board.findAll({ where, order: [['name','ASC']] });
     res.json({ success: true, data: boards });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── SUBJECTS ─────────────────────────────────────────────────────────────────
@@ -109,7 +109,7 @@ router.get('/subjects', async (_req, res) => {
   try {
     const subjects = await Subject.findAll({ where: { isActive: true }, order: [['name','ASC']] });
     res.json({ success: true, data: subjects });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── STATS ────────────────────────────────────────────────────────────────────
@@ -122,7 +122,7 @@ router.get('/stats', async (_req, res) => {
       Paper.findAll({ attributes: ['year', [fn('COUNT','*'), 'count']], where: { isActive: true }, group: ['year'], order: [['year','DESC']], raw: true }),
     ]);
     res.json({ success: true, data: { totalPapers, totalDownloads: totalDownloads || 0, totalViews: 0, categoryCounts, yearCounts } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── YEARS ────────────────────────────────────────────────────────────────────
@@ -130,7 +130,7 @@ router.get('/years', async (_req, res) => {
   try {
     const rows = await Paper.findAll({ attributes: ['year'], where: { isActive: true }, group: ['year'], order: [['year','DESC']], raw: true });
     res.json({ success: true, data: rows.map((r: any) => r.year) });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── COUNTS BY CATEGORY ───────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ router.get('/counts-by-category', async (_req, res) => {
       counts[cat.slug] = count;
     }));
     res.json({ success: true, data: counts });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── SEARCH ───────────────────────────────────────────────────────────────────
@@ -180,7 +180,7 @@ router.get('/search', optionalAuth, async (req, res) => {
       limit: Math.min(Number(limit), 50), offset, distinct: true,
     });
     res.json({ success: true, data: { papers: rows, pagination: { total: count, page: Number(page), limit: Number(limit), totalPages: Math.ceil(count / Number(limit)) } } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── FEATURED ─────────────────────────────────────────────────────────────────
@@ -189,7 +189,7 @@ router.get('/featured', async (req, res) => {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true, isFeatured: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── POPULAR ──────────────────────────────────────────────────────────────────
@@ -198,14 +198,14 @@ router.get('/popular', async (req, res) => {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 router.get('/trending', async (req, res) => {
   try {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['downloadCount','DESC']] });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── RECENT ───────────────────────────────────────────────────────────────────
@@ -214,7 +214,7 @@ router.get('/recent', async (req, res) => {
     const limit = Math.min(Number(req.query.limit || 10), 20);
     const papers = await Paper.findAll({ where: { isActive: true }, include: paperIncludes(), limit, order: [['id','DESC']] });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── BOOKMARKS ────────────────────────────────────────────────────────────────
@@ -226,7 +226,7 @@ router.get('/bookmarks', authenticate, async (req, res) => {
     if (!paperIds.length) return res.json({ success: true, data: [] });
     const papers = await Paper.findAll({ where: { id: paperIds, isActive: true }, include: paperIncludes() });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 router.get('/saved', authenticate, async (req, res) => {
   try {
@@ -236,7 +236,7 @@ router.get('/saved', authenticate, async (req, res) => {
     if (!paperIds.length) return res.json({ success: true, data: [] });
     const papers = await Paper.findAll({ where: { id: paperIds, isActive: true }, include: paperIncludes() });
     res.json({ success: true, data: papers });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── ADMIN STATS ──────────────────────────────────────────────────────────────
@@ -249,7 +249,7 @@ router.get('/admin/stats', authenticate, requireAdmin, async (_req, res) => {
       Paper.findAll({ order: [['id','DESC']], limit: 10, include: paperIncludes() }),
     ]);
     res.json({ success: true, data: { totalPapers, activePapers, totalDownloads: totalDownloads||0, papersWithDigitalExam: papersWithExam, recentPapers } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── ADMIN PAPER CRUD ─────────────────────────────────────────────────────────
@@ -276,7 +276,7 @@ router.delete('/admin/papers/:id', authenticate, requireAdmin, async (req, res) 
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.update({ isActive: false });
     res.status(204).send();
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.put('/admin/papers/:id/toggle-status', authenticate, requireAdmin, async (req, res) => {
@@ -285,7 +285,7 @@ router.put('/admin/papers/:id/toggle-status', authenticate, requireAdmin, async 
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.update({ isActive: !(paper as any).isActive });
     res.json({ success: true, data: { isActive: (paper as any).isActive } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── ADMIN QUESTION MANAGEMENT ────────────────────────────────────────────────
@@ -314,7 +314,7 @@ router.delete('/admin/papers/:id/questions/:qId', authenticate, requireAdmin, as
     if (!q) return res.status(404).json({ success: false, message: 'Question not found' });
     await q.destroy();
     res.status(204).send();
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/admin/papers/:id/questions/bulk', authenticate, requireAdmin, async (req, res) => {
@@ -342,7 +342,7 @@ router.get('/exam/history', authenticate, async (req, res) => {
       order: [['id','DESC']], limit, offset: (page-1)*limit,
     });
     res.json({ success: true, data: { attempts: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.get('/exam/stats', authenticate, async (req, res) => {
@@ -357,7 +357,7 @@ router.get('/exam/stats', authenticate, async (req, res) => {
       bestScore: scores.length ? Math.max(...scores) : 0,
       recentAttempts: attempts.slice(0, 5),
     }});
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/exam/:paperId/start', authenticate, examStartLimiter, async (req, res) => {
@@ -453,7 +453,7 @@ router.get('/exam/attempt/:attemptId', authenticate, async (req, res) => {
       attributes: { exclude: ['correctOption','explanationEn','explanationHi'] },
     });
     res.json({ success: true, data: { attempt, questions } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.put('/exam/attempt/:attemptId/answer', authenticate, async (req, res) => {
@@ -465,7 +465,7 @@ router.put('/exam/attempt/:attemptId/answer', authenticate, async (req, res) => 
     const answers = { ...(attempt as any).answers, [questionId]: answer };
     await attempt.update({ answers });
     res.json({ success: true, data: { saved: true } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/exam/attempt/:attemptId/submit', authenticate, async (req, res) => {
@@ -500,7 +500,7 @@ router.post('/exam/attempt/:attemptId/submit', authenticate, async (req, res) =>
     const totalTimeSeconds = Math.round((submittedAt.getTime() - (attempt as any).startedAt.getTime()) / 1000);
     await attempt.update({ isCompleted: true, submittedAt, score, correctCount, wrongCount, unattemptedCount, sectionScores, totalTimeSeconds });
     res.json({ success: true, data: { score, totalMarks: (attempt as any).totalMarks, correctCount, wrongCount, unattemptedCount, percentage: Math.round((score / ((attempt as any).totalMarks||1)) * 100), totalTimeSeconds } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.get('/exam/attempt/:attemptId/result/card', authenticate, async (req, res) => {
@@ -514,7 +514,7 @@ router.get('/exam/attempt/:attemptId/result/card', authenticate, async (req, res
     const grade = pct>=90?'A+':pct>=80?'A':pct>=70?'B':pct>=60?'C':pct>=50?'D':'F';
     res.setHeader('Content-Type','text/html');
     res.send(`<!DOCTYPE html><html><head><title>CareerPilot Result Card</title><style>body{font-family:Arial,sans-serif;padding:40px;background:#f8fafc}.card{background:#fff;border-radius:12px;padding:40px;max-width:600px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.1)}h1{color:#6366f1}h2{color:#374151}.score{font-size:48px;font-weight:bold;color:#6366f1;text-align:center}.grade{font-size:32px;font-weight:bold;color:#10b981;text-align:center}.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.stat{background:#f3f4f6;padding:16px;border-radius:8px;text-align:center}.footer{margin-top:32px;text-align:center;color:#9ca3af;font-size:12px}</style></head><body><div class="card"><h1>🎓 CareerPilot</h1><h2>${a.paper?.title||'Practice Exam'}</h2><div class="score">${a.score}/${a.totalMarks}</div><div class="grade">Grade: ${grade} (${pct}%)</div><div class="stats"><div class="stat"><div style="font-size:24px;font-weight:bold;color:#10b981">${a.correctCount}</div><div>Correct</div></div><div class="stat"><div style="font-size:24px;font-weight:bold;color:#ef4444">${a.wrongCount}</div><div>Wrong</div></div><div class="stat"><div style="font-size:24px;font-weight:bold;color:#f59e0b">${a.unattemptedCount}</div><div>Skipped</div></div><div class="stat"><div style="font-size:24px;font-weight:bold;color:#6366f1">${Math.round(a.totalTimeSeconds/60)}m</div><div>Time</div></div></div><div class="footer">Generated by CareerPilot • Attempt ID: ${a.id}</div></div></body></html>`);
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.get('/exam/attempt/:attemptId/result', authenticate, async (req, res) => {
@@ -524,7 +524,7 @@ router.get('/exam/attempt/:attemptId/result', authenticate, async (req, res) => 
     if (!attempt) return res.status(404).json({ success: false, message: 'Completed attempt not found' });
     const questions = await PaperQuestion.findAll({ where: { paperId: (attempt as any).paperId }, order: [['questionNumber','ASC']] });
     res.json({ success: true, data: { attempt, questions } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── PAPER REQUESTS (upvote board) ────────────────────────────────────────────
@@ -537,7 +537,7 @@ router.get('/requests/list', optionalAuth, async (req, res) => {
       limit, offset: (page-1)*limit,
     });
     res.json({ success: true, data: { requests: rows, pagination: { total: count, page, limit, totalPages: Math.ceil(count/limit) } } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/requests', requestLimiter, optionalAuth, async (req, res) => {
@@ -566,7 +566,7 @@ router.post('/requests/:id/upvote', optionalAuth, async (req, res) => {
       await request.update({ upvotedBy: [...upvotedBy, userId], upvoteCount: (request as any).upvoteCount + 1 });
     }
     res.json({ success: true, data: { upvoted: !alreadyUpvoted, upvoteCount: (request as any).upvoteCount } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.get('/requests/stats', authenticate, requireAdmin, async (_req, res) => {
@@ -575,7 +575,7 @@ router.get('/requests/stats', authenticate, requireAdmin, async (_req, res) => {
       PaperRequest.count(), PaperRequest.count({ where: { status: 'pending' } }), PaperRequest.count({ where: { status: 'fulfilled' } }),
     ]);
     res.json({ success: true, data: { total, pending, fulfilled } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.put('/requests/:id/status', authenticate, requireAdmin, async (req, res) => {
@@ -584,7 +584,7 @@ router.put('/requests/:id/status', authenticate, requireAdmin, async (req, res) 
     if (!request) return res.status(404).json({ success: false, message: 'Request not found' });
     await request.update({ status: req.body.status, adminNote: req.body.adminNote });
     res.json({ success: true, data: request });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 // ─── SINGLE PAPER (must come LAST) ───────────────────────────────────────────
@@ -597,7 +597,7 @@ router.get('/:id', optionalAuth, async (req, res) => {
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('viewCount');
     res.json({ success: true, data: paper });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/download', optionalAuth, downloadLimiter, async (req, res) => {
@@ -606,7 +606,7 @@ router.post('/:id/download', optionalAuth, downloadLimiter, async (req, res) => 
     if (!paper) return res.status(404).json({ success: false, message: 'Paper not found' });
     await paper.increment('downloadCount');
     res.json({ success: true, data: { downloadUrl: (paper as any).fileUrl } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/save', authenticate, async (req, res) => {
@@ -615,7 +615,7 @@ router.post('/:id/save', authenticate, async (req, res) => {
     const [bm, created] = await PaperBookmark.findOrCreate({ where: { userId, paperId: req.params.id }, defaults: { userId, paperId: req.params.id } });
     if (!created) { await bm.destroy(); return res.json({ success: true, data: { bookmarked: false } }); }
     res.json({ success: true, data: { bookmarked: true } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/bookmark', authenticate, async (req, res) => {
@@ -624,7 +624,7 @@ router.post('/:id/bookmark', authenticate, async (req, res) => {
     const [bm, created] = await PaperBookmark.findOrCreate({ where: { userId, paperId: req.params.id }, defaults: { userId, paperId: req.params.id } });
     if (!created) { await bm.destroy(); return res.json({ success: true, data: { bookmarked: false } }); }
     res.json({ success: true, data: { bookmarked: true } });
-  } catch (e: any) { res.status(500).json({ success: false, message: e.message }); }
+  } catch (e: any) { res.status(500).json({ success: false, message: process.env.NODE_ENV === 'production' ? 'Internal server error' : e.message }); }
 });
 
 router.post('/:id/rate', authenticate, async (_req, res) => {

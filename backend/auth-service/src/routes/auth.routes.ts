@@ -86,14 +86,14 @@ router.post('/forgot-password', passwordResetRateLimiter(), validateRequest(forg
  * @desc    Complete password reset with token
  * @access  Public
  */
-router.post('/reset-password', validateRequest(resetPasswordSchema), resetPassword);
+router.post('/reset-password', passwordResetRateLimiter(), validateRequest(resetPasswordSchema), resetPassword);
 
 /**
  * @route   POST /api/v1/auth/google
  * @desc    Sign in or register with Google (Firebase ID token)
  * @access  Public
  */
-router.post('/google', googleSignIn);
+router.post('/google', loginRateLimiter(), googleSignIn);
 
 /**
  * @route   GET /api/v1/auth/profile

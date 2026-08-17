@@ -21,7 +21,9 @@ const isAdminRole = (role: string) => {
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTo = searchParams.get('redirectTo') || '/';
+  const rawRedirect = searchParams.get('redirectTo') || '/';
+  // Security: only allow same-origin relative paths — block protocol-relative (//evil.com) and absolute URLs
+  const redirectTo = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/';
   const { login, googleLogin, isAuthenticated, user } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);

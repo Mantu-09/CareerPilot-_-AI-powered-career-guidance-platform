@@ -57,7 +57,7 @@ export const optionalAuth = (req: Request, _res: Response, next: NextFunction): 
 
 /** Requires admin role. Must be placed after authenticateToken. */
 export const requireAdmin = (req: Request, res: Response, next: NextFunction): void => {
-  const adminRoles = ['super_admin', 'platform_admin', 'developer', 'content_manager'];
+  const adminRoles = ['admin', 'super_admin', 'platform_admin', 'developer', 'content_manager'];
   const user = (req as Request & { user?: AuthUser }).user;
   if (!user || !adminRoles.includes(user.role)) {
     res.status(403).json({ success: false, message: 'Admin access required' });

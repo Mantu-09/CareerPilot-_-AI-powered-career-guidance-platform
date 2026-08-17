@@ -304,7 +304,7 @@ export async function createNote(req: Request, res: Response): Promise<void> {
 
     // Validate MIME type + PDF magic bytes
     const isPdf = file.mimetype === 'application/pdf'
-      || file.buffer.slice(0, 4).toString('ascii') === '%PDF';
+      && file.buffer.slice(0, 4).toString('ascii') === '%PDF';
     if (!isPdf) {
       res.status(400).json({ success: false, message: 'Uploaded file must be a PDF' });
       return;
