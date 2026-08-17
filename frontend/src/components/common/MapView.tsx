@@ -5,6 +5,7 @@
 
 import React, { useRef, useEffect, useState } from 'react';
 import mapboxgl from 'mapbox-gl';
+import DOMPurify from 'dompurify';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import { 
   MAPBOX_ACCESS_TOKEN, 
@@ -216,10 +217,10 @@ export const MapView: React.FC<MapViewProps> = ({
       el.style.alignItems = 'center';
       el.style.justifyContent = 'center';
 
-      // Add icon
+      // Add icon — sanitize SVG to prevent XSS if markerData comes from API
       if (markerData.icon) {
         const iconSvg = getMarkerIcon(markerData.icon);
-        el.innerHTML = iconSvg;
+        el.innerHTML = DOMPurify.sanitize(iconSvg, { USE_PROFILES: { svg: true, svgFilters: true } });
       }
 
       // Create marker

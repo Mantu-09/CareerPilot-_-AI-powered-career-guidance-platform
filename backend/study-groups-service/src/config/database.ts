@@ -7,7 +7,7 @@ const sequelize = new Sequelize(config.db.name, config.db.user, config.db.passwo
   dialect: 'postgres',
   logging: config.nodeEnv === 'development' ? console.log : false,
   dialectOptions: config.db.ssl
-    ? { ssl: { require: true, rejectUnauthorized: false } }
+    ? { ssl: { require: true, rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } }
     : {},
   pool: { max: 5, min: 0, acquire: 30000, idle: 10000 },
 });
