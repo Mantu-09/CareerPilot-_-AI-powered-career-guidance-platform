@@ -6,6 +6,7 @@ import {
   listSubjects,
   listNotes,
   getNote,
+  streamPdf,
   createPayment,
   getPurchaseStatus,
   downloadNote,
@@ -112,6 +113,15 @@ router.get(
   '/:id/download',
   authenticateToken,
   downloadNote
+);
+
+// PDF stream proxy — must be before /:id to avoid param collision
+// Same auth as getNote; streams PDF bytes through the backend (fixes Chrome iframe block)
+router.get(
+  '/:id/view',
+  authenticateToken,
+  viewerLimiter,
+  streamPdf
 );
 
 // Viewer endpoint — requires auth + tighter rate limit

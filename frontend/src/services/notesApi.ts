@@ -125,6 +125,18 @@ const notesApi = {
     const res = await api.get(`/${id}`);
     return res.data.data;
   },
+
+  /**
+   * Returns the backend PDF proxy URL for a note.
+   * The iframe should point to this instead of the raw R2 signed URL,
+   * so the PDF is served from the same origin (fixes Chrome iframe block).
+   * Auth token is passed as a query param because iframes can't set headers.
+   */
+  getViewUrl: (id: string): string => {
+    const token = localStorage.getItem('authToken') || localStorage.getItem('token') || '';
+    const base = (NOTES_API_URL || '').replace(/\/+$/, '');
+    return `${base}/${id}/view?token=${encodeURIComponent(token)}`;
+  },
 };
 
 export default notesApi;

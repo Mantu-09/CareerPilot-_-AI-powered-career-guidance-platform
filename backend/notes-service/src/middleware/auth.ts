@@ -15,10 +15,16 @@ export interface AuthUser {
 
 /**
  * Strict auth — 401 if missing/invalid token.
+ * Also accepts ?token= query param for endpoints called from iframes
+ * (iframes cannot set Authorization headers).
  */
 export const authenticateToken = (req: Request, res: Response, next: NextFunction): void => {
   const authHeader = req.headers.authorization;
-  const token = authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null;
+  // Header takes priority; fall back to ?token= query param (for iframe PDF proxy)
+  const token =
+    (authHeader?.startsWith('Bearer ') ? authHeader.slice(7) : null) ||
+    (typeof req.query.token === 'string' ? req.query.token : null);
+
   if (!token) {
     res.status(401).json({ success: false, message: 'Authentication required' });
     return;
