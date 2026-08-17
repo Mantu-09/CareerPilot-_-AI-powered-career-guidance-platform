@@ -444,14 +444,13 @@ const NoteViewerPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Secure iframe — URL bar hidden, toolbar stripped */}
+        {/* Secure iframe — uses backend PDF proxy to avoid cross-origin/Chrome block */}
         <iframe
-          key={note.viewer.url}              /* forces remount when URL refreshes */
-          src={`${note.viewer.url}#toolbar=0&navpanes=0&scrollbar=1`}
+          key={note.id}           /* stable key — proxy URL is rebuilt on each render with fresh token */
+          src={notesApi.getViewUrl(id!)}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
-          sandbox="allow-scripts allow-same-origin"
           referrerPolicy="no-referrer"
         />
       </div>

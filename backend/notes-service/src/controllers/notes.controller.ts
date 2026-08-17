@@ -370,6 +370,65 @@ export async function getNote(req: Request, res: Response): Promise<void> {
 // Local re-import for type narrowing inside getNote
 import type { NoteAttributes } from '../models/Note.model';
 
+// ─── GET /api/notes/:id/view ──────────────────────────────────────────────────
+// Streams the PDF bytes from R2 through the backend so the frontend can embed
+// it in an <iframe> without cross-origin / X-Frame-Options issues.
+// Requires auth (same as getNote).
+export async function streamPdf(req: Request, res: Response): Promise<void> {
+  try {
+    const { id } = req.params;
+
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      res.status(400).json({ success: false, message: 'Invalid note ID' });
+      return;
+    }
+
+    const note = await Note.findOne({ where: { id, status: 'published' } });
+    if (!note) {
+      res.status(404).json({ success: false, message: 'Note not found' });
+      return;
+    }
+
+    // Generate a presigned URL from R2 then fetch via native fetch (no extra deps)
+    let signedUrl: string;
+    try {
+      signedUrl = await storageService.getSignedUrl(note.pdfUrl);
+    } catch (storageErr) {
+      logger.error(`[notes] streamPdf: failed to get signed URL for note ${id}:`, storageErr);
+      res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
+      return;
+    }
+
+    // Use native fetch (available in Node 18+) to pull the bytes from R2
+    const r2Res = await fetch(signedUrl);
+    if (!r2Res.ok) {
+      logger.error(`[notes] streamPdf: R2 returned ${r2Res.status} for note ${id}`);
+      res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
+      return;
+    }
+
+    const arrayBuf = await r2Res.arrayBuffer();
+    const pdfBytes = Buffer.from(arrayBuf);
+
+    // Stream to browser with headers that allow same-origin iframe embedding
+    res.set({
+      'Content-Type': 'application/pdf',
+      'Content-Length': String(pdfBytes.length),
+      'Content-Disposition': `inline; filename="${encodeURIComponent(note.title)}.pdf"`,
+      // Allow same-origin iframe — deny all cross-origin framing
+      'X-Frame-Options': 'SAMEORIGIN',
+      // No caching — token in URL means each request is unique
+      'Cache-Control': 'no-store, no-cache',
+      'X-Content-Type-Options': 'nosniff',
+    });
+
+    res.send(pdfBytes);
+  } catch (err) {
+    logger.error('[notes] streamPdf error:', err);
+    res.status(500).json({ success: false, message: 'Failed to stream PDF' });
+  }
+}
+
 // ─── POST /api/notes/:id/create-payment ──────────────────────────────────────
 export async function createPayment(req: Request, res: Response): Promise<void> {
   try {

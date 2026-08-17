@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Plus, Edit2, Trash2, ChevronDown, ChevronRight, Upload, Eye,
   EyeOff, CheckCircle, XCircle, RefreshCw, X, Save, FileText,
-  Layers, BookOpen, Search, ToggleLeft, ToggleRight, Loader2, AlertCircle
+  Layers, BookOpen, Search, ToggleLeft, ToggleRight, Loader2, AlertCircle,
+  FolderOpen
 } from 'lucide-react';
 import { notesAdminApi, AdminStream, AdminSubject, AdminNote } from '../../services/notesApi';
 
@@ -178,29 +179,38 @@ const SubjectModal: React.FC<SubjectModalProps> = ({ streams, initial, defaultSt
 // ─── Upload Note Modal ────────────────────────────────────────────────────────
 interface UploadModalProps {
   streams: AdminStream[];
+  defaultStreamId?: string;
+  defaultSubjectId?: string;
   onDone: (note: AdminNote) => void;
   onClose: () => void;
 }
-const UploadModal: React.FC<UploadModalProps> = ({ streams, onDone, onClose }) => {
+const UploadModal: React.FC<UploadModalProps> = ({ streams, defaultStreamId, defaultSubjectId, onDone, onClose }) => {
   const [title, setTitle]             = useState('');
   const [desc, setDesc]               = useState('');
-  const [streamId, setStreamId]       = useState(streams[0]?.id || '');
-  const [subjectId, setSubjectId]     = useState('');
+  const [streamId, setStreamId]       = useState(defaultStreamId || streams[0]?.id || '');
+  const [subjectId, setSubjectId]     = useState(defaultSubjectId || '');
   const [subjects, setSubjects]       = useState<AdminSubject[]>([]);
   const [semester, setSemester]       = useState('');
   const [language, setLanguage]       = useState('English');
-  const [status, setStatus]           = useState<'draft' | 'published'>('draft');
+  const [status, setStatus]           = useState<'draft' | 'published'>('published');
   const [file, setFile]               = useState<File | null>(null);
   const [progress, setProgress]       = useState(0);
   const [uploading, setUploading]     = useState(false);
   const [error, setError]             = useState('');
   const fileRef                       = useRef<HTMLInputElement>(null);
 
-  // Load subjects when stream changes
+  // Load subjects when stream changes; preserve a pre-selected subjectId if it belongs to this stream
   useEffect(() => {
     if (!streamId) return;
     notesAdminApi.getSubjects(streamId)
-      .then(subs => { setSubjects(subs); setSubjectId(subs[0]?.id || ''); })
+      .then(subs => {
+        setSubjects(subs);
+        // Keep defaultSubjectId if it belongs to the loaded subjects, otherwise fall back to first
+        setSubjectId(prev => {
+          const keeps = subs.find(s => s.id === prev);
+          return keeps ? prev : (subs[0]?.id || '');
+        });
+      })
       .catch(() => {});
   }, [streamId]);
 
@@ -333,19 +343,48 @@ const UploadModal: React.FC<UploadModalProps> = ({ streams, onDone, onClose }) =
             <textarea value={desc} onChange={e => setDesc(e.target.value)} rows={2} placeholder="Short description…"
               className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none text-sm"/>
           </div>
-          <div className="flex items-center gap-3">
-            <label className="text-sm font-medium text-gray-700 dark:text-gray-300">Status:</label>
-            <button type="button" onClick={() => setStatus(s => s === 'draft' ? 'published' : 'draft')}
-              className={`flex items-center gap-2 px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${status === 'published' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300' : 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'}`}>
-              {status === 'published' ? <Eye className="w-3.5 h-3.5"/> : <EyeOff className="w-3.5 h-3.5"/>}
-              {status === 'published' ? 'Publish immediately' : 'Save as draft'}
-            </button>
+          {/* Publish / Draft toggle — clear two-option selector */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Visibility *</label>
+            <div className="grid grid-cols-2 gap-2">
+              <button type="button"
+                onClick={() => setStatus('published')}
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
+                  status === 'published'
+                    ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300'
+                    : 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-400 hover:border-gray-300'
+                }`}
+              >
+                <Eye className="w-4 h-4"/>
+                Publish Now
+                {status === 'published' && <CheckCircle className="w-3.5 h-3.5 ml-auto"/>}
+              </button>
+              <button type="button"
+                onClick={() => setStatus('draft')}
+                className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all ${
+                  status === 'draft'
+                    ? 'border-yellow-400 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-700 dark:text-yellow-300'
+                    : 'border-gray-200 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-gray-400 hover:border-gray-300'
+                }`}
+              >
+                <EyeOff className="w-4 h-4"/>
+                Save as Draft
+                {status === 'draft' && <CheckCircle className="w-3.5 h-3.5 ml-auto"/>}
+              </button>
+            </div>
+            {status === 'draft' && (
+              <p className="mt-1.5 text-xs text-yellow-600 dark:text-yellow-400 flex items-center gap-1">
+                <AlertCircle className="w-3 h-3"/> Draft notes are NOT visible to students. Switch to "Publish Now" to make it live.
+              </p>
+            )}
           </div>
           <div className="flex justify-end gap-3 pt-2">
             <button type="button" onClick={onClose} disabled={uploading} className="px-5 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-sm font-medium hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors disabled:opacity-50">Cancel</button>
             <button type="submit" disabled={uploading || !file} className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition-colors disabled:opacity-60 flex items-center gap-2">
               {uploading ? <Loader2 className="w-4 h-4 animate-spin"/> : <Upload className="w-4 h-4"/>}
-              {uploading ? `Uploading ${progress}%` : 'Upload Note'}
+              {uploading
+                ? `Uploading ${progress}%`
+                : status === 'published' ? 'Upload & Publish' : 'Upload as Draft'}
             </button>
           </div>
         </form>
@@ -366,6 +405,12 @@ const NotesManagement: React.FC = () => {
   const [search, setSearch]       = useState('');
   const [filterStream, setFilterStream] = useState('');
   const [filterStatus, setFilterStatus] = useState('');
+  // Inline expand: which stream's subjects are shown in the streams table
+  const [expandedStreamId, setExpandedStreamId] = useState<string | null>(null);
+  const [expandedSubjects, setExpandedSubjects] = useState<AdminSubject[]>([]);
+  const [expandLoading, setExpandLoading]       = useState(false);
+  // Pre-fill for upload modal when launched from stream/subject quick-action
+  const [uploadDefaults, setUploadDefaults] = useState<{ streamId?: string; subjectId?: string }>({});
 
   // Modals
   const [streamModal, setStreamModal]   = useState<null | Partial<AdminStream>>(null);
@@ -373,6 +418,32 @@ const NotesManagement: React.FC = () => {
   const [uploadModal, setUploadModal]   = useState(false);
   const [editNoteModal, setEditNoteModal] = useState<AdminNote | null>(null);
   const [toast, setToast]               = useState('');
+
+  // ── Expand a stream row inline to show its subjects ───────────────────────
+  const toggleExpandStream = async (streamId: string) => {
+    if (expandedStreamId === streamId) {
+      setExpandedStreamId(null);
+      setExpandedSubjects([]);
+      return;
+    }
+    setExpandedStreamId(streamId);
+    setExpandLoading(true);
+    try {
+      const subs = await notesAdminApi.getSubjects(streamId);
+      setExpandedSubjects(subs);
+    } catch { setExpandedSubjects([]); }
+    setExpandLoading(false);
+  };
+
+  // ── Quick-launch helpers ──────────────────────────────────────────────────
+  const quickAddSubject = (streamId: string) => {
+    setSubjectModal({ streamId });
+  };
+
+  const quickUploadNote = (streamId?: string, subjectId?: string) => {
+    setUploadDefaults({ streamId, subjectId });
+    setUploadModal(true);
+  };
 
   const showToast = (msg: string) => { setToast(msg); setTimeout(() => setToast(''), 3000); };
 
@@ -415,9 +486,19 @@ const NotesManagement: React.FC = () => {
     if (subjectModal?.id) {
       const updated = await notesAdminApi.updateSubject(subjectModal.id, { name: data.name, slug: data.slug });
       setSubjects(prev => prev.map(s => s.id === subjectModal.id ? { ...s, ...updated } : s));
+      // Refresh inline panel if the updated subject's stream is expanded
+      if (expandedStreamId && (updated as any).streamId === expandedStreamId) {
+        const subs = await notesAdminApi.getSubjects(expandedStreamId);
+        setExpandedSubjects(subs);
+      }
     } else {
       const created = await notesAdminApi.createSubject(data);
       setSubjects(prev => [...prev, created]);
+      // Refresh inline panel if the new subject belongs to the currently expanded stream
+      if (expandedStreamId === data.streamId) {
+        const subs = await notesAdminApi.getSubjects(expandedStreamId);
+        setExpandedSubjects(subs);
+      }
     }
     showToast('Subject saved ✓');
   };
@@ -538,33 +619,135 @@ const NotesManagement: React.FC = () => {
               {tab === 'streams' && (
                 <table className="w-full">
                   <thead className="bg-gray-50 dark:bg-gray-700/50">
-                    <tr>{['Icon','Name','Slug','Order','Subjects','Notes','Active','Actions'].map(h => (
+                    <tr>{['','Icon','Name','Slug','Order','Subjects','Notes','Active','Actions'].map(h => (
                       <th key={h} className="px-4 py-3 text-left text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase">{h}</th>
                     ))}</tr>
                   </thead>
                   <tbody className="divide-y divide-gray-50 dark:divide-gray-700/50">
                     {filteredStreams.length === 0 ? (
-                      <tr><td colSpan={8} className="py-12 text-center text-gray-400">No streams yet — create one above</td></tr>
+                      <tr><td colSpan={9} className="py-12 text-center text-gray-400">No streams yet — create one above</td></tr>
                     ) : filteredStreams.map(s => (
-                      <tr key={s.id} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
-                        <td className="px-4 py-3 text-2xl">{s.icon || '📚'}</td>
-                        <td className="px-4 py-3 font-medium text-gray-800 dark:text-white">{s.name}</td>
-                        <td className="px-4 py-3 font-mono text-xs text-gray-400">{s.slug}</td>
-                        <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.order}</td>
-                        <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.subjectCount}</td>
-                        <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.notesCount}</td>
-                        <td className="px-4 py-3">
-                          {s.isActive
-                            ? <span className="flex items-center gap-1 text-emerald-600 text-xs font-semibold"><CheckCircle className="w-3.5 h-3.5"/>Active</span>
-                            : <span className="flex items-center gap-1 text-gray-400 text-xs font-semibold"><XCircle className="w-3.5 h-3.5"/>Inactive</span>}
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="flex items-center gap-2">
-                            <button onClick={() => setStreamModal(s)} className="p-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-gray-500 hover:text-teal-600 transition-colors" title="Edit"><Edit2 className="w-4 h-4"/></button>
-                            <button onClick={() => handleDeleteStream(s.id)} className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-500 hover:text-red-600 transition-colors" title="Deactivate"><Trash2 className="w-4 h-4"/></button>
-                          </div>
-                        </td>
-                      </tr>
+                      <React.Fragment key={s.id}>
+                        <tr className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors">
+                          {/* expand toggle */}
+                          <td className="px-2 py-3 w-8">
+                            <button
+                              onClick={() => toggleExpandStream(s.id)}
+                              className="p-1 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-400 hover:text-teal-600 transition-colors"
+                              title={expandedStreamId === s.id ? 'Collapse subjects' : 'Expand subjects'}
+                            >
+                              {expandedStreamId === s.id
+                                ? <ChevronDown className="w-4 h-4"/>
+                                : <ChevronRight className="w-4 h-4"/>}
+                            </button>
+                          </td>
+                          <td className="px-4 py-3 text-2xl">{s.icon || '📚'}</td>
+                          <td className="px-4 py-3 font-medium text-gray-800 dark:text-white">{s.name}</td>
+                          <td className="px-4 py-3 font-mono text-xs text-gray-400">{s.slug}</td>
+                          <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.order}</td>
+                          <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.subjectCount}</td>
+                          <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.notesCount}</td>
+                          <td className="px-4 py-3">
+                            {s.isActive
+                              ? <span className="flex items-center gap-1 text-emerald-600 text-xs font-semibold"><CheckCircle className="w-3.5 h-3.5"/>Active</span>
+                              : <span className="flex items-center gap-1 text-gray-400 text-xs font-semibold"><XCircle className="w-3.5 h-3.5"/>Inactive</span>}
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="flex items-center gap-1 flex-wrap">
+                              {/* Quick: Add Subject */}
+                              <button
+                                onClick={() => quickAddSubject(s.id)}
+                                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-semibold transition-colors"
+                                title="Add a subject to this stream"
+                              >
+                                <BookOpen className="w-3.5 h-3.5"/> + Subject
+                              </button>
+                              {/* Quick: Upload Note */}
+                              <button
+                                onClick={() => quickUploadNote(s.id)}
+                                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition-colors"
+                                title="Upload a note to this stream"
+                              >
+                                <Upload className="w-3.5 h-3.5"/> + Note
+                              </button>
+                              {/* Edit */}
+                              <button onClick={() => setStreamModal(s)} className="p-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-gray-500 hover:text-teal-600 transition-colors" title="Edit Stream"><Edit2 className="w-4 h-4"/></button>
+                              {/* Deactivate */}
+                              <button onClick={() => handleDeleteStream(s.id)} className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-500 hover:text-red-600 transition-colors" title="Deactivate"><Trash2 className="w-4 h-4"/></button>
+                            </div>
+                          </td>
+                        </tr>
+
+                        {/* ── Inline subjects panel ── */}
+                        {expandedStreamId === s.id && (
+                          <tr>
+                            <td colSpan={9} className="bg-gray-50/80 dark:bg-gray-700/20 px-0 py-0">
+                              <div className="px-8 py-4">
+                                <div className="flex items-center justify-between mb-3">
+                                  <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 flex items-center gap-2">
+                                    <FolderOpen className="w-4 h-4 text-teal-500"/>
+                                    Subjects in <span className="text-teal-600 dark:text-teal-400">{s.name}</span>
+                                  </h3>
+                                  <button
+                                    onClick={() => quickAddSubject(s.id)}
+                                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition-colors"
+                                  >
+                                    <Plus className="w-3.5 h-3.5"/> Add Subject
+                                  </button>
+                                </div>
+
+                                {expandLoading ? (
+                                  <div className="flex items-center gap-2 text-gray-400 text-sm py-4">
+                                    <Loader2 className="w-4 h-4 animate-spin"/> Loading subjects…
+                                  </div>
+                                ) : expandedSubjects.length === 0 ? (
+                                  <div className="py-6 text-center">
+                                    <BookOpen className="w-10 h-10 mx-auto text-gray-200 dark:text-gray-600 mb-2"/>
+                                    <p className="text-sm text-gray-400">No subjects yet for this stream.</p>
+                                    <button
+                                      onClick={() => quickAddSubject(s.id)}
+                                      className="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors"
+                                    >
+                                      <Plus className="w-4 h-4"/> Add First Subject
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                                    {expandedSubjects.map(sub => (
+                                      <div
+                                        key={sub.id}
+                                        className="flex items-center justify-between gap-2 bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl px-3 py-2.5 group"
+                                      >
+                                        <div className="min-w-0">
+                                          <p className="text-sm font-medium text-gray-800 dark:text-white truncate">{sub.name}</p>
+                                          <p className="text-xs text-gray-400 font-mono truncate">{sub.slug}</p>
+                                          <p className="text-xs text-gray-400 mt-0.5">{sub.notesCount ?? 0} notes</p>
+                                        </div>
+                                        <div className="flex items-center gap-1 flex-shrink-0">
+                                          <button
+                                            onClick={() => quickUploadNote(s.id, sub.id)}
+                                            className="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition-colors opacity-0 group-hover:opacity-100"
+                                            title="Upload note to this subject"
+                                          >
+                                            <Upload className="w-3 h-3"/> Upload
+                                          </button>
+                                          <button
+                                            onClick={() => setSubjectModal({ ...sub })}
+                                            className="p-1 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-gray-400 hover:text-teal-600 transition-colors"
+                                            title="Edit subject"
+                                          >
+                                            <Edit2 className="w-3.5 h-3.5"/>
+                                          </button>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
                     ))}
                   </tbody>
                 </table>
@@ -588,7 +771,15 @@ const NotesManagement: React.FC = () => {
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{s.streamName}</td>
                         <td className="px-4 py-3 text-gray-600 dark:text-gray-400">{s.notesCount}</td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-1 flex-wrap">
+                            {/* Quick: Upload Note to this subject */}
+                            <button
+                              onClick={() => quickUploadNote(s.streamId, s.id)}
+                              className="flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition-colors"
+                              title="Upload note to this subject"
+                            >
+                              <Upload className="w-3.5 h-3.5"/> + Note
+                            </button>
                             <button onClick={() => setSubjectModal({ ...s })} className="p-1.5 rounded-lg hover:bg-teal-50 dark:hover:bg-teal-900/30 text-gray-500 hover:text-teal-600 transition-colors" title="Edit"><Edit2 className="w-4 h-4"/></button>
                             <button onClick={() => handleDeleteSubject(s.id)} className="p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/30 text-gray-500 hover:text-red-600 transition-colors" title="Delete"><Trash2 className="w-4 h-4"/></button>
                           </div>
@@ -623,7 +814,25 @@ const NotesManagement: React.FC = () => {
                         <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400 whitespace-nowrap">{n.stream.name} › {n.subject.name}</td>
                         <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">{n.semesterOrYear || '—'}</td>
                         <td className="px-4 py-3 text-xs text-gray-500 dark:text-gray-400">{n.language}</td>
-                        <td className="px-4 py-3"><StatusBadge status={n.status}/></td>
+                        <td className="px-4 py-3">
+                          <button
+                            onClick={() => handleToggleNoteStatus(n)}
+                            title={n.status === 'published' ? 'Click to unpublish (hide from students)' : 'Click to PUBLISH — make visible to students'}
+                            className={`group flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition-all hover:scale-105 ${
+                              n.status === 'published'
+                                ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-200'
+                                : n.status === 'draft'
+                                ? 'bg-yellow-100 dark:bg-yellow-900/40 text-yellow-700 dark:text-yellow-300 hover:bg-yellow-200'
+                                : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-400'
+                            }`}
+                          >
+                            {n.status === 'published' ? <Eye className="w-3 h-3"/> : n.status === 'draft' ? <EyeOff className="w-3 h-3"/> : null}
+                            {n.status}
+                            {n.status === 'draft' && (
+                              <span className="hidden group-hover:inline font-bold ml-0.5">→ Publish?</span>
+                            )}
+                          </button>
+                        </td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{n.viewCount.toLocaleString()}</td>
                         <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400">{n.downloadCount.toLocaleString()}</td>
                         <td className="px-4 py-3">
@@ -661,9 +870,13 @@ const NotesManagement: React.FC = () => {
           onSave={handleSaveSubject} onClose={() => setSubjectModal(null)}/>
       )}
       {uploadModal && (
-        <UploadModal streams={streams}
-          onDone={(note) => { setNotes(prev => [note, ...prev]); setUploadModal(false); showToast('Note uploaded ✓'); }}
-          onClose={() => setUploadModal(false)}/>
+        <UploadModal
+          streams={streams}
+          defaultStreamId={uploadDefaults.streamId}
+          defaultSubjectId={uploadDefaults.subjectId}
+          onDone={(note) => { setNotes(prev => [note, ...prev]); setUploadModal(false); setUploadDefaults({}); showToast('Note uploaded ✓'); }}
+          onClose={() => { setUploadModal(false); setUploadDefaults({}); }}
+        />
       )}
       {editNoteModal && (
         <EditNoteModal note={editNoteModal} subjects={subjects}
