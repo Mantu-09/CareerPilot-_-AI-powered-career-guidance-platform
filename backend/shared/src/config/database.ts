@@ -14,7 +14,7 @@ const postgresConfig: Options = {
   port: Number(process.env.DB_PORT) || 5432,
   database: process.env.DB_NAME || 'carrierpilot',
   username: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
+  password: process.env.DB_PASSWORD || '',
   logging: isProduction ? false : console.log,
   pool: {
     max: isProduction ? 20 : 5,     // Scale pool for production

@@ -14,6 +14,7 @@ import {
 } from '../utils/cloudinary';
 import { authenticate } from '../middleware/auth.middleware';
 import UserProfile from '../models/UserProfile.model';
+import { logger } from '../utils/logger';
 
 const router = Router();
 
@@ -54,7 +55,11 @@ router.post('/image', authenticate, upload.single('image'), async (req: Request,
     }
 
     const folder = (req.body.folder as UploadFolder) || UPLOAD_FOLDERS.MISC;
-    const publicId = req.body.publicId;
+    // Sanitize user-supplied publicId — strip anything not alphanumeric, dash, underscore, slash
+    const rawPublicId = req.body.publicId as string | undefined;
+    const publicId = rawPublicId
+      ? rawPublicId.replace(/[^a-zA-Z0-9_\-\/]/g, '').slice(0, 200)
+      : undefined;
 
     // Validate folder
     const validFolders = Object.values(UPLOAD_FOLDERS);
@@ -91,7 +96,7 @@ router.post('/image', authenticate, upload.single('image'), async (req: Request,
       }
     });
   } catch (error) {
-    console.error('Image upload error:', error);
+    logger.error('Image upload error', { error });
     res.status(500).json({
       success: false,
       error: 'Failed to upload image'
@@ -274,12 +279,26 @@ router.post('/multiple', authenticate, upload.array('images', 5), async (req: Re
 router.delete('/image/:publicId(*)', authenticate, async (req: Request, res: Response) => {
   try {
     const { publicId } = req.params;
+    const user = (req as any).user;
+    const userId = user?.userId || user?.id;
+    const adminRoles = ['admin', 'super_admin', 'platform_admin', 'developer'];
 
     if (!publicId) {
       return res.status(400).json({
         success: false,
         error: 'No public ID provided'
       });
+    }
+
+    // Ownership check: non-admins can only delete their own images
+    if (!adminRoles.includes(user?.role)) {
+      // User images must contain their userId in the path
+      if (!publicId.includes(userId)) {
+        return res.status(403).json({
+          success: false,
+          error: 'Not authorized to delete this image'
+        });
+      }
     }
 
     const result = await deleteImage(publicId);
@@ -296,7 +315,7 @@ router.delete('/image/:publicId(*)', authenticate, async (req: Request, res: Res
       message: 'Image deleted successfully'
     });
   } catch (error) {
-    console.error('Image delete error:', error);
+    logger.error('Image delete error', { error });
     res.status(500).json({
       success: false,
       error: 'Failed to delete image'
@@ -346,7 +365,7 @@ router.get('/folders', authenticate, (req: Request, res: Response) => {
  * @desc Get optimized URL for existing image
  * @access Public
  */
-router.post('/optimize-url', (req: Request, res: Response) => {
+router.post('/optimize-url', authenticate, (req: Request, res: Response) => {
   try {
     const { publicId, width, height, crop, quality, format } = req.body;
 
@@ -373,7 +392,7 @@ router.post('/optimize-url', (req: Request, res: Response) => {
       }
     });
   } catch (error) {
-    console.error('Optimize URL error:', error);
+    logger.error('Optimize URL error', { error });
     res.status(500).json({
       success: false,
       error: 'Failed to generate optimized URL'

@@ -15,7 +15,7 @@ const postgresConfig: Options = {
   port: Number(process.env.DB_PORT) || 5432,
   database: process.env.DB_NAME || 'carrierpilot',
   username: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'mantu3503',
+  password: process.env.DB_PASSWORD || '',
   logging: isProduction ? false : console.log,
   pool: {
     max: isProduction ? 5 : 10,
@@ -30,7 +30,7 @@ const postgresConfig: Options = {
   },
   dialectOptions: (isProduction || process.env.DB_SSL === 'true') ? {
     ssl: {
-      rejectUnauthorized: false
+      rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false'
     },
     connectTimeout: 30000
   } : {}

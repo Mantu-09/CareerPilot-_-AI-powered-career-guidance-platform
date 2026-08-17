@@ -390,7 +390,7 @@ export const createTeacherDirectly = async (req: Request, res: Response) => {
     try {
       // 1. Create User account with teacher role - directly as ACTIVE
       const bcrypt = require('bcryptjs');
-      const hashedPassword = await bcrypt.hash(password || 'Teacher@123', 10);
+      const hashedPassword = await bcrypt.hash(password || '', 10);
       
       const user = await User.create({
         email,
@@ -494,7 +494,7 @@ export const createTeacherDirectly = async (req: Request, res: Response) => {
           application,
           credentials: {
             email,
-            password: password || 'Teacher@123',
+            password: password || '',
             note: 'Please share these credentials with the teacher securely'
           }
         },

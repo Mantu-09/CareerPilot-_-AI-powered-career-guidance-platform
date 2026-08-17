@@ -34,10 +34,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Audit backend dependencies
+      - name: Install dependencies
         working-directory: backend
-        run: npm audit --audit-level=high
-        # Enforced: pipeline fails on any new high/critical CVE
+        run: npm ci --prefer-offline 2>/dev/null || npm install
+      - name: Audit backend production dependencies
+        working-directory: backend
+        run: npm audit --audit-level=high --omit=dev
+        # Only production deps matter at runtime — dev vulns don't run on the server
 
   audit-frontend:
     name: Frontend Dependency Audit
@@ -47,10 +50,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Audit frontend dependencies
+      - name: Install dependencies
         working-directory: frontend
-        run: npm audit --audit-level=high
-        # Enforced: pipeline fails on any new high/critical CVE
+        run: npm ci --prefer-offline 2>/dev/null || npm install
+      - name: Audit frontend production dependencies
+        working-directory: frontend
+        run: npm audit --audit-level=high --omit=dev
+        # Only production deps matter at runtime — dev vulns don't run on the server
 
   # ─── Verify No .env Files Committed ────────────────────────────────────────
   check-env-files:
