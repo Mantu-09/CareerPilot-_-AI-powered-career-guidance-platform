@@ -257,11 +257,11 @@ const AISearchBar: React.FC<{
                       __html: DOMPurify.sanitize(formatAIResponse(results.aiResponse), {
                         ALLOWED_TAGS: ['b', 'i', 'em', 'strong', 'p', 'br', 'ul', 'ol', 'li',
                                        'code', 'pre', 'span', 'a'],
+                        // 'target' is intentionally excluded — prevents tab-napping via target=_blank
+                        // 'rel' is kept so sanitized HTML can carry rel="noopener noreferrer"
                         ALLOWED_ATTR: ['class', 'href', 'rel'],
-                        // Security: block javascript: URLs and protocol-relative links
+                        // Security: block javascript: and data: URI hrefs
                         ALLOW_UNKNOWN_PROTOCOLS: false,
-                        // Force rel="noopener noreferrer" on all <a> tags to prevent tab-napping
-                        FORCE_ATTR: [{ name: 'rel', value: 'noopener noreferrer' }] as any,
                       }),
                     }}
                   />
