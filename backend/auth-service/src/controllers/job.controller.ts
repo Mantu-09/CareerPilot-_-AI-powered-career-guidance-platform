@@ -471,13 +471,15 @@ export const getJobDetails = async (req: Request, res: Response) => {
 };
 
 /**
- * Apply for a job (Authenticated user)
+ * Track external application for a job (Authenticated user)
+ * 
+ * This is a lightweight tracking endpoint — the student applies directly on the
+ * company's career page. This just records that they marked themselves as applied.
  */
 export const applyForJob = async (req: Request, res: Response) => {
   try {
     const { id } = req.params;
     const user = (req as any).user;
-    const applicationData = req.body;
 
     // Check if job exists and is active
     const job = await Job.findOne({
@@ -492,36 +494,37 @@ export const applyForJob = async (req: Request, res: Response) => {
     });
 
     if (!job) {
-      return res.status(404).json({ success: false, message: 'Job not found or applications closed' });
+      return res.status(404).json({ success: false, message: 'Job not found or no longer active' });
     }
 
-    // Check if already applied
+    // Check if already tracked
     const existingApplication = await JobApplication.findOne({
       where: { jobId: id, userId: user.userId }
     });
 
     if (existingApplication) {
-      return res.status(400).json({ success: false, message: 'You have already applied for this job' });
+      return res.status(400).json({ success: false, message: 'You have already tracked this application' });
     }
 
-    // Create application
+    // Create a lightweight tracking record — no form data needed
     const application = await JobApplication.create({
       jobId: id,
       userId: user.userId,
-      applicantName: applicationData.applicantName || user.name,
-      applicantEmail: applicationData.applicantEmail || user.email,
-      ...applicationData,
-      status: 'pending'
+      applicantName: user.name || user.email,
+      applicantEmail: user.email,
+      experience: 'Not specified',
+      skills: [],
+      status: 'pending' // repurposed: means 'applied externally'
     });
 
-    // Increment application count
+    // Increment application count for analytics
     await job.increment('applicationCount');
 
-    logger.info(`Application submitted: ${application.id} for job ${id} by ${user.email}`);
-    res.status(201).json({ success: true, data: application, message: 'Application submitted successfully' });
+    logger.info(`External application tracked: ${application.id} for job ${id} by ${user.email}`);
+    res.status(201).json({ success: true, data: application, message: 'Application tracked successfully' });
   } catch (error) {
-    logger.error('Error applying for job:', error);
-    res.status(500).json({ success: false, message: 'Failed to submit application' });
+    logger.error('Error tracking application:', error);
+    res.status(500).json({ success: false, message: 'Failed to track application' });
   }
 };
 
@@ -565,7 +568,7 @@ export const getMyApplications = async (req: Request, res: Response) => {
 };
 
 /**
- * Withdraw application (Authenticated user)
+ * Withdraw application (Authenticated user) — kept for backward compatibility
  */
 export const withdrawApplication = async (req: Request, res: Response) => {
   try {
@@ -594,6 +597,37 @@ export const withdrawApplication = async (req: Request, res: Response) => {
   } catch (error) {
     logger.error('Error withdrawing application:', error);
     res.status(500).json({ success: false, message: 'Failed to withdraw application' });
+  }
+};
+
+/**
+ * Remove application tracking record (Authenticated user)
+ * 
+ * Allows a student to completely remove a tracked application from their list.
+ */
+export const removeApplicationTracking = async (req: Request, res: Response) => {
+  try {
+    const { applicationId } = req.params;
+    const user = (req as any).user;
+
+    const application = await JobApplication.findOne({
+      where: { id: applicationId, userId: user.userId }
+    });
+
+    if (!application) {
+      return res.status(404).json({ success: false, message: 'Application not found' });
+    }
+
+    // Decrement application count
+    await Job.decrement('applicationCount', { where: { id: application.jobId } });
+
+    await application.destroy();
+
+    logger.info(`Application tracking ${applicationId} removed by ${user.email}`);
+    res.json({ success: true, message: 'Application removed from tracking' });
+  } catch (error) {
+    logger.error('Error removing application tracking:', error);
+    res.status(500).json({ success: false, message: 'Failed to remove application' });
   }
 };
 
