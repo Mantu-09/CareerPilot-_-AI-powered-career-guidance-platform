@@ -18,7 +18,9 @@ import {
   CheckCircle,
   FileText,
   TrendingUp,
-  Target
+  Target,
+  PlusCircle,
+  LayoutList
 } from 'lucide-react';
 import { API_BASE_URL } from '../../config/apiBaseUrl';
 
@@ -63,6 +65,7 @@ interface Job {
   contactEmail?: string;
   contactPhone?: string;
   applyLink?: string;
+  customFields: { label: string; value: string }[];
   status: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
   isFeatured: boolean;
   isUrgent: boolean;
@@ -140,6 +143,8 @@ const InternshipJobManagement: React.FC = () => {
   const [filterType, setFilterType] = useState<string>('');
   const [filterStatus, setFilterStatus] = useState<string>('');
   const [expandedSections, setExpandedSections] = useState<string[]>(['basic', 'details', 'salary', 'requirements']);
+  const [newFieldLabel, setNewFieldLabel] = useState('');
+  const [newFieldValue, setNewFieldValue] = useState('');
 
   // Form state
   const [formData, setFormData] = useState<Partial<Job>>({
@@ -171,7 +176,8 @@ const InternshipJobManagement: React.FC = () => {
     tags: [],
     status: 'draft',
     isFeatured: false,
-    isUrgent: false
+    isUrgent: false,
+    customFields: []
   });
 
   // Temp inputs for array fields
@@ -253,8 +259,11 @@ const InternshipJobManagement: React.FC = () => {
       tags: [],
       status: 'draft',
       isFeatured: false,
-      isUrgent: false
+      isUrgent: false,
+      customFields: []
     });
+    setNewFieldLabel('');
+    setNewFieldValue('');
     setTempInputs({
       responsibilities: '',
       requirements: '',
@@ -273,6 +282,8 @@ const InternshipJobManagement: React.FC = () => {
   const handleEditJob = (job: Job) => {
     setFormData(job);
     setSelectedJob(job);
+    setNewFieldLabel('');
+    setNewFieldValue('');
     setModalMode('edit');
     setShowModal(true);
   };
@@ -370,6 +381,22 @@ const InternshipJobManagement: React.FC = () => {
   const removeArrayItem = (field: keyof Job, index: number) => {
     const currentArray = (formData[field] as string[]) || [];
     setFormData({ ...formData, [field]: currentArray.filter((_, i) => i !== index) });
+  };
+
+  // Custom field helpers
+  const addCustomField = () => {
+    const label = newFieldLabel.trim();
+    const value = newFieldValue.trim();
+    if (!label || !value) return;
+    const existing = (formData.customFields as { label: string; value: string }[]) || [];
+    setFormData({ ...formData, customFields: [...existing, { label, value }] });
+    setNewFieldLabel('');
+    setNewFieldValue('');
+  };
+
+  const removeCustomField = (index: number) => {
+    const existing = (formData.customFields as { label: string; value: string }[]) || [];
+    setFormData({ ...formData, customFields: existing.filter((_, i) => i !== index) });
   };
 
   const toggleSection = (section: string) => {
@@ -915,6 +942,24 @@ const InternshipJobManagement: React.FC = () => {
                       </div>
                     )}
 
+                    {/* Custom Fields */}
+                    {selectedJob.customFields && selectedJob.customFields.length > 0 && (
+                      <div>
+                        <h4 className="font-semibold mb-3 flex items-center gap-2">
+                          <LayoutList size={16} className="text-indigo-500" />
+                          Additional Information
+                        </h4>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {selectedJob.customFields.map((field, i) => (
+                            <div key={i} className="flex flex-col p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800">
+                              <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-1">{field.label}</span>
+                              <span className="text-sm font-medium text-gray-800 dark:text-white">{field.value}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     <div className="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
                       <span>Views: {selectedJob.viewCount}</span>
                       <span>Applications: {selectedJob.applicationCount}</span>
@@ -945,6 +990,22 @@ const InternshipJobManagement: React.FC = () => {
                                 className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
                                 placeholder="e.g., Software Developer Intern"
                               />
+                            </div>
+                            <div>
+                              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                                Company Career Page Link <span className="text-red-500">*</span>
+                                <span className="ml-2 text-xs font-normal text-indigo-500 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-full">Required for Apply button</span>
+                              </label>
+                              <input
+                                type="url"
+                                value={formData.applyLink || ''}
+                                onChange={(e) => setFormData({ ...formData, applyLink: e.target.value })}
+                                className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                                placeholder="https://careers.company.com/job/title"
+                              />
+                              <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                                Students will be redirected to this URL when they click "Apply Now". Must be the direct job listing page.
+                              </p>
                             </div>
                             <div>
                               <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Company Name *</label>
@@ -1361,6 +1422,129 @@ const InternshipJobManagement: React.FC = () => {
                         </div>
                       )}
                     </div>
+
+                    {/* ── Custom Fields Section ── */}
+                    <div className="border dark:border-gray-700 rounded-lg overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => toggleSection('customFields')}
+                        className="w-full flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 text-left"
+                      >
+                        <div className="flex items-center gap-2">
+                          <LayoutList size={18} className="text-indigo-500" />
+                          <span className="font-semibold text-gray-800 dark:text-white">Custom Fields</span>
+                          <span className="text-xs bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 px-2 py-0.5 rounded-full">
+                            Company-specific info for students
+                          </span>
+                          {((formData.customFields as any[]) || []).length > 0 && (
+                            <span className="text-xs bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 px-2 py-0.5 rounded-full">
+                              {((formData.customFields as any[]) || []).length} field{((formData.customFields as any[]) || []).length > 1 ? 's' : ''} added
+                            </span>
+                          )}
+                        </div>
+                        {expandedSections.includes('customFields') ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                      </button>
+
+                      {expandedSections.includes('customFields') && (
+                        <div className="p-4 pt-2 space-y-4">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
+                            Add company-specific details that don't fit the standard fields — e.g. <em>CGPA Requirement</em>, <em>Bond Period</em>, <em>PPO Opportunity</em>, <em>Graduation Batch</em>, <em>Interview Rounds</em>, etc. These will be shown to students in a dedicated "Additional Information" section.
+                          </p>
+
+                          {/* Existing custom fields list */}
+                          {((formData.customFields as { label: string; value: string }[]) || []).length > 0 && (
+                            <div className="space-y-2">
+                              {((formData.customFields as { label: string; value: string }[]) || []).map((field, i) => (
+                                <div key={i} className="flex items-center gap-3 p-3 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 rounded-lg group">
+                                  <div className="flex-1 grid grid-cols-2 gap-3">
+                                    <div>
+                                      <p className="text-xs font-medium text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-0.5">Label</p>
+                                      <p className="text-sm font-semibold text-gray-800 dark:text-white">{field.label}</p>
+                                    </div>
+                                    <div>
+                                      <p className="text-xs font-medium text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-0.5">Value</p>
+                                      <p className="text-sm text-gray-700 dark:text-gray-200">{field.value}</p>
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={() => removeCustomField(i)}
+                                    className="p-1.5 text-gray-400 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
+                                    title="Remove field"
+                                  >
+                                    <X size={16} />
+                                  </button>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+
+                          {/* Add new field inputs */}
+                          <div className="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-4 space-y-3">
+                            <p className="text-xs font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wide">Add a field</p>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                              <div>
+                                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Label</label>
+                                <input
+                                  type="text"
+                                  value={newFieldLabel}
+                                  onChange={(e) => setNewFieldLabel(e.target.value)}
+                                  onKeyDown={(e) => e.key === 'Enter' && addCustomField()}
+                                  className="w-full px-3 py-2 border dark:border-gray-600 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm dark:bg-gray-700 dark:text-white"
+                                  placeholder="e.g. CGPA Requirement"
+                                />
+                              </div>
+                              <div>
+                                <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Value</label>
+                                <input
+                                  type="text"
+                                  value={newFieldValue}
+                                  onChange={(e) => setNewFieldValue(e.target.value)}
+                                  onKeyDown={(e) => e.key === 'Enter' && addCustomField()}
+                                  className="w-full px-3 py-2 border dark:border-gray-600 border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 text-sm dark:bg-gray-700 dark:text-white"
+                                  placeholder="e.g. 7.5 or above"
+                                />
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={addCustomField}
+                              disabled={!newFieldLabel.trim() || !newFieldValue.trim()}
+                              className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors"
+                            >
+                              <PlusCircle size={16} />
+                              Add Field
+                            </button>
+                            {/* Quick add suggestions */}
+                            <div>
+                              <p className="text-xs text-gray-400 dark:text-gray-500 mb-2">Quick suggestions:</p>
+                              <div className="flex flex-wrap gap-2">
+                                {[
+                                  { label: 'CGPA Requirement', value: '7.5+' },
+                                  { label: 'Bond Period', value: '2 years' },
+                                  { label: 'PPO Opportunity', value: 'Yes' },
+                                  { label: 'Interview Rounds', value: '3' },
+                                  { label: 'Work Timings', value: '9 AM – 6 PM' },
+                                ].map((suggestion) => (
+                                  <button
+                                    key={suggestion.label}
+                                    type="button"
+                                    onClick={() => {
+                                      setNewFieldLabel(suggestion.label);
+                                      setNewFieldValue(suggestion.value);
+                                    }}
+                                    className="text-xs px-2 py-1 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-gray-600 dark:text-gray-300 rounded-full hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                  >
+                                    {suggestion.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
                   </div>
                 )}
               </div>

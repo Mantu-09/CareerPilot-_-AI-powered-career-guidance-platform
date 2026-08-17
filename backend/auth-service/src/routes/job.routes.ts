@@ -37,8 +37,11 @@ router.post('/:id/apply', authenticate, JobController.applyForJob);
 // Get user's applications
 router.get('/my-applications', authenticate, JobController.getMyApplications);
 
-// Withdraw application
+// Withdraw application (backward compat)
 router.patch('/applications/:applicationId/withdraw', authenticate, JobController.withdrawApplication);
+
+// Remove application from tracking
+router.delete('/applications/:applicationId/remove', authenticate, JobController.removeApplicationTracking);
 
 // ========================
 // Admin Routes

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+﻿import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -15,7 +15,11 @@ import {
   CheckCircle,
   ArrowRight,
   IndianRupee,
-  Sparkles
+  Sparkles,
+  ExternalLink,
+  Trash2,
+  Timer,
+  LayoutList
 } from 'lucide-react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
@@ -29,6 +33,7 @@ interface Job {
   title: string;
   company: string;
   companyLogo?: string;
+  companyWebsite?: string;
   type: 'full-time' | 'part-time' | 'internship' | 'contract' | 'freelance';
   category: string;
   description: string;
@@ -51,6 +56,8 @@ interface Job {
   industry: string;
   isFeatured: boolean;
   isUrgent: boolean;
+  applyLink?: string;
+  customFields?: { label: string; value: string }[];
   publishedAt: string;
 }
 
@@ -66,6 +73,7 @@ interface JobApplication {
     type: string;
     location: string;
     status: string;
+    applyLink?: string;
   };
 }
 
@@ -108,23 +116,14 @@ const JobsPage: React.FC = () => {
   const [filterExperience, setFilterExperience] = useState('');
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);
   const [showJobModal, setShowJobModal] = useState(false);
-  const [showApplyModal, setShowApplyModal] = useState(false);
   const [activeTab, setActiveTab] = useState<'browse' | 'applications'>('browse');
 
-  // Application form state
-  const [applicationForm, setApplicationForm] = useState({
-    applicantName: '',
-    applicantEmail: '',
-    applicantPhone: '',
-    experience: '0-1 years',
-    currentEducation: '',
-    college: '',
-    graduationYear: new Date().getFullYear(),
-    skills: [] as string[],
-    coverLetter: '',
-    whyInterested: ''
-  });
-  const [tempSkill, setTempSkill] = useState('');
+  // 2-step apply flow state
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [applyStep, setApplyStep] = useState<'redirect' | 'confirm'>('redirect');
+  const [applyingJob, setApplyingJob] = useState<Job | null>(null);
+  const [isTracking, setIsTracking] = useState(false);
+  const [removeLoadingId, setRemoveLoadingId] = useState<string | null>(null);
 
   useSEO(
     activeTab === 'applications'
@@ -209,102 +208,87 @@ const JobsPage: React.FC = () => {
     }
   };
 
+  // Step 1: Open the apply modal (redirect step)
   const handleApplyClick = (job: Job) => {
     if (!isAuthenticated) {
       navigate('/login', { state: { from: '/jobs' } });
       return;
     }
-    
-    // Check if already applied
     const alreadyApplied = myApplications.some(app => app.jobId === job.id);
-    if (alreadyApplied) {
-      alert('You have already applied for this position.');
-      return;
-    }
+    if (alreadyApplied) return;
 
-    setSelectedJob(job);
-    setApplicationForm({
-      applicantName: user?.firstName && user?.lastName ? `${user.firstName} ${user.lastName}` : '',
-      applicantEmail: user?.email || '',
-      applicantPhone: '',
-      experience: '0-1 years',
-      currentEducation: '',
-      college: '',
-      graduationYear: new Date().getFullYear(),
-      skills: [],
-      coverLetter: '',
-      whyInterested: ''
-    });
+    setApplyingJob(job);
+    setApplyStep('redirect');
     setShowApplyModal(true);
   };
 
-  const handleSubmitApplication = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedJob) return;
+  // Step 2: Open company career page + advance to confirm step
+  const handleGoToCompanyPage = (job: Job) => {
+    const link = job.applyLink || job.companyWebsite;
+    if (link) {
+      window.open(link, '_blank', 'noopener,noreferrer');
+    }
+    setApplyStep('confirm');
+  };
 
+  // Step 3: User confirms — save lightweight tracking record
+  const handleConfirmApplied = async () => {
+    if (!applyingJob) return;
+    setIsTracking(true);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/${selectedJob.id}/apply`, {
+      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/${applyingJob.id}/apply`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify(applicationForm)
+        }
       });
-
       const data = await response.json();
       if (data.success) {
-        alert('Application submitted successfully!');
         setShowApplyModal(false);
         setShowJobModal(false);
         fetchMyApplications();
       } else {
-        alert(data.message || 'Failed to submit application');
+        // Might already be tracked — just close
+        setShowApplyModal(false);
+        fetchMyApplications();
       }
     } catch (error) {
-      console.error('Error submitting application:', error);
-      alert('Failed to submit application');
+      console.error('Error tracking application:', error);
+      setShowApplyModal(false);
+    } finally {
+      setIsTracking(false);
+      setApplyingJob(null);
     }
   };
 
-  const handleWithdrawApplication = async (applicationId: string) => {
-    if (!window.confirm('Are you sure you want to withdraw this application?')) {
-      return;
-    }
+  // User decides not to confirm yet
+  const handleApplyLater = () => {
+    setShowApplyModal(false);
+    setApplyingJob(null);
+    setApplyStep('redirect');
+  };
 
+  // Remove tracking record
+  const handleRemoveTracking = async (applicationId: string) => {
+    if (!window.confirm('Remove this job from your tracked applications?')) return;
+    setRemoveLoadingId(applicationId);
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/applications/${applicationId}/withdraw`, {
-        method: 'PATCH',
+      const response = await fetch(`${API_BASE_URL}/api/v1/jobs/applications/${applicationId}/remove`, {
+        method: 'DELETE',
         headers: { 'Authorization': `Bearer ${token}` }
       });
-
       const data = await response.json();
       if (data.success) {
         fetchMyApplications();
-        alert('Application withdrawn');
       }
     } catch (error) {
-      console.error('Error withdrawing application:', error);
+      console.error('Error removing application:', error);
+    } finally {
+      setRemoveLoadingId(null);
     }
-  };
-
-  const addSkill = () => {
-    if (tempSkill.trim() && !applicationForm.skills.includes(tempSkill.trim())) {
-      setApplicationForm({
-        ...applicationForm,
-        skills: [...applicationForm.skills, tempSkill.trim()]
-      });
-      setTempSkill('');
-    }
-  };
-
-  const removeSkill = (skill: string) => {
-    setApplicationForm({
-      ...applicationForm,
-      skills: applicationForm.skills.filter(s => s !== skill)
-    });
   };
 
   const formatSalary = (min?: number, max?: number, type?: string, currency?: string) => {
@@ -328,23 +312,34 @@ const JobsPage: React.FC = () => {
     return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
   };
 
-  const getStatusBadge = (status: string) => {
-    const styles: Record<string, { bg: string; text: string }> = {
-      pending: { bg: 'bg-yellow-100 dark:bg-yellow-900/40', text: 'text-yellow-800 dark:text-yellow-200' },
-      reviewing: { bg: 'bg-blue-100 dark:bg-blue-900/40', text: 'text-blue-800 dark:text-blue-200' },
-      shortlisted: { bg: 'bg-indigo-100 dark:bg-indigo-900/40', text: 'text-indigo-800 dark:text-indigo-200' },
-      interviewed: { bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-800 dark:text-purple-200' },
-      offered: { bg: 'bg-teal-100 dark:bg-teal-900/40', text: 'text-teal-800 dark:text-teal-200' },
-      hired: { bg: 'bg-green-100 dark:bg-green-900/40', text: 'text-green-800 dark:text-green-200' },
-      rejected: { bg: 'bg-red-100 dark:bg-red-900/40', text: 'text-red-800 dark:text-red-200' },
-      withdrawn: { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-800 dark:text-gray-100' }
-    };
-    const style = styles[status] || { bg: 'bg-gray-100 dark:bg-gray-800', text: 'text-gray-800 dark:text-gray-100' };
-    return `${style.bg} ${style.text}`;
+  const isApplied = (jobId: string) => myApplications.some(app => app.jobId === jobId);
+
+  // ── Deadline Utilities ──────────────────────────────────────────────
+  const getDeadlineInfo = (deadline?: string) => {
+    if (!deadline) return null;
+    const now = new Date();
+    const deadlineDate = new Date(deadline);
+    const msLeft = deadlineDate.getTime() - now.getTime();
+    const daysLeft = Math.ceil(msLeft / (1000 * 60 * 60 * 24));
+
+    if (daysLeft < 0) {
+      return { daysLeft, label: 'Deadline passed', urgency: 'closed' as const };
+    }
+    if (daysLeft === 0) {
+      return { daysLeft, label: 'Last day to apply!', urgency: 'critical' as const };
+    }
+    if (daysLeft <= 3) {
+      return { daysLeft, label: `${daysLeft} day${daysLeft > 1 ? 's' : ''} left`, urgency: 'critical' as const };
+    }
+    if (daysLeft <= 7) {
+      return { daysLeft, label: `${daysLeft} days left`, urgency: 'warning' as const };
+    }
+    return { daysLeft, label: `${daysLeft} days left`, urgency: 'ok' as const };
   };
 
-  const isApplied = (jobId: string) => {
-    return myApplications.some(app => app.jobId === jobId);
+  const isJobClosed = (job: Job) => {
+    if (!job.applicationDeadline) return false;
+    return new Date(job.applicationDeadline) < new Date();
   };
 
   return (
@@ -371,7 +366,6 @@ const JobsPage: React.FC = () => {
               Discover internships and job opportunities from top companies
             </motion.p>
 
-            {/* Search Bar */}
             <motion.form
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -380,7 +374,7 @@ const JobsPage: React.FC = () => {
               className="flex flex-col md:flex-row gap-4"
             >
               <div className="flex-1 relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                 <input
                   type="text"
                   placeholder="Search jobs, companies, skills..."
@@ -398,7 +392,6 @@ const JobsPage: React.FC = () => {
               </button>
             </motion.form>
 
-            {/* Quick Stats */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -422,7 +415,7 @@ const JobsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ── AdSense Banner — between hero and job listings ── */}
+      {/* AdSense Banner */}
       <div className="container mx-auto px-4 pt-8">
         <AdBannerHorizontal adSlot="1265536666" />
       </div>
@@ -438,7 +431,7 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors ${
                   activeTab === 'browse'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 Browse Jobs
@@ -448,13 +441,15 @@ const JobsPage: React.FC = () => {
                 className={`px-6 py-3 rounded-lg font-medium transition-colors flex items-center gap-2 ${
                   activeTab === 'applications'
                     ? 'bg-indigo-600 text-white'
-                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700'
+                    : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
                 }`}
               >
                 My Applications
                 {myApplications.length > 0 && (
                   <span className={`px-2 py-0.5 text-xs rounded-full ${
-                    activeTab === 'applications' ? 'bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400' : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400'
+                    activeTab === 'applications'
+                      ? 'bg-white dark:bg-gray-700 text-indigo-600 dark:text-indigo-400'
+                      : 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400'
                   }`}>
                     {myApplications.length}
                   </span>
@@ -471,63 +466,43 @@ const JobsPage: React.FC = () => {
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="font-semibold text-gray-900 dark:text-white">Filters</h3>
                     <button
-                      onClick={() => {
-                        setFilterType('');
-                        setFilterLocation('');
-                        setFilterExperience('');
-                        setSearch('');
-                      }}
-                      className="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 dark:text-indigo-300"
+                      onClick={() => { setFilterType(''); setFilterLocation(''); setFilterExperience(''); setSearch(''); }}
+                      className="text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700"
                     >
                       Clear All
                     </button>
                   </div>
-
                   <div className="space-y-6">
-                    {/* Job Type */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Job Type</label>
                       <select
                         value={filterType}
-                        onChange={(e) => {
-                          setFilterType(e.target.value);
-                          setTimeout(fetchJobs, 100);
-                        }}
-                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        onChange={(e) => { setFilterType(e.target.value); setTimeout(fetchJobs, 100); }}
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
                       >
                         {JOB_TYPES.map(type => (
                           <option key={type.value} value={type.value}>{type.label}</option>
                         ))}
                       </select>
                     </div>
-
-                    {/* Location Type */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Work Location</label>
                       <select
                         value={filterLocation}
-                        onChange={(e) => {
-                          setFilterLocation(e.target.value);
-                          setTimeout(fetchJobs, 100);
-                        }}
-                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        onChange={(e) => { setFilterLocation(e.target.value); setTimeout(fetchJobs, 100); }}
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
                       >
                         {LOCATION_TYPES.map(loc => (
                           <option key={loc.value} value={loc.value}>{loc.label}</option>
                         ))}
                       </select>
                     </div>
-
-                    {/* Experience */}
                     <div>
                       <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Experience</label>
                       <select
                         value={filterExperience}
-                        onChange={(e) => {
-                          setFilterExperience(e.target.value);
-                          setTimeout(fetchJobs, 100);
-                        }}
-                        className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
+                        onChange={(e) => { setFilterExperience(e.target.value); setTimeout(fetchJobs, 100); }}
+                        className="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500 dark:bg-gray-700 dark:text-white"
                       >
                         {EXPERIENCE_LEVELS.map(exp => (
                           <option key={exp.value} value={exp.value}>{exp.label}</option>
@@ -553,7 +528,7 @@ const JobsPage: React.FC = () => {
                           key={job.id}
                           initial={{ opacity: 0, y: 20 }}
                           animate={{ opacity: 1, y: 0 }}
-                          className="bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200 dark:border-indigo-800 rounded-xl p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all cursor-pointer"
+                          className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-2 border-indigo-200 dark:border-indigo-800 rounded-xl p-6 hover:shadow-lg transition-all cursor-pointer"
                           onClick={() => handleViewJob(job)}
                         >
                           <div className="flex items-start justify-between mb-3">
@@ -577,14 +552,8 @@ const JobsPage: React.FC = () => {
                             </span>
                           </div>
                           <div className="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300">
-                            <span className="flex items-center gap-1">
-                              <MapPin size={14} />
-                              {job.location}
-                            </span>
-                            <span className="flex items-center gap-1">
-                              <IndianRupee size={14} />
-                              {formatSalary(job.salaryMin, job.salaryMax, job.salaryType, job.currency)}
-                            </span>
+                            <span className="flex items-center gap-1"><MapPin size={14} />{job.location}</span>
+                            <span className="flex items-center gap-1"><IndianRupee size={14} />{formatSalary(job.salaryMin, job.salaryMax, job.salaryType, job.currency)}</span>
                           </div>
                         </motion.div>
                       ))}
@@ -594,24 +563,21 @@ const JobsPage: React.FC = () => {
 
                 {/* All Jobs */}
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-                  {search || filterType || filterLocation || filterExperience 
+                  {search || filterType || filterLocation || filterExperience
                     ? `Search Results (${jobs.length})`
-                    : 'All Opportunities'
-                  }
+                    : 'All Opportunities'}
                 </h2>
 
                 {loading ? (
                   <div className="flex items-center justify-center py-12">
-                    <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t dark:border-gray-700-transparent"></div>
+                    <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-500 border-t-transparent"></div>
                   </div>
                 ) : jobs.length === 0 ? (
                   <div className="space-y-8">
                     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
-                      <Briefcase className="mx-auto text-indigo-300 dark:text-indigo-600 dark:text-indigo-400 mb-4" size={64} />
+                      <Briefcase className="mx-auto text-indigo-300 dark:text-indigo-600 mb-4" size={64} />
                       <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                        {search || filterType || filterLocation || filterExperience
-                          ? 'No matching jobs found'
-                          : 'New opportunities coming soon'}
+                        {search || filterType || filterLocation || filterExperience ? 'No matching jobs found' : 'New opportunities coming soon'}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md mx-auto">
                         {search || filterType || filterLocation || filterExperience
@@ -628,11 +594,9 @@ const JobsPage: React.FC = () => {
                       )}
                     </div>
 
-                    {/* SEO-rich content: Job categories — prevents Google soft 404 */}
+                    {/* SEO-rich content: Job categories */}
                     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-8">
-                      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-                        Popular Job Categories on CareerPilot
-                      </h2>
+                      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Popular Job Categories on CareerPilot</h2>
                       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                         {[
                           { icon: '💻', title: 'Software Development', desc: 'Full-stack, frontend, backend, mobile development' },
@@ -652,26 +616,19 @@ const JobsPage: React.FC = () => {
                     </div>
 
                     <div className="bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-gray-800 dark:to-gray-800 rounded-xl p-8">
-                      <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">
-                        Career Tips for Students
-                      </h2>
+                      <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Career Tips for Students</h2>
                       <ul className="space-y-3 text-gray-700 dark:text-gray-300">
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
-                          <span>Build a strong portfolio showcasing your projects and skills</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
-                          <span>Network with professionals through LinkedIn and industry events</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
-                          <span>Start with internships to gain hands-on industry experience</span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
-                          <span>Keep learning — certifications and online courses boost your profile</span>
-                        </li>
+                        {[
+                          'Build a strong portfolio showcasing your projects and skills',
+                          'Network with professionals through LinkedIn and industry events',
+                          'Start with internships to gain hands-on industry experience',
+                          'Keep learning — certifications and online courses boost your profile',
+                        ].map((tip, i) => (
+                          <li key={i} className="flex items-start gap-2">
+                            <CheckCircle className="text-green-500 mt-0.5 flex-shrink-0" size={16} />
+                            <span>{tip}</span>
+                          </li>
+                        ))}
                       </ul>
                     </div>
                   </div>
@@ -684,88 +641,105 @@ const JobsPage: React.FC = () => {
                           animate={{ opacity: 1, y: 0 }}
                           className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 hover:shadow-md transition-all"
                         >
-                        <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-                          <div className="flex items-start gap-4 flex-1">
-                            <div className="w-14 h-14 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
-                              <Building2 className="text-indigo-600 dark:text-indigo-400" size={28} />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <h3 className="font-semibold text-lg text-gray-900 dark:text-white">{job.title}</h3>
-                                {job.isUrgent && (
-                                  <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-medium rounded-full flex items-center gap-1">
-                                    <AlertCircle size={12} />
-                                    Urgent
-                                  </span>
-                                )}
-                                {isApplied(job.id) && (
-                                  <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-xs font-medium rounded-full flex items-center gap-1">
-                                    <CheckCircle size={12} />
-                                    Applied
-                                  </span>
-                                )}
+                          <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                            <div className="flex items-start gap-4 flex-1">
+                              <div className="w-14 h-14 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
+                                <Building2 className="text-indigo-600 dark:text-indigo-400" size={28} />
                               </div>
-                              <p className="text-gray-600 dark:text-gray-400">{job.company}</p>
-                              <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
-                                <span className="flex items-center gap-1">
-                                  <MapPin size={14} />
-                                  {job.location}
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <Clock size={14} />
-                                  {job.experience}
-                                </span>
-                                <span className="flex items-center gap-1">
-                                  <IndianRupee size={14} />
-                                  {formatSalary(job.salaryMin, job.salaryMax, job.salaryType, job.currency)}
-                                </span>
-                              </div>
-                              <div className="flex flex-wrap gap-2 mt-3">
-                                <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeBadge(job.type)}`}>
-                                  {job.type.replace('-', ' ')}
-                                </span>
-                                <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full capitalize">
-                                  {job.locationType}
-                                </span>
-                                {job.skills.slice(0, 3).map((skill, i) => (
-                                  <span key={i} className="px-2 py-1 text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full">
-                                    {skill}
+                              <div className="flex-1 min-w-0">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <h3 className="font-semibold text-lg text-gray-900 dark:text-white">{job.title}</h3>
+                                  {job.isUrgent && (
+                                    <span className="px-2 py-0.5 bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300 text-xs font-medium rounded-full flex items-center gap-1">
+                                      <AlertCircle size={12} />
+                                      Urgent
+                                    </span>
+                                  )}
+                                  {isApplied(job.id) && (
+                                    <span className="px-2 py-0.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 text-xs font-medium rounded-full flex items-center gap-1">
+                                      <CheckCircle size={12} />
+                                      Applied
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-gray-600 dark:text-gray-400">{job.company}</p>
+                                <div className="flex flex-wrap items-center gap-4 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                                  <span className="flex items-center gap-1"><MapPin size={14} />{job.location}</span>
+                                  <span className="flex items-center gap-1"><Clock size={14} />{job.experience}</span>
+                                  <span className="flex items-center gap-1"><IndianRupee size={14} />{formatSalary(job.salaryMin, job.salaryMax, job.salaryType, job.currency)}</span>
+                                </div>
+                                <div className="flex flex-wrap gap-2 mt-3">
+                                  <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeBadge(job.type)}`}>
+                                    {job.type.replace('-', ' ')}
                                   </span>
-                                ))}
-                                {job.skills.length > 3 && (
-                                  <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-full">
-                                    +{job.skills.length - 3} more
+                                  <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full capitalize">
+                                    {job.locationType}
                                   </span>
-                                )}
+                                  {job.skills.slice(0, 3).map((skill, i) => (
+                                    <span key={i} className="px-2 py-1 text-xs bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full">
+                                      {skill}
+                                    </span>
+                                  ))}
+                                  {job.skills.length > 3 && (
+                                    <span className="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded-full">
+                                      +{job.skills.length - 3} more
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                          <div className="flex md:flex-col items-center gap-3 md:items-end">
-                            <button
-                              onClick={() => handleViewJob(job)}
-                              className="px-4 py-2 border dark:border-gray-700 border-indigo-600 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 transition-colors"
-                            >
-                              View Details
-                            </button>
-                            {!isApplied(job.id) && (
+                            <div className="flex md:flex-col items-center gap-3 md:items-end">
                               <button
-                                onClick={() => handleApplyClick(job)}
-                                className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2"
+                                onClick={() => handleViewJob(job)}
+                                className="px-4 py-2 border border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors text-sm"
                               >
-                                Apply Now
-                                <ArrowRight size={16} />
+                                View Details
                               </button>
-                            )}
+                              {isApplied(job.id) ? (
+                                <span className="px-4 py-2 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg text-sm flex items-center gap-1.5">
+                                  <CheckCircle size={14} />
+                                  Applied
+                                </span>
+                              ) : isJobClosed(job) ? (
+                                <span className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg text-sm flex items-center gap-1.5 cursor-not-allowed">
+                                  <X size={14} />
+                                  Applications Closed
+                                </span>
+                              ) : (
+                                <button
+                                  onClick={() => handleApplyClick(job)}
+                                  className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2 text-sm"
+                                >
+                                  Apply Now
+                                  <ExternalLink size={14} />
+                                </button>
+                              )}
+                            </div>
                           </div>
-                        </div>
-                        {job.applicationDeadline && (
-                          <div className="mt-4 pt-4 border-t dark:border-gray-700 border-gray-100 dark:border-gray-700 flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-                            <Calendar size={14} />
-                            <span>Apply by {new Date(job.applicationDeadline).toLocaleDateString()}</span>
-                          </div>
-                        )}
-                      </motion.div>
-                        {/* In-feed ad after every 8th job */}
+                          {/* Deadline urgency chip */}
+                          {job.applicationDeadline && (() => {
+                            const dl = getDeadlineInfo(job.applicationDeadline);
+                            if (!dl) return null;
+                            const styles = {
+                              closed: 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800',
+                              critical: 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 animate-pulse',
+                              warning: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-700',
+                              ok: 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-700'
+                            }[dl.urgency];
+                            return (
+                              <div className={`mt-4 pt-4 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between`}>
+                                <span className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1">
+                                  <Calendar size={13} />
+                                  {dl.urgency === 'closed' ? 'Deadline:' : 'Apply by'} {new Date(job.applicationDeadline).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                </span>
+                                <span className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-full ${styles}`}>
+                                  <Timer size={12} />
+                                  {dl.label}
+                                </span>
+                              </div>
+                            );
+                          })()}
+                        </motion.div>
                         {(jobIndex + 1) % 8 === 0 && (
                           <AdBannerAuto adSlot="1918328690" className="my-4" />
                         )}
@@ -778,12 +752,18 @@ const JobsPage: React.FC = () => {
           ) : (
             /* My Applications Tab */
             <div className="max-w-4xl mx-auto">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6">My Applications</h2>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">My Applications</h2>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Jobs applied via company career pages</p>
+              </div>
+
               {myApplications.length === 0 ? (
                 <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-12 text-center">
-                  <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 dark:text-gray-400 mb-4" size={64} />
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No applications yet</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">Start applying to jobs to track your applications here</p>
+                  <Briefcase className="mx-auto text-gray-300 dark:text-gray-600 mb-4" size={64} />
+                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No tracked applications yet</h3>
+                  <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-sm mx-auto">
+                    When you apply to a job through CareerPilot and confirm your application, it will appear here.
+                  </p>
                   <button
                     onClick={() => setActiveTab('browse')}
                     className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors"
@@ -800,38 +780,59 @@ const JobsPage: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6"
                     >
-                      <div className="flex items-start justify-between">
-                        <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex items-start gap-4 flex-1 min-w-0">
+                          <div className="w-12 h-12 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
                             <Building2 className="text-indigo-600 dark:text-indigo-400" size={24} />
                           </div>
-                          <div>
-                            <h3 className="font-semibold text-gray-900 dark:text-white">{app.job.title}</h3>
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-semibold text-gray-900 dark:text-white truncate">{app.job.title}</h3>
                             <p className="text-gray-600 dark:text-gray-400">{app.job.company}</p>
-                            <div className="flex items-center gap-3 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                            <div className="flex flex-wrap items-center gap-3 mt-2 text-sm text-gray-500 dark:text-gray-400">
+                              <span className="flex items-center gap-1"><MapPin size={13} />{app.job.location}</span>
                               <span className="flex items-center gap-1">
-                                <MapPin size={14} />
-                                {app.job.location}
+                                <Calendar size={13} />
+                                Applied {new Date(app.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
                               </span>
-                              <span className="flex items-center gap-1">
-                                <Calendar size={14} />
-                                Applied {new Date(app.createdAt).toLocaleDateString()}
-                              </span>
+                              {app.job.type && (
+                                <span className={`px-2 py-0.5 text-xs font-medium rounded-full ${getTypeBadge(app.job.type)}`}>
+                                  {app.job.type.replace('-', ' ')}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </div>
-                        <div className="flex flex-col items-end gap-2">
-                          <span className={`px-3 py-1 text-sm font-medium rounded-full ${getStatusBadge(app.status)}`}>
-                            {app.status.charAt(0).toUpperCase() + app.status.slice(1)}
+
+                        <div className="flex flex-col items-end gap-2 flex-shrink-0">
+                          <span className="px-3 py-1 text-xs font-medium rounded-full bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 flex items-center gap-1">
+                            <CheckCircle size={12} />
+                            Applied
                           </span>
-                          {app.status === 'pending' && (
+                          <div className="flex items-center gap-3 mt-1">
+                            {app.job.applyLink && (
+                              <a
+                                href={app.job.applyLink}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 flex items-center gap-1 transition-colors"
+                              >
+                                <ExternalLink size={12} />
+                                Revisit Job
+                              </a>
+                            )}
                             <button
-                              onClick={() => handleWithdrawApplication(app.id)}
-                              className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 dark:text-red-300"
+                              onClick={() => handleRemoveTracking(app.id)}
+                              disabled={removeLoadingId === app.id}
+                              className="text-xs text-red-500 dark:text-red-400 hover:text-red-600 flex items-center gap-1 transition-colors disabled:opacity-50"
                             >
-                              Withdraw
+                              {removeLoadingId === app.id ? (
+                                <span className="animate-spin inline-block w-3 h-3 border-2 border-red-400 border-t-transparent rounded-full" />
+                              ) : (
+                                <Trash2 size={12} />
+                              )}
+                              Remove
                             </button>
-                          )}
+                          </div>
                         </div>
                       </div>
                     </motion.div>
@@ -870,13 +871,12 @@ const JobsPage: React.FC = () => {
                     <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
                   </div>
                 </div>
-                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
+                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
                   <X size={24} />
                 </button>
               </div>
 
               <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-6">
-                {/* Quick Info */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                   <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
                     <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
@@ -897,26 +897,19 @@ const JobsPage: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Badges */}
                 <div className="flex flex-wrap gap-2">
                   <span className={`px-3 py-1 text-sm font-medium rounded-full ${getTypeBadge(selectedJob.type)}`}>
                     {selectedJob.type.replace('-', ' ')}
                   </span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full">
-                    {selectedJob.category}
-                  </span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full">
-                    {selectedJob.industry}
-                  </span>
+                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full">{selectedJob.category}</span>
+                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full">{selectedJob.industry}</span>
                 </div>
 
-                {/* Description */}
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About the Role</h3>
                   <p className="text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{selectedJob.description}</p>
                 </div>
 
-                {/* Responsibilities */}
                 {selectedJob.responsibilities.length > 0 && (
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Responsibilities</h3>
@@ -931,7 +924,6 @@ const JobsPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Requirements */}
                 {selectedJob.requirements.length > 0 && (
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Requirements</h3>
@@ -946,245 +938,273 @@ const JobsPage: React.FC = () => {
                   </div>
                 )}
 
-                {/* Skills */}
                 {selectedJob.skills.length > 0 && (
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Skills Required</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedJob.skills.map((skill, i) => (
-                        <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">
-                          {skill}
-                        </span>
+                        <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">{skill}</span>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Benefits */}
                 {selectedJob.benefits.length > 0 && (
                   <div>
                     <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Benefits</h3>
                     <div className="flex flex-wrap gap-2">
                       {selectedJob.benefits.map((benefit, i) => (
-                        <span key={i} className="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">
-                          {benefit}
-                        </span>
+                        <span key={i} className="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">{benefit}</span>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Deadline */}
-                {selectedJob.applicationDeadline && (
-                  <div className="p-4 bg-yellow-50 dark:bg-yellow-900/30 border dark:border-gray-700 border-yellow-200 dark:border-yellow-800 rounded-lg flex items-center gap-3">
-                    <Calendar className="text-yellow-600 dark:text-yellow-400" size={24} />
-                    <div>
-                      <p className="font-medium text-yellow-800 dark:text-yellow-200">Application Deadline</p>
-                      <p className="text-yellow-700 dark:text-yellow-300">{new Date(selectedJob.applicationDeadline).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                {/* Custom Fields / Additional Information */}
+                {selectedJob.customFields && selectedJob.customFields.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+                      <LayoutList className="text-indigo-500" size={18} />
+                      Additional Information
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {selectedJob.customFields.map((field, i) => (
+                        <div key={i} className="flex flex-col p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
+                          <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-1">{field.label}</span>
+                          <span className="text-sm font-medium text-gray-800 dark:text-white">{field.value}</span>
+                        </div>
+                      ))}
                     </div>
+                  </div>
+                )}
+
+                {/* Deadline — color-coded urgency card */}
+                {selectedJob.applicationDeadline && (() => {
+                  const dl = getDeadlineInfo(selectedJob.applicationDeadline);
+                  if (!dl) return null;
+                  const bgStyles: Record<string, string> = {
+                    closed:   'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
+                    critical: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
+                    warning:  'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700',
+                    ok:       'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-700',
+                  };
+                  const textStyles: Record<string, string> = {
+                    closed:   'text-red-800 dark:text-red-200',
+                    critical: 'text-red-800 dark:text-red-200',
+                    warning:  'text-amber-800 dark:text-amber-200',
+                    ok:       'text-emerald-800 dark:text-emerald-200',
+                  };
+                  const subStyles: Record<string, string> = {
+                    closed:   'text-red-600 dark:text-red-300',
+                    critical: 'text-red-600 dark:text-red-300',
+                    warning:  'text-amber-700 dark:text-amber-300',
+                    ok:       'text-emerald-700 dark:text-emerald-300',
+                  };
+                  const iconBg: Record<string, string> = {
+                    closed:   'bg-red-100 dark:bg-red-900/40',
+                    critical: 'bg-red-100 dark:bg-red-900/40',
+                    warning:  'bg-amber-100 dark:bg-amber-900/40',
+                    ok:       'bg-emerald-100 dark:bg-emerald-900/40',
+                  };
+                  return (
+                    <div className={`p-4 rounded-xl border-2 flex items-center gap-4 ${bgStyles[dl.urgency]}`}>
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${iconBg[dl.urgency]}`}>
+                        <Timer size={22} className={subStyles[dl.urgency]} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className={`text-xs font-semibold uppercase tracking-wide mb-0.5 ${subStyles[dl.urgency]}`}>
+                          {dl.urgency === 'closed' ? 'Applications Closed' : 'Application Deadline'}
+                        </p>
+                        <p className={`font-bold text-base ${textStyles[dl.urgency]}`}>
+                          {new Date(selectedJob.applicationDeadline).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+                        </p>
+                        {dl.urgency !== 'closed' && (
+                          <p className={`text-sm font-bold mt-0.5 ${dl.urgency === 'critical' ? 'animate-pulse' : ''} ${subStyles[dl.urgency]}`}>
+                            ⏰ {dl.label}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                {selectedJob.applyLink && (
+                  <div className="p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-lg flex items-center gap-3">
+                    <ExternalLink className="text-indigo-600 dark:text-indigo-400 flex-shrink-0" size={20} />
+                    <p className="text-sm text-indigo-700 dark:text-indigo-300">
+                      This job is hosted on <strong>{selectedJob.company}</strong>'s career page. Clicking "Apply Now" will open it in a new tab.
+                    </p>
                   </div>
                 )}
               </div>
 
-              {/* Footer */}
-              <div className="flex items-center justify-between p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
+              <div className="flex items-center justify-between p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
                 <div className="text-sm text-gray-500 dark:text-gray-400">
                   Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString() : 'Recently'}
                 </div>
-                {!isApplied(selectedJob.id) ? (
+                {isApplied(selectedJob.id) ? (
+                  <span className="px-6 py-3 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg flex items-center gap-2">
+                    <CheckCircle size={18} />
+                    Applied
+                  </span>
+                ) : isJobClosed(selectedJob) ? (
+                  <span className="px-6 py-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 cursor-not-allowed">
+                    <X size={18} />
+                    Applications Closed
+                  </span>
+                ) : (
                   <button
-                    onClick={() => {
-                      setShowJobModal(false);
-                      handleApplyClick(selectedJob);
-                    }}
+                    onClick={() => { setShowJobModal(false); handleApplyClick(selectedJob); }}
                     className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2"
                   >
                     Apply Now
-                    <ArrowRight size={18} />
+                    <ExternalLink size={16} />
                   </button>
-                ) : (
-                  <span className="px-6 py-3 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg flex items-center gap-2">
-                    <CheckCircle size={18} />
-                    Already Applied
-                  </span>
                 )}
               </div>
+
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Apply Modal */}
+      {/* ── 2-Step Apply Modal ── */}
       <AnimatePresence>
-        {showApplyModal && selectedJob && (
+        {showApplyModal && applyingJob && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
-            onClick={() => setShowApplyModal(false)}
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            onClick={handleApplyLater}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+              initial={{ scale: 0.92, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.92, opacity: 0, y: 20 }}
+              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
-                <div>
-                  <h2 className="text-xl font-bold text-gray-900 dark:text-white">Apply for {selectedJob.title}</h2>
-                  <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
-                </div>
-                <button onClick={() => setShowApplyModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg">
-                  <X size={24} />
+              {/* Modal Header */}
+              <div className="relative bg-gradient-to-br from-indigo-600 to-indigo-700 p-6 text-white">
+                <button
+                  onClick={handleApplyLater}
+                  className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/20 transition-colors"
+                >
+                  <X size={18} />
                 </button>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                    <Building2 size={20} />
+                  </div>
+                  <div>
+                    <p className="text-indigo-200 text-xs font-medium uppercase tracking-wide">
+                      {applyStep === 'redirect' ? 'Apply via Company Portal' : 'Confirm Application'}
+                    </p>
+                    <h3 className="font-bold text-lg leading-tight">{applyingJob.title}</h3>
+                    <p className="text-indigo-200 text-sm">{applyingJob.company}</p>
+                  </div>
+                </div>
               </div>
 
-              <form onSubmit={handleSubmitApplication} className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Full Name *</label>
-                    <input
-                      type="text"
-                      required
-                      value={applicationForm.applicantName}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, applicantName: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Email *</label>
-                    <input
-                      type="email"
-                      required
-                      value={applicationForm.applicantEmail}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, applicantEmail: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                </div>
+              {/* Step content */}
+              <AnimatePresence mode="wait">
+                {applyStep === 'redirect' && (
+                  <motion.div
+                    key="redirect"
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -16 }}
+                    className="p-6"
+                  >
+                    <p className="text-gray-600 dark:text-gray-300 text-sm mb-5 leading-relaxed">
+                      This job is directly hosted on <strong className="text-gray-900 dark:text-white">{applyingJob.company}</strong>'s career page. Click below to visit their portal and submit your application there.
+                    </p>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Phone Number</label>
-                    <input
-                      type="tel"
-                      value={applicationForm.applicantPhone}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, applicantPhone: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="+91 XXXXXXXXXX"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Experience *</label>
-                    <select
-                      required
-                      value={applicationForm.experience}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, experience: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    >
-                      {EXPERIENCE_LEVELS.slice(1).map(exp => (
-                        <option key={exp.value} value={exp.value}>{exp.label}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Current Education</label>
-                    <input
-                      type="text"
-                      value={applicationForm.currentEducation}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, currentEducation: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="e.g., B.Tech in Computer Science"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">College/University</label>
-                    <input
-                      type="text"
-                      value={applicationForm.college}
-                      onChange={(e) => setApplicationForm({ ...applicationForm, college: e.target.value })}
-                      className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Skills</label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={tempSkill}
-                      onChange={(e) => setTempSkill(e.target.value)}
-                      onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addSkill())}
-                      className="flex-1 px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                      placeholder="Add a skill and press Enter"
-                    />
-                    <button
-                      type="button"
-                      onClick={addSkill}
-                      className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700"
-                    >
-                      Add
-                    </button>
-                  </div>
-                  {applicationForm.skills.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {applicationForm.skills.map((skill, i) => (
-                        <span key={i} className="flex items-center gap-1 px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">
-                          {skill}
-                          <button type="button" onClick={() => removeSkill(skill)} className="hover:text-red-500">
-                            <X size={14} />
-                          </button>
-                        </span>
-                      ))}
+                    <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-4 mb-5 flex items-start gap-3">
+                      <AlertCircle className="text-amber-500 flex-shrink-0 mt-0.5" size={16} />
+                      <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed">
+                        After applying on their website, come back here and confirm — this will add it to your <strong>My Applications</strong> tracker.
+                      </p>
                     </div>
-                  )}
-                </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Why are you interested in this role?</label>
-                  <textarea
-                    value={applicationForm.whyInterested}
-                    onChange={(e) => setApplicationForm({ ...applicationForm, whyInterested: e.target.value })}
-                    rows={3}
-                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    placeholder="Tell us why you're a great fit for this role..."
-                  />
-                </div>
+                    <div className="space-y-3">
+                      <button
+                        onClick={() => handleGoToCompanyPage(applyingJob)}
+                        className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
+                      >
+                        <ExternalLink size={18} />
+                        Go to {applyingJob.company}'s Career Page
+                      </button>
+                      <button
+                        onClick={handleApplyLater}
+                        className="w-full py-3 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 text-sm transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cover Letter (Optional)</label>
-                  <textarea
-                    value={applicationForm.coverLetter}
-                    onChange={(e) => setApplicationForm({ ...applicationForm, coverLetter: e.target.value })}
-                    rows={4}
-                    className="w-full px-4 py-2 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-indigo-500"
-                    placeholder="Write a brief cover letter..."
-                  />
-                </div>
-              </form>
+                {applyStep === 'confirm' && (
+                  <motion.div
+                    key="confirm"
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 16 }}
+                    className="p-6"
+                  >
+                    <div className="text-center mb-6">
+                      <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
+                        <CheckCircle className="text-green-500" size={32} />
+                      </div>
+                      <h4 className="text-lg font-bold text-gray-900 dark:text-white mb-2">
+                        Did you apply on {applyingJob.company}'s page?
+                      </h4>
+                      <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                        Confirm only after you've submitted your application on their website. This will track it in "My Applications".
+                      </p>
+                    </div>
 
-              <div className="flex items-center justify-end gap-3 p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700">
-                <button
-                  type="button"
-                  onClick={() => setShowApplyModal(false)}
-                  className="px-6 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border dark:border-gray-700 border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700"
-                >
-                  Cancel
-                </button>
-                <button
-                  onClick={handleSubmitApplication}
-                  className="px-6 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 flex items-center gap-2"
-                >
-                  Submit Application
-                  <ArrowRight size={18} />
-                </button>
-              </div>
+                    <div className="space-y-3">
+                      <button
+                        onClick={handleConfirmApplied}
+                        disabled={isTracking}
+                        className="w-full py-3.5 bg-green-600 hover:bg-green-700 disabled:bg-green-400 text-white rounded-xl font-semibold transition-colors flex items-center justify-center gap-2 shadow-sm"
+                      >
+                        {isTracking ? (
+                          <>
+                            <span className="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
+                            Saving...
+                          </>
+                        ) : (
+                          <>
+                            <CheckCircle size={18} />
+                            Yes, I've Applied!
+                          </>
+                        )}
+                      </button>
+                      <button
+                        onClick={() => {
+                          const link = applyingJob.applyLink || applyingJob.companyWebsite;
+                          if (link) window.open(link, '_blank', 'noopener,noreferrer');
+                        }}
+                        className="w-full py-2.5 border border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+                      >
+                        <ExternalLink size={14} />
+                        Go back to their page
+                      </button>
+                      <button
+                        onClick={handleApplyLater}
+                        className="w-full py-2.5 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 text-sm transition-colors"
+                      >
+                        Not yet — I'll apply later
+                      </button>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           </motion.div>
         )}
@@ -1196,3 +1216,4 @@ const JobsPage: React.FC = () => {
 };
 
 export default JobsPage;
+

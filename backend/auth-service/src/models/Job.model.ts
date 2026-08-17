@@ -48,6 +48,7 @@ export interface JobAttributes {
   contactEmail?: string;
   contactPhone?: string;
   applyLink?: string;
+  customFields: { label: string; value: string }[];
   status: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
   isFeatured: boolean;
   isUrgent: boolean;
@@ -66,7 +67,7 @@ export interface JobCreationAttributes extends Optional<JobAttributes,
   'city' | 'state' | 'duration' | 'applicationDeadline' | 'startDate' |
   'workingDays' | 'workingHours' | 'department' | 'eligibilityCriteria' |
   'applicationProcess' | 'contactEmail' | 'contactPhone' | 'applyLink' |
-  'publishedAt' | 'viewCount' | 'applicationCount' | 'createdAt' | 'updatedAt'> {}
+  'customFields' | 'publishedAt' | 'viewCount' | 'applicationCount' | 'createdAt' | 'updatedAt'> {}
 
 export class Job extends Model<JobAttributes, JobCreationAttributes> implements JobAttributes {
   public id!: string;
@@ -108,6 +109,7 @@ export class Job extends Model<JobAttributes, JobCreationAttributes> implements 
   public contactEmail?: string;
   public contactPhone?: string;
   public applyLink?: string;
+  public customFields!: { label: string; value: string }[];
   public status!: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
   public isFeatured!: boolean;
   public isUrgent!: boolean;
@@ -309,6 +311,12 @@ Job.init(
       type: DataTypes.STRING(500),
       allowNull: true,
       field: 'apply_link',
+    },
+    customFields: {
+      type: DataTypes.JSONB,
+      allowNull: false,
+      defaultValue: [],
+      field: 'custom_fields',
     },
     status: {
       type: DataTypes.ENUM('active', 'inactive', 'closed', 'draft', 'expired'),
