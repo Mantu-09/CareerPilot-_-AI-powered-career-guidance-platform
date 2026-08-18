@@ -1,21 +1,41 @@
 # CareerPilot Render Blueprint (Production)
-# Deploy all critical services from monorepo workspaces.
+# ─────────────────────────────────────────────────────────────────────────────
+# SINGLE unified web service — all microservices embedded in auth-service.
+#
+# Free tier: 750 hours/month
+# 1 web service × 24h × 31 days = 744 hours ✅ (fits within limit)
+#
+# Embedded modules (all run in one Node.js process):
+#   auth, papers, study-groups, notes, accommodation, ai
+# ─────────────────────────────────────────────────────────────────────────────
 
 services:
+  # ── Unified Backend ──────────────────────────────────────────────────────────
   - type: web
-    name: careerpilot-auth-service
+    name: careerpilot-apii
     runtime: node
     region: singapore
-    plan: starter
+    plan: free
     rootDir: .
-    buildCommand: cd backend/notes-service && npm install && npm run build && cd ../../ && cd backend/auth-service && npm install && npm run build
+    buildCommand: >
+      cd backend/notes-service && npm install && npm run build &&
+      cd ../accommodation-service && npm install && npm run build &&
+      cd ../ai-service && npm install && npm run build &&
+      cd ../shared && npm install && npm run build &&
+      cd ../auth-service && npm install && npm run build
     startCommand: node backend/auth-service/dist/index.js
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
+
+      # ── Server ─────────────────────────────────────────────────────────────
+      - key: PORT
+        value: "3001"
       - key: AUTH_SERVICE_PORT
         value: "3001"
+
+      # ── Database (PostgreSQL / Supabase) ───────────────────────────────────
       - key: DB_HOST
         sync: false
       - key: DB_PORT
@@ -30,16 +50,20 @@ services:
         value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
         value: "false"
+
+      # ── JWT ────────────────────────────────────────────────────────────────
       - key: JWT_SECRET
         sync: false
       - key: JWT_REFRESH_SECRET
         sync: false
+
+      # ── CORS / Frontend ────────────────────────────────────────────────────
       - key: CORS_ORIGIN
-        sync: false
+        value: "https://careerpilot.software,https://www.careerpilot.software"
       - key: FRONTEND_URL
-        sync: false
-      - key: ACCOMMODATION_SERVICE_URL
-        sync: false
+        value: "https://careerpilot.software"
+
+      # ── Email (SMTP) ───────────────────────────────────────────────────────
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
@@ -52,15 +76,28 @@ services:
         value: "false"
       - key: EMAIL_FROM
         sync: false
+      - key: EMAIL_HOST
+        sync: false
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASSWORD
+        sync: false
+
+      # ── Firebase ───────────────────────────────────────────────────────────
       - key: FIREBASE_SERVICE_ACCOUNT_BASE64
         sync: false
+
+      # ── Cloudinary ─────────────────────────────────────────────────────────
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-      # ── Notes module — Cloudflare R2 storage (embedded at /api/notes) ────────
+
+      # ── Cloudflare R2 (Notes PDF storage) ─────────────────────────────────
       - key: CF_ACCOUNT_ID
         sync: false
       - key: R2_ACCESS_KEY_ID
@@ -75,331 +112,34 @@ services:
         sync: false
       - key: NOTES_SIGNED_URL_TTL
         value: "300"
+      - key: NOTES_QR_EXPIRY_MINUTES
+        value: "10"
+
+      # ── Razorpay (Notes payments) ──────────────────────────────────────────
       - key: RAZORPAY_KEY_ID
         sync: false
       - key: RAZORPAY_KEY_SECRET
         sync: false
       - key: RAZORPAY_WEBHOOK_SECRET
         sync: false
-      - key: NOTES_QR_EXPIRY_MINUTES
-        value: "10"
 
-  - type: web
-    name: careerpilot-papers-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/papers-service
-    startCommand: node backend/papers-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: PAPERS_SERVICE_PORT
-        value: "3012"
-      - key: PORT
-        value: "3012"
-      - key: DB_HOST
+      # ── Supabase (Notes service secondary) ────────────────────────────────
+      - key: SUPABASE_URL
         sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_SSL
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
-      # JWT_SECRET must match auth-service — protects exam endpoints
-      - key: JWT_SECRET
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
-      - key: CLOUDINARY_CLOUD_NAME
-        sync: false
-      - key: CLOUDINARY_API_KEY
-        sync: false
-      - key: CLOUDINARY_API_SECRET
-        sync: false
-      - key: EMAIL_HOST
-        sync: false
-      - key: EMAIL_PORT
-        value: "587"
-      - key: EMAIL_USER
-        sync: false
-      - key: EMAIL_PASSWORD
-        sync: false
-      - key: EMAIL_FROM
+      - key: SUPABASE_SERVICE_KEY
         sync: false
 
-  - type: web
-    name: careerpilot-assessment-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/assessment-service
-    startCommand: node backend/assessment-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: ASSESSMENT_SERVICE_PORT
-        value: "3003"
-      - key: JWT_SECRET
-        sync: false
-      - key: AUTH_SERVICE_URL
-        sync: false
-      - key: MONGODB_URI
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
-
-  - type: web
-    name: careerpilot-counselor-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/counselor-service
-    startCommand: node backend/counselor-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: COUNSELOR_SERVICE_PORT
-        value: "3008"
-      - key: JWT_SECRET
-        sync: false
-      - key: AUTH_SERVICE_URL
-        sync: false
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
-
-  - type: web
-    name: careerpilot-teacher-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/teacher-service
-    startCommand: node backend/teacher-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: TEACHER_SERVICE_PORT
-        value: "3010"
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
-
-  - type: web
-    name: careerpilot-accommodation-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/notes-service && npm run build -w backend/accommodation-service
-    startCommand: node backend/accommodation-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: ACCOMMODATION_SERVICE_PORT
-        value: "3009"
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_SSL
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
-      - key: PORT
-        value: "3009"
-      - key: CORS_ORIGIN
-        sync: false
-      # ── IMPORTANT: JWT_SECRET must match auth-service exactly ──────────────
-      # accommodation-service verifies JWTs issued by auth-service.
-      # .env files are NOT loaded on Render — this MUST be set here.
-      # Omitting it causes 500 "Server configuration error" on all
-      # RentMate protected endpoints (/connections, /chat, /safety, /notifications).
-      # Incident: 2026-05-17 — fixed by adding via Render dashboard manually.
-      - key: JWT_SECRET
-        sync: false
-      - key: FIREBASE_SERVICE_ACCOUNT_BASE64
-        sync: false
-
-  - type: web
-    name: careerpilot-ai-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/ai-service
-    startCommand: node backend/ai-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: AI_SERVICE_PORT
-        value: "3013"
-      - key: DB_HOST
-        sync: false
-      # Use Supabase connection pooler port (6543) — avoids IPv6 issues on Render
-      - key: DB_PORT
-        value: "6543"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_SSL
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
-      - key: CORS_ORIGIN
-        sync: false
-      - key: FRONTEND_URL
-        sync: false
-      - key: AUTH_SERVICE_URL
-        sync: false
-      # ── CRITICAL: JWT_SECRET must match auth-service exactly ──────────────────
-      # The auth middleware reads JWT_SECRET directly from env.
-      # Without it, ALL authenticated AI Chat requests return HTTP 500.
-      # Incident prevention: learned from accommodation-service (2026-05-17).
-      - key: JWT_SECRET
-        sync: false
+      # ── AI Service (Gemini + Groq) ─────────────────────────────────────────
       - key: GEMINI_API_KEY
         sync: false
       - key: GROQ_API_KEY
         sync: false
 
-  - type: web
-    name: careerpilot-study-groups-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/study-groups-service
-    startCommand: node backend/study-groups-service/dist/index.js
-    healthCheckPath: /health
-    # Socket.io requires persistent connections — enable HTTP/WS keep-alive
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: STUDY_GROUPS_SERVICE_PORT
-        value: "3014"
-      - key: PORT
-        value: "3014"
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_SSL
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
-      # JWT_SECRET must match auth-service exactly — JWTs issued by auth-service
-      # are verified here. Omitting causes 401 on all protected group endpoints.
-      - key: JWT_SECRET
-        sync: false
-      - key: CORS_ORIGIN
-        sync: false
-      - key: FRONTEND_URL
+      # ── MongoDB (Assessment service) ───────────────────────────────────────
+      - key: MONGODB_URI
         sync: false
 
-  - type: web
-    name: careerpilot-notes-service
-    runtime: node
-    region: singapore
-    plan: starter
-    rootDir: .
-    buildCommand: npm install && npm run build -w backend/shared && npm run build -w backend/notes-service
-    startCommand: node backend/notes-service/dist/index.js
-    healthCheckPath: /health
-    envVars:
-      - key: NODE_ENV
-        value: production
-      - key: NOTES_SERVICE_PORT
-        value: "3015"
-      - key: PORT
-        value: "3015"
-      - key: DB_HOST
-        sync: false
-      - key: DB_PORT
-        value: "5432"
-      - key: DB_NAME
-        sync: false
-      - key: DB_USER
-        sync: false
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_SSL
-        value: "true"
-      - key: DB_SSL_REJECT_UNAUTHORIZED
-        value: "false"
-      - key: JWT_SECRET
-        sync: false
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_KEY
-        sync: false
-      - key: NOTES_BUCKET_NAME
-        value: notes-pdfs
-      - key: NOTES_SIGNED_URL_TTL
-        value: "300"
-      - key: CORS_ORIGIN
-        sync: false
-      # Razorpay — use TEST keys until sandbox QA is complete, then swap to live
-      - key: RAZORPAY_KEY_ID
-        sync: false
-      - key: RAZORPAY_KEY_SECRET
-        sync: false
-      - key: RAZORPAY_WEBHOOK_SECRET
-        sync: false
-      - key: NOTES_QR_EXPIRY_MINUTES
-        value: "10"
-
+  # ── Frontend (Static Site — does NOT count toward hour limit) ───────────────
   - type: static
     name: careerpilot-frontend
     rootDir: frontend
@@ -407,16 +147,19 @@ services:
     staticPublishPath: build
     pullRequestPreviewsEnabled: true
     envVars:
+      # All API routes now go through the single backend service
       - key: REACT_APP_API_URL
         value: https://careerpilot-apii.onrender.com
       - key: REACT_APP_AI_API_URL
-        value: https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/ai
+        value: https://careerpilot-apii.onrender.com/api/v1/ai
       - key: REACT_APP_ACCOMMODATION_API_URL
-        value: https://careerpilot-ai-powered-career-guidance.onrender.com/api/v1/accommodation
+        value: https://careerpilot-apii.onrender.com/api/v1/accommodation
       - key: REACT_APP_PAPERS_API_URL
-        sync: false
+        value: https://careerpilot-apii.onrender.com/api
       - key: REACT_APP_STUDY_GROUPS_API_URL
-        sync: false
+        value: https://careerpilot-apii.onrender.com/api/groups
+      - key: REACT_APP_NOTES_API_URL
+        value: https://careerpilot-apii.onrender.com/api/notes
       - key: REACT_APP_FIREBASE_API_KEY
         sync: false
       - key: REACT_APP_FIREBASE_AUTH_DOMAIN
