@@ -13,8 +13,8 @@ import { getPGPageMetadata, getSEOMetadata, useSEO } from '../../seo';
 // Accommodation service URL for serving static uploaded images
 const ACCOMMODATION_BACKEND_URL =
   window.location.hostname === 'localhost'
-    ? 'http://localhost:3009'
-    : 'https://careerpilot-ai-powered-career-guidance.onrender.com';
+    ? 'http://localhost:3001'
+    : 'https://careerpilot-apii.onrender.com';
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {

@@ -1,8 +1,10 @@
 import express, { Application, Request, Response } from 'express';
+import http from 'http';
 import cookieParser from 'cookie-parser';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import path from 'path';
+import { Server as SocketIOServer } from 'socket.io';
 import { logger, morganStream } from './utils/logger';
 import {
   applySecurityMiddleware,
@@ -35,8 +37,6 @@ import groupsRouter from './groups/routes';
 import { seedPapersData } from './papers/seed';
 import { runPapersMigration } from './papers/migrate';
 // ─── Embedded Notes Service (loaded from dist/notes-service — copied by postbuild) ─
-// postbuild copies ../notes-service/dist → auth-service/dist/notes-service/
-// so everything is self-contained in auth-service/dist and always deployed.
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const notesRouter = require('./notes-service/routes/notes.routes').default ||
                     require('./notes-service/routes/notes.routes');
@@ -46,6 +46,26 @@ const notesAdminRouter = require('./notes-service/routes/admin.routes').default 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const notesWebhookRouter = require('./notes-service/routes/webhook.routes').default ||
                            require('./notes-service/routes/webhook.routes');
+// ─── Embedded Accommodation Service (loaded from dist/accommodation-service — copied by postbuild) ─
+// postbuild copies ../accommodation-service/dist → auth-service/dist/accommodation-service/
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const accomRouter = require('./accommodation-service/routes/index').default ||
+                    require('./accommodation-service/routes/index');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const accomUploadRouter = require('./accommodation-service/routes/upload.routes').default ||
+                          require('./accommodation-service/routes/upload.routes');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { connectDatabase: connectAccomDatabase } = require('./accommodation-service/config/database');
+// ─── Embedded AI Service (loaded from dist/ai-service — copied by postbuild) ─
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const aiRouter = require('./ai-service/routes/ai.routes').default ||
+                 require('./ai-service/routes/ai.routes');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { initDatabase: initAiDatabase } = require('./ai-service/config/database');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { registerCronJobs } = require('./ai-service/jobs/deadlineAlerts');
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { embeddingSyncQueue } = require('./ai-service/services/embeddingSync');
 
 dotenv.config();
 
@@ -165,7 +185,8 @@ app.get('/health', async (_req: Request, res: Response) => {
   }
   res.json({
     status: dbStatus === 'connected' ? 'healthy' : 'degraded',
-    service: 'auth-service',
+    service: 'careerpilot-unified-service',
+    modules: ['auth', 'papers', 'study-groups', 'notes', 'accommodation', 'ai'],
     database: dbStatus,
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
@@ -216,115 +237,32 @@ app.use('/api/v1/verify',    authRateLimiter(), verificationRoutes);
 app.use('/api/v1/dashboard', dashboardRoutes);
 app.use('/api/v1/feedback',  feedbackRoutes);
 
-// ─── Proxy to microservices ────────────────────────────────────────────────────
-// Forward accommodation requests to the Accommodation Service
-const DEFAULT_ACCOMMODATION_SERVICE_URL =
-  process.env.NODE_ENV === 'production'
-    ? 'https://careerpilot-ai-powered-career-guidance.onrender.com'
-    : 'http://localhost:3009';
-const ACCOMMODATION_SERVICE_URL = process.env.ACCOMMODATION_SERVICE_URL || DEFAULT_ACCOMMODATION_SERVICE_URL;
-
-app.use('/api/v1/accommodation', (req: Request, res: Response) => {
-  if (process.env.NODE_ENV === 'production' && !process.env.ACCOMMODATION_SERVICE_URL) {
-    logger.warn('ACCOMMODATION_SERVICE_URL is not set; falling back to default Render hostname');
-  }
-
-  const targetUrl = new URL(ACCOMMODATION_SERVICE_URL);
-  const proxyTransport = targetUrl.protocol === 'https:' ? require('https') : require('http');
-
-  const hopByHopHeaders = new Set([
-    'connection',
-    'keep-alive',
-    'proxy-authenticate',
-    'proxy-authorization',
-    'te',
-    'trailer',
-    'transfer-encoding',
-    'upgrade',
-  ]);
-
-  const filteredHeaders = Object.fromEntries(
-    Object.entries(req.headers).filter(([headerName]) => !hopByHopHeaders.has(headerName.toLowerCase()))
-  );
-
-  // Re-serialize the body that express.json() already consumed from the stream.
-  // Without this, req.pipe() sends an empty body for POST/PUT/PATCH requests.
-  let bodyBuffer: Buffer | undefined;
-  if (req.body && Object.keys(req.body).length > 0 && ['POST', 'PUT', 'PATCH'].includes(req.method)) {
-    const bodyStr = JSON.stringify(req.body);
-    bodyBuffer = Buffer.from(bodyStr, 'utf-8');
-    filteredHeaders['content-type'] = 'application/json';
-    filteredHeaders['content-length'] = String(bodyBuffer.length);
-  }
-
-  const options = {
-    hostname: targetUrl.hostname,
-    port: targetUrl.port || (targetUrl.protocol === 'https:' ? 443 : 80),
-    path: req.originalUrl,
-    method: req.method,
-    headers: {
-      ...filteredHeaders,
-      host: targetUrl.host,
-    },
-    // Render free-tier cold-starts can take 30-60s; 10s was too aggressive
-    timeout: 60000,
-  };
-
-  const proxyReq = proxyTransport.request(options, (proxyRes: any) => {
-    res.writeHead(proxyRes.statusCode || 500, proxyRes.headers);
-    proxyRes.pipe(res, { end: true });
-  });
-
-  proxyReq.on('timeout', () => {
-    proxyReq.destroy(new Error('Accommodation service request timeout'));
-  });
-
-  proxyReq.on('error', (err: Error) => {
-    logger.error('Accommodation proxy error:', err.message);
-    if (!res.headersSent) {
-      const statusCode = err.message.includes('timeout') ? 504 : 502;
-      res.status(statusCode).json({
-        success: false,
-        message: statusCode === 504
-          ? 'Accommodation service timeout — please retry in a moment'
-          : 'Accommodation service unavailable',
-      });
-    }
-  });
-
-  // Write the re-serialized body for mutating requests; pipe for GET/DELETE
-  if (bodyBuffer) {
-    proxyReq.end(bodyBuffer);
-  } else {
-    req.pipe(proxyReq, { end: true });
-  }
-});
+// ─── Embedded Accommodation Service (direct mount — no HTTP proxy) ─────────────
+// Accommodation upload must be before the main /api/v1/accommodation mount
+// so multer is applied correctly (same pattern as notes admin vs public routes).
+app.use('/api/v1/accommodation/upload', accomUploadRouter);
+app.use('/api/v1/accommodation', accomRouter);
 
 // ─── Embedded Papers & Study Groups (no separate services needed) ─────────────
-// Papers routes: /api/papers/categories, /api/papers/search, /api/papers/exam/*, etc.
 app.use('/api/papers', papersRouter);
-// Study Groups routes: /api/groups/create, /api/groups/join, etc.
 app.use('/api/groups', groupsRouter);
-
-// Also mount papers router at /api for paths called without /papers prefix:
-//   papersApi.getBoards()    → GET /api/boards
-//   papersApi.getSubjects()  → GET /api/subjects
-//   papersApi.getCategories()→ GET /api/categories
-//   papersApi.getStats()     → GET /api/stats
-//   papersApi.getExamTypes() → GET /api/exam-types
-// These coexist safely: /api/papers/* is handled by the mount above;
-// /api only handles paths that don't also match /api/papers/*.
 app.use('/api', papersRouter);
 
 // ─── Embedded Notes Service ─────────────────────────────────────────────────
-// IMPORTANT: /api/notes/admin must be mounted BEFORE /api/notes to prevent
-// Express matching 'admin' as the /:id wildcard parameter.
 app.use('/api/notes/admin', notesAdminRouter);
-// Public + authenticated note routes (streams, viewer, payment, download)
 app.use('/api/notes', notesRouter);
-// Razorpay webhook — raw body already captured by the middleware above (line ~124)
-// webhookRoutes handles POST /webhook → full path: /api/payments/razorpay/webhook
 app.use('/api/payments/razorpay', notesWebhookRouter);
+
+// ─── Embedded AI Service ─────────────────────────────────────────────────────
+// Rate limiter for AI endpoints (20 req/min in prod — they cost money)
+const aiRateLimiter = require('express-rate-limit')({
+  windowMs: 60 * 1000,
+  max: process.env.NODE_ENV === 'production' ? 20 : 100,
+  message: { success: false, message: 'AI rate limit reached. Please wait a moment.' },
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use('/api/v1/ai', aiRateLimiter, aiRouter);
 
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: 'Route not found' });
@@ -334,6 +272,78 @@ app.use((_req: Request, res: Response) => {
 app.use(errorHandler);
 
 // ─── Start Server ─────────────────────────────────────────────────────────────
+// HTTP server is wrapped so Socket.io can share the same port
+const httpServer = http.createServer(app);
+// ─── Socket.io — Accommodation real-time notifications ───────────────────────
+const isProduction = process.env.NODE_ENV === 'production';
+const PROD_ORIGINS = ['https://careerpilot.software', 'https://www.careerpilot.software'];
+const socketAllowedOrigins = isProduction
+  ? [...PROD_ORIGINS, ...(process.env.CORS_ORIGIN || '').split(',').map((o: string) => o.trim()).filter(Boolean)]
+  : true;
+
+const io = new SocketIOServer(httpServer, {
+  cors: {
+    origin: socketAllowedOrigins,
+    methods: ['GET', 'POST'],
+    credentials: true,
+  },
+  transports: ['websocket', 'polling'],
+});
+
+// Make io accessible to accommodation controllers via global (same pattern as original service)
+(global as any).__socketIO = io;
+
+io.on('connection', (socket: any) => {
+  logger.info(`🔌 Socket connected: ${socket.id}`);
+
+  socket.on('join:user', async ({ userId }: { userId: string }) => {
+    if (!userId) return;
+    if (!socket.data.userId || socket.data.userId !== userId) {
+      socket.emit('auth:error', { message: 'Authentication required before joining user room' });
+      return;
+    }
+    socket.join(`user:${userId}`);
+    logger.info(`👤 Socket ${socket.id} joined room user:${userId}`);
+    try {
+      // Require Notification model from embedded accommodation-service dist
+      // eslint-disable-next-line @typescript-eslint/no-var-requires
+      const { Notification } = require('./accommodation-service/models');
+      const count = await Notification.count({ where: { user_id: userId, is_read: false } });
+      socket.emit('notification:unread_count', { count });
+    } catch (err) {
+      logger.error('Failed to fetch unread count on join:', err);
+    }
+  });
+
+  socket.on('authenticate', async (token: string) => {
+    try {
+      const jwt = require('jsonwebtoken');
+      const jwtSecret = process.env.JWT_SECRET || '';
+      const decoded = jwt.verify(token, jwtSecret) as any;
+      const userId = decoded.userId || decoded.id || decoded.sub;
+      if (!userId) return;
+      socket.data.userId = userId;
+      socket.join(`user:${userId}`);
+      logger.info(`🔐 Socket ${socket.id} authenticated → user:${userId}`);
+      try {
+        // eslint-disable-next-line @typescript-eslint/no-var-requires
+        const { Notification } = require('./accommodation-service/models');
+        const count = await Notification.count({ where: { user_id: userId, is_read: false } });
+        socket.emit('notification:unread_count', { count });
+      } catch (err) {
+        logger.error('Failed to fetch notification count:', err);
+      }
+    } catch (err: any) {
+      logger.warn(`Socket auth failed (${socket.id}):`, err.message);
+      socket.emit('auth:error', { message: 'Invalid token' });
+    }
+  });
+
+  socket.on('disconnect', () => {
+    logger.info(`🔌 Socket disconnected: ${socket.id}`);
+  });
+});
+
 (async () => {
   try {
     await sequelize.authenticate();
@@ -651,39 +661,54 @@ app.use(errorHandler);
     logger.info('✅ Database tables synced');
 
     // Seed papers data (categories, boards, subjects, sample papers)
-    // Non-fatal: server continues even if seed fails
     await seedPapersData();
 
-    const server = app.listen(PORT, '0.0.0.0', () => {
-      logger.info(`🚀 Auth Service running on port ${PORT}`);
-      logger.info(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
+    // ─── Initialize Accommodation Service database (sync Sequelize models) ──
+    try {
+      await connectAccomDatabase();
+      logger.info('✅ Accommodation Service DB initialized');
+    } catch (accomErr: any) {
+      logger.warn('⚠️ Accommodation DB init failed (non-fatal):', accomErr.message);
+    }
 
-      // ─── Keep-alive: Prevent Render free tier from sleeping ─────────
+    // ─── Initialize AI Service database (pgvector pool) ────────────────────
+    try {
+      await initAiDatabase();
+      logger.info('✅ AI Service DB (pgvector) initialized');
+    } catch (aiErr: any) {
+      logger.warn('⚠️ AI DB init failed (non-fatal):', aiErr.message);
+    }
+
+    httpServer.listen(PORT, '0.0.0.0', () => {
+      logger.info(`🚀 CareerPilot Unified Service running on port ${PORT}`);
+      logger.info(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
+      logger.info('📦 Embedded modules: auth, papers, groups, notes, accommodation, ai');
+
+      // ─── Keep-alive: Prevent single Render service from sleeping ──────
       if (process.env.NODE_ENV === 'production') {
         const KEEP_ALIVE_INTERVAL = 14 * 60 * 1000; // 14 minutes
-        const selfUrl = process.env.RENDER_EXTERNAL_URL || `https://careerpilot-apii.onrender.com`;
-        const accommUrl = process.env.ACCOMMODATION_SERVICE_URL || 'https://careerpilot-ai-powered-career-guidance.onrender.com';
-
+        const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://careerpilot-apii.onrender.com';
         setInterval(() => {
           const https = require('https');
-          // Ping self
           https.get(`${selfUrl}/health`, () => {}).on('error', () => {});
-          // Ping accommodation service to keep it awake too
-          https.get(`${accommUrl}/health`, () => {}).on('error', () => {});
-          // Ping papers service
-          const papersUrl = process.env.PAPERS_SERVICE_URL || 'https://careerpilot-papers-service.onrender.com';
-          https.get(`${papersUrl}/health`, () => {}).on('error', () => {});
-          // Ping study groups service
-          const groupsUrl = process.env.STUDY_GROUPS_SERVICE_URL || 'https://careerpilot-study-groups-service.onrender.com';
-          https.get(`${groupsUrl}/health`, () => {}).on('error', () => {});
-          logger.info('🏓 Keep-alive ping sent');
+          logger.info('🏓 Keep-alive self-ping sent');
         }, KEEP_ALIVE_INTERVAL);
-
         logger.info(`⏰ Keep-alive pinger active (every ${KEEP_ALIVE_INTERVAL / 60000}min)`);
+      }
+
+      // ─── Start AI background jobs (production only) ────────────────────
+      if (process.env.NODE_ENV === 'production') {
+        try {
+          registerCronJobs();
+          embeddingSyncQueue.start();
+          logger.info('✅ AI cron jobs and embedding sync started');
+        } catch (jobErr: any) {
+          logger.warn('⚠️ AI background jobs failed to start (non-fatal):', jobErr.message);
+        }
       }
     });
 
-    setupGracefulShutdown(server, 'auth-service');
+    setupGracefulShutdown(httpServer, 'careerpilot-unified-service');
   } catch (error) {
     logger.error('❌ Failed to start server:', error);
     process.exit(1);

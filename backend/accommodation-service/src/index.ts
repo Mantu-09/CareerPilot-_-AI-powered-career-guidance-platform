@@ -203,7 +203,7 @@ const startServer = async () => {
       // ─── Keep-alive: Prevent Render free tier from sleeping ───────────────
       if (config.nodeEnv === 'production') {
         const KEEP_ALIVE_INTERVAL = 14 * 60 * 1000;
-        const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://careerpilot-ai-powered-career-guidance.onrender.com';
+        const selfUrl = process.env.RENDER_EXTERNAL_URL || 'https://careerpilot-apii.onrender.com';
         setInterval(() => {
           const https = require('https');
           https.get(`${selfUrl}/health`, () => {}).on('error', () => {});
