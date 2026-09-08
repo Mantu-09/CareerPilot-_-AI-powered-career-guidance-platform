@@ -1,93 +1,66 @@
-const LOCAL_API_BASE_URL = 'http://localhost:3001';
-const PROD_API_BASE_URL = 'https://careerpilot-apii.onrender.com';
+// ─── CareerPilot API Base URL Configuration ──────────────────────────────────
+// ALL services are embedded in the single unified backend: careerpilot-apii.onrender.com
+// DO NOT add per-service env var overrides for production — they caused stale
+// Render env vars to point to dead old services (careerpilot-ai-powered-career-guidance etc.)
+// Updated: 2026-09-08
 
-// Accommodation service — now embedded in auth-service (single Render instance)
-const LOCAL_ACCOM_BASE_URL = 'http://localhost:3001/api/v1/accommodation';
-const PROD_ACCOM_BASE_URL = 'https://careerpilot-apii.onrender.com/api/v1/accommodation';
-
-// AI service — now embedded in auth-service (single Render instance)
-const LOCAL_AI_BASE_URL = 'http://localhost:3001/api/v1/ai';
-const PROD_AI_BASE_URL = 'https://careerpilot-apii.onrender.com/api/v1/ai';
-
-// Papers service — embedded in auth-service
-const LOCAL_PAPERS_BASE_URL = 'http://localhost:3001/api';
-const PROD_PAPERS_BASE_URL = 'https://careerpilot-apii.onrender.com/api';
-
-// Assessment service
-const LOCAL_ASSESSMENT_BASE_URL = 'http://localhost:3001/api/v1/assessment';
-const PROD_ASSESSMENT_BASE_URL = 'https://careerpilot-apii.onrender.com/api/v1/assessment';
-
-const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
+const UNIFIED_PROD_BASE = 'https://careerpilot-apii.onrender.com';
 
 const isLocalHost = (host: string): boolean =>
   host === 'localhost' || host === '127.0.0.1' || host === '::1';
 
+const isProd = (): boolean =>
+  typeof window !== 'undefined' && !isLocalHost(window.location.hostname);
+
+const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
+
+// ─── Auth / Main ─────────────────────────────────────────────────────────────
 export const getApiBaseUrl = (): string => {
-  // Local development — always use localhost
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_API_BASE_URL;
-  }
-
-  // Production — use env var if set, otherwise fallback to Render URL
+  if (!isProd()) return 'http://localhost:3001';
+  // Respect env var ONLY in local dev (env var is not set on Render for this)
   const envUrl = process.env.REACT_APP_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-
-  return PROD_API_BASE_URL;
+  if (envUrl && !isProd()) return trimTrailingSlash(envUrl);
+  return UNIFIED_PROD_BASE;
 };
 
+// ─── Accommodation (RentMate) ─────────────────────────────────────────────────
+// Hard-wired to the unified backend — do NOT use REACT_APP_ACCOMMODATION_API_URL
+// in production (Render still had it pointing to the old dead service).
 export const getAccomApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_ACCOM_BASE_URL;
-  }
-  const envUrl = process.env.REACT_APP_ACCOMMODATION_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-  return PROD_ACCOM_BASE_URL;
+  if (!isProd()) return 'http://localhost:3001/api/v1/accommodation';
+  return `${UNIFIED_PROD_BASE}/api/v1/accommodation`;
 };
 
+// ─── Papers ───────────────────────────────────────────────────────────────────
 export const getPapersApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_PAPERS_BASE_URL;
-  }
-  const envUrl = process.env.REACT_APP_PAPERS_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-  return PROD_PAPERS_BASE_URL;
+  if (!isProd()) return 'http://localhost:3001/api';
+  return `${UNIFIED_PROD_BASE}/api`;
 };
 
+// ─── Assessment ───────────────────────────────────────────────────────────────
 export const getAssessmentApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_ASSESSMENT_BASE_URL;
-  }
-  const envUrl = process.env.REACT_APP_ASSESSMENT_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-  return PROD_ASSESSMENT_BASE_URL;
+  if (!isProd()) return 'http://localhost:3001/api/v1/assessment';
+  return `${UNIFIED_PROD_BASE}/api/v1/assessment`;
 };
 
+// ─── AI ───────────────────────────────────────────────────────────────────────
+// Hard-wired — do NOT use REACT_APP_AI_API_URL in production.
 export const getAiApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_AI_BASE_URL;
-  }
-  const envUrl = process.env.REACT_APP_AI_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-  return PROD_AI_BASE_URL;
+  if (!isProd()) return 'http://localhost:3001/api/v1/ai';
+  return `${UNIFIED_PROD_BASE}/api/v1/ai`;
 };
 
-export const API_BASE_URL = getApiBaseUrl();
-export const ACCOM_API_BASE_URL = getAccomApiBaseUrl();
+// ─── Notes ───────────────────────────────────────────────────────────────────
+// Hard-wired — do NOT use REACT_APP_NOTES_API_URL in production.
+export const getNotesApiBaseUrl = (): string => {
+  if (!isProd()) return 'http://localhost:3001/api/notes';
+  return `${UNIFIED_PROD_BASE}/api/notes`;
+};
+
+// ─── Exported constants (evaluated once at module load) ───────────────────────
+export const API_BASE_URL        = getApiBaseUrl();
+export const ACCOM_API_BASE_URL  = getAccomApiBaseUrl();
 export const PAPERS_API_BASE_URL = getPapersApiBaseUrl();
 export const ASSESSMENT_API_BASE_URL = getAssessmentApiBaseUrl();
-export const AI_API_BASE_URL = getAiApiBaseUrl();
-
-// Notes service — embedded in unified auth-service (port 3001 locally)
-const LOCAL_NOTES_BASE_URL = 'http://localhost:3001/api/notes';
-const PROD_NOTES_BASE_URL  = 'https://careerpilot-apii.onrender.com/api/notes';
-
-export const getNotesApiBaseUrl = (): string => {
-  if (typeof window !== 'undefined' && isLocalHost(window.location.hostname)) {
-    return LOCAL_NOTES_BASE_URL;
-  }
-  const envUrl = process.env.REACT_APP_NOTES_API_URL?.trim();
-  if (envUrl) return trimTrailingSlash(envUrl);
-  return PROD_NOTES_BASE_URL;
-};
-
-export const NOTES_API_BASE_URL = getNotesApiBaseUrl();
+export const AI_API_BASE_URL     = getAiApiBaseUrl();
+export const NOTES_API_BASE_URL  = getNotesApiBaseUrl();
