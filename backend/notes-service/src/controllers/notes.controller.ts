@@ -410,13 +410,25 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
     const arrayBuf = await r2Res.arrayBuffer();
     const pdfBytes = Buffer.from(arrayBuf);
 
-    // Stream to browser with headers that allow same-origin iframe embedding
+    // Stream to browser with headers that allow iframe embedding from careerpilot.software.
+    // We deliberately set frame-ancestors to include our production domain so that
+    // the browser does NOT block the PDF iframe with a CSP violation.
+    // X-Frame-Options is intentionally omitted — it cannot express cross-origin allow-lists
+    // and conflicts with the CSP frame-ancestors directive in modern browsers.
+    const frameAncestors = [
+      "'self'",
+      'https://careerpilot.software',
+      'https://www.careerpilot.software',
+      'http://localhost:3000',
+      'http://localhost:3001',
+    ].join(' ');
+
     res.set({
       'Content-Type': 'application/pdf',
       'Content-Length': String(pdfBytes.length),
       'Content-Disposition': `inline; filename="${encodeURIComponent(note.title)}.pdf"`,
-      // Allow same-origin iframe — deny all cross-origin framing
-      'X-Frame-Options': 'SAMEORIGIN',
+      // Explicitly allow our app origin to frame this response
+      'Content-Security-Policy': `frame-ancestors ${frameAncestors}`,
       // No caching — token in URL means each request is unique
       'Cache-Control': 'no-store, no-cache',
       'X-Content-Type-Options': 'nosniff',

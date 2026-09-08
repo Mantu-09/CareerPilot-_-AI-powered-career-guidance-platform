@@ -22,9 +22,22 @@ app.set('trust proxy', 1);
 app.disable('x-powered-by');
 
 // ─── Security headers ─────────────────────────────────────────────────────────
+// frame-ancestors must explicitly include our app origin so the PDF viewer
+// iframe (served from this service) can be embedded on careerpilot.software.
+const FRAME_ANCESTORS = isProd
+  ? ["'self'", 'https://careerpilot.software', 'https://www.careerpilot.software']
+  : ["'self'", 'http://localhost:3000', 'http://localhost:3001'];
+
 app.use(
   helmet({
-    contentSecurityPolicy: isProd ? undefined : false,
+    contentSecurityPolicy: {
+      directives: {
+        // Keep Helmet's safe defaults for all other directives
+        ...helmet.contentSecurityPolicy.getDefaultDirectives(),
+        // Override frame-ancestors to allow our app to embed the PDF proxy
+        frameAncestors: FRAME_ANCESTORS,
+      },
+    },
     hsts: isProd ? { maxAge: 31536000, includeSubDomains: true } : false,
   })
 );
