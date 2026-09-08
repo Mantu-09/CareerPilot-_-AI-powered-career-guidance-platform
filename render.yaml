@@ -7,6 +7,8 @@
 #
 # Embedded modules (all run in one Node.js process):
 #   auth, papers, study-groups, notes, accommodation, ai
+#
+# Last updated: 2026-09-08 — fix CORS + rebuild frontend with correct API URLs
 # ─────────────────────────────────────────────────────────────────────────────
 
 services:
