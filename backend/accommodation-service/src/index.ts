@@ -47,6 +47,7 @@ app.use(cors({
     : true,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With'],
   maxAge: 86400,
 }));
 
@@ -128,9 +129,7 @@ const startServer = async () => {
 
     const io = new SocketIOServer(server, {
       cors: {
-        origin: isProduction
-          ? String(config.corsOrigin || '').split(',').map((o: string) => o.trim())
-          : true,
+        origin: isProduction ? PROD_ORIGINS : true,
         methods: ['GET', 'POST'],
         credentials: true,
       },
