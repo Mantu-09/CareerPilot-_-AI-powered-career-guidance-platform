@@ -89,7 +89,8 @@ const RentMateNav: React.FC = () => {
         <nav className="flex items-center gap-1 overflow-x-auto scrollbar-none" aria-label="RentMate navigation">
           {tabs.map((tab) => {
             const active = isActive(tab.path);
-            const badgeCount = 'badgeKey' in tab && tab.badgeKey ? badges[tab.badgeKey] : 0;
+            const badgeKey = ('badgeKey' in tab ? (tab as any).badgeKey : undefined) as keyof BadgeCounts | undefined;
+            const badgeCount = badgeKey ? badges[badgeKey] : 0;
 
             // "My Profile" tab gets a special indigo pill style to stand out
             const isMyProfile = tab.path === '/rentmate/my-profile';
