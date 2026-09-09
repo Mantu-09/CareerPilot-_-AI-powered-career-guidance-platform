@@ -125,6 +125,7 @@ const Navbar: React.FC = () => {
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const menuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const userMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, logout } = useAuth();
@@ -312,7 +313,16 @@ const Navbar: React.FC = () => {
                 </Link>
 
                 {isAuthenticated && user && (
-                  <div className="relative" onMouseEnter={() => setShowUserMenu(true)} onMouseLeave={() => setShowUserMenu(false)}>
+                  <div
+                    className="relative"
+                    onMouseEnter={() => {
+                      if (userMenuTimeoutRef.current) clearTimeout(userMenuTimeoutRef.current);
+                      setShowUserMenu(true);
+                    }}
+                    onMouseLeave={() => {
+                      userMenuTimeoutRef.current = setTimeout(() => setShowUserMenu(false), 150);
+                    }}
+                  >
                     <button className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-slate-800 transition-all duration-200">
                       <div className="relative">
                         <div className="w-8 h-8 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
@@ -323,69 +333,71 @@ const Navbar: React.FC = () => {
                       <ChevronDown className={`w-4 h-4 text-slate-400 transition-transform duration-200 ${showUserMenu ? 'rotate-180' : ''}`} />
                     </button>
                     
-                    
-                      {showUserMenu && (
-                        <div className="absolute right-0 top-full mt-2 w-64 bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border dark:border-gray-700 border-slate-100 dark:border-gray-700 overflow-hidden">
+                    {/* pt-2 instead of mt-2 keeps the hover area continuous — no gap for mouse to leave */}
+                    {showUserMenu && (
+                      <div className="absolute right-0 top-full pt-2 w-64">
+                        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-xl dark:shadow-gray-900/40 border dark:border-gray-700 border-slate-100 overflow-hidden">
                           <div className="px-4 py-3 bg-gradient-to-r from-indigo-500 to-purple-600">
                             <p className="font-semibold text-white">{user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'User'}</p>
                             <p className="text-sm text-white/70 truncate">{user.email}</p>
                           </div>
                           <div className="p-2">
                             {isAdminRole(user.role) && (
-                              <Link to="/admin" className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/50 rounded-lg transition-colors mb-1">
+                              <Link to="/admin" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 rounded-lg transition-colors mb-1">
                                 <Shield className="w-4 h-4" />
                                 <span className="font-medium text-sm">Admin Dashboard</span>
                               </Link>
                             )}
                             {(user.role === 'teacher' || user.role === 'teacher_pending') && (
-                              <Link to="/teacher" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 dark:bg-indigo-900/40 dark:hover:bg-indigo-900/50 rounded-lg transition-colors mb-1">
+                              <Link to="/teacher" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 hover:bg-indigo-100 dark:hover:bg-indigo-900/40 rounded-lg transition-colors mb-1">
                                 <GraduationCap className="w-4 h-4" />
                                 <span className="font-medium text-sm">Teacher Portal</span>
                               </Link>
                             )}
                             {user.role === 'counselor' && (
-                              <Link to="/counselor" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-100 dark:hover:bg-teal-900/40 dark:bg-teal-900/40 dark:hover:bg-teal-900/50 rounded-lg transition-colors mb-1">
+                              <Link to="/counselor" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-100 dark:hover:bg-teal-900/40 rounded-lg transition-colors mb-1">
                                 <Users className="w-4 h-4" />
                                 <span className="font-medium text-sm">Counselor Portal</span>
                               </Link>
                             )}
                             {user.role === 'pg_owner' && (
-                              <Link to="/pg-owner" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/30 hover:bg-orange-100 dark:hover:bg-orange-900/40 dark:bg-orange-900/40 dark:hover:bg-orange-900/50 rounded-lg transition-colors mb-1">
+                              <Link to="/pg-owner" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-orange-700 dark:text-orange-400 bg-orange-50 dark:bg-orange-900/30 hover:bg-orange-100 dark:hover:bg-orange-900/40 rounded-lg transition-colors mb-1">
                                 <Building2 className="w-4 h-4" />
                                 <span className="font-medium text-sm">PG Owner Portal</span>
                               </Link>
                             )}
-                            <Link to="/profile" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                            <Link to="/profile" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <User className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">My Profile</span>
                             </Link>
-                            <Link to="/dashboard" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                            <Link to="/dashboard" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <BarChart2 className="w-4 h-4 text-blue-400" />
                               <span className="text-sm">My Dashboard</span>
                             </Link>
-                            <Link to="/rentmate/my-profile" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 dark:bg-indigo-900/30 dark:hover:bg-indigo-900/20 rounded-lg transition-colors">
+                            <Link to="/rentmate/my-profile" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-colors">
                               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                               <span className="text-sm font-medium">My RentMate Profile</span>
                             </Link>
-                            <Link to="/settings" className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30 dark:hover:bg-gray-700 rounded-lg transition-colors">
+                            <Link to="/settings" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-700 rounded-lg transition-colors">
                               <Settings className="w-4 h-4 text-slate-400" />
                               <span className="text-sm">Settings</span>
                             </Link>
                             {user.role === 'student' && (
-                              <Link to="/home-tutors/register" className="flex items-center gap-3 px-3 py-2.5 text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-100 dark:hover:bg-teal-900/40 dark:bg-teal-900/40 dark:hover:bg-teal-900/50 rounded-lg transition-colors mt-1">
+                              <Link to="/home-tutors/register" onClick={() => setShowUserMenu(false)} className="flex items-center gap-3 px-3 py-2.5 text-teal-700 dark:text-teal-400 bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-100 dark:hover:bg-teal-900/40 rounded-lg transition-colors mt-1">
                                 <BookOpen className="w-4 h-4" />
                                 <span className="text-sm font-medium">Become a Tutor</span>
                               </Link>
                             )}
                           </div>
-                          <div className="border-t dark:border-gray-700 border-slate-100 dark:border-gray-700 p-2">
-                            <button onClick={() => { logout(); navigate('/'); setShowUserMenu(false); }} className="flex items-center gap-3 px-3 py-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 dark:bg-rose-900/30 dark:hover:bg-rose-900/30 rounded-lg transition-colors w-full">
+                          <div className="border-t dark:border-gray-700 border-slate-100 p-2">
+                            <button onClick={() => { logout(); navigate('/'); setShowUserMenu(false); }} className="flex items-center gap-3 px-3 py-2.5 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-900/30 rounded-lg transition-colors w-full">
                               <LogOut className="w-4 h-4" />
                               <span className="text-sm font-medium">Sign Out</span>
                             </button>
                           </div>
                         </div>
-                      )}
+                      </div>
+                    )}
                     
                   </div>
                 )}
