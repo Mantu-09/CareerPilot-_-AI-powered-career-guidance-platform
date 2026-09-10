@@ -27,6 +27,9 @@
 
     { "source": "/sitemap-blog.xml", "destination": "/sitemap-blog.xml" },
 
+    { "source": "/sw.mjs", "destination": "/sw.mjs" },
+    { "source": "/sw.js", "destination": "/sw.js" },
+
     { "source": "/colleges", "destination": "/colleges/index.html" },
     { "source": "/teachers", "destination": "/teachers/index.html" },
     { "source": "/home-tutors", "destination": "/home-tutors/index.html" },
@@ -65,6 +68,14 @@
     { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
+    {
+      "source": "/sw.mjs",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
     {
       "source": "/static/:path*",
       "headers": [
