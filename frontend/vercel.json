@@ -1,8 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-
-  "_comment": "DEPLOYMENT ARCHITECTURE: Frontend → Vercel (careerpilot.software) | Backend → Render (careerpilot-apii.onrender.com). See render.yaml in project root for backend config.",
-
   "framework": "vite",
   "buildCommand": "CI=false npm run build:nocheck",
   "outputDirectory": "build",
