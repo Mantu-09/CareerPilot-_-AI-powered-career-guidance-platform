@@ -14,6 +14,13 @@ console.log(`[SW] CareerPilot Service Worker ${SW_VERSION}`);
 skipWaiting();
 clientsClaim();
 
+// Listen for SKIP_WAITING message from the page's recovery script
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 // Remove precaches from old SW versions so stale assets don't block the new SW
 cleanupOutdatedCaches();
 
