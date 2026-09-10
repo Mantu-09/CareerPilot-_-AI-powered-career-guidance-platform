@@ -122,6 +122,40 @@
          crossorigin="anonymous"></script>
   </head>
   <body>
+    <!-- ══════════════════════════════════════════════════════════════════════
+         SW Recovery: Force-update stale service workers.
+         After the Render build failure, users' browsers still have the old SW
+         cached which throws "no-response" in a loop, blocking the page.
+         This inline script runs on the raw HTML (even if SW failed to respond
+         on a previous load, the browser still has this HTML cached or fetches
+         it directly on hard refresh). It forces the SW to update immediately.
+         ══════════════════════════════════════════════════════════════════════ -->
+    <script>
+      (function() {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations().then(function(registrations) {
+            registrations.forEach(function(reg) {
+              // Force the SW to check for updates right now
+              reg.update().catch(function() {});
+              // If the SW has a waiting worker, skip waiting and activate it
+              if (reg.waiting) {
+                reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+              }
+            });
+          }).catch(function() {});
+
+          // Listen for new SW becoming active — reload the page once
+          var refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', function() {
+            if (!refreshing) {
+              refreshing = true;
+              window.location.reload();
+            }
+          });
+        }
+      })();
+    </script>
+
     <noscript>
       <div style="padding: 2rem; text-align: center; font-family: sans-serif;">
         <h1>CareerPilot - AI Career Guidance for Indian Students</h1>
