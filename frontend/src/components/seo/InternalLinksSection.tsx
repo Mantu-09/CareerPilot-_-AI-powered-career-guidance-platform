@@ -114,15 +114,6 @@ const INTERNAL_LINKS: Record<string, InternalLinkConfig> = {
       { path: '/jobs',          anchor: 'Track job and internship opportunities' },
     ]
   },
-  '/jobs': {
-    heading: 'Boost Your Career',
-    links: [
-      { path: '/counselors',    anchor: 'Get career guidance from expert counselors' },
-      { path: '/assessment',    anchor: 'Discover your career strengths' },
-      { path: '/colleges',      anchor: 'Explore colleges for skill upgrades' },
-      { path: '/papers',        anchor: 'Prepare for placement exam papers' },
-    ]
-  },
   '/coaching': {
     heading: 'Related Resources',
     links: [
