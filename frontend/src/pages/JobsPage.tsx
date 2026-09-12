@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -13,16 +13,24 @@ import {
   AlertCircle,
   GraduationCap,
   CheckCircle,
-  ArrowRight,
   IndianRupee,
   Sparkles,
   ExternalLink,
   Trash2,
   Timer,
-  LayoutList
+  LayoutList,
+  BookOpen,
+  Users,
+  Mail,
+  Phone,
+  Award,
+  Zap,
+  Coffee,
+  Target,
+  ChevronRight,
+  Info,
+  MonitorPlay
 } from 'lucide-react';
-import Navbar from '../components/layout/Navbar';
-import Footer from '../components/layout/Footer';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 import { getSEOMetadata, useSEO } from '../seo';
@@ -40,6 +48,7 @@ interface Job {
   responsibilities: string[];
   requirements: string[];
   skills: string[];
+  qualifications: string[];
   experience: string;
   salaryMin?: number;
   salaryMax?: number;
@@ -47,13 +56,26 @@ interface Job {
   currency: string;
   location: string;
   locationType: 'remote' | 'onsite' | 'hybrid';
+  city?: string;
+  state?: string;
+  country?: string;
   duration?: string;
   openings: number;
   applicationDeadline?: string;
   startDate?: string;
   benefits: string[];
   perks: string[];
+  workingDays?: string;
+  workingHours?: string;
   industry: string;
+  department?: string;
+  educationLevel?: string[];
+  targetCourses?: string[];
+  eligibilityCriteria?: string;
+  applicationProcess?: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  tags?: string[];
   isFeatured: boolean;
   isUrgent: boolean;
   applyLink?: string;
@@ -343,9 +365,7 @@ const JobsPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Navbar />
-
+    <>
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white py-16">
         <div className="container mx-auto px-4">
@@ -844,182 +864,141 @@ const JobsPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Job Details Modal */}
+      {/* ── Modern Job Details Modal ── */}
       <AnimatePresence>
         {showJobModal && selectedJob && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 p-0 sm:p-4"
             onClick={() => setShowJobModal(false)}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-hidden"
+              initial={{ scale: 0.95, opacity: 0, y: 30 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 30 }}
+              transition={{ type: 'spring', damping: 28, stiffness: 300 }}
+              className="bg-white dark:bg-gray-900 rounded-t-3xl sm:rounded-2xl w-full max-w-2xl max-h-[95vh] sm:max-h-[90vh] overflow-hidden flex flex-col shadow-2xl"
               onClick={e => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b dark:border-gray-700">
-                <div className="flex items-center gap-4">
-                  <div className="w-14 h-14 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
-                    <Building2 className="text-indigo-600 dark:text-indigo-400" size={28} />
+              {/* ── Header ── */}
+              <div className="relative bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 p-6 pb-8 flex-shrink-0">
+                <button
+                  onClick={() => setShowJobModal(false)}
+                  className="absolute top-4 right-4 p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors"
+                >
+                  <X size={18} />
+                </button>
+
+                <div className="flex items-start gap-4 pr-10">
+                  <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center flex-shrink-0 ring-2 ring-white/30">
+                    <Building2 className="text-white" size={28} />
                   </div>
-                  <div>
-                    <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedJob.title}</h2>
-                    <p className="text-gray-600 dark:text-gray-400">{selectedJob.company}</p>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      {selectedJob.isFeatured && (
+                        <span className="px-2 py-0.5 bg-yellow-400/20 border border-yellow-300/40 text-yellow-200 text-xs font-semibold rounded-full flex items-center gap-1">
+                          <Star size={10} />Featured
+                        </span>
+                      )}
+                      {selectedJob.isUrgent && (
+                        <span className="px-2 py-0.5 bg-red-400/20 border border-red-300/40 text-red-200 text-xs font-semibold rounded-full flex items-center gap-1 animate-pulse">
+                          <Zap size={10} />Urgent Hiring
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="text-xl font-bold text-white leading-tight">{selectedJob.title}</h2>
+                    <p className="text-indigo-200 mt-0.5 flex items-center gap-1.5">
+                      <Building2 size={13} />
+                      {selectedJob.company}
+                    </p>
                   </div>
                 </div>
-                <button onClick={() => setShowJobModal(false)} className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg">
-                  <X size={24} />
-                </button>
+
+                {/* Quick stats row */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+                  {[
+                    {
+                      icon: <MapPin size={14} />,
+                      label: 'Location',
+                      value: selectedJob.location || '—',
+                      sub: selectedJob.locationType
+                    },
+                    {
+                      icon: <IndianRupee size={14} />,
+                      label: 'Salary',
+                      value: formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency)
+                    },
+                    {
+                      icon: <Clock size={14} />,
+                      label: 'Experience',
+                      value: selectedJob.experience
+                    },
+                    {
+                      icon: <Users size={14} />,
+                      label: 'Openings',
+                      value: String(selectedJob.openings)
+                    }
+                  ].map((stat, i) => (
+                    <div key={i} className="bg-white/10 rounded-xl p-3 backdrop-blur-sm">
+                      <div className="flex items-center gap-1 text-indigo-200 mb-1">
+                        {stat.icon}
+                        <span className="text-xs">{stat.label}</span>
+                      </div>
+                      <p className="text-white font-semibold text-sm truncate">{stat.value}</p>
+                      {stat.sub && <p className="text-indigo-300 text-xs capitalize">{stat.sub}</p>}
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="p-6 overflow-y-auto max-h-[calc(90vh-200px)] space-y-6">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Location</p>
-                    <p className="font-medium dark:text-white">{selectedJob.location}</p>
-                    <p className="text-sm text-gray-400 capitalize">{selectedJob.locationType}</p>
-                  </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Salary</p>
-                    <p className="font-medium dark:text-white">{formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency)}</p>
-                  </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Experience</p>
-                    <p className="font-medium dark:text-white">{selectedJob.experience}</p>
-                  </div>
-                  <div className="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
-                    <p className="text-sm text-gray-500 dark:text-gray-400">Openings</p>
-                    <p className="font-medium dark:text-white">{selectedJob.openings}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  <span className={`px-3 py-1 text-sm font-medium rounded-full ${getTypeBadge(selectedJob.type)}`}>
-                    {selectedJob.type.replace('-', ' ')}
+              {/* ── Tag pills (pulled up to overlap header) ── */}
+              <div className="px-6 -mt-4 flex flex-wrap gap-2 flex-shrink-0">
+                <span className={`px-3 py-1 text-xs font-semibold rounded-full shadow-sm ${getTypeBadge(selectedJob.type)}`}>
+                  {selectedJob.type.replace('-', ' ')}
+                </span>
+                <span className="px-3 py-1 text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                  {selectedJob.category}
+                </span>
+                <span className="px-3 py-1 text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                  {selectedJob.industry}
+                </span>
+                {selectedJob.department && (
+                  <span className="px-3 py-1 text-xs bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-full shadow-sm border border-gray-200 dark:border-gray-700">
+                    {selectedJob.department}
                   </span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full">{selectedJob.category}</span>
-                  <span className="px-3 py-1 text-sm bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full">{selectedJob.industry}</span>
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2">About the Role</h3>
-                  <p className="text-gray-600 dark:text-gray-400 whitespace-pre-wrap">{selectedJob.description}</p>
-                </div>
-
-                {selectedJob.responsibilities.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Responsibilities</h3>
-                    <ul className="space-y-2">
-                      {selectedJob.responsibilities.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
-                          <CheckCircle className="text-green-500 flex-shrink-0 mt-0.5" size={16} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
                 )}
+              </div>
 
-                {selectedJob.requirements.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Requirements</h3>
-                    <ul className="space-y-2">
-                      {selectedJob.requirements.map((item, i) => (
-                        <li key={i} className="flex items-start gap-2 text-gray-600 dark:text-gray-300">
-                          <CheckCircle className="text-indigo-500 flex-shrink-0 mt-0.5" size={16} />
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
+              {/* ── Scrollable body ── */}
+              <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
 
-                {selectedJob.skills.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Skills Required</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedJob.skills.map((skill, i) => (
-                        <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-sm">{skill}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {selectedJob.benefits.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-2">Benefits</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedJob.benefits.map((benefit, i) => (
-                        <span key={i} className="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-sm">{benefit}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Custom Fields / Additional Information */}
-                {selectedJob.customFields && selectedJob.customFields.length > 0 && (
-                  <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
-                      <LayoutList className="text-indigo-500" size={18} />
-                      Additional Information
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {selectedJob.customFields.map((field, i) => (
-                        <div key={i} className="flex flex-col p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
-                          <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-1">{field.label}</span>
-                          <span className="text-sm font-medium text-gray-800 dark:text-white">{field.value}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Deadline — color-coded urgency card */}
+                {/* ── Application Deadline banner ── */}
                 {selectedJob.applicationDeadline && (() => {
                   const dl = getDeadlineInfo(selectedJob.applicationDeadline);
                   if (!dl) return null;
-                  const bgStyles: Record<string, string> = {
-                    closed:   'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
-                    critical: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800',
-                    warning:  'bg-amber-50 dark:bg-amber-900/20 border-amber-200 dark:border-amber-700',
-                    ok:       'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-700',
+                  const cfg: Record<string, { bg: string; border: string; text: string; sub: string; iconBg: string }> = {
+                    closed:   { bg: 'bg-red-50 dark:bg-red-900/20',     border: 'border-red-200 dark:border-red-800',       text: 'text-red-800 dark:text-red-200',       sub: 'text-red-600 dark:text-red-300',       iconBg: 'bg-red-100 dark:bg-red-900/40' },
+                    critical: { bg: 'bg-red-50 dark:bg-red-900/20',     border: 'border-red-200 dark:border-red-800',       text: 'text-red-800 dark:text-red-200',       sub: 'text-red-600 dark:text-red-300',       iconBg: 'bg-red-100 dark:bg-red-900/40' },
+                    warning:  { bg: 'bg-amber-50 dark:bg-amber-900/20', border: 'border-amber-200 dark:border-amber-700',   text: 'text-amber-800 dark:text-amber-200',   sub: 'text-amber-700 dark:text-amber-300',   iconBg: 'bg-amber-100 dark:bg-amber-900/40' },
+                    ok:       { bg: 'bg-emerald-50 dark:bg-emerald-900/20', border: 'border-emerald-200 dark:border-emerald-700', text: 'text-emerald-800 dark:text-emerald-200', sub: 'text-emerald-700 dark:text-emerald-300', iconBg: 'bg-emerald-100 dark:bg-emerald-900/40' },
                   };
-                  const textStyles: Record<string, string> = {
-                    closed:   'text-red-800 dark:text-red-200',
-                    critical: 'text-red-800 dark:text-red-200',
-                    warning:  'text-amber-800 dark:text-amber-200',
-                    ok:       'text-emerald-800 dark:text-emerald-200',
-                  };
-                  const subStyles: Record<string, string> = {
-                    closed:   'text-red-600 dark:text-red-300',
-                    critical: 'text-red-600 dark:text-red-300',
-                    warning:  'text-amber-700 dark:text-amber-300',
-                    ok:       'text-emerald-700 dark:text-emerald-300',
-                  };
-                  const iconBg: Record<string, string> = {
-                    closed:   'bg-red-100 dark:bg-red-900/40',
-                    critical: 'bg-red-100 dark:bg-red-900/40',
-                    warning:  'bg-amber-100 dark:bg-amber-900/40',
-                    ok:       'bg-emerald-100 dark:bg-emerald-900/40',
-                  };
+                  const c = cfg[dl.urgency];
                   return (
-                    <div className={`p-4 rounded-xl border-2 flex items-center gap-4 ${bgStyles[dl.urgency]}`}>
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${iconBg[dl.urgency]}`}>
-                        <Timer size={22} className={subStyles[dl.urgency]} />
+                    <div className={`p-4 rounded-2xl border-2 flex items-center gap-4 ${c.bg} ${c.border}`}>
+                      <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${c.iconBg}`}>
+                        <Timer size={20} className={c.sub} />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className={`text-xs font-semibold uppercase tracking-wide mb-0.5 ${subStyles[dl.urgency]}`}>
+                        <p className={`text-xs font-bold uppercase tracking-widest mb-0.5 ${c.sub}`}>
                           {dl.urgency === 'closed' ? 'Applications Closed' : 'Application Deadline'}
                         </p>
-                        <p className={`font-bold text-base ${textStyles[dl.urgency]}`}>
+                        <p className={`font-bold text-sm ${c.text}`}>
                           {new Date(selectedJob.applicationDeadline).toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                         </p>
                         {dl.urgency !== 'closed' && (
-                          <p className={`text-sm font-bold mt-0.5 ${dl.urgency === 'critical' ? 'animate-pulse' : ''} ${subStyles[dl.urgency]}`}>
+                          <p className={`text-xs font-bold mt-0.5 ${dl.urgency === 'critical' ? 'animate-pulse' : ''} ${c.sub}`}>
                             ⏰ {dl.label}
                           </p>
                         )}
@@ -1028,41 +1007,326 @@ const JobsPage: React.FC = () => {
                   );
                 })()}
 
+                {/* ── About the Role ── */}
+                {selectedJob.description && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                        <Info size={14} className="text-indigo-600 dark:text-indigo-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">About the Role</h3>
+                    </div>
+                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed whitespace-pre-wrap bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
+                      {selectedJob.description}
+                    </p>
+                  </section>
+                )}
+
+                {/* ── Responsibilities ── */}
+                {selectedJob.responsibilities?.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-green-100 dark:bg-green-900/40 flex items-center justify-center">
+                        <CheckCircle size={14} className="text-green-600 dark:text-green-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Responsibilities</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      {selectedJob.responsibilities.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                          <ChevronRight className="text-green-500 flex-shrink-0 mt-0.5" size={15} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {/* ── Requirements ── */}
+                {selectedJob.requirements?.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
+                        <Target size={14} className="text-blue-600 dark:text-blue-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Requirements</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      {selectedJob.requirements.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                          <ChevronRight className="text-blue-500 flex-shrink-0 mt-0.5" size={15} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {/* ── Qualifications ── */}
+                {selectedJob.qualifications?.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center">
+                        <Award size={14} className="text-purple-600 dark:text-purple-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Qualifications</h3>
+                    </div>
+                    <ul className="space-y-2">
+                      {selectedJob.qualifications.map((item, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                          <ChevronRight className="text-purple-500 flex-shrink-0 mt-0.5" size={15} />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+
+                {/* ── Skills Required ── */}
+                {selectedJob.skills?.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                        <Zap size={14} className="text-indigo-600 dark:text-indigo-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Skills Required</h3>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedJob.skills.map((skill, i) => (
+                        <span key={i} className="px-3 py-1 bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 rounded-full text-xs font-medium border border-indigo-100 dark:border-indigo-800">
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* ── Education & Eligibility ── */}
+                {((selectedJob.educationLevel && selectedJob.educationLevel.length > 0) ||
+                  (selectedJob.targetCourses && selectedJob.targetCourses.length > 0) ||
+                  selectedJob.eligibilityCriteria) && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center">
+                        <GraduationCap size={14} className="text-amber-600 dark:text-amber-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Education & Eligibility</h3>
+                    </div>
+                    <div className="bg-amber-50 dark:bg-amber-900/10 border border-amber-100 dark:border-amber-900/30 rounded-xl p-4 space-y-3">
+                      {selectedJob.educationLevel && selectedJob.educationLevel.length > 0 && (
+                        <div>
+                          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1.5">Education Level</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {selectedJob.educationLevel.map((edu, i) => (
+                              <span key={i} className="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 rounded-lg text-xs font-medium">
+                                {edu}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {selectedJob.targetCourses && selectedJob.targetCourses.length > 0 && (
+                        <div>
+                          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1.5">Target Courses</p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {selectedJob.targetCourses.map((course, i) => (
+                              <span key={i} className="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 rounded-lg text-xs font-medium">
+                                {course}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                      {selectedJob.eligibilityCriteria && (
+                        <div>
+                          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-1">Eligibility Criteria</p>
+                          <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{selectedJob.eligibilityCriteria}</p>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* ── Work Details ── */}
+                {(selectedJob.workingDays || selectedJob.workingHours || selectedJob.duration || selectedJob.startDate) && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center">
+                        <MonitorPlay size={14} className="text-cyan-600 dark:text-cyan-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Work Details</h3>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      {selectedJob.workingDays && (
+                        <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Working Days</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">{selectedJob.workingDays}</p>
+                        </div>
+                      )}
+                      {selectedJob.workingHours && (
+                        <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Working Hours</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">{selectedJob.workingHours}</p>
+                        </div>
+                      )}
+                      {selectedJob.duration && (
+                        <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Duration</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">{selectedJob.duration}</p>
+                        </div>
+                      )}
+                      {selectedJob.startDate && (
+                        <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+                          <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">Start Date</p>
+                          <p className="text-sm font-semibold text-gray-900 dark:text-white">
+                            {new Date(selectedJob.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* ── Benefits & Perks ── */}
+                {((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-green-100 dark:bg-green-900/40 flex items-center justify-center">
+                        <Coffee size={14} className="text-green-600 dark:text-green-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Benefits & Perks</h3>
+                    </div>
+                    {selectedJob.benefits?.length > 0 && (
+                      <div className="mb-3">
+                        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">Benefits</p>
+                        <div className="flex flex-wrap gap-2">
+                          {selectedJob.benefits.map((benefit, i) => (
+                            <span key={i} className="px-3 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium border border-green-100 dark:border-green-800">
+                              ✓ {benefit}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    {selectedJob.perks?.length > 0 && (
+                      <div>
+                        <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">Perks</p>
+                        <div className="flex flex-wrap gap-2">
+                          {selectedJob.perks.map((perk, i) => (
+                            <span key={i} className="px-3 py-1 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-xs font-medium border border-teal-100 dark:border-teal-800">
+                              🎁 {perk}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </section>
+                )}
+
+                {/* ── Application Process ── */}
+                {selectedJob.applicationProcess && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center">
+                        <BookOpen size={14} className="text-violet-600 dark:text-violet-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Application Process</h3>
+                    </div>
+                    <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-violet-50 dark:bg-violet-900/10 border border-violet-100 dark:border-violet-900/30 rounded-xl p-4">
+                      {selectedJob.applicationProcess}
+                    </p>
+                  </section>
+                )}
+
+                {/* ── Custom Fields / Additional Information ── */}
+                {selectedJob.customFields && selectedJob.customFields.length > 0 && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center">
+                        <LayoutList size={14} className="text-indigo-600 dark:text-indigo-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Additional Information</h3>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {selectedJob.customFields.map((field, i) => (
+                        <div key={i} className="flex flex-col p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
+                          <span className="text-xs font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-wide mb-1">{field.label}</span>
+                          <span className="text-sm font-medium text-gray-800 dark:text-white">{field.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {/* ── Contact Information ── */}
+                {(selectedJob.contactEmail || selectedJob.contactPhone) && (
+                  <section>
+                    <div className="flex items-center gap-2 mb-3">
+                      <div className="w-7 h-7 rounded-lg bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center">
+                        <Mail size={14} className="text-orange-600 dark:text-orange-400" />
+                      </div>
+                      <h3 className="font-bold text-gray-900 dark:text-white">Contact Information</h3>
+                    </div>
+                    <div className="bg-orange-50 dark:bg-orange-900/10 border border-orange-100 dark:border-orange-900/30 rounded-xl p-4 space-y-2">
+                      {selectedJob.contactEmail && (
+                        <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                          <Mail size={14} className="text-orange-500 flex-shrink-0" />
+                          <a href={`mailto:${selectedJob.contactEmail}`} className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+                            {selectedJob.contactEmail}
+                          </a>
+                        </div>
+                      )}
+                      {selectedJob.contactPhone && (
+                        <div className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
+                          <Phone size={14} className="text-orange-500 flex-shrink-0" />
+                          <a href={`tel:${selectedJob.contactPhone}`} className="hover:text-orange-600 dark:hover:text-orange-400 transition-colors">
+                            {selectedJob.contactPhone}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* ── External Apply Note ── */}
                 {selectedJob.applyLink && (
-                  <div className="p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-lg flex items-center gap-3">
-                    <ExternalLink className="text-indigo-600 dark:text-indigo-400 flex-shrink-0" size={20} />
+                  <div className="p-4 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-200 dark:border-indigo-800 rounded-xl flex items-center gap-3">
+                    <ExternalLink className="text-indigo-600 dark:text-indigo-400 flex-shrink-0" size={18} />
                     <p className="text-sm text-indigo-700 dark:text-indigo-300">
                       This job is hosted on <strong>{selectedJob.company}</strong>'s career page. Clicking "Apply Now" will open it in a new tab.
                     </p>
                   </div>
                 )}
+
+                {/* Bottom spacer */}
+                <div className="h-2" />
               </div>
 
-              <div className="flex items-center justify-between p-6 border-t dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
-                <div className="text-sm text-gray-500 dark:text-gray-400">
-                  Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString() : 'Recently'}
+              {/* ── Footer ── */}
+              <div className="flex items-center justify-between px-6 py-4 border-t dark:border-gray-800 bg-gray-50 dark:bg-gray-900/80 flex-shrink-0">
+                <div className="text-xs text-gray-400 dark:text-gray-500">
+                  Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}
                 </div>
                 {isApplied(selectedJob.id) ? (
-                  <span className="px-6 py-3 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg flex items-center gap-2">
-                    <CheckCircle size={18} />
+                  <span className="px-5 py-2.5 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-xl flex items-center gap-2 text-sm font-semibold">
+                    <CheckCircle size={16} />
                     Applied
                   </span>
                 ) : isJobClosed(selectedJob) ? (
-                  <span className="px-6 py-3 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-lg flex items-center gap-2 cursor-not-allowed">
-                    <X size={18} />
+                  <span className="px-5 py-2.5 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 rounded-xl flex items-center gap-2 text-sm font-semibold cursor-not-allowed">
+                    <X size={16} />
                     Applications Closed
                   </span>
                 ) : (
                   <button
                     onClick={() => { setShowJobModal(false); handleApplyClick(selectedJob); }}
-                    className="px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors flex items-center gap-2"
+                    className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 active:scale-95 transition-all flex items-center gap-2 text-sm font-semibold shadow-lg shadow-indigo-500/25"
                   >
                     Apply Now
-                    <ExternalLink size={16} />
+                    <ExternalLink size={15} />
                   </button>
                 )}
               </div>
-
             </motion.div>
           </motion.div>
         )}
@@ -1209,9 +1473,7 @@ const JobsPage: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <Footer />
-    </div>
+    </>
   );
 };
 
