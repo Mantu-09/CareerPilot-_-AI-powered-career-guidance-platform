@@ -75,5 +75,18 @@ export default defineConfig(({ mode }): UserConfig => {
 
     // Move public dir reference — Vite reads from public/ by default
     publicDir: 'public',
+
+    // Vitest configuration
+    test: {
+      globals: true,           // expose describe/it/expect globally (vitest v5 default: false)
+      environment: 'node',     // node environment (sanitizeHtml tests need no DOM)
+      exclude: [
+        '**/node_modules/**',
+        '**/dist/**',
+        '**/build/**',
+        '**/tests/e2e/**',     // Playwright e2e tests — run separately via playwright
+        '**/*.spec.ts',        // .spec files are Playwright convention
+      ],
+    },
   };
 });
