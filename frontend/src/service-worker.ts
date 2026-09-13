@@ -8,6 +8,7 @@ import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategi
 declare const self: ServiceWorkerGlobalScope;
 
 // Take control immediately on install
+self.skipWaiting();
 clientsClaim();
 
 // Precache all static assets injected by InjectManifest
