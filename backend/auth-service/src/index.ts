@@ -608,6 +608,23 @@ io.on('connection', (socket: any) => {
       logger.warn('⚠️ Notes migration skipped:', notesErr.message);
     }
 
+    // Add ppo_offer column to jobs table if it doesn't exist (022_jobs_ppo_offer)
+    try {
+      await sequelize.query(`
+        DO $$ BEGIN
+          IF NOT EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_name='jobs' AND column_name='ppo_offer'
+          ) THEN
+            ALTER TABLE jobs ADD COLUMN ppo_offer VARCHAR(500);
+          END IF;
+        END $$;
+      `);
+      logger.info('✅ Jobs ppo_offer column ensured (022_jobs_ppo_offer)');
+    } catch (ppoErr: any) {
+      logger.warn('⚠️ Jobs ppo_offer migration skipped:', ppoErr.message);
+    }
+
     // Sync database tables (includes new dashboard models)
     await sequelize.sync();
     // Ensure dashboard tables exist
