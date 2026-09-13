@@ -54,6 +54,7 @@ export interface JobAttributes {
   isUrgent: boolean;
   viewCount: number;
   applicationCount: number;
+  ppoOffer?: string;
   tags: string[];
   createdById: string;
   createdByName: string;
@@ -66,7 +67,7 @@ export interface JobCreationAttributes extends Optional<JobAttributes,
   'id' | 'companyLogo' | 'companyWebsite' | 'salaryMin' | 'salaryMax' | 
   'city' | 'state' | 'duration' | 'applicationDeadline' | 'startDate' |
   'workingDays' | 'workingHours' | 'department' | 'eligibilityCriteria' |
-  'applicationProcess' | 'contactEmail' | 'contactPhone' | 'applyLink' |
+  'applicationProcess' | 'contactEmail' | 'contactPhone' | 'applyLink' | 'ppoOffer' |
   'customFields' | 'publishedAt' | 'viewCount' | 'applicationCount' | 'createdAt' | 'updatedAt'> {}
 
 export class Job extends Model<JobAttributes, JobCreationAttributes> implements JobAttributes {
@@ -109,6 +110,7 @@ export class Job extends Model<JobAttributes, JobCreationAttributes> implements 
   public contactEmail?: string;
   public contactPhone?: string;
   public applyLink?: string;
+  public ppoOffer?: string;
   public customFields!: { label: string; value: string }[];
   public status!: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
   public isFeatured!: boolean;
@@ -311,6 +313,11 @@ Job.init(
       type: DataTypes.STRING(500),
       allowNull: true,
       field: 'apply_link',
+    },
+    ppoOffer: {
+      type: DataTypes.STRING(500),
+      allowNull: true,
+      field: 'ppo_offer',
     },
     customFields: {
       type: DataTypes.JSONB,
