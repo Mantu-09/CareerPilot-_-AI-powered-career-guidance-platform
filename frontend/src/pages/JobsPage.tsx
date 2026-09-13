@@ -79,6 +79,7 @@ interface Job {
   isFeatured: boolean;
   isUrgent: boolean;
   applyLink?: string;
+  ppoOffer?: string;
   customFields?: { label: string; value: string }[];
   publishedAt: string;
 }
@@ -1148,7 +1149,7 @@ const JobsPage: React.FC = () => {
                 )}
 
                 {/* ── Work Details ── */}
-                {(selectedJob.workingDays || selectedJob.workingHours || selectedJob.duration || selectedJob.startDate) && (
+                {(selectedJob.workingDays || selectedJob.workingHours || selectedJob.duration || selectedJob.startDate || selectedJob.ppoOffer) && (
                   <section>
                     <div className="flex items-center gap-2 mb-3">
                       <div className="w-7 h-7 rounded-lg bg-cyan-100 dark:bg-cyan-900/40 flex items-center justify-center">
@@ -1156,6 +1157,16 @@ const JobsPage: React.FC = () => {
                       </div>
                       <h3 className="font-bold text-gray-900 dark:text-white">Work Details</h3>
                     </div>
+                    {/* PPO Offer — shown prominently as full-width banner */}
+                    {selectedJob.ppoOffer && (
+                      <div className="mb-3 flex items-start gap-3 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/30 dark:to-purple-900/30 border border-indigo-200 dark:border-indigo-700 rounded-xl p-3">
+                        <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 flex items-center justify-center text-base">🏆</div>
+                        <div>
+                          <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wide mb-0.5">Full-time Offer (PPO)</p>
+                          <p className="text-sm font-bold text-gray-900 dark:text-white">{selectedJob.ppoOffer}</p>
+                        </div>
+                      </div>
+                    )}
                     <div className="grid grid-cols-2 gap-3">
                       {selectedJob.workingDays && (
                         <div className="bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
