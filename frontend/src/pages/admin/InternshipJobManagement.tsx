@@ -770,7 +770,21 @@ const InternshipJobManagement: React.FC = () => {
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div><label className={labelCls}>Experience *</label><select value={formData.experience || '0-1 years'} onChange={e => setFormData({ ...formData, experience: e.target.value })} className={inputCls}>{EXPERIENCE_LEVELS.map(e => <option key={e} value={e}>{e}</option>)}</select></div>
-                            <div><label className={labelCls}>Openings</label><input type="number" min="1" value={formData.openings || 1} onChange={e => setFormData({ ...formData, openings: Number(e.target.value) })} className={inputCls} /></div>
+                            <div>
+                              <label className={labelCls}>Openings</label>
+                              <label className="flex items-center gap-2 mb-1.5 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={!formData.openings || formData.openings === 0}
+                                  onChange={e => setFormData({ ...formData, openings: e.target.checked ? 0 : 1 })}
+                                  className="w-4 h-4 text-gray-500 border-gray-300 rounded focus:ring-gray-400"
+                                />
+                                <span className="text-xs text-gray-600 dark:text-gray-400 font-medium">Not specified by company</span>
+                              </label>
+                              {formData.openings !== 0 && formData.openings !== undefined && (
+                                <input type="number" min="1" value={formData.openings || 1} onChange={e => setFormData({ ...formData, openings: Number(e.target.value) })} className={inputCls} />
+                              )}
+                            </div>
                             <div><label className={labelCls}>Duration (internships)</label><input type="text" value={formData.duration || ''} onChange={e => setFormData({ ...formData, duration: e.target.value })} className={inputCls} placeholder="e.g., 3 months" /></div>
                           </div>
                         </div>

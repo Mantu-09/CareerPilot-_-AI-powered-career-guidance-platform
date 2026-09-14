@@ -940,7 +940,8 @@ const JobsPage: React.FC = () => {
                     {
                       icon: <Users size={14} />,
                       label: 'Openings',
-                      value: String(selectedJob.openings)
+                      value: (selectedJob.openings && selectedJob.openings > 0) ? String(selectedJob.openings) : 'Not specified',
+                      sub: (!selectedJob.openings || selectedJob.openings === 0) ? 'Not mentioned' : undefined
                     }
                   ].map((stat, i) => (
                     <div key={i} className="bg-white/10 rounded-xl p-3 backdrop-blur-sm">
