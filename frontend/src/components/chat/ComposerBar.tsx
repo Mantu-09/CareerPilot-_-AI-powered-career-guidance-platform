@@ -10,25 +10,21 @@ export interface ComposerBarProps {
   isListening: boolean;
   voiceLang: 'en-IN' | 'hi-IN';
   speechSupported: boolean;
-  /** File currently selected (null = none) */
   selectedFile: File | null;
-  /** True while the file is being analyzed by Gemini Vision */
   isAnalyzingFile: boolean;
   onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void;
   onSend: () => void;
   onKeyDown: (e: React.KeyboardEvent) => void;
   onMicToggle: () => void;
   onLangChange: (lang: 'en-IN' | 'hi-IN') => void;
-  /** Called with the selected File when the user picks one */
   onFileSelect: (file: File) => void;
-  /** Called when the user removes the selected file */
   onFileClear: () => void;
 }
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
 const ACCEPTED_TYPES = '.pdf,.jpg,.jpeg,.png,.webp';
-const MAX_FILE_BYTES = 4 * 1024 * 1024; // 4 MB
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
@@ -83,36 +79,33 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
       className="flex-shrink-0 w-full"
       style={{
         background: 'transparent',
-        paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+        paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))',
+        paddingTop: '0.5rem',
       }}
     >
-      <div className="max-w-3xl mx-auto px-4 pb-3">
+      <div className="max-w-3xl mx-auto px-4">
 
-        {/* ── File preview badge ─────────────────────────────────────────────── */}
+        {/* ── File preview badge ──────────────────────────────────────── */}
         {selectedFile && (
           <div className="flex gap-2 mb-2 px-1">
             <div
-              className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"
+              className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs"
               style={{
                 background: 'rgba(14,165,233,0.1)',
-                border: '1px solid rgba(14,165,233,0.25)',
-                color: '#93c5fd',
+                border: '1px solid rgba(14,165,233,0.2)',
+                color: '#7dd3fc',
               }}
             >
               {isAnalyzingFile ? (
-                <Loader2 className="w-3.5 h-3.5 animate-spin flex-shrink-0" />
+                <Loader2 className="w-3 h-3 animate-spin flex-shrink-0" />
               ) : (
-                <Paperclip className="w-3.5 h-3.5 flex-shrink-0" />
+                <Paperclip className="w-3 h-3 flex-shrink-0" />
               )}
               <span className="truncate font-medium max-w-[200px]">
-                {isAnalyzingFile ? 'Analyzing marksheet…' : selectedFile.name}
+                {isAnalyzingFile ? 'Analyzing…' : selectedFile.name}
               </span>
               {!isAnalyzingFile && (
-                <button
-                  onClick={onFileClear}
-                  className="ml-1 flex-shrink-0 hover:text-white transition-colors"
-                  title="Remove file"
-                >
+                <button onClick={onFileClear} className="ml-1 flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity" title="Remove file">
                   <X className="w-3 h-3" />
                 </button>
               )}
@@ -120,82 +113,73 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
           </div>
         )}
 
-        {/* ── Main composer card ─────────────────────────────────────────────── */}
+        {/* ── Main composer card — ChatGPT style ─────────────────────── */}
+        {/*
+          Design: single unified rounded card
+          - Text area fills the top section
+          - Action row sits at the bottom inside the same card
+          - No split/disconnected feel
+        */}
         <div
           style={{
-            background: '#1c1c1e',
-            borderRadius: '20px',
-            border: `1px solid ${isFocused ? 'rgba(124,58,237,0.5)' : 'rgba(255,255,255,0.08)'}`,
+            background: '#2f2f2f',
+            borderRadius: '1rem',
+            border: `1px solid ${isFocused ? 'rgba(255,255,255,0.15)' : 'rgba(255,255,255,0.08)'}`,
             boxShadow: isFocused
-              ? '0 0 0 3px rgba(124,58,237,0.12), 0 8px 32px rgba(0,0,0,0.4)'
-              : '0 4px 24px rgba(0,0,0,0.3)',
-            transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+              ? '0 0 0 2px rgba(255,255,255,0.06)'
+              : 'none',
+            transition: 'border-color 0.15s ease, box-shadow 0.15s ease',
           }}
         >
-          {/* Top row: textarea */}
-          <div className="flex items-start gap-2 px-4 pt-3.5 pb-1">
-            {/* Textarea */}
-            <div className="flex-1">
-              <textarea
-                ref={inputRef}
-                id="chat-input"
-                value={value}
-                onChange={onChange}
-                onKeyDown={onKeyDown}
-                onFocus={() => setIsFocused(true)}
-                onBlur={() => setIsFocused(false)}
-                placeholder={
-                  isListening
-                    ? '🎤 Listening… speak now'
-                    : isAnalyzingFile
-                    ? 'Analyzing your marksheet…'
-                    : 'Ask me about colleges, exams, careers…'
-                }
-                disabled={isLoading || isAnalyzingFile}
-                maxLength={4000}
-                className="w-full resize-none focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed text-[15px] leading-relaxed"
-                style={{
-                  background: 'transparent',
-                  color: '#f3f4f6',
-                  caretColor: '#a78bfa',
-                  minHeight: 28,
-                  maxHeight: 220,
-                  padding: 0,
-                  fontFamily: 'inherit',
-                }}
-                rows={1}
-                onInput={(e) => {
-                  // Auto-grow
-                  const t = e.target as HTMLTextAreaElement;
-                  t.style.height = 'auto';
-                  t.style.height = Math.min(t.scrollHeight, 220) + 'px';
-                }}
-              />
-            </div>
-          </div>
+          {/* ── Textarea row ───────────────────────────────────────────── */}
+          <textarea
+            ref={inputRef}
+            id="chat-input"
+            value={value}
+            onChange={onChange}
+            onKeyDown={onKeyDown}
+            onFocus={() => setIsFocused(true)}
+            onBlur={() => setIsFocused(false)}
+            placeholder={
+              isListening
+                ? '🎤 Listening…'
+                : isAnalyzingFile
+                ? 'Analyzing your marksheet…'
+                : 'Ask me about colleges, exams, careers…'
+            }
+            disabled={isLoading || isAnalyzingFile}
+            maxLength={4000}
+            rows={1}
+            className="w-full resize-none focus:outline-none disabled:opacity-40 disabled:cursor-not-allowed"
+            style={{
+              background: 'transparent',
+              color: '#ececec',
+              caretColor: '#a78bfa',
+              padding: '14px 16px 0px 16px',
+              minHeight: 28,
+              maxHeight: 200,
+              fontSize: 15,
+              lineHeight: '1.6',
+              fontFamily: 'inherit',
+              display: 'block',
+              overflowY: 'auto',
+            }}
+            onInput={(e) => {
+              const t = e.target as HTMLTextAreaElement;
+              t.style.height = 'auto';
+              t.style.height = Math.min(t.scrollHeight, 200) + 'px';
+            }}
+          />
 
-          {/* Bottom action row */}
-          <div className="flex items-center justify-between px-3 pb-3 pt-1">
-            {/* Left actions */}
-            <div className="flex items-center gap-1">
+          {/* ── Bottom action row ──────────────────────────────────────── */}
+          <div className="flex items-center justify-between px-3 pb-3 pt-2">
+
+            {/* Left: attach + mic */}
+            <div className="flex items-center gap-0.5">
+
               {/* Hidden file inputs */}
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={ACCEPTED_TYPES}
-                className="hidden"
-                onChange={handleFileChange}
-                id="marksheet-file-input"
-              />
-              <input
-                ref={cameraInputRef}
-                type="file"
-                accept="image/*"
-                capture="environment"
-                className="hidden"
-                onChange={handleFileChange}
-                id="marksheet-camera-input"
-              />
+              <input ref={fileInputRef} type="file" accept={ACCEPTED_TYPES} className="hidden" onChange={handleFileChange} id="marksheet-file-input" />
+              <input ref={cameraInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileChange} id="marksheet-camera-input" />
 
               {/* Attach button */}
               <div className="relative">
@@ -204,28 +188,24 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                   type="button"
                   onClick={handleAttachClick}
                   disabled={isLoading || isAnalyzingFile || !!selectedFile}
-                  className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 touch-manipulation"
-                  style={{
-                    color: selectedFile || isLoading ? '#374151' : '#6b7280',
-                    background: 'transparent',
-                  }}
+                  className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-150 touch-manipulation"
+                  style={{ color: selectedFile || isLoading ? '#4b5563' : '#8e8ea0' }}
+                  onMouseEnter={(e) => { if (!selectedFile && !isLoading) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
                   title="Upload marksheet (PDF or image)"
                 >
                   <Paperclip style={{ width: 16, height: 16 }} />
                 </button>
 
-                {/* Mobile upload sheet */}
+                {/* Mobile upload popover */}
                 {showUploadSheet && (
                   <>
                     <div className="fixed inset-0 z-40" onClick={() => setShowUploadSheet(false)} />
                     <div
                       className="absolute bottom-full mb-2 left-0 z-50 rounded-2xl shadow-2xl overflow-hidden w-52"
-                      style={{
-                        background: '#1c1c1e',
-                        border: '1px solid rgba(255,255,255,0.1)',
-                      }}
+                      style={{ background: '#3a3a3a', border: '1px solid rgba(255,255,255,0.1)' }}
                     >
-                      <p className="px-4 pt-3 pb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#4b5563' }}>
+                      <p className="px-4 pt-3 pb-2 text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#6b7280' }}>
                         Upload Marksheet
                       </p>
                       <button
@@ -235,12 +215,12 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                         onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.05)')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
-                        <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(124,58,237,0.15)' }}>
+                        <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(124,58,237,0.2)' }}>
                           <Camera className="w-4 h-4" style={{ color: '#a78bfa' }} />
                         </span>
                         <div className="text-left">
                           <p className="text-sm font-medium" style={{ color: '#e5e7eb' }}>Take Photo</p>
-                          <p className="text-[11px]" style={{ color: '#4b5563' }}>Opens camera</p>
+                          <p className="text-[11px]" style={{ color: '#6b7280' }}>Opens camera</p>
                         </div>
                       </button>
                       <button
@@ -250,12 +230,12 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                         onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.05)')}
                         onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                       >
-                        <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(14,165,233,0.15)' }}>
+                        <span className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(14,165,233,0.2)' }}>
                           <Paperclip className="w-4 h-4" style={{ color: '#38bdf8' }} />
                         </span>
                         <div className="text-left">
                           <p className="text-sm font-medium" style={{ color: '#e5e7eb' }}>Choose File</p>
-                          <p className="text-[11px]" style={{ color: '#4b5563' }}>PDF, JPG, PNG</p>
+                          <p className="text-[11px]" style={{ color: '#6b7280' }}>PDF, JPG, PNG</p>
                         </div>
                       </button>
                     </div>
@@ -268,11 +248,13 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
                 id="voice-input-btn"
                 onClick={onMicToggle}
                 disabled={!speechSupported || isLoading || isAnalyzingFile}
-                className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-200 touch-manipulation relative"
+                className="flex items-center justify-center w-8 h-8 rounded-lg transition-all duration-150 touch-manipulation relative"
                 style={{
-                  background: isListening ? '#ef4444' : 'transparent',
-                  color: isListening ? '#fff' : speechSupported && !isLoading ? '#6b7280' : '#374151',
+                  background: isListening ? 'rgba(239,68,68,0.15)' : 'transparent',
+                  color: isListening ? '#f87171' : speechSupported && !isLoading ? '#8e8ea0' : '#4b5563',
                 }}
+                onMouseEnter={(e) => { if (!isListening) (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.07)'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = isListening ? 'rgba(239,68,68,0.15)' : 'transparent'; }}
                 title={
                   !speechSupported
                     ? 'Voice works best on Chrome'
@@ -283,44 +265,44 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
               >
                 {isListening ? (
                   <>
-                    <MicOff style={{ width: 16, height: 16 }} className="relative z-10" />
-                    <span className="absolute inset-0 rounded-lg bg-red-400 animate-ping opacity-30" />
+                    <MicOff style={{ width: 15, height: 15 }} className="relative z-10" />
+                    <span className="absolute inset-0 rounded-lg bg-red-400 animate-ping opacity-20" />
                   </>
                 ) : (
-                  <Mic style={{ width: 16, height: 16 }} />
+                  <Mic style={{ width: 15, height: 15 }} />
                 )}
               </button>
             </div>
 
-            {/* Right: character count + send button */}
+            {/* Right: char count + send */}
             <div className="flex items-center gap-2">
               {value.length > 3000 && (
                 <span
                   className="text-[11px] tabular-nums"
-                  style={{ color: value.length > 3800 ? '#f87171' : '#4b5563' }}
+                  style={{ color: value.length > 3800 ? '#f87171' : '#6b7280' }}
                 >
                   {4000 - value.length}
                 </span>
               )}
 
-              {/* Send button */}
+              {/* Send button — exactly like ChatGPT */}
               <button
                 id="send-message-btn"
                 onClick={onSend}
                 disabled={!canSend}
-                className="flex items-center justify-center w-8 h-8 rounded-xl transition-all duration-200 touch-manipulation active:scale-90"
+                className="flex items-center justify-center transition-all duration-150 touch-manipulation active:scale-90"
                 style={{
-                  background: canSend
-                    ? 'linear-gradient(135deg, #7c3aed, #4f46e5)'
-                    : 'rgba(255,255,255,0.06)',
-                  color: canSend ? '#fff' : '#374151',
-                  boxShadow: canSend ? '0 0 16px rgba(124,58,237,0.4)' : 'none',
-                  transform: 'none',
+                  width: 32,
+                  height: 32,
+                  borderRadius: '0.5rem',
+                  background: canSend ? '#ececec' : 'rgba(255,255,255,0.1)',
+                  color: canSend ? '#0d0d0d' : '#4b5563',
+                  flexShrink: 0,
                 }}
                 title="Send (Enter)"
               >
                 {isLoading || isAnalyzingFile ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <Loader2 style={{ width: 16, height: 16 }} className="animate-spin" />
                 ) : (
                   <ArrowUp style={{ width: 16, height: 16, strokeWidth: 2.5 }} />
                 )}
@@ -329,24 +311,17 @@ const ComposerBar: React.FC<ComposerBarProps> = ({
           </div>
         </div>
 
-        {/* ── Hint bar ──────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-center gap-3 mt-2.5 hidden md:flex">
-          {[
-            { kbd: 'Enter', label: 'send' },
-            { kbd: 'Shift+Enter', label: 'new line' },
-          ].map(({ kbd, label }) => (
-            <span key={kbd} className="flex items-center gap-1 text-[11px]" style={{ color: '#2d2d2d' }}>
-              <kbd
-                className="px-1.5 py-0.5 rounded text-[10px] font-mono"
-                style={{ background: '#1c1c1e', color: '#3d3d3d', border: '1px solid #2a2a2a' }}
-              >
-                {kbd}
-              </kbd>
-              {label}
-            </span>
-          ))}
-          <span className="text-[11px]" style={{ color: '#2d2d2d' }}>🎤 Hindi & English</span>
-          <span className="text-[11px]" style={{ color: '#2d2d2d' }}>📎 Upload marksheet</span>
+        {/* ── Hint bar (desktop only) ─────────────────────────────────── */}
+        <div className="hidden md:flex items-center justify-center gap-4 mt-2">
+          <span className="text-[11px]" style={{ color: '#4b5563' }}>
+            <kbd className="font-mono font-medium" style={{ color: '#6b7280' }}>Enter</kbd>
+            <span className="ml-1">to send</span>
+          </span>
+          <span className="text-[11px]" style={{ color: '#4b5563' }}>
+            <kbd className="font-mono font-medium" style={{ color: '#6b7280' }}>Shift+Enter</kbd>
+            <span className="ml-1">for new line</span>
+          </span>
+          <span className="text-[11px]" style={{ color: '#4b5563' }}>🎤 Hindi & English</span>
         </div>
       </div>
     </div>

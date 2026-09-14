@@ -70,41 +70,40 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
   onInterviewClick,
 }) => (
   <div
-    className="flex flex-col items-center justify-center flex-1 px-4 pb-8 pt-4"
-    style={{ minHeight: 0 }}
+    className="flex flex-col items-center justify-center flex-1 px-4"
+    style={{ minHeight: 0, overflowY: 'auto', paddingTop: '2rem', paddingBottom: '1rem' }}
   >
     {/* ── Logo pulse ─────────────────────────────────────────────────────────── */}
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
+      initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="mb-6 relative"
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      className="mb-5 relative"
     >
       <div
-        className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl relative"
+        className="w-12 h-12 rounded-2xl flex items-center justify-center relative"
         style={{
           background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
-          boxShadow: '0 0 40px rgba(124,58,237,0.4)',
+          boxShadow: '0 0 30px rgba(124,58,237,0.35)',
         }}
       >
-        <Sparkles className="w-7 h-7 text-white" />
-        {/* Pulse ring */}
+        <Sparkles className="w-6 h-6 text-white" />
         <span
           className="absolute inset-0 rounded-2xl animate-ping"
-          style={{ background: 'rgba(124,58,237,0.3)', animationDuration: '2s' }}
+          style={{ background: 'rgba(124,58,237,0.25)', animationDuration: '2.5s' }}
         />
       </div>
     </motion.div>
 
     {/* ── Heading ───────────────────────────────────────────────────────────── */}
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.1, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="text-center mb-3"
+      transition={{ delay: 0.1, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      className="text-center mb-2.5"
     >
       <h1
-        className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-tight"
+        className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight"
         style={{
           background: 'linear-gradient(135deg, #ffffff 30%, #a78bfa 70%, #818cf8)',
           WebkitBackgroundClip: 'text',
@@ -121,8 +120,8 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
     <motion.p
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ delay: 0.25, duration: 0.4 }}
-      className="text-sm sm:text-base text-center mb-10 max-w-md"
+      transition={{ delay: 0.2, duration: 0.4 }}
+      className="text-sm text-center mb-7 max-w-sm"
       style={{ color: '#6b7280' }}
     >
       AI-powered guidance for every step — from Class 10 to your first job.
@@ -130,10 +129,10 @@ const WelcomeScreen: React.FC<WelcomeScreenProps> = ({
 
     {/* ── Action cards grid ─────────────────────────────────────────────────── */}
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.3, duration: 0.5 }}
-      className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 w-full max-w-2xl"
+      transition={{ delay: 0.28, duration: 0.45 }}
+      className="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full max-w-2xl"
     >
       {QUICK_PILLS.map((pill, i) => (
         <motion.button
