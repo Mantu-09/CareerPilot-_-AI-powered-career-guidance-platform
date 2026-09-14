@@ -368,7 +368,7 @@ const JobsPage: React.FC = () => {
   return (
     <>
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white py-16 pt-[88px] lg:pt-[124px]">
+      <section className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <motion.h1
