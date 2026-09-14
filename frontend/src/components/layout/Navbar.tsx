@@ -646,8 +646,7 @@ const Navbar: React.FC = () => {
           
         </nav>
       </header>
-      {/* Spacer: h-[76px] (72px navbar + 4px accent) for mobile, lg: h-[76px] + h-9 announcement bar = 112px */}
-      <div className="h-[76px] lg:h-[112px]" />
+
 
       {/* AI Search Overlay - Command Palette Style */}
       

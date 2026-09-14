@@ -176,7 +176,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Suspense fallback={null}><Navbar /></Suspense>
-      <main className="flex-1 pb-20 md:pb-0">
+      <main className="flex-1 pb-20 md:pb-0 pt-[76px] lg:pt-[112px]">
         <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
         {children}
       </main>
