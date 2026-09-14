@@ -758,94 +758,17 @@ const AIChatPage: React.FC = () => {
         />
 
         {/* ── Main Chat Area ───────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col min-w-0" style={{ background: '#0d0d0d' }}>
-          {/* Header — premium glass bar */}
-          <div
-            className="px-4 py-2.5 flex items-center justify-between flex-shrink-0"
-            style={{
-              borderBottom: '1px solid rgba(255,255,255,0.05)',
-              backdropFilter: 'blur(12px)',
-            }}
+        <div className="flex-1 flex flex-col min-w-0 relative" style={{ background: '#0d0d0d' }}>
+          {/* Mobile sidebar trigger — floating, zero height cost */}
+          <button
+            id="mobile-sidebar-btn"
+            onClick={() => setMobileSidebarOpen(true)}
+            className="absolute top-3 left-3 z-10 p-2 rounded-lg transition-colors touch-manipulation md:hidden"
+            style={{ color: '#4b5563', background: 'rgba(255,255,255,0.04)' }}
+            title="Open chat history"
           >
-
-            <div className="flex items-center gap-2">
-              {/* Mobile menu button */}
-              <button
-                id="mobile-sidebar-btn"
-                onClick={() => setMobileSidebarOpen(true)}
-                className="p-2 h-9 w-9 flex items-center justify-center rounded-lg transition-colors touch-manipulation md:hidden"
-                style={{ color: '#666' }}
-                title="Open chat history"
-              >
-                <PanelLeft className="w-5 h-5" />
-              </button>
-              {/* Desktop sidebar toggle */}
-              <button
-                id="toggle-sidebar-btn"
-                onClick={() => setShowSidebar(!showSidebar)}
-                className="p-2 rounded-lg transition-colors hidden md:flex items-center justify-center"
-                style={{ color: '#666' }}
-                title={showSidebar ? 'Hide sidebar' : 'Show sidebar'}
-              >
-                {showSidebar ? (
-                  <PanelLeftClose className="w-5 h-5" />
-                ) : (
-                  <PanelLeft className="w-5 h-5" />
-                )}
-              </button>
-            </div>
-
-            {/* Right actions */}
-            <div className="flex items-center gap-0.5">
-              {isLoading && (
-                <button
-                  id="stop-generation-btn"
-                  onClick={handleStopGeneration}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all duration-200 font-medium"
-                  style={{
-                    background: 'rgba(239,68,68,0.1)',
-                    color: '#f87171',
-                    border: '1px solid rgba(239,68,68,0.2)',
-                  }}
-                >
-                  <Square className="w-3 h-3 fill-current" />
-                  Stop
-                </button>
-              )}
-              <NotificationBell
-                isAuthenticated={isAuthenticated}
-                onAskAI={(prompt) => {
-                  setInputValue(prompt);
-                  setShowWelcome(false);
-                  setTimeout(() => inputRef.current?.focus(), 50);
-                }}
-              />
-              {!showWelcome && (
-                <button
-                  id="export-pdf-btn"
-                  onClick={handleExportPDF}
-                  className="p-2 rounded-lg transition-all duration-150"
-                  style={{ color: '#374151' }}
-                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#9ca3af'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; }}
-                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#374151'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
-                  title="Export chat as PDF"
-                >
-                  <Printer className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
-                </button>
-              )}
-              <button
-                id="new-chat-header-btn"
-                onClick={startNewChat}
-                className="p-2 rounded-lg transition-all duration-150"
-                style={{ color: '#374151' }}
-                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#9ca3af'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; }}
-                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#374151'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
-                title="New chat"
-              >
-                <Trash2 className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
-              </button>
-            </div>
-          </div>
+            <PanelLeft className="w-5 h-5" />
+          </button>
 
           {/* Interview Mode Banner */}
           <AnimatePresence>
