@@ -186,15 +186,19 @@ const InternshipJobManagement: React.FC = () => {
     setCustomCategory(''); setCustomIndustry(''); setSalaryNotDisclosed(false);
   };
   const handleEditJob = (job: Job) => {
-    setFormData(job); setSelectedJob(job);
-    setNewFieldLabel(''); setNewFieldValue('');
     // If saved category/industry not in predefined list, treat as custom "Other"
     const catInList = JOB_CATEGORIES.includes(job.category || '');
     const indInList = INDUSTRIES.includes(job.industry || '');
     setCustomCategory(catInList ? '' : (job.category || ''));
     setCustomIndustry(indInList ? '' : (job.industry || ''));
-    if (!catInList && job.category) setFormData({ ...job, category: 'Other' });
-    if (!indInList && job.industry) setFormData(prev => ({ ...prev, industry: 'Other' }));
+    // Single merged setFormData — override both at once if needed
+    setFormData({
+      ...job,
+      category: catInList ? job.category : 'Other',
+      industry: indInList ? job.industry : 'Other',
+    });
+    setSelectedJob(job);
+    setNewFieldLabel(''); setNewFieldValue('');
     setSalaryNotDisclosed(!job.salaryMin && !job.salaryMax);
     setModalMode('edit'); setShowModal(true);
   };

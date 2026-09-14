@@ -339,7 +339,7 @@ const JobsPage: React.FC = () => {
 
   // ── Deadline Utilities ──────────────────────────────────────────────
   const getDeadlineInfo = (deadline?: string) => {
-    if (!deadline) return null;
+    if (!deadline || deadline === 'rolling') return null;
     const now = new Date();
     const deadlineDate = new Date(deadline);
     const msLeft = deadlineDate.getTime() - now.getTime();
@@ -361,7 +361,7 @@ const JobsPage: React.FC = () => {
   };
 
   const isJobClosed = (job: Job) => {
-    if (!job.applicationDeadline) return false;
+    if (!job.applicationDeadline || job.applicationDeadline === 'rolling') return false;
     return new Date(job.applicationDeadline) < new Date();
   };
 
