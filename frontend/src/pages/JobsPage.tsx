@@ -929,7 +929,8 @@ const JobsPage: React.FC = () => {
                     {
                       icon: <IndianRupee size={14} />,
                       label: 'Salary',
-                      value: formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency)
+                      value: formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency),
+                      sub: (!selectedJob.salaryMin && !selectedJob.salaryMax) ? 'Not shared by company' : undefined
                     },
                     {
                       icon: <Clock size={14} />,
@@ -976,7 +977,29 @@ const JobsPage: React.FC = () => {
               <div className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
 
                 {/* ── Application Deadline banner ── */}
-                {selectedJob.applicationDeadline && (() => {
+                {selectedJob.applicationDeadline === 'rolling' ? (
+                  <div className="p-4 rounded-2xl border-2 border-blue-200 dark:border-blue-700 bg-blue-50 dark:bg-blue-900/20 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-blue-100 dark:bg-blue-900/40">
+                      <Timer size={20} className="text-blue-600 dark:text-blue-400" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-0.5">Application Deadline</p>
+                      <p className="font-bold text-sm text-blue-800 dark:text-blue-200">Rolling Basis — Apply ASAP</p>
+                      <p className="text-xs text-blue-600 dark:text-blue-400 mt-0.5">No fixed deadline. Apply early for best chances.</p>
+                    </div>
+                  </div>
+                ) : !selectedJob.applicationDeadline ? (
+                  <div className="p-4 rounded-2xl border-2 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 flex items-center gap-4">
+                    <div className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 bg-gray-100 dark:bg-gray-700">
+                      <Timer size={20} className="text-gray-400 dark:text-gray-500" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-0.5">Application Deadline</p>
+                      <p className="font-bold text-sm text-gray-700 dark:text-gray-300">Not specified by company</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Apply soon — deadline may be announced anytime.</p>
+                    </div>
+                  </div>
+                ) : selectedJob.applicationDeadline && (() => {
                   const dl = getDeadlineInfo(selectedJob.applicationDeadline);
                   if (!dl) return null;
                   const cfg: Record<string, { bg: string; border: string; text: string; sub: string; iconBg: string }> = {
