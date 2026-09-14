@@ -618,11 +618,19 @@ io.on('connection', (socket: any) => {
           ) THEN
             ALTER TABLE jobs ADD COLUMN ppo_offer VARCHAR(500);
           END IF;
+          
+          -- Convert jobs.type to VARCHAR to support new values without ENUM restrictions
+          IF EXISTS (
+            SELECT 1 FROM information_schema.columns 
+            WHERE table_name='jobs' AND column_name='type' AND data_type='USER-DEFINED'
+          ) THEN
+            ALTER TABLE jobs ALTER COLUMN type TYPE VARCHAR(100) USING type::text;
+          END IF;
         END $$;
       `);
-      logger.info('✅ Jobs ppo_offer column ensured (022_jobs_ppo_offer)');
+      logger.info('✅ Jobs migrations ensured (022_jobs_updates)');
     } catch (ppoErr: any) {
-      logger.warn('⚠️ Jobs ppo_offer migration skipped:', ppoErr.message);
+      logger.warn('⚠️ Jobs migrations skipped:', ppoErr.message);
     }
 
     // Sync database tables (includes new dashboard models)

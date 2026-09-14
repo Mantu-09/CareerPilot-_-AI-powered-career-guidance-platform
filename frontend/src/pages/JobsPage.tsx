@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
   MapPin,
@@ -29,7 +29,7 @@ import {
   Target,
   ChevronRight,
   Info,
-  MonitorPlay
+  MonitorPlay, Share2
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { API_BASE_URL } from '../config/apiBaseUrl';
@@ -42,7 +42,7 @@ interface Job {
   company: string;
   companyLogo?: string;
   companyWebsite?: string;
-  type: 'full-time' | 'part-time' | 'internship' | 'contract' | 'freelance';
+  type: string;
   category: string;
   description: string;
   responsibilities: string[];
@@ -58,7 +58,7 @@ interface Job {
   locationType: 'remote' | 'onsite' | 'hybrid';
   city?: string;
   state?: string;
-  country?: string;
+  country: string;
   duration?: string;
   openings: number;
   applicationDeadline?: string;
@@ -69,8 +69,8 @@ interface Job {
   workingHours?: string;
   industry: string;
   department?: string;
-  educationLevel?: string[];
-  targetCourses?: string[];
+  educationLevel: string[];
+  targetCourses: string[];
   eligibilityCriteria?: string;
   applicationProcess?: string;
   contactEmail?: string;
@@ -80,13 +80,23 @@ interface Job {
   isUrgent: boolean;
   applyLink?: string;
   ppoOffer?: string;
-  customFields?: { label: string; value: string }[];
-  publishedAt: string;
+  customFields: { label: string; value: string }[];
+  status: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
+  isFeatured: boolean;
+  isUrgent: boolean;
+  viewCount: number;
+  applicationCount: number;
+  tags: string[];
+  createdAt: string;
+  updatedAt: string;
 }
 
-interface JobApplication {
+export interface JobApplication {
   id: string;
   jobId: string;
+  userId: string;
+  applicantName: string;
+  applicantEmail: string;
   status: string;
   createdAt: string;
   job: {
@@ -105,8 +115,11 @@ const JOB_TYPES = [
   { value: 'full-time', label: 'Full Time' },
   { value: 'part-time', label: 'Part Time' },
   { value: 'internship', label: 'Internship' },
+  { value: 'internship-fulltime', label: 'Internship / Full-time' },
   { value: 'contract', label: 'Contract' },
-  { value: 'freelance', label: 'Freelance' }
+  { value: 'freelance', label: 'Freelance' },
+  { value: 'apprenticeship', label: 'Apprenticeship' },
+  { value: 'trainee', label: 'Trainee / Graduate' }
 ];
 
 const LOCATION_TYPES = [
@@ -128,6 +141,7 @@ const EXPERIENCE_LEVELS = [
 
 const JobsPage: React.FC = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, isAuthenticated } = useAuth();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [featuredJobs, setFeaturedJobs] = useState<Job[]>([]);
@@ -217,6 +231,37 @@ const JobsPage: React.FC = () => {
     e.preventDefault();
     fetchJobs();
   };
+
+  const handleShareJob = (e: React.MouseEvent, job: Job) => {
+    e.stopPropagation();
+    const jobUrl = `/jobs?id=`;
+    if (navigator.share) {
+      navigator.share({
+        title: job.title,
+        text: `Check out this  job at !`,
+        url: jobUrl,
+      }).catch(err => console.log('Error sharing:', err));
+    } else {
+      navigator.clipboard.writeText(jobUrl);
+      alert('Job link copied to clipboard!');
+    }
+  };
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const jobId = params.get('id');
+    if (jobId) {
+      fetch(API_BASE_URL + '/api/v1/jobs/public/' + jobId)
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            setSelectedJob(data.data);
+            setShowJobModal(true);
+          }
+        })
+        .catch(err => console.error('Error loading shared job:', err));
+    }
+  }, [location.search]);
 
   const handleViewJob = async (job: Job) => {
     try {
@@ -562,7 +607,16 @@ const JobsPage: React.FC = () => {
                                 <p className="text-sm text-gray-600 dark:text-gray-400">{job.company}</p>
                               </div>
                             </div>
-                            <Star className="text-yellow-500 fill-yellow-500" size={20} />
+                            <div className="flex items-center gap-2">
+                              <button 
+                                onClick={(e) => handleShareJob(e, job)} 
+                                className="p-1.5 text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-white dark:hover:bg-gray-800 transition-colors" 
+                                title="Share Job"
+                              >
+                                <Share2 size={18} />
+                              </button>
+                              <Star className="text-yellow-500 fill-yellow-500" size={20} />
+                            </div>
                           </div>
                           <div className="flex flex-wrap gap-2 mb-3">
                             <span className={`px-2 py-1 text-xs font-medium rounded-full ${getTypeBadge(job.type)}`}>
@@ -710,12 +764,21 @@ const JobsPage: React.FC = () => {
                               </div>
                             </div>
                             <div className="flex md:flex-col items-center gap-3 md:items-end">
-                              <button
-                                onClick={() => handleViewJob(job)}
-                                className="px-4 py-2 border border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors text-sm"
-                              >
-                                View Details
-                              </button>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  onClick={(e) => handleShareJob(e, job)}
+                                  className="p-2 border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors"
+                                  title="Share Job"
+                                >
+                                  <Share2 size={16} />
+                                </button>
+                                <button
+                                  onClick={() => handleViewJob(job)}
+                                  className="px-4 py-2 border border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors text-sm"
+                                >
+                                  View Details
+                                </button>
+                              </div>
                               {isApplied(job.id) ? (
                                 <span className="px-4 py-2 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-lg text-sm flex items-center gap-1.5">
                                   <CheckCircle size={14} />
@@ -885,12 +948,21 @@ const JobsPage: React.FC = () => {
             >
               {/* ── Header ── */}
               <div className="relative bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 p-6 pb-8 flex-shrink-0">
-                <button
-                  onClick={() => setShowJobModal(false)}
-                  className="absolute top-4 right-4 p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors"
-                >
-                  <X size={18} />
-                </button>
+                <div className="absolute top-4 right-4 flex items-center gap-2">
+                  <button
+                    onClick={(e) => handleShareJob(e, selectedJob)}
+                    className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors"
+                    title="Share Job"
+                  >
+                    <Share2 size={18} />
+                  </button>
+                  <button
+                    onClick={() => setShowJobModal(false)}
+                    className="p-2 rounded-xl bg-white/20 hover:bg-white/30 text-white transition-colors"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
 
                 <div className="flex items-start gap-4 pr-10">
                   <div className="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center flex-shrink-0 ring-2 ring-white/30">
@@ -1171,7 +1243,6 @@ const JobsPage: React.FC = () => {
                     </div>
                   </section>
                 )}
-
                 {/* ── Work Details ── */}
                 {(selectedJob.workingDays || selectedJob.workingHours || selectedJob.duration || selectedJob.startDate || selectedJob.ppoOffer) && (
                   <section>

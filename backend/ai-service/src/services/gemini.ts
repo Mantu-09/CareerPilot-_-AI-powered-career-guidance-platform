@@ -152,15 +152,24 @@ export async function generateStreamingResponse(
   fullPrompt += `\n\n**CURRENT USER MESSAGE:**\n${userMessage}`;
 
   try {
-    // 60-second timeout to prevent indefinite hangs
-    const timeoutSignal = AbortSignal.timeout(60000);
-    const result = await model.generateContentStream(
-      { contents: [{ role: 'user', parts: [{ text: fullPrompt }] }] },
-      { signal: timeoutSignal } as any
-    );
+    // Manual timeout using AbortController (compatible with all Node versions)
+    // AbortSignal.timeout() requires Node 17.3+ — Render free tier may run older versions.
+    const abortController = new AbortController();
+    const timeoutHandle = setTimeout(() => abortController.abort(), 90_000); // 90s
+
+    let result: any;
+    try {
+      result = await model.generateContentStream({
+        contents: [{ role: 'user', parts: [{ text: fullPrompt }] }],
+      });
+    } finally {
+      clearTimeout(timeoutHandle);
+    }
 
     let fullText = '';
     for await (const chunk of result.stream) {
+      // Bail early if aborted
+      if (abortController.signal.aborted) break;
       const text = chunk.text();
       if (text) {
         fullText += text;
@@ -170,18 +179,27 @@ export async function generateStreamingResponse(
 
     return fullText;
   } catch (error: any) {
-    console.error('Gemini streaming error, attempting Groq fallback:', error.message);
+    console.error('Gemini streaming error:', {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+      stack: error.stack?.slice(0, 400),
+    });
 
     // Fallback to Groq if available — non-streaming, but chunk the output to simulate streaming
-    if (config.groq.apiKey) {
-      const groqResponse = await generateGroqResponse(systemPrompt, userMessage, context, conversationHistory);
-      // Simulate streaming by chunking the Groq response
-      const chunkSize = 20; // ~20 chars at a time for natural streaming feel
-      for (let i = 0; i < groqResponse.length; i += chunkSize) {
-        const chunk = groqResponse.slice(i, i + chunkSize);
-        onChunk(chunk);
+    if (config.groq?.apiKey) {
+      try {
+        const groqResponse = await generateGroqResponse(systemPrompt, userMessage, context, conversationHistory);
+        // Simulate streaming by chunking the Groq response
+        const chunkSize = 20;
+        for (let i = 0; i < groqResponse.length; i += chunkSize) {
+          const chunk = groqResponse.slice(i, i + chunkSize);
+          onChunk(chunk);
+        }
+        return groqResponse;
+      } catch (groqError: any) {
+        console.error('Groq fallback also failed:', groqError.message);
       }
-      return groqResponse;
     }
 
     throw error;
