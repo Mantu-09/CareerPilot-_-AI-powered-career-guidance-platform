@@ -111,15 +111,15 @@ html {
      but keep the browser's default white background → invisible typed text.
      This rule forces ALL inputs to be dark-bg + light-text in dark mode.
   ────────────────────────────────────────────────────────────────────────── */
-  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-  .dark textarea {
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(#chat-input),
+  .dark textarea:not(#chat-input) {
     background-color: rgb(31 41 55);   /* gray-800 */
     color: rgb(229 231 235);           /* gray-200 */
     border-color: rgb(75 85 99);       /* gray-600 */
   }
 
-  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"])::placeholder,
-  .dark textarea::placeholder {
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(#chat-input)::placeholder,
+  .dark textarea:not(#chat-input)::placeholder {
     color: rgb(107 114 128);           /* gray-500 */
   }
 
@@ -129,6 +129,26 @@ html {
     outline: none;
     border-color: rgb(99 102 241);     /* indigo-500 */
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  }
+
+  /* ── Chat composer textarea override ──────────────────────────────────────
+     The ComposerBar card (#chat-input) handles its own focus state on the
+     outer wrapper. Neutralise the global dark-mode ring + bg so the textarea
+     stays transparent and border-less inside the card.
+  ─────────────────────────────────────────────────────────────────────────── */
+  .dark #chat-input,
+  #chat-input {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  .dark #chat-input:focus,
+  #chat-input:focus {
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
   }
 
   /* Select dropdowns (override earlier rule with more specific dark styling) */
