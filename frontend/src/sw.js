@@ -6,8 +6,8 @@ import { registerRoute, NavigationRoute } from 'workbox-routing';
 import { StaleWhileRevalidate, NetworkFirst, CacheFirst } from 'workbox-strategies';
 
 // ── SW Version — bump this to force all browsers to install the new SW ────────
-// Bumped: 2026-09-10 — fix no-response loop caused by stale SW after Render outage
-const SW_VERSION = '2026-09-10-v3';
+// Bumped: 2026-09-15 — premium UI redesign + header removal + CSS fixes
+const SW_VERSION = '2026-09-15-v1';
 console.log(`[SW] CareerPilot Service Worker ${SW_VERSION}`);
 
 // Take control immediately — no waiting for page reload
