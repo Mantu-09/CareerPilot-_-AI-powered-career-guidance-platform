@@ -5,7 +5,7 @@ import {
   X, Save, ChevronDown, ChevronUp, Star, AlertCircle, CheckCircle,
   FileText, TrendingUp, Target, PlusCircle, LayoutList,
   Award, Building2, IndianRupee, Calendar, Zap,
-  GraduationCap, Phone, Mail, ArrowUpRight
+  GraduationCap, Phone, Mail, ArrowUpRight, Share2
 } from 'lucide-react';
 import { API_BASE_URL } from '../../config/apiBaseUrl'; // v2026-09-15
 
@@ -15,7 +15,7 @@ interface Job {
   company: string;
   companyLogo?: string;
   companyWebsite?: string;
-  type: 'full-time' | 'part-time' | 'internship' | 'contract' | 'freelance';
+  type: string;
   category: string;
   description: string;
   responsibilities: string[];
@@ -228,6 +228,21 @@ const InternshipJobManagement: React.FC = () => {
       if (data.success) { setShowModal(false); fetchData(); alert(modalMode === 'create' ? 'Job created successfully!' : 'Job updated successfully!'); }
       else { alert(data.message || 'Failed to save job'); }
     } catch { alert('Failed to save job'); }
+  };
+
+  const handleShareJob = (e: React.MouseEvent, job: Job) => {
+    e.stopPropagation();
+    const jobUrl = `${window.location.origin}/jobs?id=${job.id}`;
+    if (navigator.share) {
+      navigator.share({
+        title: job.title,
+        text: `Check out this ${job.title} job at ${job.company}!`,
+        url: jobUrl,
+      }).catch(err => console.log('Error sharing:', err));
+    } else {
+      navigator.clipboard.writeText(jobUrl);
+      alert('Job link copied to clipboard!');
+    }
   };
 
   const handleDeleteJob = async (jobId: string) => {
@@ -500,6 +515,7 @@ const InternshipJobManagement: React.FC = () => {
                           <span className="flex items-center gap-1"><Target size={12} />{job.openings} openings</span>
                         </div>
                         <div className="flex items-center gap-1">
+                          <button onClick={(e) => handleShareJob(e, job)} title="Share" className="p-1.5 rounded-lg text-gray-400 hover:text-green-600 hover:bg-green-50 dark:hover:bg-green-900/30 transition-colors"><Share2 size={16} /></button>
                           <button onClick={() => handleViewJob(job)} title="View" className="p-1.5 rounded-lg text-gray-400 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition-colors"><Eye size={16} /></button>
                           <button onClick={() => handleEditJob(job)} title="Edit" className="p-1.5 rounded-lg text-gray-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors"><Edit size={16} /></button>
                           <button onClick={() => handleDeleteJob(job.id)} title="Delete" className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/30 transition-colors"><Trash2 size={16} /></button>
@@ -685,7 +701,7 @@ const InternshipJobManagement: React.FC = () => {
                             <div><label className={labelCls}>Company Name *</label><input type="text" value={formData.company || ''} onChange={e => setFormData({ ...formData, company: e.target.value })} className={inputCls} placeholder="e.g., TechCorp Solutions" /></div>
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div><label className={labelCls}>Job Type *</label><select value={formData.type || 'full-time'} onChange={e => setFormData({ ...formData, type: e.target.value as any })} className={inputCls}><option value="full-time">Full Time</option><option value="part-time">Part Time</option><option value="internship">Internship</option><option value="contract">Contract</option><option value="freelance">Freelance</option><option value="apprenticeship">Apprenticeship</option><option value="trainee">Trainee / Graduate</option></select></div>
+                            <div><label className={labelCls}>Job Type *</label><select value={formData.type || 'full-time'} onChange={e => setFormData({ ...formData, type: e.target.value as any })} className={inputCls}><option value="full-time">Full Time</option><option value="part-time">Part Time</option><option value="internship">Internship</option><option value="contract">Contract</option><option value="freelance">Freelance</option><option value="apprenticeship">Apprenticeship</option><option value="trainee">Trainee / Graduate</option><option value="internship-fulltime">Internship / Full-time</option></select></div>
                             <div>
                               <label className={labelCls}>Category *</label>
                               <select

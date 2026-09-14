@@ -14,7 +14,7 @@ export interface JobAttributes {
   company: string;
   companyLogo?: string;
   companyWebsite?: string;
-  type: 'full-time' | 'part-time' | 'internship' | 'contract' | 'freelance';
+  type: string;
   category: string;
   description: string;
   responsibilities: string[];
@@ -151,7 +151,7 @@ Job.init(
       field: 'company_website',
     },
     type: {
-      type: DataTypes.ENUM('full-time', 'part-time', 'internship', 'contract', 'freelance'),
+      type: DataTypes.STRING(100),
       allowNull: false,
     },
     category: {
