@@ -140,6 +140,15 @@ const INTERNAL_LINKS: Record<string, InternalLinkConfig> = {
       { path: '/jobs',          anchor: 'Explore internships while relocating' },
     ]
   },
+  '/jobs': {
+    heading: 'More Career Resources',
+    links: [
+      { path: '/counselors',    anchor: 'Talk to a career counselor online' },
+      { path: '/colleges',      anchor: 'Explore colleges and campus placements' },
+      { path: '/assessment',    anchor: 'Take a career aptitude assessment' },
+      { path: '/study-planner', anchor: 'Build your smart study timetable' },
+    ]
+  },
 };
 
 const normalizePath = (pathname: string): string => {
