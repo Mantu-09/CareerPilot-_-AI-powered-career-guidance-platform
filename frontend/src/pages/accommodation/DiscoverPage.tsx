@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+﻿import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, SlidersHorizontal, X, Users, ChevronDown, Lock } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -53,7 +53,7 @@ const DiscoverPage: React.FC = () => {
   const [activeFilters, setActiveFilters] = useState<ActiveFilters>({});
   // Draft filters (inside panel, not applied yet)
   const [draftFilters, setDraftFilters] = useState<ActiveFilters>({});
-  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
 

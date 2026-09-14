@@ -1,7 +1,11 @@
 import axios from 'axios';
-import { API_BASE_URL, AI_API_BASE_URL } from '../config/apiBaseUrl';
+import { API_BASE_URL, getAiApiBaseUrl } from '../config/apiBaseUrl';
 
-const AI_API_URL = process.env.REACT_APP_AI_API_URL?.trim() || AI_API_BASE_URL;
+// Always use the smart resolver so production uses the unified Render backend
+// and localhost dev uses http://localhost:3001/api/v1/ai.
+// Do NOT read REACT_APP_AI_API_URL directly — stale Render env vars have caused
+// this to point to dead old services in the past.
+const AI_API_URL = getAiApiBaseUrl();
 
 const aiApi = axios.create({
   baseURL: AI_API_URL,
@@ -114,6 +118,11 @@ export interface InterviewConfig {
 
 /**
  * AI Chat with streaming (Server-Sent Events)
+ *
+ * Improvements over the original:
+ * - 60-second fetch timeout (via AbortSignal.timeout) to handle Render cold starts
+ * - One automatic retry when the initial request fails due to a network/timeout error
+ * - Specific, user-friendly error messages per failure type
  */
 export function aiChatStream(
   message: string,
@@ -124,33 +133,65 @@ export function aiChatStream(
     onChunk?: (text: string) => void;
     onDone?: (sessionId: string) => void;
     onError?: (error: string) => void;
+    /** Called when the first attempt failed and an automatic retry is about to begin */
+    onRetry?: () => void;
   },
   interviewMode?: boolean,
   interviewConfig?: InterviewConfig
 ): AbortController {
-  const controller = new AbortController();
+  // The caller can abort via this controller (e.g. "Stop generation" button)
+  const userAbortController = new AbortController();
 
   const token = localStorage.getItem('token');
+  const TIMEOUT_MS = 60_000; // 60 s — enough time for Render free tier cold starts
 
-  fetch(`${AI_API_URL}/chat/stream`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: JSON.stringify({ message, sessionId, conversationHistory, interviewMode, interviewConfig }),
-    signal: controller.signal,
-  })
-    .then(async (response) => {
-      // Handle HTTP-level errors BEFORE trying to read SSE stream
+  /**
+   * Execute one fetch attempt.  Returns true if the stream was fully handled
+   * (success or a definitive HTTP error), false if it failed in a way that
+   * warrants a retry (network error, timeout before first byte).
+   */
+  async function attempt(isRetry: boolean): Promise<boolean> {
+    // Compose a combined signal: user abort OR timeout
+    const timeoutController = new AbortController();
+    const timeoutId = setTimeout(() => timeoutController.abort(), TIMEOUT_MS);
+
+    // Combine user abort + timeout into one signal
+    const combinedSignal = AbortSignal.any
+      ? AbortSignal.any([userAbortController.signal, timeoutController.signal])
+      : timeoutController.signal; // fallback for older browsers
+
+    try {
+      const response = await fetch(`${AI_API_URL}/chat/stream`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify({
+          message,
+          sessionId,
+          conversationHistory,
+          interviewMode,
+          interviewConfig,
+        }),
+        signal: combinedSignal,
+      });
+
+      clearTimeout(timeoutId);
+
+      // ── Handle HTTP-level errors ────────────────────────────────────────────
       if (!response.ok) {
         if (response.status === 429) {
-          callbacks.onError?.('🕐 You\'re sending messages too quickly. Please wait a moment and try again.');
-          return;
+          callbacks.onError?.(
+            '🕐 You\'re sending messages too quickly. Please wait a moment and try again.',
+          );
+          return true; // definitive — don't retry
         }
         if (response.status === 401) {
-          callbacks.onError?.('🔒 Your session has expired. Please log in again to continue.');
-          return;
+          callbacks.onError?.(
+            '🔒 Your session has expired. Please log in again to continue.',
+          );
+          return true;
         }
         if (response.status === 400) {
           try {
@@ -159,14 +200,24 @@ export function aiChatStream(
           } catch {
             callbacks.onError?.('Invalid request. Please try again.');
           }
-          return;
+          return true;
         }
-        callbacks.onError?.('⚠️ Sorry, something went wrong on our end. Please try again in a moment.');
-        return;
+        if (response.status === 503 || response.status === 502) {
+          // Backend sleeping or restarting — worth retrying
+          return false;
+        }
+        callbacks.onError?.(
+          '⚠️ Sorry, something went wrong on our end. Please try again in a moment.',
+        );
+        return true;
       }
 
+      // ── Stream the SSE response ─────────────────────────────────────────────
       const reader = response.body?.getReader();
-      if (!reader) return;
+      if (!reader) {
+        callbacks.onError?.('⚠️ Could not start streaming. Please try again.');
+        return true;
+      }
 
       const decoder = new TextDecoder();
       let buffer = '';
@@ -198,19 +249,63 @@ export function aiChatStream(
                   break;
               }
             } catch {
-              // Skip malformed SSE data
+              // Skip malformed SSE data lines
             }
           }
         }
       }
-    })
-    .catch((err) => {
-      if (err.name !== 'AbortError') {
-        callbacks.onError?.(err.message);
-      }
-    });
 
-  return controller;
+      return true; // stream completed normally
+    } catch (err: any) {
+      clearTimeout(timeoutId);
+
+      // User pressed "Stop" — silently swallow
+      if (userAbortController.signal.aborted) return true;
+
+      // Timeout before the first byte arrived (likely Render cold start)
+      if (timeoutController.signal.aborted || err.name === 'TimeoutError') {
+        if (!isRetry) {
+          // Signal to caller to retry
+          return false;
+        }
+        callbacks.onError?.(
+          '⏱️ The AI is taking too long to respond — our server may be waking up. ' +
+          'Please try again in a few seconds.',
+        );
+        return true;
+      }
+
+      // Generic network error (offline, DNS, etc.)
+      if (!isRetry) return false; // worth one retry
+
+      if (!navigator.onLine) {
+        callbacks.onError?.(
+          '📶 No internet connection. Please check your network and try again.',
+        );
+      } else {
+        callbacks.onError?.(
+          '🌐 Could not reach CareerPilot AI. Please check your connection and try again.',
+        );
+      }
+      return true;
+    }
+  }
+
+  // Run the attempt chain asynchronously
+  (async () => {
+    const succeeded = await attempt(false);
+    if (!succeeded && !userAbortController.signal.aborted) {
+      // Notify the UI so it can show a "waking up" hint
+      callbacks.onRetry?.();
+      // One automatic retry after a short pause (lets cold-start server finish booting)
+      await new Promise((r) => setTimeout(r, 3000));
+      if (!userAbortController.signal.aborted) {
+        await attempt(true);
+      }
+    }
+  })();
+
+  return userAbortController;
 }
 
 /**

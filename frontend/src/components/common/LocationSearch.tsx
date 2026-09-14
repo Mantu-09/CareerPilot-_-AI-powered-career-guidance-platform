@@ -1,4 +1,4 @@
-/**
+﻿/**
  * LocationSearch Component
  * Autocomplete search input for location/address search
  */
@@ -67,7 +67,7 @@ export const LocationSearch: React.FC<LocationSearchProps> = ({
 
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const debounceRef = useRef<NodeJS.Timeout | null>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Update input when external value changes
   useEffect(() => {

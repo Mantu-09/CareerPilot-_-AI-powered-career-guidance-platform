@@ -51,6 +51,7 @@ const AIChatPage: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isRetrying, setIsRetrying] = useState(false);
   const [showSidebar, setShowSidebar] = useState(true);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
@@ -626,6 +627,7 @@ const AIChatPage: React.FC = () => {
           );
         },
         onChunk: (chunk: string) => {
+          setIsRetrying(false); // first chunk means server is alive — clear retry hint
           setMessages((prev) =>
             prev.map((msg) =>
               msg.id === assistantMessageId ? { ...msg, content: msg.content + chunk } : msg,
@@ -637,6 +639,7 @@ const AIChatPage: React.FC = () => {
             prev.map((msg) => (msg.id === assistantMessageId ? { ...msg, isStreaming: false } : msg)),
           );
           setIsLoading(false);
+          setIsRetrying(false);
           abortRef.current = null;
           setTimeout(() => inputRef.current?.focus(), 100);
 
@@ -657,16 +660,20 @@ const AIChatPage: React.FC = () => {
               msg.id === assistantMessageId
                 ? {
                     ...msg,
-                    content:
-                      msg.content ||
-                      '⚠️ Sorry, I encountered an error. Please try again — or check your internet connection.',
+                    // Use the specific error from aiChatStream; only fall back if content is empty
+                    content: err || msg.content || '⚠️ Sorry, I encountered an error. Please try again.',
                     isStreaming: false,
                   }
                 : msg,
             ),
           );
           setIsLoading(false);
+          setIsRetrying(false);
           abortRef.current = null;
+        },
+        onRetry: () => {
+          // First attempt failed — server may be cold-starting. Show a hint.
+          setIsRetrying(true);
         },
       },
         isInterviewMessage ? true : undefined,
@@ -687,6 +694,7 @@ const AIChatPage: React.FC = () => {
         ),
       );
       setIsLoading(false);
+      setIsRetrying(false);
     }
   };
 
@@ -704,6 +712,7 @@ const AIChatPage: React.FC = () => {
       ),
     );
     setIsLoading(false);
+    setIsRetrying(false);
     abortRef.current = null;
   };
 
@@ -726,7 +735,7 @@ const AIChatPage: React.FC = () => {
 
   // ─── Render ────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen" style={{ background: '#111111' }}>
+    <div className="min-h-screen" style={{ background: '#0d0d0d' }}>
       <div className="flex h-[calc(100dvh-64px)] md:h-[calc(100vh-64px)] relative">
 
         {/* ── Sidebar (desktop + mobile) ────────────────────────────────── */}
@@ -749,12 +758,16 @@ const AIChatPage: React.FC = () => {
         />
 
         {/* ── Main Chat Area ───────────────────────────────────────────── */}
-        <div className="flex-1 flex flex-col min-w-0" style={{ background: '#111111' }}>
-          {/* Header — minimal dark bar like Claude */}
+        <div className="flex-1 flex flex-col min-w-0" style={{ background: '#0d0d0d' }}>
+          {/* Header — premium glass bar */}
           <div
-            className="px-4 py-3 flex items-center justify-between flex-shrink-0"
-            style={{ borderBottom: '1px solid #1e1e1e' }}
+            className="px-4 py-2.5 flex items-center justify-between flex-shrink-0"
+            style={{
+              borderBottom: '1px solid rgba(255,255,255,0.05)',
+              backdropFilter: 'blur(12px)',
+            }}
           >
+
             <div className="flex items-center gap-2">
               {/* Mobile menu button */}
               <button
@@ -783,13 +796,17 @@ const AIChatPage: React.FC = () => {
             </div>
 
             {/* Right actions */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               {isLoading && (
                 <button
                   id="stop-generation-btn"
                   onClick={handleStopGeneration}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-colors font-medium"
-                  style={{ background: '#2a1a1a', color: '#f87171', border: '1px solid #3a2020' }}
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs rounded-lg transition-all duration-200 font-medium"
+                  style={{
+                    background: 'rgba(239,68,68,0.1)',
+                    color: '#f87171',
+                    border: '1px solid rgba(239,68,68,0.2)',
+                  }}
                 >
                   <Square className="w-3 h-3 fill-current" />
                   Stop
@@ -807,21 +824,25 @@ const AIChatPage: React.FC = () => {
                 <button
                   id="export-pdf-btn"
                   onClick={handleExportPDF}
-                  className="p-2 rounded-lg transition-colors"
-                  style={{ color: '#666' }}
+                  className="p-2 rounded-lg transition-all duration-150"
+                  style={{ color: '#374151' }}
+                  onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#9ca3af'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; }}
+                  onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#374151'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
                   title="Export chat as PDF"
                 >
-                  <Printer className="w-5 h-5" />
+                  <Printer className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
                 </button>
               )}
               <button
                 id="new-chat-header-btn"
                 onClick={startNewChat}
-                className="p-2 rounded-lg transition-colors"
-                style={{ color: '#666' }}
+                className="p-2 rounded-lg transition-all duration-150"
+                style={{ color: '#374151' }}
+                onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = '#9ca3af'; (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.05)'; }}
+                onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = '#374151'; (e.currentTarget as HTMLElement).style.background = 'transparent'; }}
                 title="New chat"
               >
-                <Trash2 className="w-5 h-5" />
+                <Trash2 className="w-4.5 h-4.5" style={{ width: 18, height: 18 }} />
               </button>
             </div>
           </div>
@@ -833,22 +854,26 @@ const AIChatPage: React.FC = () => {
                 initial={{ opacity: 0, y: -8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                className="flex items-center justify-between px-4 py-2 bg-indigo-600 dark:bg-indigo-700 text-white text-sm"
+                className="flex items-center justify-between px-4 py-2 text-white text-sm"
+                style={{ background: 'linear-gradient(90deg, #4f46e5, #7c3aed)' }}
               >
                 <div className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-yellow-300 flex-shrink-0" />
                   <span className="font-semibold">Mock Interview</span>
-                  <span className="text-indigo-200">—</span>
-                  <span className="text-indigo-100 truncate max-w-[200px]">{interviewConfig.target}</span>
+                  <span style={{ color: 'rgba(255,255,255,0.5)' }}>—</span>
+                  <span className="truncate max-w-[200px]" style={{ color: 'rgba(255,255,255,0.85)' }}>{interviewConfig.target}</span>
                   {latestQNum > 0 && (
-                    <span className="bg-indigo-500 px-2 py-0.5 rounded-full text-xs font-bold">
+                    <span className="px-2 py-0.5 rounded-full text-xs font-bold" style={{ background: 'rgba(255,255,255,0.15)' }}>
                       Q{latestQNum}/{interviewConfig.questionCount}
                     </span>
                   )}
                 </div>
                 <button
                   onClick={endInterview}
-                  className="flex items-center gap-1 px-2.5 py-1 bg-indigo-500 hover:bg-indigo-400 dark:hover:bg-indigo-600 rounded-lg text-xs font-medium transition-colors flex-shrink-0"
+                  className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium transition-all duration-150 flex-shrink-0"
+                  style={{ background: 'rgba(255,255,255,0.15)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.25)')}
+                  onMouseLeave={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.15)')}
                 >
                   <X className="w-3 h-3" />
                   End Interview
@@ -858,7 +883,7 @@ const AIChatPage: React.FC = () => {
           </AnimatePresence>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto flex flex-col" style={{ background: '#111111' }}>
+          <div className="flex-1 overflow-y-auto flex flex-col" style={{ background: '#0d0d0d' }}>
             {showWelcome ? (
               <>
                 <WelcomeScreen
@@ -892,7 +917,7 @@ const AIChatPage: React.FC = () => {
                 </AnimatePresence>
               </>
             ) : (
-              <div className="max-w-3xl mx-auto px-3 sm:px-4 py-6 space-y-6">
+              <div className="max-w-3xl mx-auto w-full px-3 sm:px-4 py-6 space-y-8">
                 {/* Hidden print header — shown only during window.print() */}
                 <div className="print-header">
                   <h1>CareerPilot — Career Guidance Session</h1>
@@ -914,24 +939,54 @@ const AIChatPage: React.FC = () => {
                   />
                 ))}
 
-
-                {/* Typing indicator */}
+                {/* Premium typing indicator */}
                 {isLoading && messages[messages.length - 1]?.content === '' && (
-                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3">
-                    <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style={{ background: 'linear-gradient(135deg, #7c3aed, #4f46e5)' }}>
+                  <motion.div
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex gap-3 items-start"
+                  >
+                    <div
+                      className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+                      style={{
+                        background: 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+                        boxShadow: '0 2px 12px rgba(124,58,237,0.35)',
+                      }}
+                    >
                       <Bot className="w-4 h-4 text-white" />
                     </div>
-                    <div className="rounded-2xl px-5 py-4" style={{ background: '#1e1e1e', border: '1px solid #2a2a2a' }}>
+                    <div
+                      className="flex flex-col gap-2 px-4 py-3.5 rounded-2xl rounded-tl-md"
+                      style={{
+                        background: 'rgba(255,255,255,0.04)',
+                        border: '1px solid rgba(255,255,255,0.06)',
+                        minWidth: 80,
+                      }}
+                    >
                       <div className="flex gap-1.5 items-center">
-                        <span className="typing-dot typing-dot-delay-0" />
-                        <span className="typing-dot typing-dot-delay-150" />
-                        <span className="typing-dot typing-dot-delay-300" />
+                        {[0, 150, 300].map((delay) => (
+                          <span
+                            key={delay}
+                            className="w-1.5 h-1.5 rounded-full animate-bounce"
+                            style={{
+                              background: '#7c3aed',
+                              animationDelay: `${delay}ms`,
+                              animationDuration: '1s',
+                            }}
+                          />
+                        ))}
                       </div>
+                      {isRetrying && (
+                        <p className="text-xs" style={{ color: '#6b7280' }}>
+                          ☁️ Server is waking up — retrying…
+                        </p>
+                      )}
                     </div>
                   </motion.div>
                 )}
                 <div ref={messagesEndRef} />
               </div>
+
             )}
           </div>
 

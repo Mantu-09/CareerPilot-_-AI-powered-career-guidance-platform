@@ -649,32 +649,50 @@ async function fetchUserProfile(userId: string, authHeader?: string): Promise<st
     const cached = profileCache.get(userId);
     if (cached !== undefined) return cached;
 
-    // ── Cache miss — fetch from auth-service (3 s timeout) ────────────────────
+    // ── Cache miss — fetch from auth-service (5 s timeout) ────────────────────
     const response = await axios.get(`${config.services.auth}/api/v1/profile/ai-context`, {
       headers: { Authorization: authHeader },
-      timeout: 3000,
+      timeout: 5000,
     });
 
-    if (response.data.success && response.data.data) {
-      const p = response.data.data;
-      const profileString = `
-Name: ${p.fullName || p.firstName || 'Student'}
-Education: ${p.educationLevel || 'Not specified'}
-Location: ${p.city || ''}, ${p.state || ''}
-Strong Subjects: ${p.strongSubjects?.join(', ') || 'Not specified'}
-Career Goals: ${p.careerGoals || 'Exploring'}
-Interests: ${p.hobbiesInterests?.join(', ') || 'Not specified'}
-Holland Code: ${p.hollandCode || 'Not assessed'}
-Budget Range: ${p.budgetRange || 'Not specified'}
-Category: ${p.category || 'General'}
-Assessment Completed: ${p.assessmentHistory?.length > 0 ? 'Yes' : 'No'}
-      `.trim();
+    if (!response.data.success || !response.data.data) return undefined;
 
-      profileCache.set(userId, profileString);
-      return profileString;
-    }
+    const dataWrapper = response.data.data;
+
+    // The /ai-context endpoint returns { hasContext, context, completionPercentage }.
+    // Fall back to reading dataWrapper directly for any older response shapes.
+    if (dataWrapper.hasContext === false) return undefined;
+
+    const p = dataWrapper.context || dataWrapper;
+
+    if (!p) return undefined;
+
+    // Parse JSON-string arrays that UserProfile stores as strings
+    const parseArr = (val: any): string[] => {
+      if (!val) return [];
+      if (Array.isArray(val)) return val;
+      try { return JSON.parse(val); } catch { return [val]; }
+    };
+
+    const profileString = [
+      `Name: ${p.fullName || p.firstName || 'Student'}`,
+      `Education: ${p.educationLevel || p.currentClass || 'Not specified'}`,
+      `Location: ${[p.city, p.state].filter(Boolean).join(', ') || 'Not specified'}`,
+      `Strong Subjects: ${parseArr(p.strongSubjects).join(', ') || 'Not specified'}`,
+      `Career Goals: ${p.careerGoals || 'Exploring'}`,
+      `Interests: ${parseArr(p.hobbiesInterests || p.interests).join(', ') || 'Not specified'}`,
+      `Holland Code: ${p.hollandCode || 'Not assessed'}`,
+      `Budget Range: ${p.budgetRange || p.budgetForEducation || 'Not specified'}`,
+      `Category: ${p.category || 'General'}`,
+      `Assessment Completed: ${(p.assessmentHistory?.length > 0 || p.hollandCode) ? 'Yes' : 'No'}`,
+      `Target Exams: ${parseArr(p.targetExams).join(', ') || 'Not specified'}`,
+      `Profile Completion: ${dataWrapper.completionPercentage || 0}%`,
+    ].join('\n').trim();
+
+    profileCache.set(userId, profileString);
+    return profileString;
   } catch {
-    // Don't fail the request if profile fetch fails
+    // Don't fail the chat request if profile fetch fails
   }
   return undefined;
 }

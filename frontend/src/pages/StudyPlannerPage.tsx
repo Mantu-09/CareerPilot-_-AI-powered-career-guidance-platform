@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { 
@@ -280,7 +280,7 @@ const StudyPlannerPage: React.FC = () => {
 
   // Timer functionality
   useEffect(() => {
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setTimeout>;
     if (isTimerRunning) {
       interval = setInterval(() => {
         setTimerSeconds(prev => prev + 1);

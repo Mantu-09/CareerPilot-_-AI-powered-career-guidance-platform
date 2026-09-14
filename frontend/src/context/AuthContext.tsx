@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
 
 interface User {
@@ -109,8 +109,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [token, setToken]     = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const refreshTimerRef    = useRef<NodeJS.Timeout | null>(null);
-  const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const refreshTimerRef    = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inactivityTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lastActivityRef    = useRef<number>(Date.now());
   const sessionActiveRef   = useRef<boolean>(false);
 
@@ -239,7 +239,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   // ─── DOM Activity Listeners ───────────────────────────────────────────────
   useEffect(() => {
-    let throttle: NodeJS.Timeout | null = null;
+    let throttle: ReturnType<typeof setTimeout> | null = null;
     const tick = () => {
       if (!throttle) {
         lastActivityRef.current = Date.now();
