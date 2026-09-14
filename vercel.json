@@ -1,0 +1,353 @@
+{
+    "$schema":  "https://openapi.vercel.sh/vercel.json",
+    "framework":  "vite",
+    "buildCommand":  "cd frontend \u0026\u0026 CI=false npm run build:nocheck",
+    "outputDirectory":  "frontend/build",
+    "installCommand":  "cd frontend \u0026\u0026 npm install --legacy-peer-deps",
+    "redirects":  [
+                      {
+                          "source":  "/universities/:path*",
+                          "destination":  "/colleges/:path*",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/pg/:path*",
+                          "destination":  "/accommodation/:path*",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/hostels",
+                          "destination":  "/accommodation",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/internships",
+                          "destination":  "/jobs",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/careers",
+                          "destination":  "/jobs",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/coaching-institutes",
+                          "destination":  "/coaching",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/home-tuition",
+                          "destination":  "/home-tutors",
+                          "statusCode":  301
+                      },
+                      {
+                          "source":  "/chatbot",
+                          "destination":  "/ai-chat",
+                          "statusCode":  301
+                      }
+                  ],
+    "rewrites":  [
+                     {
+                         "source":  "/sitemap.xml",
+                         "destination":  "/sitemap.xml"
+                     },
+                     {
+                         "source":  "/sitemap-colleges.xml",
+                         "destination":  "/sitemap-colleges.xml"
+                     },
+                     {
+                         "source":  "/sitemap-teachers.xml",
+                         "destination":  "/sitemap-teachers.xml"
+                     },
+                     {
+                         "source":  "/sitemap-accommodation.xml",
+                         "destination":  "/sitemap-accommodation.xml"
+                     },
+                     {
+                         "source":  "/robots.txt",
+                         "destination":  "/robots.txt"
+                     },
+                     {
+                         "source":  "/opensearch.xml",
+                         "destination":  "/opensearch.xml"
+                     },
+                     {
+                         "source":  "/manifest.json",
+                         "destination":  "/manifest.json"
+                     },
+                     {
+                         "source":  "/favicon.ico",
+                         "destination":  "/favicon.ico"
+                     },
+                     {
+                         "source":  "/sitemap-blog.xml",
+                         "destination":  "/sitemap-blog.xml"
+                     },
+                     {
+                         "source":  "/sw.mjs",
+                         "destination":  "/sw.mjs"
+                     },
+                     {
+                         "source":  "/sw.js",
+                         "destination":  "/sw.js"
+                     },
+                     {
+                         "source":  "/colleges",
+                         "destination":  "/colleges/index.html"
+                     },
+                     {
+                         "source":  "/teachers",
+                         "destination":  "/teachers/index.html"
+                     },
+                     {
+                         "source":  "/home-tutors",
+                         "destination":  "/home-tutors/index.html"
+                     },
+                     {
+                         "source":  "/counselors",
+                         "destination":  "/counselors/index.html"
+                     },
+                     {
+                         "source":  "/papers",
+                         "destination":  "/papers/index.html"
+                     },
+                     {
+                         "source":  "/accommodation",
+                         "destination":  "/accommodation/index.html"
+                     },
+                     {
+                         "source":  "/jobs",
+                         "destination":  "/jobs/index.html"
+                     },
+                     {
+                         "source":  "/coaching",
+                         "destination":  "/coaching/index.html"
+                     },
+                     {
+                         "source":  "/exam-calendar",
+                         "destination":  "/exam-calendar/index.html"
+                     },
+                     {
+                         "source":  "/paper-requests",
+                         "destination":  "/paper-requests/index.html"
+                     },
+                     {
+                         "source":  "/about",
+                         "destination":  "/about/index.html"
+                     },
+                     {
+                         "source":  "/contact",
+                         "destination":  "/contact/index.html"
+                     },
+                     {
+                         "source":  "/login",
+                         "destination":  "/login/index.html"
+                     },
+                     {
+                         "source":  "/register",
+                         "destination":  "/register/index.html"
+                     },
+                     {
+                         "source":  "/forgot-password",
+                         "destination":  "/forgot-password/index.html"
+                     },
+                     {
+                         "source":  "/reset-password",
+                         "destination":  "/reset-password/index.html"
+                     },
+                     {
+                         "source":  "/dashboard",
+                         "destination":  "/dashboard/index.html"
+                     },
+                     {
+                         "source":  "/profile",
+                         "destination":  "/profile/index.html"
+                     },
+                     {
+                         "source":  "/profile/complete",
+                         "destination":  "/profile/complete/index.html"
+                     },
+                     {
+                         "source":  "/settings",
+                         "destination":  "/settings/index.html"
+                     },
+                     {
+                         "source":  "/study-planner",
+                         "destination":  "/study-planner/index.html"
+                     },
+                     {
+                         "source":  "/ai-chat",
+                         "destination":  "/ai-chat/index.html"
+                     },
+                     {
+                         "source":  "/assessment",
+                         "destination":  "/assessment/index.html"
+                     },
+                     {
+                         "source":  "/assessment/take",
+                         "destination":  "/assessment/take/index.html"
+                     },
+                     {
+                         "source":  "/assessment/results",
+                         "destination":  "/assessment/results/index.html"
+                     },
+                     {
+                         "source":  "/rentmate/discover",
+                         "destination":  "/rentmate/discover/index.html"
+                     },
+                     {
+                         "source":  "/home-tutors/register",
+                         "destination":  "/home-tutors/register/index.html"
+                     },
+                     {
+                         "source":  "/home-tutors/my-profile",
+                         "destination":  "/home-tutors/my-profile/index.html"
+                     },
+                     {
+                         "source":  "/admin/dashboard",
+                         "destination":  "/admin/dashboard/index.html"
+                     },
+                     {
+                         "source":  "/teacher/dashboard",
+                         "destination":  "/teacher/dashboard/index.html"
+                     },
+                     {
+                         "source":  "/counselor/dashboard",
+                         "destination":  "/counselor/dashboard/index.html"
+                     },
+                     {
+                         "source":  "/pg-owner/dashboard",
+                         "destination":  "/pg-owner/dashboard/index.html"
+                     },
+                     {
+                         "source":  "/accommodation/my-inquiries",
+                         "destination":  "/accommodation/my-inquiries/index.html"
+                     },
+                     {
+                         "source":  "/(.*)",
+                         "destination":  "/index.html"
+                     }
+                 ],
+    "headers":  [
+                    {
+                        "source":  "/sw.mjs",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "no-store, no-cache, must-revalidate"
+                                        },
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "application/javascript; charset=utf-8"
+                                        },
+                                        {
+                                            "key":  "Service-Worker-Allowed",
+                                            "value":  "/"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/static/:path*",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        },
+                                        {
+                                            "key":  "Vary",
+                                            "value":  "Accept-Encoding"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/:path*.(js|css|woff2|woff)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=31536000, immutable"
+                                        },
+                                        {
+                                            "key":  "Vary",
+                                            "value":  "Accept-Encoding"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/favicon.ico",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=3600, s-maxage=86400"
+                                        },
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "image/x-icon"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/:path*.(png|jpg|jpeg|webp|svg|ico)",
+                        "headers":  [
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=2592000"
+                                        },
+                                        {
+                                            "key":  "Vary",
+                                            "value":  "Accept-Encoding"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/:path*.xml",
+                        "headers":  [
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "application/xml; charset=utf-8"
+                                        },
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=3600, s-maxage=86400"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/robots.txt",
+                        "headers":  [
+                                        {
+                                            "key":  "Content-Type",
+                                            "value":  "text/plain; charset=utf-8"
+                                        },
+                                        {
+                                            "key":  "Cache-Control",
+                                            "value":  "public, max-age=3600, s-maxage=86400"
+                                        }
+                                    ]
+                    },
+                    {
+                        "source":  "/(.*)",
+                        "headers":  [
+                                        {
+                                            "key":  "X-Content-Type-Options",
+                                            "value":  "nosniff"
+                                        },
+                                        {
+                                            "key":  "X-Frame-Options",
+                                            "value":  "DENY"
+                                        },
+                                        {
+                                            "key":  "X-XSS-Protection",
+                                            "value":  "1; mode=block"
+                                        },
+                                        {
+                                            "key":  "Referrer-Policy",
+                                            "value":  "strict-origin-when-cross-origin"
+                                        },
+                                        {
+                                            "key":  "Permissions-Policy",
+                                            "value":  "camera=(), microphone=(), geolocation=()"
+                                        }
+                                    ]
+                    }
+                ]
+}
