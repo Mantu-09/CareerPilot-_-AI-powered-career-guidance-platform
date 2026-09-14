@@ -132,6 +132,9 @@ const InternshipJobManagement: React.FC = () => {
   const [expandedSections, setExpandedSections] = useState<string[]>(['basic', 'details', 'salary', 'requirements']);
   const [newFieldLabel, setNewFieldLabel] = useState('');
   const [newFieldValue, setNewFieldValue] = useState('');
+  const [customCategory, setCustomCategory] = useState('');
+  const [customIndustry, setCustomIndustry] = useState('');
+  const [salaryNotDisclosed, setSalaryNotDisclosed] = useState(false);
 
   const emptyForm: Partial<Job> = {
     title: '', company: '', type: 'full-time', category: 'Technology',
@@ -180,10 +183,19 @@ const InternshipJobManagement: React.FC = () => {
   const handleCreateJob = () => {
     setFormData(emptyForm); setNewFieldLabel(''); setNewFieldValue('');
     setTempInputs(emptyTempInputs); setModalMode('create'); setShowModal(true);
+    setCustomCategory(''); setCustomIndustry(''); setSalaryNotDisclosed(false);
   };
   const handleEditJob = (job: Job) => {
     setFormData(job); setSelectedJob(job);
     setNewFieldLabel(''); setNewFieldValue('');
+    // If saved category/industry not in predefined list, treat as custom "Other"
+    const catInList = JOB_CATEGORIES.includes(job.category || '');
+    const indInList = INDUSTRIES.includes(job.industry || '');
+    setCustomCategory(catInList ? '' : (job.category || ''));
+    setCustomIndustry(indInList ? '' : (job.industry || ''));
+    if (!catInList && job.category) setFormData({ ...job, category: 'Other' });
+    if (!indInList && job.industry) setFormData(prev => ({ ...prev, industry: 'Other' }));
+    setSalaryNotDisclosed(!job.salaryMin && !job.salaryMax);
     setModalMode('edit'); setShowModal(true);
   };
   const handleViewJob = (job: Job) => { setSelectedJob(job); setModalMode('view'); setShowModal(true); };
@@ -194,10 +206,19 @@ const InternshipJobManagement: React.FC = () => {
       const url = modalMode === 'create'
         ? `${API_BASE_URL}/api/v1/jobs/admin`
         : `${API_BASE_URL}/api/v1/jobs/admin/${selectedJob?.id}`;
+      // Resolve custom category/industry
+      const saveData = {
+        ...formData,
+        category: formData.category === 'Other' ? (customCategory.trim() || 'Other') : formData.category,
+        industry: formData.industry === 'Other' ? (customIndustry.trim() || 'Other') : formData.industry,
+        // If salary not disclosed, clear salary values
+        salaryMin: salaryNotDisclosed ? undefined : formData.salaryMin,
+        salaryMax: salaryNotDisclosed ? undefined : formData.salaryMax,
+      };
       const response = await fetch(url, {
         method: modalMode === 'create' ? 'POST' : 'PUT',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(saveData)
       });
       const data = await response.json();
       if (data.success) { setShowModal(false); fetchData(); alert(modalMode === 'create' ? 'Job created successfully!' : 'Job updated successfully!'); }
@@ -660,9 +681,44 @@ const InternshipJobManagement: React.FC = () => {
                             <div><label className={labelCls}>Company Name *</label><input type="text" value={formData.company || ''} onChange={e => setFormData({ ...formData, company: e.target.value })} className={inputCls} placeholder="e.g., TechCorp Solutions" /></div>
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div><label className={labelCls}>Job Type *</label><select value={formData.type || 'full-time'} onChange={e => setFormData({ ...formData, type: e.target.value as any })} className={inputCls}><option value="full-time">Full Time</option><option value="part-time">Part Time</option><option value="internship">Internship</option><option value="contract">Contract</option><option value="freelance">Freelance</option></select></div>
-                            <div><label className={labelCls}>Category *</label><select value={formData.category || 'Technology'} onChange={e => setFormData({ ...formData, category: e.target.value })} className={inputCls}>{JOB_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}</select></div>
-                            <div><label className={labelCls}>Industry *</label><select value={formData.industry || 'Information Technology'} onChange={e => setFormData({ ...formData, industry: e.target.value })} className={inputCls}>{INDUSTRIES.map(i => <option key={i} value={i}>{i}</option>)}</select></div>
+                            <div><label className={labelCls}>Job Type *</label><select value={formData.type || 'full-time'} onChange={e => setFormData({ ...formData, type: e.target.value as any })} className={inputCls}><option value="full-time">Full Time</option><option value="part-time">Part Time</option><option value="internship">Internship</option><option value="contract">Contract</option><option value="freelance">Freelance</option><option value="apprenticeship">Apprenticeship</option><option value="trainee">Trainee / Graduate</option></select></div>
+                            <div>
+                              <label className={labelCls}>Category *</label>
+                              <select
+                                value={formData.category || 'Technology'}
+                                onChange={e => { setFormData({ ...formData, category: e.target.value }); if (e.target.value !== 'Other') setCustomCategory(''); }}
+                                className={inputCls}
+                              >
+                                {JOB_CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
+                              </select>
+                              {formData.category === 'Other' && (
+                                <input
+                                  type="text" value={customCategory}
+                                  onChange={e => setCustomCategory(e.target.value)}
+                                  className={`${inputCls} mt-2`}
+                                  placeholder="Type your category (e.g., Software Engineering)"
+                                  autoFocus
+                                />
+                              )}
+                            </div>
+                            <div>
+                              <label className={labelCls}>Industry *</label>
+                              <select
+                                value={formData.industry || 'Information Technology'}
+                                onChange={e => { setFormData({ ...formData, industry: e.target.value }); if (e.target.value !== 'Other') setCustomIndustry(''); }}
+                                className={inputCls}
+                              >
+                                {INDUSTRIES.map(i => <option key={i} value={i}>{i}</option>)}
+                              </select>
+                              {formData.industry === 'Other' && (
+                                <input
+                                  type="text" value={customIndustry}
+                                  onChange={e => setCustomIndustry(e.target.value)}
+                                  className={`${inputCls} mt-2`}
+                                  placeholder="Type your industry (e.g., SaaS / Enterprise AI)"
+                                />
+                              )}
+                            </div>
                           </div>
                           <div><label className={labelCls}>Description *</label><textarea value={formData.description || ''} onChange={e => setFormData({ ...formData, description: e.target.value })} rows={4} className={inputCls} placeholder="Provide a detailed description of the job role..." /></div>
                         </div>
@@ -678,12 +734,30 @@ const InternshipJobManagement: React.FC = () => {
                             <div><label className={labelCls}>Location *</label><input type="text" value={formData.location || ''} onChange={e => setFormData({ ...formData, location: e.target.value })} className={inputCls} placeholder="e.g., Bangalore, Karnataka" /></div>
                             <div><label className={labelCls}>Location Type *</label><select value={formData.locationType || 'onsite'} onChange={e => setFormData({ ...formData, locationType: e.target.value as any })} className={inputCls}><option value="onsite">On-site</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option></select></div>
                           </div>
-                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div><label className={labelCls}>Min Salary</label><input type="number" value={formData.salaryMin || ''} onChange={e => setFormData({ ...formData, salaryMin: e.target.value ? Number(e.target.value) : undefined })} className={inputCls} placeholder="500000" /></div>
-                            <div><label className={labelCls}>Max Salary</label><input type="number" value={formData.salaryMax || ''} onChange={e => setFormData({ ...formData, salaryMax: e.target.value ? Number(e.target.value) : undefined })} className={inputCls} placeholder="1000000" /></div>
-                            <div><label className={labelCls}>Salary Type</label><select value={formData.salaryType || 'monthly'} onChange={e => setFormData({ ...formData, salaryType: e.target.value as any })} className={inputCls}><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="hourly">Hourly</option><option value="stipend">Stipend</option></select></div>
-                            <div><label className={labelCls}>Currency</label><select value={formData.currency || 'INR'} onChange={e => setFormData({ ...formData, currency: e.target.value })} className={inputCls}><option value="INR">INR (\u20b9)</option><option value="USD">USD ($)</option></select></div>
-                          </div>
+                          {/* Salary Not Disclosed toggle */}
+                          <label className="flex items-center gap-3 cursor-pointer p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+                            <input
+                              type="checkbox"
+                              checked={salaryNotDisclosed}
+                              onChange={e => {
+                                setSalaryNotDisclosed(e.target.checked);
+                                if (e.target.checked) setFormData({ ...formData, salaryMin: undefined, salaryMax: undefined });
+                              }}
+                              className="w-4 h-4 text-amber-600 border-gray-300 rounded focus:ring-amber-500"
+                            />
+                            <div>
+                              <span className="text-sm font-semibold text-amber-800 dark:text-amber-200">Salary / Stipend Not Disclosed</span>
+                              <p className="text-xs text-amber-600 dark:text-amber-400">Company hasn't mentioned compensation — students will see "Not Disclosed"</p>
+                            </div>
+                          </label>
+                          {!salaryNotDisclosed && (
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                              <div><label className={labelCls}>Min Salary</label><input type="number" value={formData.salaryMin || ''} onChange={e => setFormData({ ...formData, salaryMin: e.target.value ? Number(e.target.value) : undefined })} className={inputCls} placeholder="500000" /></div>
+                              <div><label className={labelCls}>Max Salary</label><input type="number" value={formData.salaryMax || ''} onChange={e => setFormData({ ...formData, salaryMax: e.target.value ? Number(e.target.value) : undefined })} className={inputCls} placeholder="1000000" /></div>
+                              <div><label className={labelCls}>Salary Type</label><select value={formData.salaryType || 'monthly'} onChange={e => setFormData({ ...formData, salaryType: e.target.value as any })} className={inputCls}><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="hourly">Hourly</option><option value="stipend">Stipend</option></select></div>
+                              <div><label className={labelCls}>Currency</label><select value={formData.currency || 'INR'} onChange={e => setFormData({ ...formData, currency: e.target.value })} className={inputCls}><option value="INR">INR (₹)</option><option value="USD">USD ($)</option></select></div>
+                            </div>
+                          )}
                           {/* PPO Offer Field */}
                           <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
                             <div className="flex items-center gap-2 mb-2"><Award size={16} className="text-indigo-600 dark:text-indigo-400" /><label className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">Full-time Offer (PPO) \u2014 for Internships</label></div>
@@ -719,7 +793,38 @@ const InternshipJobManagement: React.FC = () => {
                         <div className="px-4 pb-4 space-y-4">
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div><label className={labelCls}>Status</label><select value={formData.status || 'draft'} onChange={e => setFormData({ ...formData, status: e.target.value as any })} className={inputCls}><option value="draft">Draft</option><option value="active">Active</option><option value="inactive">Inactive</option><option value="closed">Closed</option></select></div>
-                            <div><label className={labelCls}>Application Deadline</label><input type="date" value={formData.applicationDeadline ? new Date(formData.applicationDeadline).toISOString().split('T')[0] : ''} onChange={e => setFormData({ ...formData, applicationDeadline: e.target.value })} className={inputCls} /></div>
+                            <div>
+                              <label className={labelCls}>Application Deadline</label>
+                              <label className="flex items-center gap-2 mb-2 cursor-pointer">
+                                <input
+                                  type="checkbox"
+                                  checked={formData.applicationDeadline === 'rolling' || !formData.applicationDeadline}
+                                  onChange={e => {
+                                    if (e.target.checked) setFormData({ ...formData, applicationDeadline: 'rolling' });
+                                    else setFormData({ ...formData, applicationDeadline: '' });
+                                  }}
+                                  className="w-4 h-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500"
+                                />
+                                <span className="text-xs text-blue-700 dark:text-blue-300 font-medium">Rolling basis / No fixed deadline</span>
+                              </label>
+                              {formData.applicationDeadline && formData.applicationDeadline !== 'rolling' && (
+                                <input
+                                  type="date"
+                                  value={formData.applicationDeadline ? new Date(formData.applicationDeadline).toISOString().split('T')[0] : ''}
+                                  onChange={e => setFormData({ ...formData, applicationDeadline: e.target.value })}
+                                  className={inputCls}
+                                />
+                              )}
+                              {(!formData.applicationDeadline || formData.applicationDeadline === 'rolling') && (
+                                <button
+                                  type="button"
+                                  onClick={() => setFormData({ ...formData, applicationDeadline: new Date().toISOString().split('T')[0] })}
+                                  className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline mt-1"
+                                >
+                                  + Set a specific date instead
+                                </button>
+                              )}
+                            </div>
                             <div><label className={labelCls}>Start Date</label><input type="date" value={formData.startDate ? new Date(formData.startDate).toISOString().split('T')[0] : ''} onChange={e => setFormData({ ...formData, startDate: e.target.value })} className={inputCls} /></div>
                           </div>
                           <div className="flex items-center gap-6">
