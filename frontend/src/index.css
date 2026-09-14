@@ -123,9 +123,9 @@ html {
     color: rgb(107 114 128);           /* gray-500 */
   }
 
-  /* Focus ring in dark mode */
-  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
-  .dark textarea:focus {
+  /* Focus ring in dark mode — excluding #chat-input which manages its own focus on the outer card */
+  .dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not(#chat-input):focus,
+  .dark textarea:not(#chat-input):focus {
     outline: none;
     border-color: rgb(99 102 241);     /* indigo-500 */
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
