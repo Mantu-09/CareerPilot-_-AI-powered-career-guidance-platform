@@ -7,7 +7,7 @@ import {
   Award, Building2, IndianRupee, Calendar, Zap,
   GraduationCap, Phone, Mail, ArrowUpRight
 } from 'lucide-react';
-import { API_BASE_URL } from '../../config/apiBaseUrl';
+import { API_BASE_URL } from '../../config/apiBaseUrl'; // v2026-09-15
 
 interface Job {
   id: string;
