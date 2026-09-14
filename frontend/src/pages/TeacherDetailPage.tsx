@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+﻿import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -381,7 +381,7 @@ const TeacherDetailPage: React.FC = () => {
   // Carousel / Announcement bar state
   const [carouselIndex, setCarouselIndex] = useState(0);
   const [showAnnouncementBar, setShowAnnouncementBar] = useState(true);
-  const carouselTimer = useRef<NodeJS.Timeout | null>(null);
+  const carouselTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   
   // Review states
   const [reviews, setReviews] = useState<Review[]>([]);

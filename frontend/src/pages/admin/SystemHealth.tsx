@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Server,
@@ -56,7 +56,7 @@ const SystemHealth: React.FC = () => {
   useEffect(() => {
     fetchSystemHealth();
     
-    let interval: NodeJS.Timeout;
+    let interval: ReturnType<typeof setTimeout>;
     if (autoRefresh) {
       interval = setInterval(fetchSystemHealth, 30000); // Refresh every 30 seconds
     }

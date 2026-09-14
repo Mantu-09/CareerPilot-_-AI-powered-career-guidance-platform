@@ -181,19 +181,23 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
 }) => (
   <motion.div
     key={message.id}
-    initial={{ opacity: 0, y: 12 }}
+    initial={{ opacity: 0, y: 10 }}
     animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.2 }}
-    className={`flex gap-3 items-start ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
+    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+    className={`flex gap-3 items-start group ${message.role === 'user' ? 'flex-row-reverse' : ''}`}
   >
-    {/* Avatar — small circle, no shadow */}
+    {/* ── Avatar ──────────────────────────────────────────────────────────── */}
     <div
-      className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0"
+      className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
       style={{
         background:
           message.role === 'user'
             ? 'linear-gradient(135deg, #059669, #10b981)'
             : 'linear-gradient(135deg, #7c3aed, #4f46e5)',
+        boxShadow:
+          message.role === 'user'
+            ? '0 2px 8px rgba(16,185,129,0.25)'
+            : '0 2px 8px rgba(124,58,237,0.25)',
       }}
     >
       {message.role === 'user' ? (
@@ -203,53 +207,56 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
       )}
     </div>
 
-    {/* Content */}
+    {/* ── Content ─────────────────────────────────────────────────────────── */}
     <div className={`flex-1 min-w-0 ${message.role === 'user' ? 'flex flex-col items-end' : ''}`}>
-      <div
-        className={`rounded-2xl px-4 py-3 max-w-[85%] md:max-w-[78%] ${
-          message.role === 'user' ? '' : ''
-        }`}
-        style={{
-          background:
-            message.role === 'user'
-              ? '#1e1e1e'
-              : 'transparent',
-          border: message.role === 'user' ? '1px solid #2a2a2a' : 'none',
-          padding: message.role === 'assistant' ? '0' : undefined,
-        }}
-      >
-        {message.role === 'user' ? (
+
+      {/* Bubble / prose area */}
+      {message.role === 'user' ? (
+        <div
+          className="rounded-2xl rounded-tr-md px-4 py-3 max-w-[82%] md:max-w-[72%]"
+          style={{
+            background: '#1e1f23',
+            border: '1px solid rgba(255,255,255,0.07)',
+          }}
+        >
           <p className="whitespace-pre-wrap text-sm leading-relaxed" style={{ color: '#e5e7eb' }}>
             {message.content}
           </p>
-        ) : (
+        </div>
+      ) : (
+        <div className="max-w-none w-full">
           <div className="prose prose-sm max-w-none text-sm leading-relaxed">
             {message.content ? (
               <MarkdownRenderer content={message.content} />
             ) : null}
             {message.isStreaming && (
               <span
-                className="inline-block w-2 h-4 animate-pulse ml-0.5 rounded-sm align-middle"
+                className="inline-block w-[3px] h-4 animate-pulse ml-0.5 rounded-sm align-middle"
                 style={{ background: '#7c3aed' }}
               />
             )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      {/* Sources */}
+      {/* ── Sources ────────────────────────────────────────────────────────── */}
       {message.role === 'assistant' &&
         message.sources &&
         message.sources.length > 0 && (
-          <div className="mt-2 max-w-[85%] md:max-w-[80%]">
+          <div className="mt-3">
             <button
               onClick={() => onToggleSources(message.id)}
-              className="flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 hover:underline"
+              className="flex items-center gap-1.5 text-xs font-medium transition-all duration-200 px-2.5 py-1.5 rounded-lg"
+              style={{
+                color: '#6b7280',
+                background: 'rgba(255,255,255,0.04)',
+                border: '1px solid rgba(255,255,255,0.06)',
+              }}
             >
               <Search className="w-3 h-3" />
-              {message.sources.length} platform sources found
+              {message.sources.length} source{message.sources.length > 1 ? 's' : ''} found
               <ChevronRight
-                className={`w-3 h-3 transition-transform ${
+                className={`w-3 h-3 transition-transform duration-200 ${
                   expandedSources === message.id ? 'rotate-90' : ''
                 }`}
               />
@@ -260,29 +267,43 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
                   className="overflow-hidden"
                 >
-                  <div className="mt-2 flex gap-2 overflow-x-auto pb-1" style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}>
+                  <div
+                    className="mt-2 flex gap-2 overflow-x-auto pb-1"
+                    style={{ scrollbarWidth: 'none', WebkitOverflowScrolling: 'touch' } as React.CSSProperties}
+                  >
                     {message.sources.map((src, i) => {
                       const meta = ENTITY_TYPE_LABELS[src.type];
                       return (
                         <a
                           key={i}
                           href={src.url}
-                          className="flex items-center gap-2 px-3 py-2 bg-gray-50 dark:bg-gray-700 rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:border-blue-700 dark:hover:border-blue-500 transition-colors text-left max-w-xs group"
+                          className="flex items-center gap-2 px-3 py-2 rounded-xl transition-all duration-150 text-left flex-shrink-0 max-w-[220px] group/src"
+                          style={{
+                            background: 'rgba(255,255,255,0.04)',
+                            border: '1px solid rgba(255,255,255,0.07)',
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.background = 'rgba(124,58,237,0.08)';
+                            e.currentTarget.style.borderColor = 'rgba(124,58,237,0.25)';
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.background = 'rgba(255,255,255,0.04)';
+                            e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)';
+                          }}
                         >
-                          <span className="text-base flex-shrink-0">
-                            {meta?.icon || '📄'}
-                          </span>
+                          <span className="text-base flex-shrink-0">{meta?.icon || '📄'}</span>
                           <div className="min-w-0">
-                            <p className="text-xs font-medium text-gray-800 dark:text-gray-200 truncate group-hover:text-blue-600 dark:hover:text-blue-300 dark:text-blue-400 dark:group-hover:text-blue-400">
+                            <p className="text-xs font-medium truncate" style={{ color: '#d1d5db' }}>
                               {src.title}
                             </p>
-                            <p className="text-[10px] text-gray-500 dark:text-gray-400">
-                              {meta?.label} &bull; {src.relevance}% match
+                            <p className="text-[10px]" style={{ color: '#4b5563' }}>
+                              {meta?.label} · {src.relevance}%
                             </p>
                           </div>
-                          <ExternalLink className="w-3 h-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 flex-shrink-0 group-hover:text-blue-500" />
+                          <ExternalLink className="w-3 h-3 flex-shrink-0 opacity-0 group-hover/src:opacity-100 transition-opacity" style={{ color: '#a78bfa' }} />
                         </a>
                       );
                     })}
@@ -293,48 +314,58 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
           </div>
         )}
 
-      {/* Actions */}
+      {/* ── Actions (show on hover) ─────────────────────────────────────────── */}
       {message.role === 'assistant' && !message.isStreaming && message.content && (
-        <div className="flex items-center gap-1 mt-2">
+        <div className="flex items-center gap-0.5 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
           <button
             id={`copy-msg-${message.id}`}
             onClick={() => onCopy(message.id, message.content)}
-            className="p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300 touch-manipulation"
             title="Copy"
+            className="p-1.5 rounded-lg transition-all duration-150 touch-manipulation"
+            style={{ color: '#4b5563', background: 'transparent' }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.06)')}
+            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >
             {copiedId === message.id ? (
-              <Check className="w-4 h-4 text-green-500" />
+              <Check className="w-3.5 h-3.5 text-green-400" />
             ) : (
-              <Copy className="w-4 h-4" />
+              <Copy className="w-3.5 h-3.5" />
             )}
           </button>
           <button
             onClick={() => onFeedback(message.id, 'positive')}
-            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
-              message.feedback === 'positive'
-                ? 'text-green-500'
-                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300'
-            }`}
             title="Good response"
+            className="p-1.5 rounded-lg transition-all duration-150 touch-manipulation"
+            style={{
+              color: message.feedback === 'positive' ? '#22c55e' : '#4b5563',
+              background: 'transparent',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.06)')}
+            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >
-            <ThumbsUp className="w-4 h-4" />
+            <ThumbsUp className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => onFeedback(message.id, 'negative')}
-            className={`p-2 min-h-[44px] min-w-[44px] flex items-center justify-center hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-lg transition-colors touch-manipulation ${
-              message.feedback === 'negative'
-                ? 'text-red-500'
-                : 'text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:text-gray-400 dark:hover:text-gray-300'
-            }`}
             title="Bad response"
+            className="p-1.5 rounded-lg transition-all duration-150 touch-manipulation"
+            style={{
+              color: message.feedback === 'negative' ? '#ef4444' : '#4b5563',
+              background: 'transparent',
+            }}
+            onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(255,255,255,0.06)')}
+            onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
           >
-            <ThumbsDown className="w-4 h-4" />
+            <ThumbsDown className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      {/* Timestamp */}
-      <p className="text-[10px] text-gray-400 dark:text-gray-600 dark:text-gray-400 mt-1 px-1">
+      {/* Timestamp — revealed on hover */}
+      <p
+        className="text-[10px] mt-1.5 px-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+        style={{ color: '#374151' }}
+      >
         {new Date(message.timestamp).toLocaleTimeString('en-IN', {
           hour: '2-digit',
           minute: '2-digit',
