@@ -151,7 +151,7 @@ export function aiChatStream(
    * warrants a retry (network error, timeout before first byte).
    */
   async function attempt(isRetry: boolean): Promise<boolean> {
-    // Compose a combined signal: user abort OR timeout
+    // Compose a combined signal: user abort OR fetch-level timeout
     const timeoutController = new AbortController();
     const timeoutId = setTimeout(() => timeoutController.abort(), TIMEOUT_MS);
 
@@ -177,20 +177,18 @@ export function aiChatStream(
         signal: combinedSignal,
       });
 
-      clearTimeout(timeoutId);
+      // ⚠️ Do NOT clearTimeout here — keep it active to also guard body-reading.
+      // It's cleared in the finally block after the stream loop ends.
 
       // ── Handle HTTP-level errors ────────────────────────────────────────────
       if (!response.ok) {
+        clearTimeout(timeoutId);
         if (response.status === 429) {
-          callbacks.onError?.(
-            '🕐 You\'re sending messages too quickly. Please wait a moment and try again.',
-          );
-          return true; // definitive — don't retry
+          callbacks.onError?.('🕐 You\'re sending messages too quickly. Please wait a moment and try again.');
+          return true;
         }
         if (response.status === 401) {
-          callbacks.onError?.(
-            '🔒 Your session has expired. Please log in again to continue.',
-          );
+          callbacks.onError?.('🔒 Your session has expired. Please log in again to continue.');
           return true;
         }
         if (response.status === 400) {
@@ -202,19 +200,15 @@ export function aiChatStream(
           }
           return true;
         }
-        if (response.status === 503 || response.status === 502) {
-          // Backend sleeping or restarting — worth retrying
-          return false;
-        }
-        callbacks.onError?.(
-          '⚠️ Sorry, something went wrong on our end. Please try again in a moment.',
-        );
+        if (response.status === 503 || response.status === 502) return false;
+        callbacks.onError?.('⚠️ Sorry, something went wrong on our end. Please try again in a moment.');
         return true;
       }
 
       // ── Stream the SSE response ─────────────────────────────────────────────
       const reader = response.body?.getReader();
       if (!reader) {
+        clearTimeout(timeoutId);
         callbacks.onError?.('⚠️ Could not start streaming. Please try again.');
         return true;
       }
@@ -222,37 +216,54 @@ export function aiChatStream(
       const decoder = new TextDecoder();
       let buffer = '';
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+      // Per-read silence guard: if Gemini stops sending chunks for 90s, bail out.
+      // This is separate from the fetch-level timeout which only guards connection setup.
+      const CHUNK_SILENCE_MS = 90_000;
+      const readWithTimeout = (): Promise<ReadableStreamReadResult<Uint8Array>> =>
+        new Promise((resolve, reject) => {
+          const t = setTimeout(() => {
+            reader.cancel().catch(() => {});
+            reject(new Error('chunk-timeout'));
+          }, CHUNK_SILENCE_MS);
+          reader.read()
+            .then((r) => { clearTimeout(t); resolve(r); })
+            .catch((e) => { clearTimeout(t); reject(e); });
+        });
 
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || '';
+      try {
+        while (true) {
+          if (userAbortController.signal.aborted) break;
 
-        for (const line of lines) {
-          if (line.startsWith('data: ')) {
-            try {
-              const data = JSON.parse(line.slice(6));
-              switch (data.type) {
-                case 'sources':
-                  callbacks.onSources?.(data.sources);
-                  break;
-                case 'chunk':
-                  callbacks.onChunk?.(data.text);
-                  break;
-                case 'done':
-                  callbacks.onDone?.(data.sessionId);
-                  break;
-                case 'error':
-                  callbacks.onError?.(data.message);
-                  break;
-              }
-            } catch {
-              // Skip malformed SSE data lines
+          const { done, value } = await readWithTimeout();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              try {
+                const data = JSON.parse(line.slice(6));
+                switch (data.type) {
+                  case 'sources':  callbacks.onSources?.(data.sources);  break;
+                  case 'chunk':    callbacks.onChunk?.(data.text);        break;
+                  case 'done':     callbacks.onDone?.(data.sessionId);    break;
+                  case 'error':    callbacks.onError?.(data.message);     break;
+                }
+              } catch { /* skip malformed lines */ }
             }
           }
         }
+      } catch (streamErr: any) {
+        if (streamErr.message === 'chunk-timeout') {
+          if (!isRetry) return false; // trigger one retry
+          callbacks.onError?.('⏱️ The AI stopped responding mid-stream. Please try again.');
+          return true;
+        }
+        throw streamErr;
+      } finally {
+        clearTimeout(timeoutId); // always clear, even if stream errored
       }
 
       return true; // stream completed normally
