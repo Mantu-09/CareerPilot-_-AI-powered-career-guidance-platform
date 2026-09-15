@@ -438,8 +438,26 @@ YOU MUST:
     res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
     res.end();
   } catch (error: any) {
-    console.error('AI stream error:', error);
-    res.write(`data: ${JSON.stringify({ type: 'error', message: 'Stream failed' })}\n\n`);
+    console.error('AI stream error:', {
+      message: error.message,
+      status: error.status,
+      code: error.code,
+      name: error.name,
+    });
+
+    // Map known error types to user-friendly messages
+    let userMessage = '⚠️ Something went wrong while generating the response. Please try again.';
+    if (error.status === 429 || error.message?.includes('quota') || error.message?.includes('rate')) {
+      userMessage = '🕐 The AI is momentarily rate-limited. Please wait a few seconds and try again.';
+    } else if (error.status === 403 || error.message?.includes('API key')) {
+      userMessage = '🔧 AI service configuration error. Please contact support.';
+    } else if (error.name === 'AbortError' || error.message?.includes('abort')) {
+      userMessage = '⏱️ The response took too long. Please try again.';
+    }
+
+    if (!res.headersSent) {
+      res.write(`data: ${JSON.stringify({ type: 'error', message: userMessage })}\n\n`);
+    }
     res.end();
   }
 }
