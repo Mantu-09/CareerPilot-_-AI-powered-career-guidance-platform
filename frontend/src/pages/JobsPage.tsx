@@ -1072,8 +1072,164 @@ const JobsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* ── Two-panel body ── */}
-              <div className="flex flex-col sm:flex-row flex-1 min-h-0 overflow-hidden">
+              {/* ── Body: MOBILE = single scroll column, DESKTOP = two-panel ── */}
+              {/* MOBILE: everything stacks in one scroll area, Apply btn pinned at bottom */}
+              <div className="sm:hidden flex-1 flex flex-col min-h-0 overflow-hidden">
+                {/* Scrollable content */}
+                <div className="flex-1 overflow-y-auto">
+                  {/* Compact gradient header */}
+                  <div className="bg-gradient-to-br from-indigo-600 to-purple-700 px-5 pt-5 pb-4">
+                    <div className="flex items-center gap-3 mb-3">
+                      <div className="w-11 h-11 rounded-xl bg-white/20 ring-2 ring-white/30 flex items-center justify-center flex-shrink-0">
+                        <Building2 className="text-white" size={22} />
+                      </div>
+                      <div className="min-w-0">
+                        <h2 className="text-base font-bold text-white leading-tight">{selectedJob.title}</h2>
+                        <p className="text-indigo-200 text-xs flex items-center gap-1 mt-0.5"><Building2 size={10} />{selectedJob.company}</p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 mb-3">
+                      <span className={`px-2 py-0.5 text-xs font-semibold rounded-full bg-white/10 text-white border border-white/20`}>
+                        {selectedJob.type.replace(/-/g, ' ')}
+                      </span>
+                      {selectedJob.category && <span className="px-2 py-0.5 text-xs rounded-full bg-white/10 text-indigo-100 border border-white/20">{selectedJob.category}</span>}
+                    </div>
+                    {/* Stats 2x2 */}
+                    <div className="grid grid-cols-2 gap-2 mb-3">
+                      {[
+                        { icon: <MapPin size={11} />, label: 'Location', value: selectedJob.location || '—', sub: selectedJob.locationType },
+                        { icon: <IndianRupee size={11} />, label: 'Salary', value: formatSalary(selectedJob.salaryMin, selectedJob.salaryMax, selectedJob.salaryType, selectedJob.currency), sub: (!selectedJob.salaryMin && !selectedJob.salaryMax) ? 'Not disclosed' : undefined },
+                        { icon: <Clock size={11} />, label: 'Experience', value: selectedJob.experience },
+                        { icon: <Users size={11} />, label: 'Openings', value: (selectedJob.openings && selectedJob.openings > 0) ? String(selectedJob.openings) : 'Not specified' },
+                      ].map((s, i) => (
+                        <div key={i} className="bg-white/10 rounded-lg p-2 backdrop-blur-sm">
+                          <div className="flex items-center gap-1 text-indigo-200 mb-0.5">{s.icon}<span className="text-xs">{s.label}</span></div>
+                          <p className="text-white font-semibold text-xs leading-snug">{s.value}</p>
+                          {s.sub && <p className="text-indigo-300 text-xs capitalize">{s.sub}</p>}
+                        </div>
+                      ))}
+                    </div>
+                    {/* Deadline */}
+                    {selectedJob.applicationDeadline === 'rolling' ? (
+                      <div className="flex items-center gap-2 bg-blue-500/20 border border-blue-300/30 rounded-lg px-3 py-2 mb-2">
+                        <Timer size={12} className="text-blue-200 flex-shrink-0" />
+                        <div><p className="text-xs font-bold text-blue-100">Rolling Basis</p><p className="text-xs text-blue-200">No fixed deadline — apply ASAP</p></div>
+                      </div>
+                    ) : !selectedJob.applicationDeadline ? (
+                      <div className="flex items-center gap-2 bg-white/10 border border-white/20 rounded-lg px-3 py-2 mb-2">
+                        <Timer size={12} className="text-indigo-200 flex-shrink-0" />
+                        <div><p className="text-xs font-bold text-white">Deadline Not Specified</p><p className="text-xs text-indigo-200">Apply early to be safe</p></div>
+                      </div>
+                    ) : (() => {
+                      const dl = getDeadlineInfo(selectedJob.applicationDeadline);
+                      if (!dl) return null;
+                      const cls = { closed: 'bg-red-500/20 border-red-300/30 text-red-100', critical: 'bg-red-500/20 border-red-300/30 text-red-100 animate-pulse', warning: 'bg-amber-500/20 border-amber-300/30 text-amber-100', ok: 'bg-green-500/20 border-green-300/30 text-green-100' }[dl.urgency];
+                      return (
+                        <div className={`flex items-center gap-2 border rounded-lg px-3 py-2 mb-2 ${cls}`}>
+                          <Timer size={12} className="flex-shrink-0" />
+                          <div><p className="text-xs font-bold">{dl.label}</p><p className="text-xs opacity-80">{new Date(selectedJob.applicationDeadline).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p></div>
+                        </div>
+                      );
+                    })()}
+                    {/* Skills */}
+                    {selectedJob.skills?.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5">
+                        {selectedJob.skills.slice(0, 6).map((skill, i) => (
+                          <span key={i} className="px-2 py-0.5 bg-white/10 text-white text-xs rounded-md border border-white/20">{skill}</span>
+                        ))}
+                        {selectedJob.skills.length > 6 && <span className="px-2 py-0.5 bg-white/10 text-indigo-200 text-xs rounded-md border border-white/20">+{selectedJob.skills.length - 6}</span>}
+                      </div>
+                    )}
+                    {/* Contact */}
+                    {(selectedJob.contactEmail || selectedJob.contactPhone) && (
+                      <div className="mt-2 space-y-1">
+                        {selectedJob.contactEmail && <a href={`mailto:${selectedJob.contactEmail}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Mail size={11} /><span className="truncate">{selectedJob.contactEmail}</span></a>}
+                        {selectedJob.contactPhone && <a href={`tel:${selectedJob.contactPhone}`} className="flex items-center gap-2 text-xs text-indigo-100 hover:text-white"><Phone size={11} />{selectedJob.contactPhone}</a>}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Job details content (mobile) */}
+                  <div className="p-4 space-y-4 bg-gray-50 dark:bg-gray-900">
+                    {selectedJob.description && (
+                      <section>
+                        <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1"><Info size={11} />About the Role</p>
+                        <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">{selectedJob.description}</p>
+                      </section>
+                    )}
+                    {selectedJob.responsibilities?.length > 0 && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2 flex items-center gap-1"><CheckCircle size={11} />Responsibilities</p>
+                        <ul className="space-y-1.5">{selectedJob.responsibilities.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-green-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
+                      </section>
+                    )}
+                    {selectedJob.requirements?.length > 0 && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2 flex items-center gap-1"><Target size={11} />Requirements</p>
+                        <ul className="space-y-1.5">{selectedJob.requirements.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-blue-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
+                      </section>
+                    )}
+                    {selectedJob.qualifications?.length > 0 && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2 flex items-center gap-1"><Award size={11} />Qualifications</p>
+                        <ul className="space-y-1.5">{selectedJob.qualifications.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-purple-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
+                      </section>
+                    )}
+                    {((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2 flex items-center gap-1"><Coffee size={11} />Benefits & Perks</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedJob.benefits?.map((b, i) => <span key={i} className="px-2 py-0.5 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs border border-green-100 dark:border-green-800">✓ {b}</span>)}
+                          {selectedJob.perks?.map((p, i) => <span key={i} className="px-2 py-0.5 bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 rounded-full text-xs border border-teal-100 dark:border-teal-800">🎁 {p}</span>)}
+                        </div>
+                      </section>
+                    )}
+                    {(selectedJob.workingDays || selectedJob.workingHours || selectedJob.duration || selectedJob.startDate || selectedJob.ppoOffer) && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-cyan-600 mb-2 flex items-center gap-1"><MonitorPlay size={11} />Work Details</p>
+                        {selectedJob.ppoOffer && <div className="flex items-center gap-2 bg-indigo-50 dark:bg-indigo-900/30 rounded-lg p-2 mb-2"><span>🏆</span><div><p className="text-xs font-semibold text-indigo-600">PPO/Full-time Offer</p><p className="text-xs text-gray-700 dark:text-gray-200">{selectedJob.ppoOffer}</p></div></div>}
+                        <div className="grid grid-cols-2 gap-2">
+                          {selectedJob.workingDays && <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2"><p className="text-xs text-gray-400">Working Days</p><p className="text-xs font-semibold text-gray-800 dark:text-white mt-0.5">{selectedJob.workingDays}</p></div>}
+                          {selectedJob.workingHours && <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2"><p className="text-xs text-gray-400">Working Hours</p><p className="text-xs font-semibold text-gray-800 dark:text-white mt-0.5">{selectedJob.workingHours}</p></div>}
+                          {selectedJob.duration && <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2"><p className="text-xs text-gray-400">Duration</p><p className="text-xs font-semibold text-gray-800 dark:text-white mt-0.5">{selectedJob.duration}</p></div>}
+                          {selectedJob.startDate && <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2"><p className="text-xs text-gray-400">Start Date</p><p className="text-xs font-semibold text-gray-800 dark:text-white mt-0.5">{new Date(selectedJob.startDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p></div>}
+                        </div>
+                      </section>
+                    )}
+                    {selectedJob.customFields?.length > 0 && (
+                      <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
+                        <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 flex items-center gap-1"><LayoutList size={11} />Additional Info</p>
+                        <div className="grid grid-cols-2 gap-2">{selectedJob.customFields.map((field, i) => <div key={i} className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800"><p className="text-xs text-indigo-500 font-semibold mb-0.5">{field.label}</p><p className="text-xs font-medium text-gray-800 dark:text-white">{field.value}</p></div>)}</div>
+                      </section>
+                    )}
+                    <p className="text-xs text-center text-gray-400">Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</p>
+                  </div>
+                </div>
+
+                {/* ── STICKY APPLY BUTTON (mobile, always visible at bottom) ── */}
+                <div className="flex-shrink-0 px-4 py-3 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+                  {isApplied(selectedJob.id) ? (
+                    <div className="w-full py-3 bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold">
+                      <CheckCircle size={16} />Applied ✓
+                    </div>
+                  ) : isJobClosed(selectedJob) ? (
+                    <div className="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold">
+                      <X size={16} />Applications Closed
+                    </div>
+                  ) : (
+                    <button
+                      onClick={() => { setShowJobModal(false); handleApplyClick(selectedJob); }}
+                      className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl flex items-center justify-center gap-2 text-sm font-bold transition-all active:scale-95 shadow-lg shadow-indigo-500/25"
+                    >
+                      Apply Now <ExternalLink size={15} />
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {/* ── DESKTOP: Two-panel side-by-side ── */}
+              <div className="hidden sm:flex flex-row flex-1 min-h-0 overflow-hidden">
+
 
                 {/* ══ LEFT PANEL — Key Info (sticky, no scroll) ══ */}
                 <div className="w-full sm:w-72 lg:w-80 flex-shrink-0 border-b sm:border-b-0 sm:border-r border-gray-100 dark:border-gray-800 bg-gradient-to-b from-indigo-600 to-purple-700 flex flex-col overflow-hidden">
