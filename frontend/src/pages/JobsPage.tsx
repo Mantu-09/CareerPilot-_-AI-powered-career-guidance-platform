@@ -82,11 +82,8 @@ interface Job {
   ppoOffer?: string;
   customFields: { label: string; value: string }[];
   status: 'active' | 'inactive' | 'closed' | 'draft' | 'expired';
-  isFeatured: boolean;
-  isUrgent: boolean;
   viewCount: number;
   applicationCount: number;
-  tags: string[];
   createdAt: string;
   updatedAt: string;
 }
@@ -1201,7 +1198,7 @@ const JobsPage: React.FC = () => {
                         <div className="grid grid-cols-2 gap-2">{selectedJob.customFields.map((field, i) => <div key={i} className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800"><p className="text-xs text-indigo-500 font-semibold mb-0.5">{field.label}</p><p className="text-xs font-medium text-gray-800 dark:text-white">{field.value}</p></div>)}</div>
                       </section>
                     )}
-                    <p className="text-xs text-center text-gray-400 pb-2">Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</p>
+                    <p className="text-xs text-center text-gray-400 pb-2">Posted {selectedJob.createdAt ? new Date(selectedJob.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}</p>
                   </div>
                 </div>
                 {/* ── APPLY BUTTON: flex-shrink-0, always visible at bottom ── */}
@@ -1343,7 +1340,7 @@ const JobsPage: React.FC = () => {
                   <div className="flex-1" />
                   <div className="px-5 pb-5 pt-3 border-t border-white/20 space-y-2">
                     <p className="text-xs text-indigo-300 text-center">
-                      Posted {selectedJob.publishedAt ? new Date(selectedJob.publishedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}
+                      Posted {selectedJob.createdAt ? new Date(selectedJob.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Recently'}
                     </p>
                     {isApplied(selectedJob.id) ? (
                       <div className="w-full py-2.5 bg-green-500/20 border border-green-300/40 text-green-100 rounded-xl flex items-center justify-center gap-2 text-sm font-semibold">
