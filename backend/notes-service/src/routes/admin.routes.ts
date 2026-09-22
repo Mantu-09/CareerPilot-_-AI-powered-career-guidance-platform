@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
+import os from 'os';
 import { authenticateToken, requireAdmin } from '../middleware/auth';
 import {
   listAllStreams, createStream, updateStream, deleteStream,
@@ -15,10 +16,16 @@ const router = Router();
 router.use(authenticateToken);
 router.use(requireAdmin);
 
-// ─── Multer (memory storage — PDF validated + buffered for upload) ────────────
+// ─── Multer (disk storage — avoids buffering large PDFs in RAM) ───────────────
+// Using diskStorage writes the incoming PDF to /tmp while it uploads, keeping
+// RAM usage low even for 200 MB files.  The controller reads the temp file and
+// streams it to Cloudflare R2, then removes the temp file.
 const MAX_FILE_SIZE_MB = 200;
 const upload = multer({
-  storage: multer.memoryStorage(),
+  storage: multer.diskStorage({
+    destination: (_req, _file, cb) => cb(null, os.tmpdir()),
+    filename:    (_req, _file, cb) => cb(null, `note_${Date.now()}_${Math.random().toString(36).slice(2)}.pdf`),
+  }),
   limits: { fileSize: MAX_FILE_SIZE_MB * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (file.mimetype === 'application/pdf') {

@@ -53,6 +53,29 @@ const allowedOrigins = isProd
     ]
   : ['http://localhost:3000', 'http://localhost:3001'];
 
+// ── Unconditional early CORS headers ─────────────────────────────────────────
+// These run BEFORE the cors() package and before body parsing so that even
+// Render-level error responses (413, 502, 503, 504) include the CORS headers.
+// Without this, the browser sees an opaque network error and reports it as a
+// CORS policy violation, masking the real server error.
+app.use((req: express.Request, res: express.Response, next: express.NextFunction) => {
+  const origin = req.headers.origin as string | undefined;
+  const allowed = isProd ? allowedOrigins : ['http://localhost:3000', 'http://localhost:3001'];
+  if (origin && (allowed.includes(origin) || !isProd)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization');
+  if (req.method === 'OPTIONS') {
+    res.setHeader('Access-Control-Max-Age', '86400');
+    res.status(204).end();
+    return;
+  }
+  next();
+});
+
 app.use(
   cors({
     origin: isProd
@@ -147,6 +170,8 @@ const startServer = async () => {
   try {
     await connectDatabase();
     server = app.listen(config.port, '0.0.0.0', () => {
+      // Allow up to 10 minutes for large PDF uploads (200 MB → R2 can take time)
+      server.timeout = 600_000;
       logger.info(`📝  Notes Service running on port ${config.port}`);
       logger.info(`    Environment : ${config.nodeEnv}`);
       logger.info(`    Health      : http://localhost:${config.port}/health`);
