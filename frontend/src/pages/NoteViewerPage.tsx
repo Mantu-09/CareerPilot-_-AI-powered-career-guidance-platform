@@ -444,21 +444,19 @@ const NoteViewerPage: React.FC = () => {
           ))}
         </div>
 
-        {/* ── Security overlay ────────────────────────────────────────────
-            pointer-events: none → scroll and click-through work normally
-            The overlay exists purely for the visual watermark layer above.
-            The real toolbar protection is #toolbar=0 in the iframe src URL. */}
+        {/* ── Security overlay ──────────────────────────────────────────── */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-20"
           style={{ pointerEvents: 'none', background: 'transparent' }}
         />
 
-        {/* Secure iframe — streams PDF from backend with Content-Disposition: inline
-            #toolbar=0 in the src URL hides Chrome's native download + print buttons */}
+        {/* PDF iframe — src is the presigned R2 URL returned directly by getNote.
+            #toolbar=0 hides Chrome's native download + print toolbar buttons.
+            No /view proxy needed — viewer.url is already the signed R2 URL. */}
         <iframe
           key={note.id}
-          src={notesApi.getViewUrl(id!)}
+          src={`${note.viewer.url}#toolbar=0&navpanes=0&statusbar=0`}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
