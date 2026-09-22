@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { Op, QueryTypes } from 'sequelize';
+import https from 'https';
 import { sequelize } from '../config/database';
 import { Stream, NoteSubject, Note, NotePurchase } from '../models';
 import { storageService } from '../services/storage.service';
@@ -375,9 +376,8 @@ import type { NoteAttributes } from '../models/Note.model';
 // it in an <iframe> without cross-origin / X-Frame-Options issues.
 // Requires auth (same as getNote).
 export async function streamPdf(req: Request, res: Response): Promise<void> {
+  const { id } = req.params;
   try {
-    const { id } = req.params;
-
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
       res.status(400).json({ success: false, message: 'Invalid note ID' });
       return;
@@ -389,7 +389,7 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Get presigned GET URL for R2
+    // Generate presigned GET URL for R2
     let signedUrl: string;
     try {
       signedUrl = await storageService.getSignedUrl(note.pdfUrl);
@@ -399,47 +399,40 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Fetch from R2 as a stream — does NOT buffer the whole file in memory
-    const r2Res = await fetch(signedUrl);
-    if (!r2Res.ok || !r2Res.body) {
-      logger.error(`[notes] streamPdf: R2 returned ${r2Res.status} for note ${id}`);
-      res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
-      return;
-    }
+    // ── Use native https.get() — returns an IncomingMessage (Node Readable stream).
+    // This is the most reliable zero-buffer streaming approach in Node.js.
+    // The entire file is piped chunk-by-chunk directly to the HTTP response.
+    const frameAncestors = "'self' https://careerpilot.software https://www.careerpilot.software http://localhost:3000";
 
-    // ── Response headers ──────────────────────────────────────────────────────
-    // Content-Disposition: inline → browser renders in-place (not Save-As dialog)
-    // Content-Security-Policy: frame-ancestors → allow our domain to iframe this
-    // NO X-Frame-Options → CSP frame-ancestors is used instead (more flexible)
-    const frameAncestors = [
-      "'self'",
-      'https://careerpilot.software',
-      'https://www.careerpilot.software',
-      'http://localhost:3000',
-    ].join(' ');
+    https.get(signedUrl, (r2Stream) => {
+      if (r2Stream.statusCode !== 200) {
+        logger.error(`[notes] streamPdf: R2 returned ${r2Stream.statusCode} for note ${id}`);
+        if (!res.headersSent) {
+          res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
+        }
+        return;
+      }
 
-    res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
 
-    // ── Pipe R2 → client (zero memory buffering — only ~64 KB chunks in flight)
-    // Readable.fromWeb() converts the Web Streams ReadableStream (Node 18+ fetch)
-    // to a Node.js Readable so we can pipe it to the Express response.
-    const { Readable } = await import('stream');
-    const nodeStream = Readable.fromWeb(r2Res.body as any);
+      r2Stream.on('error', (pipeErr) => {
+        logger.error(`[notes] streamPdf pipe error for note ${id}:`, pipeErr);
+        if (!res.headersSent) res.status(500).end();
+        else res.destroy();
+      });
 
-    nodeStream.on('error', (pipeErr) => {
-      logger.error(`[notes] streamPdf pipe error for note ${id}:`, pipeErr);
+      r2Stream.pipe(res);
+    }).on('error', (err) => {
+      logger.error(`[notes] streamPdf https.get error for note ${id}:`, err);
       if (!res.headersSent) {
-        res.status(500).json({ success: false, message: 'Stream interrupted' });
-      } else {
-        res.destroy();
+        res.status(502).json({ success: false, message: 'Storage request failed' });
       }
     });
 
-    nodeStream.pipe(res);
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
     if (!res.headersSent) {
