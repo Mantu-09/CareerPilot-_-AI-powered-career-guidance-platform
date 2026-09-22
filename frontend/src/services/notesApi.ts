@@ -135,10 +135,7 @@ const notesApi = {
   getViewUrl: (id: string): string => {
     const token = localStorage.getItem('authToken') || localStorage.getItem('token') || '';
     const base = (NOTES_API_URL || '').replace(/\/+$/, '');
-    // #toolbar=0 hides Chrome's native PDF viewer toolbar (download + print buttons)
-    // navpanes=0 hides the page navigation panel
-    // statusbar=0 hides the status bar at the bottom
-    return `${base}/${id}/view?token=${encodeURIComponent(token)}#toolbar=0&navpanes=0&statusbar=0`;
+    return `${base}/${id}/view?token=${encodeURIComponent(token)}`;
   },
 };
 

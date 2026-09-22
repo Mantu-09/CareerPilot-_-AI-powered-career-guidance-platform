@@ -389,49 +389,23 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Generate presigned GET URL for R2
+    // Generate presigned GET URL for the private R2 object
     let signedUrl: string;
     try {
       signedUrl = await storageService.getSignedUrl(note.pdfUrl);
     } catch (storageErr) {
-      logger.error(`[notes] streamPdf: failed to get signed URL for note ${id}:`, storageErr);
+      logger.error(`[notes] streamPdf: signed URL error for note ${id}:`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
       return;
     }
 
-    // ── Use native https.get() — returns an IncomingMessage (Node Readable stream).
-    // This is the most reliable zero-buffer streaming approach in Node.js.
-    // The entire file is piped chunk-by-chunk directly to the HTTP response.
-    const frameAncestors = "'self' https://careerpilot.software https://www.careerpilot.software http://localhost:3000";
-
-    https.get(signedUrl, (r2Stream) => {
-      if (r2Stream.statusCode !== 200) {
-        logger.error(`[notes] streamPdf: R2 returned ${r2Stream.statusCode} for note ${id}`);
-        if (!res.headersSent) {
-          res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
-        }
-        return;
-      }
-
-      res.setHeader('Content-Type', 'application/pdf');
-      res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      res.setHeader('X-Content-Type-Options', 'nosniff');
-      res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
-
-      r2Stream.on('error', (pipeErr) => {
-        logger.error(`[notes] streamPdf pipe error for note ${id}:`, pipeErr);
-        if (!res.headersSent) res.status(500).end();
-        else res.destroy();
-      });
-
-      r2Stream.pipe(res);
-    }).on('error', (err) => {
-      logger.error(`[notes] streamPdf https.get error for note ${id}:`, err);
-      if (!res.headersSent) {
-        res.status(502).json({ success: false, message: 'Storage request failed' });
-      }
-    });
+    // 302 redirect → browser fetches PDF directly from R2.
+    // The #toolbar=0 fragment is appended to the Location URL:
+    //   - Browser follows redirect to  r2-url#toolbar=0
+    //   - Chrome PDF viewer reads the fragment and hides the toolbar
+    //   - The fragment is NEVER sent to R2 (fragments are client-side only)
+    //   - R2 presigned signature is unaffected
+    res.redirect(302, `${signedUrl}#toolbar=0&navpanes=0&statusbar=0`);
 
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
