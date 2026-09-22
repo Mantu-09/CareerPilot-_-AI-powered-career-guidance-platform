@@ -69,6 +69,34 @@ class StorageService {
   }
 
   /**
+   * Generate a presigned PUT URL so the browser can upload a PDF
+   * DIRECTLY to Cloudflare R2 — the file never touches the backend server.
+   *
+   * @param storagePath  Destination key (e.g. "notes/uuid.pdf")
+   * @param contentType  MIME type of the file (must match what the client sends)
+   * @param ttlSeconds   How long the URL is valid (default: 15 min)
+   * @returns            Short-lived URL the browser can PUT to directly
+   */
+  async getPresignedUploadUrl(
+    storagePath: string,
+    contentType: string,
+    ttlSeconds = 900,
+  ): Promise<string> {
+    try {
+      const command = new PutObjectCommand({
+        Bucket:      this.bucket,
+        Key:         storagePath,
+        ContentType: contentType,
+      });
+      return await getS3SignedUrl(this.client, command, { expiresIn: ttlSeconds });
+    } catch (err: any) {
+      throw new Error(
+        `Failed to generate presigned upload URL for "${storagePath}": ${err.message}`
+      );
+    }
+  }
+
+  /**
    * Upload a file buffer to the private notes bucket (R2).
    *
    * @param buffer    Raw file bytes

@@ -229,23 +229,45 @@ const UploadModal: React.FC<UploadModalProps> = ({ streams, defaultStreamId, def
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!file)      { setError('PDF file is required'); return; }
+    if (!file)         { setError('PDF file is required'); return; }
     if (!title.trim()) { setError('Title is required'); return; }
-    if (!subjectId) { setError('Subject is required'); return; }
+    if (!subjectId)    { setError('Subject is required'); return; }
     setUploading(true); setError(''); setProgress(0);
+
     try {
-      const fd = new FormData();
-      fd.append('file', file);
-      fd.append('title', title.trim());
-      fd.append('subjectId', subjectId);
-      if (desc)     fd.append('description', desc);
-      if (semester) fd.append('semesterOrYear', semester);
-      fd.append('language', language);
-      fd.append('status', status);
-      const note = await notesAdminApi.uploadNote(fd, setProgress);
+      // ── Step 1: get a presigned PUT URL from backend (tiny JSON request) ──
+      const { uploadUrl, key, noteId } = await notesAdminApi.requestUploadUrl(file.name, file.size);
+
+      // ── Step 2: PUT file DIRECTLY to Cloudflare R2 (bypasses Render server) ──
+      await new Promise<void>((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', uploadUrl);
+        xhr.setRequestHeader('Content-Type', 'application/pdf');
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100));
+        };
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) resolve();
+          else reject(new Error(`R2 upload failed: HTTP ${xhr.status}`));
+        };
+        xhr.onerror = () => reject(new Error('Network error during upload to storage'));
+        xhr.send(file);
+      });
+
+      // ── Step 3: tell backend to save the DB record ──
+      const note = await notesAdminApi.commitNote({
+        noteId,
+        key,
+        title:          title.trim(),
+        subjectId,
+        description:    desc      || undefined,
+        semesterOrYear: semester  || undefined,
+        language,
+        status,
+      });
       onDone(note);
     } catch (err: any) {
-      setError(err?.response?.data?.message || 'Upload failed');
+      setError(err?.response?.data?.message || err?.message || 'Upload failed');
       setUploading(false);
     }
   };
