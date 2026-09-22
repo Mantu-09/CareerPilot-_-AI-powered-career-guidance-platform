@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { Op, QueryTypes } from 'sequelize';
 import { v4 as uuidv4 } from 'uuid';
+import fs from 'fs';
 import { sequelize } from '../config/database';
 import { Stream, NoteSubject, Note } from '../models';
 import { storageService } from '../services/storage.service';
@@ -17,12 +18,12 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-async function generateThumbnail(pdfBuffer: Buffer, noteId: string): Promise<string | null> {
+async function generateThumbnail(filePath: string, noteId: string): Promise<string | null> {
   try {
     // pdf2pic is optional — if not installed, thumbnail is skipped gracefully
     // eslint-disable-next-line @typescript-eslint/no-var-requires
-    const { fromBuffer } = require('pdf2pic');
-    const converter = fromBuffer(pdfBuffer, {
+    const { fromPath } = require('pdf2pic');
+    const converter = fromPath(filePath, {
       density: 100,
       format: 'png',
       width: 400,
@@ -299,32 +300,49 @@ export async function listAllNotes(req: Request, res: Response): Promise<void> {
 // POST /admin/notes  (multipart/form-data — file handled by multer middleware)
 export async function createNote(req: Request, res: Response): Promise<void> {
   const file = (req as any).file as Express.Multer.File | undefined;
-  try {
-    if (!file) { res.status(400).json({ success: false, message: 'PDF file is required' }); return; }
+  const tempPath = file?.path; // disk path set by multer diskStorage
 
-    // Validate MIME type + PDF magic bytes
-    const isPdf = file.mimetype === 'application/pdf'
-      && file.buffer.slice(0, 4).toString('ascii') === '%PDF';
+  // Helper: remove temp file silently after we're done
+  const cleanup = () => {
+    if (tempPath) fs.unlink(tempPath, (e) => {
+      if (e) logger.warn(`[admin] Failed to delete temp file ${tempPath}:`, e.message);
+    });
+  };
+
+  try {
+    if (!file || !tempPath) {
+      res.status(400).json({ success: false, message: 'PDF file is required' });
+      return;
+    }
+
+    // Validate PDF magic bytes (read only first 4 bytes — no RAM spike)
+    const fd = fs.openSync(tempPath, 'r');
+    const magic = Buffer.alloc(4);
+    fs.readSync(fd, magic, 0, 4, 0);
+    fs.closeSync(fd);
+    const isPdf = file.mimetype === 'application/pdf' && magic.toString('ascii') === '%PDF';
     if (!isPdf) {
+      cleanup();
       res.status(400).json({ success: false, message: 'Uploaded file must be a PDF' });
       return;
     }
 
     const { title, subjectId, description, semesterOrYear, language = 'English', status = 'draft' } = req.body;
-    if (!title?.trim()) { res.status(400).json({ success: false, message: 'title is required' }); return; }
-    if (!subjectId)     { res.status(400).json({ success: false, message: 'subjectId is required' }); return; }
+    if (!title?.trim()) { cleanup(); res.status(400).json({ success: false, message: 'title is required' }); return; }
+    if (!subjectId)     { cleanup(); res.status(400).json({ success: false, message: 'subjectId is required' }); return; }
 
     const subject = await NoteSubject.findByPk(subjectId);
-    if (!subject) { res.status(404).json({ success: false, message: 'Subject not found' }); return; }
+    if (!subject) { cleanup(); res.status(404).json({ success: false, message: 'Subject not found' }); return; }
 
     const noteId   = uuidv4();
     const pdfPath  = `notes/${noteId}.pdf`;
 
-    // 1. Upload PDF to private bucket
-    await storageService.uploadFile(file.buffer, 'application/pdf', pdfPath);
+    // 1. Stream PDF from disk to R2 (no RAM spike)
+    const fileStream = fs.createReadStream(tempPath);
+    await storageService.uploadStream(fileStream, file.size, 'application/pdf', pdfPath);
 
-    // 2. Generate thumbnail (best-effort — nullable)
-    const thumbnailUrl = await generateThumbnail(file.buffer, noteId);
+    // 2. Generate thumbnail (best-effort — nullable, uses file path not buffer)
+    const thumbnailUrl = await generateThumbnail(tempPath, noteId);
 
     // 3. Persist note record
     const note = await Note.create({
@@ -339,8 +357,10 @@ export async function createNote(req: Request, res: Response): Promise<void> {
       status,
     });
 
+    cleanup(); // remove temp file
     res.status(201).json({ success: true, data: { id: note.id, title: note.title, status: note.status, thumbnailUrl: note.thumbnailUrl } });
   } catch (err) {
+    cleanup();
     logger.error('[admin] createNote:', err);
     res.status(500).json({ success: false, message: 'Failed to create note' });
   }

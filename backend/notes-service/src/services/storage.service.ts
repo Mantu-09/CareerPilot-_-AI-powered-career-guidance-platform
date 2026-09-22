@@ -91,6 +91,35 @@ class StorageService {
   }
 
   /**
+   * Upload a Readable stream directly to R2 — no in-memory buffer.
+   * Use this for large files (e.g. 200 MB PDFs) to avoid RAM spikes / OOM.
+   *
+   * @param stream      Node.js Readable (e.g. fs.createReadStream)
+   * @param contentLength  Byte length of the file (required by S3 PutObject)
+   * @param mimeType    MIME type
+   * @param destPath    Destination key inside the bucket
+   */
+  async uploadStream(
+    stream: NodeJS.ReadableStream,
+    contentLength: number,
+    mimeType: string,
+    destPath: string,
+  ): Promise<string> {
+    try {
+      await this.client.send(new PutObjectCommand({
+        Bucket:        this.bucket,
+        Key:           destPath,
+        Body:          stream as any,
+        ContentLength: contentLength,
+        ContentType:   mimeType,
+      }));
+      return destPath;
+    } catch (err: any) {
+      throw new Error(`Failed to stream-upload to "${destPath}": ${err.message}`);
+    }
+  }
+
+  /**
    * Upload a thumbnail image to the PUBLIC thumbnails bucket.
    * Thumbnails are public — displayed directly in <img> tags on the card grid.
    * The public URL is constructed from R2_PUBLIC_URL env var (set to your R2
