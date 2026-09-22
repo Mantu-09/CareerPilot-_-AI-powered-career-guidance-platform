@@ -389,24 +389,62 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Generate a short-lived presigned GET URL and redirect the browser to it.
-    // The browser (or its built-in PDF viewer) fetches directly from R2 —
-    // no bytes pass through the backend, so there is zero RAM usage.
-    // TTL = 5 minutes (more than enough for the viewer session).
+    // Get presigned GET URL for R2
     let signedUrl: string;
     try {
-      signedUrl = await storageService.getSignedUrl(note.pdfUrl);  // GetObjectCommand ← correct for viewing
+      signedUrl = await storageService.getSignedUrl(note.pdfUrl);
     } catch (storageErr) {
       logger.error(`[notes] streamPdf: failed to get signed URL for note ${id}:`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
       return;
     }
 
-    // 302 redirect → browser fetches PDF directly from R2 (no memory usage on backend)
-    res.redirect(302, signedUrl);
+    // Fetch from R2 as a stream — does NOT buffer the whole file in memory
+    const r2Res = await fetch(signedUrl);
+    if (!r2Res.ok || !r2Res.body) {
+      logger.error(`[notes] streamPdf: R2 returned ${r2Res.status} for note ${id}`);
+      res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
+      return;
+    }
+
+    // ── Response headers ──────────────────────────────────────────────────────
+    // Content-Disposition: inline → browser renders in-place (not Save-As dialog)
+    // Content-Security-Policy: frame-ancestors → allow our domain to iframe this
+    // NO X-Frame-Options → CSP frame-ancestors is used instead (more flexible)
+    const frameAncestors = [
+      "'self'",
+      'https://careerpilot.software',
+      'https://www.careerpilot.software',
+      'http://localhost:3000',
+    ].join(' ');
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
+
+    // ── Pipe R2 → client (zero memory buffering — only ~64 KB chunks in flight)
+    // Readable.fromWeb() converts the Web Streams ReadableStream (Node 18+ fetch)
+    // to a Node.js Readable so we can pipe it to the Express response.
+    const { Readable } = await import('stream');
+    const nodeStream = Readable.fromWeb(r2Res.body as any);
+
+    nodeStream.on('error', (pipeErr) => {
+      logger.error(`[notes] streamPdf pipe error for note ${id}:`, pipeErr);
+      if (!res.headersSent) {
+        res.status(500).json({ success: false, message: 'Stream interrupted' });
+      } else {
+        res.destroy();
+      }
+    });
+
+    nodeStream.pipe(res);
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
-    res.status(500).json({ success: false, message: 'Failed to stream PDF' });
+    if (!res.headersSent) {
+      res.status(500).json({ success: false, message: 'Failed to stream PDF' });
+    }
   }
 }
 
