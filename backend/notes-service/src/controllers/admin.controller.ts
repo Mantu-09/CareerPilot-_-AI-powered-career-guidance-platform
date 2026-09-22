@@ -376,7 +376,7 @@ export async function commitNote(req: Request, res: Response): Promise<void> {
       pdfUrl:         key,
       semesterOrYear: semesterOrYear || undefined,
       language,
-      status,
+      status:         status as any,
     });
 
     res.status(201).json({
