@@ -230,6 +230,27 @@ export const notesAdminApi = {
       },
     }).then(r => r.data.data),
 
+  /** Step 1: ask backend for a presigned PUT URL. File never goes through backend. */
+  requestUploadUrl: (filename: string, size: number) =>
+    adminApi.post<{ success: boolean; data: { uploadUrl: string; key: string; noteId: string } }>(
+      '/notes/upload-url',
+      { filename, size },
+    ).then(r => r.data.data),
+
+  /** Step 3: save the DB record after the browser has PUT the file directly to R2. */
+  commitNote: (payload: {
+    noteId: string;
+    key: string;
+    title: string;
+    subjectId: string;
+    description?: string;
+    semesterOrYear?: string;
+    language?: string;
+    status?: string;
+  }) =>
+    adminApi.post<{ success: boolean; data: AdminNote }>('/notes/commit', payload)
+      .then(r => r.data.data),
+
   updateNote:       (id: string, body: Partial<AdminNote>) => adminApi.put<{ success: boolean; data: AdminNote }>(`/notes/${id}`, body).then(r => r.data.data),
   toggleNoteStatus: (id: string, status: 'draft' | 'published' | 'archived') => adminApi.patch(`/notes/${id}/status`, { status }).then(r => r.data),
   deleteNote:       (id: string) => adminApi.delete(`/notes/${id}`).then(r => r.data),

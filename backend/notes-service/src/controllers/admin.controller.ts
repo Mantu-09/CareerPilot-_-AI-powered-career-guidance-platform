@@ -297,6 +297,98 @@ export async function listAllNotes(req: Request, res: Response): Promise<void> {
   }
 }
 
+// ─── Presigned Direct-Upload ──────────────────────────────────────────────────
+//
+// FLOW (browser never proxies large files through backend):
+//   1. POST /admin/notes/upload-url  → backend returns { uploadUrl, key, noteId }
+//   2. Browser PUTs PDF directly to uploadUrl (Cloudflare R2 presigned URL)
+//   3. POST /admin/notes/commit      → backend creates DB record using key
+//
+// This eliminates the OOM crash on Render caused by buffering large PDFs in RAM.
+
+// Step 1 — POST /admin/notes/upload-url
+export async function requestUploadUrl(req: Request, res: Response): Promise<void> {
+  try {
+    const { filename, size } = req.body as { filename?: string; size?: number };
+
+    if (!filename) {
+      res.status(400).json({ success: false, message: 'filename is required' });
+      return;
+    }
+    if (!size || size <= 0) {
+      res.status(400).json({ success: false, message: 'size must be a positive number' });
+      return;
+    }
+    const MAX_BYTES = 200 * 1024 * 1024;
+    if (size > MAX_BYTES) {
+      res.status(413).json({ success: false, message: 'File exceeds 200 MB limit' });
+      return;
+    }
+
+    const noteId     = uuidv4();
+    const key        = `notes/${noteId}.pdf`;
+    // Presigned URL is valid for 15 minutes — enough for even a slow upload
+    const uploadUrl  = await storageService.getPresignedUploadUrl(key, 'application/pdf', 900);
+
+    res.json({ success: true, data: { uploadUrl, key, noteId } });
+  } catch (err) {
+    logger.error('[admin] requestUploadUrl:', err);
+    res.status(500).json({ success: false, message: 'Failed to generate upload URL' });
+  }
+}
+
+// Step 3 — POST /admin/notes/commit
+export async function commitNote(req: Request, res: Response): Promise<void> {
+  try {
+    const {
+      noteId,
+      key,
+      title,
+      subjectId,
+      description,
+      semesterOrYear,
+      language = 'English',
+      status = 'draft',
+    } = req.body as {
+      noteId: string;
+      key: string;
+      title: string;
+      subjectId: string;
+      description?: string;
+      semesterOrYear?: string;
+      language?: string;
+      status?: string;
+    };
+
+    if (!noteId || !key)     { res.status(400).json({ success: false, message: 'noteId and key are required' }); return; }
+    if (!title?.trim())      { res.status(400).json({ success: false, message: 'title is required' }); return; }
+    if (!subjectId)          { res.status(400).json({ success: false, message: 'subjectId is required' }); return; }
+
+    const subject = await NoteSubject.findByPk(subjectId);
+    if (!subject) { res.status(404).json({ success: false, message: 'Subject not found' }); return; }
+
+    // Note: thumbnail is skipped for direct uploads — can be generated async later
+    const note = await Note.create({
+      id:             noteId,
+      subjectId,
+      title:          title.trim(),
+      description:    description    || undefined,
+      pdfUrl:         key,
+      semesterOrYear: semesterOrYear || undefined,
+      language,
+      status,
+    });
+
+    res.status(201).json({
+      success: true,
+      data: { id: note.id, title: note.title, status: note.status, thumbnailUrl: null },
+    });
+  } catch (err) {
+    logger.error('[admin] commitNote:', err);
+    res.status(500).json({ success: false, message: 'Failed to save note' });
+  }
+}
+
 // POST /admin/notes  (multipart/form-data — file handled by multer middleware)
 export async function createNote(req: Request, res: Response): Promise<void> {
   const file = (req as any).file as Express.Multer.File | undefined;

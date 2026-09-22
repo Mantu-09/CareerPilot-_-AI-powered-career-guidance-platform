@@ -6,6 +6,7 @@ import {
   listAllStreams, createStream, updateStream, deleteStream,
   listAllSubjects, createSubject, updateSubject, deleteSubject,
   listAllNotes, createNote, updateNote, deleteNote, toggleNoteStatus,
+  requestUploadUrl, commitNote,
   getSettings, updateSettings,
   getAnalytics,
 } from '../controllers/admin.controller';
@@ -49,8 +50,11 @@ router.put   ('/subjects/:id', updateSubject);
 router.delete('/subjects/:id', deleteSubject);
 
 // ─── Notes ────────────────────────────────────────────────────────────────────
+// IMPORTANT: specific sub-paths MUST come before generic POST /notes
+router.post  ('/notes/upload-url',   requestUploadUrl);   // Step 1: get presigned URL → browser uploads directly to R2
+router.post  ('/notes/commit',       commitNote);          // Step 3: save DB record after direct upload
 router.get   ('/notes',              listAllNotes);
-router.post  ('/notes',              upload.single('file'), createNote);
+router.post  ('/notes',              upload.single('file'), createNote); // legacy (small files only)
 router.put   ('/notes/:id',          updateNote);
 router.patch ('/notes/:id/status',   toggleNoteStatus);
 router.delete('/notes/:id',          deleteNote);
