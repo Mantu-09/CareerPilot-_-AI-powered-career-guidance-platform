@@ -389,52 +389,21 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Generate a presigned URL from R2 then fetch via native fetch (no extra deps)
+    // Generate a short-lived presigned GET URL and redirect the browser to it.
+    // The browser (or its built-in PDF viewer) fetches directly from R2 —
+    // no bytes pass through the backend, so there is zero RAM usage.
+    // TTL = 5 minutes (more than enough for the viewer session).
     let signedUrl: string;
     try {
-      signedUrl = await storageService.getSignedUrl(note.pdfUrl);
+      signedUrl = await storageService.getPresignedUploadUrl(note.pdfUrl, 'application/pdf', 300);
     } catch (storageErr) {
       logger.error(`[notes] streamPdf: failed to get signed URL for note ${id}:`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
       return;
     }
 
-    // Use native fetch (available in Node 18+) to pull the bytes from R2
-    const r2Res = await fetch(signedUrl);
-    if (!r2Res.ok) {
-      logger.error(`[notes] streamPdf: R2 returned ${r2Res.status} for note ${id}`);
-      res.status(502).json({ success: false, message: 'Failed to fetch PDF from storage' });
-      return;
-    }
-
-    const arrayBuf = await r2Res.arrayBuffer();
-    const pdfBytes = Buffer.from(arrayBuf);
-
-    // Stream to browser with headers that allow iframe embedding from careerpilot.software.
-    // We deliberately set frame-ancestors to include our production domain so that
-    // the browser does NOT block the PDF iframe with a CSP violation.
-    // X-Frame-Options is intentionally omitted — it cannot express cross-origin allow-lists
-    // and conflicts with the CSP frame-ancestors directive in modern browsers.
-    const frameAncestors = [
-      "'self'",
-      'https://careerpilot.software',
-      'https://www.careerpilot.software',
-      'http://localhost:3000',
-      'http://localhost:3001',
-    ].join(' ');
-
-    res.set({
-      'Content-Type': 'application/pdf',
-      'Content-Length': String(pdfBytes.length),
-      'Content-Disposition': `inline; filename="${encodeURIComponent(note.title)}.pdf"`,
-      // Explicitly allow our app origin to frame this response
-      'Content-Security-Policy': `frame-ancestors ${frameAncestors}`,
-      // No caching — token in URL means each request is unique
-      'Cache-Control': 'no-store, no-cache',
-      'X-Content-Type-Options': 'nosniff',
-    });
-
-    res.send(pdfBytes);
+    // 302 redirect → browser fetches PDF directly from R2 (no memory usage on backend)
+    res.redirect(302, signedUrl);
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
     res.status(500).json({ success: false, message: 'Failed to stream PDF' });
