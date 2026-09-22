@@ -444,14 +444,28 @@ const NoteViewerPage: React.FC = () => {
           ))}
         </div>
 
-        {/* Secure iframe — uses backend PDF proxy to avoid cross-origin/Chrome block */}
+        {/* ── Security overlay — sits on top of the PDF iframe ──────────────
+            pointer-events: all → captures right-click / drag / keyboard shortcuts
+            that would otherwise let the user save the PDF from the native viewer.
+            The `transparent` background means it's invisible to the user. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-20"
+          style={{ pointerEvents: 'all', background: 'transparent', cursor: 'default' }}
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          onDrop={(e) => e.preventDefault()}
+        />
+
+        {/* Secure iframe — uses backend PDF proxy so we control Content-Disposition */}
         <iframe
-          key={note.id}           /* stable key — proxy URL is rebuilt on each render with fresh token */
+          key={note.id}
           src={notesApi.getViewUrl(id!)}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
           referrerPolicy="no-referrer"
+          sandbox="allow-same-origin allow-scripts allow-forms"
         />
       </div>
 
