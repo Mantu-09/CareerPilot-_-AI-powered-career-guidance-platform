@@ -444,20 +444,18 @@ const NoteViewerPage: React.FC = () => {
           ))}
         </div>
 
-        {/* ── Security overlay — sits on top of the PDF iframe ──────────────
-            pointer-events: all → captures right-click / drag / keyboard shortcuts
-            that would otherwise let the user save the PDF from the native viewer.
-            The `transparent` background means it's invisible to the user. */}
+        {/* ── Security overlay ────────────────────────────────────────────
+            pointer-events: none → scroll and click-through work normally
+            The overlay exists purely for the visual watermark layer above.
+            The real toolbar protection is #toolbar=0 in the iframe src URL. */}
         <div
           aria-hidden="true"
           className="absolute inset-0 z-20"
-          style={{ pointerEvents: 'all', background: 'transparent', cursor: 'default' }}
-          onContextMenu={(e) => e.preventDefault()}
-          onDragStart={(e) => e.preventDefault()}
-          onDrop={(e) => e.preventDefault()}
+          style={{ pointerEvents: 'none', background: 'transparent' }}
         />
 
-        {/* Secure iframe — uses backend PDF proxy so we control Content-Disposition */}
+        {/* Secure iframe — streams PDF from backend with Content-Disposition: inline
+            #toolbar=0 in the src URL hides Chrome's native download + print buttons */}
         <iframe
           key={note.id}
           src={notesApi.getViewUrl(id!)}
@@ -465,7 +463,6 @@ const NoteViewerPage: React.FC = () => {
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
           referrerPolicy="no-referrer"
-          sandbox="allow-same-origin allow-scripts allow-forms"
         />
       </div>
 
