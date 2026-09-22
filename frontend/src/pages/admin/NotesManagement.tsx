@@ -217,7 +217,7 @@ const UploadModal: React.FC<UploadModalProps> = ({ streams, defaultStreamId, def
   const handleFile = (f: File | null) => {
     if (!f) return;
     if (f.type !== 'application/pdf') { setError('Only PDF files accepted'); return; }
-    if (f.size > 50 * 1024 * 1024)   { setError('File exceeds 50 MB limit'); return; }
+    if (f.size > 200 * 1024 * 1024)  { setError('File exceeds 200 MB limit'); return; }
     setError(''); setFile(f);
     if (!title) setTitle(f.name.replace(/\.pdf$/i, '').replace(/[-_]/g, ' '));
   };
@@ -285,7 +285,7 @@ const UploadModal: React.FC<UploadModalProps> = ({ streams, defaultStreamId, def
               <>
                 <Upload className="w-8 h-8 mx-auto text-gray-400 mb-2"/>
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Drop PDF here or click to browse</p>
-                <p className="text-xs text-gray-400 mt-1">Max 50 MB · PDF only</p>
+                <p className="text-xs text-gray-400 mt-1">Max 200 MB · PDF only</p>
               </>
             )}
           </div>

@@ -16,7 +16,7 @@ router.use(authenticateToken);
 router.use(requireAdmin);
 
 // ─── Multer (memory storage — PDF validated + buffered for upload) ────────────
-const MAX_FILE_SIZE_MB = 50;
+const MAX_FILE_SIZE_MB = 200;
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: MAX_FILE_SIZE_MB * 1024 * 1024 },
