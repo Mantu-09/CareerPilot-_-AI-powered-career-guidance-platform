@@ -395,7 +395,7 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
     // TTL = 5 minutes (more than enough for the viewer session).
     let signedUrl: string;
     try {
-      signedUrl = await storageService.getPresignedUploadUrl(note.pdfUrl, 'application/pdf', 300);
+      signedUrl = await storageService.getSignedUrl(note.pdfUrl);  // GetObjectCommand ← correct for viewing
     } catch (storageErr) {
       logger.error(`[notes] streamPdf: failed to get signed URL for note ${id}:`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
