@@ -95,9 +95,8 @@ class StorageService {
       const command = new GetObjectCommand({
         Bucket: this.bucket,
         Key:    storagePath,
-        // Force inline PDF delivery — prevent Chrome treating it as attachment/download
-        ResponseContentType:        'application/pdf',
-        ResponseContentDisposition: 'inline',
+        // NOTE: ResponseContentType / ResponseContentDisposition are presigned-URL-only params.
+        // For direct authenticated requests we set those headers ourselves in streamPdf().
         ...(range ? { Range: range } : {}),
       });
       const response = await this.client.send(command);
