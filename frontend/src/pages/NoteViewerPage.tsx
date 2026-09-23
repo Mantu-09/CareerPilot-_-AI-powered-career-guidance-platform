@@ -265,10 +265,13 @@ const NoteViewerPage: React.FC = () => {
   // PDF iframe loading state
   const [pdfLoading, setPdfLoading] = useState(true);
   const [slowLoad, setSlowLoad] = useState(false);
-  const slowLoadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [pdfFailed, setPdfFailed] = useState(false);   // true when iframe loaded too fast = error
+  const slowLoadTimer   = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Tracks when the backend PDF endpoint became ready — used to detect fast/error onLoad
+  const iframeReadyTime = useRef<number>(0);
 
   // Expiry countdown ref — fires 60s before the signed URL expires
-  const expiryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const expiryTimer  = useRef<ReturnType<typeof setTimeout> | null>(null);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useSEO({
@@ -282,9 +285,11 @@ const NoteViewerPage: React.FC = () => {
     setLoading(true);
     setError(null);
     setExpiryWarning(false);
-    // Reset PDF iframe loading state for each new fetch
+    // Reset PDF iframe loading state
     setPdfLoading(true);
+    setPdfFailed(false);
     setSlowLoad(false);
+    iframeReadyTime.current = 0;
     if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
 
     notesApi.getNoteById(id)
@@ -292,17 +297,17 @@ const NoteViewerPage: React.FC = () => {
         setNote(data);
         setLoading(false);
 
-        // Start 15s timer — if iframe hasn't fired onLoad by then, show slow-load warning
+        // Record when the PDF URL became available — onLoad that fires within 5s of this
+        // is almost certainly a fast error response (JSON/HTML), not a real 100MB+ PDF load.
+        iframeReadyTime.current = Date.now();
+
+        // Start 20s timer — show "still loading" warning for large files
         if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
-        slowLoadTimer.current = setTimeout(() => setSlowLoad(true), 15000);
+        slowLoadTimer.current = setTimeout(() => setSlowLoad(true), 20000);
 
         const ttl = data.viewer.expiresInSeconds;
-
-        // Warn 60s before expiry
         if (expiryTimer.current) clearTimeout(expiryTimer.current);
         expiryTimer.current = setTimeout(() => setExpiryWarning(true), Math.max(0, (ttl - 60) * 1000));
-
-        // Auto-refresh at expiry
         if (refreshTimer.current) clearTimeout(refreshTimer.current);
         refreshTimer.current = setTimeout(() => {
           setExpiryWarning(false);
@@ -465,28 +470,94 @@ const NoteViewerPage: React.FC = () => {
           style={{ pointerEvents: 'none', background: 'transparent' }}
         />
 
-        {/* Loading overlay — shows while the backend streams the PDF.
-            Disappears when iframe fires onLoad. After 15s shows a slow-load warning. */}
+        {/* ── PDF Loading overlay ───────────────────────────────────────────
+            Stays visible until the PDF actually streams through.
+            Smart detection: if iframe fires onLoad within 5s of note data loading,
+            that's an error response (JSON/503), not a real PDF — so we keep the
+            overlay up and show a retry prompt.                               */}
         {pdfLoading && (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gray-900 gap-4">
-            <Loader2 className="w-10 h-10 text-teal-400 animate-spin" />
-            <p className="text-gray-300 text-sm font-medium">
-              {slowLoad ? 'Still loading — large file, please wait…' : 'Loading PDF…'}
-            </p>
-            {slowLoad && (
-              <button
-                onClick={() => { setPdfLoading(true); setSlowLoad(false); fetchNote(); }}
-                className="mt-1 px-5 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
-              >
-                Retry
-              </button>
-            )}
+          <div className="absolute inset-0 z-30 flex items-center justify-center bg-gray-900">
+            <div className="bg-gray-800 border border-gray-700 rounded-2xl shadow-2xl px-8 py-8 max-w-sm w-full mx-4 text-center">
+
+              {/* Icon + title */}
+              <div className="w-16 h-16 mx-auto mb-4 bg-teal-900/50 rounded-full flex items-center justify-center">
+                {pdfFailed
+                  ? <AlertCircle className="w-8 h-8 text-amber-400" />
+                  : <Loader2 className="w-8 h-8 text-teal-400 animate-spin" />
+                }
+              </div>
+
+              <h3 className="text-white font-bold text-lg mb-1">
+                {pdfFailed ? 'Server warming up…' : 'Loading your notes'}
+              </h3>
+              <p className="text-gray-400 text-sm mb-5 leading-relaxed">
+                {pdfFailed
+                  ? 'The server is starting. This takes ~30 sec on first access. Please retry.'
+                  : slowLoad
+                    ? `Streaming "${note?.title}" — large file, please wait…`
+                    : `Preparing "${note?.title}" for secure viewing…`
+                }
+              </p>
+
+              {/* Animated progress bar */}
+              {!pdfFailed && (
+                <div className="w-full bg-gray-700 rounded-full h-1.5 mb-5 overflow-hidden">
+                  <div
+                    className="h-full bg-teal-400 rounded-full"
+                    style={{
+                      animation: slowLoad
+                        ? 'pulse 1.5s ease-in-out infinite'
+                        : 'progressBar 25s linear forwards',
+                    }}
+                  />
+                </div>
+              )}
+
+              {/* Status steps */}
+              {!pdfFailed && (
+                <div className="text-left space-y-1.5 mb-5">
+                  {[
+                    { label: 'Authenticated ✓', done: true },
+                    { label: 'Note loaded ✓',   done: true },
+                    { label: slowLoad ? 'Streaming PDF… (large file)' : 'Streaming PDF…', done: false },
+                  ].map((step) => (
+                    <div key={step.label} className="flex items-center gap-2 text-xs">
+                      {step.done
+                        ? <CheckCircle className="w-3.5 h-3.5 text-teal-400 flex-shrink-0" />
+                        : <Loader2 className="w-3.5 h-3.5 text-teal-400 animate-spin flex-shrink-0" />
+                      }
+                      <span className={step.done ? 'text-teal-300' : 'text-gray-300'}>{step.label}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Retry button */}
+              {(pdfFailed || slowLoad) && (
+                <button
+                  onClick={() => {
+                    setPdfFailed(false);
+                    fetchNote();
+                  }}
+                  className="w-full py-2.5 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
+                >
+                  Retry Now
+                </button>
+              )}
+            </div>
+
+            {/* CSS keyframes for progress bar */}
+            <style>{`
+              @keyframes progressBar {
+                from { width: 5%;  }
+                to   { width: 95%; }
+              }
+            `}</style>
           </div>
         )}
 
-        {/* PDF iframe — backend proxy streams from R2 via AWS SDK.
-            Backend sets Content-Disposition: inline so Chrome renders it.
-            onLoad clears the loading overlay once the PDF is received. */}
+        {/* PDF iframe — backend proxy streams from R2 with for-await + inline headers.
+            Smart onLoad: if it fires < 5s after note data loaded → treat as error response. */}
         <iframe
           key={note.id}
           src={notesApi.getViewUrl(id!)}
@@ -495,9 +566,23 @@ const NoteViewerPage: React.FC = () => {
           style={{ minHeight: 'calc(100vh - 56px)' }}
           referrerPolicy="no-referrer"
           onLoad={() => {
-            setPdfLoading(false);
-            setSlowLoad(false);
-            if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+            const elapsed = iframeReadyTime.current
+              ? Date.now() - iframeReadyTime.current
+              : 99999;
+
+            if (elapsed < 5000) {
+              // Loaded too fast — must be an error response (503 JSON, not a PDF).
+              // Keep the overlay, mark as failed so the retry button shows.
+              setPdfFailed(true);
+              setSlowLoad(false);
+              if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+            } else {
+              // Took > 5s — this is a real PDF load. Dismiss the overlay.
+              setPdfLoading(false);
+              setPdfFailed(false);
+              setSlowLoad(false);
+              if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+            }
           }}
         />
       </div>
