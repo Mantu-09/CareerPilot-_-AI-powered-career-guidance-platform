@@ -484,12 +484,13 @@ const NoteViewerPage: React.FC = () => {
           </div>
         )}
 
-        {/* PDF iframe — streams from backend proxy (/api/notes/:id/view?token=...)
-            Backend uses AWS SDK for-await streaming with range support.
-            onLoad clears the loading overlay once the PDF is received. */}
+        {/* PDF iframe — loads directly from Cloudflare R2 presigned URL.
+            note.viewer.url is the signed URL already returned by GET /api/notes/:id.
+            #toolbar=0 hides Chrome PDF viewer's download/print buttons.
+            onLoad clears the loading overlay once the PDF renders. */}
         <iframe
           key={note.id}
-          src={notesApi.getViewUrl(id!)}
+          src={`${note.viewer.url}#toolbar=0&navpanes=0&statusbar=0`}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
