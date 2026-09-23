@@ -69,6 +69,46 @@ class StorageService {
   }
 
   /**
+   * Stream a private R2 object directly via AWS SDK credentials.
+   * Supports HTTP Range header forwarding for efficient PDF page loading.
+   *
+   * IMPORTANT: Use this for the PDF viewer proxy — it avoids cross-origin
+   * CORS issues (browser fetches from our backend, not from R2 directly)
+   * and supports range requests so Chrome's PDF viewer can load pages
+   * efficiently without downloading the entire file.
+   *
+   * @param storagePath  The value stored in notes.pdf_url
+   * @param range        Optional HTTP Range header value from the browser (e.g. "bytes=0-1048575")
+   */
+  async streamObject(storagePath: string, range?: string): Promise<{
+    body: NodeJS.ReadableStream;
+    contentLength?: number;
+    contentType?: string;
+    contentRange?: string;
+    acceptRanges?: string;
+    statusCode: number;
+  }> {
+    try {
+      const command = new GetObjectCommand({
+        Bucket: this.bucket,
+        Key:    storagePath,
+        ...(range ? { Range: range } : {}),
+      });
+      const response = await this.client.send(command);
+      return {
+        body:          response.Body as NodeJS.ReadableStream,
+        contentLength: response.ContentLength,
+        contentType:   response.ContentType,
+        contentRange:  response.ContentRange,
+        acceptRanges:  response.AcceptRanges,
+        statusCode:    response.$metadata.httpStatusCode ?? 200,
+      };
+    } catch (err: any) {
+      throw new Error(`Failed to stream object "${storagePath}": ${err.message}`);
+    }
+  }
+
+  /**
    * Generate a presigned PUT URL so the browser can upload a PDF
    * DIRECTLY to Cloudflare R2 — the file never touches the backend server.
    *
