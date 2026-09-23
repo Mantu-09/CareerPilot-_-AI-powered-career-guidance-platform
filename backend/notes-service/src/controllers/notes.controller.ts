@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { Op, QueryTypes } from 'sequelize';
-import https from 'https';
 import { sequelize } from '../config/database';
 import { Stream, NoteSubject, Note, NotePurchase } from '../models';
 import { storageService } from '../services/storage.service';
@@ -389,23 +388,53 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Generate presigned GET URL for the private R2 object
-    let signedUrl: string;
+    // Forward the browser's Range header so Chrome's PDF viewer can load
+    // individual pages without downloading the entire file.
+    const rangeHeader = req.headers['range'] as string | undefined;
+
+    // Stream directly from R2 using AWS SDK credentials — no presigned URL,
+    // no cross-origin CORS issues. The AWS SDK handles authentication internally.
+    let streamResult: Awaited<ReturnType<typeof storageService.streamObject>>;
     try {
-      signedUrl = await storageService.getSignedUrl(note.pdfUrl);
+      streamResult = await storageService.streamObject(note.pdfUrl, rangeHeader);
     } catch (storageErr) {
-      logger.error(`[notes] streamPdf: signed URL error for note ${id}:`, storageErr);
+      logger.error(`[notes] streamPdf: storage error for note ${id}:`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
       return;
     }
 
-    // 302 redirect → browser fetches PDF directly from R2.
-    // The #toolbar=0 fragment is appended to the Location URL:
-    //   - Browser follows redirect to  r2-url#toolbar=0
-    //   - Chrome PDF viewer reads the fragment and hides the toolbar
-    //   - The fragment is NEVER sent to R2 (fragments are client-side only)
-    //   - R2 presigned signature is unaffected
-    res.redirect(302, `${signedUrl}#toolbar=0&navpanes=0&statusbar=0`);
+    const { body, contentLength, contentRange, acceptRanges, statusCode } = streamResult;
+
+    const frameAncestors = [
+      "'self'",
+      'https://careerpilot.software',
+      'https://www.careerpilot.software',
+      'http://localhost:3000',
+    ].join(' ');
+
+    // Set status BEFORE writing headers — 206 for range requests, 200 otherwise
+    res.status(statusCode === 206 ? 206 : 200);
+
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
+    res.setHeader('Accept-Ranges', acceptRanges || 'bytes');
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+
+    if (contentLength !== undefined) res.setHeader('Content-Length', String(contentLength));
+    if (contentRange)               res.setHeader('Content-Range', contentRange);
+
+    // Pipe the S3 SDK body stream directly to the HTTP response.
+    // AWS SDK v3 Body is an SdkStream (extends Node.js Readable) — pipe works directly.
+    // Only ~64 KB is in memory at a time — zero OOM risk even for 200 MB files.
+    (body as any).on('error', (pipeErr: Error) => {
+      logger.error(`[notes] streamPdf: stream error for note ${id}:`, pipeErr);
+      if (!res.headersSent) res.status(500).end();
+      else res.destroy();
+    });
+
+    (body as any).pipe(res);
 
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
@@ -414,6 +443,7 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
     }
   }
 }
+
 
 // ─── POST /api/notes/:id/create-payment ──────────────────────────────────────
 export async function createPayment(req: Request, res: Response): Promise<void> {

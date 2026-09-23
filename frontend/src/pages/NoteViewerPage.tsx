@@ -451,12 +451,12 @@ const NoteViewerPage: React.FC = () => {
           style={{ pointerEvents: 'none', background: 'transparent' }}
         />
 
-        {/* PDF iframe — src is the presigned R2 URL returned directly by getNote.
-            #toolbar=0 hides Chrome's native download + print toolbar buttons.
-            No /view proxy needed — viewer.url is already the signed R2 URL. */}
+        {/* PDF iframe — streams from backend proxy (/api/notes/:id/view?token=...)
+            The backend uses AWS SDK to stream from R2 with range request support.
+            This avoids cross-origin CORS issues with R2 (root cause of intermittency). */}
         <iframe
           key={note.id}
-          src={`${note.viewer.url}#toolbar=0&navpanes=0&statusbar=0`}
+          src={notesApi.getViewUrl(id!)}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
