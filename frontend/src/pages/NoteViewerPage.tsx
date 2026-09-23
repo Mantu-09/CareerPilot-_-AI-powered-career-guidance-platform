@@ -262,6 +262,11 @@ const NoteViewerPage: React.FC = () => {
   const [showDownloadModal, setShowDownloadModal] = useState(false);
   const [expiryWarning, setExpiryWarning] = useState(false);
 
+  // PDF iframe loading state
+  const [pdfLoading, setPdfLoading] = useState(true);
+  const [slowLoad, setSlowLoad] = useState(false);
+  const slowLoadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   // Expiry countdown ref — fires 60s before the signed URL expires
   const expiryTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -277,11 +282,19 @@ const NoteViewerPage: React.FC = () => {
     setLoading(true);
     setError(null);
     setExpiryWarning(false);
+    // Reset PDF iframe loading state for each new fetch
+    setPdfLoading(true);
+    setSlowLoad(false);
+    if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
 
     notesApi.getNoteById(id)
       .then((data) => {
         setNote(data);
         setLoading(false);
+
+        // Start 15s timer — if iframe hasn't fired onLoad by then, show slow-load warning
+        if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+        slowLoadTimer.current = setTimeout(() => setSlowLoad(true), 15000);
 
         const ttl = data.viewer.expiresInSeconds;
 
@@ -312,8 +325,9 @@ const NoteViewerPage: React.FC = () => {
   useEffect(() => {
     fetchNote();
     return () => {
-      if (expiryTimer.current) clearTimeout(expiryTimer.current);
+      if (expiryTimer.current)  clearTimeout(expiryTimer.current);
       if (refreshTimer.current) clearTimeout(refreshTimer.current);
+      if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
     };
   }, [fetchNote]);
 
@@ -451,9 +465,28 @@ const NoteViewerPage: React.FC = () => {
           style={{ pointerEvents: 'none', background: 'transparent' }}
         />
 
+        {/* Loading overlay — shows while the backend streams the PDF.
+            Disappears when iframe fires onLoad. After 15s shows a slow-load warning. */}
+        {pdfLoading && (
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gray-900 gap-4">
+            <Loader2 className="w-10 h-10 text-teal-400 animate-spin" />
+            <p className="text-gray-300 text-sm font-medium">
+              {slowLoad ? 'Still loading — large file, please wait…' : 'Loading PDF…'}
+            </p>
+            {slowLoad && (
+              <button
+                onClick={() => { setPdfLoading(true); setSlowLoad(false); fetchNote(); }}
+                className="mt-1 px-5 py-2 bg-teal-600 hover:bg-teal-500 text-white rounded-xl text-sm font-semibold transition-colors"
+              >
+                Retry
+              </button>
+            )}
+          </div>
+        )}
+
         {/* PDF iframe — streams from backend proxy (/api/notes/:id/view?token=...)
-            The backend uses AWS SDK to stream from R2 with range request support.
-            This avoids cross-origin CORS issues with R2 (root cause of intermittency). */}
+            Backend uses AWS SDK for-await streaming with range support.
+            onLoad clears the loading overlay once the PDF is received. */}
         <iframe
           key={note.id}
           src={notesApi.getViewUrl(id!)}
@@ -461,6 +494,11 @@ const NoteViewerPage: React.FC = () => {
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
           referrerPolicy="no-referrer"
+          onLoad={() => {
+            setPdfLoading(false);
+            setSlowLoad(false);
+            if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+          }}
         />
       </div>
 

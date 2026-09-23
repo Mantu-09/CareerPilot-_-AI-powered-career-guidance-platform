@@ -388,12 +388,11 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       return;
     }
 
-    // Forward the browser's Range header so Chrome's PDF viewer can load
-    // individual pages without downloading the entire file.
+    // Forward the browser's Range header so Chrome PDF viewer can request pages
+    // efficiently without downloading the entire file at once.
     const rangeHeader = req.headers['range'] as string | undefined;
 
-    // Stream directly from R2 using AWS SDK credentials — no presigned URL,
-    // no cross-origin CORS issues. The AWS SDK handles authentication internally.
+    // Stream directly via AWS SDK credentials — no presigned URL, no CORS issues.
     let streamResult: Awaited<ReturnType<typeof storageService.streamObject>>;
     try {
       streamResult = await storageService.streamObject(note.pdfUrl, rangeHeader);
@@ -412,29 +411,35 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
       'http://localhost:3000',
     ].join(' ');
 
-    // Set status BEFORE writing headers — 206 for range requests, 200 otherwise
+    // 206 for range requests, 200 for full-file requests
     res.status(statusCode === 206 ? 206 : 200);
-
     res.setHeader('Content-Type', 'application/pdf');
     res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
     res.setHeader('Accept-Ranges', acceptRanges || 'bytes');
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
     res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
-
     if (contentLength !== undefined) res.setHeader('Content-Length', String(contentLength));
     if (contentRange)               res.setHeader('Content-Range', contentRange);
 
-    // Pipe the S3 SDK body stream directly to the HTTP response.
-    // AWS SDK v3 Body is an SdkStream (extends Node.js Readable) — pipe works directly.
-    // Only ~64 KB is in memory at a time — zero OOM risk even for 200 MB files.
-    (body as any).on('error', (pipeErr: Error) => {
-      logger.error(`[notes] streamPdf: stream error for note ${id}:`, pipeErr);
-      if (!res.headersSent) res.status(500).end();
-      else res.destroy();
-    });
-
-    (body as any).pipe(res);
+    // ── Stream chunks using for-await-of async iteration ───────────────────────
+    // This works with AWS SDK v3 SdkStream regardless of Node.js version, because
+    // SdkStream implements AsyncIterable<Uint8Array> — no .pipe() dependency.
+    // Only a few KB are in memory at a time; OOM-safe even for 200 MB files.
+    try {
+      for await (const chunk of body as AsyncIterable<Uint8Array>) {
+        // write() returns false when the internal buffer is full — pause until drained
+        if (!res.write(chunk)) {
+          await new Promise<void>(resolve => res.once('drain', resolve));
+        }
+        // Stop streaming if client disconnected mid-download
+        if (res.destroyed) break;
+      }
+      if (!res.destroyed) res.end();
+    } catch (streamErr) {
+      logger.error(`[notes] streamPdf: chunk error for note ${id}:`, streamErr);
+      if (!res.destroyed) res.destroy();
+    }
 
   } catch (err) {
     logger.error('[notes] streamPdf error:', err);
