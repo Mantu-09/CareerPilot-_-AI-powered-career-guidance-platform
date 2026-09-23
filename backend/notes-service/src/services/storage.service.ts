@@ -59,6 +59,9 @@ class StorageService {
       const command = new GetObjectCommand({
         Bucket: this.bucket,
         Key:    storagePath,
+        // Force inline display — prevents Chrome from treating the response as a download
+        ResponseContentType:        'application/pdf',
+        ResponseContentDisposition: 'inline',
       });
       return await getS3SignedUrl(this.client, command, { expiresIn: this.ttl });
     } catch (err: any) {
@@ -92,13 +95,16 @@ class StorageService {
       const command = new GetObjectCommand({
         Bucket: this.bucket,
         Key:    storagePath,
+        // Force inline PDF delivery — prevent Chrome treating it as attachment/download
+        ResponseContentType:        'application/pdf',
+        ResponseContentDisposition: 'inline',
         ...(range ? { Range: range } : {}),
       });
       const response = await this.client.send(command);
       return {
         body:          response.Body as NodeJS.ReadableStream,
         contentLength: response.ContentLength,
-        contentType:   response.ContentType,
+        contentType:   response.ContentType ?? 'application/pdf',
         contentRange:  response.ContentRange,
         acceptRanges:  response.AcceptRanges,
         statusCode:    response.$metadata.httpStatusCode ?? 200,
