@@ -135,7 +135,11 @@ const notesApi = {
   getViewUrl: (id: string): string => {
     const token = localStorage.getItem('authToken') || localStorage.getItem('token') || '';
     const base = (NOTES_API_URL || '').replace(/\/+$/, '');
-    return `${base}/${id}/view?token=${encodeURIComponent(token)}`;
+    // #toolbar=0  → hides Chrome PDF viewer's download + print toolbar
+    // #navpanes=0 → hides the side navigation panel
+    // #statusbar=0 → hides the bottom status bar
+    // Fragment is NOT sent to the server — only used by Chrome's PDF viewer.
+    return `${base}/${id}/view?token=${encodeURIComponent(token)}#toolbar=0&navpanes=0&statusbar=0`;
   },
 };
 
