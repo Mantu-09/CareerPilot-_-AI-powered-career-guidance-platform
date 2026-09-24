@@ -56,12 +56,13 @@ class StorageService {
    */
   async getSignedUrl(storagePath: string): Promise<string> {
     try {
+      // NOTE: Do NOT add ResponseContentDisposition or ResponseContentType here.
+      // R2 may reject these parameters with ERR_CONNECTION_RESET.
+      // R2 stores Content-Type: application/pdf from the upload — Chrome will
+      // render PDFs inline automatically based on Content-Type alone.
       const command = new GetObjectCommand({
         Bucket: this.bucket,
         Key:    storagePath,
-        // Force inline display — prevents Chrome from treating the response as a download
-        ResponseContentType:        'application/pdf',
-        ResponseContentDisposition: 'inline',
       });
       return await getS3SignedUrl(this.client, command, { expiresIn: this.ttl });
     } catch (err: any) {

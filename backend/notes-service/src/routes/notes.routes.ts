@@ -85,6 +85,15 @@ router.get('/debug/:noteId', async (req: Request, res: Response) => {
     diag.status = note.status;
     diag.title = note.title;
 
+    // Generate presigned URL for direct browser testing
+    try {
+      const presignedUrl = await storageService.getSignedUrl(note.pdfUrl);
+      diag.presignedUrl = presignedUrl;
+      diag.presignedUrlPrefix = presignedUrl.substring(0, 80);
+    } catch (signErr: any) {
+      diag.presignedUrlError = signErr.message;
+    }
+
     try {
       const result = await storageService.streamObject(note.pdfUrl, 'bytes=0-1023');
       diag.r2Status = result.statusCode;
@@ -101,13 +110,11 @@ router.get('/debug/:noteId', async (req: Request, res: Response) => {
         if (totalBytes > 1024) break;
       }
       diag.firstBytesLength = totalBytes;
-      diag.firstBytesHex = Buffer.concat(chunks).slice(0, 16).toString('hex');
       diag.isPdf = Buffer.concat(chunks).slice(0, 4).toString() === '%PDF';
       diag.streamOk = true;
     } catch (r2Err: any) {
       diag.streamOk = false;
       diag.r2Error = r2Err.message;
-      diag.r2ErrorName = r2Err.name;
       diag.r2ErrorCode = r2Err.$metadata?.httpStatusCode;
     }
 
