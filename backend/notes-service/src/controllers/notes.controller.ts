@@ -376,17 +376,23 @@ import type { NoteAttributes } from '../models/Note.model';
 // Requires auth (same as getNote).
 export async function streamPdf(req: Request, res: Response): Promise<void> {
   const { id } = req.params;
+  const user = getUser(req);
+  logger.info(`[streamPdf] START id=${id} user=${user?.userId ?? 'NONE'} range=${req.headers['range'] ?? 'none'} token=${req.query.token ? 'present' : 'MISSING'}`);
   try {
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+      logger.warn(`[streamPdf] REJECT invalid ID: ${id}`);
       res.status(400).json({ success: false, message: 'Invalid note ID' });
       return;
     }
 
     const note = await Note.findOne({ where: { id, status: 'published' } });
     if (!note) {
+      logger.warn(`[streamPdf] REJECT note not found: ${id}`);
       res.status(404).json({ success: false, message: 'Note not found' });
       return;
     }
+
+    logger.info(`[streamPdf] Note found: title="${note.title}" pdfUrl="${note.pdfUrl}"`);
 
     // Forward the browser's Range header so Chrome PDF viewer can request pages
     // efficiently without downloading the entire file at once.
@@ -396,8 +402,9 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
     let streamResult: Awaited<ReturnType<typeof storageService.streamObject>>;
     try {
       streamResult = await storageService.streamObject(note.pdfUrl, rangeHeader);
+      logger.info(`[streamPdf] R2 stream OK: status=${streamResult.statusCode} contentLength=${streamResult.contentLength} contentType=${streamResult.contentType}`);
     } catch (storageErr) {
-      logger.error(`[notes] streamPdf: storage error for note ${id}:`, storageErr);
+      logger.error(`[streamPdf] R2 STREAM FAILED for note ${id} key="${note.pdfUrl}":`, storageErr);
       res.status(503).json({ success: false, message: 'PDF temporarily unavailable' });
       return;
     }
@@ -417,10 +424,15 @@ export async function streamPdf(req: Request, res: Response): Promise<void> {
     res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(note.title)}.pdf"`);
     res.setHeader('Accept-Ranges', acceptRanges || 'bytes');
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     if (contentLength !== undefined) res.setHeader('Content-Length', String(contentLength));
     if (contentRange)               res.setHeader('Content-Range', contentRange);
+
+    // CRITICAL: Remove X-Frame-Options: DENY set by global Helmet/extraSecurityHeaders.
+    // Without this, Chrome REFUSES to render the PDF inside our iframe — the root cause
+    // of the blank viewer. CSP frame-ancestors is the modern replacement.
+    res.removeHeader('X-Frame-Options');
+    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
 
     // ── Stream chunks using for-await-of async iteration ───────────────────────
     // This works with AWS SDK v3 SdkStream regardless of Node.js version, because
