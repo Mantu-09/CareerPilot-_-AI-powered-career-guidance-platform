@@ -1,4 +1,4 @@
-import { Router } from 'express';
+import { Router, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import { authenticateToken, optionalAuth } from '../middleware/auth';
 import {
@@ -13,12 +13,13 @@ import {
   listMyPurchases,
 } from '../controllers/notes.controller';
 import config from '../config/config';
+import storageService from '../services/storage.service';
+import Note from '../models/Note.model';
 
 const router = Router();
 
-// ─── Rate Limiters ────────────────────────────────────────────────────────────
+// --- Rate Limiters ---
 
-/** General listing: streams / subjects / paginated notes */
 const listingLimiter = rateLimit({
   windowMs: config.rateLimit.windowMs,
   max: config.rateLimit.maxGeneral,
@@ -26,22 +27,14 @@ const listingLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: (req) => {
-    // Prefer user ID for authenticated requests so limits are per-user, not per-IP
     const user = (req as any).user;
     return user?.userId ?? req.ip ?? 'unknown';
   },
 });
 
-/**
- * Viewer limiter — tighter, applied only to GET /:id
- * This endpoint:
- *   1. Generates a signed URL (costs a Supabase Storage API call)
- *   2. Increments view_count
- * Kept low to deter bulk scraping of the entire catalogue.
- */
 const viewerLimiter = rateLimit({
-  windowMs: config.rateLimit.windowMs,   // 15 min window
-  max: config.rateLimit.maxViewer,       // 30 per window by default
+  windowMs: config.rateLimit.windowMs,
+  max: config.rateLimit.maxViewer,
   message: {
     success: false,
     message: 'You have viewed too many notes recently. Please wait a few minutes and try again.',
@@ -54,83 +47,65 @@ const viewerLimiter = rateLimit({
   },
 });
 
-// ─── Routes ───────────────────────────────────────────────────────────────────
-//
-// IMPORTANT: More-specific paths MUST come before wildcard /:slug / /:id
-// to avoid Express swallowing them as param matches.
-//
-// Route map:
-//   GET /streams                        → listStreams
-//   GET /streams/:slug/subjects         → listSubjects
-//   GET /streams/:slug                  → listNotes  (with ?subject=&semester=&search=&sort=&page=)
-//   GET /:id                            → getNote   (metadata + secure viewer URL)
+// --- Routes ---
 
-// Public listing endpoints (optional auth so user context is available for future use)
-router.get(
-  '/streams',
-  optionalAuth,
-  listingLimiter,
-  listStreams
-);
+router.get('/streams', optionalAuth, listingLimiter, listStreams);
+router.get('/streams/:slug/subjects', optionalAuth, listingLimiter, listSubjects);
+router.get('/streams/:slug', optionalAuth, listingLimiter, listNotes);
 
-// /:slug/subjects — must come BEFORE /:slug to avoid param collision
-router.get(
-  '/streams/:slug/subjects',
-  optionalAuth,
-  listingLimiter,
-  listSubjects
-);
+// Payment + download routes (must be before /:id)
+router.get('/my-purchases', authenticateToken, listMyPurchases);
+router.post('/:id/create-payment', authenticateToken, createPayment);
+router.get('/:id/purchase-status', authenticateToken, getPurchaseStatus);
+router.get('/:id/download', authenticateToken, downloadNote);
 
-router.get(
-  '/streams/:slug',
-  optionalAuth,
-  listingLimiter,
-  listNotes
-);
+// PDF stream proxy
+router.get('/:id/view', authenticateToken, viewerLimiter, streamPdf);
 
-// Payment + download routes — all require auth
-// IMPORTANT: These specific-path routes MUST be listed BEFORE GET /:id
-// to prevent Express matching 'create-payment' / 'my-purchases' as a UUID param.
-router.get(
-  '/my-purchases',
-  authenticateToken,
-  listMyPurchases
-);
+// --- TEMPORARY DIAGNOSTIC (remove after debugging) ---
+router.get('/debug/:noteId', async (req: Request, res: Response) => {
+  const { noteId } = req.params;
+  const diag: Record<string, unknown> = { noteId, ts: new Date().toISOString() };
+  try {
+    const note = await Note.findOne({ where: { id: noteId } });
+    if (!note) { res.json({ ...diag, error: 'Note not found in DB' }); return; }
+    diag.pdfUrl = note.pdfUrl;
+    diag.status = note.status;
+    diag.title = note.title;
 
-router.post(
-  '/:id/create-payment',
-  authenticateToken,
-  createPayment
-);
+    try {
+      const result = await storageService.streamObject(note.pdfUrl, 'bytes=0-1023');
+      diag.r2Status = result.statusCode;
+      diag.r2ContentLength = result.contentLength;
+      diag.r2ContentType = result.contentType;
+      diag.r2ContentRange = result.contentRange;
+      diag.r2AcceptRanges = result.acceptRanges;
 
-router.get(
-  '/:id/purchase-status',
-  authenticateToken,
-  getPurchaseStatus
-);
+      let totalBytes = 0;
+      const chunks: Buffer[] = [];
+      for await (const chunk of result.body as AsyncIterable<Uint8Array>) {
+        chunks.push(Buffer.from(chunk));
+        totalBytes += chunk.length;
+        if (totalBytes > 1024) break;
+      }
+      diag.firstBytesLength = totalBytes;
+      diag.firstBytesHex = Buffer.concat(chunks).slice(0, 16).toString('hex');
+      diag.isPdf = Buffer.concat(chunks).slice(0, 4).toString() === '%PDF';
+      diag.streamOk = true;
+    } catch (r2Err: any) {
+      diag.streamOk = false;
+      diag.r2Error = r2Err.message;
+      diag.r2ErrorName = r2Err.name;
+      diag.r2ErrorCode = r2Err.$metadata?.httpStatusCode;
+    }
 
-router.get(
-  '/:id/download',
-  authenticateToken,
-  downloadNote
-);
+    res.json(diag);
+  } catch (err: any) {
+    res.json({ ...diag, error: err.message });
+  }
+});
 
-// PDF stream proxy — must be before /:id to avoid param collision
-// Same auth as getNote; streams PDF bytes through the backend (fixes Chrome iframe block)
-router.get(
-  '/:id/view',
-  authenticateToken,
-  viewerLimiter,
-  streamPdf
-);
-
-// Viewer endpoint — requires auth + tighter rate limit
-// Authenticated: user-scoped view tracking + rate limit by user ID
-router.get(
-  '/:id',
-  authenticateToken,
-  viewerLimiter,
-  getNote
-);
+// Viewer endpoint (must be last)
+router.get('/:id', authenticateToken, viewerLimiter, getNote);
 
 export default router;
