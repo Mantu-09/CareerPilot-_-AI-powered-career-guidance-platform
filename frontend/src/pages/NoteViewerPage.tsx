@@ -556,33 +556,28 @@ const NoteViewerPage: React.FC = () => {
           </div>
         )}
 
-        {/* PDF iframe — backend proxy streams from R2 with for-await + inline headers.
-            Smart onLoad: if it fires < 5s after note data loaded → treat as error response. */}
+        {/* PDF iframe — loads directly from R2 via presigned URL.
+            presigned URL is from note.viewer.url returned by getNote().
+            Direct R2 = no auth middleware, no X-Frame-Options, no proxy issues. */}
         <iframe
           key={note.id}
-          src={notesApi.getViewUrl(id!)}
+          src={note.viewer.url}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
           referrerPolicy="no-referrer"
           onLoad={() => {
-            const elapsed = iframeReadyTime.current
-              ? Date.now() - iframeReadyTime.current
-              : 99999;
-
-            if (elapsed < 5000) {
-              // Loaded too fast — must be an error response (503 JSON, not a PDF).
-              // Keep the overlay, mark as failed so the retry button shows.
-              setPdfFailed(true);
-              setSlowLoad(false);
-              if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
-            } else {
-              // Took > 5s — this is a real PDF load. Dismiss the overlay.
-              setPdfLoading(false);
-              setPdfFailed(false);
-              setSlowLoad(false);
-              if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
-            }
+            // PDF is now rendered — dismiss the loading overlay
+            setPdfLoading(false);
+            setPdfFailed(false);
+            setSlowLoad(false);
+            if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
+          }}
+          onError={() => {
+            // R2 presigned URL failed (expired or network error)
+            setPdfFailed(true);
+            setSlowLoad(false);
+            if (slowLoadTimer.current) clearTimeout(slowLoadTimer.current);
           }}
         />
       </div>
