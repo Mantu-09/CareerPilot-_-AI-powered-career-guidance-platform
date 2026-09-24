@@ -1,4 +1,4 @@
-import { Router, Request, Response } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 import { authenticateToken, optionalAuth } from '../middleware/auth';
 import {
@@ -59,8 +59,20 @@ router.post('/:id/create-payment', authenticateToken, createPayment);
 router.get('/:id/purchase-status', authenticateToken, getPurchaseStatus);
 router.get('/:id/download', authenticateToken, downloadNote);
 
-// PDF stream proxy
-router.get('/:id/view', authenticateToken, viewerLimiter, streamPdf);
+// PDF stream proxy — strip X-Frame-Options on ALL responses (even 401/503 errors)
+// so Chrome doesn't block the iframe. Helmet sets DENY globally; we override here.
+const allowIframe = (_req: Request, res: Response, next: NextFunction) => {
+  // Intercept ALL response writes to ensure X-Frame-Options is removed
+  const originalWriteHead = res.writeHead.bind(res);
+  res.writeHead = function (statusCode: number, ...args: any[]) {
+    res.removeHeader('X-Frame-Options');
+    const frameAncestors = "'self' https://careerpilot.software https://www.careerpilot.software http://localhost:3000";
+    res.setHeader('Content-Security-Policy', `frame-ancestors ${frameAncestors}`);
+    return originalWriteHead(statusCode, ...args);
+  } as any;
+  next();
+};
+router.get('/:id/view', allowIframe, authenticateToken, viewerLimiter, streamPdf);
 
 // --- TEMPORARY DIAGNOSTIC (remove after debugging) ---
 router.get('/debug/:noteId', async (req: Request, res: Response) => {
