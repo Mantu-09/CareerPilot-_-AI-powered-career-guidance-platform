@@ -561,7 +561,7 @@ const NoteViewerPage: React.FC = () => {
             Direct R2 = no auth middleware, no X-Frame-Options, no proxy issues. */}
         <iframe
           key={note.id}
-          src={note.viewer.url}
+          src={`${note.viewer.url}#toolbar=0&navpanes=0&statusbar=0`}
           title={note.title}
           className="w-full h-full border-0"
           style={{ minHeight: 'calc(100vh - 56px)' }}
