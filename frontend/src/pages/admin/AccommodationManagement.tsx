@@ -420,11 +420,16 @@ const AccommodationManagement: React.FC = () => {
   const handleApproveProperty = async (id: string) => {
     try {
       const token = localStorage.getItem('token');
-      await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/approve`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${id}/verify`, {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${token}` }
       });
-      fetchProperties();
+      const data = await response.json();
+      if (data.success) {
+        fetchProperties();
+      } else {
+        alert(data.message || 'Failed to approve property.');
+      }
     } catch (error) {
       console.error('Error approving property:', error);
       alert('Failed to approve property. Please try again.');
@@ -434,51 +439,123 @@ const AccommodationManagement: React.FC = () => {
   const handleRejectProperty = async (id: string) => {
     try {
       const token = localStorage.getItem('token');
-      await fetch(`${ACCOM_API_BASE_URL}/properties/${id}/reject`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${id}/toggle-status`, {
         method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}` }
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ status: 'inactive' })
       });
-      fetchProperties();
+      const data = await response.json();
+      if (data.success) {
+        fetchProperties();
+      } else {
+        alert(data.message || 'Failed to reject property.');
+      }
     } catch (error) {
-      setProperties(prev => prev.map(p => 
-        p.id === id ? { ...p, status: 'rejected' } : p
-      ));
+      console.error('Error rejecting property:', error);
+      setProperties(prev =>
+        prev.map(p =>
+          p.id === id ? { ...p, status: 'rejected' } : p
+        )
+      );
     }
   };
 
   const handleToggleFeatured = async (property: Property) => {
     try {
       const token = localStorage.getItem('token');
-      await fetch(`${ACCOM_API_BASE_URL}/properties/${property.id}`, {
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${property.id}`, {
         method: 'PUT',
         headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ isFeatured: !property.isFeatured })
+        body: JSON.stringify({ is_featured: !property.isFeatured })
       });
-      fetchProperties();
+      const data = await response.json();
+      if (data.success) {
+        fetchProperties();
+      } else {
+        setProperties(prev =>
+          prev.map(p =>
+            p.id === property.id ? { ...p, isFeatured: !p.isFeatured } : p
+          )
+        );
+      }
     } catch (error) {
-      setProperties(prev => prev.map(p => 
-        p.id === property.id ? { ...p, isFeatured: !p.isFeatured } : p
-      ));
+      setProperties(prev =>
+        prev.map(p =>
+          p.id === property.id ? { ...p, isFeatured: !p.isFeatured } : p
+        )
+      );
+    }
+  };
+
+  const handleDeleteProperty = async (id: string) => {
+    if (!window.confirm('Are you sure you want to delete this property? This action cannot be undone.')) return;
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/properties/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      if (data.success) {
+        setProperties(prev => prev.filter(p => p.id !== id));
+      } else {
+        alert(data.message || 'Failed to delete property.');
+      }
+    } catch (error) {
+      console.error('Error deleting property:', error);
+      alert('Failed to delete property. Please try again.');
     }
   };
 
   const handleApproveOwner = async (id: string) => {
-    setOwnerApplications(prev => prev.map(o => 
-      o.id === id ? { ...o, status: 'approved' } : o
-    ));
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/owners/${id}/verify`, {
+        method: 'PUT',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      if (data.success) {
+        setOwnerApplications(prev => prev.map(o =>
+          o.id === id ? { ...o, status: 'approved' } : o
+        ));
+      } else {
+        alert(data.message || 'Failed to approve owner.');
+      }
+    } catch (error) {
+      console.error('Error approving owner:', error);
+      alert('Failed to approve owner. Please try again.');
+    }
   };
 
   const handleRejectOwner = async (id: string) => {
-    setOwnerApplications(prev => prev.map(o => 
-      o.id === id ? { ...o, status: 'rejected' } : o
-    ));
+    if (!window.confirm('Are you sure you want to reject/delete this owner application?')) return;
+    try {
+      const token = localStorage.getItem('token');
+      const response = await fetch(`${ACCOM_API_BASE_URL}/admin/owners/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      const data = await response.json();
+      if (data.success) {
+        setOwnerApplications(prev => prev.filter(o => o.id !== id));
+      } else {
+        alert(data.message || 'Failed to reject owner.');
+      }
+    } catch (error) {
+      console.error('Error rejecting owner:', error);
+      alert('Failed to reject owner. Please try again.');
+    }
   };
 
   const handleUpdateBookingStatus = async (id: string, status: string) => {
-    setBookings(prev => prev.map(b => 
+    setBookings(prev => prev.map(b =>
       b.id === id ? { ...b, status: status as any } : b
     ));
   };
@@ -1401,6 +1478,7 @@ const AccommodationManagement: React.FC = () => {
                           <Star className="w-4 h-4" />
                         </button>
                         <button
+                          onClick={() => handleDeleteProperty(property.id)}
                           className="p-1 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-300 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30 rounded"
                           title="Delete"
                         >
