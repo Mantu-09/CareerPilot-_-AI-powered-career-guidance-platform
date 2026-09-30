@@ -1199,6 +1199,114 @@ const AccommodationSearchPage: React.FC = () => {
         )}
       </div>
 
+      {/* ===== PG Owner CTA Banner ===== */}
+      <section className="max-w-7xl mx-auto px-4 mt-12 mb-6">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="relative overflow-hidden rounded-3xl shadow-2xl"
+        >
+          {/* Background gradient */}
+          <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 via-purple-700 to-pink-600" />
+
+          {/* Decorative blobs */}
+          <div className="absolute -top-16 -right-16 w-64 h-64 bg-white/10 rounded-full blur-2xl" />
+          <div className="absolute -bottom-20 -left-10 w-72 h-72 bg-pink-400/20 rounded-full blur-3xl" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
+
+          {/* Floating emoji decorations */}
+          <span className="absolute top-6 right-32 text-4xl opacity-20 select-none hidden md:block">🏘️</span>
+          <span className="absolute bottom-6 right-16 text-3xl opacity-20 select-none hidden md:block">📋</span>
+          <span className="absolute top-10 left-1/3 text-2xl opacity-15 select-none hidden xl:block">✨</span>
+
+          {/* Content */}
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 p-8 md:p-12">
+            {/* Left – Text */}
+            <div className="flex-1 text-center lg:text-left">
+              {/* Badge */}
+              <span className="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1.5 rounded-full mb-4">
+                🏠 For PG &amp; Hostel Owners
+              </span>
+
+              <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-3">
+                List Your PG for{' '}
+                <span className="text-yellow-300">Free</span> &amp; Get{' '}
+                <span className="text-yellow-300">Verified Tenants</span>
+              </h2>
+
+              <p className="text-white/80 text-base md:text-lg mb-6 max-w-lg mx-auto lg:mx-0">
+                Join <strong className="text-white">500+ property owners</strong> already on CareerPilot.
+                Reach thousands of students looking for PGs near their college — zero commission, full control.
+              </p>
+
+              {/* Feature pills */}
+              <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
+                {[
+                  { icon: '✅', text: 'Zero Commission' },
+                  { icon: '🎓', text: 'Student-Ready Tenants' },
+                  { icon: '📸', text: 'Free Photo Listing' },
+                  { icon: '🔒', text: 'Verified Platform' },
+                  { icon: '📊', text: 'Dashboard Analytics' },
+                ].map((pill) => (
+                  <span
+                    key={pill.text}
+                    className="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm text-white text-sm px-3 py-1.5 rounded-full font-medium"
+                  >
+                    {pill.icon} {pill.text}
+                  </span>
+                ))}
+              </div>
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/pg-owner/onboarding"
+                    className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold px-8 py-4 rounded-2xl text-lg shadow-lg shadow-yellow-400/30 transition-colors"
+                  >
+                    🚀 List Your PG Now — It's Free
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </Link>
+                </motion.div>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                  <Link
+                    to="/pg-owner"
+                    className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold px-6 py-4 rounded-2xl text-base border border-white/30 transition-colors"
+                  >
+                    Learn More
+                  </Link>
+                </motion.div>
+              </div>
+            </div>
+
+            {/* Right – Stats card */}
+            <div className="flex-shrink-0 w-full lg:w-auto">
+              <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 grid grid-cols-2 gap-4 min-w-[260px]">
+                {[
+                  { number: '10K+', label: 'Students Searching', icon: '🎓' },
+                  { number: '₹0', label: 'Listing Fee', icon: '💸' },
+                  { number: '48h', label: 'Avg. Inquiry Time', icon: '⚡' },
+                  { number: '500+', label: 'PGs Listed', icon: '🏠' },
+                ].map((stat) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="text-2xl mb-1">{stat.icon}</div>
+                    <div className="text-2xl font-extrabold text-white">{stat.number}</div>
+                    <div className="text-white/70 text-xs mt-0.5">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-center text-white/50 text-xs mt-3">
+                Trusted by PG owners across India 🇮🇳
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+
       {/* Auth Required Modal */}
       <AnimatePresence>
         {showAuthModal && (
