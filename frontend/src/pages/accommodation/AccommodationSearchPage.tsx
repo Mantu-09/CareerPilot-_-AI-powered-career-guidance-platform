@@ -1262,23 +1262,35 @@ const AccommodationSearchPage: React.FC = () => {
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                  <Link
-                    to="/pg-owner/onboarding"
+                  <button
+                    onClick={() => {
+                      if (isAuthenticated) {
+                        navigate('/pg-owner/onboarding');
+                      } else {
+                        navigate('/register?redirectTo=' + encodeURIComponent('/pg-owner/onboarding') + '&role=pg_owner');
+                      }
+                    }}
                     className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold px-8 py-4 rounded-2xl text-lg shadow-lg shadow-yellow-400/30 transition-colors"
                   >
                     🚀 List Your PG Now — It's Free
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
-                  </Link>
+                  </button>
                 </motion.div>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
-                  <Link
-                    to="/pg-owner"
+                  <button
+                    onClick={() => {
+                      if (isAuthenticated) {
+                        navigate('/pg-owner');
+                      } else {
+                        navigate('/register?redirectTo=' + encodeURIComponent('/pg-owner') + '&role=pg_owner');
+                      }
+                    }}
                     className="inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white font-semibold px-6 py-4 rounded-2xl text-base border border-white/30 transition-colors"
                   >
                     Learn More
-                  </Link>
+                  </button>
                 </motion.div>
               </div>
             </div>
