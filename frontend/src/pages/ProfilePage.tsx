@@ -1337,13 +1337,13 @@ const ProfilePage: React.FC = () => {
                         <div key={f.field}>
                           <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">{f.label}</label>
                           <input type={f.type} value={dv(f.field) || ''} onChange={e => handleDraftChange(f.field, e.target.value)} placeholder={`Enter ${f.label.toLowerCase()}`}
-                            className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                            className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                         </div>
                       ))}
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Gender</label>
                         <select value={dv('gender') || ''} onChange={e => handleDraftChange('gender', e.target.value)} title="Gender"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="male">Male</option>
                           <option value="female">Female</option>
@@ -1353,22 +1353,22 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Date of Birth</label>
                         <input type="date" value={dv('dateOfBirth') || ''} onChange={e => handleDraftChange('dateOfBirth', e.target.value)} title="Date of Birth"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">City</label>
                         <input type="text" value={dv('city') || ''} onChange={e => handleDraftChange('city', e.target.value)} placeholder="Enter your city"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">State</label>
                         <input type="text" value={dv('state') || ''} onChange={e => handleDraftChange('state', e.target.value)} placeholder="Enter your state"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Pincode</label>
                         <input type="text" value={dv('pincode') || ''} onChange={e => handleDraftChange('pincode', e.target.value)} placeholder="Enter pincode"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                     </div>
                   )}
@@ -1395,7 +1395,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Education Level</label>
                         <select value={dv('educationLevel') || ''} onChange={e => handleDraftChange('educationLevel', e.target.value)} title="Education Level"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="10th">Class 10th</option>
                           <option value="11th">Class 11th</option>
@@ -1407,7 +1407,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Board</label>
                         <select value={dv('board') || ''} onChange={e => handleDraftChange('board', e.target.value)} title="Board"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="CBSE">CBSE</option>
                           <option value="ICSE">ICSE</option>
@@ -1419,12 +1419,12 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">School / College</label>
                         <input type="text" value={dv('schoolCollege') || ''} onChange={e => handleDraftChange('schoolCollege', e.target.value)} placeholder="Enter school or college name"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Stream</label>
                         <select value={dv('stream') || ''} onChange={e => handleDraftChange('stream', e.target.value)} title="Stream"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="Science">Science</option>
                           <option value="Commerce">Commerce</option>
@@ -1435,7 +1435,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Graduation Field</label>
                         <input type="text" value={dv('graduationField') || ''} onChange={e => handleDraftChange('graduationField', e.target.value)} placeholder="e.g., Computer Science, Engineering"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                     </div>
                   )}
@@ -1462,22 +1462,22 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">10th Percentage</label>
                         <input type="number" step="0.01" min="0" max="100" value={dv('percentage10th') ?? ''} onChange={e => handleDraftChange('percentage10th', e.target.value ? parseFloat(e.target.value) : '')} placeholder="e.g., 85.5"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">12th Percentage</label>
                         <input type="number" step="0.01" min="0" max="100" value={dv('percentage12th') ?? ''} onChange={e => handleDraftChange('percentage12th', e.target.value ? parseFloat(e.target.value) : '')} placeholder="e.g., 90.0"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Graduation CGPA</label>
                         <input type="number" step="0.01" min="0" max="10" value={dv('graduationCgpa') ?? ''} onChange={e => handleDraftChange('graduationCgpa', e.target.value ? parseFloat(e.target.value) : '')} placeholder="e.g., 8.5"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Learning Style</label>
                         <select value={dv('learningStyle') || ''} onChange={e => handleDraftChange('learningStyle', e.target.value)} title="Learning Style"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="visual">Visual</option>
                           <option value="auditory">Auditory</option>
@@ -1561,7 +1561,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Career Goals</label>
                         <textarea value={dv('careerGoals') || ''} onChange={e => handleDraftChange('careerGoals', e.target.value)} rows={3}
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm resize-none" placeholder="Describe your career aspirations..." />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm resize-none" placeholder="Describe your career aspirations..." />
                       </div>
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Preferred Careers</label>
@@ -1668,7 +1668,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Category</label>
                         <select value={dv('category') || ''} onChange={e => handleDraftChange('category', e.target.value)} title="Category"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="General">General</option>
                           <option value="OBC">OBC</option>
@@ -1680,7 +1680,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Family Income Range</label>
                         <select value={dv('familyIncomeRange') || ''} onChange={e => handleDraftChange('familyIncomeRange', e.target.value)} title="Family Income Range"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="Below 2.5 LPA">Below 2.5 LPA</option>
                           <option value="2.5 - 5 LPA">2.5 - 5 LPA</option>
@@ -1692,7 +1692,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Budget for Education</label>
                         <input type="text" value={dv('budgetForEducation') || ''} onChange={e => handleDraftChange('budgetForEducation', e.target.value)}
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" placeholder="e.g., 5 Lakhs" />
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" placeholder="e.g., 5 Lakhs" />
                       </div>
                       <div className="space-y-3 sm:col-span-2">
                         {[
@@ -1738,7 +1738,7 @@ const ProfilePage: React.FC = () => {
                       <div>
                         <label className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">Communication Preference</label>
                         <select value={dv('communicationPreference') || ''} onChange={e => handleDraftChange('communicationPreference', e.target.value)} title="Communication Preference"
-                          className="w-full px-4 py-2.5 rounded-xl border dark:border-gray-700 border-gray-200 dark:border-gray-700 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                          className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                           <option value="">Select</option>
                           <option value="detailed">Detailed</option>
                           <option value="concise">Concise</option>
