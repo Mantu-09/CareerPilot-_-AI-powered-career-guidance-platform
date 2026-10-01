@@ -126,7 +126,7 @@ const StudyGroupLobbyPage: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-[#0f172a] flex items-center justify-center pb-24 md:pb-0">
-        <div className="w-10 h-10 border-4 border-blue-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -253,7 +253,7 @@ const StudyGroupLobbyPage: React.FC = () => {
               {isWaiting && isCreator && (
                 <button onClick={handleStart} disabled={starting}
                   className="flex-1 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
-                  {starting ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> : '🚀 Start Exam'}
+                  {starting ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : '🚀 Start Exam'}
                 </button>
               )}
               {isWaiting && !isCreator && (

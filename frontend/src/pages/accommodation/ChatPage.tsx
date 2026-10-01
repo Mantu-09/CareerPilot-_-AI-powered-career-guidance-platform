@@ -458,7 +458,7 @@ const MessageThread: React.FC<MessageThreadProps> = ({ conversationId, otherUser
                               : <Check size={13} className="text-emerald-200/70" />
                           )}
                           {isTemp && (
-                            <div className="w-2.5 h-2.5 border-2 border-emerald-200 dark:border-emerald-800/40 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                            <div className="w-2.5 h-2.5 border-2 border-emerald-200 dark:border-emerald-800/40 border-t-transparent rounded-full animate-spin" />
                           )}
                         </div>
                       </div>

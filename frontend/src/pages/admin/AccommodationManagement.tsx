@@ -2905,7 +2905,7 @@ const AccommodationManagement: React.FC = () => {
                   >
                     {submitting ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                         Adding...
                       </>
                     ) : (
@@ -3054,7 +3054,7 @@ const AccommodationManagement: React.FC = () => {
                       className="w-full px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {editSubmitting ? (
-                        <><div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> Uploading...</>
+                        <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Uploading...</>
                       ) : (
                         <><Upload className="w-4 h-4" /> Add {editImages.length || 0} Image{editImages.length !== 1 ? 's' : ''}</>
                       )}
@@ -3283,7 +3283,7 @@ const AccommodationManagement: React.FC = () => {
                       className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {editSubmitting ? (
-                        <><div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> Saving...</>
+                        <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Saving...</>
                       ) : (
                         <>💾 Save Room Types</>
                       )}
@@ -3328,7 +3328,7 @@ const AccommodationManagement: React.FC = () => {
                       className="w-full px-6 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {editSubmitting ? (
-                        <><div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> Saving...</>
+                        <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Saving...</>
                       ) : (
                         <><Check className="w-4 h-4" /> Save Amenities ({editAmenities.length})</>
                       )}
@@ -3431,7 +3431,7 @@ const AccommodationManagement: React.FC = () => {
                       className="w-full px-6 py-3 bg-orange-600 text-white rounded-lg hover:bg-orange-700 disabled:opacity-50 flex items-center justify-center gap-2"
                     >
                       {editSubmitting ? (
-                        <><div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> Adding...</>
+                        <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Adding...</>
                       ) : (
                         <><Plus className="w-4 h-4" /> Add Room</>
                       )}

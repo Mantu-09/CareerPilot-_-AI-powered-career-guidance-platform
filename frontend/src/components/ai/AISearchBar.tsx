@@ -1,4 +1,4 @@
-﻿import React, { useState, useCallback, useRef, useEffect } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DOMPurify from 'dompurify';
 import {
@@ -175,7 +175,7 @@ const AISearchBar: React.FC<{
           {/* Loading spinner */}
           {isSearching && (
             <div className="flex-shrink-0 ml-3">
-              <div className={`border-2 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin ${modal ? 'w-6 h-6' : 'w-5 h-5'}`} />
+              <div className={`border-2 border-indigo-500 border-t-transparent rounded-full animate-spin ${modal ? 'w-6 h-6' : 'w-5 h-5'}`} />
             </div>
           )}
 
@@ -273,7 +273,7 @@ const AISearchBar: React.FC<{
             <div className="max-h-[40vh] overflow-y-auto">
               {isSearching && !results && (
                 <div className="flex items-center justify-center py-8 text-slate-500 dark:text-slate-400">
-                  <div className="w-6 h-6 border-2 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin mr-3" />
+                  <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin mr-3" />
                   Searching across platform...
                 </div>
               )}
@@ -291,7 +291,7 @@ const AISearchBar: React.FC<{
                   <button
                     key={`${result.type}-${result.id}`}
                     onClick={() => handleResultClick(result)}
-                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-900/30 dark:bg-slate-900/30/50 transition-colors border-b dark:border-gray-700 border-slate-50 dark:border-slate-800/50 text-left"
+                    className="w-full px-4 py-3 flex items-start gap-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors border-b border-slate-100 dark:border-slate-800/50 text-left"
                   >
                     {/* Entity icon */}
                     <span className="text-xl flex-shrink-0 mt-0.5">{meta?.icon || '📄'}</span>
