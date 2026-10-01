@@ -203,6 +203,27 @@ const Navbar: React.FC = () => {
           scrolled ? 'shadow-md dark:shadow-gray-900/60' : 'border-b border-slate-100 dark:border-gray-800'
         }`}
       >
+        {/* Announcement bar */}
+        <div className="hidden lg:block bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-b border-slate-800">
+          <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
+            <div className="flex items-center justify-center h-9 gap-4 text-xs">
+              <div className="flex items-center gap-1.5 text-orange-400">
+                <Home className="w-3.5 h-3.5 animate-pulse" />
+                <span className="font-semibold">TRENDING:</span>
+              </div>
+              <span className="text-slate-300">Find verified PG &amp; Hostels near your college</span>
+              <Link to="/accommodation" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-1">
+                Find PG <ArrowRight className="w-3 h-3" />
+              </Link>
+              <span className="text-slate-700">|</span>
+              <Users2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
+              <span className="text-slate-300">Looking for a roommate?</span>
+              <Link to="/rentmate/discover" className="text-cyan-400 hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1">
+                Find Roommate <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+          </div>
+        </div>
         <div className="max-w-screen-xl mx-auto px-4 sm:px-6">
           <div className="flex items-center h-16 gap-6">
 
@@ -236,13 +257,11 @@ const Navbar: React.FC = () => {
                 </div>
               ))}
 
-              {/* Direct links */}
-              <Link to="/teachers" className={navLinkCls('/teachers')}>Teachers</Link>
+              {/* Direct links — Teachers & About are in dropdown menus */}
               <Link to="/jobs" className={navLinkCls('/jobs')}>
                 Jobs
                 <span className="px-1.5 py-0.5 text-[9px] font-bold bg-emerald-500 text-white rounded-full">NEW</span>
               </Link>
-              <Link to="/about" className={navLinkCls('/about')}>About</Link>
             </nav>
 
             {/* ── Search pill ── */}
@@ -567,29 +586,20 @@ const Navbar: React.FC = () => {
                   </div>
                 ))}
 
-                {/* Direct links */}
-                <div className="grid grid-cols-3 gap-2 pt-1">
-                  {[
-                    { to: '/teachers', icon: Users,    label: 'Teachers' },
-                    { to: '/jobs',     icon: Briefcase,label: 'Jobs',    badge: true },
-                    { to: '/about',    icon: Globe,    label: 'About' },
-                  ].map(item => (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={closeMobileMenu}
-                      className={`relative flex flex-col items-center gap-1.5 p-3 rounded-xl text-xs font-medium transition-colors ${
-                        isActive(item.to)
-                          ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400'
-                          : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
-                      }`}
-                    >
-                      <item.icon className="w-5 h-5" />
-                      {item.label}
-                      {item.badge && <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-emerald-500 rounded-full" />}
-                    </Link>
-                  ))}
-                </div>
+                {/* Jobs — quick access (Teachers & About live in accordion menus) */}
+                <Link
+                  to="/jobs"
+                  onClick={closeMobileMenu}
+                  className={`relative flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
+                    isActive('/jobs')
+                      ? 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-400'
+                      : 'bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  <Briefcase className="w-4 h-4" />
+                  Jobs &amp; Internships
+                  <span className="ml-auto w-2 h-2 bg-emerald-500 rounded-full" />
+                </Link>
 
                 {/* Featured quick links */}
                 <div className="pt-3 border-t border-slate-100 dark:border-gray-800">
