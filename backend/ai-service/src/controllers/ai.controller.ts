@@ -107,30 +107,36 @@ export async function aiSearch(req: Request, res: Response) {
     // Step 2: Generate AI response using search results as context
     let aiResponse: string | undefined;
     if (includeAIResponse && results.length > 0) {
-      const ragContext = results
-        .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary}`)
-        .join('\n\n');
+      try {
+        const ragContext = results
+          .map((r, i) => `[${i + 1}] ${r.title}: ${r.summary}`)
+          .join('\n\n');
 
-      const searchSources = results.map(r => ({
-        entityType: r.entityType,
-        title: r.title,
-        urlPath: r.urlPath,
-        similarity: r.similarity,
-      }));
+        const searchSources = results.map(r => ({
+          entityType: r.entityType,
+          title: r.title,
+          urlPath: r.urlPath,
+          similarity: r.similarity,
+        }));
 
-      // Fetch user profile if authenticated
-      let profileData: string | undefined;
-      if (userId) {
-        profileData = await fetchUserProfile(userId, req.headers.authorization);
+        // Fetch user profile if authenticated
+        let profileData: string | undefined;
+        if (userId) {
+          profileData = await fetchUserProfile(userId, req.headers.authorization);
+        }
+
+        const fullPrompt = buildFullPrompt({
+          ragContext,
+          studentProfile: profileData,
+          searchSources,
+        });
+
+        aiResponse = await generateResponse(fullPrompt, searchQuery);
+      } catch (aiError: any) {
+        // Don't fail the entire search just because AI response generation failed
+        console.error('AI response generation failed (search results will still be returned):', aiError.message);
+        aiResponse = undefined;
       }
-
-      const fullPrompt = buildFullPrompt({
-        ragContext,
-        studentProfile: profileData,
-        searchSources,
-      });
-
-      aiResponse = await generateResponse(fullPrompt, searchQuery);
     }
 
     // Step 3: Log search
