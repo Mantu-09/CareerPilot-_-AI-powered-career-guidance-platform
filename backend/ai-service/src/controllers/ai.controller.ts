@@ -269,6 +269,10 @@ export async function aiChat(req: Request, res: Response) {
  * Streaming chat response via Server-Sent Events
  */
 export async function aiChatStream(req: Request, res: Response) {
+  // Hoist keepalive control before try/catch so catch can always call stopKeepalive
+  let _keepaliveTimer: ReturnType<typeof setInterval> | null = null;
+  const stopKeepalive = () => { if (_keepaliveTimer) { clearInterval(_keepaliveTimer); _keepaliveTimer = null; } };
+
   try {
     const { message, sessionId, conversationHistory = [], interviewMode, interviewConfig } = req.body;
 
@@ -371,20 +375,33 @@ Start the interview now with a warm, brief welcome (2 sentences max) and your fi
       similarity: r.similarity,
     }));
 
-    // Send sources first
+    // Send sources first — this reaches the browser immediately
     res.write(`data: ${JSON.stringify({ type: 'sources', sources: searchSources.slice(0, 5) })}\n\n`);
 
-    // Fetch profile + memories (parallel, non-blocking if one fails)
+    // ── Keepalive: send a comment ping every 15s while we wait for profile/memories ──
+    // Prevents Render/Nginx from killing the idle SSE connection before Gemini starts.
+    _keepaliveTimer = setInterval(() => {
+      try { res.write(': keepalive\n\n'); } catch { /* ignore if already closed */ }
+    }, 15_000);
+
+    // Fetch profile + memories in parallel with a 4s hard cap each
+    // If DB is slow (seen as 500 on other endpoints), we skip and proceed without them
+    const withTimeout = <T>(p: Promise<T>, ms: number): Promise<T | undefined> =>
+      Promise.race([p, new Promise<undefined>((r) => setTimeout(() => r(undefined), ms))]);
+
     let profileData: string | undefined;
     let memoriesText: string | undefined;
     if (userId) {
       const [profile, memories] = await Promise.all([
-        fetchUserProfile(userId, req.headers.authorization),
-        fetchUserMemories(userId),
+        withTimeout(fetchUserProfile(userId, req.headers.authorization), 4000),
+        withTimeout(fetchUserMemories(userId), 4000),
       ]);
       profileData = profile;
       memoriesText = memories;
     }
+
+    stopKeepalive(); // stop keepalive once we have the data
+
 
     const historyText = conversationHistory.length > 0
       ? conversationHistory.slice(-10).map((m: any) => `${m.role === 'user' ? 'Student' : 'AI'}: ${m.content}`).join('\n\n')
@@ -444,6 +461,7 @@ YOU MUST:
       });
     }
   } catch (error: any) {
+    stopKeepalive(); // clear keepalive timer on any error path
     console.error('AI stream error:', {
       message: error.message,
       status: error.status,
