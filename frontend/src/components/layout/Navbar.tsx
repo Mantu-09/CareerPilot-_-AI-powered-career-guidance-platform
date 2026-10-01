@@ -290,8 +290,7 @@ const Navbar: React.FC = () => {
                 {isDark ? <Sun className="w-4.5 h-4.5 text-amber-400" /> : <Moon className="w-4.5 h-4.5" />}
               </button>
 
-              {/* PWA Install */}
-              <Suspense fallback={null}><PWAInstallButton /></Suspense>
+
 
               {/* Notifications */}
               {isAuthenticated && (
