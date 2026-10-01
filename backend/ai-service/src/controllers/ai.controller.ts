@@ -431,18 +431,18 @@ YOU MUST:
       postGenerationAudit(fullText, message);
     });
 
-    // Store session
-    if (userId) {
-      await storeChatSession(userId, currentSessionId, message, fullText, searchSources);
+    // Send 'done' IMMEDIATELY -- frontend gets response before any DB writes
+    res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
+    res.end();
 
-      // Background: extract and save memory (non-blocking — never delays response)
+    // Store session + memory in background -- DB errors never affect the user
+    if (userId) {
       setImmediate(() => {
+        storeChatSession(userId, currentSessionId, message, fullText, searchSources)
+          .catch((e) => console.error('storeChatSession failed (non-fatal):', e && e.message));
         extractAndSaveMemory(userId, message, fullText, currentSessionId).catch(() => {});
       });
     }
-
-    res.write(`data: ${JSON.stringify({ type: 'done', sessionId: currentSessionId })}\n\n`);
-    res.end();
   } catch (error: any) {
     console.error('AI stream error:', {
       message: error.message,

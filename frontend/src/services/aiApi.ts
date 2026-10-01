@@ -215,9 +215,9 @@ export function aiChatStream(
 
       const decoder = new TextDecoder();
       let buffer = '';
+      let streamFinished = false; // track if we got a proper 'done' or 'error' event
 
       // Per-read silence guard: if Gemini stops sending chunks for 90s, bail out.
-      // This is separate from the fetch-level timeout which only guards connection setup.
       const CHUNK_SILENCE_MS = 90_000;
       const readWithTimeout = (): Promise<ReadableStreamReadResult<Uint8Array>> =>
         new Promise((resolve, reject) => {
@@ -230,31 +230,54 @@ export function aiChatStream(
             .catch((e) => { clearTimeout(t); reject(e); });
         });
 
+      // Process all complete SSE lines in a string
+      const processLines = (text: string) => {
+        const lines = text.split('\n');
+        for (const line of lines) {
+          if (line.startsWith('data: ')) {
+            try {
+              const data = JSON.parse(line.slice(6));
+              switch (data.type) {
+                case 'sources':  callbacks.onSources?.(data.sources);                    break;
+                case 'chunk':    callbacks.onChunk?.(data.text);                          break;
+                case 'done':     streamFinished = true; callbacks.onDone?.(data.sessionId); break;
+                case 'error':    streamFinished = true; callbacks.onError?.(data.message);  break;
+              }
+            } catch { /* skip malformed lines */ }
+          }
+        }
+      };
+
       try {
         while (true) {
-          if (userAbortController.signal.aborted) break;
+          if (userAbortController.signal.aborted) { streamFinished = true; break; }
 
           const { done, value } = await readWithTimeout();
-          if (done) break;
+
+          if (done) {
+            // ── Drain any remaining buffer before exiting ──────────────────
+            // The 'done' SSE event may be in the buffer without a trailing \n
+            if (buffer.trim()) {
+              processLines(buffer);
+              buffer = '';
+            }
+            break;
+          }
 
           buffer += decoder.decode(value, { stream: true });
           const lines = buffer.split('\n');
-          buffer = lines.pop() || '';
-
-          for (const line of lines) {
-            if (line.startsWith('data: ')) {
-              try {
-                const data = JSON.parse(line.slice(6));
-                switch (data.type) {
-                  case 'sources':  callbacks.onSources?.(data.sources);  break;
-                  case 'chunk':    callbacks.onChunk?.(data.text);        break;
-                  case 'done':     callbacks.onDone?.(data.sessionId);    break;
-                  case 'error':    callbacks.onError?.(data.message);     break;
-                }
-              } catch { /* skip malformed lines */ }
-            }
-          }
+          buffer = lines.pop() || ''; // keep last incomplete line in buffer
+          processLines(lines.join('\n'));
         }
+
+        // ── Safety net: if the stream closed without a done/error event ──────
+        // This happens when Render kills the connection mid-response.
+        if (!streamFinished && !userAbortController.signal.aborted) {
+          callbacks.onError?.(
+            '⚠️ The connection was interrupted. Please try again.'
+          );
+        }
+
       } catch (streamErr: any) {
         if (streamErr.message === 'chunk-timeout') {
           if (!isRetry) return false; // trigger one retry
