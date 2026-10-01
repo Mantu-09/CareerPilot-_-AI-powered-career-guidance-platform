@@ -177,7 +177,7 @@ const HomePage: React.FC = () => {
                 true potential through personalized assessments and AI-powered guidance.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 mb-6">
                 <Link to="/assessment" className="btn-primary flex items-center justify-center gap-2">
                   Take Free Assessment
                   <ArrowRight className="w-5 h-5" />
@@ -185,16 +185,39 @@ const HomePage: React.FC = () => {
                 <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
                   Find a Mentor
                 </Link>
-                {/* Install App CTA — visible on mobile browsers before installation */}
-                {showInstallBtn && (
-                  <button
-                    onClick={() => install()}
-                    className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl font-semibold shadow-lg shadow-purple-500/30 hover:opacity-90 active:scale-95 transition-all"
-                  >
-                    <Download className="w-5 h-5" />
-                    {isIOS ? 'Add to Home Screen' : 'Install App'}
-                  </button>
-                )}
+                {/* Download App — always visible on desktop */}
+                <button
+                  onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
+                  className="hidden sm:flex items-center justify-center gap-2 px-5 py-3 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-md hover:shadow-lg active:scale-95"
+                >
+                  <Download className="w-4 h-4" />
+                  {isInstalled ? 'App Installed ✓' : isIOS ? 'Add to Home Screen' : 'Download App'}
+                </button>
+              </div>
+
+              {/* Download App — mobile strip (always visible on small screens) */}
+              <div className="sm:hidden mb-6">
+                <button
+                  onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
+                  className="w-full flex items-center gap-3 px-5 py-4 bg-slate-900 dark:bg-slate-800 rounded-2xl shadow-lg active:scale-95 transition-all group"
+                >
+                  <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Smartphone className="w-5 h-5 text-white" />
+                  </div>
+                  <div className="flex-1 text-left">
+                    <p className="text-white font-semibold text-sm">
+                      {isInstalled ? 'CareerPilot is Installed ✓' : 'Download CareerPilot App'}
+                    </p>
+                    <p className="text-slate-400 text-xs mt-0.5">
+                      {isInstalled ? 'Open from your home screen' : isIOS ? 'Tap Share → Add to Home Screen' : 'Free • Works offline • Fast'}
+                    </p>
+                  </div>
+                  {!isInstalled && (
+                    <div className="flex-shrink-0 px-3 py-1.5 bg-indigo-600 rounded-lg">
+                      <Download className="w-4 h-4 text-white" />
+                    </div>
+                  )}
+                </button>
               </div>
 
               {/* Trust Badges */}
