@@ -527,7 +527,7 @@ const InquiryModal: React.FC<{ property: PropertyDetails; onClose: () => void }>
           >
             {submitting ? (
               <>
-                <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 Sending...
               </>
             ) : (
@@ -1903,7 +1903,7 @@ const PropertyDetailPage: React.FC = () => {
                   {/* Reviews Loading */}
                   {reviewsLoading && (
                     <div className="flex justify-center py-8">
-                      <div className="w-8 h-8 border-4 border-indigo-600 border-t dark:border-gray-700-transparent rounded-full animate-spin"></div>
+                      <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
                     </div>
                   )}
 

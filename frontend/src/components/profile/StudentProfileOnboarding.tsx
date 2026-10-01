@@ -1111,7 +1111,7 @@ const StudentProfileOnboarding: React.FC<StudentProfileOnboardingProps> = ({
             >
               {saving ? (
                 <>
-                  <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                   Saving...
                 </>
               ) : currentStep === 7 ? (

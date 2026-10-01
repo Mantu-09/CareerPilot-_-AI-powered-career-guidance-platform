@@ -132,7 +132,7 @@ const OwnerDashboard: React.FC = () => {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : (
         <>
@@ -332,7 +332,7 @@ const OwnerProperties: React.FC = () => {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : properties.length === 0 ? (
         <div className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-12 text-center">
@@ -463,7 +463,7 @@ const OwnerProperties: React.FC = () => {
                 >
                   {deleting ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       Deleting...
                     </>
                   ) : (
@@ -593,7 +593,7 @@ const OwnerInquiries: React.FC = () => {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : error ? (
         <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
@@ -859,7 +859,7 @@ const OwnerBookings: React.FC = () => {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : error ? (
         <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
@@ -1079,7 +1079,7 @@ const OwnerReviews: React.FC = () => {
 
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <div className="w-8 h-8 border-4 border-indigo-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin" />
         </div>
       ) : error ? (
         <div className="bg-red-50 dark:bg-red-900/20 border dark:border-gray-700 border-red-200 dark:border-red-800 rounded-xl p-6 text-center text-red-600 dark:text-red-400">
@@ -1268,7 +1268,7 @@ const OwnerSettings: React.FC = () => {
   if (loading) {
     return (
       <div className="p-6 flex justify-center items-center min-h-[200px]">
-        <div className="w-8 h-8 border-4 border-indigo-600 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -1317,7 +1317,7 @@ const OwnerSettings: React.FC = () => {
               disabled={saving}
               className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2"
             >
-              {saving && <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />}
+              {saving && <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
               {saving ? 'Saving...' : 'Save Changes'}
             </button>
           </div>

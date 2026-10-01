@@ -304,7 +304,7 @@ const SettingsPage: React.FC = () => {
                       className="flex items-center gap-2 px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors disabled:opacity-50"
                     >
                       {isChangingPassword ? (
-                        <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                       ) : (
                         <Save className="w-5 h-5" />
                       )}

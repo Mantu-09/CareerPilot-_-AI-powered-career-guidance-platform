@@ -1074,7 +1074,7 @@ useEffect(() => {
                   }`}
                 >
                   {reviewSubmitting && (
-                    <div className="w-4 h-4 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                   )}
                   {reviewAction === 'approved' ? 'Approve Tutor' :
                    reviewAction === 'rejected' ? 'Reject Tutor' :

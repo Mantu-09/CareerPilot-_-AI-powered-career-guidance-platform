@@ -203,7 +203,7 @@ const StudyGroupCreatePage: React.FC = () => {
 
           <button type="submit" disabled={loading}
             className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
-            {loading ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" /> : <><Trophy className="w-4 h-4" /> Create Challenge</>}
+            {loading ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" /> : <><Trophy className="w-4 h-4" /> Create Challenge</>}
           </button>
         </form>
       </motion.div>

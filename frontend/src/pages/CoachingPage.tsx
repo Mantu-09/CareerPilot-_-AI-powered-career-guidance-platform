@@ -999,7 +999,7 @@ const CoachingPage: React.FC = () => {
           {/* Loading State */}
           {loading ? (
             <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t dark:border-gray-700-transparent"></div>
+              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
             </div>
           ) : institutes.length === 0 ? (
             <div className="text-center py-20">

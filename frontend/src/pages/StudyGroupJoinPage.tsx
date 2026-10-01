@@ -53,7 +53,7 @@ const StudyGroupJoinPage: React.FC = () => {
   if (loading || isLoading) {
     return (
       <div className="min-h-screen bg-[#0f172a] flex items-center justify-center pb-24 md:pb-0">
-        <div className="w-10 h-10 border-4 border-blue-500 border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+        <div className="w-10 h-10 border-4 border-blue-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -129,7 +129,7 @@ const StudyGroupJoinPage: React.FC = () => {
             <button onClick={handleJoin} disabled={joining}
               className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 text-white py-3 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
               {joining
-                ? <div className="w-5 h-5 border-2 border-white border-t dark:border-gray-700-transparent rounded-full animate-spin" />
+                ? <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                 : isAuthenticated
                   ? <><Trophy className="w-4 h-4" /> Join Challenge</>
                   : <><Trophy className="w-4 h-4" /> Login to Join</>
