@@ -349,13 +349,14 @@ const AdBanner: React.FC<AdBannerProps> = ({
               <div className="flex-1 flex flex-col justify-center">
                 {/* Badge */}
                 {sampleAds[currentIndex].badge && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-white dark:bg-gray-800/20 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 w-fit">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-black/40 backdrop-blur-sm text-white text-[10px] sm:text-xs font-bold rounded-full mb-2 w-fit">
                     {sampleAds[currentIndex].badge === 'LIMITED TIME' && <Clock className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'TRENDING' && <Zap className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'FREE' && <Gift className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'NEW' && <Sparkles className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'VERIFIED' && <Star className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge === 'POPULAR' && <Zap className="w-3 h-3" />}
+                    {sampleAds[currentIndex].badge === 'NEW BATCH' && <Sparkles className="w-3 h-3" />}
                     {sampleAds[currentIndex].badge}
                   </span>
                 )}
@@ -439,13 +440,13 @@ const AdBanner: React.FC<AdBannerProps> = ({
         {/* Navigation Arrows */}
         <button
           onClick={prevSlide}
-          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white dark:bg-gray-800/30 transition-all z-10"
+          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-full text-white transition-all z-10"
         >
           <ChevronLeft className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
         <button
           onClick={nextSlide}
-          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-white dark:bg-gray-800/20 backdrop-blur-sm rounded-full text-white hover:bg-white dark:bg-gray-800/30 transition-all z-10"
+          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 bg-black/40 hover:bg-black/60 backdrop-blur-sm rounded-full text-white transition-all z-10"
         >
           <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
         </button>
@@ -677,10 +678,10 @@ const AdBanner: React.FC<AdBannerProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800/10 backdrop-blur-sm border dark:border-gray-700 border-white/10 rounded-xl p-3 sm:p-4 hover:bg-white dark:bg-gray-800/20 transition-all group"
+                className="bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 rounded-xl p-3 sm:p-4 transition-all group"
               >
                 <h4 className="text-white font-semibold text-xs sm:text-sm mb-1">{ad.title}</h4>
-                <p className="text-white/60 text-[10px] sm:text-xs mb-1.5 sm:mb-2 line-clamp-2">{ad.description}</p>
+                <p className="text-white/70 text-[10px] sm:text-xs mb-1.5 sm:mb-2 line-clamp-2">{ad.description}</p>
                 <span className="text-purple-300 text-[10px] sm:text-xs font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
                   {ad.ctaText}
                   <ExternalLink className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
