@@ -479,10 +479,14 @@ YOU MUST:
       userMessage = '⏱️ The response took too long. Please try again.';
     }
 
-    if (!res.headersSent) {
+    // FIXED: headersSent is always true after sources are written via SSE.
+    // Use writableEnded instead — if stream is still open, write the error event.
+    if (!res.writableEnded) {
       res.write(`data: ${JSON.stringify({ type: 'error', message: userMessage })}\n\n`);
+      res.end();
+    } else if (!res.headersSent) {
+      res.status(500).json({ success: false, message: userMessage });
     }
-    res.end();
   }
 }
 
