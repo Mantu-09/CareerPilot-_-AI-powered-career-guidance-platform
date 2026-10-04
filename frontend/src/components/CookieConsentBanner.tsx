@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Cookie, X, CheckCircle, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const COOKIE_CONSENT_KEY = 'cp_cookie_consent';
+// Key must match the one read by the AdSense consent gate in index.html
+const COOKIE_CONSENT_KEY = 'careerpilot_cookie_consent';
 
 const CookieConsentBanner: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -19,22 +20,14 @@ const CookieConsentBanner: React.FC = () => {
   }, []);
 
   const acceptAll = () => {
-    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
-      analytics: true,
-      advertising: true,
-      preferences: true,
-      timestamp: new Date().toISOString(),
-    }));
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
     setVisible(false);
+    // Notify AdSense consent gate in index.html to load the script
+    window.dispatchEvent(new Event('careerpilot:consent-accepted'));
   };
 
   const acceptEssential = () => {
-    localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify({
-      analytics: false,
-      advertising: false,
-      preferences: true,
-      timestamp: new Date().toISOString(),
-    }));
+    localStorage.setItem(COOKIE_CONSENT_KEY, 'essential');
     setVisible(false);
   };
 

@@ -94,10 +94,10 @@ const ContactPage: React.FC = () => {
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: '#', label: 'Facebook' },
-    { icon: Twitter, href: '#', label: 'Twitter' },
+    { icon: Facebook, href: 'https://www.facebook.com/careerpilot', label: 'Facebook' },
+    { icon: Twitter, href: 'https://twitter.com/careerpilot_in', label: 'Twitter' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
-    { icon: Instagram, href: '#', label: 'Instagram' }
+    { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' }
   ];
 
   return (
