@@ -474,3 +474,123 @@ export function getAggregateOfferSchema(offerData: {
     ...(offerData.url && { 'url': offerData.url })
   };
 }
+
+/**
+ * ItemList Schema
+ * For listing pages like jobs, colleges, notes, teachers
+ * Helps Google show list-style rich results
+ */
+export function getItemListSchema(items: { name: string; url: string; position: number; description?: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    'itemListElement': items.map(item => ({
+      '@type': 'ListItem',
+      'position': item.position,
+      'name': item.name,
+      'url': item.url,
+      ...(item.description && { 'description': item.description })
+    }))
+  };
+}
+
+/**
+ * HowTo Schema
+ * For step-by-step guides (e.g., 'How to find college', 'How to prepare for JEE')
+ * Triggers rich how-to results in Google
+ */
+export function getHowToSchema(data: {
+  name: string;
+  description: string;
+  steps: { name: string; text: string; url?: string }[];
+  totalTime?: string; // ISO 8601 duration e.g. 'PT30M'
+  estimatedCost?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    'name': data.name,
+    'description': data.description,
+    ...(data.totalTime && { 'totalTime': data.totalTime }),
+    ...(data.estimatedCost && { 'estimatedCost': { '@type': 'MonetaryAmount', 'currency': 'INR', 'value': data.estimatedCost } }),
+    'step': data.steps.map((step, idx) => ({
+      '@type': 'HowToStep',
+      'position': idx + 1,
+      'name': step.name,
+      'text': step.text,
+      ...(step.url && { 'url': step.url })
+    }))
+  };
+}
+
+/**
+ * SoftwareApplication Schema
+ * Marks CareerPilot as a SoftwareApplication for app-like rich results
+ */
+export function getSoftwareApplicationSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    'name': 'CareerPilot',
+    'operatingSystem': 'Web, Android, iOS',
+    'applicationCategory': 'EducationApplication',
+    'offers': {
+      '@type': 'Offer',
+      'price': '0',
+      'priceCurrency': 'INR'
+    },
+    'aggregateRating': {
+      '@type': 'AggregateRating',
+      'ratingValue': '4.8',
+      'reviewCount': '2000',
+      'bestRating': '5'
+    },
+    'description': 'AI-powered career guidance platform for Indian students. Find colleges, tutors, jobs, and plan your career.',
+    'url': 'https://careerpilot.software',
+    'screenshot': 'https://careerpilot.software/og-image-default.png',
+    'featureList': [
+      'AI Career Guidance',
+      'College Finder',
+      'Psychometric Assessment',
+      'Jobs and Internships',
+      'Previous Year Papers',
+      'Home Tutor Finder',
+      'Career Counselor Booking',
+      'Student Accommodation Finder'
+    ]
+  };
+}
+
+/**
+ * Event Schema — for Exam Calendar page
+ * Marks each exam date as an Event for Google to surface
+ */
+export function getExamEventSchema(examData: {
+  name: string;
+  description: string;
+  startDate: string; // ISO 8601
+  endDate?: string;
+  location?: string;
+  organizer?: string;
+  url?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    'name': examData.name,
+    'description': examData.description,
+    'startDate': examData.startDate,
+    ...(examData.endDate && { 'endDate': examData.endDate }),
+    'eventStatus': 'https://schema.org/EventScheduled',
+    'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+    'location': {
+      '@type': 'Place',
+      'name': examData.location || 'Exam Centers Across India',
+      'address': { '@type': 'PostalAddress', 'addressCountry': 'IN' }
+    },
+    ...(examData.organizer && {
+      'organizer': { '@type': 'Organization', 'name': examData.organizer }
+    }),
+    ...(examData.url && { 'url': examData.url })
+  };
+}

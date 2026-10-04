@@ -13,6 +13,7 @@ import {
   getLocalBusinessSchema,
   getOrganizationSchema,
   getPersonSchema,
+  getSoftwareApplicationSchema,
   getWebsiteSchema
 } from '../schemas/schemaGenerators';
 
@@ -45,7 +46,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'career guidance for students',
       'career counseling india',
       'career planning after 12th',
-      'ai career advisor'
+      'ai career advisor',
+      'best career guidance platform india',
+      'free career counseling for students',
+      'career options after 12th science commerce arts',
+      'what to do after 12th',
+      'career guidance for class 10 students'
     ],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
@@ -64,6 +70,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       getWebsiteSchema(),
       getOrganizationSchema(),
       getEducationalOrganizationSchema(),
+      getSoftwareApplicationSchema(),
       getFAQSchema()
     ]
   },
@@ -76,7 +83,12 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'college finder india',
       'best colleges in india',
       'college admission guidance',
-      'compare college fees'
+      'compare college fees',
+      'top engineering colleges india',
+      'best medical colleges india',
+      'top mba colleges india',
+      'college fees in india',
+      'private college admission 2025'
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
@@ -367,7 +379,10 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'career counselor online',
       'career counseling for students',
       'education counselor india',
-      'career guidance session'
+      'career guidance session',
+      'online career counselor india',
+      'career counselor fees',
+      'student career counseling free'
     ],
     ogImage: `${BASE_URL}/og-image-counselors.png`,
     ogType: 'website',
@@ -386,59 +401,103 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // JOBS & INTERNSHIPS
   '/jobs': {
-    title: 'Internships & Jobs for Students - Entry-Level Opportunities',
-    description: 'Explore internships and entry-level jobs for students and freshers. Find opportunities in tech, finance, consulting, and 50+ industries.',
+    title: 'Jobs & Internships for Freshers India 2026 | Apply Now',
+    description: 'Find jobs for freshers, internships, part-time jobs, and government jobs in India. 1000+ entry-level opportunities across tech, finance, marketing and 50+ sectors. Apply free on CareerPilot.',
     keywords: [
-      'internships for students',
-      'student jobs',
-      'fresher jobs',
-      'entry level jobs',
+      'jobs for freshers india',
+      'internships for students india',
+      'fresher jobs 2026',
+      'entry level jobs india',
+      'government jobs 2026',
+      'private jobs for freshers',
+      'work from home jobs for students',
+      'internships in india 2026',
+      'campus placement india',
+      'job search india',
       'part time jobs for students',
-      'summer internships',
-      'graduate jobs',
-      'career opportunities'
+      'summer internship india',
+      'graduate jobs india',
+      'it jobs for freshers',
+      'job vacancies india'
     ],
     ogImage: `${BASE_URL}/og-image-jobs.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/jobs`,
-    schema: getJobPostingSchema({
-      title: 'Student Internship Opportunities',
-      description: 'Discover internships and entry-level opportunities for students and freshers across India.',
-      employmentType: 'INTERN',
-      companyName: 'CareerPilot Partner Network',
-      companyUrl: BASE_URL,
-      jobLocation: 'India',
-      postingDate: new Date().toISOString()
-    })
+    onPage: {
+      h1: 'Jobs and Internships for Freshers in India',
+      h2: [
+        'Browse 1000+ Entry-Level Jobs and Internships',
+        'Find Government and Private Sector Opportunities',
+        'Apply for Work From Home and Part-Time Roles',
+        'Campus Placements, Graduate Jobs, and Internship Programs'
+      ],
+      primaryKeyword: 'jobs for freshers india',
+      lsiKeywords: ['internships india 2025', 'entry level jobs india', 'government jobs 2025', 'work from home jobs']
+    },
+    schema: [
+      getJobPostingSchema({
+        title: 'Software Developer Fresher — Multiple Openings',
+        description: 'Entry-level software developer roles for freshers across India. 0-2 years experience. Apply through CareerPilot.',
+        employmentType: 'FULL_TIME',
+        companyName: 'CareerPilot Partner Network',
+        companyUrl: BASE_URL,
+        jobLocation: 'India',
+        postingDate: new Date().toISOString(),
+        educationRequired: "Bachelor's Degree in Engineering or Computer Science",
+        skills: ['JavaScript', 'Python', 'Java', 'Communication']
+      }),
+      getJobPostingSchema({
+        title: 'Marketing Internship — Summer 2025',
+        description: 'Paid summer internship for marketing students. Build real-world experience in digital marketing, SEO, and content creation.',
+        employmentType: 'INTERN',
+        companyName: 'CareerPilot Partner Network',
+        companyUrl: BASE_URL,
+        jobLocation: 'India (Remote / Hybrid)',
+        postingDate: new Date().toISOString()
+      }),
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Jobs & Internships', url: `${BASE_URL}/jobs` }
+      ])
+    ]
   },
 
   // EXAM CALENDAR
   '/exam-calendar': {
-    title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
-    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
+    title: 'Exam Calendar 2026 | JEE, NEET, CAT, GATE, UPSC Dates',
+    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2026. Registration deadlines, exam schedule, and result dates in one place.',
     keywords: [
-      'exam calendar 2025',
-      'jee main exam dates',
-      'neet 2025 schedule',
-      'cat 2025 registration',
-      'gate 2025 exam date',
+      'exam calendar 2026',
+      'jee main 2026 exam dates',
+      'neet 2026 schedule',
+      'cat 2026 registration',
+      'gate 2026 exam date',
       'entrance exam dates india',
-      'competitive exam schedule 2025'
+      'competitive exam schedule 2026',
+      'upsc 2026 exam calendar',
+      'ssc exam dates 2026',
+      'clat 2026 date'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/exam-calendar`,
     onPage: {
-      h1: 'Exam Calendar 2025 — All Indian Entrance Exam Dates',
+      h1: 'Exam Calendar 2026 — All Indian Entrance Exam Dates',
       h2: [
         'Engineering Entrance Exams: JEE Main, JEE Advanced, BITSAT, GATE',
         'Medical Entrance Exams: NEET-UG, AIIMS PG',
         'Management and Law: CAT, XAT, CLAT, CUET',
         'Design, Defence, Civil Services, and Banking Exams'
       ],
-      primaryKeyword: 'exam calendar 2025',
-      lsiKeywords: ['jee main exam dates', 'neet 2025 schedule', 'entrance exam dates india']
-    }
+      primaryKeyword: 'exam calendar 2026',
+      lsiKeywords: ['jee main 2026 exam dates', 'neet 2026 schedule', 'entrance exam dates india', 'upsc 2026 calendar']
+    },
+    schema: getFAQSchema([
+      { question: 'When is JEE Main 2026?', answer: 'JEE Main 2026 is expected to be conducted in January and April 2026 by NTA. Check the CareerPilot Exam Calendar for official dates and registration deadlines.' },
+      { question: 'When is NEET 2026 exam date?', answer: 'NEET-UG 2026 is expected in May 2026. CareerPilot Exam Calendar is updated with the latest NTA notifications for registration, admit card, and result dates.' },
+      { question: 'What is CAT 2026 exam date?', answer: 'CAT 2026 is typically conducted in November. IIM releases the official schedule around July. Follow CareerPilot Exam Calendar for real-time updates.' },
+      { question: 'When does UPSC Civil Services 2026 notification come?', answer: 'UPSC releases the Civil Services notification usually in February. The Preliminary exam is in May and Mains in September. Track all dates on CareerPilot.' }
+    ])
   },
 
   // PAPER REQUEST BOARD — route in App.tsx is /paper-requests (not /papers/requests)
@@ -508,8 +567,74 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/register`,
     robots: 'noindex,nofollow'
+  },
+
+  // HANDWRITTEN NOTES PAGE
+  '/notes': {
+    title: 'Free Handwritten Notes | JEE, NEET, CBSE, UPSC Study Material',
+    description: 'Download free handwritten notes for JEE, NEET, CBSE, CUET, GATE, CAT, and UPSC. High-quality student notes shared by toppers.',
+    keywords: [
+      'free handwritten notes',
+      'jee notes pdf',
+      'neet handwritten notes',
+      'cbse class 12 notes',
+      'upsc handwritten notes',
+      'free study material india',
+      'student notes download'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/notes`,
+    onPage: {
+      h1: 'Free Handwritten Notes for Indian Students',
+      h2: [
+        'JEE and NEET Handwritten Notes by Toppers',
+        'CBSE Class 10 and 12 Study Notes',
+        'UPSC, GATE, CAT Notes — Free Download'
+      ],
+      primaryKeyword: 'free handwritten notes',
+      lsiKeywords: ['jee notes pdf', 'neet handwritten notes', 'cbse class 12 notes', 'free study material india']
+    },
+    schema: getFAQSchema([
+      { question: 'Are the handwritten notes on CareerPilot free?', answer: 'Yes, most notes on CareerPilot are free to access. Some premium notes may require a login. Download PDFs for JEE, NEET, CBSE, UPSC and more.' },
+      { question: 'Which exams have notes available on CareerPilot?', answer: 'CareerPilot has handwritten notes for JEE Main, JEE Advanced, NEET, CBSE Class 10 & 12, CUET, GATE, CAT, UPSC, and various state board exams.' },
+      { question: 'Can I upload my own notes on CareerPilot?', answer: 'Yes! Students and educators can upload their handwritten notes to share with the CareerPilot community and help others prepare for exams.' }
+    ])
+  },
+
+  // PRIVACY POLICY — noindex: legal page, no ranking value
+  '/privacy': {
+    title: 'Privacy Policy | CareerPilot',
+    description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+    keywords: ['privacy policy', 'careerpilot privacy'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/privacy`,
+    robots: 'noindex,follow'
+  },
+
+  // TERMS OF SERVICE — noindex: legal page, no ranking value
+  '/terms': {
+    title: 'Terms of Service | CareerPilot',
+    description: 'Read the terms of service for using CareerPilot\'s career guidance, college finder, and educational tools.',
+    keywords: ['terms of service', 'careerpilot terms'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/terms`,
+    robots: 'noindex,follow'
+  },
+
+  // FEEDBACK PAGE
+  '/feedback': {
+    title: 'Share Feedback | Help Improve CareerPilot',
+    description: 'Share your experience and help us improve CareerPilot. Your feedback shapes the future of career guidance in India.',
+    keywords: ['careerpilot feedback', 'review careerpilot', 'student reviews'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/feedback`
   }
 };
+
 
 /**
  * Get SEO metadata for a route
@@ -602,12 +727,51 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     };
   }
 
-  if (pathForLookup.startsWith('/papers/') && pathForLookup.split('/').length >= 3) {
+  // Notes stream/viewer pages
+  if (pathForLookup.startsWith('/notes/') && pathForLookup.split('/').length >= 3) {
     return {
-      title: 'Question Papers - CareerPilot',
-      description: 'Browse previous year papers, solved question sets, and exam practice resources.',
-      keywords: ['question papers', 'previous year papers', 'exam practice'],
+      title: 'Study Notes - CareerPilot',
+      description: 'Access free handwritten study notes for JEE, NEET, CBSE, and competitive exams on CareerPilot.',
+      keywords: ['handwritten notes', 'study notes', 'exam notes', 'free notes pdf'],
       ogImage: `${BASE_URL}/og-image-papers.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`
+    };
+  }
+
+  // Papers category pages (e.g. /papers/jee-main) — NOT group or exam sub-routes
+  if (pathForLookup.startsWith('/papers/') && !pathForLookup.includes('/exam/') && !pathForLookup.includes('/group/')) {
+    const category = pathForLookup.split('/')[2];
+    const examName = category ? category.replace(/-/g, ' ').toUpperCase() : 'Exam';
+    return {
+      title: `${examName} Previous Year Papers | Download Free PDF`,
+      description: `Download ${examName} previous year question papers with solutions. Practice with real exam questions and improve your score.`,
+      keywords: [`${examName.toLowerCase()} previous papers`, `${examName.toLowerCase()} question papers`, `${examName.toLowerCase()} past papers pdf`],
+      ogImage: `${BASE_URL}/og-image-papers.png`,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`
+    };
+  }
+
+  // Shared roadmap pages
+  if (pathForLookup.startsWith('/plan/')) {
+    return {
+      title: 'Career Roadmap | Shared by CareerPilot User',
+      description: 'View a personalized AI-generated career roadmap shared from CareerPilot. Explore study plans, college choices, and career paths.',
+      keywords: ['career roadmap', 'career plan india', 'study roadmap'],
+      ogImage: DEFAULT_OG_IMAGE,
+      ogType: 'website',
+      canonicalUrl: `${BASE_URL}${cleanPath}`
+    };
+  }
+
+  // Counselor profiles
+  if (pathForLookup.startsWith('/counselors/') && pathForLookup.split('/').length >= 3) {
+    return {
+      title: 'Career Counselor Profile - CareerPilot',
+      description: 'View career counselor qualifications, session fees, reviews, and book an online career guidance session on CareerPilot.',
+      keywords: ['career counselor', 'book counselor', 'online career counseling'],
+      ogImage: `${BASE_URL}/og-image-counselors.png`,
       ogType: 'website',
       canonicalUrl: `${BASE_URL}${cleanPath}`
     };
@@ -620,6 +784,7 @@ export function getSEOMetadata(pathname: string): SEOMetadata {
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}${cleanPath}`
+
   };
 }
 
@@ -747,5 +912,132 @@ export function getTeacherPageMetadata(teacherName: string, subject: string, cit
         location: city
       })
     ]
+  };
+}
+
+/**
+ * Generate dynamic metadata for individual Job/Internship pages
+ */
+export function getJobPageMetadata(
+  jobTitle: string,
+  company: string,
+  location: string,
+  employmentType: 'Full Time' | 'Part Time' | 'Internship' | 'Remote' = 'Full Time'
+): SEOMetadata {
+  const title = `${jobTitle} at ${company} — ${location} | CareerPilot`;
+  const description = `Apply for ${jobTitle} at ${company} in ${location}. ${employmentType} opportunity for freshers. View eligibility, salary, and apply free on CareerPilot.`;
+  const slug = `${jobTitle}-${company}`.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+  const canonicalUrl = `${BASE_URL}/jobs/${slug}`;
+  return {
+    title,
+    description,
+    keywords: [
+      `${jobTitle} jobs`,
+      `${jobTitle} at ${company}`,
+      `${jobTitle} ${location}`,
+      `${company} fresher jobs`,
+      `jobs in ${location}`,
+      `${employmentType.toLowerCase()} jobs india`,
+      'fresher jobs india 2026',
+      'job vacancies 2026'
+    ],
+    ogImage: `${BASE_URL}/og-image-jobs.png`,
+    ogType: 'website',
+    canonicalUrl,
+    schema: [
+      getJobPostingSchema({
+        title: jobTitle,
+        description,
+        employmentType: employmentType === 'Internship' ? 'INTERN'
+          : employmentType === 'Part Time' ? 'PART_TIME'
+          : 'FULL_TIME',
+        companyName: company,
+        companyUrl: BASE_URL,
+        jobLocation: location,
+        postingDate: new Date().toISOString()
+      }),
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Jobs & Internships', url: `${BASE_URL}/jobs` },
+        { name: jobTitle, url: canonicalUrl }
+      ])
+    ]
+  };
+}
+
+/**
+ * Generate dynamic metadata for individual Counselor profile pages
+ */
+export function getCounselorPageMetadata(
+  counselorName: string,
+  specialization: string,
+  city: string
+): SEOMetadata {
+  const title = `${counselorName} — ${specialization} Career Counselor | CareerPilot`;
+  const description = `Book a session with ${counselorName}, expert ${specialization} counselor${city ? ` in ${city}` : ''}. View qualifications, reviews, and fees. Book online on CareerPilot.`;
+  const slug = counselorName.toLowerCase().replace(/\s+/g, '-');
+  const canonicalUrl = `${BASE_URL}/counselors/${slug}`;
+  return {
+    title,
+    description,
+    keywords: [
+      `${counselorName} counselor`,
+      `${specialization} career counselor`,
+      `career counselor ${city}`,
+      'book career counselor india',
+      'online career guidance session',
+      'career counseling for students india'
+    ],
+    ogImage: `${BASE_URL}/og-image-counselors.png`,
+    ogType: 'profile',
+    canonicalUrl,
+    schema: [
+      getBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Counselors', url: `${BASE_URL}/counselors` },
+        { name: counselorName, url: canonicalUrl }
+      ]),
+      getPersonSchema({
+        name: counselorName,
+        description: `${specialization} career counselor`,
+        url: canonicalUrl,
+        expertise: [specialization],
+        location: city
+      })
+    ]
+  };
+}
+
+/**
+ * Generate dynamic metadata for Handwritten Notes stream pages (e.g. /notes/jee)
+ */
+export function getNotesStreamMetadata(
+  examName: string,
+  subject?: string
+): SEOMetadata {
+  const displayName = subject ? `${subject} — ${examName}` : examName;
+  const title = `Free ${displayName} Handwritten Notes | Download PDF`;
+  const description = `Download free ${displayName} handwritten notes in PDF. High-quality notes by toppers and educators to help you ace your exams. 100% free on CareerPilot.`;
+  const slug = `${examName}${subject ? `-${subject}` : ''}`.toLowerCase().replace(/\s+/g, '-');
+  const canonicalUrl = `${BASE_URL}/notes/${slug}`;
+  return {
+    title,
+    description,
+    keywords: [
+      `${examName} handwritten notes`,
+      `${examName} notes pdf download`,
+      `free ${examName} notes`,
+      ...(subject ? [`${subject} ${examName} notes`, `${subject} notes pdf`] : []),
+      'free study material india',
+      'handwritten notes download'
+    ],
+    ogImage: `${BASE_URL}/og-image-papers.png`,
+    ogType: 'website',
+    canonicalUrl,
+    schema: getBreadcrumbSchema([
+      { name: 'Home', url: `${BASE_URL}/` },
+      { name: 'Free Notes', url: `${BASE_URL}/notes` },
+      { name: displayName, url: canonicalUrl }
+    ])
   };
 }
