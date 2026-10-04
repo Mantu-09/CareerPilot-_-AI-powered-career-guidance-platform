@@ -1,5 +1,6 @@
-﻿import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef, ReactNode } from 'react';
 import { API_BASE_URL } from '../config/apiBaseUrl';
+import { setUserData, clearUserData } from '../utils/analytics';
 
 interface User {
   id: string;
@@ -399,6 +400,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
+        // ── GA4 UPD: send user-provided data for conversion matching ──────────
+        setUserData({
+          email:     u.email,
+          phone:     u.phone,
+          firstName: u.firstName,
+          lastName:  u.lastName,
+        });
         // Register FCM token for push notifications (fire-and-forget, non-fatal)
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});
@@ -436,6 +444,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
             sessionActiveRef.current = true;
             scheduleTokenRefresh(at);
             startInactivityWatchdog();
+            // ── GA4 UPD: send user-provided data for conversion matching ──────
+            setUserData({
+              email:     u.email,
+              phone:     u.phone,
+              firstName: u.firstName,
+              lastName:  u.lastName,
+            });
           }
           return { success: true };
         }
@@ -465,6 +480,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         sessionActiveRef.current = true;
         scheduleTokenRefresh(at);
         startInactivityWatchdog();
+        // ── GA4 UPD: send user-provided data for conversion matching ──────────
+        setUserData({
+          email:     u.email,
+          phone:     u.phone,
+          firstName: u.firstName,
+          lastName:  u.lastName,
+        });
         // Register FCM token for push notifications (fire-and-forget, non-fatal)
         import('../services/pushNotifications').then(({ registerFCMToken }) => {
           registerFCMToken(at).catch(() => {});
@@ -502,6 +524,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setUser(null);
       setToken(null);
       clearSession();
+      clearUserData(); // ── GA4 UPD: clear user data on logout
       if (refreshTimerRef.current)    { clearInterval(refreshTimerRef.current);    refreshTimerRef.current = null; }
       if (inactivityTimerRef.current) { clearInterval(inactivityTimerRef.current); inactivityTimerRef.current = null; }
     }
