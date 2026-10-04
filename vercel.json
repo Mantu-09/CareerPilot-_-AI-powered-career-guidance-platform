@@ -16,7 +16,12 @@
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "/sitemap.xml" },
+    { "source": "/sitemap-jobs.xml", "destination": "/sitemap-jobs.xml" },
+    { "source": "/sitemap-colleges.xml", "destination": "/sitemap-colleges.xml" },
+    { "source": "/sitemap-teachers.xml", "destination": "/sitemap-teachers.xml" },
+    { "source": "/sitemap-accommodation.xml", "destination": "/sitemap-accommodation.xml" },
     { "source": "/robots.txt", "destination": "/robots.txt" },
+    { "source": "/ads.txt", "destination": "/ads.txt" },
     { "source": "/manifest.json", "destination": "/manifest.json" },
     { "source": "/sw.mjs", "destination": "/sw.mjs" },
     { "source": "/sw.js", "destination": "/sw.js" },
