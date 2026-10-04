@@ -117,9 +117,29 @@
     
     <title>CareerPilot - AI Career Guidance for Indian Students</title>
 
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4743582274674079"
-         crossorigin="anonymous"></script>
+    <!-- Google AdSense — loads only after user consents to cookies -->
+    <!-- Fires on 'careerpilot:consent-accepted' dispatched by CookieConsentBanner -->
+    <script>
+      (function() {
+        function loadAdSense() {
+          if (window.__adsenseLoaded) return;
+          window.__adsenseLoaded = true;
+          var s = document.createElement('script');
+          s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4743582274674079';
+          s.async = true;
+          s.crossOrigin = 'anonymous';
+          document.head.appendChild(s);
+        }
+        // If user already consented in a previous session
+        try {
+          if (localStorage.getItem('careerpilot_cookie_consent') === 'accepted') {
+            window.addEventListener('load', loadAdSense);
+          }
+        } catch(e) {}
+        // Listen for fresh consent during this session
+        window.addEventListener('careerpilot:consent-accepted', loadAdSense);
+      })();
+    </script>
   </head>
   <body>
     <noscript>
