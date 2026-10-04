@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Jobs & Internships Hub -->
+  <url>
+    <loc>https://careerpilot.software/jobs</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Alias: /internships redirects to /jobs -->
+  <url>
+    <loc>https://careerpilot.software/internships</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Alias: /careers redirects to /jobs -->
+  <url>
+    <loc>https://careerpilot.software/careers</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!--
+    Add dynamically generated job listing URLs below during deployment.
+    Example:
+  <url>
+    <loc>https://careerpilot.software/jobs/software-developer-fresher-tcs</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  -->
+
+</urlset>

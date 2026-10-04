@@ -1,5 +1,6 @@
 /**
  * SEO Module Exports
+ * CareerPilot — centralized SEO utilities
  */
 
 export { default as SEOHead } from './components/SEOHead';
@@ -10,6 +11,9 @@ export {
   getCollegePageMetadata,
   getPGPageMetadata,
   getTeacherPageMetadata,
+  getJobPageMetadata,
+  getCounselorPageMetadata,
+  getNotesStreamMetadata,
   type SEOMetadata
 } from './metadata/seoConfig';
 
@@ -24,5 +28,9 @@ export {
   getCollegeSchema,
   getLocalBusinessSchema,
   getPersonSchema,
-  getAggregateOfferSchema
+  getAggregateOfferSchema,
+  getItemListSchema,
+  getHowToSchema,
+  getSoftwareApplicationSchema,
+  getExamEventSchema
 } from './schemas/schemaGenerators';

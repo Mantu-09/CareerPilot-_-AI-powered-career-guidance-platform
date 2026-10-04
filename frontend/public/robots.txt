@@ -1,5 +1,5 @@
 # CareerPilot robots.txt
-# Updated 2026-06-21 — Full audit pass
+# Updated 2026-10-04 — Full SEO audit pass
 
 # ── Default: allow all public pages ─────────────────────────────────────────
 User-agent: *
@@ -34,6 +34,7 @@ Disallow: /rentmate/
 
 # Legacy roommate routes (redirect to /rentmate/) — no indexing value
 Disallow: /roommate/
+# NOTE: /roommates is disallowed — it redirects to /rentmate/discover (login-gated)
 Disallow: /roommates
 
 # Accommodation sub-routes that require login
@@ -43,12 +44,23 @@ Disallow: /accommodation/my-inquiries
 Disallow: /home-tutors/register
 Disallow: /home-tutors/my-profile
 
+# Papers exam/group routes (login-gated)
+Disallow: /papers/exam/
+Disallow: /papers/group/
+
+# Notes viewer (requires login, /notes/:slug/:id pattern)
+# Allow /notes and /notes/:slug (public listing + stream pages)
+Allow: /notes
+Allow: /notes/*/
+
 # Internal API routes
 Disallow: /api/
 
 # ── Googlebot ───────────────────────────────────────────────────────────────
 User-agent: Googlebot
 Allow: /
+Allow: /notes
+Allow: /notes/*/
 Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
@@ -69,6 +81,12 @@ Disallow: /rentmate/
 Disallow: /roommate/
 Disallow: /roommates
 Disallow: /accommodation/my-inquiries
+Disallow: /papers/exam/
+Disallow: /papers/group/
+
+# ── Googlebot-Image ─────────────────────────────────────────────────────────
+User-agent: Googlebot-Image
+Allow: /
 
 # ── Bingbot ─────────────────────────────────────────────────────────────────
 User-agent: Bingbot
@@ -90,6 +108,8 @@ Disallow: /ai-chat
 Disallow: /rentmate/
 Disallow: /roommate/
 Disallow: /roommates
+Disallow: /papers/exam/
+Disallow: /papers/group/
 
 # ── Block abusive crawlers ───────────────────────────────────────────────────
 User-agent: AhrefsBot
@@ -104,9 +124,15 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
 # ── Sitemaps ─────────────────────────────────────────────────────────────────
-# Note: sitemap-blog.xml removed until blog content is published
 Sitemap: https://careerpilot.software/sitemap.xml
 Sitemap: https://careerpilot.software/sitemap-colleges.xml
 Sitemap: https://careerpilot.software/sitemap-teachers.xml
 Sitemap: https://careerpilot.software/sitemap-accommodation.xml
+Sitemap: https://careerpilot.software/sitemap-jobs.xml
