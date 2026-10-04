@@ -10,6 +10,62 @@ declare global {
   }
 }
 
+// ─── UPD: User-Provided Data (GA4) ───────────────────────────────────────────
+// Sends hashed first-party user data to GA4 for improved conversion matching.
+// GA4/gtag auto-hashes all values with SHA-256 before transmission — no raw PII is sent.
+// Call this immediately after a successful login, register, or Google sign-in.
+// See: https://support.google.com/google-ads/answer/9888656
+export interface UserDataPayload {
+  email?: string;
+  phone?: string;       // E.164 format preferred, e.g. "+911234567890"
+  firstName?: string;
+  lastName?: string;
+}
+
+/**
+ * Send User-Provided Data (UPD) to GA4.
+ * Fixes the "URGENT: Your property is not yet receiving UPD from any source" warning.
+ * Only call this after the user has consented (by logging in / registering).
+ */
+export const setUserData = (userData: UserDataPayload): void => {
+  try {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+
+    const payload: Record<string, any> = {};
+
+    if (userData.email)     payload.email        = userData.email.trim().toLowerCase();
+    if (userData.phone)     payload.phone_number = userData.phone.trim();
+    if (userData.firstName || userData.lastName) {
+      payload.address = {
+        ...(userData.firstName ? { first_name: userData.firstName.trim().toLowerCase() } : {}),
+        ...(userData.lastName  ? { last_name:  userData.lastName.trim().toLowerCase()  } : {}),
+      };
+    }
+
+    if (Object.keys(payload).length === 0) return;
+
+    // gtag('set', 'user_data') — GA4 standard UPD command (auto-hashed by gtag)
+    window.gtag('set', 'user_data', payload);
+
+    if (process.env.NODE_ENV !== 'production') {
+      console.log('[GA4 UPD] user_data set:', Object.keys(payload));
+    }
+  } catch (error) {
+    // Fail silently — analytics should never break the app
+    console.error('[GA4 UPD] setUserData error:', error);
+  }
+};
+
+/**
+ * Clear User-Provided Data from GA4 (call on logout).
+ */
+export const clearUserData = (): void => {
+  try {
+    if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+    window.gtag('set', 'user_data', null);
+  } catch { /* fail silently */ }
+};
+
 /**
  * Send a custom event to GA4
  * @param eventName The name of the event
