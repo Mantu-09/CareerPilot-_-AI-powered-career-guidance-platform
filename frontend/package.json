@@ -90,5 +90,9 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "braces": "3.0.3",
+    "@grpc/grpc-js": "1.14.5"
   }
 }
