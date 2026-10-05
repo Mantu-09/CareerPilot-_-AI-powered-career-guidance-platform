@@ -1,7 +1,7 @@
 # CareerPilot robots.txt
-# Updated 2026-10-04 — Full SEO audit pass
+# Updated 2026-10-05
 
-# ── Default: allow all public pages ─────────────────────────────────────────
+# Allow all bots to crawl all public pages by default
 User-agent: *
 Allow: /
 
@@ -11,64 +11,62 @@ Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
 
-# Portal areas (role-gated dashboards)
+# Role-gated portals
 Disallow: /admin/
 Disallow: /teacher/
 Disallow: /counselor/
 Disallow: /pg-owner/
 
-# Protected user account area
+# Protected user account area (requires login)
 Disallow: /profile
 Disallow: /profile/complete
 Disallow: /settings
 Disallow: /dashboard
 
-# Protected feature routes (require login)
+# Login-gated feature pages
 Disallow: /study-planner
 Disallow: /ai-chat
+
+# Assessment sub-routes require login (but /assessment landing page is public — allow)
 Disallow: /assessment/take
 Disallow: /assessment/results
 
-# RentMate — all sub-routes are login-gated
+# RentMate — fully login-gated
 Disallow: /rentmate/
-
-# Legacy roommate routes (redirect to /rentmate/) — no indexing value
 Disallow: /roommate/
-# NOTE: /roommates is disallowed — it redirects to /rentmate/discover (login-gated)
 Disallow: /roommates
 
-# Accommodation sub-routes that require login
+# Accommodation login-only sub-route
 Disallow: /accommodation/my-inquiries
 
-# Home tutor registration / profile management
+# Home tutor management (login-gated)
 Disallow: /home-tutors/register
 Disallow: /home-tutors/my-profile
 
-# Papers exam/group routes (login-gated)
+# Papers exam/group viewer (login-gated)
 Disallow: /papers/exam/
 Disallow: /papers/group/
 
-# Notes viewer (requires login, /notes/:slug/:id pattern)
-# Allow /notes and /notes/:slug (public listing + stream pages)
+# Notes viewer (/notes/:slug/:id requires login — allow listing and stream pages)
 Allow: /notes
-Allow: /notes/*/
+Allow: /notes/
 
-# Internal API routes
+# Internal API — never crawl
 Disallow: /api/
 
-# ── Googlebot ───────────────────────────────────────────────────────────────
+# Googlebot — same rules
 User-agent: Googlebot
 Allow: /
 Allow: /notes
-Allow: /notes/*/
-Disallow: /admin/
-Disallow: /teacher/
-Disallow: /counselor/
-Disallow: /pg-owner/
+Allow: /notes/
 Disallow: /login
 Disallow: /register
 Disallow: /forgot-password
 Disallow: /reset-password
+Disallow: /admin/
+Disallow: /teacher/
+Disallow: /counselor/
+Disallow: /pg-owner/
 Disallow: /profile
 Disallow: /profile/complete
 Disallow: /settings
@@ -81,14 +79,17 @@ Disallow: /rentmate/
 Disallow: /roommate/
 Disallow: /roommates
 Disallow: /accommodation/my-inquiries
+Disallow: /home-tutors/register
+Disallow: /home-tutors/my-profile
 Disallow: /papers/exam/
 Disallow: /papers/group/
+Disallow: /api/
 
-# ── Googlebot-Image ─────────────────────────────────────────────────────────
+# Googlebot-Image — allow all images
 User-agent: Googlebot-Image
 Allow: /
 
-# ── Bingbot ─────────────────────────────────────────────────────────────────
+# Bingbot
 User-agent: Bingbot
 Allow: /
 Disallow: /admin/
@@ -110,8 +111,9 @@ Disallow: /roommate/
 Disallow: /roommates
 Disallow: /papers/exam/
 Disallow: /papers/group/
+Disallow: /api/
 
-# ── Block abusive crawlers ───────────────────────────────────────────────────
+# Block high-volume scraper bots (not search engines)
 User-agent: AhrefsBot
 Disallow: /
 
@@ -124,13 +126,14 @@ Disallow: /
 User-agent: MJ12bot
 Disallow: /
 
+# Allow other legitimate search engines
 User-agent: Baiduspider
 Allow: /
 
 User-agent: YandexBot
 Allow: /
 
-# ── Sitemaps ─────────────────────────────────────────────────────────────────
+# Sitemaps
 Sitemap: https://careerpilot.software/sitemap.xml
 Sitemap: https://careerpilot.software/sitemap-colleges.xml
 Sitemap: https://careerpilot.software/sitemap-teachers.xml
