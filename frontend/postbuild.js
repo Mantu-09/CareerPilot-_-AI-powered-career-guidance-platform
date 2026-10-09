@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Post-build script for CRA performance optimization + SEO prerendering.
  *
  * Step 1 — Performance: CRA automatically injects CSS as render-blocking
@@ -675,10 +675,11 @@ function buildStaticLinksHtml(routePath) {
   const links = STATIC_LINKS[routePath];
   if (!links || links.length === 0) return '';
   const items = links
-    .map(l => `    <a href="${l.href}" style="display:inline-block;margin:0 12px 8px 0;font-size:14px;color:#6366f1;text-decoration:none">${l.text}</a>`)
+    .map(l => `    <a href="${l.href}" style="display:inline-block;margin:0 12px 8px 0;font-size:14px;color:#6366f1;text-decoration:none;padding:4px 0">${l.text}</a>`)
     .join('\n');
+  // ANTI-CLOAKING: fully visible to all users, no display:none, no aria-hidden
   return `
-<nav id="seo-internal-links" aria-label="Related pages" style="padding:20px 16px;background:#f8fafc;border-top:1px solid #e2e8f0">
+<nav id="seo-internal-links" aria-label="Explore CareerPilot" style="padding:24px 16px 20px;background:#f8fafc;border-top:1px solid #e2e8f0">
   <p style="margin:0 0 10px;font-size:12px;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:.05em">Explore CareerPilot</p>
 ${items}
 </nav>`;
@@ -771,28 +772,29 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   }
 
 
-  // Inject page-specific h1 + body content into static HTML (public pages only)
-  // This gives Googlebot unique, keyword-rich content per route without needing JS.
-  // Wrapped in display:none so it's invisible to real users (shown only in static HTML for bots).
+  // ─── ANTI-CLOAKING: All injected content is VISIBLE to users AND bots ───────
+  // No display:none, no aria-hidden on text, no off-screen tricks.
+  // Content appears below the React app shell as a supplemental "About This Page"
+  // section — same markup for every visitor regardless of JS or user agent.
   if (!noindex && (route.h1 || route.bodyContent)) {
     const h1Tag = route.h1
-      ? `<h1 style="font-size:28px;font-weight:800;color:#111827;margin:0 0 12px;line-height:1.3">${route.h1}</h1>`
+      ? `<h2 style="font-size:22px;font-weight:700;color:#1e293b;margin:0 0 12px;line-height:1.35">${route.h1}</h2>`
       : '';
     const bodySection = `
-<section id="seo-page-content" aria-label="Page overview" aria-hidden="true" style="display:none">
+<section id="seo-page-content" aria-label="About this page" style="padding:32px 16px 28px;background:#f8fafc;border-top:1px solid #e2e8f0">
+  <p style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px">About This Page</p>
   ${h1Tag}
-  <div style="font-size:15px">${route.bodyContent || ''}</div>
+  <div style="font-size:15px;color:#374151;line-height:1.65">${route.bodyContent || ''}</div>
 </section>`;
     out = out.replace('</body>', `${bodySection}\n</body>`);
   }
 
   // Inject static internal links nav before </body> (public pages only)
+  // ANTI-CLOAKING: visible to all users, not hidden.
   if (!noindex) {
     const staticNav = buildStaticLinksHtml(route.path);
     if (staticNav) {
-      // Wrap in display:none — these links are for Googlebot only, not visible UI
-      const hiddenNav = staticNav.replace('<nav ', '<nav aria-hidden="true" style="display:none" ');
-      out = out.replace('</body>', `${hiddenNav}\n</body>`);
+      out = out.replace('</body>', `${staticNav}\n</body>`);
     }
   }
 
