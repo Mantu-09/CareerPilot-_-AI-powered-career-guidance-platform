@@ -10,7 +10,6 @@ const GuideArticlePage: React.FC = () => {
   const guide = getGuideBySlug(slug || '');
   const forcePublish = import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
 
-  // If not found or if it's draft and DEV_PUBLISH_ALL is false, 404
   if (!guide || (guide.frontmatter.status === 'draft' && !forcePublish)) {
     return <Navigate to="/404" replace />;
   }
@@ -27,15 +26,15 @@ const GuideArticlePage: React.FC = () => {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <nav className="mb-6 text-sm text-gray-500">
           <Link to="/guides" className="hover:text-blue-600">Guides</Link>
-          <span className="mx-2">›</span>
-          <Link to={/guides/category/} className="hover:text-blue-600">{fm.category}</Link>
+          <span className="mx-2">&rsaquo;</span>
+          <Link to={`/guides/category/${encodeURIComponent(fm.category.toLowerCase())}`} className="hover:text-blue-600">{fm.category}</Link>
         </nav>
         
         <header className="mb-10">
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white mb-4 leading-tight">{fm.title}</h1>
           <div className="flex items-center text-gray-500 text-sm space-x-4">
             <span>By {fm.author}</span>
-            <span>•</span>
+            <span>&bull;</span>
             <span>Updated {new Date(fm.dateModified).toLocaleDateString()}</span>
           </div>
         </header>

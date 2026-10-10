@@ -191,7 +191,7 @@ const HomePage: React.FC = () => {
                 </Link>
                 {ENABLE_LISTINGS && <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
                   Find a Mentor
-                </Link>
+                </Link>}
                 {/* Download App — always visible on desktop */}
                 <button
                   onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
@@ -587,6 +587,31 @@ const HomePage: React.FC = () => {
 
       {/* Partner Ads Section - Full Width */}
       <Suspense fallback={null}><AdBanner variant="full" showClose={true} /></Suspense>
+
+      {showGuidesHub && latestGuides.length > 0 && (
+        <section className="py-20 bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Latest Career Guides</h2>
+              <p className="text-lg text-gray-600 dark:text-gray-300">Expert advice to help you make informed decisions.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {latestGuides.map(guide => (
+                <Link key={guide.frontmatter.slug} to={`/guides/${guide.frontmatter.slug}`} className="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 hover:shadow-md transition-shadow block">
+                  <span className="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2 block">{guide.frontmatter.category}</span>
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{guide.frontmatter.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-3">{guide.frontmatter.description}</p>
+                  <span className="text-blue-600 dark:text-blue-400 text-sm font-medium hover:underline">Read Guide →</span>
+                </Link>
+              ))}
+            </div>
+            <div className="text-center mt-10">
+              <Link to="/guides" className="btn-secondary inline-flex items-center gap-2">View All Guides <ArrowRight className="w-4 h-4" /></Link>
+            </div>
+          </div>
+        </section>
+      )}
+
     </div>
   );
 };
