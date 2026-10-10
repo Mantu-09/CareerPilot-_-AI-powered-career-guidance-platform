@@ -1,10 +1,10 @@
 /**
  * Post-build script for CRA performance optimization + SEO prerendering.
  *
- * Step 1 — Performance: CRA automatically injects CSS as render-blocking
+ * Step 1  Performance: CRA automatically injects CSS as render-blocking
  *   <link rel="stylesheet">. This converts it to non-blocking loading.
  *
- * Step 2 — SEO Prerendering: Generates static per-route index.html files
+ * Step 2  SEO Prerendering: Generates static per-route index.html files
  *   with correct <title>, <meta name="description">, <link rel="canonical">
  *   and og: tags baked in. Googlebot reads these without executing JS.
  *   Each public route gets: build/<route>/index.html
@@ -88,7 +88,7 @@ fs.writeFileSync(indexPath, html);
 console.log('? Post-build optimization complete!');
 
 // -----------------------------------------------------------------------------
-// STEP 2 — SEO PRERENDERING
+// STEP 2  SEO PRERENDERING
 // Generate static per-route index.html files with route-specific meta tags.
 // Googlebot reads these directly without needing to execute JavaScript.
 // -----------------------------------------------------------------------------
@@ -100,7 +100,7 @@ const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
 /**
  * All public indexable routes with their SEO metadata.
  * h1, bodyContent, and schema are injected into static HTML for Googlebot.
- * Keep this in sync with seoConfig.ts — this is the server-side (static) version.
+ * Keep this in sync with seoConfig.ts  this is the server-side (static) version.
  */
 const PUBLIC_ROUTES = [
   {
@@ -110,7 +110,7 @@ const PUBLIC_ROUTES = [
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
     bodyContent: `
-      <p>CareerPilot is India's leading AI-powered career guidance platform. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>
+      <p>CareerPilot is India's leading AI-powered career guidance platform. We help students at every stage  from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>
       <h2>What You Can Do on CareerPilot</h2>
       <ul>
         <li><a href="/colleges">Compare Top Colleges</a> by course, fees, location, and placements</li>
@@ -159,7 +159,7 @@ const PUBLIC_ROUTES = [
       <p>Browse CareerPilot's directory of verified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read verified reviews and compare fees before booking.</p>
       <h2>Popular Subjects</h2>
       <ul>
-        <li>Mathematics, Physics, Chemistry for Class 10–12 and JEE</li>
+        <li>Mathematics, Physics, Chemistry for Class 1012 and JEE</li>
         <li>Biology for NEET preparation</li>
         <li>English, Hindi, and regional language tutors</li>
         <li>Computer Science and coding tutors</li>
@@ -189,7 +189,7 @@ const PUBLIC_ROUTES = [
     ogImage: `${BASE_URL}/og-image-counselors.png`,
     h1: 'Book Expert Career Counselors Online',
     bodyContent: `
-      <p>CareerPilot connects students with verified career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy — our counselors guide you at every step.</p>
+      <p>CareerPilot connects students with verified career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy  our counselors guide you at every step.</p>
       <h2>What Our Counselors Help With</h2>
       <ul>
         <li>Stream selection after Class 10 and 12 (Science, Commerce, Arts)</li>
@@ -197,14 +197,14 @@ const PUBLIC_ROUTES = [
         <li>Entrance exam strategy for JEE, NEET, CLAT, CAT, UPSC</li>
         <li>Scholarship and financial aid guidance</li>
         <li>Career path planning based on psychometric assessment results</li>
-        <li>Study abroad counseling — UK, US, Canada, Australia, Germany</li>
+        <li>Study abroad counseling  UK, US, Canada, Australia, Germany</li>
         <li>Resume building and interview preparation for freshers</li>
       </ul>
       <h2>Why Choose CareerPilot Counselors?</h2>
       <ul>
         <li>All counselors are background-verified and credentialed</li>
         <li>Book 1-on-1 sessions online from anywhere in India</li>
-        <li>Affordable pricing — sessions starting from ?299</li>
+        <li>Affordable pricing  sessions starting from ?299</li>
         <li>Specialised counselors for every stream and entrance exam</li>
         <li>Post-session follow-up and action plan provided</li>
       </ul>`,
@@ -230,8 +230,8 @@ const PUBLIC_ROUTES = [
       <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>
       <h2>Available Papers</h2>
       <ul>
-        <li>JEE Main and Advanced (2010–2024)</li>
-        <li>NEET UG (2010–2024) with detailed solutions</li>
+        <li>JEE Main and Advanced (20102024)</li>
+        <li>NEET UG (20102024) with detailed solutions</li>
         <li>CUET UG and PG entrance papers</li>
         <li>GATE papers for all 29 branches</li>
         <li>CAT, XAT, SNAP, NMAT management entrance papers</li>
@@ -249,10 +249,10 @@ const PUBLIC_ROUTES = [
       <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
       <h2>Top Cities for Student Accommodation</h2>
       <ul>
-        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>
-        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>
-        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>
-        <li>Pune — near COEP, Symbiosis, Fergusson College</li>
+        <li>Delhi NCR  near DU, JNU, IIT Delhi, Jamia</li>
+        <li>Mumbai  near IIT Bombay, Mumbai University, TISS</li>
+        <li>Bengaluru  near IISc, IIM Bangalore, top IT colleges</li>
+        <li>Pune  near COEP, Symbiosis, Fergusson College</li>
         <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>
       </ul>`,
   },
@@ -284,7 +284,7 @@ const PUBLIC_ROUTES = [
       <p>Find and compare the best coaching institutes near you. Read genuine student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
       <h2>Top Coaching Categories</h2>
       <ul>
-        <li>JEE Main and Advanced coaching — Kota, Delhi, Hyderabad</li>
+        <li>JEE Main and Advanced coaching  Kota, Delhi, Hyderabad</li>
         <li>NEET UG coaching institutes across India</li>
         <li>UPSC IAS coaching in Delhi and online</li>
         <li>CAT, XAT, GMAT coaching for MBA aspirants</li>
@@ -297,14 +297,14 @@ const PUBLIC_ROUTES = [
     title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
     description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Exam Calendar 2025 — All Important Exam Dates',
+    h1: 'Exam Calendar 2025  All Important Exam Dates',
     bodyContent: `
       <p>Never miss an exam deadline. CareerPilot's exam calendar covers registration dates, exam schedules, admit card releases, and result announcements for 50+ major Indian competitive exams in 2025.</p>
       <h2>Key Exams Tracked</h2>
       <ul>
-        <li>JEE Main — January and April sessions</li>
-        <li>JEE Advanced — registration, exam, and result dates</li>
-        <li>NEET UG — application, exam, and counselling dates</li>
+        <li>JEE Main  January and April sessions</li>
+        <li>JEE Advanced  registration, exam, and result dates</li>
+        <li>NEET UG  application, exam, and counselling dates</li>
         <li>CAT, XAT, SNAP, NMAT, IIFT for MBA admissions</li>
         <li>GATE for M.Tech and PSU recruitment</li>
         <li>UPSC Civil Services Prelims and Mains schedule</li>
@@ -318,7 +318,7 @@ const PUBLIC_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Event",
         "name": "JEE Main Session 1 2026",
-        "description": "Joint Entrance Examination Main Session 1 — gateway to NITs, IIITs and CFTIs across India",
+        "description": "Joint Entrance Examination Main Session 1  gateway to NITs, IIITs and CFTIs across India",
         "startDate": "2026-01-22",
         "endDate": "2026-01-31",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
@@ -362,7 +362,7 @@ const PUBLIC_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Event",
         "name": "JEE Advanced 2026",
-        "description": "Joint Entrance Examination Advanced — gateway to IITs. Only top 2.5 lakh JEE Main qualifiers are eligible.",
+        "description": "Joint Entrance Examination Advanced  gateway to IITs. Only top 2.5 lakh JEE Main qualifiers are eligible.",
         "startDate": "2026-05-18",
         "endDate": "2026-05-18",
         "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
@@ -384,7 +384,7 @@ const PUBLIC_ROUTES = [
         "@context": "https://schema.org",
         "@type": "Event",
         "name": "UPSC Civil Services Preliminary Exam 2026",
-        "description": "UPSC Civil Services Examination Preliminary — first stage for IAS, IPS, IFS and other All India Services",
+        "description": "UPSC Civil Services Examination Preliminary  first stage for IAS, IPS, IFS and other All India Services",
         "startDate": "2026-05-25",
         "endDate": "2026-05-25",
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
@@ -456,15 +456,15 @@ const PUBLIC_ROUTES = [
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Request Missing Question Papers — Community Vote Board',
+    h1: 'Request Missing Question Papers  Community Vote Board',
     bodyContent: `
       <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>
       <h2>How the Paper Request Board Works</h2>
       <ul>
-        <li>Submit a request for any missing question paper — JEE, NEET, GATE, CAT, UPSC, board exams, university papers</li>
+        <li>Submit a request for any missing question paper  JEE, NEET, GATE, CAT, UPSC, board exams, university papers</li>
         <li>Upvote existing requests to boost their priority in the upload queue</li>
         <li>Get notified when your requested paper is uploaded</li>
-        <li>Completely free — no registration required to browse or request</li>
+        <li>Completely free  no registration required to browse or request</li>
       </ul>
       <h2>Most Frequently Requested Papers</h2>
       <ul>
@@ -498,7 +498,7 @@ const PUBLIC_ROUTES = [
     title: 'About CareerPilot - Our Mission & Vision',
     description: "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'About CareerPilot — Democratising Career Guidance in India',
+    h1: 'About CareerPilot  Democratising Career Guidance in India',
     bodyContent: `
       <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>
       <h2>Our Mission</h2>
@@ -515,7 +515,7 @@ const PUBLIC_ROUTES = [
     title: 'Privacy Policy - CareerPilot',
     description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Privacy Policy — CareerPilot',
+    h1: 'Privacy Policy  CareerPilot',
     bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
 <p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
 <p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
@@ -526,7 +526,7 @@ const PUBLIC_ROUTES = [
     title: 'Privacy Policy - CareerPilot',
     description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Privacy Policy — CareerPilot',
+    h1: 'Privacy Policy  CareerPilot',
     bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
 <p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
 <p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
@@ -537,7 +537,7 @@ const PUBLIC_ROUTES = [
     title: 'Terms of Service - CareerPilot',
     description: 'Read CareerPilot\'s Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Terms of Service — CareerPilot',
+    h1: 'Terms of Service  CareerPilot',
     bodyContent: `<p>These Terms of Service govern your use of CareerPilot (careerpilot.software), an AI-powered career guidance platform for Indian students aged 16 and above.</p>
 <p>CareerPilot provides career guidance, college search, teacher and counselor directory, accommodation search, handwritten notes, previous year papers, and related educational services.</p>
 <p>You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms. For legal inquiries, contact us at <a href="mailto:legal@careerpilot.software">legal@careerpilot.software</a>.</p>`,
@@ -547,7 +547,7 @@ const PUBLIC_ROUTES = [
     title: 'Disclaimer - CareerPilot',
     description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Disclaimer — CareerPilot',
+    h1: 'Disclaimer  CareerPilot',
     bodyContent: `<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>
 <p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>
 <p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>
@@ -558,9 +558,9 @@ const PUBLIC_ROUTES = [
     title: 'Cookie Policy - CareerPilot',
     description: 'Read CareerPilot\'s Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Cookie Policy — CareerPilot',
+    h1: 'Cookie Policy  CareerPilot',
     bodyContent: `<p>CareerPilot uses cookies and browser local storage to provide essential functionality, analyse usage, and (with your consent) display personalised advertisements via Google AdSense.</p>
-<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings — required for the platform to function.</p>
+<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings  required for the platform to function.</p>
 <p><strong>Analytics cookies</strong> are set by Google Analytics (G-BMRTGJ05V0) when you accept cookies. They help us understand page performance and user navigation in aggregate.</p>
 <p><strong>Advertising cookies</strong> are set by Google AdSense (ca-pub-4743582274674079) when you accept cookies. Opt out at any time via <a href="https://www.google.com/settings/ads">Google Ad Settings</a> or by selecting "Essential Only" in the cookie banner.</p>`,
   },
@@ -569,7 +569,7 @@ const PUBLIC_ROUTES = [
     title: 'Copyright & DMCA Policy - CareerPilot',
     description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Copyright & DMCA Policy — CareerPilot',
+    h1: 'Copyright & DMCA Policy  CareerPilot',
     bodyContent: `<p>CareerPilot hosts user-contributed handwritten notes and previous year question papers for educational practice. We respect intellectual property rights and respond to valid copyright takedown notices under the Indian IT Act 2000 and DMCA principles.</p>
 <p>To file a takedown notice, email <a href="mailto:copyright@careerpilot.software">copyright@careerpilot.software</a> with: identification of the copyrighted work, the URL of the infringing content, your contact details, and a statement of good faith.</p>
 <p>We acknowledge notices within 2 business days and act on valid notices within 7 business days. Repeat infringers will have their accounts suspended.</p>`,
@@ -580,8 +580,8 @@ const PUBLIC_ROUTES = [
     description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'Handwritten Notes for Indian Students',
-    bodyContent: `<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app — download available after a one-time purchase.</p>
-<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 11–12, and more. Each stream covers multiple subjects organised by semester or topic.</p>
+    bodyContent: `<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app  download available after a one-time purchase.</p>
+<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 1112, and more. Each stream covers multiple subjects organised by semester or topic.</p>
 <p>Notes are categorised by subject, language (English/Hindi), and contributor. Browse the full library or search by subject to find notes that match your syllabus and exam needs.</p>`,
   },
   {
@@ -589,7 +589,7 @@ const PUBLIC_ROUTES = [
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Student Reviews & Ratings — CareerPilot',
+    h1: 'Student Reviews & Ratings  CareerPilot',
     bodyContent: `<p>CareerPilot has helped students across India explore career paths through expert mentors, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>
 <p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>
 <p>Share your experience with CareerPilot and help other students make informed career choices.</p>`,
@@ -598,7 +598,7 @@ const PUBLIC_ROUTES = [
 
 
 /**
- * Routes that must have noindex — Googlebot should be blocked from indexing these.
+ * Routes that must have noindex  Googlebot should be blocked from indexing these.
  */
 const NOINDEX_ROUTES = [
   { path: '/login',                      title: 'Login - CareerPilot' },
@@ -718,7 +718,7 @@ const STATIC_LINKS = {
 
 /**
  * Build a static HTML nav block for a given route.
- * These <a> tags are in the raw HTML body — Googlebot reads them without JS.
+ * These <a> tags are in the raw HTML body  Googlebot reads them without JS.
  */
 function buildStaticLinksHtml(routePath) {
   const links = STATIC_LINKS[routePath];
@@ -821,22 +821,14 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   }
 
 
-  // --- ANTI-CLOAKING: All injected content is VISIBLE to users AND bots -------
-  // No display:none, no aria-hidden on text, no off-screen tricks.
-  // Content appears below the React app shell as a supplemental "About This Page"
-  // section — same markup for every visitor regardless of JS or user agent.
-  if (!noindex && (route.h1 || route.bodyContent)) {
-    const h1Tag = route.h1
-      ? `<h2 style="font-size:22px;font-weight:700;color:#1e293b;margin:0 0 12px;line-height:1.35">${route.h1}</h2>`
-      : '';
-    const bodySection = `
-<section id="seo-page-content" aria-label="About this page" style="padding:32px 16px 28px;background:#f8fafc;border-top:1px solid #e2e8f0">
-  <p style="font-size:11px;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px">About This Page</p>
-  ${h1Tag}
-  <div style="font-size:15px;color:#374151;line-height:1.65">${route.bodyContent || ''}</div>
-</section>`;
-    out = out.replace('</body>', `${bodySection}\n</body>`);
-  }
+      // ANTI-CLOAKING: Injecting EXACT markup inside #root.
+    let seoInjection = '';
+    if (!noindex && (route.h1 || route.bodyContent)) {
+      const h1Tag = route.h1 ? '<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 leading-snug">' + route.h1 + '</h2>' : '';
+      const bodySection = '<section class="bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-8 px-4 sm:px-6 lg:px-8 mt-12" aria-label="About this page"><div class="max-w-7xl mx-auto"><p class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-3">About This Page</p>' + h1Tag + '<div class="prose dark:prose-invert max-w-none text-gray-600 dark:text-gray-300 leading-relaxed text-sm">' + (route.bodyContent || '') + '</div></div></section>';
+      seoInjection = bodySection;
+    }
+    out = out.replace('<div id="root"></div>', '<div id="root">' + seoInjection + '</div>');
 
   // Inject static internal links nav before </body> (public pages only)
   // ANTI-CLOAKING: visible to all users, not hidden.
@@ -860,7 +852,7 @@ for (const route of PUBLIC_ROUTES) {
   fs.mkdirSync(routeDir, { recursive: true });
   const routeHtml = buildRouteHtml(baseHtml, route, false);
   fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
-  console.log(`  ? Generated: build${route.path}/index.html  —  "${route.title}"`);
+  console.log(`  ? Generated: build${route.path}/index.html    "${route.title}"`);
 }
 
 // Generate noindex HTML files for protected routes
@@ -876,6 +868,6 @@ for (const route of NOINDEX_ROUTES) {
 const rootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
 const rootHtml = buildRouteHtml(baseHtml, rootRoute, false);
 fs.writeFileSync(indexPath, rootHtml);
-console.log(`  ? Updated root: build/index.html  —  "${rootRoute.title}"`);
+console.log(`  ? Updated root: build/index.html    "${rootRoute.title}"`);
 
 console.log('\n? SEO prerendering complete! Static HTML generated for all public routes.\n');
