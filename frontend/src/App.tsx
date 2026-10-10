@@ -16,7 +16,6 @@ const MobileBottomNav = lazy(() => import('./components/layout/MobileBottomNav')
 const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const Footer = lazy(() => import('./components/layout/Footer'));
 const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
-const OnPageSEOBlock = lazy(() => import('./components/seo/OnPageSEOBlock'));
 const CookieConsentBanner = lazy(() => import('./components/CookieConsentBanner'));
 
 const HomePage = lazy(() => import('./pages/HomePage'));
@@ -183,8 +182,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
       <Suspense fallback={null}><Navbar /></Suspense>
       <main className="flex-1 pb-20 md:pb-0 pt-[76px] lg:pt-[112px]">
-        <Suspense fallback={null}><OnPageSEOBlock /></Suspense>
-        {children}
+                {children}
       </main>
       <Suspense fallback={null}><InternalLinksSection /></Suspense>
       {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
