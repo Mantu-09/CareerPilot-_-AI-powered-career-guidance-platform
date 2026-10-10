@@ -441,7 +441,7 @@ const HomePage: React.FC = () => {
               <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
               Write a Review
             </Link>
-            <p className="text-white/60 text-sm mt-3">Join 10,000+ students who shared their story</p>
+            <p className="text-white/60 text-sm mt-3">Help other students by sharing your experience</p>
           </div>
 
         </div>

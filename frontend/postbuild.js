@@ -515,35 +515,84 @@ const PUBLIC_ROUTES = [
     title: 'Privacy Policy - CareerPilot',
     description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
     ogImage: DEFAULT_OG_IMAGE,
-    seoContent: `
-      <h1>Privacy Policy — CareerPilot</h1>
-      <p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software.</p>
-      <p>We use Google AdSense to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits to our website and other sites. You may opt out of personalized advertising by visiting Google Ad Settings.</p>
-      <p>We collect information you provide directly (name, email, profile data), information collected automatically (usage data, cookies), and information from third-party partners (Google Analytics, Google AdSense).</p>
-      <p>For questions about our privacy practices, contact us at privacy@careerpilot.software.</p>`,
+    h1: 'Privacy Policy — CareerPilot',
+    bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
+<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
+<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
+<p>For privacy questions or data deletion requests, contact us at <a href="mailto:privacy@careerpilot.software">privacy@careerpilot.software</a>.</p>`,
+  },
+  {
+    path: '/privacy-policy',
+    title: 'Privacy Policy - CareerPilot',
+    description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Privacy Policy — CareerPilot',
+    bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
+<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
+<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
+<p>For privacy questions or data deletion requests, contact us at <a href="mailto:privacy@careerpilot.software">privacy@careerpilot.software</a>.</p>`,
   },
   {
     path: '/terms',
     title: 'Terms of Service - CareerPilot',
     description: 'Read CareerPilot\'s Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.',
     ogImage: DEFAULT_OG_IMAGE,
-    seoContent: `
-      <h1>Terms of Service — CareerPilot</h1>
-      <p>These Terms of Service govern your use of CareerPilot (careerpilot.software), an AI-powered career guidance platform for Indian students.</p>
-      <p>By using CareerPilot, you agree to these terms. CareerPilot provides career guidance, college search, teacher and counselor directory, accommodation search, and related educational services.</p>
-      <p>Users must be at least 13 years old. You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms.</p>
-      <p>For legal inquiries, contact us at legal@careerpilot.software.</p>`,
+    h1: 'Terms of Service — CareerPilot',
+    bodyContent: `<p>These Terms of Service govern your use of CareerPilot (careerpilot.software), an AI-powered career guidance platform for Indian students aged 16 and above.</p>
+<p>CareerPilot provides career guidance, college search, teacher and counselor directory, accommodation search, handwritten notes, previous year papers, and related educational services.</p>
+<p>You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms. For legal inquiries, contact us at <a href="mailto:legal@careerpilot.software">legal@careerpilot.software</a>.</p>`,
+  },
+  {
+    path: '/disclaimer',
+    title: 'Disclaimer - CareerPilot',
+    description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Disclaimer — CareerPilot',
+    bodyContent: `<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>
+<p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>
+<p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>
+<p>For questions about this disclaimer, contact <a href="mailto:support@careerpilot.software">support@careerpilot.software</a>.</p>`,
+  },
+  {
+    path: '/cookie-policy',
+    title: 'Cookie Policy - CareerPilot',
+    description: 'Read CareerPilot\'s Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Cookie Policy — CareerPilot',
+    bodyContent: `<p>CareerPilot uses cookies and browser local storage to provide essential functionality, analyse usage, and (with your consent) display personalised advertisements via Google AdSense.</p>
+<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings — required for the platform to function.</p>
+<p><strong>Analytics cookies</strong> are set by Google Analytics (G-BMRTGJ05V0) when you accept cookies. They help us understand page performance and user navigation in aggregate.</p>
+<p><strong>Advertising cookies</strong> are set by Google AdSense (ca-pub-4743582274674079) when you accept cookies. Opt out at any time via <a href="https://www.google.com/settings/ads">Google Ad Settings</a> or by selecting "Essential Only" in the cookie banner.</p>`,
+  },
+  {
+    path: '/copyright',
+    title: 'Copyright & DMCA Policy - CareerPilot',
+    description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Copyright & DMCA Policy — CareerPilot',
+    bodyContent: `<p>CareerPilot hosts user-contributed handwritten notes and previous year question papers for educational practice. We respect intellectual property rights and respond to valid copyright takedown notices under the Indian IT Act 2000 and DMCA principles.</p>
+<p>To file a takedown notice, email <a href="mailto:copyright@careerpilot.software">copyright@careerpilot.software</a> with: identification of the copyrighted work, the URL of the infringing content, your contact details, and a statement of good faith.</p>
+<p>We acknowledge notices within 2 business days and act on valid notices within 7 business days. Repeat infringers will have their accounts suspended.</p>`,
+  },
+  {
+    path: '/notes',
+    title: 'Handwritten Notes for Students - CareerPilot',
+    description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
+    ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Handwritten Notes for Indian Students',
+    bodyContent: `<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app — download available after a one-time purchase.</p>
+<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 11–12, and more. Each stream covers multiple subjects organised by semester or topic.</p>
+<p>Notes are categorised by subject, language (English/Hindi), and contributor. Browse the full library or search by subject to find notes that match your syllabus and exam needs.</p>`,
   },
   {
     path: '/feedback',
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
-    seoContent: `
-      <h1>Student Reviews & Ratings — CareerPilot</h1>
-      <p>CareerPilot has helped thousands of Indian students find their career path through expert mentors, AI-powered guidance, and comprehensive career tools.</p>
-      <p>Students rate CareerPilot for features like career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>
-      <p>Join over 10,000 students who have shared their experiences and found their path with CareerPilot.</p>`,
+    h1: 'Student Reviews & Ratings — CareerPilot',
+    bodyContent: `<p>CareerPilot has helped students across India explore career paths through expert mentors, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>
+<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>
+<p>Share your experience with CareerPilot and help other students make informed career choices.</p>`,
   },
 ];
 
