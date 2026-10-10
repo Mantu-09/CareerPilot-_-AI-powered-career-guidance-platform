@@ -11,7 +11,6 @@ import {
   MapPin,
   Heart,
   ArrowUp,
-  Star,
   MessageSquarePlus,
   Smartphone,
   Download,
@@ -53,6 +52,9 @@ const Footer: React.FC = () => {
       { name: 'Student Reviews', path: '/feedback' },
       { name: 'Privacy Policy', path: '/privacy' },
       { name: 'Terms of Service', path: '/terms' },
+      { name: 'Disclaimer', path: '/disclaimer' },
+      { name: 'Cookie Policy', path: '/cookie-policy' },
+      { name: 'Copyright & DMCA', path: '/copyright' },
     ],
   };
 
@@ -278,14 +280,12 @@ const Footer: React.FC = () => {
                       <p className="text-white font-bold text-sm">CareerPilot</p>
                       <p className="text-white/70 text-[10px] mt-0.5">AI Career Guidance</p>
                     </div>
-                    {/* Fake rating */}
+                    {/* Neutral badge — no fake ratings */}
                     <div className="flex items-center gap-1 bg-white/20 rounded-full px-3 py-1">
-                      {[1,2,3,4,5].map(i => (
-                        <Star key={i} className="w-3 h-3 text-yellow-400 fill-yellow-400" />
-                      ))}
-                      <span className="text-white text-[10px] ml-1">4.9</span>
+                      <Smartphone className="w-3 h-3 text-white" />
+                      <span className="text-white text-[10px] ml-1">Works on all devices</span>
                     </div>
-                    {/* Fake install button */}
+                    {/* Install button */}
                     <div className="w-full bg-white rounded-xl py-2 flex items-center justify-center gap-2 mt-2">
                       <Download className="w-3.5 h-3.5 text-indigo-700" />
                       <span className="text-indigo-700 text-xs font-bold">Install Free</span>
@@ -303,22 +303,26 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Newsletter Section */}
+        {/* Social Follow Section — replaces non-functional newsletter input (2A.7) */}
         <div className="py-8 border-t dark:border-gray-700 border-gray-800">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
-              <h3 className="text-white font-semibold text-lg mb-2">Subscribe to our newsletter</h3>
-              <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 text-sm">Get career tips and updates delivered to your inbox.</p>
+              <h3 className="text-white font-semibold text-lg mb-2">Follow CareerPilot</h3>
+              <p className="text-gray-400 text-sm">Get career tips, exam updates, and guidance on our social channels.</p>
             </div>
-            <div className="flex w-full md:w-auto gap-3">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 md:w-72 px-4 py-3 bg-gray-800 border dark:border-gray-700 border-gray-700 rounded-xl text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              />
-              <button className="btn-primary whitespace-nowrap">
-                Subscribe
-              </button>
+            <div className="flex items-center gap-4">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Follow CareerPilot on ${social.label}`}
+                  className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary-600 hover:text-white transition-all duration-300"
+                >
+                  <social.icon className="w-5 h-5" />
+                </a>
+              ))}
             </div>
           </div>
         </div>

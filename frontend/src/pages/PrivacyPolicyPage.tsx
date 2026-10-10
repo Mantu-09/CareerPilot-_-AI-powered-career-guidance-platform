@@ -223,12 +223,157 @@ const PrivacyPolicyPage: React.FC = () => {
               <p className="mt-4 text-sm">To exercise any of these rights, contact us at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> or through your account Settings page.</p>
             </section>
 
-            {/* 8. Children */}
+            {/* 8. Children and Minors */}
             <section id="children">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy</h2>
-              <p className="text-sm leading-relaxed">
-                CareerPilot is primarily designed for students aged 16 and above. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> and we will take steps to delete such information. If you are between 13 and 18, please have a parent or guardian review this policy before using our services.
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy and Minors</h2>
+              <p className="text-sm leading-relaxed mb-3">
+                CareerPilot is designed for students and career seekers. The registration form
+                does <strong>not</strong> currently include a technical age verification step. The platform
+                is intended for users aged 16 and above. We do not knowingly collect personal information
+                from children under 13. If you are a parent or guardian and believe a child under 13 has
+                registered, please contact us at{' '}
+                <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">
+                  privacy@careerpilot.software
+                </a>{' '}
+                and we will promptly delete the account and associated data.
               </p>
+              <p className="text-sm leading-relaxed">
+                Users between 13 and 18 are advised to review this Privacy Policy with a parent or
+                guardian before using the platform, particularly regarding the use of personalised
+                advertising cookies via Google AdSense. Users who choose "Essential Only" in the cookie
+                banner will not be served personalised ads.
+              </p>
+            </section>
+
+            {/* 8A. AI Processors */}
+            <section id="ai-processors">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8A. AI and Third-Party Processors</h2>
+              <p className="text-sm leading-relaxed mb-4">
+                CareerPilot uses the following third-party services to operate the platform. Each acts as
+                a data processor under our instructions:
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs border border-gray-200 dark:border-gray-700 rounded-xl overflow-hidden">
+                  <thead>
+                    <tr className="bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400">
+                      <th className="text-left px-4 py-3 font-semibold">Service</th>
+                      <th className="text-left px-4 py-3 font-semibold">Provider</th>
+                      <th className="text-left px-4 py-3 font-semibold">Purpose</th>
+                      <th className="text-left px-4 py-3 font-semibold">Data Sent</th>
+                    </tr>
+                  </thead>
+                  <tbody className="text-gray-600 dark:text-gray-400">
+                    {[
+                      { name: 'Gemini API', provider: 'Google', purpose: 'AI career guidance, roadmaps, chat', data: 'User messages, career profile data' },
+                      { name: 'Groq API', provider: 'Groq Inc.', purpose: 'Fast AI inference for chat responses', data: 'User messages (no PII stored by Groq)' },
+                      { name: 'Firebase', provider: 'Google', purpose: 'User authentication, Google OAuth login', data: 'Email, name, profile photo' },
+                      { name: 'Razorpay', provider: 'Razorpay Software Pvt. Ltd.', purpose: 'Payment processing for Notes downloads', data: 'Order amount, email; card data handled by Razorpay — not by CareerPilot' },
+                      { name: 'Cloudflare R2', provider: 'Cloudflare Inc.', purpose: 'Storage of handwritten Notes PDFs and thumbnails', data: 'Uploaded PDF files' },
+                      { name: 'Cloudinary', provider: 'Cloudinary Ltd.', purpose: 'Image storage and delivery (profile photos, accommodation images)', data: 'Uploaded images' },
+                      { name: 'Supabase', provider: 'Supabase Inc.', purpose: 'Secondary database for Notes service', data: 'Notes metadata, user IDs' },
+                      { name: 'Google Analytics 4', provider: 'Google', purpose: 'Usage analytics (with cookie consent)', data: 'Page views, events (anonymised)' },
+                      { name: 'Google AdSense', provider: 'Google', purpose: 'Display advertising (with cookie consent)', data: 'Cookies for ad personalisation' },
+                    ].map((row, i) => (
+                      <tr key={i} className="border-t border-gray-100 dark:border-gray-700">
+                        <td className="px-4 py-2.5 font-semibold text-gray-800 dark:text-gray-200">{row.name}</td>
+                        <td className="px-4 py-2.5">{row.provider}</td>
+                        <td className="px-4 py-2.5">{row.purpose}</td>
+                        <td className="px-4 py-2.5">{row.data}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* 8B. Data Retention */}
+            <section id="retention">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8B. Data Retention</h2>
+              <p className="text-sm leading-relaxed mb-4">
+                We retain your personal data for as long as your account is active or as needed to provide
+                services. Specific retention periods:
+              </p>
+              <ul className="space-y-2 text-sm">
+                {[
+                  { item: 'Account data (name, email, profile)', period: 'Until account deletion request + 30 days grace period' },
+                  { item: 'Authentication tokens (Firebase)', period: 'Session-based; Firebase managed (typically 1 hour, refresh token up to 1 year)' },
+                  { item: 'Payment records (Razorpay order IDs)', period: '7 years (required by Indian GST regulations)' },
+                  { item: 'Uploaded notes/files (Cloudflare R2)', period: 'Until deleted by uploader or account closure' },
+                  { item: 'Usage/analytics data (Google Analytics)', period: '14 months (GA4 default, rolling)' },
+                  { item: 'Log data (server access logs)', period: '90 days' },
+                  { item: 'Cookie consent record (localStorage)', period: '12 months or until browser cleared' },
+                ].map((row, i) => (
+                  <li key={i} className="flex gap-2 bg-gray-50 dark:bg-gray-700 rounded-lg px-4 py-2.5">
+                    <span className="font-semibold text-gray-900 dark:text-white w-64 flex-shrink-0">{row.item}:</span>
+                    <span className="text-gray-600 dark:text-gray-400">{row.period}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
+                To request early deletion of your account and data, email{' '}
+                <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">
+                  privacy@careerpilot.software
+                </a>.
+              </p>
+            </section>
+
+            {/* 8C. India DPDP Act 2023 */}
+            <section id="dpdp">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8C. India Digital Personal Data Protection Act, 2023</h2>
+              <div className="bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-xl p-5 mb-4">
+                <p className="text-sm text-orange-800 dark:text-orange-200 leading-relaxed">
+                  CareerPilot is committed to compliance with the{' '}
+                  <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong> of India.
+                </p>
+              </div>
+              <p className="text-sm leading-relaxed mb-4">
+                Under the DPDP Act, as a Data Fiduciary, CareerPilot:
+              </p>
+              <ul className="space-y-2 text-sm list-disc list-inside">
+                <li>Processes personal data only for lawful purposes with your consent or other legitimate grounds</li>
+                <li>Collects only the minimum personal data necessary for the stated purpose</li>
+                <li>Provides you with a clear and itemised notice of what data is collected and why before collecting it</li>
+                <li>Implements appropriate security safeguards to protect personal data</li>
+                <li>Deletes personal data when the purpose for which it was collected is fulfilled, or when you withdraw consent</li>
+              </ul>
+              <div className="mt-4 space-y-2 text-sm">
+                <p className="font-semibold text-gray-900 dark:text-white">Your rights as a Data Principal:</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li><strong>Right to information</strong> — know what personal data we hold about you</li>
+                  <li><strong>Right to correction and erasure</strong> — correct inaccurate data or request deletion</li>
+                  <li><strong>Right to grievance redressal</strong> — raise a complaint with our Grievance Officer</li>
+                  <li><strong>Right to nominate</strong> — nominate another individual to exercise your rights in case of death or incapacity</li>
+                  <li><strong>Right to withdraw consent</strong> — withdraw consent at any time (note: withdrawal does not affect prior processing)</li>
+                </ul>
+              </div>
+            </section>
+
+            {/* 8D. Grievance Officer */}
+            <section id="grievance" className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-2xl p-6">
+              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8D. Grievance Officer</h2>
+              <p className="text-sm mb-4 leading-relaxed">
+                In accordance with the DPDP Act 2023 and the IT Act 2000, CareerPilot has designated a
+                Grievance Officer for data protection matters. You may contact the Grievance Officer to
+                raise complaints about privacy practices or data handling:
+              </p>
+              <div className="space-y-3 text-sm">
+                {/* TODO_FROM_OWNER: Replace with real Grievance Officer name and official address */}
+                <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700">
+                  <p className="font-semibold text-gray-900 dark:text-white mb-2">Grievance Officer</p>
+                  <p className="text-gray-500 dark:text-gray-400 italic text-xs mb-3">
+                    [TODO_FROM_OWNER: Full name of Grievance Officer to be added]
+                  </p>
+                  <p className="text-gray-500 dark:text-gray-400 italic text-xs mb-3">
+                    [TODO_FROM_OWNER: Registered business address to be added]
+                  </p>
+                  <a href="mailto:grievance@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline block">
+                    grievance@careerpilot.software
+                  </a>
+                  <p className="text-gray-500 dark:text-gray-400 text-xs mt-2">
+                    We acknowledge grievances within 48 hours and aim to resolve them within 30 days.
+                  </p>
+                </div>
+              </div>
             </section>
 
             {/* 9. Changes */}
