@@ -188,7 +188,7 @@ const RegisterPage: React.FC = () => {
           >
             <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white dark:bg-gray-800/15 backdrop-blur-sm rounded-full text-sm text-white/90 mb-8 border dark:border-gray-700 border-white/20">
               <Sparkles className="w-4 h-4" />
-              Join 10,000+ users
+              Free AI-powered career platform
             </div>
 
             <h1 className="text-4xl xl:text-5xl font-bold text-white mb-4 leading-tight">
@@ -228,7 +228,7 @@ const RegisterPage: React.FC = () => {
                 ))}
               </div>
               <div className="text-sm text-white/70">
-                <span className="text-white font-semibold">4.8★</span> from 2,000+ reviews
+                Students &amp; professionals using CareerPilot
               </div>
             </div>
           </motion.div>

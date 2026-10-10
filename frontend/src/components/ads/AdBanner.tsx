@@ -166,7 +166,7 @@ const externalAds: Ad[] = [
     id: '2',
     type: 'featured',
     title: 'IIT-JEE Crash Course 2026',
-    description: 'Intensive preparation by IIT alumni with guaranteed results',
+    description: 'Intensive preparation by IIT alumni — structured syllabus, mock tests, and doubt clearing',
     image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Enroll Now',
     ctaLink: '/courses/jee',
