@@ -223,25 +223,11 @@ const PrivacyPolicyPage: React.FC = () => {
               <p className="mt-4 text-sm">To exercise any of these rights, contact us at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> or through your account Settings page.</p>
             </section>
 
-            {/* 8. Children and Minors */}
+                        {/* 8. Children and Minors */}
             <section id="children">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy and Minors</h2>
               <p className="text-sm leading-relaxed mb-3">
-                CareerPilot is designed for students and career seekers. The registration form
-                does <strong>not</strong> currently include a technical age verification step. The platform
-                is intended for users aged 16 and above. We do not knowingly collect personal information
-                from children under 13. If you are a parent or guardian and believe a child under 13 has
-                registered, please contact us at{' '}
-                <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">
-                  privacy@careerpilot.software
-                </a>{' '}
-                and we will promptly delete the account and associated data.
-              </p>
-              <p className="text-sm leading-relaxed">
-                Users between 13 and 18 are advised to review this Privacy Policy with a parent or
-                guardian before using the platform, particularly regarding the use of personalised
-                advertising cookies via Google AdSense. Users who choose "Essential Only" in the cookie
-                banner will not be served personalised ads.
+                CareerPilot is designed for students and career seekers aged 16 and above. We require all users to confirm they are at least 16 years old during registration. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe a child under 16 has registered, please contact us at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> and we will promptly delete the account and associated data.
               </p>
             </section>
 
@@ -436,3 +422,4 @@ const PrivacyPolicyPage: React.FC = () => {
 };
 
 export default PrivacyPolicyPage;
+
