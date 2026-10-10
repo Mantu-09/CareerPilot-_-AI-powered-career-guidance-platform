@@ -10,6 +10,7 @@ import {
   Phone,
   MapPin,
   Heart,
+  Star,
   ArrowUp,
   MessageSquarePlus,
   Smartphone,
@@ -18,6 +19,8 @@ import {
   Shield,
   Wifi,
 } from 'lucide-react';
+
+const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
 
 const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -390,4 +393,5 @@ const Footer: React.FC = () => {
 };
 
 export default Footer;
+
 

@@ -30,6 +30,8 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 const AdBanner = lazy(() => import('../components/ads/AdBanner'));
 const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
 
+const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
+
 const HomePage: React.FC = () => {
   const { isAuthenticated, user } = useAuth();
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
@@ -182,7 +184,7 @@ const HomePage: React.FC = () => {
                   Take Free Assessment
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
+                {ENABLE_LISTINGS && <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
                   Find a Mentor
                 </Link>
                 {/* Download App — always visible on desktop */}
