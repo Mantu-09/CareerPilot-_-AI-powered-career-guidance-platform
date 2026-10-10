@@ -11,7 +11,6 @@ import {
   Phone,
   MapPin,
   Heart,
-  Star,
   ArrowUp,
   MessageSquarePlus,
   Smartphone,
@@ -378,7 +377,7 @@ const Footer: React.FC = () => {
         className="fixed bottom-24 right-8 z-40 flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-sm group"
         aria-label="Write a review"
       >
-        <Star className="w-4 h-4 fill-white" />
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="white" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 fill-white"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
         <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">
           Rate Us
         </span>
