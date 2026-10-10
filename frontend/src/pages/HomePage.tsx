@@ -1,3 +1,4 @@
+import { getPublishedGuides } from '../content/guides';
 import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { 
@@ -33,6 +34,10 @@ const ProfileCompletionPrompt = lazy(() => import('../components/profile/Profile
 const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
 
 const HomePage: React.FC = () => {
+  const publishedGuides = getPublishedGuides();
+  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+  const latestGuides = publishedGuides.slice(0, 3);
+
   const { isAuthenticated, user } = useAuth();
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
   useSEO(getSEOMetadata('/'));

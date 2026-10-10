@@ -1,3 +1,4 @@
+import { getPublishedGuides } from '../../content/guides';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -23,6 +24,9 @@ import {
 const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
 
 const Footer: React.FC = () => {
+  const publishedGuides = getPublishedGuides();
+  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

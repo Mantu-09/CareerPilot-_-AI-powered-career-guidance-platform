@@ -1,3 +1,4 @@
+import { getPublishedGuides } from '../../content/guides';
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -128,6 +129,9 @@ const badgeClass: Record<BadgeColor, string> = {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 const Navbar: React.FC = () => {
+  const publishedGuides = getPublishedGuides();
+  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+
   const [isOpen, setIsOpen]               = useState(false);
   const [activeMenu, setActiveMenu]       = useState<string | null>(null);
   const [showUserMenu, setShowUserMenu]   = useState(false);

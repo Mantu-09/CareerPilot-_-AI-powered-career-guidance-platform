@@ -1,0 +1,17 @@
+import { GuideArticle } from '../types';
+
+export const article: GuideArticle = {
+  frontmatter: {
+    title: "How to choose a stream after Class 10: Science, Commerce or Arts",
+    slug: "choose-stream-after-class-10",
+    category: "Choosing a Stream and Career",
+    description: "A step-by-step framework for Indian students to choose between Science, Commerce, and Arts after Class 10 without peer pressure.",
+    status: 'draft',
+    datePublished: "2026-10-10",
+    dateModified: "2026-10-10",
+    author: "CareerPilot Editorial Team",
+    tags: [],
+    relatedSlugs: []
+  },
+  content: "# How to choose a stream after Class 10\n\nChoosing a stream after Class 10 is one of the first major academic decisions for an Indian student. Often, students pick Science because of parental pressure, Commerce because their friends are taking it, or Arts because they feel their marks aren't high enough. This guide provides a logical framework to make this choice based on your interests and goals.\n\n## 1. Self-Assessment of Interests\n\nBefore looking at the streams, look at yourself. What subjects do you genuinely enjoy studying even when there is no exam tomorrow? \n- If you love solving equations, understanding how machines work, or learning about the human body, Science might be for you.\n- If you find economics, business news, and money management fascinating, Commerce is a natural fit.\n- If you love reading, history, sociology, design, or writing, the Arts and Humanities stream offers incredible depth.\n\n## 2. The Science Stream: Scope and Reality\n\nScience (PCM or PCB) is notoriously rigorous in India. It opens doors to Engineering, Medicine, Architecture, and Pure Sciences. \n- **The Reality:** It requires immense dedication, often involving coaching for competitive exams like JEE or NEET. \n- **The Advantage:** A Science student can easily shift to Commerce or Arts for graduation, but the reverse is not permitted.\n\n## 3. The Commerce Stream: Beyond CA\n\nCommerce focuses on trade, business, finance, and economics. \n- **Career Paths:** Chartered Accountancy (CA), Company Secretary (CS), B.Com, BBA, Finance, and Analytics.\n- **The Reality:** It requires strong analytical skills. Taking Mathematics with Commerce is highly recommended as it opens up premium courses like Economics (Hons) at top universities.\n\n## 4. Arts and Humanities: Myths and Realities\n\nThe biggest myth in the Indian education system is that Arts is for weak students. \n- **Career Paths:** Law, Civil Services, Mass Communication, Psychology, Design, International Relations, and Economics.\n- **The Reality:** The new economy highly values creativity, communication, and critical thinking - core components of the Humanities stream.\n\n## 5. A Step-by-Step Decision Framework\n\nIf you are confused, follow these steps this week:\n1. **Eliminate what you hate:** If you absolutely despise Math, don't take PCM. \n2. **Reverse Engineer:** Pick 3 careers that sound interesting (e.g., Lawyer, Software Engineer, Investment Banker). Work backward to see which stream is required.\n3. **Talk to Seniors:** Speak to one student currently in Class 12 for each stream. Ask them about their daily workload.\n\nTake your time, ignore the societal noise, and pick the path that aligns with your aptitude and long-term vision.\n\n**Disclaimer:** This is a general guide. Always consult with a certified career counselor for personalized advice.\n"
+};
