@@ -34,7 +34,7 @@ const RegisterPage: React.FC = () => {
     email: '',
     password: '',
     role: '',
-    agreeTerms: false
+    agreeTerms: false, over16: false
   });
 
   const roleOptions = [
@@ -445,6 +445,21 @@ const RegisterPage: React.FC = () => {
             </label>
             {errors.agreeTerms && <p className="text-red-500 text-xs -mt-1">{errors.agreeTerms}</p>}
 
+                        {/* Age Gate */}
+            <label className="flex items-center gap-2.5 cursor-pointer mt-3">
+              <input
+                type="checkbox"
+                name="over16"
+                checked={formData.over16}
+                onChange={handleChange}
+                className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 text-indigo-600 dark:text-indigo-400 focus:ring-indigo-500"
+              />
+              <span className="text-xs text-gray-500 dark:text-gray-400">
+                I confirm that I am 16 years of age or older.
+              </span>
+            </label>
+            {errors.over16 && <p className="text-red-500 text-xs -mt-1">{errors.over16}</p>}
+
             {/* Submit */}
             <button
               type="submit"
@@ -478,3 +493,4 @@ const RegisterPage: React.FC = () => {
 };
 
 export default RegisterPage;
+

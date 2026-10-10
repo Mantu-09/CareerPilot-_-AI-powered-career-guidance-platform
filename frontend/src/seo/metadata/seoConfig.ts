@@ -77,8 +77,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // COLLEGE FINDER PAGE
   '/colleges': {
-    title: 'College Finder India | Compare 10,000+ Colleges',
-    description: 'Search and compare 10,000+ colleges in India by course, fees, location, placements, and admissions.',
+    title: 'College Finder India | Compare Top Colleges',
+    description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
     keywords: [
       'college finder india',
       'best colleges in india',

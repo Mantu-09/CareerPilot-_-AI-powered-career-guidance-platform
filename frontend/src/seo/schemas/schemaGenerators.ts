@@ -87,7 +87,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'What is CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot is an AI-powered career guidance platform designed for Indian students (Class 10 to employment). It provides personalized career recommendations, college finder with 10,000+ options, exam preparation resources, and connections with counselors and tutors.'
+          'text': 'CareerPilot is an AI-powered career guidance platform designed for Indian students (Class 10 to employment). It provides personalized career recommendations, college finder with top options, exam preparation resources, and connections with counselors and tutors.'
         }
       },
       {
@@ -103,7 +103,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'Can I find my ideal college on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes! CareerPilot\'s College Finder database includes 10,000+ colleges across India. You can filter by location, courses offered, fees, placement records, and entrance exam cutoffs. Each college profile includes contact information and links to admission portals.'
+          'text': 'Yes! CareerPilot\'s College Finder database includes top colleges across India. You can filter by location, courses offered, fees, placement records, and entrance exam cutoffs. Each college profile includes contact information and links to admission portals.'
         }
       },
       {
@@ -594,3 +594,4 @@ export function getExamEventSchema(examData: {
     ...(examData.url && { 'url': examData.url })
   };
 }
+

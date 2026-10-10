@@ -89,10 +89,10 @@ const HomePage: React.FC = () => {
   ];
 
   const stats = [
-    { value: '10,000+', label: 'Students Helped', icon: Users },
-    { value: '500+', label: 'Expert Mentors', icon: Award },
-    { value: '95%', label: 'Success Rate', icon: TrendingUp },
-    { value: '4.9/5', label: 'User Rating', icon: Star },
+    { value: 'AI-Powered', label: 'Career Roadmaps', icon: Users },
+    { value: 'Verified', label: 'Expert Mentors', icon: Award },
+    { value: 'Free', label: 'Study Resources', icon: TrendingUp },
+    { value: 'Interactive', label: 'Community', icon: Star },
   ];
 
   const testimonials = [

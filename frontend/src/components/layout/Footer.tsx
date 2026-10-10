@@ -63,7 +63,7 @@ const Footer: React.FC = () => {
     { icon: Twitter, href: 'https://twitter.com/careerpilot_in', label: 'Twitter' },
     { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
-    { icon: Youtube, href: 'https://www.youtube.com/@careerpilot', label: 'YouTube' },
+    
   ];
 
   return (
@@ -390,3 +390,4 @@ const Footer: React.FC = () => {
 };
 
 export default Footer;
+
