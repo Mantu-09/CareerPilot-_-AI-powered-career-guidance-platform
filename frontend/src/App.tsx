@@ -28,6 +28,9 @@ const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
 const AssessmentResultPage = lazy(() => import('./pages/AssessmentResultPage'));
+const GuidesIndexPage = lazy(() => import('./pages/guides/GuidesIndexPage'));
+const GuideCategoryPage = lazy(() => import('./pages/guides/GuideCategoryPage'));
+const GuideArticlePage = lazy(() => import('./pages/guides/GuideArticlePage'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
@@ -225,7 +228,10 @@ function App() {
 
             {/* Public shared roadmap — no auth required */}
             <Route path="/plan/:shareId" element={<SharedRoadmapPage />} />
-            <Route path="/about" element={<AboutPage />} />
+                      <Route path="/guides" element={<GuidesIndexPage />} />
+          <Route path="/guides/category/:categorySlug" element={<GuideCategoryPage />} />
+          <Route path="/guides/:slug" element={<GuideArticlePage />} />
+<Route path="/about" element={<AboutPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPolicyPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
