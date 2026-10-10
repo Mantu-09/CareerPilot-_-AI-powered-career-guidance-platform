@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -259,6 +260,16 @@ const CollegesPage: React.FC = () => {
     setPage(1);
   };
 
+
+  if (!loading && colleges.length === 0) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center p-4 text-center">
+        <Helmet><meta name="robots" content="noindex" /></Helmet>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">We\'re adding verified listings soon</h2>
+        <p className="text-gray-500 dark:text-gray-400 max-w-md">Our team is working hard to bring you the best options. Please check back later.</p>
+      </div>
+    );
+  }
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       {/* Hero Section */}
