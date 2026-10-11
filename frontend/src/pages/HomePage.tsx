@@ -31,7 +31,7 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 const AdBanner = lazy(() => import('../components/ads/AdBanner'));
 const ProfileCompletionPrompt = lazy(() => import('../components/profile/ProfileCompletionPrompt'));
 
-const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
+
 
 const HomePage: React.FC = () => {
   const publishedGuides = getPublishedGuides();
@@ -96,10 +96,10 @@ const HomePage: React.FC = () => {
   ];
 
   const stats = [
-    { value: 'AI-Powered', label: 'Career Roadmaps', icon: Users },
-    { value: 'Verified', label: 'Expert Mentors', icon: Award },
-    { value: 'Free', label: 'Study Resources', icon: TrendingUp },
-    { value: 'Interactive', label: 'Community', icon: Star },
+    { value: '10+', label: 'Career Services', icon: Users },
+    { value: '50+', label: 'Exam Papers', icon: Award },
+    { value: 'Free', label: 'AI Career Guide', icon: TrendingUp },
+    { value: '24/7', label: 'Platform Access', icon: Star },
   ];
 
   const testimonials = [
@@ -189,9 +189,9 @@ const HomePage: React.FC = () => {
                   Take Free Assessment
                   <ArrowRight className="w-5 h-5" />
                 </Link>
-                {ENABLE_LISTINGS && <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
+                <Link to="/teachers" className="btn-secondary flex items-center justify-center gap-2">
                   Find a Mentor
-                </Link>}
+                </Link>
                 {/* Download App — always visible on desktop */}
                 <button
                   onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}

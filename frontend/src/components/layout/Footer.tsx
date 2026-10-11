@@ -20,7 +20,6 @@ import {
   Wifi,
 } from 'lucide-react';
 
-const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
 
 const Footer: React.FC = () => {
   const publishedGuides = getPublishedGuides();

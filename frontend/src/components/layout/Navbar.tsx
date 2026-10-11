@@ -21,7 +21,6 @@ const isAdminRole = (role: string) =>
   ['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator'].includes(role);
 
 // ─── Menu config ────────────────────────────────────────────────────────────
-const ENABLE_LISTINGS = import.meta.env.VITE_ENABLE_LISTINGS === 'true';
 
 const menuConfig = {
   services: {
@@ -36,10 +35,10 @@ const menuConfig = {
       {
         title: 'FEATURED SERVICES',
         items: [
-          ...(ENABLE_LISTINGS ? [{ to: '/teachers',       icon: Users,        label: 'Find Teachers',      description: 'Connect with verified tutors & coaching', badge: null },] : []),
+          { to: '/teachers',       icon: Users,        label: 'Find Teachers',      description: 'Connect with verified tutors & coaching', badge: null },
           { to: '/home-tutors',    icon: Home,         label: 'Home Tuition',       description: 'Find home tutors near you',               badge: 'NEW' },
-          ...(ENABLE_LISTINGS ? [{ to: '/counselors',     icon: MessageSquare,label: 'Career Counselors',  description: 'Expert guidance for your career path',    badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges',       icon: GraduationCap,label: 'College Search',     description: 'Discover your perfect institution',       badge: null },] : []),
+          { to: '/counselors',     icon: MessageSquare,label: 'Career Counselors',  description: 'Expert guidance for your career path',    badge: null },
+          { to: '/colleges',       icon: GraduationCap,label: 'College Search',     description: 'Discover your perfect institution',       badge: null },
           { to: '/jobs',           icon: Briefcase,    label: 'Job Portal',         description: 'Find internships & job opportunities',    badge: 'NEW' },
           { to: '/papers',         icon: FileText,     label: 'Previous Papers',    description: 'Access exam papers & study materials',    badge: null },
           { to: '/accommodation',  icon: Building2,    label: 'PG & Hostels',       description: 'Find verified accommodations',            badge: 'HOT' },
@@ -74,7 +73,7 @@ const menuConfig = {
         items: [
           { to: '/papers',        icon: FileQuestion, label: 'Question Papers', description: 'Previous year papers',       badge: null },
           { to: '/study-planner', icon: BookMarked,   label: 'Study Materials', description: 'Curated study content',      badge: null },
-          ...(ENABLE_LISTINGS ? [{ to: '/teachers',      icon: Lightbulb,    label: 'Expert Tips',     description: 'Learning strategies',        badge: null },] : []),
+          { to: '/teachers',      icon: Lightbulb,    label: 'Expert Tips',     description: 'Learning strategies',        badge: null },
         ],
       },
       {
@@ -94,25 +93,25 @@ const menuConfig = {
       {
         title: 'EXPLORE COLLEGES',
         items: [
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?type=engineering', icon: Layers,     label: 'Engineering', description: 'IITs, NITs, Private colleges',    badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?type=medical',     icon: Award,      label: 'Medical',     description: 'AIIMS, Government & Private',     badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?type=management',  icon: TrendingUp, label: 'Management',  description: 'IIMs, Top B-Schools',             badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?type=arts',        icon: BookOpen,   label: 'Arts & Science',description:'Central & State universities',  badge: null },] : []),
+          { to: '/colleges?type=engineering', icon: Layers,     label: 'Engineering', description: 'IITs, NITs, Private colleges',    badge: null },
+          { to: '/colleges?type=medical',     icon: Award,      label: 'Medical',     description: 'AIIMS, Government & Private',     badge: null },
+          { to: '/colleges?type=management',  icon: TrendingUp, label: 'Management',  description: 'IIMs, Top B-Schools',             badge: null },
+          { to: '/colleges?type=arts',        icon: BookOpen,   label: 'Arts & Science',description:'Central & State universities',  badge: null },
         ],
       },
       {
         title: 'BY LOCATION',
         items: [
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?city=delhi',     icon: MapPin, label: 'Delhi NCR',  description: '200+ colleges', badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?city=bangalore', icon: MapPin, label: 'Bangalore',  description: '150+ colleges', badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?city=mumbai',    icon: MapPin, label: 'Mumbai',     description: '180+ colleges', badge: null },] : []),
-          ...(ENABLE_LISTINGS ? [{ to: '/colleges?city=pune',      icon: MapPin, label: 'Pune',       description: '120+ colleges', badge: null },] : []),
+          { to: '/colleges?city=delhi',     icon: MapPin, label: 'Delhi NCR',  description: 'Colleges in Delhi NCR',    badge: null },
+          { to: '/colleges?city=bangalore', icon: MapPin, label: 'Bangalore',  description: 'Colleges in Bangalore',    badge: null },
+          { to: '/colleges?city=mumbai',    icon: MapPin, label: 'Mumbai',     description: 'Colleges in Mumbai',       badge: null },
+          { to: '/colleges?city=pune',      icon: MapPin, label: 'Pune',       description: 'Colleges in Pune',         badge: null },
         ],
       },
       {
         title: 'ADMISSION HELP',
         items: [
-          ...(ENABLE_LISTINGS ? [{ to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Expert guidance', badge: null },] : []),
+          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Expert guidance', badge: null },
           { to: '/assessment', icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
         ],
       },
