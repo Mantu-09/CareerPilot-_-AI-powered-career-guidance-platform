@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "getting-first-internship",
     category: "Skills and Internships",
     description: "Actionable strategies for second-year Indian students to secure their first paid or unpaid internship, build a portfolio, and network effectively.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

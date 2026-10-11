@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "linkedin-profile-guide-students",
     category: "Skills and Internships",
     description: "How Indian college students can build a standout LinkedIn profile to attract recruiters, network with alumni, and find internships.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

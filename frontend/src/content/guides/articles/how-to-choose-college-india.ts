@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "how-to-choose-college-india",
     category: "Choosing a College",
     description: "A practical 12-point checklist to evaluate and choose the right Indian college, looking beyond just the brand name.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "fresher-resume-guide-india",
     category: "Resume and Interviews",
     description: "A complete guide to writing an ATS-friendly, impactful resume as a college fresher in India, even if you have no work experience.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

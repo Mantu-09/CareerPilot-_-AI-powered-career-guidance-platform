@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "choose-stream-after-class-10",
     category: "Choosing a Stream and Career",
     description: "A step-by-step framework for Indian students to choose between Science, Commerce, and Arts after Class 10 without peer pressure.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

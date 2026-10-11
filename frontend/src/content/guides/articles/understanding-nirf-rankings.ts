@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "understanding-nirf-rankings",
     category: "Choosing a College",
     description: "Demystifying the NIRF college rankings in India. Learn what the metrics mean and why undergraduate students shouldn't rely solely on them.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",
