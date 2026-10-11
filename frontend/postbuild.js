@@ -14,6 +14,7 @@ const path = require('path');
 
 const BASE_URL = 'https://careerpilot.software';
 const buildDir = path.join(__dirname, 'build');
+const ssrBuildDir = path.join(__dirname, 'build-ssr');
 const indexPath = path.join(buildDir, 'index.html');
 let html = fs.readFileSync(indexPath, 'utf8');
 
@@ -935,4 +936,147 @@ const rootHtml = buildRouteHtml(baseHtml, rootRoute, false);
 fs.writeFileSync(indexPath, rootHtml);
 console.log(`  ? Updated root: build/index.html    "${rootRoute.title}"`);
 
-console.log('\n? SEO prerendering complete! Static HTML generated for all public routes.\n');
+console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
+
+// ─────────────────────────────────────────────────────────────────────────────
+// F1 — SSR GUIDE PRERENDERING
+// Requires the SSR bundle built by: vite build --ssr src/entry-server.tsx --outDir build-ssr
+// Renders real React components (GuideArticlePage, GuidesIndexPage, GuideCategoryPage)
+// via renderToStaticMarkup, writes complete crawlable HTML per article.
+// ─────────────────────────────────────────────────────────────────────────────
+const ssrEntryPath = path.join(ssrBuildDir, 'entry-server.js');
+if (!fs.existsSync(ssrEntryPath)) {
+  console.warn('⚠️  SSR bundle not found at build-ssr/entry-server.js — skipping guide prerendering.');
+  console.warn('   Run: vite build --ssr src/entry-server.tsx --outDir build-ssr');
+} else {
+  console.log('\n🔄 Prerendering guide pages (SSR via React renderToStaticMarkup)...');
+  const { renderGuides } = require(ssrEntryPath);
+  const { articles, hub, categories } = renderGuides();
+
+  // ── Helper: build full HTML for a guide page ──────────────────────────────
+  function buildGuideHtml(baseHtml, opts) {
+    const {
+      path: routePath, title, description, datePublished, dateModified,
+      author, category, bodyHtml, schemaType
+    } = opts;
+
+    const canonical = BASE_URL + routePath;
+    let out = baseHtml;
+
+    // Head: title, description, canonical, OG, Twitter
+    out = out.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
+    out = out.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/, `<meta name="description" content="${description}" />`);
+    out = out.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${canonical}" />`);
+    out = out.replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/, `<meta property="og:title" content="${title}" />`);
+    out = out.replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/, `<meta property="og:description" content="${description}" />`);
+    out = out.replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/, `<meta property="og:url" content="${canonical}" />`);
+    out = out.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${title}" />`);
+    out = out.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${description}" />`);
+
+    // JSON-LD: Article + BreadcrumbList for articles; WebPage for hub/categories
+    let jsonLd = '';
+    if (schemaType === 'Article' && datePublished) {
+      const breadcrumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": BASE_URL + "/guides" },
+          { "@type": "ListItem", "position": 3, "name": category, "item": BASE_URL + "/guides/category/" + encodeURIComponent(category.toLowerCase()) },
+          { "@type": "ListItem", "position": 4, "name": title.replace(' | CareerPilot Guides', ''), "item": canonical }
+        ]
+      };
+      const article = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": title.replace(' | CareerPilot Guides', ''),
+        "description": description,
+        "author": { "@type": "Person", "name": author || "CareerPilot Editorial Team" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "CareerPilot",
+          "logo": { "@type": "ImageObject", "url": BASE_URL + "/logo-square.png" }
+        },
+        "datePublished": datePublished,
+        "dateModified": dateModified || datePublished,
+        "url": canonical,
+        "mainEntityOfPage": { "@type": "WebPage", "@id": canonical }
+      };
+      jsonLd = `<script type="application/ld+json">${JSON.stringify(breadcrumbs, null, 2)}</script>\n`
+             + `<script type="application/ld+json">${JSON.stringify(article, null, 2)}</script>`;
+    } else {
+      const webPage = {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": title,
+        "description": description,
+        "url": canonical,
+        "publisher": { "@type": "Organization", "name": "CareerPilot", "url": BASE_URL }
+      };
+      jsonLd = `<script type="application/ld+json">${JSON.stringify(webPage, null, 2)}</script>`;
+    }
+    out = out.replace('</head>', `${jsonLd}\n</head>`);
+
+    // Body: replace the generic app-shell in #root with the real SSR HTML.
+    // The SSR HTML IS the React component output — no separate bot block.
+    // React hydrates on the client without mismatch (same data, same component).
+    out = out.replace(
+      /<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/,
+      `<div id="root">${bodyHtml}</div>\n$1`
+    );
+    // Fallback: if pattern above doesn't match, try simpler replacement
+    if (out.includes('<div id="root"><div class="app-shell"')) {
+      out = out.replace(
+        /<div id="root"><div class="app-shell"[\s\S]*?<\/div>\s*<\/div>/,
+        `<div id="root">${bodyHtml}</div>`
+      );
+    }
+
+    return out;
+  }
+
+  // ── Hub page ──────────────────────────────────────────────────────────────
+  {
+    const dir = path.join(buildDir, 'guides');
+    fs.mkdirSync(dir, { recursive: true });
+    const hubHtml = buildGuideHtml(baseHtml, {
+      path: '/guides', title: hub.title, description: hub.description,
+      bodyHtml: hub.bodyHtml, schemaType: 'WebPage',
+    });
+    fs.writeFileSync(path.join(dir, 'index.html'), hubHtml);
+    console.log(`  ✅ SSR: build/guides/index.html  "${hub.title}"`);
+  }
+
+  // ── Category pages ────────────────────────────────────────────────────────
+  for (const cat of categories) {
+    // path is /guides/category/choosing-a-stream-and-career (URL-encoded)
+    const catDir = path.join(buildDir, cat.path);
+    fs.mkdirSync(catDir, { recursive: true });
+    const catHtml = buildGuideHtml(baseHtml, {
+      path: cat.path, title: cat.title, description: cat.description,
+      bodyHtml: cat.bodyHtml, schemaType: 'WebPage',
+    });
+    fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
+    console.log(`  ✅ SSR: build${cat.path}/index.html  "${cat.title}"`);
+  }
+
+  // ── Article pages ─────────────────────────────────────────────────────────
+  for (const art of articles) {
+    const artDir = path.join(buildDir, 'guides', art.slug);
+    fs.mkdirSync(artDir, { recursive: true });
+    const artHtml = buildGuideHtml(baseHtml, {
+      path: art.path, title: art.title, description: art.description,
+      datePublished: art.datePublished, dateModified: art.dateModified,
+      author: art.author, category: art.category,
+      bodyHtml: art.bodyHtml, schemaType: 'Article',
+    });
+    fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
+    // Verify word count in rendered body
+    const bodyText = art.bodyHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const wordCount = bodyText.split(' ').filter(Boolean).length;
+    console.log(`  ✅ SSR: build/guides/${art.slug}/index.html  ~${wordCount} words  "${art.title}"`);
+  }
+
+  console.log(`\n✅ Guide SSR complete: ${articles.length} articles + 1 hub + ${categories.length} category pages rendered.\n`);
+}
+
