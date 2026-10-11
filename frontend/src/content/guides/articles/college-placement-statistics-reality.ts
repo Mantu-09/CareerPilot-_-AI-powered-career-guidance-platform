@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "college-placement-statistics-reality",
     category: "Choosing a College",
     description: "Learn how to decode college placement reports in India, spot inflated salary packages, and understand the difference between average and median CTC.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

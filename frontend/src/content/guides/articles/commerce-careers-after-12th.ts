@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "commerce-careers-after-12th",
     category: "Choosing a Stream and Career",
     description: "Discover high-paying and diverse career options for Commerce students beyond traditional Chartered Accountancy.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

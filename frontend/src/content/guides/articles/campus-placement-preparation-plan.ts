@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "campus-placement-preparation-plan",
     category: "Resume and Interviews",
     description: "A structured 12-week preparation roadmap to crack campus placements in India, covering aptitude, technical revision, and mock interviews.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",

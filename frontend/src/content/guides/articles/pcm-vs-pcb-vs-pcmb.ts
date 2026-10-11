@@ -6,7 +6,7 @@ export const article: GuideArticle = {
     slug: "pcm-vs-pcb-vs-pcmb",
     category: "Choosing a Stream and Career",
     description: "Confused between PCM, PCB, and PCMB? Understand the subjects, workload, and exclusive career paths for each Science stream combination.",
-    status: 'draft',
+    status: 'published',
     datePublished: "2026-10-10",
     dateModified: "2026-10-10",
     author: "CareerPilot Editorial Team",
