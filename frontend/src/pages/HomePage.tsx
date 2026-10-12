@@ -170,7 +170,7 @@ const HomePage: React.FC = () => {
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6">
                 <Sparkles className="w-4 h-4" />
-                #1 Career Guidance Platform in India
+                AI Career Guidance for Indian Students
               </div>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white leading-tight mb-6">
