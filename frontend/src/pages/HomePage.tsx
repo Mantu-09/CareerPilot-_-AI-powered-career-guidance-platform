@@ -277,8 +277,8 @@ const HomePage: React.FC = () => {
                   <Star className="w-6 h-6 text-green-600 dark:text-green-400" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-800 dark:text-gray-100">4.9 Rating</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">10k+ Reviews</p>
+                  <p className="font-semibold text-gray-800 dark:text-gray-100">Free Platform</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">No sign-up fee</p>
                 </div>
               </div>
 
@@ -288,8 +288,8 @@ const HomePage: React.FC = () => {
                   <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-800 dark:text-gray-100">500+ Mentors</p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">Ready to help</p>
+                  <p className="font-semibold text-gray-800 dark:text-gray-100">AI-Powered</p>
+                  <p className="text-sm text-gray-500 dark:text-gray-400">Career assessment</p>
                 </div>
               </div>
             </div>

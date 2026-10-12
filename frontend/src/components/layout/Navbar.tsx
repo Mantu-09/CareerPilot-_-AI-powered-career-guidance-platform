@@ -467,11 +467,8 @@ const Navbar: React.FC = () => {
                       {menuConfig.services.sections[0].linkText}
                     </Link>
                     <div className="mt-6 p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800/50">
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
-                        <span className="text-xs font-semibold text-slate-700 dark:text-slate-200">4.9 Rating</span>
-                      </div>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Trusted by 50,000+ students across India</p>
+                      <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">AI-Powered Career Guidance</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Free platform for Indian students exploring career paths</p>
                     </div>
                   </div>
                 )}
