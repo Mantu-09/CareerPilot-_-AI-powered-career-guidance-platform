@@ -343,14 +343,12 @@ const PrivacyPolicyPage: React.FC = () => {
                 raise complaints about privacy practices or data handling:
               </p>
               <div className="space-y-3 text-sm">
-                {/* TODO_FROM_OWNER: Replace with real Grievance Officer name and official address */}
+                {/* Grievance Officer — solo founder, CareerPilot */}
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700">
                   <p className="font-semibold text-gray-900 dark:text-white mb-2">Grievance Officer</p>
-                  <p className="text-gray-500 dark:text-gray-400 italic text-xs mb-3">
-                    [TODO_FROM_OWNER: Full name of Grievance Officer to be added]
-                  </p>
-                  <p className="text-gray-500 dark:text-gray-400 italic text-xs mb-3">
-                    [TODO_FROM_OWNER: Registered business address to be added]
+                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-1">Mantu Kumar</p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-3">
+                    CareerPilot (Sole Proprietor), India
                   </p>
                   <a href="mailto:grievance@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline block">
                     grievance@careerpilot.software

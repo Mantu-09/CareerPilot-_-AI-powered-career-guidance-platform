@@ -278,6 +278,11 @@ const PapersPage: React.FC = () => {
               Choose your category to find previous year papers quickly. 
               Practice with real exam papers and ace your exams!
             </p>
+            <p className="text-xs text-indigo-200 mt-3 max-w-2xl mx-auto">
+              Papers sourced from official exam boards and public repositories.
+              If you believe any content infringes your copyright, please{' '}
+              <a href="/copyright" className="underline text-indigo-100 hover:text-white">submit a takedown notice</a>.
+            </p>
           </div>
         </div>
 
