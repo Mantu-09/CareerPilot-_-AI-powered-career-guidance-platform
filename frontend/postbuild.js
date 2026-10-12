@@ -135,6 +135,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/colleges',
+    noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'College Finder India | Compare Top Colleges',
     description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -152,6 +153,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/teachers',
+    noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Teacher Directory | Find Verified Tutors Near You',
     description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
@@ -185,6 +187,7 @@ const PUBLIC_ROUTES = [
   },
   {
     path: '/counselors',
+    noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
     title: 'Counselor Connect | Book Expert Career Counselors',
     description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
     ogImage: `${BASE_URL}/og-image-counselors.png`,
@@ -801,6 +804,8 @@ ${items}
  * Replaces the generic shell tags with per-page values.
  */
 function buildRouteHtml(baseHtml, route, noindex = false) {
+  // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
+  const effectiveNoindex = noindex || (route.noindex === true);
   const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
   const ogImage = route.ogImage || DEFAULT_OG_IMAGE;
 
@@ -867,14 +872,14 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   );
 
   // Add/replace robots meta
-  if (noindex) {
+  if (effectiveNoindex) {
     // Remove existing robots tag and insert noindex
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
     out = out.replace('</head>', `  <meta name="robots" content="noindex,nofollow" />\n</head>`);
   }
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
-  if (!noindex && route.schema) {
+  if (!effectiveNoindex && route.schema) {
     const schemas = Array.isArray(route.schema) ? route.schema : [route.schema];
     const schemaTags = schemas
       .map(s => `<script type="application/ld+json">${JSON.stringify(s, null, 2)}</script>`)
@@ -885,7 +890,7 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
 
       // ANTI-CLOAKING: Injecting visible SEO content inside #root.
     let seoInjection = '';
-    if (!noindex && (route.h1 || route.bodyContent)) {
+    if (!effectiveNoindex && (route.h1 || route.bodyContent)) {
       const h1Tag = route.h1 ? '<h1 class="text-2xl font-bold text-gray-900 mb-3 leading-snug">' + route.h1 + '</h1>' : '';
       const bodySection = '<section style="padding:40px 16px 32px;background:#f8fafc;border-top:1px solid #e2e8f0" aria-label="' + (route.h1 || 'Page information') + '">' +
         '<div style="max-width:900px;margin:0 auto">' +
