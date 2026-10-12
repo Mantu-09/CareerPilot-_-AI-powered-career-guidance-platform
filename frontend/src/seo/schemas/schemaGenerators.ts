@@ -539,12 +539,6 @@ export function getSoftwareApplicationSchema() {
       'price': '0',
       'priceCurrency': 'INR'
     },
-    'aggregateRating': {
-      '@type': 'AggregateRating',
-      'ratingValue': '4.8',
-      'reviewCount': '2000',
-      'bestRating': '5'
-    },
     'description': 'AI-powered career guidance platform for Indian students. Find colleges, tutors, jobs, and plan your career.',
     'url': 'https://careerpilot.software',
     'screenshot': 'https://careerpilot.software/og-image-default.png',
