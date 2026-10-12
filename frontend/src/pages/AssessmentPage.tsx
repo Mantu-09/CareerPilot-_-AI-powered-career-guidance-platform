@@ -154,10 +154,10 @@ const AssessmentPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: '100K+', label: 'Assessments Completed' },
-              { value: '95%', label: 'User Satisfaction' },
-              { value: '500+', label: 'Career Paths Mapped' },
-              { value: '50+', label: 'Expert Counselors' }
+              { value: 'Free', label: 'Psychometric Assessment' },
+              { value: 'AI', label: 'Career Matching' },
+              { value: '50+', label: 'Career Paths Covered' },
+              { value: '10+', label: 'Subject Streams' }
             ].map((stat, index) => (
               <motion.div
                 key={index}

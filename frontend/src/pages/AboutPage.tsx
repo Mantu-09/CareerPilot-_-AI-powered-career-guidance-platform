@@ -51,7 +51,7 @@ const AboutPage: React.FC = () => {
     { year: 'Jun 2025', title: '🚀 First Launch (Beta)', description: 'Launched the first working version with core features: Teacher Listings, Career Counselor Directory, and the AI Career Guide chatbot.' },
     { year: 'Aug 2025', title: '🏠 PG & Hostel Finder', description: 'Added the Accommodation module to help students moving to new cities find verified PG and hostel options — a real need seen among LPU peers.' },
     { year: 'Oct 2025', title: '📚 College Finder & Assessment', description: 'Launched the College Finder and Career Assessment tools, allowing students to explore institutions and understand their own strengths scientifically.' },
-    { year: '2026', title: '🌱 Growing & Improving', description: 'Continuously improving the platform based on real user feedback. Adding more features, fixing bugs, and working towards making CareerPilot the #1 career guidance platform for Indian students.' }
+    { year: '2026', title: '🌱 Growing & Improving', description: 'Continuously improving the platform based on real user feedback. Adding more features, fixing bugs, and working towards making CareerPilot the most useful career guidance platform for Indian students.' }
   ];
 
   return (
