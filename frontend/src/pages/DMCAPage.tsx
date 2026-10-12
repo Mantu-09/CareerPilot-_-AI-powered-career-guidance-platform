@@ -171,10 +171,9 @@ const DMCAPage: React.FC = () => {
               </h2>
               <p className="text-sm mb-4">Send all copyright notices to our designated agent:</p>
               <div className="space-y-2 text-sm">
-                {/* TODO_FROM_OWNER: Replace with real legal entity name and registered address */}
-                <p className="text-gray-500 dark:text-gray-400 text-xs italic">
-                  [TODO_FROM_OWNER: Legal entity name and registered business address to be added here]
-                </p>
+                {/* Designated agent — solo founder, CareerPilot */}
+                <p className="text-gray-700 dark:text-gray-300 text-sm font-medium">Mantu Kumar</p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">CareerPilot (Sole Proprietor), India</p>
                 <a href="mailto:copyright@careerpilot.software" className="flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium">
                   <Mail className="w-4 h-4" />
                   copyright@careerpilot.software

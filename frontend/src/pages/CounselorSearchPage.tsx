@@ -436,10 +436,10 @@ const CounselorSearchPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {[
-              { value: '500+', label: 'Certified Counselors' },
-              { value: '50K+', label: 'Students Guided' },
-              { value: '4.8', label: 'Average Rating' },
-              { value: '98%', label: 'Satisfaction Rate' }
+              { value: 'Free', label: 'Initial Consultation' },
+              { value: 'AI', label: 'Smart Matching' },
+              { value: 'India', label: 'Nationwide Coverage' },
+              { value: '24/7', label: 'Platform Access' }
             ].map((stat, index) => (
               <motion.div
                 key={index}
