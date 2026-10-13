@@ -21,7 +21,7 @@ export const getAllJobs = async (req: Request, res: Response) => {
   try {
     const { 
       page = 1, 
-      limit = 20, 
+      limit = 500, 
       status, 
       type, 
       category,
@@ -371,7 +371,7 @@ export const getActiveJobs = async (req: Request, res: Response) => {
   try {
     const { 
       page = 1, 
-      limit = 20, 
+      limit = 500, 
       type,
       category,
       location,

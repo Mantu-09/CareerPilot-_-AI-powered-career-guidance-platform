@@ -162,11 +162,11 @@ const InternshipJobManagement: React.FC = () => {
       const token = localStorage.getItem('token');
       const headers = { 'Authorization': `Bearer ${token}` };
       if (activeTab === 'jobs') {
-        const r = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/all`, { headers });
+        const r = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/all?limit=1000&page=1`, { headers });
         const d = await r.json();
         if (d.success) setJobs(d.data.jobs);
       } else if (activeTab === 'applications') {
-        const r = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/applications`, { headers });
+        const r = await fetch(`${API_BASE_URL}/api/v1/jobs/admin/applications?limit=1000&page=1`, { headers });
         const d = await r.json();
         if (d.success) setApplications(d.data.applications);
       } else if (activeTab === 'stats') {
