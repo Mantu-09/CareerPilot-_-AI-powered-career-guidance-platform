@@ -178,6 +178,8 @@ const JobsPage: React.FC = () => {
       if (filterType) params.append('type', filterType);
       if (filterLocation) params.append('locationType', filterLocation);
       if (filterExperience) params.append('experience', filterExperience);
+      params.append('limit', '1000');
+      params.append('page', '1');
 
       const response = await fetch(`${API_BASE_URL}/api/v1/jobs/public?${params}`);
       const data = await response.json();
