@@ -5,7 +5,7 @@ import {
   Eye, Lock, ChevronLeft, Loader2, BookOpen, Calendar, Globe
 } from 'lucide-react';
 import notesApi, { Note, NoteFilters, NoteSubject, NotesPagination } from '../services/notesApi';
-import { getSEOMetadata, useSEO } from '../seo';
+import { getSEOMetadata, useSEO, SEOHead } from '../seo';
 
 // ─── Skeleton ─────────────────────────────────────────────────────────────────
 const SkeletonNoteCard = () => (
@@ -158,6 +158,7 @@ const NotesStreamPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [streamName, setStreamName] = useState('');
+  const [streamNotFound, setStreamNotFound] = useState(false);
   const [subjects, setSubjects] = useState<NoteSubject[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [pagination, setPagination] = useState<NotesPagination | null>(null);
@@ -189,8 +190,8 @@ const NotesStreamPage: React.FC = () => {
         setStreamName(stream.name);
         setSubjects(subs);
       })
-      .catch(() => navigate('/notes', { replace: true }));
-  }, [slug, navigate]);
+      .catch(() => setStreamNotFound(true));
+  }, [slug]);
 
   // Load notes (whenever filters change)
   const fetchNotes = useCallback(() => {
@@ -233,6 +234,30 @@ const NotesStreamPage: React.FC = () => {
   };
 
   const hasActiveFilters = !!(search || subjectFilter || semesterFilter || (sortFilter && sortFilter !== 'newest'));
+
+  // Unknown stream slug → show a noindex not-found page
+  if (streamNotFound) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center text-center p-8 bg-gray-50 dark:bg-gray-900">
+        <SEOHead
+          title="Notes Stream Not Found — CareerPilot"
+          description="The notes stream you requested does not exist."
+          noindex
+        />
+        <BookOpen size={64} className="text-gray-300 dark:text-gray-600 mb-6" />
+        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Stream Not Found</h1>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">
+          The notes stream <code className="bg-gray-100 dark:bg-gray-800 px-1 rounded text-sm">{slug}</code> does not exist.
+        </p>
+        <Link
+          to="/notes"
+          className="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-semibold transition-colors"
+        >
+          Browse All Notes
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">

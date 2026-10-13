@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import papersApi, { Paper, Board, Subject } from '../services/papersApi';
 import examApi from '../services/examApi';
+import { SEOHead } from '../seo';
 
 // ─── Category Config ──────────────────────────────────────────────────────────
 const CATEGORY_CONFIG: Record<string, {
@@ -503,7 +504,34 @@ const PapersCategoryPage: React.FC = () => {
   const { category = 'school' } = useParams<{ category: string }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const config = CATEGORY_CONFIG[category] || CATEGORY_CONFIG.school;
+
+  // Guard: unknown category → render a proper not-found page with noindex
+  if (!CATEGORY_CONFIG[category]) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center text-center p-8 bg-gray-50 dark:bg-gray-900">
+        <SEOHead
+          title="Page Not Found — CareerPilot"
+          description="The papers category you requested does not exist."
+          noindex
+        />
+        <FileText size={64} className="text-gray-300 dark:text-gray-600 mb-6" />
+        <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-3">Category Not Found</h1>
+        <p className="text-gray-500 dark:text-gray-400 mb-6">
+          The papers category <code className="bg-gray-100 dark:bg-gray-800 px-1 rounded text-sm">{category}</code> does not exist.
+          <br />
+          Please choose one of: School, College, or Competitive.
+        </p>
+        <a
+          href="/papers"
+          className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold transition-colors"
+        >
+          Browse All Papers
+        </a>
+      </div>
+    );
+  }
+
+  const config = CATEGORY_CONFIG[category];
 
   const [papers, setPapers] = useState<Paper[]>([]);
   const [loading, setLoading] = useState(true);
