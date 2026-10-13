@@ -64,10 +64,16 @@ const APP_ROUTES = [
   '/coaching',
   '/exam-calendar',
   '/papers',
-  '/papers/:id',
-  '/papers/category/:cat',
+  '/papers/school',
+  '/papers/college',
+  '/papers/competitive',
+  '/papers/group/create',
+  '/papers/group/:id',
+  '/papers/exam/:attemptId',
+  '/papers/exam/:attemptId/result',
   '/notes',
   '/notes/:slug',
+  '/notes/:slug/:id',
   '/paper-requests',
 
   // ── Assessment ───────────────────────────────────────────
@@ -199,6 +205,18 @@ if (liveIdx !== -1) {
     { url: '/', expect: 200 },
     { url: '/guides', expect: 200 },
     { url: '/privacy-policy', expect: 200 },
+    { url: '/papers', expect: 200 },
+    { url: '/notes', expect: 200 },
+    // Papers — valid categories → 200
+    { url: '/papers/school', expect: 200 },
+    { url: '/papers/college', expect: 200 },
+    { url: '/papers/competitive', expect: 200 },
+    // Papers — fake ID → must 404 (no longer caught by catch-all)
+    { url: '/papers/fake-id-123', expect: 404 },
+    // Notes — valid dynamic slug → 200 (client-side noindex when not found)
+    { url: '/notes/engineering', expect: 200 },
+    // Notes — fake slug → 200 + client-side noindex (dynamic, cannot enumerate)
+    { url: '/notes/fake-slug', expect: 200 },
     // Dynamic routes — expect 200
     { url: '/guides/choose-stream-after-class-10', expect: 200 },
     { url: '/colleges/fake-test-id', expect: 200 }, // React renders not-found state
@@ -207,6 +225,8 @@ if (liveIdx !== -1) {
     { url: '/abcdef123/nope', expect: 404 },
     { url: '/guides/fake-article-slug-xyz', expect: 404 },
     { url: '/colleges/a/b/c/d', expect: 404 },
+    { url: '/papers/fake-id-123', expect: 404 },   // duplicate for clarity
+    { url: '/papers/a/b/c', expect: 404 },
     // Redirects
     { url: '/privacy', expect: 301 },
     { url: '/dmca', expect: 301 },
