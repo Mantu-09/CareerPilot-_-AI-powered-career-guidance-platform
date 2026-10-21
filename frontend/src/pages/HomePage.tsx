@@ -458,7 +458,7 @@ const HomePage: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">Dr. Deepika Keshri</p>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">Dr. Deepika</p>
                     <span className="w-3.5 h-3.5 bg-primary-100 dark:bg-primary-900/60 text-primary-600 rounded-full flex items-center justify-center text-[9px] font-bold">✓</span>
                   </div>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400">Senior IIT-JEE Mentor</p>
