@@ -40,10 +40,10 @@ const selfPromoAds: Ad[] = [
     description: 'Get instant, personalized career answers powered by AI. Ask anything about courses, exams, or career paths!',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Try AI Guide',
-    ctaLink: '/chatbot',
+    ctaLink: '/ai-chat',
     sponsor: 'CareerPilot',
-    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=6366f1&color=fff&size=32',
-    bgGradient: 'from-violet-600 via-purple-600 to-indigo-700',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=4f46e5&color=fff&size=32',
+    bgGradient: 'from-slate-900 via-indigo-950 to-slate-900',
     badge: 'NEW',
     rating: 4.9
   },
@@ -56,8 +56,8 @@ const selfPromoAds: Ad[] = [
     ctaText: 'Find Teachers',
     ctaLink: '/teachers',
     sponsor: 'CareerPilot',
-    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=0891b2&color=fff&size=32',
-    bgGradient: 'from-blue-600 via-cyan-600 to-teal-500',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=0f766e&color=fff&size=32',
+    bgGradient: 'from-slate-900 via-slate-800 to-teal-950',
     badge: 'TRENDING',
     rating: 4.8
   },
@@ -70,8 +70,8 @@ const selfPromoAds: Ad[] = [
     ctaText: 'Browse PGs',
     ctaLink: '/accommodation',
     sponsor: 'CareerPilot',
-    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=10b981&color=fff&size=32',
-    bgGradient: 'from-emerald-500 via-green-600 to-teal-600',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=059669&color=fff&size=32',
+    bgGradient: 'from-slate-900 via-slate-800 to-emerald-950',
     badge: 'VERIFIED',
   },
   {
@@ -83,7 +83,7 @@ const selfPromoAds: Ad[] = [
     ctaText: 'Start Free Test',
     ctaLink: '/assessment',
     sponsor: 'CareerPilot',
-    bgGradient: 'from-orange-500 via-rose-500 to-pink-600',
+    bgGradient: 'from-slate-900 via-slate-800 to-purple-950',
     badge: 'FREE',
     discount: '₹999 Value'
   },
@@ -96,8 +96,8 @@ const selfPromoAds: Ad[] = [
     ctaText: 'Explore Colleges',
     ctaLink: '/colleges',
     sponsor: 'CareerPilot',
-    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=f59e0b&color=fff&size=32',
-    bgGradient: 'from-amber-500 via-orange-600 to-red-600',
+    sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=d97706&color=fff&size=32',
+    bgGradient: 'from-slate-900 via-slate-800 to-indigo-950',
     badge: 'POPULAR',
     rating: 4.7
   }
@@ -472,31 +472,37 @@ const AdBanner: React.FC<AdBannerProps> = ({
   // Grid variant - Multiple mini ads
   if (variant === 'grid') {
     return (
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {miniAds.map((ad) => (
           <motion.a
             key={ad.id}
             href={ad.ctaLink}
-            whileHover={{ scale: 1.02 }}
+            whileHover={{ y: -3 }}
             whileTap={{ scale: 0.98 }}
-            className={`relative p-3 sm:p-4 bg-gradient-to-br ${ad.bgGradient} rounded-xl overflow-hidden group min-h-[120px] sm:min-h-[140px] flex flex-col`}
+            className="relative p-4 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700/80 rounded-xl shadow-card hover:shadow-card-hover hover:border-primary-300 dark:hover:border-primary-600 transition-all group flex flex-col justify-between"
           >
-            {/* Label */}
-            <span className="absolute top-2 left-2 px-1.5 py-0.5 bg-black/30 backdrop-blur-sm text-white/70 text-[8px] font-medium rounded-full">
-              {isSelfPromo ? '✨' : 'Ad'}
-            </span>
-
-            <div className="mt-5 sm:mt-6 flex-1 flex flex-col">
-              <h4 className="text-white font-semibold text-xs sm:text-sm mb-1 leading-tight">{ad.title}</h4>
-              <p className="text-white/70 text-[10px] sm:text-xs mb-2 line-clamp-2 flex-1">{ad.description}</p>
-              <span className="inline-flex items-center gap-1 text-white text-[10px] sm:text-xs font-medium group-hover:gap-2 transition-all">
-                {ad.ctaText}
-                <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+            <div className="flex items-center justify-between mb-2">
+              <span className="w-2 h-2 rounded-full bg-primary-500" />
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">
+                {ad.sponsor || 'CareerPilot'}
               </span>
             </div>
 
-            {/* Sponsor */}
-            <p className="text-white/50 text-[8px] sm:text-[10px] mt-1.5 sm:mt-2">{ad.sponsor}</p>
+            <div className="flex-1 my-1">
+              <h4 className="text-slate-900 dark:text-white font-semibold text-sm mb-1 leading-snug group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                {ad.title}
+              </h4>
+              <p className="text-slate-500 dark:text-slate-400 text-xs line-clamp-2 leading-relaxed">
+                {ad.description}
+              </p>
+            </div>
+
+            <div className="mt-3 pt-2 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+              <span className="text-xs font-medium text-primary-600 dark:text-primary-400 flex items-center gap-1 group-hover:gap-1.5 transition-all">
+                {ad.ctaText}
+                <ArrowRight className="w-3 h-3" />
+              </span>
+            </div>
           </motion.a>
         ))}
       </div>
@@ -606,35 +612,34 @@ const AdBanner: React.FC<AdBannerProps> = ({
   if (variant === 'sticky') {
     return (
       <div
-        className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-1.5 sm:py-2 px-3 sm:px-4 ad-sticky-placeholder"
+        className="bg-slate-900 border-b border-slate-800 py-2 px-3 sm:px-4 ad-sticky-placeholder"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 bg-white dark:bg-gray-800/20 text-white text-xs font-bold rounded-full flex-shrink-0">
-              <Zap className="w-3 h-3" />
+            <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 bg-primary-500/20 text-primary-300 border border-primary-500/30 text-[10px] font-bold rounded-full flex-shrink-0">
+              <Zap className="w-3 h-3 text-amber-400" />
               NEW
             </span>
-            <p className="text-white text-xs sm:text-sm font-medium truncate">
-              <span className="hidden md:inline">🎉 {isSelfPromo ? 'Discover Your Career Path: ' : 'Special Launch Offer: '}</span>
-              <span className="md:hidden">🎉 </span>
+            <p className="text-slate-300 text-xs sm:text-sm font-medium truncate">
+              <span className="hidden md:inline font-semibold text-white">{isSelfPromo ? 'Discover Your Career Path: ' : 'Special Offer: '}</span>
               {isSelfPromo 
                 ? 'Take our free AI-powered Career Assessment now!'
-                : 'Get 50% off on premium courses!'}
+                : 'Get 50% off on premium mentorship!'}
             </p>
           </div>
           <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
             <a
               href={isSelfPromo ? '/assessment' : '/premium'}
-              className="px-2 sm:px-3 py-0.5 sm:py-1 bg-white dark:bg-gray-800 text-indigo-600 dark:text-indigo-400 text-[10px] sm:text-xs font-bold rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all whitespace-nowrap"
+              className="px-3 py-1 bg-primary-600 hover:bg-primary-500 text-white text-xs font-semibold rounded-lg transition-all whitespace-nowrap shadow-sm hover:shadow"
             >
               {isSelfPromo ? 'Start Free' : 'Claim Now'}
             </a>
             {showClose && (
               <button
                 onClick={() => setIsVisible(false)}
-                className="p-0.5 sm:p-1 text-white/70 hover:text-white transition-all"
+                className="p-1 text-slate-400 hover:text-white transition-all rounded-md"
               >
-                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             )}
           </div>

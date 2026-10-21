@@ -204,8 +204,10 @@ const Navbar: React.FC = () => {
     <>
       {/* ── Header ── */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 bg-white dark:bg-gray-900 transition-shadow duration-200 ${
-          scrolled ? 'shadow-md dark:shadow-gray-900/60' : 'border-b border-slate-100 dark:border-gray-800'
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-navbar border-b border-slate-100/50 dark:border-slate-800/50'
+            : 'bg-white dark:bg-gray-900 border-b border-slate-100 dark:border-gray-800'
         }`}
       >
         {/* Announcement bar */}
@@ -305,7 +307,7 @@ const Navbar: React.FC = () => {
               {/* AI Guide pill */}
               <Link
                 to="/ai-chat"
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition-colors"
+                className="flex items-center gap-1.5 px-3.5 py-2 border border-primary-200 dark:border-primary-700/60 text-primary-700 dark:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-950/30 rounded-xl text-sm font-medium transition-all duration-200"
               >
                 <Bot className="w-4 h-4" />
                 AI Guide

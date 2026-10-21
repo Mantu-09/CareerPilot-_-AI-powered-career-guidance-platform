@@ -1,4 +1,4 @@
-﻿/* Google Fonts REMOVED â€” was causing 1.5-2s FCP waterfall on mobile 3G.
+/* Google Fonts REMOVED â€” was causing 1.5-2s FCP waterfall on mobile 3G.
    System fonts used on mobile. Inter loaded post-paint on desktop via index.html JS.
    Mapbox CSS removed from global bundle â€” load it in map components only. */
 
@@ -163,80 +163,123 @@ html {
 
 /* Custom Component Styles */
 @layer components {
+  /* ── Buttons ──────────────────────────────────────────────────────── */
   .btn-primary {
-    @apply px-6 py-3 bg-gradient-to-r from-primary-600 to-primary-700 text-white font-semibold rounded-xl 
-           shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300
-           focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-800;
+    @apply relative px-6 py-3 bg-primary-600 hover:bg-primary-700 active:bg-primary-800
+           text-white font-semibold rounded-xl
+           shadow-card hover:shadow-card-hover
+           transform hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200
+           focus:outline-none focus:ring-4 focus:ring-primary-300 dark:focus:ring-primary-800
+           overflow-hidden;
   }
 
   .btn-secondary {
-    @apply px-6 py-3 bg-white dark:bg-gray-800 text-primary-700 dark:text-primary-400 font-semibold rounded-xl 
-           border-2 border-primary-200 dark:border-primary-700
-           hover:bg-primary-50 dark:hover:bg-gray-700 hover:border-primary-300 dark:hover:border-primary-600 
-           transform hover:-translate-y-0.5 transition-all duration-300 
-           focus:outline-none focus:ring-4 focus:ring-primary-100 dark:focus:ring-primary-900;
+    @apply px-6 py-3 bg-white dark:bg-gray-900 text-primary-700 dark:text-primary-400
+           font-semibold rounded-xl
+           border border-slate-200 dark:border-slate-700
+           hover:bg-primary-50 dark:hover:bg-slate-800
+           hover:border-primary-300 dark:hover:border-primary-600
+           transform hover:-translate-y-0.5 active:translate-y-0
+           transition-all duration-200
+           focus:outline-none focus:ring-4 focus:ring-primary-100 dark:focus:ring-primary-900
+           shadow-card;
+  }
+
+  .btn-ghost {
+    @apply px-5 py-2.5 text-slate-600 dark:text-slate-300 font-medium rounded-xl
+           hover:text-slate-900 dark:hover:text-white
+           hover:bg-slate-100 dark:hover:bg-slate-800
+           transition-all duration-200;
   }
 
   .btn-teal {
-    @apply px-6 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white font-semibold rounded-xl 
-           shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-300
+    @apply px-6 py-3 bg-gradient-to-r from-secondary-500 to-secondary-600 text-white font-semibold rounded-xl
+           shadow-card hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200
            focus:outline-none focus:ring-4 focus:ring-secondary-300 dark:focus:ring-secondary-800;
   }
 
+  /* ── Cards ────────────────────────────────────────────────────────── */
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 transition-all duration-300 
-           hover:shadow-lg hover:-translate-y-1 dark:shadow-gray-900/30;
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-card p-6
+           border border-slate-100 dark:border-slate-700
+           transition-all duration-200;
   }
 
   .card-hover {
-    @apply bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 transition-all duration-300 
-           hover:shadow-xl hover:-translate-y-2 cursor-pointer dark:shadow-gray-900/30;
+    @apply bg-white dark:bg-slate-800 rounded-2xl shadow-card p-6
+           border border-slate-100 dark:border-slate-700
+           hover:shadow-card-hover hover:-translate-y-1
+           hover:border-primary-300 dark:hover:border-primary-600
+           cursor-pointer transition-all duration-200;
   }
 
+  /* ── Inputs ───────────────────────────────────────────────────────── */
   .input-field {
-    @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700
            rounded-xl text-base text-gray-700 dark:text-gray-200
-           placeholder-gray-400 dark:placeholder-gray-500 
-           focus:outline-none focus:ring-4 focus:ring-primary-100 dark:focus:ring-primary-900/50
-           focus:border-primary-400 dark:focus:border-primary-500 transition-all duration-300;
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-primary-400 dark:focus:ring-primary-600
+           focus:border-primary-500 dark:focus:border-primary-500
+           transition-all duration-200;
   }
 
   .input-field-teal {
-    @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 
+    @apply w-full px-4 py-3 bg-gray-50 dark:bg-slate-800
+           border border-slate-200 dark:border-slate-700
            rounded-xl text-base text-gray-700 dark:text-gray-200
-           placeholder-gray-400 dark:placeholder-gray-500 
-           focus:outline-none focus:ring-4 focus:ring-secondary-100 dark:focus:ring-secondary-900/50
-           focus:border-secondary-400 dark:focus:border-secondary-500 transition-all duration-300;
+           placeholder-gray-400 dark:placeholder-gray-500
+           focus:outline-none focus:ring-2 focus:ring-secondary-400 dark:focus:ring-secondary-600
+           focus:border-secondary-500 dark:focus:border-secondary-500
+           transition-all duration-200;
   }
 
+  /* ── Typography ───────────────────────────────────────────────────── */
   .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-accent-600 
-           dark:from-primary-400 dark:to-accent-400;
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-r from-primary-600 to-violet-600
+           dark:from-primary-400 dark:to-violet-400;
   }
 
   .gradient-text-teal {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary-600 to-primary-600
+    @apply bg-clip-text text-transparent
+           bg-gradient-to-r from-secondary-600 to-primary-600
            dark:from-secondary-400 dark:to-primary-400;
   }
 
-  .glass-card {
-    @apply bg-white/70 dark:bg-gray-800/70 backdrop-blur-lg rounded-2xl shadow-soft 
-           border border-white/20 dark:border-gray-700/30;
-  }
-
-  .nav-link {
-    @apply relative px-4 py-2 text-gray-600 dark:text-gray-300 font-medium transition-colors duration-300
-           hover:text-primary-600 dark:hover:text-primary-400 after:absolute after:bottom-0 after:left-0 after:w-0 
-           after:h-0.5 after:bg-primary-600 dark:after:bg-primary-400 after:transition-all after:duration-300
-           hover:after:w-full;
-  }
-
   .section-heading {
-    @apply text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-4;
+    @apply text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4
+           tracking-tight;
   }
 
   .section-subheading {
-    @apply text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto;
+    @apply text-lg text-slate-500 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed;
+  }
+
+  /* ── Misc ─────────────────────────────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-lg rounded-2xl shadow-card
+           border border-white/20 dark:border-slate-700/30;
+  }
+
+  .nav-link {
+    @apply relative px-4 py-2 text-slate-600 dark:text-slate-300 font-medium transition-colors duration-200
+           hover:text-primary-600 dark:hover:text-primary-400
+           after:absolute after:bottom-0 after:left-0 after:w-0
+           after:h-0.5 after:bg-primary-600 dark:after:bg-primary-400 after:transition-all after:duration-200
+           hover:after:w-full;
+  }
+
+  /* Icon container: unified indigo style to replace the rainbow gradient icons */
+  .icon-container {
+    @apply w-12 h-12 rounded-xl bg-primary-50 dark:bg-slate-800
+           flex items-center justify-center flex-shrink-0;
+  }
+
+  .icon-container-lg {
+    @apply w-14 h-14 rounded-2xl bg-primary-50 dark:bg-slate-800
+           flex items-center justify-center flex-shrink-0;
   }
 }
 
