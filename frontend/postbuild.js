@@ -502,91 +502,544 @@ const PUBLIC_ROUTES = [
     title: 'About CareerPilot - Our Mission & Vision',
     description: "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'About CareerPilot  Democratising Career Guidance in India',
+    h1: 'About CareerPilot — Democratizing Career Guidance in India',
     bodyContent: `
-      <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>
-      <h2>Our Mission</h2>
-      <p>We believe every student deserves expert guidance when making life-defining career decisions. CareerPilot brings together AI-powered tools, expert counselors, and a vast knowledge base to level the playing field.</p>`,
+      <section style="margin-bottom:32px">
+        <h2>Our Mission</h2>
+        <p>CareerPilot was founded with a singular, transformative mission: to make high-quality, transparent, and research-backed career guidance accessible to every student in India, regardless of their hometown, socio-economic background, or school type. We believe that choosing an academic stream, selecting an undergraduate degree, or entering the professional workforce should not be an isolating process dictated by commercial marketing or peer anxiety.</p>
+        <p>By uniting data-driven evaluation frameworks, curated examination archives, and verified educator networks, CareerPilot equips students and parents with the objective clarity necessary to navigate life-defining career milestones.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Why Career Guidance Matters in India</h2>
+        <p>India educates over 35 million undergraduate students across more than 50,000 higher education institutions. However, an overwhelming majority of secondary students make stream decisions (Science, Commerce, or Arts) without a structured assessment of their cognitive aptitudes or career prospects. Furthermore, aggressive promotional campaigns often obscure genuine college placement statistics, true institutional accreditation standards, and actual return on educational investment.</p>
+        <p>CareerPilot provides an independent alternative: factual guides, transparent NIRF ranking breakdowns, realistic salary insights, and practical checklists designed to protect student futures.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Our Core Pillars &amp; Values</h2>
+        <ul style="list-style-type:none;padding:0">
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Student-First Integrity:</strong> Our educational guides and decision frameworks prioritize student wellbeing, genuine aptitude, and career longevity above all commercial interests.
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Verifiable &amp; Objective Data:</strong> We rely exclusively on official regulatory data, government ranking parameters, accredited institutional filings, and audited placement reports.
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Equal Geographic Access:</strong> Comprehensive career navigation tools should not be restricted to tier-1 metro cities. Our digital resources empower students across tier-2, tier-3, and rural districts nationwide.
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Transparent Educational Pathways:</strong> Whether exploring chartered accountancy, engineering specializations, medical careers, design disciplines, or civil services, we provide step-by-step visibility into timelines and qualification requirements.
+          </li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>What the CareerPilot Platform Provides</h2>
+        <p>Our comprehensive ecosystem addresses every major stage of the student educational journey:</p>
+        <ul>
+          <li><strong>In-Depth Career Guides:</strong> Research-backed guides covering stream selection after Class 10, Class 12 career roadmaps, college selection frameworks, and resume preparation.</li>
+          <li><strong>University &amp; College Insights:</strong> Objective criteria for evaluating NIRF scores, NAAC accreditation grades, faculty-student ratios, and authentic median placement packages.</li>
+          <li><strong>Previous Year Question Papers:</strong> Free repository of solved board, undergraduate, and competitive examination papers organized by category and year.</li>
+          <li><strong>Handwritten Study Notes:</strong> High-yield study notes contributed by verified academic toppers across engineering, medical, and school curricula.</li>
+          <li><strong>Student Accommodation &amp; PG Search:</strong> Verified listings for student hostels, PG rooms, and roommate discovery near major higher education hubs.</li>
+        </ul>
+      </section>`,
   },
   {
     path: '/contact',
     title: 'Contact CareerPilot - Get in Touch',
     description: "Have questions? Contact our support team. We're here to help with queries about careers, counseling, or any service.",
     ogImage: DEFAULT_OG_IMAGE,
+    h1: 'Contact CareerPilot',
+    bodyContent: `
+      <section style="margin-bottom:32px">
+        <h2>Get in Touch with Our Team</h2>
+        <p>We are here to assist students, parents, educators, and educational institutions with any questions regarding our career guides, platform features, examination archives, or technical services. Whether you need clarification on choosing an academic stream, evaluating university accreditation, or reporting a technical platform issue, our dedicated support team is available to assist you. We review all incoming communications carefully and respond to formal inquiries within 24 to 48 business hours.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Head Office &amp; Primary Contact Channels</h2>
+        <div style="background:#f8fafc;padding:24px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 10px"><strong>Operating Entity:</strong> CarrierPilot Technologies Pvt. Ltd.</p>
+          <p style="margin:0 0 10px"><strong>Registered Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
+          <p style="margin:0 0 10px"><strong>Primary Support Email:</strong> <a href="mailto:mantukumar.in09@gmail.com" style="color:#4f46e5;font-weight:600">mantukumar.in09@gmail.com</a></p>
+          <p style="margin:0 0 10px"><strong>Telephone Helpline:</strong> <a href="tel:+917366832058" style="color:#4f46e5;font-weight:600">+91 7366832058</a></p>
+          <p style="margin:0"><strong>Operating Hours:</strong> Monday through Saturday, 9:00 AM to 6:00 PM Indian Standard Time (IST), excluding national public holidays.</p>
+        </div>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Specialized Departmental Inquiries</h2>
+        <p>To ensure your communication is reviewed without delay, please direct your message to the appropriate departmental mailbox:</p>
+        <ul style="list-style-type:none;padding:0">
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Grievance Redressal Officer:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a><br>
+            <span style="font-size:14px;color:#64748b">Officer: Mantu Kumar. Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. Acknowledged within 24 hours.</span>
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Designated Copyright Agent:</strong> <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a><br>
+            <span style="font-size:14px;color:#64748b">Agent: Mantu Kumar. Designated contact for intellectual property inquiries and formal takedown notices under the Indian Copyright Act, 1957 and international DMCA standards.</span>
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Privacy &amp; Data Protection Desk:</strong> <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a><br>
+            <span style="font-size:14px;color:#64748b">Dedicated channel for personal data requests, account deletion petitions, and cookie consent adjustments.</span>
+          </li>
+          <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
+            <strong>Technical &amp; Account Support:</strong> <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a><br>
+            <span style="font-size:14px;color:#64748b">For assistance with student login credentials, website errors, study planner issues, or digital note download inquiries.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Frequently Asked Questions About Contacting Us</h2>
+        <div style="margin-bottom:16px">
+          <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">How quickly can I expect a response?</h3>
+          <p style="font-size:14px;color:#475569;margin:0">Most general and technical email inquiries are addressed within 24 business hours. Formal grievance complaints receive an official acknowledgment within 24 hours and a written resolution within 15 working days.</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Can educators and counselors partner with CareerPilot?</h3>
+          <p style="font-size:14px;color:#475569;margin:0">Yes. Verified tutors, coaching centers, and certified career counselors can request verified profile listings by submitting their credentials and qualifications to our general support email.</p>
+        </div>
+        <div>
+          <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Is telephone support available on weekends?</h3>
+          <p style="font-size:14px;color:#475569;margin:0">Our telephone helpline operates Monday through Saturday until 6:00 PM IST. For urgent inquiries over the weekend, please submit your request via email, and our on-call support team will review it.</p>
+        </div>
+      </section>`,
   },
   {
     path: '/privacy',
     title: 'Privacy Policy - CareerPilot',
-    description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
+    description: "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Privacy Policy  CareerPilot',
-    bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
-<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
-<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
-<p>For privacy questions or data deletion requests, contact us at <a href="mailto:privacy@careerpilot.software">privacy@careerpilot.software</a>.</p>`,
+    h1: 'Privacy Policy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>1. Categories of Information We Collect</h2>
+        <p>We collect information across three primary channels to provide and personalize our educational guidance services:</p>
+        <ul>
+          <li><strong>Directly Provided Information:</strong> Full name, email address, telephone contact, age, current academic level (Class 10, Class 12, Undergraduate), target entrance exams, chosen academic stream, study interests, and direct messages sent to our counselors or support team.</li>
+          <li><strong>Automatically Collected Device &amp; Usage Data:</strong> IP addresses, browser specifications, operating system details, referring websites, visit timestamps, pages accessed, search queries, and duration of study guide engagement.</li>
+          <li><strong>Third-Party Authentication Data:</strong> When you register using third-party single sign-on (such as Google Sign-In or Firebase Authentication), we receive verified basic profile data including your name and email address as permitted by your third-party account authorizations.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. How We Use Collected Data</h2>
+        <p>Your personal information is processed strictly for legitimate educational, operational, and regulatory purposes, including:</p>
+        <ul>
+          <li>Delivering customized career roadmaps, aptitude evaluations, and curriculum recommendations.</li>
+          <li>Facilitating connections with qualified local educators, verified coaching centers, and verified PG accommodations.</li>
+          <li>Maintaining platform integrity, preventing fraudulent account creation, and protecting community safety.</li>
+          <li>Aggregating anonymized usage statistics to improve article clarity, navigation pathways, and server performance.</li>
+          <li>Communicating critical service updates, account notifications, and legal policy amendments.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. Cookies, Tracking &amp; Google AdSense Disclosures</h2>
+        <p>CareerPilot utilizes browser cookies, web beacons, and local storage tokens to ensure secure functionality and analyze platform traffic:</p>
+        <ul>
+          <li><strong>Essential Cookies:</strong> Necessary for secure session authentication, CSRF security verification, and remembering cookie consent selections. These cannot be disabled without impairing core site functionality.</li>
+          <li><strong>Analytics Cookies (Google Analytics G-BMRTGJ05V0):</strong> Measure anonymous aggregated traffic patterns, popular guide topics, and user retention metrics to guide content development.</li>
+          <li><strong>Advertising Cookies (Google AdSense ca-pub-4743582274674079):</strong> Google and its advertising partners use cookies to serve advertisements based on your prior visits to CareerPilot and other websites across the internet. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the Internet.</li>
+        </ul>
+        <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:#4f46e5">Google Ad Settings</a> or via universal consumer opt-out portals.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Third-Party Service Providers</h2>
+        <p>We work with trusted third-party cloud infrastructure and technology vendors who process data under strict confidentiality obligations:</p>
+        <ul>
+          <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
+          <li><strong>Razorpay Software Pvt. Ltd.:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
+          <li><strong>Cloudinary Ltd.:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>5. Data Retention, Storage &amp; Security</h2>
+        <p>CareerPilot maintains rigorous technical and organizational safeguards to protect your personal data against unauthorized access, loss, alteration, or disclosure. All data transmissions are encrypted using Transport Layer Security (TLS 1.3), and sensitive stored records are protected using AES-256 encryption. We retain personal records only for as long as necessary to fulfill service commitments or comply with statutory requirements.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>6. Your Rights &amp; Choices</h2>
+        <p>Subject to applicable law, you possess enforceable rights regarding your personal information:</p>
+        <ul>
+          <li><strong>Access &amp; Rectification:</strong> You may request a summary of personal data held about you or submit corrections to outdated details.</li>
+          <li><strong>Data Deletion:</strong> You may request permanent deletion of your student account and associated assessment history.</li>
+          <li><strong>Consent Withdrawal:</strong> You may withdraw consent for optional analytics tracking and marketing communications at any time.</li>
+        </ul>
+        <p>To exercise any of these rights, email your request to <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>7. Children's Privacy</h2>
+        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>8. Grievance Redressal Mechanism</h2>
+        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
+          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
+          <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
+        </div>
+      </section>`,
   },
   {
     path: '/privacy-policy',
     title: 'Privacy Policy - CareerPilot',
-    description: 'Read CareerPilot\'s Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.',
+    description: "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Privacy Policy  CareerPilot',
-    bodyContent: `<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>
-<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href="https://www.google.com/settings/ads">Google Ad Settings</a>.</p>
-<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>
-<p>For privacy questions or data deletion requests, contact us at <a href="mailto:privacy@careerpilot.software">privacy@careerpilot.software</a>.</p>`,
+    h1: 'Privacy Policy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>1. Categories of Information We Collect</h2>
+        <p>We collect information across three primary channels to provide and personalize our educational guidance services:</p>
+        <ul>
+          <li><strong>Directly Provided Information:</strong> Full name, email address, telephone contact, age, current academic level (Class 10, Class 12, Undergraduate), target entrance exams, chosen academic stream, study interests, and direct messages sent to our counselors or support team.</li>
+          <li><strong>Automatically Collected Device &amp; Usage Data:</strong> IP addresses, browser specifications, operating system details, referring websites, visit timestamps, pages accessed, search queries, and duration of study guide engagement.</li>
+          <li><strong>Third-Party Authentication Data:</strong> When you register using third-party single sign-on (such as Google Sign-In or Firebase Authentication), we receive verified basic profile data including your name and email address as permitted by your third-party account authorizations.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. How We Use Collected Data</h2>
+        <p>Your personal information is processed strictly for legitimate educational, operational, and regulatory purposes, including:</p>
+        <ul>
+          <li>Delivering customized career roadmaps, aptitude evaluations, and curriculum recommendations.</li>
+          <li>Facilitating connections with qualified local educators, verified coaching centers, and verified PG accommodations.</li>
+          <li>Maintaining platform integrity, preventing fraudulent account creation, and protecting community safety.</li>
+          <li>Aggregating anonymized usage statistics to improve article clarity, navigation pathways, and server performance.</li>
+          <li>Communicating critical service updates, account notifications, and legal policy amendments.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. Cookies, Tracking &amp; Google AdSense Disclosures</h2>
+        <p>CareerPilot utilizes browser cookies, web beacons, and local storage tokens to ensure secure functionality and analyze platform traffic:</p>
+        <ul>
+          <li><strong>Essential Cookies:</strong> Necessary for secure session authentication, CSRF security verification, and remembering cookie consent selections. These cannot be disabled without impairing core site functionality.</li>
+          <li><strong>Analytics Cookies (Google Analytics G-BMRTGJ05V0):</strong> Measure anonymous aggregated traffic patterns, popular guide topics, and user retention metrics to guide content development.</li>
+          <li><strong>Advertising Cookies (Google AdSense ca-pub-4743582274674079):</strong> Google and its advertising partners use cookies to serve advertisements based on your prior visits to CareerPilot and other websites across the internet. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to our site and/or other sites on the Internet.</li>
+        </ul>
+        <p>You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:#4f46e5">Google Ad Settings</a> or via universal consumer opt-out portals.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Third-Party Service Providers</h2>
+        <p>We work with trusted third-party cloud infrastructure and technology vendors who process data under strict confidentiality obligations:</p>
+        <ul>
+          <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
+          <li><strong>Razorpay Software Pvt. Ltd.:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
+          <li><strong>Cloudinary Ltd.:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>5. Data Retention, Storage &amp; Security</h2>
+        <p>CareerPilot maintains rigorous technical and organizational safeguards to protect your personal data against unauthorized access, loss, alteration, or disclosure. All data transmissions are encrypted using Transport Layer Security (TLS 1.3), and sensitive stored records are protected using AES-256 encryption. We retain personal records only for as long as necessary to fulfill service commitments or comply with statutory requirements.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>6. Your Rights &amp; Choices</h2>
+        <p>Subject to applicable law, you possess enforceable rights regarding your personal information:</p>
+        <ul>
+          <li><strong>Access &amp; Rectification:</strong> You may request a summary of personal data held about you or submit corrections to outdated details.</li>
+          <li><strong>Data Deletion:</strong> You may request permanent deletion of your student account and associated assessment history.</li>
+          <li><strong>Consent Withdrawal:</strong> You may withdraw consent for optional analytics tracking and marketing communications at any time.</li>
+        </ul>
+        <p>To exercise any of these rights, email your request to <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>7. Children's Privacy</h2>
+        <p>CareerPilot is intended for secondary school students, college undergraduates, and career aspirants aged 13 and above. We do not knowingly collect personal information from children under the age of 13 without verifiable parental or guardian consent. If we discover that personal data of an unsupervised minor under 13 has been submitted, we promptly purge such records.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>8. Grievance Redressal Mechanism</h2>
+        <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
+          <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
+          <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
+        </div>
+      </section>`,
   },
   {
     path: '/terms',
     title: 'Terms of Service - CareerPilot',
-    description: 'Read CareerPilot\'s Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.',
+    description: "Read CareerPilot's Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Terms of Service  CareerPilot',
-    bodyContent: `<p>These Terms of Service govern your use of CareerPilot (careerpilot.software), an AI-powered career guidance platform for Indian students aged 16 and above.</p>
-<p>CareerPilot provides career guidance, college search, teacher and counselor directory, accommodation search, handwritten notes, previous year papers, and related educational services.</p>
-<p>You are responsible for maintaining the security of your account. We reserve the right to suspend accounts that violate these terms. For legal inquiries, contact us at <a href="mailto:legal@careerpilot.software">legal@careerpilot.software</a>.</p>`,
+    h1: 'Terms of Service',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and CareerPilot ("Company", "we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all associated educational services, features, and applications. By accessing or using the platform, you acknowledge that you have read, understood, and agreed to be bound by these Terms.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>1. Acceptance of Terms &amp; Eligibility</h2>
+        <p>By using CareerPilot, you represent and warrant that you are at least 13 years of age (or possess verifiable parental/guardian consent if between 13 and 18 years old) and have full legal capacity to enter into this agreement. If you do not agree to these Terms in their entirety, you must immediately cease accessing the platform.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. Scope of Educational Services</h2>
+        <p>CareerPilot provides online career guidance, educational resources, and student utilities including:</p>
+        <ul>
+          <li>AI-assisted career planning frameworks and stream evaluation tools.</li>
+          <li>Psychometric aptitude self-assessment questionnaires.</li>
+          <li>Curated archives of previous year examination papers and study notes.</li>
+          <li>Directories of independent tutors, coaching centers, and educational counselors.</li>
+          <li>Student PG accommodation directories and roommate discovery tools.</li>
+        </ul>
+        <p>CareerPilot serves as an educational information aggregator and software platform; we do not grant academic degrees, guarantee college admissions, or operate as an employment placement agency.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. User Accounts &amp; Security</h2>
+        <p>Certain interactive tools require creating an account via email or third-party authentication. You agree to provide accurate, current, and complete registration information and to maintain the confidentiality of your credentials. You are solely responsible for all activities occurring under your account and must notify <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> immediately of any unauthorized breach.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Acceptable Use Policy</h2>
+        <p>Users agree to utilize CareerPilot strictly for lawful educational purposes. You agree not to:</p>
+        <ul>
+          <li>Deploy automated scrapers, crawlers, or data extraction bots without express written authorization.</li>
+          <li>Upload or transmit harmful code, viruses, or disruptive scripts.</li>
+          <li>Harass, threaten, or impersonate other students, tutors, or platform representatives.</li>
+          <li>Upload infringing, plagiarized, defamatory, or unlawful study materials.</li>
+          <li>Attempt to reverse-engineer, decompile, or access source code of proprietary guidance algorithms.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>5. Intellectual Property &amp; User Content</h2>
+        <p>All platform software, user interface designs, proprietary guides, branding, and logos remain the exclusive intellectual property of CareerPilot. Users who contribute original study notes retain ownership of their content while granting CareerPilot a non-exclusive, worldwide, royalty-free license to host, display, and distribute the materials for educational purposes.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>6. Payments, Downloads &amp; Refund Terms</h2>
+        <p>Access to general career guides and examination archives is free of charge. Where premium downloadable notes involve a one-time processing fee, payments are processed securely through licensed payment gateways. If a purchased digital download is corrupted, incomplete, or technically inaccessible, users may request a full refund within 48 hours of purchase by contacting <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a>.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>7. Advertising &amp; Third-Party Services</h2>
+        <p>CareerPilot displays third-party contextual advertisements through Google AdSense. We do not control, endorse, or assume responsibility for any products, services, or claims advertised by third parties. Interactions with third-party advertisers are governed exclusively by their respective terms and privacy policies.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>8. Disclaimers &amp; Limitation of Liability</h2>
+        <p>The Service is provided on an "AS IS" and "AS AVAILABLE" basis without warranties of any kind, whether express or implied. CareerPilot disclaims all liability for any direct, indirect, incidental, or consequential damages resulting from academic admission results, examination scores, or career decisions made in reliance on platform content.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>9. Governing Law &amp; Jurisdiction</h2>
+        <p>These Terms of Service are governed by and construed in accordance with the substantive laws of India. Any legal action or dispute arising under these Terms shall be subject to the exclusive jurisdiction of the competent courts situated in Phagwara, Punjab, India.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>10. Contact Information</h2>
+        <p>For legal inquiries, terms interpretation, or formal notices, contact <a href="mailto:legal@careerpilot.software" style="color:#4f46e5">legal@careerpilot.software</a> or <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a>.</p>
+      </section>`,
   },
   {
     path: '/disclaimer',
     title: 'Disclaimer - CareerPilot',
-    description: 'Read CareerPilot\'s Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.',
+    description: "Read CareerPilot's Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Disclaimer  CareerPilot',
-    bodyContent: `<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>
-<p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>
-<p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>
-<p>For questions about this disclaimer, contact <a href="mailto:support@careerpilot.software">support@careerpilot.software</a>.</p>`,
+    h1: 'Platform Disclaimer',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>1. For Informational &amp; Educational Guidance Only</h2>
+        <p>All career guides, institutional profiles, examination calendars, syllabus summaries, and algorithmic recommendations published across <strong>careerpilot.software</strong> are provided strictly for general informational and educational guidance. Career guidance is inherently contextual; individual student outcomes depend upon verified personal aptitude, academic dedication, entrance examination performance, and changing institutional admission criteria.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. No Guarantee of Admissions, Placement, or Salary Outcomes</h2>
+        <p>CareerPilot explicitly disclaims any representation, warranty, or guarantee regarding:</p>
+        <ul>
+          <li>Admission or selection into any specific school, college, undergraduate program, or coaching institute.</li>
+          <li>Securing specific cutoff marks, percentiles, or ranks in state or national competitive examinations (such as JEE Main, JEE Advanced, NEET, UPSC CSE, CAT, or GATE).</li>
+          <li>Specific employment offers, campus placement opportunities, or starting salary compensation packages upon completing degree programs.</li>
+        </ul>
+        <p>All salary figures, cutoffs, and fee schedules referenced across our guides represent estimated ranges based on historical regulatory disclosures and must be independently verified with the relevant institutions.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. Limitations of AI-Generated Content</h2>
+        <p>Our automated study planning tools and career explorer roadmaps utilize algorithmic models to suggest potential career directions. These suggestions should serve as exploratory starting points rather than definitive psychological or professional counseling. Students are encouraged to validate automated roadmaps with qualified human educators, academic counselors, and industry mentors.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Accuracy of Institutional &amp; Regulatory Data</h2>
+        <p>While our editorial team conducts rigorous reviews of official NIRF rankings, NAAC accreditation statuses, university fee structures, and application deadlines, institutions frequently modify regulations, eligibility thresholds, and fee schedules without advance notice. Users bear sole responsibility for verifying all time-sensitive criteria directly with official university registrars and exam conducting bodies.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>5. Examination Papers &amp; Study Notes</h2>
+        <p>Previous year question papers, marking schemes, and handwritten revision notes hosted on CareerPilot are made available solely for student practice and revision. Official question papers remain the intellectual property of their respective examining boards and statutory authorities.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>6. Third-Party Links &amp; Advertisements</h2>
+        <p>Our platform contains hyperlinks to external websites, educational portals, and third-party advertisements served via Google AdSense. CareerPilot does not investigate, monitor, or endorse the accuracy or privacy practices of external web destinations.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>7. Inquiries &amp; Clarifications</h2>
+        <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> or call our helpline at <a href="tel:+917366832058" style="color:#4f46e5">+91 7366832058</a>.</p>
+      </section>`,
   },
   {
     path: '/cookie-policy',
     title: 'Cookie Policy - CareerPilot',
-    description: 'Read CareerPilot\'s Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.',
+    description: "Read CareerPilot's Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Cookie Policy  CareerPilot',
-    bodyContent: `<p>CareerPilot uses cookies and browser local storage to provide essential functionality, analyse usage, and (with your consent) display personalised advertisements via Google AdSense.</p>
-<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings  required for the platform to function.</p>
-<p><strong>Analytics cookies</strong> are set by Google Analytics (G-BMRTGJ05V0) when you accept cookies. They help us understand page performance and user navigation in aggregate.</p>
-<p><strong>Advertising cookies</strong> are set by Google AdSense (ca-pub-4743582274674079) when you accept cookies. Opt out at any time via <a href="https://www.google.com/settings/ads">Google Ad Settings</a> or by selecting "Essential Only" in the cookie banner.</p>`,
+    h1: 'Cookie Policy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>1. What Are Cookies &amp; Local Storage?</h2>
+        <p>Cookies are small text files placed on your browser or device by websites you visit. They allow websites to remember your device, preserve login sessions, store interface preferences, and analyze navigational traffic. Browser local storage functions similarly, allowing persistent data to be stored locally on your device.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. Categories of Cookies Used on CareerPilot</h2>
+        <p>We deploy four specific categories of cookies and browser storage technologies:</p>
+        <ul>
+          <li><strong>Strictly Necessary Cookies:</strong> Essential for fundamental security and navigation. These maintain authenticated student sessions, verify cross-site request forgery (CSRF) tokens, and remember your cookie consent selections. Without these, secure portal access cannot function.</li>
+          <li><strong>Performance &amp; Analytics Cookies (Google Analytics 4):</strong> Google Analytics (Property ID: G-BMRTGJ05V0) collects anonymized, aggregated information about how visitors navigate CareerPilot, including popular guide topics, average session durations, and page load errors. This data helps us optimize platform speed and content relevance.</li>
+          <li><strong>Advertising Cookies (Google AdSense):</strong> Google and accredited advertising partners utilize advertising cookies (Publisher ID: ca-pub-4743582274674079) to serve relevant advertisements based on your prior visits to CareerPilot and other websites across the web. These cookies enable Google and its network to deliver tailored commercial messages.</li>
+          <li><strong>Preference Storage:</strong> Local storage keys such as <code>carrierpilot-theme</code> preserve user preferences including dark mode or light mode themes across multiple sessions.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. How to Control &amp; Manage Your Cookie Preferences</h2>
+        <p>You have full autonomy over how cookies are utilized on your device:</p>
+        <ul>
+          <li><strong>On CareerPilot:</strong> When you first access the site, you can choose "Accept All" or "Essential Only" through our cookie consent banner.</li>
+          <li><strong>Browser Controls:</strong> All modern desktop and mobile browsers (Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge) provide settings allowing you to inspect, block, or delete cookies. Blocking all cookies may disrupt account login and theme preservation.</li>
+          <li><strong>Google Ad Personalization Opt-Out:</strong> To manage or disable personalized advertising served by Google across the web, visit the official <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:#4f46e5">Google Ad Settings</a> page.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Policy Updates &amp; Contact</h2>
+        <p>We may periodically update this Cookie Policy to reflect technical or statutory changes. For questions about our cookie practices, please contact <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+      </section>`,
   },
   {
     path: '/copyright',
     title: 'Copyright & DMCA Policy - CareerPilot',
-    description: 'CareerPilot\'s copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.',
+    description: "CareerPilot's copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.",
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Copyright & DMCA Policy  CareerPilot',
-    bodyContent: `<p>CareerPilot hosts user-contributed handwritten notes and previous year question papers for educational practice. We respect intellectual property rights and respond to valid copyright takedown notices under the Indian IT Act 2000 and DMCA principles.</p>
-<p>To file a takedown notice, email <a href="mailto:copyright@careerpilot.software">copyright@careerpilot.software</a> with: identification of the copyrighted work, the URL of the infringing content, your contact details, and a statement of good faith.</p>
-<p>We acknowledge notices within 2 business days and act on valid notices within 7 business days. Repeat infringers will have their accounts suspended.</p>`,
+    h1: 'Copyright & DMCA Takedown Policy',
+    bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>1. Commitment to Intellectual Property Rights</h2>
+        <p>CareerPilot operates as an educational platform and respects the intellectual property rights of authors, educators, academic publishers, and examining bodies. In compliance with the Indian Copyright Act, 1957, the Information Technology Act, 2000, and standard Digital Millennium Copyright Act (DMCA) principles, we maintain a clear procedure for receiving, evaluating, and responding to copyright infringement claims.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>2. How to Submit a Copyright Infringement Notice</h2>
+        <p>If you are a copyright owner or authorized agent and believe that content hosted in our handwritten notes repository or examination archive infringes your copyright, please provide a written notice containing:</p>
+        <ol>
+          <li>A physical or verified electronic signature of the copyright owner or person authorized to act on their behalf.</li>
+          <li>Specific identification of the copyrighted work claimed to have been infringed (including title, edition, or registration number where applicable).</li>
+          <li>Identification of the material claimed to be infringing, including the specific URL link on <strong>careerpilot.software</strong> where the material is accessible.</li>
+          <li>Your full contact information: legal name, mailing address, contact telephone number, and official email address.</li>
+          <li>A statement affirming a good-faith belief that the disputed use of the material is not authorized by the copyright owner, its agent, or applicable law.</li>
+          <li>A declaration made under penalty of perjury that the information in the notification is accurate and that you are authorized to act on behalf of the copyright owner.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>3. Designated Copyright Agent</h2>
+        <p>Please deliver all formal copyright infringement notifications to our Designated Copyright Agent:</p>
+        <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
+          <p style="margin:0 0 6px"><strong>Designated Agent:</strong> Mantu Kumar</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a></p>
+          <p style="margin:0"><strong>Mailing Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
+        </div>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>4. Review &amp; Takedown Protocol</h2>
+        <p>Upon receipt of a complete and legally valid copyright notification, CareerPilot adheres to a strict statutory workflow:</p>
+        <ul>
+          <li>We acknowledge receipt within 48 business hours.</li>
+          <li>If the notice meets legal criteria, we expeditiously disable access to or remove the disputed content within 7 business days.</li>
+          <li>We notify the registered uploader of the takedown action and the legal basis cited.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>5. Counter-Notification Procedure</h2>
+        <p>If an uploader believes their material was removed or disabled due to mistake or misidentification, they may submit a formal counter-notification to <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a> containing their contact details, identification of the removed file, a good-faith statement under penalty of perjury, and consent to local court jurisdiction.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>6. Repeat Infringer Policy</h2>
+        <p>CareerPilot enforces a strict repeat infringer policy. Accounts found to have uploaded copyright-infringing content on multiple occasions will have their upload privileges permanently revoked and accounts terminated.</p>
+      </section>`,
   },
   {
     path: '/notes',
     title: 'Handwritten Notes for Students - CareerPilot',
     description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
-    h1: 'Handwritten Notes for Indian Students',
-    bodyContent: `<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app  download available after a one-time purchase.</p>
-<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 1112, and more. Each stream covers multiple subjects organised by semester or topic.</p>
-<p>Notes are categorised by subject, language (English/Hindi), and contributor. Browse the full library or search by subject to find notes that match your syllabus and exam needs.</p>`,
+    h1: 'Handwritten Study Notes for Indian Students',
+    bodyContent: `
+      <section style="margin-bottom:32px">
+        <h2>Curated Revision Notes Contributed by Academic Toppers</h2>
+        <p>CareerPilot hosts an extensive, student-curated repository of high-yield handwritten study notes covering India's most competitive secondary, entrance, and university examinations. Handwritten notes provide visual clarity, concise formulas, and practical summary diagrams that help students consolidate complex theoretical concepts during rapid pre-exam revision cycles. All notes are free to preview and study in-app, with optional PDF download capabilities available for offline review.</p>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Major Exam Streams Covered</h2>
+        <p>Our study notes archive is organized systematically across key academic and entrance exam disciplines:</p>
+        <ul style="list-style-type:none;padding:0">
+          <li style="margin-bottom:14px;padding-left:14px;border-left:3px solid #0d9488">
+            <strong>Engineering Entrance (JEE Main &amp; JEE Advanced):</strong> Comprehensive topic summaries covering Physics mechanics, electromagnetism, Physical and Organic Chemistry reaction mechanisms, Calculus, and Coordinate Geometry.
+          </li>
+          <li style="margin-bottom:14px;padding-left:14px;border-left:3px solid #0d9488">
+            <strong>Medical Entrance (NEET UG):</strong> High-yield NCERT Biology flowcharts, human physiology summaries, plant anatomy tables, and organic chemistry conversion pathways.
+          </li>
+          <li style="margin-bottom:14px;padding-left:14px;border-left:3px solid #0d9488">
+            <strong>Higher Secondary (CBSE &amp; State Boards Class 11 &amp; 12):</strong> Chapter-wise revision notes aligned with current board syllabi, highlighting derivations, important definitions, and recurrent question trends.
+          </li>
+          <li style="margin-bottom:14px;padding-left:14px;border-left:3px solid #0d9488">
+            <strong>Undergraduate Degree Subjects (B.Tech, BCA, B.Sc):</strong> Core semester subject notes including Data Structures, Algorithms, Database Management Systems, Computer Networks, and Engineering Mathematics.
+          </li>
+          <li style="margin-bottom:14px;padding-left:14px;border-left:3px solid #0d9488">
+            <strong>Competitive &amp; Civil Services (UPSC CSE, State PSCs, GATE):</strong> Concise general studies notes covering Indian Polity, Modern History, Geography, and engineering branch fundamentals.
+          </li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px">
+        <h2>Quality Standards &amp; Ethical Verification</h2>
+        <p>Every set of handwritten notes uploaded to CareerPilot undergoes multi-step editorial screening to ensure legibility, syllabus relevance, and absence of copyrighted textbook reproductions. We respect intellectual property rights strictly; notes must represent original student summaries, lecture notes, or personal revision sheets created by the contributing student.</p>
+        <p>If you encounter any material that you believe infringes upon your copyright, please notify our Designated Copyright Agent at <a href="mailto:copyright@careerpilot.software" style="color:#0d9488">copyright@careerpilot.software</a> in accordance with our Copyright Policy.</p>
+      </section>`,
   },
   {
     path: '/feedback',
@@ -888,18 +1341,25 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   }
 
 
-      // ANTI-CLOAKING: Injecting visible SEO content inside #root.
+      // ANTI-CLOAKING: Injecting visible SEO content inside #root (replaces generic app-shell).
     let seoInjection = '';
     if (!effectiveNoindex && (route.h1 || route.bodyContent)) {
-      const h1Tag = route.h1 ? '<h1 class="text-2xl font-bold text-gray-900 mb-3 leading-snug">' + route.h1 + '</h1>' : '';
-      const bodySection = '<section style="padding:40px 16px 32px;background:#f8fafc;border-top:1px solid #e2e8f0" aria-label="' + (route.h1 || 'Page information') + '">' +
-        '<div style="max-width:900px;margin:0 auto">' +
+      const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
+      const bodySection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
         h1Tag +
-        '<div style="color:#475569;font-size:15px;line-height:1.7">' + (route.bodyContent || '') + '</div>' +
-        '</div></section>';
+        '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
+        '</div>';
       seoInjection = bodySection;
+      // Replace app-shell inside #root with prerendered body
+      out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/, `<div id="root">${seoInjection}</div>\n$1`);
+      // Fallback if no JSON-LD comment
+      if (out.includes('<div id="root"><div class="app-shell"')) {
+        out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!--|\s*<script)/, `<div id="root">${seoInjection}</div>\n$1`);
+      }
+      if (out.includes('<div id="root"></div>')) {
+        out = out.replace('<div id="root"></div>', `<div id="root">${seoInjection}</div>`);
+      }
     }
-    out = out.replace('<div id="root"></div>', '<div id="root">' + seoInjection + '</div>');
 
   // Inject static internal links nav before </body> (public pages only)
   // ANTI-CLOAKING: visible to all users, not hidden.
@@ -1342,63 +1802,6 @@ function runMarkdownFallback() {
     console.log(`  ✅ MD cat: build/guides/category/${catSlug}/index.html`);
   }
 
-  // Generate article pages
-  for (const art of articles) {
-    const artDir = path.join(buildDir, 'guides', art.slug);
-    fs.mkdirSync(artDir, { recursive: true });
-    const bodyHtml = markdownToHtml(art.content);
-    const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-
-    // Article header (breadcrumb + meta)
-    const catSlug = art.category.toLowerCase().replace(/\s+/g, '-');
-    const articleBody = `
-<nav aria-label="breadcrumb" style="font-size:13px;color:#64748b;margin-bottom:16px">
-  <a href="/" style="color:#6366f1">Home</a> &rsaquo;
-  <a href="/guides" style="color:#6366f1">Guides</a> &rsaquo;
-  <a href="/guides/category/${catSlug}" style="color:#6366f1">${art.category}</a> &rsaquo;
-  <span>${art.title}</span>
-</nav>
-<article>
-  <header style="margin-bottom:24px">
-    <p style="font-size:12px;color:#94a3b8;margin-bottom:8px">${art.category.toUpperCase()}</p>
-    <h1 style="font-size:2rem;font-weight:800;line-height:1.2;margin-bottom:12px">${art.title}</h1>
-    <p style="color:#64748b;font-size:15px;margin-bottom:8px">${art.description}</p>
-    <p style="font-size:12px;color:#94a3b8">
-      By ${art.author || 'CareerPilot Editorial Team'} &bull;
-      Published: ${art.datePublished || ''} &bull;
-      Updated: ${art.dateModified || art.datePublished || ''}
-    </p>
-  </header>
-  <div class="article-content">
-    ${bodyHtml}
-  </div>
-  <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#94a3b8">
-    <strong>Disclaimer:</strong> Information is provided for guidance only. Always verify details
-    from official sources (exam boards, universities, official notifications) before making decisions.
-  </footer>
-</article>
-<nav aria-label="Related guides" style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0">
-  <p style="font-size:13px;font-weight:600;color:#64748b;margin-bottom:8px">Explore more guides</p>
-  <a href="/guides" style="color:#6366f1;font-size:14px">← Back to all guides</a>
-</nav>`;
-
-    const artHtml = buildGuideHtml(baseHtml, {
-      routePath: `/guides/${art.slug}`,
-      title: `${art.title} | CareerPilot`,
-      description: art.description,
-      datePublished: art.datePublished,
-      dateModified: art.dateModified,
-      author: art.author,
-      category: art.category,
-      bodyHtml: articleBody,
-      schemaType: 'Article',
-    });
-    fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
-    console.log(`  ✅ MD art: build/guides/${art.slug}/index.html  ~${wordCount} words  "${art.title}"`);
-  }
-
-  console.log(`\n✅ Markdown fallback complete: ${articles.length} articles + 1 hub + ${Object.keys(catMap).length} category pages.\n`);
-}
   // Generate article pages
   for (const art of articles) {
     const artDir = path.join(buildDir, 'guides', art.slug);
