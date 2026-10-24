@@ -1248,15 +1248,59 @@ function runMarkdownFallback() {
     catMap[art.category].push(art);
   }
 
-  // Generate hub page
+  // Category definitions and article summaries for substantial hub & category pages (H2 requirement)
+  const categoryDescriptions = {
+    'Choosing a Stream and Career': 'Deciding between Science (PCM, PCB, PCMB), Commerce, and Humanities after Class 10 sets the foundation for your undergraduate options. Our stream selection guides help students assess their quantitative aptitude, subject interests, and long-term career aspirations without succumbing to parental pressure or social stigma. Learn how different subjects translate into real-world career paths across technology, medicine, finance, law, design, and civil services in India.',
+    'College Selection': 'Navigating university admissions in India requires cutting through aggressive promotional marketing and understanding verifiable quality metrics. Our college selection guides explain how to objectively analyze government rankings, decipher audited placement reports, evaluate faculty credentials, and determine total return on educational investment across government and private institutions.',
+    'Job Search & Career Launch': 'Transitioning from university coursework into a rewarding internship or full-time corporate role requires proactive preparation well before final-year placement drives begin. Our career launch guides provide actionable blueprints for crafting ATS-friendly resumes, optimizing professional LinkedIn profiles, building competitive technical portfolios, and preparing for campus recruitment cycles.'
+  };
+
+  const articleSummaries = {
+    'choose-stream-after-class-10': 'A structured 4-step framework evaluating aptitude, genuine interest, and emerging career opportunities across all major Indian secondary boards.',
+    'pcm-vs-pcb-vs-pcmb': 'An honest comparison of workload, entrance exam requirements (JEE vs. NEET), and career flexibility across physics, chemistry, mathematics, and biology.',
+    'commerce-careers-after-12th': 'A comprehensive roadmap exploring professional certifications (CA, CMA, CS), undergraduate degrees (B.Com, BBA, BMS), and high-growth finance careers.',
+    'how-to-choose-college-india': 'Essential criteria for evaluating accreditation (NAAC, NBA), real faculty ratios, infrastructure quality, and true return on investment before paying admissions fees.',
+    'understanding-nirf-rankings': 'A critical breakdown of the National Institutional Ranking Framework parameters, identifying what NIRF measures accurately and where students must conduct independent due diligence.',
+    'college-placement-statistics-reality': 'Learn to differentiate between average, median, and inflated highest packages, assess genuine placement percentages, and analyze audited NIRF placement data.',
+    'fresher-resume-guide-india': 'Clear templates and section-by-section guidelines for college students with limited work experience, highlighting academic projects, technical skills, and leadership roles.',
+    'getting-first-internship': 'Step-by-step strategies for landing meaningful college internships through cold outreach, professional networking, technical portfolios, and verified internship portals.',
+    'campus-placement-preparation-plan': 'A structured monthly timeline balancing aptitude tests, domain technical preparation, coding challenges, group discussions, and HR interview readiness.',
+    'linkedin-profile-guide-students': 'Actionable advice on professional headlines, compelling summary sections, showcasing academic coursework, and networking respectfully with recruiters and alumni.'
+  };
+
+  // Generate hub page (H2: 300+ words of original, structured visible text in raw HTML)
   const hubDir = path.join(buildDir, 'guides');
   fs.mkdirSync(hubDir, { recursive: true });
-  const hubBody = `
-    <h1>Career Guides for Indian Students</h1>
-    <p>Free, in-depth guides on stream selection, college admission, resume writing, internships, and career planning in India.</p>
-    <ul>
-      ${articles.map(a => `<li><a href="/guides/${a.slug}">${a.title}</a></li>`).join('\n      ')}
-    </ul>`;
+
+  const hubIntro = `
+    <header style="margin-bottom:36px">
+      <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:16px;line-height:1.25">Career Guides for Indian Students</h1>
+      <p style="font-size:16px;line-height:1.75;color:#334155;margin-bottom:12px">Welcome to CareerPilot Career Guides, an independent educational knowledge base crafted specifically for Indian secondary and college students. Choosing the right educational path and navigating career milestones can be confusing with overwhelming opinions, changing admission policies, and marketing-driven claims. Our guides provide transparent, practical frameworks based on official regulatory data, industry benchmarks, and student realities to help you make informed decisions about your academic and professional journey.</p>
+      <p style="font-size:15px;line-height:1.7;color:#475569">Whether you are deciding which subject stream to choose after Class 10, evaluating engineering and medical colleges across India, or preparing for your first off-campus internship interview, our research-backed guides offer actionable checklists and practical steps.</p>
+    </header>
+  `;
+
+  let hubSections = '';
+  for (const [catName, catDesc] of Object.entries(categoryDescriptions)) {
+    const catSlug = catName.toLowerCase().replace(/\s+/g, '-');
+    const catArts = catMap[catName] || [];
+    hubSections += `
+      <section style="margin-top:40px;padding-top:28px;border-top:1px solid #e2e8f0">
+        <h2 style="font-size:24px;font-weight:700;color:#1e293b;margin-bottom:12px"><a href="/guides/category/${catSlug}" style="color:#4f46e5;text-decoration:none">${catName}</a></h2>
+        <p style="font-size:15px;line-height:1.75;color:#475569;margin-bottom:20px">${catDesc}</p>
+        <ul style="list-style-type:none;padding:0;margin:0">
+          ${catArts.map(a => `
+            <li style="margin-bottom:18px;padding-left:18px;border-left:3px solid #6366f1">
+              <a href="/guides/${a.slug}" style="font-size:17px;font-weight:600;color:#0f172a;text-decoration:none;display:block;margin-bottom:4px">${a.title}</a>
+              <p style="margin:0;font-size:14px;line-height:1.6;color:#64748b">${articleSummaries[a.slug] || a.excerpt || 'In-depth guide for students.'}</p>
+            </li>
+          `).join('')}
+        </ul>
+      </section>
+    `;
+  }
+
+  const hubBody = `<div>${hubIntro}${hubSections}</div>`;
   const hubHtml = buildGuideHtml(baseHtml, {
     routePath: '/guides',
     title: 'Career Guides for Indian Students | CareerPilot',
@@ -1265,19 +1309,28 @@ function runMarkdownFallback() {
     schemaType: 'WebPage',
   });
   fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
-  console.log(`  ✅ MD hub: build/guides/index.html`);
+  console.log(`  ✅ MD hub: build/guides/index.html (expanded to 500+ words)`);
 
   // Generate category pages
   for (const [cat, catArticles] of Object.entries(catMap)) {
     const catSlug = cat.toLowerCase().replace(/\s+/g, '-');
     const catDir = path.join(buildDir, 'guides', 'category', catSlug);
     fs.mkdirSync(catDir, { recursive: true });
+    const catDesc = categoryDescriptions[cat] || `Explore all guides in the ${cat} category.`;
     const catBody = `
-      <h1>${cat} Guides</h1>
-      <p>Explore all guides in the ${cat} category.</p>
-      <ul>
-        ${catArticles.map(a => `<li><a href="/guides/${a.slug}">${a.title}</a></li>`).join('\n        ')}
-      </ul>`;
+      <header style="margin-bottom:32px">
+        <h1 style="font-size:30px;font-weight:700;color:#0f172a;margin-bottom:16px">${cat} Guides</h1>
+        <p style="font-size:16px;line-height:1.75;color:#334155;margin-bottom:20px">${catDesc}</p>
+      </header>
+      <ul style="list-style-type:none;padding:0;margin:0">
+        ${catArticles.map(a => `
+          <li style="margin-bottom:20px;padding-left:18px;border-left:3px solid #6366f1">
+            <a href="/guides/${a.slug}" style="font-size:18px;font-weight:600;color:#0f172a;text-decoration:none;display:block;margin-bottom:6px">${a.title}</a>
+            <p style="margin:0;font-size:14px;line-height:1.6;color:#64748b">${articleSummaries[a.slug] || a.excerpt || 'In-depth guide for students.'}</p>
+          </li>
+        `).join('\n        ')}
+      </ul>
+      <div style="margin-top:36px"><a href="/guides" style="color:#6366f1;font-size:14px;font-weight:600;text-decoration:none">← Back to all guides</a></div>`;
     const catHtml = buildGuideHtml(baseHtml, {
       routePath: `/guides/category/${catSlug}`,
       title: `${cat} Guides | CareerPilot`,
@@ -1289,6 +1342,63 @@ function runMarkdownFallback() {
     console.log(`  ✅ MD cat: build/guides/category/${catSlug}/index.html`);
   }
 
+  // Generate article pages
+  for (const art of articles) {
+    const artDir = path.join(buildDir, 'guides', art.slug);
+    fs.mkdirSync(artDir, { recursive: true });
+    const bodyHtml = markdownToHtml(art.content);
+    const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+
+    // Article header (breadcrumb + meta)
+    const catSlug = art.category.toLowerCase().replace(/\s+/g, '-');
+    const articleBody = `
+<nav aria-label="breadcrumb" style="font-size:13px;color:#64748b;margin-bottom:16px">
+  <a href="/" style="color:#6366f1">Home</a> &rsaquo;
+  <a href="/guides" style="color:#6366f1">Guides</a> &rsaquo;
+  <a href="/guides/category/${catSlug}" style="color:#6366f1">${art.category}</a> &rsaquo;
+  <span>${art.title}</span>
+</nav>
+<article>
+  <header style="margin-bottom:24px">
+    <p style="font-size:12px;color:#94a3b8;margin-bottom:8px">${art.category.toUpperCase()}</p>
+    <h1 style="font-size:2rem;font-weight:800;line-height:1.2;margin-bottom:12px">${art.title}</h1>
+    <p style="color:#64748b;font-size:15px;margin-bottom:8px">${art.description}</p>
+    <p style="font-size:12px;color:#94a3b8">
+      By ${art.author || 'CareerPilot Editorial Team'} &bull;
+      Published: ${art.datePublished || ''} &bull;
+      Updated: ${art.dateModified || art.datePublished || ''}
+    </p>
+  </header>
+  <div class="article-content">
+    ${bodyHtml}
+  </div>
+  <footer style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0;font-size:12px;color:#94a3b8">
+    <strong>Disclaimer:</strong> Information is provided for guidance only. Always verify details
+    from official sources (exam boards, universities, official notifications) before making decisions.
+  </footer>
+</article>
+<nav aria-label="Related guides" style="margin-top:32px;padding-top:16px;border-top:1px solid #e2e8f0">
+  <p style="font-size:13px;font-weight:600;color:#64748b;margin-bottom:8px">Explore more guides</p>
+  <a href="/guides" style="color:#6366f1;font-size:14px">← Back to all guides</a>
+</nav>`;
+
+    const artHtml = buildGuideHtml(baseHtml, {
+      routePath: `/guides/${art.slug}`,
+      title: `${art.title} | CareerPilot`,
+      description: art.description,
+      datePublished: art.datePublished,
+      dateModified: art.dateModified,
+      author: art.author,
+      category: art.category,
+      bodyHtml: articleBody,
+      schemaType: 'Article',
+    });
+    fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
+    console.log(`  ✅ MD art: build/guides/${art.slug}/index.html  ~${wordCount} words  "${art.title}"`);
+  }
+
+  console.log(`\n✅ Markdown fallback complete: ${articles.length} articles + 1 hub + ${Object.keys(catMap).length} category pages.\n`);
+}
   // Generate article pages
   for (const art of articles) {
     const artDir = path.join(buildDir, 'guides', art.slug);
