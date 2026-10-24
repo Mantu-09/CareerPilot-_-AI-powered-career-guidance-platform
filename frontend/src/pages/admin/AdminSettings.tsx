@@ -51,8 +51,8 @@ interface PlatformSettings {
 const AdminSettings: React.FC = () => {
   const [settings, setSettings] = useState<PlatformSettings>({
     general: {
-      siteName: 'CarrierPilot',
-      siteUrl: 'https://carrierpilot.com',
+      siteName: 'CareerPilot',
+      siteUrl: 'https://careerpilot.software',
       supportEmail: 'mantukumar.in09@gmail.com',
       maintenanceMode: false,
       allowRegistration: true,
@@ -76,7 +76,7 @@ const AdminSettings: React.FC = () => {
       openaiApiKey: 'sk-****************************',
       smtpHost: 'smtp.gmail.com',
       smtpPort: 587,
-      smtpUser: 'noreply@carrierpilot.com',
+      smtpUser: 'noreply@careerpilot.software',
       smtpPassword: '********',
       analyticsId: 'G-XXXXXXXXXX'
     }

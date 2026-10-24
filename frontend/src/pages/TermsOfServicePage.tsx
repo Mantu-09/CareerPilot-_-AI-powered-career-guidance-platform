@@ -1,8 +1,9 @@
 import React from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { FileText, Users, AlertTriangle, Shield, Globe, Mail, Scale, BookOpen, XCircle, CheckCircle } from 'lucide-react';
 
 const TermsOfServicePage: React.FC = () => {
-  const lastUpdated = 'August 1, 2026';
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
   const effectiveDate = 'August 1, 2026';
 
   return (
@@ -55,7 +56,7 @@ const TermsOfServicePage: React.FC = () => {
             {/* Intro */}
             <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-5">
               <p className="text-sm text-yellow-800 dark:text-yellow-200 leading-relaxed">
-                <strong>Important:</strong> These Terms of Service ("Terms") constitute a legally binding agreement between you and CareerPilot ("Company", "we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all related services, features, content, and applications (collectively, the "Service"). By accessing or using the Service, you agree to these Terms in full.
+                <strong>Important:</strong> These Terms of Service ("Terms") constitute a legally binding agreement between you and {SITE_CONFIG.entityName} ("we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all related services, features, content, and applications (collectively, the "Service"). By accessing or using the Service, you agree to these Terms in full.
               </p>
             </div>
 
@@ -282,11 +283,11 @@ const TermsOfServicePage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                    <a href="mailto:legal@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">legal@careerpilot.software</a>
+                    <a href={`mailto:${SITE_CONFIG.emails.legal}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.legal}</a>
                   </div>
                   <div className="flex items-center gap-3">
                     <Globe className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                    <span className="text-gray-700 dark:text-gray-300">CareerPilot, Lovely Professional University, Phagwara, Punjab, India – 144411</span>
+                    <span className="text-gray-700 dark:text-gray-300">{SITE_CONFIG.fullEntityString}</span>
                   </div>
                 </div>
                 <div className="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4">

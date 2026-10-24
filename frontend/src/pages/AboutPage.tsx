@@ -16,6 +16,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const AboutPage: React.FC = () => {
   useSEO(getSEOMetadata('/about'));
@@ -139,7 +140,7 @@ const AboutPage: React.FC = () => {
                 to unfulfillment and wasted potential.
               </p>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
-                CarrierPilot was founded to change this. We combine cutting-edge technology 
+                CareerPilot was founded to change this. We combine cutting-edge technology 
                 with expert human guidance to help students discover their true calling and 
                 navigate their career journey with confidence.
               </p>
@@ -198,7 +199,7 @@ const AboutPage: React.FC = () => {
               Our Core Values
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              These principles guide everything we do at CarrierPilot
+              These principles guide everything we do at CareerPilot
             </p>
           </motion.div>
 
@@ -342,6 +343,15 @@ const AboutPage: React.FC = () => {
               </Link>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* Legal Entity Notice */}
+      <section className="py-8 bg-gray-100 dark:bg-gray-800/60 border-t border-gray-200 dark:border-gray-700">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            {SITE_CONFIG.fullEntityString}
+          </p>
         </div>
       </section>
     </div>
