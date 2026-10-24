@@ -1,8 +1,9 @@
 import React from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { Scale, AlertCircle, CheckCircle, Clock, Mail, FileText, Shield } from 'lucide-react';
 
 const DMCAPage: React.FC = () => {
-  const lastUpdated = 'October 9, 2026';
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -171,12 +172,13 @@ const DMCAPage: React.FC = () => {
               </h2>
               <p className="text-sm mb-4">Send all copyright notices to our designated agent:</p>
               <div className="space-y-2 text-sm">
-                {/* Designated agent — solo founder, CareerPilot */}
-                <p className="text-gray-700 dark:text-gray-300 text-sm font-medium">Mantu Kumar</p>
-                <p className="text-gray-700 dark:text-gray-300 text-sm">CareerPilot (Sole Proprietor), India</p>
-                <a href="mailto:copyright@careerpilot.software" className="flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium">
+                                {/* Designated agent */}
+                <p className="text-gray-700 dark:text-gray-300 text-sm font-medium">{SITE_CONFIG.copyrightAgent.name}</p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">{SITE_CONFIG.copyrightAgent.title}, {SITE_CONFIG.entityName}</p>
+                <p className="text-gray-700 dark:text-gray-300 text-sm">{SITE_CONFIG.fullEntityString}</p>
+                <a href={`mailto:${SITE_CONFIG.copyrightAgent.email}`} className="flex items-center gap-2 text-slate-600 dark:text-slate-400 font-medium">
                   <Mail className="w-4 h-4" />
-                  copyright@careerpilot.software
+                  {SITE_CONFIG.copyrightAgent.email}
                 </a>
                 <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
                   Subject line: <code className="bg-gray-100 dark:bg-gray-700 px-1 rounded">DMCA Takedown Notice — [description of work]</code>

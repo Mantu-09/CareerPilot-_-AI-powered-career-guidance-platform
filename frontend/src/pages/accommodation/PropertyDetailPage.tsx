@@ -584,7 +584,7 @@ const PropertyDetailPage: React.FC = () => {
   const handleShareProperty = async () => {
     const shareUrl = window.location.href;
     const shareTitle = property?.property_name || 'Check out this PG';
-    const shareText = `Check out ${shareTitle} on CarrierPilot - ${property?.locality}, ${property?.city}`;
+    const shareText = `Check out ${shareTitle} on CareerPilot - ${property?.locality}, ${property?.city}`;
 
     // Try Web Share API first (works on mobile and some desktop browsers)
     if (navigator.share) {

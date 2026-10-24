@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from '../../config/siteConfig';
+
 /**
  * JSON-LD Schema Generators
  * Complete, copy-paste ready structured data for CareerPilot
@@ -11,12 +13,21 @@ export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    'name': 'CareerPilot',
-    'url': 'https://careerpilot.software',
-    'logo': 'https://careerpilot.software/logo-square.png',
+    'name': SITE_CONFIG.brandName,
+    'legalName': SITE_CONFIG.entityName,
+    'url': SITE_CONFIG.baseUrl,
+    'logo': `${SITE_CONFIG.baseUrl}/logo-square.png`,
     'description': 'AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.',
     'foundingDate': '2023',
     'areaServed': 'IN',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': SITE_CONFIG.address.line1,
+      'addressLocality': SITE_CONFIG.address.city,
+      'addressRegion': SITE_CONFIG.address.state,
+      'postalCode': SITE_CONFIG.address.postalCode,
+      'addressCountry': 'IN'
+    },
     'sameAs': [
       'https://www.facebook.com/careerpilot',
       'https://twitter.com/careerpilot_in',
@@ -25,9 +36,9 @@ export function getOrganizationSchema() {
     ],
     'contactPoint': {
       '@type': 'ContactPoint',
-      'telephone': '+91-7366832058',
+      'telephone': SITE_CONFIG.phone,
       'contactType': 'Customer Service',
-      'email': 'mantukumar.in09@gmail.com',
+      'email': SITE_CONFIG.emails.primary,
       'areaServed': 'IN',
       'availableLanguage': 'en'
     }

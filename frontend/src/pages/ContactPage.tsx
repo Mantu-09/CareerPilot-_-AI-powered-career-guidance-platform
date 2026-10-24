@@ -16,6 +16,7 @@ import {
   Instagram
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const ContactPage: React.FC = () => {
   useSEO(getSEOMetadata('/contact'));
@@ -54,18 +55,22 @@ const ContactPage: React.FC = () => {
   const contactInfo = [
     {
       icon: Building,
-      title: 'Head Office',
-      details: ['CarrierPilot Technologies Pvt. Ltd.', 'Near Lovely Professional University', 'Phagwara, Punjab 144411']
+      title: 'Operating Entity',
+      details: [
+        SITE_CONFIG.entityName,
+        SITE_CONFIG.address.line1,
+        `${SITE_CONFIG.address.city}, ${SITE_CONFIG.address.state} ${SITE_CONFIG.address.postalCode}, ${SITE_CONFIG.address.country}`
+      ]
     },
     {
       icon: Phone,
       title: 'Phone',
-      details: ['+91 7366832058']
+      details: [SITE_CONFIG.phone]
     },
     {
       icon: Mail,
       title: 'Email',
-      details: ['mantukumar.in09@gmail.com']
+      details: [SITE_CONFIG.emails.primary]
     },
     {
       icon: Clock,
@@ -399,8 +404,8 @@ const ContactPage: React.FC = () => {
               <p className="text-gray-600 dark:text-gray-400 mb-6">
                 Speak directly with our team for urgent queries
               </p>
-              <a href="tel:+917366832058" className="btn-teal">
-                +91 7366832058
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="btn-teal">
+                {SITE_CONFIG.phone}
               </a>
             </motion.div>
           </div>

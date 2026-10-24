@@ -401,7 +401,7 @@ const TeacherDetailPage: React.FC = () => {
   const handleShareTeacher = async () => {
     const shareUrl = window.location.href;
     const shareTitle = teacher?.name || 'Check out this teacher';
-    const shareText = `Check out ${shareTitle} on CarrierPilot - ${teacher?.city}, ${teacher?.state}`;
+    const shareText = `Check out ${shareTitle} on CareerPilot - ${teacher?.city}, ${teacher?.state}`;
 
     if (navigator.share) {
       try {
@@ -1751,7 +1751,7 @@ const TeacherDetailPage: React.FC = () => {
                   Call Now
                 </a>
                 <a
-                  href={`https://wa.me/91${teacher.phone.replace(/\D/g, '')}?text=Hi, I found your profile on CarrierPilot and I'm interested in taking tuition classes.`}
+                  href={`https://wa.me/91${teacher.phone.replace(/\D/g, '')}?text=Hi, I found your profile on CareerPilot and I'm interested in taking tuition classes.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-center gap-2 py-3 bg-green-600 text-white font-semibold rounded-xl hover:bg-green-700 transition-colors"
@@ -1760,7 +1760,7 @@ const TeacherDetailPage: React.FC = () => {
                   WhatsApp
                 </a>
                 <a
-                  href={`mailto:${teacher.email}?subject=Inquiry about Tuition Classes&body=Hi ${teacher.name},%0D%0A%0D%0AI found your profile on CarrierPilot and I'm interested in taking tuition classes.%0D%0A%0D%0APlease let me know your availability.%0D%0A%0D%0AThank you!`}
+                  href={`mailto:${teacher.email}?subject=Inquiry about Tuition Classes&body=Hi ${teacher.name},%0D%0A%0D%0AI found your profile on CareerPilot and I'm interested in taking tuition classes.%0D%0A%0D%0APlease let me know your availability.%0D%0A%0D%0AThank you!`}
                   className="w-full flex items-center justify-center gap-2 py-3 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 transition-colors"
                 >
                   <MailIcon />
