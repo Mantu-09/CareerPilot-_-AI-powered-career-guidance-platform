@@ -81,7 +81,7 @@ const HomeTutorSearchPage: React.FC = () => {
   useSEO(getSEOMetadata('/home-tutors'));
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');

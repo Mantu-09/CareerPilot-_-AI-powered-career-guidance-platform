@@ -101,7 +101,7 @@ const PaperRequestBoardPage: React.FC = () => {
   // State
   const [requests, setRequests] = useState<PaperRequest[]>([]);
   const [pagination, setPagination] = useState<Pagination | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<RequestStatus | 'all'>('pending');
   const [sortMode, setSortMode] = useState<SortMode>('upvotes');
   const [searchQuery, setSearchQuery] = useState('');

@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../config/siteConfig';
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie, Settings, BarChart, Megaphone, Shield, CheckCircle, X, Mail } from 'lucide-react';
@@ -5,10 +6,13 @@ import { Cookie, Settings, BarChart, Megaphone, Shield, CheckCircle, X, Mail } f
 const COOKIE_CONSENT_KEY = 'careerpilot_cookie_consent';
 
 const CookiePolicyPage: React.FC = () => {
-  const lastUpdated = 'October 9, 2026';
-  const [consentStatus, setConsentStatus] = useState<string>(
-    localStorage.getItem(COOKIE_CONSENT_KEY) || 'not set'
-  );
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
+  const [consentStatus, setConsentStatus] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem(COOKIE_CONSENT_KEY) || 'not set';
+    }
+    return 'not set';
+  });
 
   const resetConsent = () => {
     localStorage.removeItem(COOKIE_CONSENT_KEY);
@@ -270,8 +274,8 @@ const CookiePolicyPage: React.FC = () => {
               <p className="text-sm mb-3">
                 For any questions about our use of cookies or this policy, contact us at:
               </p>
-              <a href="mailto:privacy@careerpilot.software" className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium">
-                privacy@careerpilot.software
+              <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="text-indigo-600 dark:text-indigo-400 hover:underline text-sm font-medium">
+                {SITE_CONFIG.emails.primary}
               </a>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
                 See also our full <Link to="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>{' '}

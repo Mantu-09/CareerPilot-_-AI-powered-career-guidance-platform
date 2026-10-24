@@ -10,7 +10,7 @@ const api = axios.create({
 
 // Attach auth token (same as papersApi)
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('authToken') || localStorage.getItem('token');
+  const token = typeof window !== 'undefined' ? (localStorage.getItem('authToken') || localStorage.getItem('token')) : null;
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -133,7 +133,7 @@ const notesApi = {
    * Auth token is passed as a query param because iframes can't set headers.
    */
   getViewUrl: (id: string): string => {
-    const token = localStorage.getItem('authToken') || localStorage.getItem('token') || '';
+    const token = typeof window !== 'undefined' ? (localStorage.getItem('authToken') || localStorage.getItem('token') || '') : '';
     const base = (NOTES_API_URL || '').replace(/\/+$/, '');
     // #toolbar=0  → hides Chrome PDF viewer's download + print toolbar
     // #navpanes=0 → hides the side navigation panel
@@ -200,7 +200,7 @@ const adminApi = axios.create({
   headers: { 'Content-Type': 'application/json' },
 });
 adminApi.interceptors.request.use((config) => {
-  const token = localStorage.getItem('authToken') || localStorage.getItem('token');
+  const token = typeof window !== 'undefined' ? (localStorage.getItem('authToken') || localStorage.getItem('token')) : null;
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });

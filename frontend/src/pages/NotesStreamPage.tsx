@@ -157,12 +157,19 @@ const NotesStreamPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [streamName, setStreamName] = useState('');
+  const DEFAULT_STREAM_NAMES: Record<string, string> = {
+  cbse: 'CBSE',
+  jee: 'JEE',
+  neet: 'NEET',
+  upsc: 'UPSC',
+  gate: 'GATE',
+};
+  const [streamName, setStreamName] = useState(() => (slug ? DEFAULT_STREAM_NAMES[slug.toLowerCase()] || '' : ''));
   const [streamNotFound, setStreamNotFound] = useState(false);
   const [subjects, setSubjects] = useState<NoteSubject[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [pagination, setPagination] = useState<NotesPagination | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Filter state (kept in sync with URL searchParams)
@@ -190,7 +197,11 @@ const NotesStreamPage: React.FC = () => {
         setStreamName(stream.name);
         setSubjects(subs);
       })
-      .catch(() => setStreamNotFound(true));
+      .catch((err) => {
+        if (err?.response?.status === 404 && !DEFAULT_STREAM_NAMES[slug.toLowerCase()]) {
+          setStreamNotFound(true);
+        }
+      });
   }, [slug]);
 
   // Load notes (whenever filters change)

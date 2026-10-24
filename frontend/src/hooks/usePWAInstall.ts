@@ -23,14 +23,21 @@ interface UsePWAInstallResult {
 const DISMISSED_KEY = 'pwa_install_dismissed_at';
 const DISMISS_COOLDOWN_DAYS = 3; // re-show banner after 3 days
 
-const isRunningAsStandalone = (): boolean =>
-  window.matchMedia('(display-mode: standalone)').matches ||
-  (window.navigator as any).standalone === true;
+const isRunningAsStandalone = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    (window.navigator as any).standalone === true
+  );
+};
 
-const isIOSDevice = (): boolean =>
-  /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as any).MSStream;
+const isIOSDevice = (): boolean => {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as any).MSStream;
+};
 
 const isDismissedRecently = (): boolean => {
+  if (typeof window === 'undefined' || typeof localStorage === 'undefined') return false;
   const ts = localStorage.getItem(DISMISSED_KEY);
   if (!ts) return false;
   const days = (Date.now() - Number(ts)) / (1000 * 60 * 60 * 24);

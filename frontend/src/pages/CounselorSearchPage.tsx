@@ -110,7 +110,8 @@ const CounselorSearchPage: React.FC = () => {
   // Liked/favorite counselors state
   const [likedCounselors, setLikedCounselors] = useState<Set<string>>(() => {
     try {
-      const saved = localStorage.getItem('likedCounselors');
+      if (typeof window === 'undefined') return new Set();
+    const saved = localStorage.getItem('likedCounselors');
       return saved ? new Set(JSON.parse(saved)) : new Set();
     } catch {
       return new Set();

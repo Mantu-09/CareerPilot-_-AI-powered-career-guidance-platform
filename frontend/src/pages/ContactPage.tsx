@@ -81,20 +81,20 @@ const ContactPage: React.FC = () => {
 
   const faqs = [
     {
-      question: 'How do I book a counseling session?',
-      answer: 'You can book a session by visiting our Counselors page, selecting a counselor, and clicking "Book Session". You\'ll be able to choose your preferred date and time.'
+      question: 'How do I contact CareerPilot for grievances or official inquiries?',
+      answer: `You can reach our Grievance Officer at ${SITE_CONFIG.emails.grievance} or write to us at ${SITE_CONFIG.address.line1}, ${SITE_CONFIG.address.city}, ${SITE_CONFIG.address.state} ${SITE_CONFIG.address.postalCode}, India.`
     },
     {
-      question: 'Are the assessments scientifically validated?',
-      answer: 'Yes, all our assessments are based on proven psychological frameworks and have been validated by our team of research experts.'
+      question: 'How do I access free study resources and past examination papers?',
+      answer: 'All previous year examination papers and study notes on CareerPilot are organized by stream and accessible directly without subscription fees.'
     },
     {
-      question: 'Can I reschedule or cancel my session?',
-      answer: 'Yes, you can reschedule or cancel your session up to 24 hours before the scheduled time through your dashboard.'
+      question: 'How does CareerPilot evaluate colleges and rankings?',
+      answer: 'We analyze official National Institutional Ranking Framework data, accredited placement audits, and regulatory approvals to provide realistic guidance.'
     },
     {
-      question: 'Do you offer refunds?',
-      answer: 'Yes, we offer full refunds if you cancel at least 48 hours before your scheduled session. Partial refunds may be available for later cancellations.'
+      question: 'What is CareerPilot operating identity?',
+      answer: `CareerPilot is an educational guidance resource operated by ${SITE_CONFIG.entityName} as an independent sole proprietorship.`
     }
   ];
 
@@ -346,7 +346,7 @@ const ContactPage: React.FC = () => {
 
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <motion.details
+              <motion.details open
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}

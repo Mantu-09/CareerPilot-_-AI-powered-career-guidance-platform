@@ -4,7 +4,7 @@ import { FileText, Users, AlertTriangle, Shield, Globe, Mail, Scale, BookOpen, X
 
 const TermsOfServicePage: React.FC = () => {
   const lastUpdated = SITE_CONFIG.policyLastUpdated;
-  const effectiveDate = 'August 1, 2026';
+  const effectiveDate = SITE_CONFIG.effectiveDate;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -283,7 +283,7 @@ const TermsOfServicePage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                    <a href={`mailto:${SITE_CONFIG.emails.legal}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.legal}</a>
+                    <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.primary}</a>
                   </div>
                   <div className="flex items-center gap-3">
                     <Globe className="w-4 h-4 text-gray-500 dark:text-gray-400" />

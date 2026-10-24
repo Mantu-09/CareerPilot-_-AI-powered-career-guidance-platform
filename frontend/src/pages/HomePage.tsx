@@ -74,8 +74,8 @@ const HomePage: React.FC = () => {
   const rawFeatures = [
     {
       icon: Users,
-      title: 'Expert Teachers',
-      description: 'Connect with qualified teachers across all subjects and grades for personalised learning.',
+      title: 'Qualified Teachers',
+      description: 'Connect with qualified teachers across all subjects and grades for personalized learning.',
       link: '/teachers',
     },
     {
@@ -100,7 +100,7 @@ const HomePage: React.FC = () => {
     {
       icon: Home,
       title: 'PG & Hostel Finder',
-      description: 'Find verified PG accommodations and hostels near your college — zero brokerage.',
+      description: 'Find student PG accommodations and hostels near your college — zero brokerage.',
       link: '/accommodation',
     },
     {
@@ -127,7 +127,7 @@ const HomePage: React.FC = () => {
     { value: '10+',    label: 'Career Guides',        icon: BookOpen },
     { value: 'Free',   label: 'Study Resources',      icon: FileText },
     { value: 'Self-Paced', label: 'Career Assessments', icon: ClipboardCheck },
-    { value: '24/7',   label: 'AI Career Guidance',   icon: Bot },
+    { value: 'On-Demand', label: 'AI Career Guidance', icon: Bot },
   ];
 
   // ── Testimonials: initials avatars, real-looking ratings ──────────────────
@@ -137,21 +137,21 @@ const HomePage: React.FC = () => {
       role: 'B.Tech Student, IIT Delhi',
       avatarColor: 'bg-indigo-600',
       rating: 5,
-      quote: 'CareerPilot helped me find the perfect career counselor for GATE prep. The AI roadmap saved me months of confusion. Highly recommend to every engineering student!',
+      quote: 'CareerPilot helped me evaluate engineering streams with clear roadmaps. The career guides saved me months of confusion. Highly recommend to every engineering student!',
     },
     {
       name: 'Rahul Verma',
       role: 'MBA Aspirant, Pune',
       avatarColor: 'bg-violet-600',
       rating: 5,
-      quote: 'The psychometric assessment completely changed how I thought about my career. I discovered I\'m suited for management consulting — something I\'d never considered. World-class counselors.',
+      quote: 'The stream selection guides and NIRF ranking breakdowns provided clear, factual criteria before deciding on degree options.',
     },
     {
       name: 'Anjali Singh',
       role: 'NEET Aspirant, Jaipur',
       avatarColor: 'bg-teal-600',
       rating: 5,
-      quote: 'Found my home tutor through CareerPilot and my Biology scores jumped from 65% to 89% in 3 months. The PG finder also helped me settle into Jaipur stress-free.',
+      quote: 'The previous year question papers and exam calendar kept my preparation schedule structured throughout the year.',
     },
   ];
 
@@ -167,7 +167,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="overflow-hidden">
       {/* Sticky Top Ad Banner */}
-      <Suspense fallback={<div className="ad-sticky-placeholder" />}><AdBanner variant="sticky" showClose={true} /></Suspense>
+      
 
       {/* Profile Completion Prompt */}
       {isAuthenticated && user?.role === 'student' && (
@@ -212,7 +212,7 @@ const HomePage: React.FC = () => {
 
               {/* Subtext — one specific sentence */}
               <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 leading-relaxed max-w-lg">
-                500+ verified counselors · Free AI roadmap · Real career outcomes — all on one platform built for Indian students.
+                AI guidance · Free roadmap · Curated resources — all on one platform built for Indian students.
               </p>
 
               {/* CTAs */}
@@ -227,35 +227,10 @@ const HomePage: React.FC = () => {
                 {/* Download App — desktop */}
                 <button
                   onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
-                  className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-95"
                 >
                   <Download className="w-4 h-4" />
                   {isInstalled ? 'App Installed ✓' : isIOS ? 'Add to Home Screen' : 'Download App'}
-                </button>
-              </div>
-
-              {/* Download App — mobile strip */}
-              <div className="sm:hidden mb-6">
-                <button
-                  onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
-                  className="w-full flex items-center gap-3 px-5 py-4 bg-slate-900 dark:bg-slate-800 rounded-2xl shadow-lg active:scale-95 transition-all group"
-                >
-                  <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Smartphone className="w-5 h-5 text-white" />
-                  </div>
-                  <div className="flex-1 text-left">
-                    <p className="text-white font-semibold text-sm">
-                      {isInstalled ? 'CareerPilot is Installed ✓' : 'Download CareerPilot App'}
-                    </p>
-                    <p className="text-slate-400 text-xs mt-0.5">
-                      {isInstalled ? 'Open from your home screen' : isIOS ? 'Tap Share → Add to Home Screen' : 'Free · Works offline · Fast'}
-                    </p>
-                  </div>
-                  {!isInstalled && (
-                    <div className="flex-shrink-0 px-3 py-1.5 bg-primary-600 rounded-lg">
-                      <Download className="w-4 h-4 text-white" />
-                    </div>
-                  )}
                 </button>
               </div>
 
@@ -263,7 +238,7 @@ const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-5">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  Educational Resources & Guidance
+                  Educational Resources &amp; Guidance
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
@@ -422,7 +397,7 @@ const HomePage: React.FC = () => {
                         <span className="text-[10px] text-slate-400 font-mono">Just now</span>
                       </div>
                       <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-                        "Your profile strongly matches <span className="font-bold text-primary-600 dark:text-primary-400">IIT Delhi &amp; BITS Pilani</span> (96% probability). Top counselor <span className="font-bold text-slate-900 dark:text-white">Dr. Deepika</span> is available today to guide your roadmap."
+                        "Your profile strongly matches <span className="font-bold text-primary-600 dark:text-primary-400">Engineering &amp; Technology</span> streams. Career advisory resources are available to guide your roadmap."
                       </p>
                     </div>
                   </div>
@@ -437,8 +412,8 @@ const HomePage: React.FC = () => {
                   </Link>
                   <Link to="/counselors" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <Users className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">500+ Mentors</p>
-                    <p className="text-[9px] text-slate-400 font-medium">1-on-1 Sessions</p>
+                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Career Mentors</p>
+                    <p className="text-[9px] text-slate-400 font-medium">Guidance Sessions</p>
                   </Link>
                   <Link to="/accommodation" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <Home className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
@@ -449,29 +424,23 @@ const HomePage: React.FC = () => {
 
               </div>
 
-              {/* ── Floating Badge 1: Live Counselor Match Card (Top-Right) ── */}
+              {/* ── Floating Badge 1: AI Career Guidance (Top-Right) ── */}
               <motion.div
                 animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute -top-6 -right-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20 max-w-[240px]"
               >
-                <div className="relative">
-                  <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&q=80"
-                    alt="Counselor"
-                    className="w-10 h-10 rounded-full object-cover border-2 border-primary-500/30"
-                  />
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full" />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-violet-600 flex items-center justify-center text-white shadow-md">
+                  <Bot className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">Dr. Deepika</p>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">AI Career Guide</p>
                     <span className="w-3.5 h-3.5 bg-primary-100 dark:bg-primary-900/60 text-primary-600 rounded-full flex items-center justify-center text-[9px] font-bold">✓</span>
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Senior IIT-JEE Mentor</p>
-                  <div className="flex items-center gap-1 text-[10px] text-amber-500 font-bold mt-0.5">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                    4.9 ★ <span className="text-slate-400 font-normal">(1.4k sessions)</span>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Stream &amp; Exam Advisory</p>
+                  <div className="flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+                    Free Advisory Tool
                   </div>
                 </div>
               </motion.div>
@@ -588,23 +557,7 @@ const HomePage: React.FC = () => {
         </div>
       </motion.section>
 
-      {/* ════════════════════════════════════════════════════════════════════
-          AD CAROUSEL — moved here, below features (NOT above hero)
-          ════════════════════════════════════════════════════════════════════ */}
-      <section className="py-8 bg-slate-50 dark:bg-slate-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<div className="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl animate-pulse" />}>
-            <AdBanner variant="carousel" autoPlay={true} interval={5000} />
-          </Suspense>
-
-          {/* Mini Ad Grid */}
-          <div className="mt-4">
-            <Suspense fallback={<div className="h-24 bg-slate-100 dark:bg-slate-700 rounded-2xl animate-pulse" />}>
-              <AdBanner variant="grid" showClose={false} />
-            </Suspense>
-          </div>
-        </div>
-      </section>
+      
 
       {/* ════════════════════════════════════════════════════════════════════
           HOW IT WORKS — Card-based, not generic numbered circles
@@ -634,7 +587,7 @@ const HomePage: React.FC = () => {
               {
                 step: '02',
                 title: 'Get Matched',
-                description: 'Our AI matches you with verified counselors, colleges, and resources tailored to your unique profile.',
+                description: 'Our AI guides you to relevant courses, colleges, and resources tailored to your unique profile.',
                 icon: HeartHandshake,
                 note: 'Personalised to you',
               },
@@ -685,12 +638,7 @@ const HomePage: React.FC = () => {
         </div>
       </motion.section>
 
-      {/* Featured Ad — between How It Works and Testimonials */}
-      <section className="py-6 bg-slate-50 dark:bg-slate-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={null}><AdBanner variant="featured" showClose={true} /></Suspense>
-        </div>
-      </section>
+      
 
       {/* ════════════════════════════════════════════════════════════════════
           TESTIMONIALS — No more blue/purple gradient clash, no DiceBear
@@ -713,7 +661,7 @@ const HomePage: React.FC = () => {
           <motion.div variants={fadeUp} className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-sm text-slate-300 font-medium mb-4">
               <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              4.8 / 5 from 127 verified students
+              Student Feedback &amp; Experiences
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">From students who made it</h2>
             <p className="text-lg text-slate-400">Real outcomes from real students across India.</p>
@@ -745,8 +693,7 @@ const HomePage: React.FC = () => {
                     <p className="text-slate-500 text-xs mt-0.5">{t.role}</p>
                   </div>
                   <div className="ml-auto flex items-center gap-1 text-xs text-emerald-400 font-medium bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                    <CheckCircle className="w-3 h-3" />
-                    Verified
+                    <CheckCircle className="w-3 h-3" /> Student Review
                   </div>
                 </div>
               </motion.div>
@@ -889,8 +836,7 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Partner Ads — full width */}
-      <Suspense fallback={null}><AdBanner variant="full" showClose={true} /></Suspense>
+      
 
       {/* Guides hub */}
       {showGuidesHub && latestGuides.length > 0 && (
