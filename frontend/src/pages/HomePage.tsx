@@ -28,6 +28,7 @@ import {
   Briefcase,
   Bot,
   ClipboardCheck,
+  FileText,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getSEOMetadata, useSEO } from '../seo';
@@ -68,7 +69,9 @@ const HomePage: React.FC = () => {
   const showInstallBtn = (canInstall || isIOS) && !isInstalled;
 
   // ── Feature cards: all use the same indigo icon style ──────────────────────
-  const features = [
+  const SHOW_EMPTY_NAV = import.meta.env.VITE_SHOW_EMPTY_NAV === 'true';
+
+  const rawFeatures = [
     {
       icon: Users,
       title: 'Expert Teachers',
@@ -115,12 +118,16 @@ const HomePage: React.FC = () => {
     },
   ];
 
+  const features = SHOW_EMPTY_NAV
+    ? rawFeatures
+    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors'].includes(f.link));
+
   // ── Stats ──────────────────────────────────────────────────────────────────
   const stats = [
-    { value: '500+',   label: 'Verified Counselors', icon: Users },
-    { value: '50,000+', label: 'Assessments Taken',  icon: ClipboardCheck },
-    { value: '4.8 ★',  label: 'Average Rating',      icon: Star },
-    { value: '24/7',   label: 'AI Guide Access',      icon: Bot },
+    { value: '10+',    label: 'Career Guides',        icon: BookOpen },
+    { value: 'Free',   label: 'Study Resources',      icon: FileText },
+    { value: 'Self-Paced', label: 'Career Assessments', icon: ClipboardCheck },
+    { value: '24/7',   label: 'AI Career Guidance',   icon: Bot },
   ];
 
   // ── Testimonials: initials avatars, real-looking ratings ──────────────────
@@ -150,7 +157,7 @@ const HomePage: React.FC = () => {
 
   const benefits = [
     'Personalised career guidance',
-    'Verified expert mentors',
+    'Educational resources & guidance',
     'AI-powered recommendations',
     'Flexible scheduling',
     'Affordable pricing',
@@ -256,7 +263,7 @@ const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-5">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  Verified Experts
+                  Educational Resources & Guidance
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
@@ -634,7 +641,7 @@ const HomePage: React.FC = () => {
               {
                 step: '03',
                 title: 'Achieve Your Goals',
-                description: 'Work with experts, track progress on your roadmap, and make confident decisions about your future.',
+                description: 'Follow structured guidance, track progress on your roadmap, and make confident decisions about your future.',
                 icon: Target,
                 note: 'Ongoing support',
               },
@@ -897,7 +904,7 @@ const HomePage: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-3">Latest Career Guides</h2>
-              <p className="text-lg text-slate-500 dark:text-slate-400">Expert advice to help you make informed decisions.</p>
+              <p className="text-lg text-slate-500 dark:text-slate-400">Practical guidance to help you make informed decisions.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {latestGuides.map(guide => (

@@ -12,6 +12,16 @@
 const fs = require('fs');
 const path = require('path');
 
+function loadSiteConfig() {
+  const configPath = path.join(__dirname, 'src', 'config', 'siteConfig.ts');
+  const src = fs.readFileSync(configPath, 'utf8');
+  const match = src.match(/export const SITE_CONFIG = (\{[\s\S]*?\}) as const;/);
+  if (!match) throw new Error('Could not parse SITE_CONFIG from ' + configPath);
+  return eval('(' + match[1] + ')');
+}
+const SITE_CONFIG = loadSiteConfig();
+
+
 const BASE_URL = 'https://careerpilot.software';
 const buildDir = path.join(__dirname, 'build');
 const ssrBuildDir = path.join(__dirname, 'build-ssr');
@@ -110,19 +120,30 @@ const PUBLIC_ROUTES = [
     description: 'Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.',
     ogImage: DEFAULT_OG_IMAGE,
     h1: 'AI-Powered Career Guidance for Indian Students',
-    bodyContent: `
-      <p>CareerPilot is India's leading AI-powered career guidance platform. We help students at every stage  from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>
-      <h2>What You Can Do on CareerPilot</h2>
-      <ul>
-        <li><a href="/colleges">Compare Top Colleges</a> by course, fees, location, and placements</li>
-        <li><a href="/counselors">Book expert career counselors</a> for personalised guidance</li>
-        <li><a href="/exam-calendar">Track exam dates</a> for JEE, NEET, CAT, GATE, UPSC, and 50+ exams</li>
-        <li><a href="/papers">Download previous year question papers</a> for all major Indian exams</li>
-        <li><a href="/teachers">Find verified tutors</a> by subject, city, and class</li>
-        <li><a href="/accommodation">Search student PGs and hostels</a> near your college</li>
-        <li><a href="/jobs">Explore internships and entry-level jobs</a> for freshers</li>
-        <li><a href="/coaching">Compare coaching institutes</a> for JEE, NEET, UPSC, CAT, SSC</li>
-      </ul>`,
+bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>AI-Powered Career Guidance for Indian Students</h2>
+        <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement. Explore tailored guidance, practice resources, and structured educational tools.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Comprehensive Platform Capabilities</h2>
+        <ul>
+          <li><strong>Psychometric Career Assessment:</strong> Discover your natural aptitudes, interests, and matching career streams with self-paced diagnostic evaluations.</li>
+          <li><strong>AI Career Guide:</strong> 24/7 intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
+          <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
+          <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, CUET, GATE, CAT, and UPSC exams.</li>
+          <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
+          <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with zero brokerage.</li>
+          <li><strong>Internship &amp; Job Board:</strong> Curated entry-level jobs, summer internships, and fresher opportunities across engineering, commerce, and creative industries.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>How CareerPilot Supports Your Academic Journey</h2>
+        <p>Career choices define a student's future. By uniting objective evaluation tools, official regulatory data, and actionable preparation checklists, CareerPilot equips students and parents with clarity to make confident educational decisions.</p>
+      </section>`,
+
     schema: {
       "@context": "https://schema.org",
       "@type": "EducationalOrganization",
@@ -230,18 +251,31 @@ const PUBLIC_ROUTES = [
     description: 'Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
     h1: 'Download Previous Year Question Papers',
-    bodyContent: `
-      <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>
-      <h2>Available Papers</h2>
-      <ul>
-        <li>JEE Main and Advanced (20102024)</li>
-        <li>NEET UG (20102024) with detailed solutions</li>
-        <li>CUET UG and PG entrance papers</li>
-        <li>GATE papers for all 29 branches</li>
-        <li>CAT, XAT, SNAP, NMAT management entrance papers</li>
-        <li>UPSC Civil Services Prelims and Mains papers</li>
-        <li>CBSE, ICSE, and state board Class 10 and 12 papers</li>
-      </ul>`,
+bodyContent: `
+      <section style="margin-bottom:28px">
+        <h2>Previous Year Examination Papers Archive</h2>
+        <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download authentic question papers and practice offline with answer keys to master exam patterns, question difficulty, and time management.</p>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Featured Examination Papers</h2>
+        <ul>
+          <li><strong>JEE Main (Physics, Chemistry, Mathematics):</strong> Official papers covering multiple shifts from 2020 through 2024 with detailed numerical and multiple-choice solutions.</li>
+          <li><strong>JEE Advanced (Paper 1 &amp; Paper 2):</strong> Rigorous engineering entrance papers covering advanced problem-solving in physics, chemistry, and higher mathematics.</li>
+          <li><strong>NEET UG (Physics, Chemistry, Biology):</strong> Complete medical entrance papers with 200 questions covering botany, zoology, organic chemistry, and mechanics.</li>
+          <li><strong>CUET UG (Common University Entrance Test):</strong> Section IA, Section II domain subjects, and Section III General Test papers for central university admissions.</li>
+          <li><strong>GATE (Graduate Aptitude Test in Engineering):</strong> Previous papers for Computer Science (CS), Mechanical Engineering (ME), Electronics (EC), and Civil Engineering (CE).</li>
+          <li><strong>CAT (Common Admission Test):</strong> Management entrance papers covering Quantitative Aptitude, Data Interpretation &amp; Logical Reasoning (DILR), and Verbal Ability.</li>
+          <li><strong>UPSC Civil Services Examination:</strong> General Studies Paper I and Civil Services Aptitude Test (CSAT Paper II) preliminary examination papers.</li>
+          <li><strong>Central Board (CBSE) Class 10 &amp; Class 12:</strong> Board examination papers for Science, Mathematics, Accountancy, Business Studies, and Economics.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:28px">
+        <h2>Effective Preparation Strategies</h2>
+        <p>Practicing under timed conditions using authentic previous year papers is the most reliable predictor of competitive examination success. Analyze your mistake patterns, review high-weightage topics, and simulate real testing environments.</p>
+      </section>`,
+
   },
   {
     path: '/accommodation',
@@ -506,7 +540,7 @@ const PUBLIC_ROUTES = [
     bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Our Mission</h2>
-        <p>CareerPilot was founded with a singular, transformative mission: to make high-quality, transparent, and research-backed career guidance accessible to every student in India, regardless of their hometown, socio-economic background, or school type. We believe that choosing an academic stream, selecting an undergraduate degree, or entering the professional workforce should not be an isolating process dictated by commercial marketing or peer anxiety.</p>
+        <p>CareerPilot was founded with a singular, transformative mission: to make high-quality, transparent, and comprehensive career guidance accessible to every student in India, regardless of their hometown, socio-economic background, or school type. We believe that choosing an academic stream, selecting an undergraduate degree, or entering the professional workforce should not be an isolating process dictated by commercial marketing or peer anxiety.</p>
         <p>By uniting data-driven evaluation frameworks, curated examination archives, and verified educator networks, CareerPilot equips students and parents with the objective clarity necessary to navigate life-defining career milestones.</p>
       </section>
 
@@ -538,7 +572,7 @@ const PUBLIC_ROUTES = [
         <h2>What the CareerPilot Platform Provides</h2>
         <p>Our comprehensive ecosystem addresses every major stage of the student educational journey:</p>
         <ul>
-          <li><strong>In-Depth Career Guides:</strong> Research-backed guides covering stream selection after Class 10, Class 12 career roadmaps, college selection frameworks, and resume preparation.</li>
+          <li><strong>In-Depth Career Guides:</strong> Curated guides covering stream selection after Class 10, Class 12 career roadmaps, college selection frameworks, and resume preparation.</li>
           <li><strong>University &amp; College Insights:</strong> Objective criteria for evaluating NIRF scores, NAAC accreditation grades, faculty-student ratios, and authentic median placement packages.</li>
           <li><strong>Previous Year Question Papers:</strong> Free repository of solved board, undergraduate, and competitive examination papers organized by category and year.</li>
           <li><strong>Handwritten Study Notes:</strong> High-yield study notes contributed by verified academic toppers across engineering, medical, and school curricula.</li>
@@ -561,7 +595,7 @@ const PUBLIC_ROUTES = [
       <section style="margin-bottom:32px">
         <h2>Head Office &amp; Primary Contact Channels</h2>
         <div style="background:#f8fafc;padding:24px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:20px">
-          <p style="margin:0 0 10px"><strong>Operating Entity:</strong> CarrierPilot Technologies Pvt. Ltd.</p>
+          <p style="margin:0 0 10px"><strong>Operating Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
           <p style="margin:0 0 10px"><strong>Registered Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
           <p style="margin:0 0 10px"><strong>Primary Support Email:</strong> <a href="mailto:mantukumar.in09@gmail.com" style="color:#4f46e5;font-weight:600">mantukumar.in09@gmail.com</a></p>
           <p style="margin:0 0 10px"><strong>Telephone Helpline:</strong> <a href="tel:+917366832058" style="color:#4f46e5;font-weight:600">+91 7366832058</a></p>
@@ -658,8 +692,8 @@ const PUBLIC_ROUTES = [
         <p>We work with trusted third-party cloud infrastructure and technology vendors who process data under strict confidentiality obligations:</p>
         <ul>
           <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
-          <li><strong>Razorpay Software Pvt. Ltd.:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
-          <li><strong>Cloudinary Ltd.:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+          <li><strong>Razorpay Software:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
+          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
         </ul>
       </section>
 
@@ -689,7 +723,7 @@ const PUBLIC_ROUTES = [
         <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
           <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
           <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
           <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
         </div>
@@ -745,8 +779,8 @@ const PUBLIC_ROUTES = [
         <p>We work with trusted third-party cloud infrastructure and technology vendors who process data under strict confidentiality obligations:</p>
         <ul>
           <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
-          <li><strong>Razorpay Software Pvt. Ltd.:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
-          <li><strong>Cloudinary Ltd.:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+          <li><strong>Razorpay Software:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
+          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
         </ul>
       </section>
 
@@ -776,7 +810,7 @@ const PUBLIC_ROUTES = [
         <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
           <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
           <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
           <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
         </div>
@@ -975,7 +1009,7 @@ const PUBLIC_ROUTES = [
         <p>Please deliver all formal copyright infringement notifications to our Designated Copyright Agent:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
           <p style="margin:0 0 6px"><strong>Designated Agent:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot (Sole Proprietor), India</p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
           <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a></p>
           <p style="margin:0"><strong>Mailing Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
         </div>
@@ -1736,7 +1770,7 @@ function runMarkdownFallback() {
     <header style="margin-bottom:36px">
       <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:16px;line-height:1.25">Career Guides for Indian Students</h1>
       <p style="font-size:16px;line-height:1.75;color:#334155;margin-bottom:12px">Welcome to CareerPilot Career Guides, an independent educational knowledge base crafted specifically for Indian secondary and college students. Choosing the right educational path and navigating career milestones can be confusing with overwhelming opinions, changing admission policies, and marketing-driven claims. Our guides provide transparent, practical frameworks based on official regulatory data, industry benchmarks, and student realities to help you make informed decisions about your academic and professional journey.</p>
-      <p style="font-size:15px;line-height:1.7;color:#475569">Whether you are deciding which subject stream to choose after Class 10, evaluating engineering and medical colleges across India, or preparing for your first off-campus internship interview, our research-backed guides offer actionable checklists and practical steps.</p>
+      <p style="font-size:15px;line-height:1.7;color:#475569">Whether you are deciding which subject stream to choose after Class 10, evaluating engineering and medical colleges across India, or preparing for your first off-campus internship interview, our structured guides offer actionable checklists and practical steps.</p>
     </header>
   `;
 
