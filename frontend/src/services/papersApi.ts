@@ -13,7 +13,7 @@ const api = axios.create({
 // Add auth token to requests
 api.interceptors.request.use((config) => {
   // AuthContext stores the token as 'authToken'
-  const token = localStorage.getItem('authToken') || localStorage.getItem('token');
+  const token = typeof window !== 'undefined' ? (localStorage.getItem('authToken') || localStorage.getItem('token')) : null;
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }

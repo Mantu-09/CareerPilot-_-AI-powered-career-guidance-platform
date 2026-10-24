@@ -130,7 +130,7 @@ bodyContent: `
         <h2>Comprehensive Platform Capabilities</h2>
         <ul>
           <li><strong>Psychometric Career Assessment:</strong> Discover your natural aptitudes, interests, and matching career streams with self-paced diagnostic evaluations.</li>
-          <li><strong>AI Career Guide:</strong> 24/7 intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
+          <li><strong>AI Career Guide:</strong> On-demand intelligent career companion answering questions regarding academic streams, higher education options, and entrance examinations.</li>
           <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
           <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, CUET, GATE, CAT, and UPSC exams.</li>
           <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
@@ -175,12 +175,12 @@ bodyContent: `
   {
     path: '/teachers',
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
-    title: 'Teacher Directory | Find Verified Tutors Near You',
-    description: 'Discover verified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
+    title: 'Teacher Directory | Find Qualified Tutors Near You',
+    description: 'Discover qualified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
-    h1: 'Find Verified Teachers and Tutors Near You',
+    h1: 'Find Qualified Teachers and Tutors Near You',
     bodyContent: `
-      <p>Browse CareerPilot's directory of verified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read verified reviews and compare fees before booking.</p>
+      <p>Browse CareerPilot's directory of qualified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read student reviews and compare fees before booking.</p>
       <h2>Popular Subjects</h2>
       <ul>
         <li>Mathematics, Physics, Chemistry for Class 1012 and JEE</li>
@@ -192,12 +192,12 @@ bodyContent: `
   },
   {
     path: '/home-tutors',
-    title: 'Home Tuition Finder | Trusted Tutors in India',
-    description: 'Find trusted home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
+    title: 'Home Tuition Finder | Home Tutors in India',
+    description: 'Find dedicated home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
     ogImage: `${BASE_URL}/og-image-home-tutors.png`,
-    h1: 'Find Trusted Home Tutors in Your City',
+    h1: 'Find Home Tutors in Your City',
     bodyContent: `
-      <p>Connect with trusted home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. All tutors are verified and reviewed.</p>
+      <p>Connect with home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. Explore profiles and student reviews before booking.</p>
       <h2>Why Choose Home Tuition?</h2>
       <ul>
         <li>Personalised attention in the comfort of your home</li>
@@ -209,12 +209,12 @@ bodyContent: `
   {
     path: '/counselors',
     noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
-    title: 'Counselor Connect | Book Expert Career Counselors',
-    description: 'Book expert career counselors for stream selection, college planning, and long-term career strategy.',
+    title: 'Counselor Connect | Book Career Counselors Online',
+    description: 'Book career counselors for stream selection, college planning, and long-term career strategy.',
     ogImage: `${BASE_URL}/og-image-counselors.png`,
-    h1: 'Book Expert Career Counselors Online',
+    h1: 'Book Career Counselors Online',
     bodyContent: `
-      <p>CareerPilot connects students with verified career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy  our counselors guide you at every step.</p>
+      <p>CareerPilot connects students with career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy  our counselors guide you at every step.</p>
       <h2>What Our Counselors Help With</h2>
       <ul>
         <li>Stream selection after Class 10 and 12 (Science, Commerce, Arts)</li>
@@ -227,7 +227,7 @@ bodyContent: `
       </ul>
       <h2>Why Choose CareerPilot Counselors?</h2>
       <ul>
-        <li>All counselors are background-verified and credentialed</li>
+        <li>Professional counselors for academic and entrance exam guidance</li>
         <li>Book 1-on-1 sessions online from anywhere in India</li>
         <li>Affordable pricing  sessions starting from ?299</li>
         <li>Specialised counselors for every stream and entrance exam</li>
@@ -314,12 +314,12 @@ bodyContent: `
   },
   {
     path: '/coaching',
-    title: 'Best Coaching Institutes in India - Compare Exam Prep Centers',
-    description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and success records across India.',
+    title: 'Coaching Institutes in India - Compare Exam Prep Centers',
+    description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
     h1: 'Compare Coaching Institutes for JEE, NEET, UPSC, CAT',
     bodyContent: `
-      <p>Find and compare the best coaching institutes near you. Read genuine student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
+      <p>Find and compare coaching institutes near you. Read student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>
       <h2>Top Coaching Categories</h2>
       <ul>
         <li>JEE Main and Advanced coaching  Kota, Delhi, Hyderabad</li>
@@ -1184,13 +1184,13 @@ const NOINDEX_ROUTES = [
 const STATIC_LINKS = {
   '/': [
     { href: '/colleges',       text: 'Find and compare colleges in India' },
-    { href: '/counselors',     text: 'Book expert career counselors online' },
+    { href: '/counselors',     text: 'Book career counselors online' },
     { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC exam dates 2025' },
-    { href: '/teachers',       text: 'Browse verified teachers and tutors' },
+    { href: '/teachers',       text: 'Browse qualified teachers and tutors' },
     { href: '/papers',         text: 'Download previous year question papers' },
     { href: '/paper-requests', text: 'Request missing question papers' },
     { href: '/accommodation',  text: 'Find student PG and hostel options' },
-    { href: '/home-tutors',    text: 'Find trusted home tutors near you' },
+    { href: '/home-tutors',    text: 'Find home tutors near you' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
     { href: '/coaching',       text: 'Compare coaching institutes in India' },
     { href: '/about',          text: 'About CareerPilot' },
@@ -1223,11 +1223,11 @@ const STATIC_LINKS = {
   ],
   '/accommodation': [
     { href: '/colleges',       text: 'Explore colleges near your stay' },
-    { href: '/counselors',     text: 'Get career guidance from experts' },
+    { href: '/counselors',     text: 'Get career guidance and roadmaps' },
     { href: '/exam-calendar',  text: 'Check exam dates while planning your move' },
   ],
   '/jobs': [
-    { href: '/counselors',     text: 'Get career guidance from expert counselors' },
+    { href: '/counselors',     text: 'Get career guidance from experienced counselors' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
     { href: '/colleges',       text: 'Explore colleges for skill upgrades' },
   ],
@@ -1250,8 +1250,8 @@ const STATIC_LINKS = {
   '/exam-calendar': [
     { href: '/papers',         text: 'Download previous year question papers' },
     { href: '/paper-requests', text: 'Request papers not yet in our library' },
-    { href: '/teachers',       text: 'Find subject experts and tutors' },
-    { href: '/counselors',     text: 'Get expert career and exam guidance' },
+    { href: '/teachers',       text: 'Find qualified tutors and teachers' },
+    { href: '/counselors',     text: 'Get career and exam guidance' },
     { href: '/colleges',       text: 'Compare colleges accepting your exam score' },
   ],
   '/paper-requests': [
@@ -1290,7 +1290,7 @@ ${items}
  * Inject route-specific meta tags into the base index.html.
  * Replaces the generic shell tags with per-page values.
  */
-function buildRouteHtml(baseHtml, route, noindex = false) {
+function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
   const effectiveNoindex = noindex || (route.noindex === true);
   const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
@@ -1375,23 +1375,26 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   }
 
 
-      // ANTI-CLOAKING: Injecting visible SEO content inside #root (replaces generic app-shell).
+      // Injecting visible React SSR content inside #root
     let seoInjection = '';
-    if (!effectiveNoindex && (route.h1 || route.bodyContent)) {
-      const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
-      const bodySection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
-        h1Tag +
-        '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
-        '</div>';
-      seoInjection = bodySection;
-      // Replace app-shell inside #root with prerendered body
-      out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/, `<div id="root">${seoInjection}</div>\n$1`);
-      // Fallback if no JSON-LD comment
-      if (out.includes('<div id="root"><div class="app-shell"')) {
-        out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!--|\s*<script)/, `<div id="root">${seoInjection}</div>\n$1`);
+    if (!effectiveNoindex) {
+      if (ssrBodyHtml) {
+        seoInjection = ssrBodyHtml;
+      } else if (route.h1 || route.bodyContent) {
+        const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
+        seoInjection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
+          h1Tag +
+          '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
+          '</div>';
       }
-      if (out.includes('<div id="root"></div>')) {
-        out = out.replace('<div id="root"></div>', `<div id="root">${seoInjection}</div>`);
+      if (seoInjection) {
+        out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/, `<div id="root">${seoInjection}</div>\n$1`);
+        if (out.includes('<div id="root"><div class="app-shell"')) {
+          out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!--|\s*<script)/, `<div id="root">${seoInjection}</div>\n$1`);
+        }
+        if (out.includes('<div id="root"></div>')) {
+          out = out.replace('<div id="root"></div>', `<div id="root">${seoInjection}</div>`);
+        }
       }
     }
 
@@ -1407,35 +1410,81 @@ function buildRouteHtml(baseHtml, route, noindex = false) {
   return out;
 }
 
-// Write the updated base index.html first
-const baseHtml = fs.readFileSync(indexPath, 'utf8');
+// Load SSR pages if bundle exists
+async function prerenderAll() {
+  const baseHtml = fs.readFileSync(indexPath, 'utf8');
+  const ssrEntryMjs = path.join(ssrBuildDir, 'entry-server.mjs');
+  let ssrPagesMap = new Map();
 
-// Generate public route HTML files
-for (const route of PUBLIC_ROUTES) {
-  if (route.path === '/') continue; // root index.html already exists
-  const routeDir = path.join(buildDir, route.path);
-  fs.mkdirSync(routeDir, { recursive: true });
-  const routeHtml = buildRouteHtml(baseHtml, route, false);
-  fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
-  console.log(`  ? Generated: build${route.path}/index.html    "${route.title}"`);
+  if (fs.existsSync(ssrEntryMjs)) {
+    try {
+      const { pathToFileURL } = require('url');
+      const ssrMod = await import(pathToFileURL(ssrEntryMjs).href);
+      if (typeof ssrMod.renderAllPages === 'function') {
+        const rendered = ssrMod.renderAllPages();
+        for (const p of rendered) {
+          ssrPagesMap.set(p.path, p.bodyHtml);
+        }
+        console.log(`\n✅ Loaded ${ssrPagesMap.size} SSR pages from ${ssrEntryMjs}`);
+      }
+    } catch (err) {
+      console.warn('⚠️  Could not import SSR bundle:', err.message);
+    }
+  } else {
+    console.warn('\n⚠️  SSR bundle not found at', ssrEntryMjs);
+  }
+
+  // Generate public route HTML files
+  for (const route of PUBLIC_ROUTES) {
+    if (route.path === '/') continue; // root handled below
+    const routeDir = path.join(buildDir, route.path);
+    fs.mkdirSync(routeDir, { recursive: true });
+    
+    // Check if SSR rendered body is available for this route
+    const ssrBody = ssrPagesMap.get(route.path);
+    const routeHtml = buildRouteHtml(baseHtml, route, false, ssrBody);
+    fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
+    const wordCount = (ssrBody || route.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    console.log(`  ✅ Generated: build${route.path}/index.html (${wordCount} words)   "${route.title}"`);
+  }
+
+  // Generate additional SSR pages (paper categories and note streams)
+  for (const [rPath, bodyHtml] of ssrPagesMap.entries()) {
+    if (rPath.startsWith('/papers/') || rPath.startsWith('/notes/')) {
+      const routeDir = path.join(buildDir, rPath);
+      fs.mkdirSync(routeDir, { recursive: true });
+      const slugUpper = rPath.split('/').pop().toUpperCase();
+      const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
+      const routeDesc = `Download previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
+      const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc }, false, bodyHtml);
+      fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
+      const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+      console.log(`  ✅ Generated: build${rPath}/index.html (${wordCount} words)`);
+    }
+  }
+
+  // Generate noindex HTML files for protected routes
+  for (const route of NOINDEX_ROUTES) {
+    const routeDir = path.join(buildDir, route.path);
+    fs.mkdirSync(routeDir, { recursive: true });
+    const routeHtml = buildRouteHtml(baseHtml, route, true);
+    fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
+    console.log(`  🔒 Generated noindex: build${route.path}/index.html`);
+  }
+
+  // Update root index.html
+  const rootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
+  const rootSsrBody = ssrPagesMap.get('/');
+  const rootHtml = buildRouteHtml(baseHtml, rootRoute, false, rootSsrBody);
+  fs.writeFileSync(indexPath, rootHtml);
+  const rootWords = (rootSsrBody || rootRoute.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  console.log(`  ✅ Updated root: build/index.html (${rootWords} words)   "${rootRoute.title}"`);
+
+  console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
+
+  // Prerender guides using SSR if available or markdown fallback
+  prerenderGuides(baseHtml, ssrPagesMap);
 }
-
-// Generate noindex HTML files for protected routes
-for (const route of NOINDEX_ROUTES) {
-  const routeDir = path.join(buildDir, route.path);
-  fs.mkdirSync(routeDir, { recursive: true });
-  const routeHtml = buildRouteHtml(baseHtml, route, true);
-  fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
-  console.log(`  ?? Generated noindex: build${route.path}/index.html`);
-}
-
-// Update the root index.html canonical to use trailing slash
-const rootRoute = PUBLIC_ROUTES.find(r => r.path === '/');
-const rootHtml = buildRouteHtml(baseHtml, rootRoute, false);
-fs.writeFileSync(indexPath, rootHtml);
-console.log(`  ? Updated root: build/index.html    "${rootRoute.title}"`);
-
-console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // F1 — GUIDE PRERENDERING
@@ -1666,54 +1715,65 @@ function buildGuideHtml(baseHtml, opts) {
   return out;
 }
 
-// ── MAIN PRERENDERING LOGIC ───────────────────────────────────────────────
-const ssrEntryPath = path.join(ssrBuildDir, 'entry-server.js');
+// ── MAIN PRERENDERING LOGIC FOR GUIDES ─────────────────────────────────────
 const ARTICLES_SRC_DIR = path.join(__dirname, 'src', 'content', 'guides', 'articles');
 
-if (fs.existsSync(ssrEntryPath)) {
-  // PRIMARY: Use React SSR bundle
-  console.log('\n🔄 Prerendering guide pages (SSR via React renderToStaticMarkup)...');
-  try {
-    const { renderGuides } = require(ssrEntryPath);
-    const { articles, hub, categories } = renderGuides();
+function prerenderGuides(baseHtml, ssrPagesMap) {
+  if (ssrPagesMap && ssrPagesMap.size > 0 && ssrPagesMap.has('/guides')) {
+    console.log('\n🔄 Prerendering guide pages (SSR via React renderToStaticMarkup)...');
+    try {
+      // Hub page
+      const hubDir = path.join(buildDir, 'guides');
+      fs.mkdirSync(hubDir, { recursive: true });
+      const hubHtml = buildGuideHtml(baseHtml, {
+        routePath: '/guides',
+        title: 'Career Guides for Indian Students | CareerPilot',
+        description: 'Comprehensive career guides covering stream selection, college admissions, exams, and career planning for Indian students.',
+        bodyHtml: ssrPagesMap.get('/guides'),
+        schemaType: 'WebPage'
+      });
+      fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
+      console.log(`  ✅ SSR hub: build/guides/index.html`);
 
-    // Hub page
-    const hubDir = path.join(buildDir, 'guides');
-    fs.mkdirSync(hubDir, { recursive: true });
-    const hubHtml = buildGuideHtml(baseHtml, { routePath: '/guides', title: hub.title, description: hub.description, bodyHtml: hub.bodyHtml, schemaType: 'WebPage' });
-    fs.writeFileSync(path.join(hubDir, 'index.html'), hubHtml);
-    console.log(`  ✅ SSR hub: build/guides/index.html`);
-
-    // Category pages
-    for (const cat of categories) {
-      const catDir = path.join(buildDir, 'guides', 'category', cat.slug);
-      fs.mkdirSync(catDir, { recursive: true });
-      const catHtml = buildGuideHtml(baseHtml, { routePath: cat.path, title: cat.title, description: cat.description, bodyHtml: cat.bodyHtml, schemaType: 'WebPage' });
-      fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
-      console.log(`  ✅ SSR cat: build${cat.path}/index.html`);
+      // Published articles
+      const articleFiles = fs.readdirSync(ARTICLES_SRC_DIR).filter(f => f.endsWith('.ts'));
+      let artCount = 0;
+      for (const file of articleFiles) {
+        const data = extractArticleTs(path.join(ARTICLES_SRC_DIR, file));
+        if (!data || !data.slug) continue;
+        const artPath = `/guides/${data.slug}`;
+        const ssrArtBody = ssrPagesMap.get(artPath) || markdownToHtml(data.content);
+        const artDir = path.join(buildDir, 'guides', data.slug);
+        fs.mkdirSync(artDir, { recursive: true });
+        const artHtml = buildGuideHtml(baseHtml, {
+          routePath: artPath,
+          title: `${data.title} | CareerPilot`,
+          description: data.description,
+          datePublished: data.datePublished,
+          dateModified: data.dateModified,
+          author: data.author,
+          category: data.category,
+          bodyHtml: ssrArtBody,
+          schemaType: 'Article'
+        });
+        fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
+        const wc = ssrArtBody.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+        console.log(`  ✅ SSR art: build${artPath}/index.html (~${wc} words)`);
+        artCount++;
+      }
+      console.log(`\n✅ Guide SSR complete: ${artCount} articles + 1 hub.\n`);
+      return;
+    } catch (ssrErr) {
+      console.error('❌ SSR guide writing failed:', ssrErr.message);
+      console.warn('   Falling back to inline markdown rendering...');
     }
-
-    // Article pages
-    for (const art of articles) {
-      const artDir = path.join(buildDir, 'guides', art.slug);
-      fs.mkdirSync(artDir, { recursive: true });
-      const artHtml = buildGuideHtml(baseHtml, { routePath: art.path, title: art.title, description: art.description, datePublished: art.datePublished, dateModified: art.dateModified, author: art.author, category: art.category, bodyHtml: art.bodyHtml, schemaType: 'Article' });
-      fs.writeFileSync(path.join(artDir, 'index.html'), artHtml);
-      const wordCount = art.bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-      console.log(`  ✅ SSR art: build/guides/${art.slug}/index.html  ~${wordCount} words`);
-    }
-    console.log(`\n✅ Guide SSR complete: ${articles.length} articles + 1 hub + ${categories.length} category pages.\n`);
-  } catch (ssrErr) {
-    console.error('❌ SSR require/render failed:', ssrErr.message);
-    console.warn('   Falling back to inline markdown rendering...');
-    runMarkdownFallback();
   }
-} else {
-  console.warn('\n⚠️  SSR bundle not found — using inline markdown fallback for guide pages.');
-  runMarkdownFallback();
+
+  console.warn('\n⚠️  Using inline markdown fallback for guide pages.');
+  runMarkdownFallback(baseHtml);
 }
 
-function runMarkdownFallback() {
+function runMarkdownFallback(baseHtml) {
   console.log('\n🔄 Prerendering guide pages (inline markdown-to-HTML fallback)...');
 
   if (!fs.existsSync(ARTICLES_SRC_DIR)) {
@@ -1893,3 +1953,7 @@ function runMarkdownFallback() {
 
   console.log(`\n✅ Markdown fallback complete: ${articles.length} articles + 1 hub + ${Object.keys(catMap).length} category pages.\n`);
 }
+
+
+// Start prerendering
+prerenderAll().catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });

@@ -25,7 +25,7 @@ const PapersPage: React.FC = () => {
   const [examTypes, setExamTypes] = useState<ExamType[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [papers, setPapers] = useState<Paper[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(typeof window === 'undefined' ? false : true);
   const [searchLoading, setSearchLoading] = useState(false);
   const [years, setYears] = useState<number[]>([]);
   const [pagination, setPagination] = useState({ currentPage: 1, totalPages: 1, totalItems: 0 });

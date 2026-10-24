@@ -1,33 +1,50 @@
-/**
- * SSR Entry Point for Guide pages.
- *
- * Compiled by `vite build --ssr --outDir build-ssr` (added to build:nocheck script).
- * Renders GuidesIndexPage, GuideCategoryPage, and GuideArticlePage using React 18
- * renderToStaticMarkup inside StaticRouter + Routes/Route — so useParams() resolves
- * correctly for slug and categorySlug, identical to browser rendering.
- * No Firebase, no auth context, no localStorage are referenced in this subtree.
- * postbuild.js require()s this bundle and calls renderGuides() to get an
- * { articles, hub, categories } map. It wraps each bodyHtml in the full HTML template
- * (head/canonical/OG/JSON-LD from buildRouteHtml), replaces <div id="root"></div>
- * with the SSR output, and writes build/guides/<slug>/index.html.
- * React hydrates on the client without mismatch: same article data, same component.
- */
-
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter, Routes, Route } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
+import { AuthContext } from './context/AuthContext';
 
-// Pure TypeScript objects — no browser APIs
 import { getPublishedGuides } from './content/guides';
 import GuidesIndexPage from './pages/guides/GuidesIndexPage';
 import GuideCategoryPage from './pages/guides/GuideCategoryPage';
 import GuideArticlePage from './pages/guides/GuideArticlePage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import DisclaimerPage from './pages/DisclaimerPage';
+import CookiePolicyPage from './pages/CookiePolicyPage';
+import DMCAPage from './pages/DMCAPage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import FeedbackPage from './pages/FeedbackPage';
+import ExamCalendarPage from './pages/ExamCalendarPage';
+import NotesPage from './pages/NotesPage';
+import HomePage from './pages/HomePage';
+import PapersPage from './pages/PapersPage';
+import JobsPage from './pages/JobsPage';
+import CoachingPage from './pages/CoachingPage';
+import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
+import { AccommodationSearchPage } from './pages/accommodation';
+import PaperRequestBoardPage from './pages/PaperRequestBoardPage';
+import CollegesPage from './pages/CollegesPage';
+import TeacherSearchPage from './pages/TeacherSearchPage';
+import CounselorSearchPage from './pages/CounselorSearchPage';
+import PapersCategoryPage from './pages/PapersCategoryPage';
+import NotesStreamPage from './pages/NotesStreamPage';
 
-/**
- * Render a path using the same Routes tree the browser uses.
- * StaticRouter + Routes/Route ensures useParams resolves the slug correctly.
- */
+const mockAuthValue: any = {
+  user: null,
+  token: null,
+  isAuthenticated: false,
+  isLoading: false,
+  login: async () => ({ success: false }),
+  logout: () => {},
+  register: async () => ({ success: false }),
+  updateProfile: async () => ({ success: false }),
+  clearError: () => {},
+  checkAuth: async () => {},
+  error: null,
+};
+
 function renderPath(urlPath: string): string {
   const helmetContext: Record<string, unknown> = {};
   return renderToStaticMarkup(
@@ -35,79 +52,105 @@ function renderPath(urlPath: string): string {
       HelmetProvider,
       { context: helmetContext },
       React.createElement(
-        StaticRouter,
-        { location: urlPath },
+        AuthContext.Provider,
+        { value: mockAuthValue },
         React.createElement(
-          Routes,
-          null,
-          React.createElement(Route, { path: '/guides', element: React.createElement(GuidesIndexPage) }),
-          React.createElement(Route, { path: '/guides/category/:categorySlug', element: React.createElement(GuideCategoryPage) }),
-          React.createElement(Route, { path: '/guides/:slug', element: React.createElement(GuideArticlePage) }),
+          StaticRouter,
+          { location: urlPath },
+          React.createElement(
+            Routes,
+            null,
+            React.createElement(Route, { path: '/', element: React.createElement(HomePage) }),
+            React.createElement(Route, { path: '/guides', element: React.createElement(GuidesIndexPage) }),
+            React.createElement(Route, { path: '/guides/category/:categorySlug', element: React.createElement(GuideCategoryPage) }),
+            React.createElement(Route, { path: '/guides/:slug', element: React.createElement(GuideArticlePage) }),
+            React.createElement(Route, { path: '/privacy-policy', element: React.createElement(PrivacyPolicyPage) }),
+            React.createElement(Route, { path: '/privacy', element: React.createElement(PrivacyPolicyPage) }),
+            React.createElement(Route, { path: '/terms', element: React.createElement(TermsOfServicePage) }),
+            React.createElement(Route, { path: '/disclaimer', element: React.createElement(DisclaimerPage) }),
+            React.createElement(Route, { path: '/cookie-policy', element: React.createElement(CookiePolicyPage) }),
+            React.createElement(Route, { path: '/copyright', element: React.createElement(DMCAPage) }),
+            React.createElement(Route, { path: '/about', element: React.createElement(AboutPage) }),
+            React.createElement(Route, { path: '/contact', element: React.createElement(ContactPage) }),
+            React.createElement(Route, { path: '/feedback', element: React.createElement(FeedbackPage) }),
+            React.createElement(Route, { path: '/exam-calendar', element: React.createElement(ExamCalendarPage) }),
+            React.createElement(Route, { path: '/notes', element: React.createElement(NotesPage) }),
+            React.createElement(Route, { path: '/papers', element: React.createElement(PapersPage) }),
+            React.createElement(Route, { path: '/jobs', element: React.createElement(JobsPage) }),
+            React.createElement(Route, { path: '/coaching', element: React.createElement(CoachingPage) }),
+            React.createElement(Route, { path: '/home-tutors', element: React.createElement(HomeTutorSearchPage) }),
+            React.createElement(Route, { path: '/accommodation', element: React.createElement(AccommodationSearchPage) }),
+            React.createElement(Route, { path: '/paper-requests', element: React.createElement(PaperRequestBoardPage) }),
+            React.createElement(Route, { path: '/colleges', element: React.createElement(CollegesPage) }),
+            React.createElement(Route, { path: '/teachers', element: React.createElement(TeacherSearchPage) }),
+            React.createElement(Route, { path: '/counselors', element: React.createElement(CounselorSearchPage) }),
+            React.createElement(Route, { path: '/papers/:category', element: React.createElement(PapersCategoryPage) }),
+            React.createElement(Route, { path: '/notes/:slug', element: React.createElement(NotesStreamPage) })
+          )
         )
       )
     )
   );
 }
 
-export interface RenderedGuide {
+export interface RenderedPage {
   path: string;
-  slug: string;
-  title: string;
-  description: string;
-  datePublished: string;
-  dateModified: string;
-  category: string;
-  author: string;
   bodyHtml: string;
 }
 
-export interface RenderedHub {
-  path: string;
-  title: string;
-  description: string;
-  bodyHtml: string;
-}
-
-/** Main export: render all published articles, hub, and category pages. */
-export function renderGuides(): {
-  articles: RenderedGuide[];
-  hub: RenderedHub;
-  categories: RenderedHub[];
-} {
+export function renderAllPages() {
   const published = getPublishedGuides();
 
-  const hub: RenderedHub = {
-    path: '/guides',
-    title: 'Career Guides & Resources | CareerPilot',
-    description: 'Read expert guides on choosing a stream, entrance exams, college selection, and career planning.',
-    bodyHtml: renderPath('/guides'),
-  };
+  const pages: RenderedPage[] = [
+    { path: '/', bodyHtml: renderPath('/') },
+    { path: '/guides', bodyHtml: renderPath('/guides') },
+    { path: '/privacy-policy', bodyHtml: renderPath('/privacy-policy') },
+    { path: '/privacy', bodyHtml: renderPath('/privacy') },
+    { path: '/terms', bodyHtml: renderPath('/terms') },
+    { path: '/disclaimer', bodyHtml: renderPath('/disclaimer') },
+    { path: '/cookie-policy', bodyHtml: renderPath('/cookie-policy') },
+    { path: '/copyright', bodyHtml: renderPath('/copyright') },
+    { path: '/about', bodyHtml: renderPath('/about') },
+    { path: '/contact', bodyHtml: renderPath('/contact') },
+    { path: '/feedback', bodyHtml: renderPath('/feedback') },
+    { path: '/exam-calendar', bodyHtml: renderPath('/exam-calendar') },
+    { path: '/notes', bodyHtml: renderPath('/notes') },
+    { path: '/papers', bodyHtml: renderPath('/papers') },
+    { path: '/jobs', bodyHtml: renderPath('/jobs') },
+    { path: '/coaching', bodyHtml: renderPath('/coaching') },
+    { path: '/home-tutors', bodyHtml: renderPath('/home-tutors') },
+    { path: '/accommodation', bodyHtml: renderPath('/accommodation') },
+    { path: '/paper-requests', bodyHtml: renderPath('/paper-requests') },
+    { path: '/colleges', bodyHtml: renderPath('/colleges') },
+    { path: '/teachers', bodyHtml: renderPath('/teachers') },
+    { path: '/counselors', bodyHtml: renderPath('/counselors') },
+  ];
+
+  for (const guide of published) {
+    pages.push({
+      path: `/guides/${guide.frontmatter.slug}`,
+      bodyHtml: renderPath(`/guides/${guide.frontmatter.slug}`)
+    });
+  }
 
   const categoryNames = Array.from(new Set(published.map(g => g.frontmatter.category)));
-  const categories: RenderedHub[] = categoryNames.map(cat => {
+  for (const cat of categoryNames) {
     const catSlug = encodeURIComponent(cat.toLowerCase());
-    return {
+    pages.push({
       path: `/guides/category/${catSlug}`,
-      title: `${cat} Guides | CareerPilot`,
-      description: `Read all our guides on ${cat}.`,
-      bodyHtml: renderPath(`/guides/category/${catSlug}`),
-    };
-  });
+      bodyHtml: renderPath(`/guides/category/${catSlug}`)
+    });
+  }
 
-  const articles: RenderedGuide[] = published.map(guide => {
-    const fm = guide.frontmatter;
-    return {
-      path: `/guides/${fm.slug}`,
-      slug: fm.slug,
-      title: `${fm.title} | CareerPilot Guides`,
-      description: fm.description,
-      datePublished: fm.datePublished,
-      dateModified: fm.dateModified,
-      category: fm.category,
-      author: fm.author,
-      bodyHtml: renderPath(`/guides/${fm.slug}`),
-    };
-  });
+  const paperCats = ['cat', 'clat', 'cuet', 'gate', 'jee', 'neet', 'ssc', 'upsc'];
+  for (const c of paperCats) {
+    pages.push({ path: `/papers/${c}`, bodyHtml: renderPath(`/papers/${c}`) });
+  }
 
-  return { articles, hub, categories };
+  const noteStreams = ['cbse', 'gate', 'jee', 'neet', 'upsc'];
+  for (const s of noteStreams) {
+    pages.push({ path: `/notes/${s}`, bodyHtml: renderPath(`/notes/${s}`) });
+  }
+
+  return pages;
 }

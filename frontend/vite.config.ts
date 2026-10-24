@@ -5,7 +5,7 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import path from 'path';
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }): UserConfig => {
+export default defineConfig(({ mode, isSsrBuild }): UserConfig => {
   // Load ALL env vars (including REACT_APP_* prefix) so we can expose them
   const env = loadEnv(mode, process.cwd(), ['VITE_', 'REACT_APP_']);
 
@@ -59,18 +59,20 @@ export default defineConfig(({ mode }): UserConfig => {
 
     // Match CRA's output directory
     build: {
-      outDir: 'build',
+      outDir: isSsrBuild ? 'build-ssr' : 'build',
       sourcemap: false,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            // Split vendor chunks for better caching
-            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            'vendor-firebase': ['firebase/app', 'firebase/auth'],
-            'vendor-ui': ['framer-motion', 'lucide-react', '@headlessui/react'],
+      rollupOptions: isSsrBuild
+        ? {}
+        : {
+            output: {
+              manualChunks: {
+                // Split vendor chunks for better caching
+                'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+                'vendor-firebase': ['firebase/app', 'firebase/auth'],
+                'vendor-ui': ['framer-motion', 'lucide-react', '@headlessui/react'],
+              },
+            },
           },
-        },
-      },
     },
 
     // Move public dir reference — Vite reads from public/ by default

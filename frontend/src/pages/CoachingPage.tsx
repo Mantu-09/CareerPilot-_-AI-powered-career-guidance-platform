@@ -135,7 +135,7 @@ const RatingStars: React.FC<{ rating: number; size?: 'sm' | 'md' }> = ({ rating,
 const CoachingPage: React.FC = () => {
   useSEO(getSEOMetadata('/coaching'));
   const [institutes, setInstitutes] = useState<Coaching[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);

@@ -592,7 +592,7 @@ const ExamCalendarPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
   const [viewMode, setViewMode] = useState<'cards' | 'timeline'>('cards');
-  const [showOnlyUpcoming, setShowOnlyUpcoming] = useState(true);
+  const [showOnlyUpcoming, setShowOnlyUpcoming] = useState(false);
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);

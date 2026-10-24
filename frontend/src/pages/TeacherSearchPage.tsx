@@ -162,6 +162,7 @@ const TeacherSearchPage: React.FC = () => {
 
   // Liked teachers state with localStorage persistence
   const [likedTeachers, setLikedTeachers] = useState<Set<string>>(() => {
+    if (typeof window === 'undefined') return new Set();
     const saved = localStorage.getItem('likedTeachers');
     return saved ? new Set(JSON.parse(saved)) : new Set();
   });

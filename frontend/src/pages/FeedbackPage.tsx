@@ -366,7 +366,7 @@ const FeedbackPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [feedbackList, setFeedbackList] = useState<Feedback[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(typeof window === 'undefined' ? false : true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [lastPage, setLastPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);

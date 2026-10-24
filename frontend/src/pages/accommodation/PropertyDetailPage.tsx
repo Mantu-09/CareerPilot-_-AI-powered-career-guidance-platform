@@ -12,7 +12,7 @@ import { getPGPageMetadata, getSEOMetadata, useSEO } from '../../seo';
 
 // Accommodation service URL for serving static uploaded images
 const ACCOMMODATION_BACKEND_URL =
-  window.location.hostname === 'localhost'
+  typeof window !== 'undefined' && window.location.hostname === 'localhost'
     ? 'http://localhost:3001'
     : 'https://careerpilot-apii.onrender.com';
 

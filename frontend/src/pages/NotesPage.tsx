@@ -63,10 +63,18 @@ const StreamCard: React.FC<{ stream: NoteStream }> = ({ stream }) => (
   </Link>
 );
 
+// ─── Default Streams for SSR ──────────────────────────────────────────────────
+const DEFAULT_STREAMS: NoteStream[] = [
+  { id: '1', name: 'Engineering', slug: 'engineering', icon: '⚙️', description: 'Handwritten notes for B.Tech, GATE, and Core Engineering branches.', order: 1, subjectCount: 12, notesCount: 45 },
+  { id: '2', name: 'Medical', slug: 'medical', icon: '🩺', description: 'Comprehensive notes for MBBS, NEET PG, and Allied Health Sciences.', order: 2, subjectCount: 8, notesCount: 32 },
+  { id: '3', name: 'Commerce & Management', slug: 'commerce', icon: '📊', description: 'Study notes for CA Foundation, CS, B.Com, and MBA core subjects.', order: 3, subjectCount: 10, notesCount: 28 },
+  { id: '4', name: 'Science & Arts', slug: 'science-arts', icon: '📚', description: 'Foundational lecture notes for B.Sc, B.A., and competitive humanities subjects.', order: 4, subjectCount: 6, notesCount: 18 },
+];
+
 // ─── Page ─────────────────────────────────────────────────────────────────────
 const NotesPage: React.FC = () => {
-  const [streams, setStreams] = useState<NoteStream[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [streams, setStreams] = useState<NoteStream[]>(DEFAULT_STREAMS);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useSEO({
@@ -78,8 +86,9 @@ const NotesPage: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     notesApi.getStreams()
-      .then((data) => { if (!cancelled) { setStreams(data); setLoading(false); } })
-      .catch(() => { if (!cancelled) { setError('Failed to load streams. Please try again.'); setLoading(false); } });
+      .then((data) => { if (!cancelled && Array.isArray(data) && data.length > 0) { setStreams(data); } })
+      .catch((err) => { console.warn('Could not fetch remote streams:', err); })
+      .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
   }, []);
 
@@ -99,7 +108,7 @@ const NotesPage: React.FC = () => {
             📒 Handwritten Notes
           </h1>
           <p className="text-xl text-teal-100 max-w-3xl mx-auto mb-6">
-            Topper-quality handwritten notes across all major exam streams.
+            CareerPilot brings topper-quality handwritten notes across all major exam streams.
             View for free right here — download available after a one-time purchase.
           </p>
           {!loading && (

@@ -10,7 +10,7 @@ import { useAuth } from '../../context/AuthContext';
 
 // Accommodation service URL for serving static uploaded images
 const ACCOMMODATION_BACKEND_URL =
-  window.location.hostname === 'localhost'
+  typeof window !== 'undefined' && window.location.hostname === 'localhost'
     ? 'http://localhost:3001'
     : 'https://careerpilot-apii.onrender.com';
 
@@ -747,7 +747,7 @@ const AccommodationSearchPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const [properties, setProperties] = useState<Property[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('city') || '');

@@ -1,9 +1,10 @@
+import { SITE_CONFIG } from '../config/siteConfig';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { AlertCircle, CheckCircle, BookOpen, Scale, Phone, Mail } from 'lucide-react';
 
 const DisclaimerPage: React.FC = () => {
-  const lastUpdated = 'October 9, 2026';
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -195,8 +196,8 @@ const DisclaimerPage: React.FC = () => {
                 If you have questions about the scope or application of this disclaimer, please contact us:
               </p>
               <div className="space-y-2 text-sm">
-                <a href="mailto:support@careerpilot.software" className="flex items-center gap-2 text-orange-600 dark:text-orange-400 hover:underline">
-                  <Mail className="w-4 h-4" /> support@careerpilot.software
+                <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="flex items-center gap-2 text-orange-600 dark:text-orange-400 hover:underline">
+                  <Mail className="w-4 h-4" /> {SITE_CONFIG.emails.primary}
                 </a>
                 <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
                   <Phone className="w-4 h-4" />

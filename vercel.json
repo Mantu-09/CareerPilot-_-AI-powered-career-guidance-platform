@@ -139,7 +139,11 @@
       "destination": "/papers/index.html"
     },
     {
-      "source": "/papers/:category",
+      "source": "/papers/(school|college|competitive|jee|neet|upsc|gate|cat|cuet|ssc|clat)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/papers/(group|exam)/:path*",
       "destination": "/index.html"
     },
     {
