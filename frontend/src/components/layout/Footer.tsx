@@ -1,5 +1,6 @@
 import { getPublishedGuides } from '../../content/guides';
 import React from 'react';
+import { SITE_CONFIG } from '../../config/siteConfig';
 import { Link } from 'react-router-dom';
 import {
   Facebook,
@@ -22,6 +23,15 @@ import {
 
 
 const Footer: React.FC = () => {
+  const SHOW_EMPTY_NAV = import.meta.env.VITE_SHOW_EMPTY_NAV === 'true';
+
+  const isDeadOrEmptyFooterPath = (path: string) => {
+    if (SHOW_EMPTY_NAV) return false;
+    if (path.startsWith('/colleges')) return true;
+    if (path === '/teachers' || path === '/counselors' || path === '/roadmaps' || path === '/faq') return true;
+    return false;
+  };
+
   const publishedGuides = getPublishedGuides();
   const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
 
@@ -101,17 +111,17 @@ const Footer: React.FC = () => {
             
             {/* Contact Info */}
             <div className="space-y-3">
-              <a href="mailto:mantukumar.in09@gmail.com" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
+              <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
                 <Mail className="w-5 h-5" />
-                <span>mantukumar.in09@gmail.com</span>
+                <span>{SITE_CONFIG.emails.primary}</span>
               </a>
-              <a href="tel:+917366832058" className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
+              <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-primary-400 transition-colors">
                 <Phone className="w-5 h-5" />
-                <span>+91 7366832058</span>
+                <span>{SITE_CONFIG.phone}</span>
               </a>
               <div className="flex items-center gap-3 text-gray-400 dark:text-gray-500 dark:text-gray-400">
                 <MapPin className="w-5 h-5" />
-                <span>Near Lovely Professional University, Phagwara, Punjab 144411</span>
+                <span>{SITE_CONFIG.address.full}</span>
               </div>
             </div>
           </div>
@@ -120,7 +130,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-white font-semibold text-lg mb-6">Career Tools</h3>
             <ul className="space-y-3">
-              {footerLinks.careerTools.map((link) => (
+              {footerLinks.careerTools.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -137,7 +147,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-white font-semibold text-lg mb-6">Discover</h3>
             <ul className="space-y-3">
-              {footerLinks.discover.map((link) => (
+              {footerLinks.discover.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -335,7 +345,7 @@ const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="py-6 border-t dark:border-gray-700 border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-gray-500 dark:text-gray-400 text-sm flex items-center gap-1">
-            © {new Date().getFullYear()} CareerPilot. Made with 
+            © {new Date().getFullYear()} {SITE_CONFIG.entityName}. Made with 
             <Heart className="w-4 h-4 text-red-500 fill-red-500" /> 
             in India
           </p>
