@@ -128,6 +128,20 @@ const badgeClass: Record<BadgeColor, string> = {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 const Navbar: React.FC = () => {
+  const SHOW_EMPTY_NAV = import.meta.env.VITE_SHOW_EMPTY_NAV === 'true';
+
+  const isDeadOrEmptyNavPath = (path?: string) => {
+    if (SHOW_EMPTY_NAV) return false;
+    if (!path) return false;
+    if (path.startsWith('/colleges')) return true;
+    if (path === '/teachers' || path === '/counselors' || path === '/roadmaps' || path === '/faq') return true;
+    return false;
+  };
+
+  const activeNavKeys = SHOW_EMPTY_NAV
+    ? (['services', 'resources', 'colleges'] as const)
+    : (['services', 'resources'] as const);
+
   const publishedGuides = getPublishedGuides();
   const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
 
@@ -250,7 +264,7 @@ const Navbar: React.FC = () => {
             {/* ── Desktop Nav ── */}
             <nav className="hidden lg:flex items-center gap-1 flex-1">
               {/* Dropdown triggers */}
-              {(['services', 'resources', 'colleges'] as const).map(key => (
+              {activeNavKeys.map(key => (
                 <div
                   key={key}
                   className="relative"
@@ -484,7 +498,7 @@ const Navbar: React.FC = () => {
                         {section.title}
                       </p>
                       <div className="space-y-0.5">
-                        {section.items?.map((item, iIdx) => (
+                        {section.items?.filter(item => !isDeadOrEmptyNavPath(item.to)).map((item, iIdx) => (
                           <Link
                             key={iIdx}
                             to={item.to}
@@ -549,7 +563,7 @@ const Navbar: React.FC = () => {
                 </button>
 
                 {/* Accordion sections */}
-                {(['services', 'resources', 'colleges'] as const).map(key => (
+                {activeNavKeys.map(key => (
                   <div key={key} className="border border-slate-100 dark:border-gray-800 rounded-xl overflow-hidden">
                     <button
                       onClick={() => setMobileSubmenu(mobileSubmenu === key ? null : key)}
