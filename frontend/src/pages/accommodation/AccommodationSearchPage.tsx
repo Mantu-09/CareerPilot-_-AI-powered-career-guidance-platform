@@ -918,10 +918,7 @@ const AccommodationSearchPage: React.FC = () => {
           </motion.div>
 
           {/* Popular Cities */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
+          <div
             className="mt-6 flex flex-wrap justify-center gap-3"
           >
             <span className="text-indigo-200">Popular:</span>
@@ -937,7 +934,7 @@ const AccommodationSearchPage: React.FC = () => {
                 {city.name}
               </button>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 

@@ -56,8 +56,9 @@
   "scripts": {
     "dev": "vite",
     "start": "vite",
-    "build": "tsc --noEmit && vite build && (vite build --ssr src/entry-server.tsx --outDir build-ssr || echo 'SSR build skipped, using markdown fallback') && node postbuild.js",
-    "build:nocheck": "vite build && (vite build --ssr src/entry-server.tsx --outDir build-ssr || echo 'SSR build skipped, using markdown fallback') && node postbuild.js",
+    "build-ssr": "vite build --ssr src/entry-server.tsx --outDir build-ssr",
+    "build": "tsc --noEmit && vite build && npm run build-ssr && node postbuild.js",
+    "build:nocheck": "vite build && npm run build-ssr && node postbuild.js",
     "preview": "vite preview",
     "test": "vitest",
     "test:e2e": "playwright test",

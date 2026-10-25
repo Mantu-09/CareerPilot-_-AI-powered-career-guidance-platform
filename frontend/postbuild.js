@@ -595,10 +595,10 @@ bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Head Office &amp; Primary Contact Channels</h2>
         <div style="background:#f8fafc;padding:24px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:20px">
-          <p style="margin:0 0 10px"><strong>Operating Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
+          <p style="margin:0 0 10px"><strong>Operating Entity:</strong> ${SITE_CONFIG.fullEntityString}</p>
           <p style="margin:0 0 10px"><strong>Registered Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
-          <p style="margin:0 0 10px"><strong>Primary Support Email:</strong> <a href="mailto:mantukumar.in09@gmail.com" style="color:#4f46e5;font-weight:600">mantukumar.in09@gmail.com</a></p>
-          <p style="margin:0 0 10px"><strong>Telephone Helpline:</strong> <a href="tel:+917366832058" style="color:#4f46e5;font-weight:600">+91 7366832058</a></p>
+          <p style="margin:0 0 10px"><strong>Primary Support Email:</strong> <a href="mailto:${SITE_CONFIG.emails.primary}" style="color:#4f46e5;font-weight:600">${SITE_CONFIG.emails.primary}</a></p>
+          <p style="margin:0 0 10px"><strong>Telephone Helpline:</strong> <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5;font-weight:600">${SITE_CONFIG.phone}</a></p>
           <p style="margin:0"><strong>Operating Hours:</strong> Monday through Saturday, 9:00 AM to 6:00 PM Indian Standard Time (IST), excluding national public holidays.</p>
         </div>
       </section>
@@ -608,11 +608,11 @@ bodyContent: `
         <p>To ensure your communication is reviewed without delay, please direct your message to the appropriate departmental mailbox:</p>
         <ul style="list-style-type:none;padding:0">
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
-            <strong>Grievance Redressal Officer:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a><br>
+            <strong>Grievance Redressal Officer:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a><br>
             <span style="font-size:14px;color:#64748b">Officer: Mantu Kumar. Dedicated channel for user grievances, statutory complaints, and regulatory inquiries under the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021. Acknowledged within 24 hours.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
-            <strong>Designated Copyright Agent:</strong> <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a><br>
+            <strong>Designated Copyright Agent:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a><br>
             <span style="font-size:14px;color:#64748b">Agent: Mantu Kumar. Designated contact for intellectual property inquiries and formal takedown notices under the Indian Copyright Act, 1957 and international DMCA standards.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
@@ -650,7 +650,7 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
@@ -723,8 +723,8 @@ bodyContent: `
         <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
           <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
           <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
         </div>
       </section>`,
@@ -737,7 +737,7 @@ bodyContent: `
     h1: 'Privacy Policy',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>CareerPilot ("Company", "we", "us", or "our") operates the educational website located at <strong>careerpilot.software</strong>. We are committed to maintaining the privacy, confidentiality, and security of personal data collected from students, parents, tutors, and visitors. This Privacy Policy outlines the categories of data we collect, the purposes for which it is processed, our cookie and advertising practices, and your legal rights under applicable Indian data protection frameworks.</p>
       </section>
 
@@ -810,8 +810,8 @@ bodyContent: `
         <p>In compliance with the Information Technology Act, 2000 and the Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, our designated Grievance Officer is:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0">
           <p style="margin:0 0 6px"><strong>Grievance Officer:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
-          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:grievance@careerpilot.software" style="color:#4f46e5">grievance@careerpilot.software</a></p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
+          <p style="margin:0 0 6px"><strong>Email:</strong> <a href="mailto:${SITE_CONFIG.emails.grievance}" style="color:#4f46e5">${SITE_CONFIG.emails.grievance}</a></p>
           <p style="margin:0"><strong>Response Window:</strong> Acknowledgment within 24 hours; resolution within 15 business days.</p>
         </div>
       </section>`,
@@ -824,7 +824,7 @@ bodyContent: `
     h1: 'Terms of Service',
     bodyContent: `
       <section style="margin-bottom:28px">
-        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> August 1, 2026 | <strong>Last Updated:</strong> August 1, 2026</p>
+        <p style="font-size:14px;color:#64748b;margin-bottom:16px"><strong>Effective Date:</strong> ${SITE_CONFIG.policyLastUpdated} | <strong>Last Updated:</strong> ${SITE_CONFIG.policyLastUpdated}</p>
         <p>These Terms of Service ("Terms") constitute a legally binding agreement between you and CareerPilot ("Company", "we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all associated educational services, features, and applications. By accessing or using the platform, you acknowledge that you have read, understood, and agreed to be bound by these Terms.</p>
       </section>
 
@@ -938,7 +938,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Inquiries &amp; Clarifications</h2>
-        <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> or call our helpline at <a href="tel:+917366832058" style="color:#4f46e5">+91 7366832058</a>.</p>
+        <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> or call our helpline at <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5">${SITE_CONFIG.phone}</a>.</p>
       </section>`,
   },
   {
@@ -1009,8 +1009,8 @@ bodyContent: `
         <p>Please deliver all formal copyright infringement notifications to our Designated Copyright Agent:</p>
         <div style="background:#f8fafc;padding:16px;border-radius:10px;border:1px solid #e2e8f0;margin-bottom:20px">
           <p style="margin:0 0 6px"><strong>Designated Agent:</strong> Mantu Kumar</p>
-          <p style="margin:0 0 6px"><strong>Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor)</p>
-          <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a></p>
+          <p style="margin:0 0 6px"><strong>Entity:</strong> ${SITE_CONFIG.entityName}</p>
+          <p style="margin:0 0 6px"><strong>Official Email:</strong> <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a></p>
           <p style="margin:0"><strong>Mailing Address:</strong> Near Lovely Professional University, Phagwara, Punjab 144411, India</p>
         </div>
       </section>
@@ -1027,7 +1027,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>5. Counter-Notification Procedure</h2>
-        <p>If an uploader believes their material was removed or disabled due to mistake or misidentification, they may submit a formal counter-notification to <a href="mailto:copyright@careerpilot.software" style="color:#4f46e5">copyright@careerpilot.software</a> containing their contact details, identification of the removed file, a good-faith statement under penalty of perjury, and consent to local court jurisdiction.</p>
+        <p>If an uploader believes their material was removed or disabled due to mistake or misidentification, they may submit a formal counter-notification to <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#4f46e5">${SITE_CONFIG.emails.copyright}</a> containing their contact details, identification of the removed file, a good-faith statement under penalty of perjury, and consent to local court jurisdiction.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -1072,7 +1072,7 @@ bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Quality Standards &amp; Ethical Verification</h2>
         <p>Every set of handwritten notes uploaded to CareerPilot undergoes multi-step editorial screening to ensure legibility, syllabus relevance, and absence of copyrighted textbook reproductions. We respect intellectual property rights strictly; notes must represent original student summaries, lecture notes, or personal revision sheets created by the contributing student.</p>
-        <p>If you encounter any material that you believe infringes upon your copyright, please notify our Designated Copyright Agent at <a href="mailto:copyright@careerpilot.software" style="color:#0d9488">copyright@careerpilot.software</a> in accordance with our Copyright Policy.</p>
+        <p>If you encounter any material that you believe infringes upon your copyright, please notify our Designated Copyright Agent at <a href="mailto:${SITE_CONFIG.emails.copyright}" style="color:#0d9488">${SITE_CONFIG.emails.copyright}</a> in accordance with our Copyright Policy.</p>
       </section>`,
   },
   {
@@ -1359,10 +1359,10 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   );
 
   // Add/replace robots meta
-  if (effectiveNoindex) {
-    // Remove existing robots tag and insert noindex
+  const robotsDirective = route.robots || (effectiveNoindex ? 'noindex,follow' : null);
+  if (robotsDirective) {
     out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
-    out = out.replace('</head>', `  <meta name="robots" content="noindex,nofollow" />\n</head>`);
+    out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);
   }
 
   // Inject page-specific JSON-LD schema into <head> (public pages only)
@@ -1377,26 +1377,31 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
       // Injecting visible React SSR content inside #root
     let seoInjection = '';
-    if (!effectiveNoindex) {
-      if (ssrBodyHtml) {
-        seoInjection = ssrBodyHtml;
-      } else if (route.h1 || route.bodyContent) {
-        const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
-        seoInjection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
-          h1Tag +
-          '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
-          '</div>';
-      }
-      if (seoInjection) {
-        out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/, `<div id="root">${seoInjection}</div>\n$1`);
-        if (out.includes('<div id="root"><div class="app-shell"')) {
-          out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!--|\s*<script)/, `<div id="root">${seoInjection}</div>\n$1`);
-        }
-        if (out.includes('<div id="root"></div>')) {
-          out = out.replace('<div id="root"></div>', `<div id="root">${seoInjection}</div>`);
-        }
-      }
+    if (ssrBodyHtml) {
+      seoInjection = ssrBodyHtml;
+    } else if (!effectiveNoindex && (route.h1 || route.bodyContent)) {
+      const h1Tag = route.h1 ? '<h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">' + route.h1 + '</h1>' : '';
+      seoInjection = '<div style="max-width:900px;margin:0 auto;padding:40px 16px 64px">' +
+        h1Tag +
+        '<div style="color:#334155;font-size:16px;line-height:1.75">' + (route.bodyContent || '') + '</div>' +
+        '</div>';
     }
+    if (seoInjection) {
+        const rootOpen = out.indexOf('<div id="root">');
+        if (rootOpen !== -1) {
+          const scriptAfterRoot = out.indexOf('<script', rootOpen);
+          const commentAfterRoot = out.indexOf('<!--', rootOpen);
+          const navAfterRoot = out.indexOf('<nav id="seo-internal-links"', rootOpen);
+          const candidates = [scriptAfterRoot, commentAfterRoot, navAfterRoot].filter(x => x > rootOpen);
+          const endSearch = candidates.length > 0 ? Math.min(...candidates) : out.length;
+          const rootClose = out.lastIndexOf('</div>', endSearch);
+          if (rootClose > rootOpen) {
+            out = out.substring(0, rootOpen) + `<div id="root">${seoInjection}</div>` + out.substring(rootClose + 6);
+          } else {
+            out = out.replace('<div id="root"></div>', `<div id="root">${seoInjection}</div>`);
+          }
+        }
+      }
 
   // Inject static internal links nav before </body> (public pages only)
   // ANTI-CLOAKING: visible to all users, not hidden.
@@ -1456,7 +1461,7 @@ async function prerenderAll() {
       const slugUpper = rPath.split('/').pop().toUpperCase();
       const routeTitle = rPath.startsWith('/papers/') ? `${slugUpper} Previous Year Papers | CareerPilot` : `${slugUpper} Handwritten Notes | CareerPilot`;
       const routeDesc = `Download previous year question papers and study resources for ${slugUpper} on CareerPilot.`;
-      const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc }, false, bodyHtml);
+      const routeHtml = buildRouteHtml(baseHtml, { path: rPath, title: routeTitle, description: routeDesc, robots: 'noindex,follow' }, true, bodyHtml);
       fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml);
       const wordCount = bodyHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
       console.log(`  ✅ Generated: build${rPath}/index.html (${wordCount} words)`);
@@ -1704,13 +1709,20 @@ function buildGuideHtml(baseHtml, opts) {
 
   // Inject real body into #root — replaces app-shell placeholder
   const fullBody = `<div style="max-width:900px;margin:0 auto;padding:24px 16px 48px">${bodyHtml}</div>`;
-  out = out.replace(/<div id="root">[\s\S]*?<\/div>(\s*<!-- JSON-LD)/, `<div id="root">${fullBody}</div>\n$1`);
-  // Fallback: replace empty root
-  if (out.includes('<div id="root"><div class="app-shell"')) {
-    out = out.replace('<div id="root"><div class="app-shell"', `<div id="root"><div style="display:none" class="app-shell"`);
+  const rootOpen = out.indexOf('<div id="root">');
+  if (rootOpen !== -1) {
+    const scriptAfterRoot = out.indexOf('<script', rootOpen);
+    const commentAfterRoot = out.indexOf('<!--', rootOpen);
+    const navAfterRoot = out.indexOf('<nav id="seo-internal-links"', rootOpen);
+    const candidates = [scriptAfterRoot, commentAfterRoot, navAfterRoot].filter(x => x > rootOpen);
+    const endSearch = candidates.length > 0 ? Math.min(...candidates) : out.length;
+    const rootClose = out.lastIndexOf('</div>', endSearch);
+    if (rootClose > rootOpen) {
+      out = out.substring(0, rootOpen) + `<div id="root">${fullBody}</div>` + out.substring(rootClose + 6);
+    } else {
+      out = out.replace('<div id="root"></div>', `<div id="root">${fullBody}</div>`);
+    }
   }
-  // Most reliable fallback: replace <div id="root"></div>
-  out = out.replace('<div id="root"></div>', `<div id="root">${fullBody}</div>`);
 
   return out;
 }

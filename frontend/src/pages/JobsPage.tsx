@@ -488,6 +488,27 @@ const JobsPage: React.FC = () => {
         <AdBannerHorizontal adSlot="1265536666" />
       </div>
 
+        {/* Informational Intro Block (150-250 words) */}
+        <div className="container mx-auto px-4 mb-8">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Jobs &amp; Internships Hub</h2>
+            <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p>
+                CareerPilot's Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find verified entry-level roles, summer internships, and graduate trainee openings. We aggregate career listings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
+              </p>
+              <p>
+                <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is 100% free with no paywall. To submit direct applications, save shortlisted jobs, or track ongoing application statuses, users can sign in with a free CareerPilot student account.
+              </p>
+              <p>
+                <strong>How to Apply:</strong> Browse active roles by role title, job location (onsite, hybrid, or remote), experience level, or target graduation year. Each job card provides a direct application link to the employer's official recruitment portal or our integrated one-click application system.
+              </p>
+              <p>
+                <strong>Accuracy &amp; Employer Verification:</strong> Job postings are curated from public corporate career pages, verified recruiting partners, and direct employer submissions. CareerPilot never charges candidates any fees for job placement or interview scheduling. For questions or employer listing inquiries, contact our support team.
+              </p>
+            </div>
+          </div>
+        </div>
+
       {/* Main Content */}
       <section className="py-12">
         <div className="container mx-auto px-4">

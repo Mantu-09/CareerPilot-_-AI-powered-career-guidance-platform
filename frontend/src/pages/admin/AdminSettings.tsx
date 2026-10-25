@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../../config/siteConfig';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -53,7 +54,7 @@ const AdminSettings: React.FC = () => {
     general: {
       siteName: 'CareerPilot',
       siteUrl: 'https://careerpilot.software',
-      supportEmail: 'mantukumar.in09@gmail.com',
+      supportEmail: SITE_CONFIG.emails.primary,
       maintenanceMode: false,
       allowRegistration: true,
       defaultRole: 'student'

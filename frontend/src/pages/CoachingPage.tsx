@@ -790,7 +790,7 @@ const CoachingPage: React.FC = () => {
             {/* Quick Stats */}
             <div className="flex justify-center gap-12 mt-12">
               <div>
-                <p className="text-3xl font-bold">{total}+</p>
+                <p className="text-3xl font-bold">{`${total}+`}</p>
                 <p className="text-white/70">Coaching Institutes</p>
               </div>
               <div>
