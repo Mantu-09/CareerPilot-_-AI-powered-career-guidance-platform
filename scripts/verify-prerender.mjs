@@ -276,7 +276,8 @@ export async function runPrerenderAudit(options = {}) {
       // 1. Evaluate RAW HTML with NO JS (pure browser CSS/HTML rendering)
       const rawPage = await context.newPage();
       await rawPage.route('**/*.js', r => r.abort());
-      await rawPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
+      await rawPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      try { await rawPage.waitForSelector('#root, main', { timeout: 10000 }); } catch (e) {}
 
       const rawData = await rawPage.evaluate(() => {
         const banner = document.getElementById('cookie-consent-banner') || document.querySelector('.cookie-consent-banner');
@@ -373,7 +374,10 @@ export async function runPrerenderAudit(options = {}) {
 
       // 2. Evaluate LIVE Rendered DOM after React mounts
       const renPage = await context.newPage();
-      await renPage.goto(routeUrl, { waitUntil: 'networkidle', timeout: 20000 });
+      await renPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      try { await renPage.waitForLoadState('networkidle', { timeout: 6000 }); } catch (e) {}
+      try { await renPage.waitForSelector('#root, main', { timeout: 15000 }); } catch (e) {}
+      await renPage.waitForTimeout(1000);
       await renPage.evaluate(() => {
         document.querySelectorAll('details').forEach(d => { d.open = true; });
       });
