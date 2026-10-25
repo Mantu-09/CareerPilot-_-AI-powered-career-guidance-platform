@@ -16,6 +16,7 @@ import {
   TrendingUp
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const AboutPage: React.FC = () => {
   useSEO(getSEOMetadata('/about'));
@@ -63,12 +64,7 @@ const AboutPage: React.FC = () => {
         <div className="absolute bottom-10 left-20 w-32 h-32 bg-blue-400/20 rounded-full blur-2xl"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center text-white"
-          >
+          <div className="text-center text-white">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-full text-sm mb-6">
               <Sparkles className="w-4 h-4" />
               Our Story
@@ -83,7 +79,7 @@ const AboutPage: React.FC = () => {
               We believe every student deserves access to quality career guidance. 
               Our mission is to bridge the gap between potential and opportunity.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -97,20 +93,13 @@ const AboutPage: React.FC = () => {
               { value: '6+', label: 'Core Features', icon: Globe },
               { value: '100%', label: 'Passion-Driven', icon: Heart }
             ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
+              <div key={index} className="text-center">
                 <div className="w-12 h-12 mx-auto mb-3 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
                   <stat.icon className="w-6 h-6 text-primary-600 dark:text-primary-400" />
                 </div>
                 <div className="text-3xl font-bold text-gray-800 dark:text-gray-100">{stat.value}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -120,12 +109,7 @@ const AboutPage: React.FC = () => {
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
+            <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm mb-4">
                 <Target className="w-4 h-4" />
                 Our Mission
@@ -139,14 +123,14 @@ const AboutPage: React.FC = () => {
                 to unfulfillment and wasted potential.
               </p>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
-                CarrierPilot was founded to change this. We combine cutting-edge technology 
-                with expert human guidance to help students discover their true calling and 
+                CareerPilot was founded to change this. We combine cutting-edge technology 
+                with human mentorship and guidance to help students discover their true calling and 
                 navigate their career journey with confidence.
               </p>
               <div className="space-y-3">
                 {[
                   'Scientific career assessments',
-                  'Personalized guidance from certified counselors',
+                  'Personalized guidance from qualified counselors',
                   'AI-powered career matching',
                   'Affordable and accessible to all'
                 ].map((item, index) => (
@@ -156,15 +140,9 @@ const AboutPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="relative"
-            >
+            <div className="relative">
               <div className="bg-gradient-to-br from-primary-500 to-blue-600 rounded-2xl p-8 text-white">
                 <Compass className="w-12 h-12 mb-6" />
                 <h3 className="text-2xl font-bold mb-4">Our Vision</h3>
@@ -179,7 +157,7 @@ const AboutPage: React.FC = () => {
               <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-secondary-500 rounded-2xl flex items-center justify-center text-white shadow-lg dark:shadow-gray-900/30">
                 <TrendingUp className="w-10 h-10" />
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -187,37 +165,24 @@ const AboutPage: React.FC = () => {
       {/* Our Values */}
       <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Our Core Values
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-              These principles guide everything we do at CarrierPilot
+              These principles guide everything we do at CareerPilot
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 text-center hover:shadow-lg dark:shadow-gray-900/30 transition-shadow"
-              >
+              <div key={index} className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 text-center hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                 <div className="w-14 h-14 mx-auto mb-4 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center">
                   <value.icon className="w-7 h-7 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">{value.title}</h3>
                 <p className="text-gray-600 dark:text-gray-400 text-sm">{value.description}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -226,34 +191,21 @@ const AboutPage: React.FC = () => {
       {/* Timeline */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Our Journey
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400">
               A real story — built by one student, for every student
             </p>
-          </motion.div>
+          </div>
 
           <div className="relative">
             {/* Timeline Line */}
             <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary-500 to-secondary-500"></div>
 
             {milestones.map((milestone, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`relative flex ${index % 2 === 0 ? 'md:flex-row-reverse' : ''} gap-8 mb-8`}
-              >
+              <div key={index} className={`relative flex ${index % 2 === 0 ? 'md:flex-row-reverse' : ''} gap-8 mb-8`}>
                 <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : ''}`}>
                   <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-soft hover:shadow-lg dark:shadow-gray-900/30 transition-shadow">
                     <div className="text-primary-600 dark:text-primary-400 font-bold mb-1">{milestone.year}</div>
@@ -263,7 +215,7 @@ const AboutPage: React.FC = () => {
                 </div>
                 <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary-500 rounded-full border-4 border-white shadow"></div>
                 <div className="flex-1 hidden md:block"></div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -272,31 +224,18 @@ const AboutPage: React.FC = () => {
       {/* Team Section */}
       <section className="py-20 bg-white dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-4">
               Meet Our Leadership
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Passionate educators and technologists working together to transform career guidance
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {team.map((member, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
+              <div key={index} className="text-center">
                 <img
                   src={member.image}
                   alt={member.name}
@@ -305,7 +244,7 @@ const AboutPage: React.FC = () => {
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100">{member.name}</h3>
                 <p className="text-primary-600 dark:text-primary-400 text-sm mb-2">{member.role}</p>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">{member.bio}</p>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -314,12 +253,7 @@ const AboutPage: React.FC = () => {
       {/* CTA Section */}
       <section className="py-20 bg-gradient-to-r from-primary-600 to-blue-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
+          <div>
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Join Our Mission
             </h2>
@@ -341,7 +275,16 @@ const AboutPage: React.FC = () => {
                 Contact Us
               </Link>
             </div>
-          </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Legal Entity Notice */}
+      <section className="py-8 bg-gray-100 dark:bg-gray-800/60 border-t border-gray-200 dark:border-gray-700">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <p className="text-sm text-gray-600 dark:text-gray-400">
+            {SITE_CONFIG.fullEntityString}
+          </p>
         </div>
       </section>
     </div>

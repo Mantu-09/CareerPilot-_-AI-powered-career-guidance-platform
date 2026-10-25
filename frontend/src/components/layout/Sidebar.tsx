@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../../config/siteConfig';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
@@ -536,13 +537,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
       {!isCollapsed && (
         <div className="px-4 py-2">
           <a
-            href="tel:+917366832058"
+            href={`tel:${SITE_CONFIG.phoneRaw}`}
             className="flex items-center gap-3 px-4 py-2.5 bg-emerald-500/10 border dark:border-gray-700 border-emerald-500/20 rounded-xl hover:bg-emerald-500/20 transition-colors group"
           >
             <Phone className="w-4 h-4 text-emerald-400" />
             <div className="flex-1">
-              <p className="text-xs font-medium text-emerald-400">24/7 Support</p>
-              <p className="text-[10px] text-slate-500 dark:text-gray-400">+91 7366832058</p>
+              <p className="text-xs font-medium text-emerald-400">Support Helpdesk</p>
+              <p className="text-[10px] text-slate-500 dark:text-gray-400">{SITE_CONFIG.phone}</p>
             </div>
           </a>
         </div>
@@ -1033,13 +1034,13 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                 {/* Support */}
                 <div className="mt-4">
                   <a
-                    href="tel:+917366832058"
+                    href={`tel:${SITE_CONFIG.phoneRaw}`}
                     className="flex items-center gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/30 border dark:border-gray-700 border-emerald-200 dark:border-emerald-800 rounded-xl"
                   >
                     <Phone className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">24/7 Support</p>
-                      <p className="text-xs text-emerald-600 dark:text-emerald-400">+91 7366832058</p>
+                      <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">Support Helpdesk</p>
+                      <p className="text-xs text-emerald-600 dark:text-emerald-400">{SITE_CONFIG.phone}</p>
                     </div>
                   </a>
                 </div>

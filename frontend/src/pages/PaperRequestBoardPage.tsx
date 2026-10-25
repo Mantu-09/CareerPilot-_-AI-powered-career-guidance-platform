@@ -101,7 +101,7 @@ const PaperRequestBoardPage: React.FC = () => {
   // State
   const [requests, setRequests] = useState<PaperRequest[]>([]);
   const [pagination, setPagination] = useState<Pagination | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<RequestStatus | 'all'>('pending');
   const [sortMode, setSortMode] = useState<SortMode>('upvotes');
   const [searchQuery, setSearchQuery] = useState('');
@@ -234,7 +234,7 @@ const PaperRequestBoardPage: React.FC = () => {
       {/* Hero */}
       <div className="bg-gradient-to-r from-violet-700 via-purple-700 to-fuchsia-700 text-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+          <div>
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
               <div className="flex items-center gap-4">
                 <div className="w-14 h-14 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center">
@@ -273,7 +273,7 @@ const PaperRequestBoardPage: React.FC = () => {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -381,11 +381,7 @@ const PaperRequestBoardPage: React.FC = () => {
             ))}
           </div>
         ) : requests.length === 0 ? (
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700"
-          >
+          <div className="text-center py-20 bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700">
             <FileQuestion className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">
               No requests found
@@ -400,7 +396,7 @@ const PaperRequestBoardPage: React.FC = () => {
               <Plus className="w-4 h-4" />
               Request a Paper
             </button>
-          </motion.div>
+          </div>
         ) : (
           <>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -410,14 +406,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   const isUpvoting = upvotingId === req.id;
 
                   return (
-                    <motion.div
-                      key={req.id}
-                      layout
-                      initial={{ opacity: 0, y: 16 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: Math.min(i * 0.04, 0.3) }}
-                      className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-soft hover:shadow-md transition-all p-5 flex gap-4"
-                    >
+                    <div key={req.id} className="bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 border-gray-100 dark:border-gray-700 shadow-soft hover:shadow-md transition-all p-5 flex gap-4">
                       {/* Upvote Column */}
                       <div className="flex flex-col items-center gap-1.5 flex-shrink-0">
                         <button
@@ -485,7 +474,7 @@ const PaperRequestBoardPage: React.FC = () => {
                           {timeAgo(req.createdAt)}
                         </p>
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
               </AnimatePresence>
@@ -521,20 +510,9 @@ const PaperRequestBoardPage: React.FC = () => {
       <AnimatePresence>
         {showNewRequestForm && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-              onClick={() => setShowNewRequestForm(false)}
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={() => setShowNewRequestForm(false)}
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 30 }}
-              transition={{ type: 'spring', damping: 25 }}
-              className="fixed inset-x-4 top-1/2 -translate-y-1/2 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden"
-            >
+            <div className="fixed inset-x-4 top-1/2 -translate-y-1/2 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-lg z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden">
               {/* Modal header */}
               <div className="bg-gradient-to-r from-violet-600 to-purple-600 p-5 text-white">
                 <div className="flex items-center justify-between">
@@ -663,7 +641,7 @@ const PaperRequestBoardPage: React.FC = () => {
                   </button>
                 </div>
               </form>
-            </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>

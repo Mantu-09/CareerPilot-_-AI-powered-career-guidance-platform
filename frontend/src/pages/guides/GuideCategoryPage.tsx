@@ -32,7 +32,7 @@ const GuideCategoryPage: React.FC = () => {
               <p className="text-gray-600 dark:text-gray-300 text-sm mb-4">{guide.frontmatter.description}</p>
               <div className="flex justify-between items-center text-sm">
                 <span className="text-blue-600 dark:text-blue-400 font-medium">Read article</span>
-                <span className="text-gray-500">{new Date(guide.frontmatter.datePublished).toLocaleDateString()}</span>
+                <span className="text-gray-500">{guide.frontmatter.datePublished}</span>
               </div>
             </Link>
           ))}

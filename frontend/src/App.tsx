@@ -9,16 +9,26 @@ import { Toaster } from 'react-hot-toast';
 // Lazy-loading it would mean Googlebot sees the shell title for all pages.
 import SEORouter from './seo/components/SEORouter';
 
-// Navbar is 44KB — lazy load it since app shell nav covers the initial view
-const Navbar = lazy(() => import('./components/layout/Navbar'));
-const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
-const MobileBottomNav = lazy(() => import('./components/layout/MobileBottomNav'));
-const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
-const Footer = lazy(() => import('./components/layout/Footer'));
-const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
-const CookieConsentBanner = lazy(() => import('./components/CookieConsentBanner'));
+import AppLayout from './components/layout/AppLayout';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import DisclaimerPage from './pages/DisclaimerPage';
+import CookiePolicyPage from './pages/CookiePolicyPage';
+import DMCAPage from './pages/DMCAPage';
+import GuidesIndexPage from './pages/guides/GuidesIndexPage';
+import GuideCategoryPage from './pages/guides/GuideCategoryPage';
+
+import GuideArticlePage from './pages/guides/GuideArticlePage';
+import PapersPage from './pages/PapersPage';
+import FeedbackPage from './pages/FeedbackPage';
+
+// Lazy loaded portal / authenticated / secondary pages
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
+const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
 const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
@@ -27,17 +37,6 @@ const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
 const AssessmentResultPage = lazy(() => import('./pages/AssessmentResultPage'));
-const GuidesIndexPage = lazy(() => import('./pages/guides/GuidesIndexPage'));
-const GuideCategoryPage = lazy(() => import('./pages/guides/GuideCategoryPage'));
-const GuideArticlePage = lazy(() => import('./pages/guides/GuideArticlePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
-const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
-const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
-const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage'));
-const DMCAPage = lazy(() => import('./pages/DMCAPage'));
-const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('./pages/ForgotPasswordPage'));
@@ -46,7 +45,6 @@ const AIChatPage = lazy(() => import('./pages/AIChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
-const PapersPage = lazy(() => import('./pages/PapersPage'));
 const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
@@ -104,13 +102,13 @@ const CounselorLayout = lazy(() =>
 // On hover/touch over bottom-nav or header links we preload the page chunk,
 // making navigation feel instant even on 4G.
 const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
-  '/':              () => import('./pages/HomePage'),
+  '/':              () => Promise.resolve(),
   '/ai-chat':       () => import('./pages/AIChatPage'),
   '/exam-calendar': () => import('./pages/ExamCalendarPage'),
   '/dashboard':     () => import('./pages/DashboardPage'),
   '/profile':       () => import('./pages/ProfilePage'),
   '/colleges':      () => import('./pages/CollegesPage'),
-  '/papers':        () => import('./pages/PapersPage'),
+  '/papers':        () => Promise.resolve(),
   '/teachers':      () => import('./pages/TeacherSearchPage'),
   '/counselors':    () => import('./pages/CounselorSearchPage'),
   '/study-planner': () => import('./pages/StudyPlannerPage'),
@@ -128,70 +126,7 @@ export function prefetchRoute(path: string): void {
   if (fn) fn().catch(() => { /* non-fatal — silently ignore network errors */ });
 }
 
-// Layout component that conditionally shows sidebar and footer
-const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const location = useLocation();
-  const hideFooterRoutes = ['/ai-chat'];
-
-  // Check for portal routes (need exact patterns to avoid matching /teachers, /counselors)
-  const isPortalRoute = location.pathname.startsWith('/admin') ||
-                        location.pathname === '/teacher' ||
-                        location.pathname.startsWith('/teacher/') ||
-                        location.pathname === '/counselor' ||
-                        location.pathname.startsWith('/counselor/') ||
-                        location.pathname.startsWith('/pg-owner') ||
-                        location.pathname.startsWith('/plan/'); // shared roadmap — own header
-
-  // Chat pages get full-screen treatment — no footer (like WhatsApp / LinkedIn)
-  const isChatRoute = location.pathname.startsWith('/rentmate/chat');
-  
-  const isExamRoute = location.pathname.startsWith('/papers/exam');
-  const shouldHideFooter = hideFooterRoutes.includes(location.pathname) || isPortalRoute || isChatRoute;
-
-  // Preload likely next pages after 5 seconds of idle on homepage
-  useEffect(() => {
-    if (location.pathname === '/') {
-      const timer = setTimeout(() => {
-        if ('requestIdleCallback' in window) {
-          (window as any).requestIdleCallback(() => {
-            import('./pages/CollegesPage');
-            import('./pages/AIChatPage');
-          });
-        } else {
-          import('./pages/CollegesPage');
-          import('./pages/AIChatPage');
-        }
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [location.pathname]);
-
-  // For portal layouts (admin, teacher, etc.), render without navbar wrapper
-  if (isPortalRoute || isExamRoute) {
-    return (
-      <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-        <main className="flex-1">
-          {children}
-        </main>
-      </div>
-    );
-  }
-
-  // For main app, use the horizontal navbar layout
-  return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <Suspense fallback={null}><Navbar /></Suspense>
-      <main className="flex-1 pb-20 md:pb-0 pt-[76px] lg:pt-[112px]">
-                {children}
-      </main>
-      <Suspense fallback={null}><InternalLinksSection /></Suspense>
-      {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
-      <Suspense fallback={null}><MobileBottomNav /></Suspense>
-      <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
-      <Suspense fallback={null}><CookieConsentBanner /></Suspense>
-    </div>
-  );
-};
+// Layout is provided by AppLayout
 
 function App() {
   return (
@@ -199,18 +134,11 @@ function App() {
       <AuthProvider>
         <Router>
           <SEORouter />
-          <Layout>
           {/* 8A — Global offline banner */}
           <OfflineIndicator />
-          {/* 8B — Toast notifications (react-hot-toast) */}
-          <Toaster
-            position="top-center"
-            toastOptions={{
-              duration: 4000,
-              style: { maxWidth: '380px', fontSize: '14px' },
-            }}
-          />
-          <Suspense fallback={<PageLoader />}>
+
+          <AppLayout>
+          <Suspense fallback={<div className="min-h-[calc(100vh-160px)]" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/teachers" element={<TeacherSearchPage />} />
@@ -348,7 +276,7 @@ function App() {
             } />
           </Routes>
           </Suspense>
-          </Layout>
+          </AppLayout>
         </Router>
       </AuthProvider>
     </ThemeProvider>

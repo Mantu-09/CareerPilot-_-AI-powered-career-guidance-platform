@@ -1,46 +1,101 @@
-# Getting Started with Create React App
+# CareerPilot Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The CareerPilot frontend is a React and TypeScript application built with Vite.
 
-## Available Scripts
+Run the commands below from the `frontend/` directory.
 
-In the project directory, you can run:
+## Install dependencies
 
-### `npm start`
+```bash
+npm install
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Development
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm run dev
+```
 
-### `npm test`
+The `dev` script runs Vite.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The package also defines the following equivalent command:
 
-### `npm run build`
+```bash
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Both `npm run dev` and `npm start` invoke the configured `vite` command.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Production build
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm run build
+```
 
-### `npm run eject`
+The configured `build` script is:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```text
+tsc --noEmit && vite build && node postbuild.js
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+The configured pipeline performs TypeScript validation, runs the Vite build,
+and then runs [`postbuild.js`](./postbuild.js). The Vite configuration writes
+the frontend build output to `frontend/build/`.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The package also defines:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+npm run build:nocheck
+```
 
-## Learn More
+Its configured command is:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```text
+vite build && (vite build --ssr src/entry-server.tsx --outDir build-ssr || echo 'SSR build skipped, using markdown fallback') && node postbuild.js
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+This command runs the Vite build, attempts the configured SSR build into
+`build-ssr`, prints the configured message if that SSR command fails, and then
+runs `postbuild.js`. This documentation describes configured behavior only; it
+does not claim that either build currently succeeds.
+
+## Tests
+
+Run the configured frontend unit-test command:
+
+```bash
+npm test
+```
+
+This invokes Vitest according to the current package script. Test success is
+not asserted by this document.
+
+Run the configured frontend end-to-end command:
+
+```bash
+npm run test:e2e
+```
+
+The CI-specific end-to-end command is:
+
+```bash
+npm run test:e2e:ci
+```
+
+## Preview
+
+```bash
+npm run preview
+```
+
+This invokes `vite preview` for an existing production build. It does not
+create the build output.
+
+## Related configuration
+
+- [`package.json`](./package.json) defines frontend dependencies and scripts.
+- [`postbuild.js`](./postbuild.js) performs the configured post-build processing.
+- [`vite.config.ts`](./vite.config.ts) defines the Vite build output directory.
+- [`vercel.json`](./vercel.json) contains frontend Vercel configuration.
+- [`../firebase.json`](../firebase.json) configures Firebase Hosting to use
+  `frontend/build` as its public directory.

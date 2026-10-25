@@ -34,6 +34,54 @@ const CATEGORY_CONFIG: Record<string, {
     accent: 'orange', color: '#f97316',
     description: 'JEE, NEET, UPSC, SSC, Banking exams — ace every competitive exam',
   },
+  jee: {
+    title: 'JEE Main & Advanced Papers', emoji: '📐', slug: 'jee',
+    gradient: 'from-blue-600 via-indigo-600 to-violet-700',
+    accent: 'blue', color: '#4f46e5',
+    description: 'Previous year question papers with answer keys for JEE Main and JEE Advanced',
+  },
+  neet: {
+    title: 'NEET UG Question Papers', emoji: '🩺', slug: 'neet',
+    gradient: 'from-teal-600 via-emerald-600 to-green-600',
+    accent: 'green', color: '#059669',
+    description: 'Previous year question papers and official answer keys for NEET UG',
+  },
+  upsc: {
+    title: 'UPSC Civil Services Papers', emoji: '🏛️', slug: 'upsc',
+    gradient: 'from-amber-600 via-orange-600 to-red-600',
+    accent: 'orange', color: '#d97706',
+    description: 'Previous year question papers for UPSC Civil Services Prelims and Mains',
+  },
+  gate: {
+    title: 'GATE Question Papers', emoji: '⚙️', slug: 'gate',
+    gradient: 'from-indigo-600 via-blue-600 to-cyan-600',
+    accent: 'blue', color: '#4f46e5',
+    description: 'Previous year question papers with solutions for GATE Engineering disciplines',
+  },
+  cat: {
+    title: 'CAT Examination Papers', emoji: '📊', slug: 'cat',
+    gradient: 'from-purple-600 via-pink-600 to-rose-600',
+    accent: 'purple', color: '#9333ea',
+    description: 'Previous year question papers and mock tests for CAT MBA entrance',
+  },
+  cuet: {
+    title: 'CUET UG Question Papers', emoji: '📚', slug: 'cuet',
+    gradient: 'from-violet-600 via-indigo-600 to-blue-600',
+    accent: 'blue', color: '#6366f1',
+    description: 'Previous year question papers for Common University Entrance Test (CUET UG)',
+  },
+  ssc: {
+    title: 'SSC CGL & CHSL Papers', emoji: '📝', slug: 'ssc',
+    gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
+    accent: 'green', color: '#0f766e',
+    description: 'Previous year question papers with keys for SSC CGL, CHSL, and MTS exams',
+  },
+  clat: {
+    title: 'CLAT Law Entrance Papers', emoji: '⚖️', slug: 'clat',
+    gradient: 'from-rose-600 via-red-600 to-amber-600',
+    accent: 'red', color: '#e11d48',
+    description: 'Previous year question papers with answer keys for Common Law Admission Test',
+  },
 };
 
 // ─── Difficulty badge ─────────────────────────────────────────────────────────
@@ -534,7 +582,7 @@ const PapersCategoryPage: React.FC = () => {
   const config = CATEGORY_CONFIG[category];
 
   const [papers, setPapers] = useState<Paper[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [boards, setBoards] = useState<Board[]>([]);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [years, setYears] = useState<number[]>([]);
@@ -892,6 +940,12 @@ const PapersCategoryPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <SEOHead
+        title={`${config.title} — CareerPilot`}
+        description={config.description}
+        canonicalUrl={`https://careerpilot.software/papers/${category}`}
+        robots="noindex,follow"
+      />
       {/* Hero Banner */}
       <div className={`bg-gradient-to-r ${config.gradient} relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10">

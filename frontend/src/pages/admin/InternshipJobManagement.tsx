@@ -780,8 +780,8 @@ const InternshipJobManagement: React.FC = () => {
                           )}
                           {/* PPO Offer Field */}
                           <div className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-xl border border-indigo-100 dark:border-indigo-800">
-                            <div className="flex items-center gap-2 mb-2"><Award size={16} className="text-indigo-600 dark:text-indigo-400" /><label className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">Full-time Offer (PPO) \u2014 for Internships</label></div>
-                            <input type="text" value={formData.ppoOffer || ''} onChange={e => setFormData({ ...formData, ppoOffer: e.target.value })} className="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-indigo-200 dark:border-indigo-700 rounded-xl focus:ring-2 focus:ring-indigo-500 text-sm" placeholder="e.g., Performance-based PPO \u2014 12 LPA + ESOP" />
+                            <div className="flex items-center gap-2 mb-2"><Award size={16} className="text-indigo-600 dark:text-indigo-400" /><label className="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wide">Full-time Offer (PPO) — for Internships</label></div>
+                            <input type="text" value={formData.ppoOffer || ''} onChange={e => setFormData({ ...formData, ppoOffer: e.target.value })} className="w-full px-4 py-2.5 bg-white dark:bg-gray-900 border border-indigo-200 dark:border-indigo-700 rounded-xl focus:ring-2 focus:ring-indigo-500 text-sm" placeholder="e.g., Performance-based PPO — 12 LPA + ESOP" />
                             <p className="text-xs text-indigo-600 dark:text-indigo-400 mt-1.5">Shown to students so they know the full-time package available after internship completion</p>
                           </div>
                           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -886,7 +886,7 @@ const InternshipJobManagement: React.FC = () => {
                       </button>
                       {expandedSections.includes('customFields') && (
                         <div className="px-4 pb-4 space-y-4">
-                          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Add company-specific details \u2014 e.g. <em>CGPA Requirement</em>, <em>Bond Period</em>, <em>Interview Rounds</em>. Shown to students in a dedicated section.</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">Add company-specific details — e.g. <em>CGPA Requirement</em>, <em>Bond Period</em>, <em>Interview Rounds</em>. Shown to students in a dedicated section.</p>
                           {((formData.customFields as { label: string; value: string }[]) || []).length > 0 && (
                             <div className="space-y-2">
                               {((formData.customFields as { label: string; value: string }[]) || []).map((field, i) => (

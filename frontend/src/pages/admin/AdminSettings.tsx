@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../../config/siteConfig';
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -51,9 +52,9 @@ interface PlatformSettings {
 const AdminSettings: React.FC = () => {
   const [settings, setSettings] = useState<PlatformSettings>({
     general: {
-      siteName: 'CarrierPilot',
-      siteUrl: 'https://carrierpilot.com',
-      supportEmail: 'mantukumar.in09@gmail.com',
+      siteName: 'CareerPilot',
+      siteUrl: 'https://careerpilot.software',
+      supportEmail: SITE_CONFIG.emails.primary,
       maintenanceMode: false,
       allowRegistration: true,
       defaultRole: 'student'
@@ -76,7 +77,7 @@ const AdminSettings: React.FC = () => {
       openaiApiKey: 'sk-****************************',
       smtpHost: 'smtp.gmail.com',
       smtpPort: 587,
-      smtpUser: 'noreply@carrierpilot.com',
+      smtpUser: 'noreply@careerpilot.software',
       smtpPassword: '********',
       analyticsId: 'G-XXXXXXXXXX'
     }

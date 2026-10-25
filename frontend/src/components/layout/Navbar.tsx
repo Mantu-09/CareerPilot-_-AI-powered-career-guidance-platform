@@ -1,4 +1,3 @@
-import { getPublishedGuides } from '../../content/guides';
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -73,7 +72,7 @@ const menuConfig = {
         items: [
           { to: '/papers',        icon: FileQuestion, label: 'Question Papers', description: 'Previous year papers',       badge: null },
           { to: '/study-planner', icon: BookMarked,   label: 'Study Materials', description: 'Curated study content',      badge: null },
-          { to: '/teachers',      icon: Lightbulb,    label: 'Expert Tips',     description: 'Learning strategies',        badge: null },
+          { to: '/teachers',      icon: Lightbulb,    label: 'Study Tips',     description: 'Learning strategies',        badge: null },
         ],
       },
       {
@@ -111,7 +110,7 @@ const menuConfig = {
       {
         title: 'ADMISSION HELP',
         items: [
-          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Expert guidance', badge: null },
+          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Guidance', badge: null },
           { to: '/assessment', icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
         ],
       },
@@ -128,8 +127,21 @@ const badgeClass: Record<BadgeColor, string> = {
 
 // ─── Component ───────────────────────────────────────────────────────────────
 const Navbar: React.FC = () => {
-  const publishedGuides = getPublishedGuides();
-  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+  const SHOW_EMPTY_NAV = import.meta.env.VITE_SHOW_EMPTY_NAV === 'true';
+
+  const isDeadOrEmptyNavPath = (path?: string) => {
+    if (SHOW_EMPTY_NAV) return false;
+    if (!path) return false;
+    if (path.startsWith('/colleges')) return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
+    return false;
+  };
+
+  const activeNavKeys = SHOW_EMPTY_NAV
+    ? (['services', 'resources', 'colleges'] as const)
+    : (['services', 'resources'] as const);
+
+  const showGuidesHub = true;
 
   const [isOpen, setIsOpen]               = useState(false);
   const [activeMenu, setActiveMenu]       = useState<string | null>(null);
@@ -250,7 +262,7 @@ const Navbar: React.FC = () => {
             {/* ── Desktop Nav ── */}
             <nav className="hidden lg:flex items-center gap-1 flex-1">
               {/* Dropdown triggers */}
-              {(['services', 'resources', 'colleges'] as const).map(key => (
+              {activeNavKeys.map(key => (
                 <div
                   key={key}
                   className="relative"
@@ -484,7 +496,7 @@ const Navbar: React.FC = () => {
                         {section.title}
                       </p>
                       <div className="space-y-0.5">
-                        {section.items?.map((item, iIdx) => (
+                        {section.items?.filter(item => !isDeadOrEmptyNavPath(item.to)).map((item, iIdx) => (
                           <Link
                             key={iIdx}
                             to={item.to}
@@ -549,7 +561,7 @@ const Navbar: React.FC = () => {
                 </button>
 
                 {/* Accordion sections */}
-                {(['services', 'resources', 'colleges'] as const).map(key => (
+                {activeNavKeys.map(key => (
                   <div key={key} className="border border-slate-100 dark:border-gray-800 rounded-xl overflow-hidden">
                     <button
                       onClick={() => setMobileSubmenu(mobileSubmenu === key ? null : key)}

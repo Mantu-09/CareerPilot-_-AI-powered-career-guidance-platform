@@ -1,9 +1,10 @@
 import React from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { FileText, Users, AlertTriangle, Shield, Globe, Mail, Scale, BookOpen, XCircle, CheckCircle } from 'lucide-react';
 
 const TermsOfServicePage: React.FC = () => {
-  const lastUpdated = 'August 1, 2026';
-  const effectiveDate = 'August 1, 2026';
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
+  const effectiveDate = SITE_CONFIG.effectiveDate;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -55,7 +56,7 @@ const TermsOfServicePage: React.FC = () => {
             {/* Intro */}
             <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl p-5">
               <p className="text-sm text-yellow-800 dark:text-yellow-200 leading-relaxed">
-                <strong>Important:</strong> These Terms of Service ("Terms") constitute a legally binding agreement between you and CareerPilot ("Company", "we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all related services, features, content, and applications (collectively, the "Service"). By accessing or using the Service, you agree to these Terms in full.
+                <strong>Important:</strong> These Terms of Service ("Terms") constitute a legally binding agreement between you and {SITE_CONFIG.entityName} ("we", "us", or "our") governing your access to and use of <strong>careerpilot.software</strong> and all related services, features, content, and applications (collectively, the "Service"). By accessing or using the Service, you agree to these Terms in full.
               </p>
             </div>
 
@@ -132,7 +133,7 @@ const TermsOfServicePage: React.FC = () => {
                   <li>Provide accurate, current, and complete registration information</li>
                   <li>Maintain and update your information to keep it accurate</li>
                   <li>Keep your password confidential and not share it with others</li>
-                  <li>Notify us immediately of any unauthorized account access at <a href="mailto:support@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">support@careerpilot.software</a></li>
+                  <li>Notify us immediately of any unauthorized account access at <a href={`mailto:${SITE_CONFIG.emails.support}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.support}</a></li>
                   <li>Accept responsibility for all activity that occurs under your account</li>
                   <li>Not create multiple accounts to circumvent bans or restrictions</li>
                 </ul>
@@ -202,7 +203,7 @@ const TermsOfServicePage: React.FC = () => {
                 </ul>
                 <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 mt-3">
                   <h4 className="font-semibold text-green-900 dark:text-green-200 mb-1">Refund Policy</h4>
-                  <p>Refund requests must be made within 7 days of purchase. Session bookings with teachers or counselors that have been completed are non-refundable. For disputes, contact <a href="mailto:billing@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">billing@careerpilot.software</a>.</p>
+                  <p>Refund requests must be made within 7 days of purchase. Session bookings with teachers or counselors that have been completed are non-refundable. For disputes, contact <a href={`mailto:${SITE_CONFIG.emails.billing}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.billing}</a>.</p>
                 </div>
               </div>
             </section>
@@ -282,11 +283,11 @@ const TermsOfServicePage: React.FC = () => {
                 <div className="space-y-2">
                   <div className="flex items-center gap-3">
                     <Mail className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                    <a href="mailto:legal@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">legal@careerpilot.software</a>
+                    <a href={`mailto:${SITE_CONFIG.emails.primary}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.primary}</a>
                   </div>
                   <div className="flex items-center gap-3">
                     <Globe className="w-4 h-4 text-gray-500 dark:text-gray-400" />
-                    <span className="text-gray-700 dark:text-gray-300">CareerPilot, Lovely Professional University, Phagwara, Punjab, India – 144411</span>
+                    <span className="text-gray-700 dark:text-gray-300">{SITE_CONFIG.fullEntityString}</span>
                   </div>
                 </div>
                 <div className="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4">

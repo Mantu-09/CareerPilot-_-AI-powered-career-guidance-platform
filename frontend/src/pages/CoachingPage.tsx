@@ -135,7 +135,7 @@ const RatingStars: React.FC<{ rating: number; size?: 'sm' | 'md' }> = ({ rating,
 const CoachingPage: React.FC = () => {
   useSEO(getSEOMetadata('/coaching'));
   const [institutes, setInstitutes] = useState<Coaching[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
@@ -790,7 +790,7 @@ const CoachingPage: React.FC = () => {
             {/* Quick Stats */}
             <div className="flex justify-center gap-12 mt-12">
               <div>
-                <p className="text-3xl font-bold">{total}+</p>
+                <p className="text-3xl font-bold">{`${total}+`}</p>
                 <p className="text-white/70">Coaching Institutes</p>
               </div>
               <div>

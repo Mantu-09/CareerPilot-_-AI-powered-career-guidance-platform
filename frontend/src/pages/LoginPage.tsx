@@ -126,7 +126,7 @@ const LoginPage: React.FC = () => {
               <div className="relative">
                 <GraduationCap className="w-16 h-16 mb-6" />
                 <h2 className="text-3xl font-bold mb-4">
-                  Welcome Back to CarrierPilot
+                  Welcome Back to CareerPilot
                 </h2>
                 <p className="text-white/80 mb-8">
                   Continue your journey towards finding the perfect career path. 

@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from '../../config/siteConfig';
+
 /**
  * JSON-LD Schema Generators
  * Complete, copy-paste ready structured data for CareerPilot
@@ -11,12 +13,21 @@ export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    'name': 'CareerPilot',
-    'url': 'https://careerpilot.software',
-    'logo': 'https://careerpilot.software/logo-square.png',
+    'name': SITE_CONFIG.brandName,
+    'legalName': SITE_CONFIG.entityName,
+    'url': SITE_CONFIG.baseUrl,
+    'logo': `${SITE_CONFIG.baseUrl}/logo-square.png`,
     'description': 'AI-powered career guidance platform for Indian students. Find colleges, prepare for exams, get career counseling, and plan your future.',
     'foundingDate': '2023',
     'areaServed': 'IN',
+    'address': {
+      '@type': 'PostalAddress',
+      'streetAddress': SITE_CONFIG.address.line1,
+      'addressLocality': SITE_CONFIG.address.city,
+      'addressRegion': SITE_CONFIG.address.state,
+      'postalCode': SITE_CONFIG.address.postalCode,
+      'addressCountry': 'IN'
+    },
     'sameAs': [
       'https://www.facebook.com/careerpilot',
       'https://twitter.com/careerpilot_in',
@@ -25,9 +36,9 @@ export function getOrganizationSchema() {
     ],
     'contactPoint': {
       '@type': 'ContactPoint',
-      'telephone': '+91-7366832058',
+      'telephone': SITE_CONFIG.phone,
       'contactType': 'Customer Service',
-      'email': 'mantukumar.in09@gmail.com',
+      'email': SITE_CONFIG.emails.primary,
       'areaServed': 'IN',
       'availableLanguage': 'en'
     }
@@ -119,7 +130,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'Can I find home tutors and coaching institutes on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse verified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
+          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse qualified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
         }
       },
       {
@@ -135,7 +146,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'How can I find student accommodation on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot\'s FindPG feature helps you find verified student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
+          'text': 'CareerPilot\'s FindPG feature helps you find student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
         }
       },
       {
@@ -159,7 +170,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'How can I talk to a career counselor on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot\'s Counselor Connect feature lets you book sessions with certified career counselors. Get expert guidance on college selection, career choices, entrance exam strategies, and personalized roadmaps for your future.'
+          'text': 'CareerPilot\'s Counselor Connect feature lets you book sessions with experienced career counselors. Get expert guidance on college selection, career choices, entrance exam strategies, and personalized roadmaps for your future.'
         }
       }
     ]
@@ -549,7 +560,7 @@ export function getSoftwareApplicationSchema() {
       'Jobs and Internships',
       'Previous Year Papers',
       'Home Tutor Finder',
-      'Career Counselor Booking',
+      'Career Guidance',
       'Student Accommodation Finder'
     ]
   };

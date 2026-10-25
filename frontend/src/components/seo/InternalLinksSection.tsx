@@ -17,7 +17,7 @@ const INTERNAL_LINKS: Record<string, InternalLinkConfig> = {
     links: [
       { path: '/colleges',       anchor: 'Find and compare colleges in India' },
       { path: '/counselors',     anchor: 'Book expert career counselors online' },
-      { path: '/exam-calendar',  anchor: 'View JEE, NEET, UPSC exam dates 2025' },
+      { path: '/exam-calendar',  anchor: 'View JEE, NEET, UPSC entrance exam schedule' },
       { path: '/teachers',       anchor: 'Browse verified teachers and tutors' },
       { path: '/accommodation',  anchor: 'FindPG student accommodation options' },
       { path: '/paper-requests', anchor: 'Request missing question papers' },

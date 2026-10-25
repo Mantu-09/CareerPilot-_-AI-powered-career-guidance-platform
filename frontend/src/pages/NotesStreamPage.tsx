@@ -157,12 +157,19 @@ const NotesStreamPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
 
-  const [streamName, setStreamName] = useState('');
+  const DEFAULT_STREAM_NAMES: Record<string, string> = {
+  cbse: 'CBSE',
+  jee: 'JEE',
+  neet: 'NEET',
+  upsc: 'UPSC',
+  gate: 'GATE',
+};
+  const [streamName, setStreamName] = useState(() => (slug ? DEFAULT_STREAM_NAMES[slug.toLowerCase()] || '' : ''));
   const [streamNotFound, setStreamNotFound] = useState(false);
   const [subjects, setSubjects] = useState<NoteSubject[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [pagination, setPagination] = useState<NotesPagination | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Filter state (kept in sync with URL searchParams)
@@ -190,7 +197,11 @@ const NotesStreamPage: React.FC = () => {
         setStreamName(stream.name);
         setSubjects(subs);
       })
-      .catch(() => setStreamNotFound(true));
+      .catch((err) => {
+        if (err?.response?.status === 404 && !DEFAULT_STREAM_NAMES[slug.toLowerCase()]) {
+          setStreamNotFound(true);
+        }
+      });
   }, [slug]);
 
   // Load notes (whenever filters change)
@@ -261,6 +272,12 @@ const NotesStreamPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <SEOHead
+        title={`${streamName || 'Stream'} Handwritten Notes — CareerPilot`}
+        description={`Browse free handwritten notes for ${streamName || 'this stream'}. Filter by subject, semester, and language.`}
+        canonicalUrl={`https://careerpilot.software/notes/${slug}`}
+        robots="noindex,follow"
+      />
       {/* Hero */}
       <div className="bg-gradient-to-r from-teal-600 via-emerald-600 to-green-500 text-white pt-12 pb-24 px-4">
         <div className="max-w-6xl mx-auto">
