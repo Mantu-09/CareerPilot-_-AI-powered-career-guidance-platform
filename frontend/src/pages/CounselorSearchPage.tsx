@@ -377,12 +377,7 @@ const CounselorSearchPage: React.FC = () => {
         <div className="absolute bottom-10 right-20 w-32 h-32 bg-emerald-400/20 rounded-full blur-2xl animate-float" style={{ animationDelay: '1s' }}></div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center text-white"
-          >
+          <div className="text-center text-white">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800/10 rounded-full text-sm mb-4">
               <Sparkles className="w-4 h-4" />
               Professional Career Guidance
@@ -428,7 +423,7 @@ const CounselorSearchPage: React.FC = () => {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -442,15 +437,10 @@ const CounselorSearchPage: React.FC = () => {
               { value: 'India', label: 'Nationwide Coverage' },
               { value: '24/7', label: 'Platform Access' }
             ].map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
+              <div key={index}>
                 <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">{stat.value}</div>
                 <div className="text-sm text-gray-500 dark:text-gray-400">{stat.label}</div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -466,12 +456,7 @@ const CounselorSearchPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Filters Sidebar */}
-            <motion.aside
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
-            >
+            <aside className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}>
               <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
@@ -544,7 +529,7 @@ const CounselorSearchPage: React.FC = () => {
                   </ul>
                 </div>
               </div>
-            </motion.aside>
+            </aside>
 
             {/* Results Grid */}
             <div className="flex-1">
@@ -578,12 +563,7 @@ const CounselorSearchPage: React.FC = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   {filteredCounselors.map((counselor, index) => (
                     <React.Fragment key={counselor.id}>
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 border-l dark:border-gray-700-4 border-teal-500"
-                    >
+                    <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 hover:shadow-lg dark:shadow-gray-900/30 transition-all duration-300 border-l dark:border-gray-700-4 border-teal-500">
                       <div className="flex gap-4">
                         <img
                           src={counselor.profile_image || `https://ui-avatars.com/api/?name=${encodeURIComponent(counselor.name)}&background=14b8a6&color=fff`}
@@ -672,7 +652,7 @@ const CounselorSearchPage: React.FC = () => {
                         View Details & Reviews
                         <ChevronRight className="w-4 h-4" />
                       </button>
-                    </motion.div>
+                    </div>
                       {/* In-feed ad after every 8th counselor — spans both columns */}
                       {(index + 1) % 8 === 0 && (
                         <div className="md:col-span-2">
@@ -692,12 +672,7 @@ const CounselorSearchPage: React.FC = () => {
       <AnimatePresence>
       {selectedCounselor && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setSelectedCounselor(null)}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+          <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}
           >
             {/* Header with Teal gradient */}
             <div className="bg-gradient-to-r from-teal-600 to-emerald-600 p-6 rounded-t-2xl relative">
@@ -1109,19 +1084,14 @@ const CounselorSearchPage: React.FC = () => {
                 </div>
               )}
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
       {/* Booking Form Overlay Modal */}
       {showBookingForm && selectedCounselor && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" onClick={() => setShowBookingForm(false)}>
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
+          <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}
           >
             {bookingSuccess ? (
               <div className="text-center py-10 px-6">
@@ -1253,7 +1223,7 @@ const CounselorSearchPage: React.FC = () => {
                 </button>
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       )}
 

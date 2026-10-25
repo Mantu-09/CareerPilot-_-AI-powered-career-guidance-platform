@@ -1429,7 +1429,18 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
 // Load SSR pages if bundle exists
 async function prerenderAll() {
-  const baseHtml = fs.readFileSync(indexPath, 'utf8');
+  let baseHtml = fs.readFileSync(indexPath, 'utf8');
+  // Ensure baseHtml has a clean <div id="root"></div> in case postbuild is executed multiple times
+  const rootIdx = baseHtml.indexOf('<div id="root">');
+  if (rootIdx !== -1) {
+    const scriptIdx = baseHtml.indexOf('<script', rootIdx);
+    if (scriptIdx !== -1) {
+      const lastDiv = baseHtml.lastIndexOf('</div>', scriptIdx);
+      if (lastDiv > rootIdx) {
+        baseHtml = baseHtml.slice(0, rootIdx) + '<div id="root"></div>' + baseHtml.slice(lastDiv + 6);
+      }
+    }
+  }
   const ssrEntryMjs = path.join(ssrBuildDir, 'entry-server.mjs');
   let ssrPagesMap = new Map();
 
@@ -1982,4 +1993,40 @@ function runMarkdownFallback(baseHtml) {
 
 
 // Start prerendering
-prerenderAll().catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });
+
+function generateBuildInfo(outDir) {
+  let commitSha = process.env.VERCEL_GIT_COMMIT_SHA;
+  let commitRef = process.env.VERCEL_GIT_COMMIT_REF;
+
+  if (!commitSha) {
+    try {
+      const { execSync } = require('child_process');
+      commitSha = execSync('git rev-parse HEAD', { encoding: 'utf8' }).trim();
+    } catch (e) {
+      commitSha = 'unknown';
+    }
+  }
+
+  if (!commitRef) {
+    try {
+      const { execSync } = require('child_process');
+      commitRef = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim();
+    } catch (e) {
+      commitRef = 'unknown';
+    }
+  }
+
+  const info = {
+    commitSha,
+    commitRef,
+    buildTime: new Date().toISOString(),
+    nodeVersion: process.version,
+    platform: process.platform
+  };
+
+  const infoPath = path.join(outDir, 'build-info.json');
+  fs.writeFileSync(infoPath, JSON.stringify(info, null, 2), 'utf8');
+  console.log(`  ✅ Generated: build/build-info.json (SHA: ${commitSha}, Ref: ${commitRef})`);
+}
+
+prerenderAll().then(() => generateBuildInfo(buildDir)).catch(err => { console.error('Postbuild fatal error:', err); process.exit(1); });

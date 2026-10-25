@@ -131,10 +131,11 @@ function scanHiddenText(html) {
   const hidePatterns = [
     /style="[^"]*display\s*:\s*none[^"]*"/gi,
     /style="[^"]*visibility\s*:\s*hidden[^"]*"/gi,
-    /style="[^"]*opacity\s*:\s*0(\.0*)?[^0-9]/gi,
+    /style="[^"]*opacity\s*:\s*0(\.[0-4]*)?[^0-9]/gi, // flags opacity:0 and near-zero (<0.05)
     /style="[^"]*font-size\s*:\s*0(px|rem|em)?[^0-9]/gi,
     /style="[^"]*text-indent\s*:\s*-[0-9]{2,}px/gi,
     /style="[^"]*position\s*:\s*absolute[^"]*left\s*:\s*-[0-9]{3,}px/gi,
+    /style="[^"]*transform\s*:\s*translate[XY]?\(-[0-9]{2,}px/gi, // flags negative offscreen translation
     /style="[^"]*clip\s*:\s*rect\([^)]+\)/gi,
     /style="[^"]*clip-path\s*:\s*inset\(100%\)/gi
   ];
@@ -145,14 +146,10 @@ function scanHiddenText(html) {
     const tagName = match[1].toLowerCase();
     const attrs = match[2];
 
-    if (['script', 'style', 'noscript', 'svg', 'path', 'template', 'defs'].includes(tagName)) continue;
+    if (['script', 'style', 'noscript', 'svg', 'path', 'template', 'defs', 'link', 'meta', 'input', 'img', 'hr', 'br'].includes(tagName)) continue;
 
     for (const pat of hidePatterns) {
       if (pat.test(attrs)) {
-        // Classify: Skip legitimate animation initial states (e.g. Framer Motion opacity:0 paired with transforms)
-        const isAnimation = (pat.source.includes('opacity') && (attrs.includes('transform:') || attrs.includes('transition')));
-        if (isAnimation) continue;
-
         violations.push({
           tag: tagName,
           pattern: pat.source,
@@ -215,8 +212,14 @@ export async function runPrerenderAudit(options = {}) {
       process.exit(1);
     }
     server = createStaticServer();
-    await new Promise(resolve => server.listen(PORT, resolve));
-    baseUrl = `http://localhost:${PORT}`;
+    await new Promise((resolve, reject) => {
+      server.listen(0, () => {
+        const addr = server.address();
+        baseUrl = `http://localhost:${addr.port}`;
+        resolve();
+      });
+      server.on('error', reject);
+    });
     console.log(`[verify-prerender] Local build static server started at ${baseUrl}`);
   } else {
     console.log(`[verify-prerender] Testing against target: ${baseUrl}`);
@@ -319,7 +322,44 @@ export async function runPrerenderAudit(options = {}) {
         const rootEl = document.querySelector('#root');
         const navEl = document.getElementById('seo-internal-links');
 
+        const domViolations = [];
+        document.querySelectorAll('body *').forEach(el => {
+          if (['SCRIPT', 'STYLE', 'NOSCRIPT', 'SVG', 'PATH', 'TEMPLATE', 'DEFS', 'HEAD'].includes(el.tagName)) return;
+          if (el.closest('#cookie-consent-banner') || el.closest('[data-rht-toaster]')) return;
+          const text = el.textContent?.trim();
+          if (!text || text.length < 3) return;
+
+          const style = window.getComputedStyle(el);
+          const opacity = parseFloat(style.opacity);
+          if (!isNaN(opacity) && opacity < 0.05) {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'computed-opacity<0.05', snippet: text.slice(0, 40) });
+            return;
+          }
+          if (style.visibility === 'hidden') {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'visibility:hidden', snippet: text.slice(0, 40) });
+            return;
+          }
+          if (style.display === 'none') {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'display:none', snippet: text.slice(0, 40) });
+            return;
+          }
+          if (el.getAttribute('aria-hidden') === 'true' && text.length > 10) {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'aria-hidden=true', snippet: text.slice(0, 40) });
+            return;
+          }
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0 && el.children.length === 0) {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'zero-size-box', snippet: text.slice(0, 40) });
+            return;
+          }
+          if (rect.right < -50 || rect.bottom < -50) {
+            domViolations.push({ tag: el.tagName.toLowerCase(), pattern: 'offscreen-position', snippet: text.slice(0, 40) });
+            return;
+          }
+        });
+
         return {
+          domViolations,
           mainText: extractVisible(mainEl),
           bodySections: [extractVisible(rootEl), extractVisible(navEl)].filter(Boolean),
           h1: h1El ? h1El.innerText.trim() : ''
@@ -402,6 +442,9 @@ export async function runPrerenderAudit(options = {}) {
       renderedBodySections = renderedData.bodySections;
       renderedH1 = renderedData.h1;
       internalLinksAudit = renderedData.navData;
+      if (renderedData.domViolations && renderedData.domViolations.length > 0) {
+        hiddenViolations.push(...renderedData.domViolations);
+      }
       await renPage.close();
 
       if (['/', '/about', '/contact'].includes(route)) {

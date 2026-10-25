@@ -439,11 +439,7 @@ const HomePage: React.FC = () => {
               </div>
 
               {/* ── Floating Badge 1: AI Career Guidance (Top-Right) ── */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-6 -right-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20 max-w-[240px]"
-              >
+              <div className="absolute -top-6 -right-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20 max-w-[240px]">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-violet-600 flex items-center justify-center text-white shadow-md">
                   <Bot className="w-5 h-5" />
                 </div>
@@ -457,14 +453,10 @@ const HomePage: React.FC = () => {
                     Free Advisory Tool
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* ── Floating Badge 2: Free Psychometric Assessment (Bottom-Left) ── */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -bottom-6 -left-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20"
-              >
+              <div className="absolute -bottom-6 -left-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
                   <TrendingUp className="w-5 h-5" />
                 </div>
@@ -477,7 +469,7 @@ const HomePage: React.FC = () => {
                   </div>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Instant scientific report + college list</p>
                 </div>
-              </motion.div>
+              </div>
 
             </div>
           </div>
@@ -494,13 +486,7 @@ const HomePage: React.FC = () => {
       {/* ════════════════════════════════════════════════════════════════════
           STATS BAR — Trust metrics beneath the hero
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-12 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-700/50"
-      >
+      <section className="py-12 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-700/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat) => (
@@ -514,30 +500,24 @@ const HomePage: React.FC = () => {
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FEATURES SECTION — Unified icon style (no rainbow)
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section header */}
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <h2 className="section-heading">One platform, every tool you need</h2>
             <p className="section-subheading">
               Career assessment · College finder · PG locator · AI career guide · Study planner — all free.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {features.map((feature) => (
-              <motion.div key={feature.title} variants={fadeUp}>
+              <div key={feature.title}>
                 <Link to={feature.link} className="card-hover group h-full block">
                   {/* Unified icon container — no rainbow gradients */}
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110 ${
@@ -565,29 +545,23 @@ const HomePage: React.FC = () => {
                     Explore <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       
 
       {/* ════════════════════════════════════════════════════════════════════
           HOW IT WORKS — Card-based, not generic numbered circles
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <h2 className="section-heading">Up and running in 5 minutes</h2>
             <p className="section-subheading">Three steps to your personalised career plan.</p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-6 relative">
             {[
@@ -613,7 +587,7 @@ const HomePage: React.FC = () => {
                 note: 'Ongoing support',
               },
             ].map((item, index) => (
-              <motion.div key={item.step} variants={fadeUp} className="relative">
+              <div key={item.step} className="relative">
                 {/* Connector arrow between cards on desktop */}
                 {index < 2 && (
                   <div className="hidden md:flex absolute top-10 -right-3 z-10 w-6 items-center justify-center">
@@ -638,32 +612,26 @@ const HomePage: React.FC = () => {
                     {item.note}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Single CTA below steps */}
-          <motion.div variants={fadeUp} className="text-center mt-10">
+          <div className="text-center mt-10">
             <Link to="/assessment" className="btn-primary inline-flex items-center gap-2 text-base px-8 py-3.5">
               Start Free Assessment
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </div>
         </div>
-      </motion.section>
+      </section>
 
       
 
       {/* ════════════════════════════════════════════════════════════════════
           TESTIMONIALS — No more blue/purple gradient clash, no DiceBear
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-slate-900 dark:bg-slate-950 relative overflow-hidden"
-      >
+      <section className="py-20 bg-slate-900 dark:bg-slate-950 relative overflow-hidden">
         {/* Subtle background noise */}
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -672,23 +640,19 @@ const HomePage: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-sm text-slate-300 font-medium mb-4">
               <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
               Student Feedback &amp; Experiences
             </div>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">From students who made it</h2>
             <p className="text-lg text-slate-400">Real outcomes from real students across India.</p>
-          </motion.div>
+          </div>
 
           {/* Cards */}
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map((t) => (
-              <motion.div
-                key={t.name}
-                variants={fadeUp}
-                className="bg-slate-800 border border-slate-700/60 rounded-2xl p-6 shadow-premium flex flex-col"
-              >
+              <div key={t.name} className="bg-slate-800 border border-slate-700/60 rounded-2xl p-6 shadow-premium flex flex-col">
                 {/* Stars */}
                 <div className="flex gap-1 mb-4">
                   {Array.from({ length: t.rating }).map((_, i) => (
@@ -710,13 +674,13 @@ const HomePage: React.FC = () => {
                     <CheckCircle className="w-3 h-3" /> Student Review
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Write a Review CTA */}
           {SHOW_EMPTY_NAV && (
-          <motion.div variants={fadeUp} className="text-center mt-10">
+          <div className="text-center mt-10">
             <p className="text-slate-400 text-base mb-5">Experienced CareerPilot? Share your story.</p>
             <Link
               to="/feedback"
@@ -725,21 +689,15 @@ const HomePage: React.FC = () => {
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
               Write a Review
             </Link>
-          </motion.div>
+          </div>
           )}
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FINAL CTA SECTION
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4">
             Your career clarity starts today.
@@ -767,7 +725,7 @@ const HomePage: React.FC = () => {
             </Link>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FOUNDER SECTION — unchanged logic, refined visual
@@ -856,13 +814,7 @@ const HomePage: React.FC = () => {
 
       {/* Guides hub */}
       {showGuidesHub && latestGuides.length > 0 && (
-        <motion.section
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800"
-        >
+        <section className="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-3">Latest Career Guides</h2>
@@ -886,7 +838,7 @@ const HomePage: React.FC = () => {
               <Link to="/guides" className="btn-secondary inline-flex items-center gap-2">View All Guides <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
-        </motion.section>
+        </section>
       )}
     </div>
   );

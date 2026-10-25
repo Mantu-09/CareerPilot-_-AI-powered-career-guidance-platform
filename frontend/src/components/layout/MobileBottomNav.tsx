@@ -165,12 +165,7 @@ const MobileBottomNav: React.FC = () => {
                 {/* Active pill background */}
                 <AnimatePresence>
                   {active && (
-                    <motion.span
-                      layoutId="active-pill"
-                      initial={{ opacity: 0, scale: 0.7 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.7 }}
-                      transition={{ type: 'spring', stiffness: 500, damping: 35 }}
+                    <span
                       className="absolute inset-x-3 top-1.5 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-900/40"
                     />
                   )}
@@ -182,27 +177,21 @@ const MobileBottomNav: React.FC = () => {
                 )}
 
                 {/* Icon + badge */}
-                <motion.div
-                  className="relative z-10"
-                  animate={active ? { scale: 1.1 } : { scale: pressedTab === to ? 0.92 : 1 }}
-                  transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                >
+                <div className="relative z-10">
                   <span className={active ? 'text-indigo-600 dark:text-indigo-400' : 'text-gray-400 dark:text-gray-500 dark:text-gray-400'}>
                     <Icon filled={active} />
                   </span>
 
                   {/* Notification badge */}
                   {badgeCount > 0 && (
-                    <motion.span
+                    <span
                       key={badgeCount}
-                      initial={{ scale: 0.5, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
                       className="absolute -top-1.5 -right-2 min-w-[16px] h-4 bg-rose-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center px-1 leading-none shadow-sm"
                     >
                       {badgeCount > 99 ? '99+' : badgeCount}
-                    </motion.span>
+                    </span>
                   )}
-                </motion.div>
+                </div>
 
                 {/* Label */}
                 <span
