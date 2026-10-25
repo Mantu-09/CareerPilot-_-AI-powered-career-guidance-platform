@@ -35,6 +35,8 @@ const CookieConsentBanner: React.FC = () => {
 
   return (
     <div
+      id="cookie-consent-banner"
+      data-testid="cookie-consent-banner"
       className="fixed bottom-0 left-0 right-0 z-[9999] p-4 md:p-6"
       role="dialog"
       aria-label="Cookie consent"
@@ -71,7 +73,7 @@ const CookieConsentBanner: React.FC = () => {
             CareerPilot uses cookies and similar technologies to enhance your experience, analyze traffic, and display personalized advertisements via{' '}
             <strong className="text-gray-800 dark:text-gray-200">Google AdSense</strong>.
             By clicking "Accept All", you consent to our use of cookies.{' '}
-            <Link to="/privacy" className="text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-0.5">
+            <Link to="/privacy-policy" className="text-primary-600 dark:text-primary-400 hover:underline inline-flex items-center gap-0.5">
               Privacy Policy <ExternalLink className="w-3 h-3" />
             </Link>
           </p>
