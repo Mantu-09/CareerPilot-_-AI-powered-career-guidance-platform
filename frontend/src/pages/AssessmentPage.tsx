@@ -83,7 +83,7 @@ const AssessmentPage: React.FC = () => {
     {
       icon: BarChart3,
       title: 'Data-Driven Insights',
-      description: 'Get scientifically validated results based on proven psychological frameworks.'
+      description: 'Get scientifically validated results based on established psychological frameworks.'
     },
     {
       icon: Award,
@@ -92,8 +92,8 @@ const AssessmentPage: React.FC = () => {
     },
     {
       icon: Users,
-      title: 'Expert Guidance',
-      description: 'Option to discuss results with certified career counselors for deeper insights.'
+      title: 'Counselor Guidance',
+      description: 'Option to discuss results with career counselors for deeper insights.'
     },
     {
       icon: BookOpen,
@@ -312,7 +312,7 @@ const AssessmentPage: React.FC = () => {
               Why Take Our Assessments?
             </h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Our assessments are designed by experts and backed by research
+              Our assessments are designed using established psychometric methodologies
             </p>
           </motion.div>
 

@@ -542,7 +542,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
           >
             <Phone className="w-4 h-4 text-emerald-400" />
             <div className="flex-1">
-              <p className="text-xs font-medium text-emerald-400">24/7 Support</p>
+              <p className="text-xs font-medium text-emerald-400">Support Helpdesk</p>
               <p className="text-[10px] text-slate-500 dark:text-gray-400">{SITE_CONFIG.phone}</p>
             </div>
           </a>
@@ -1039,7 +1039,7 @@ const Sidebar: React.FC<SidebarProps> = ({ children }) => {
                   >
                     <Phone className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <div className="flex-1">
-                      <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">24/7 Support</p>
+                      <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">Support Helpdesk</p>
                       <p className="text-xs text-emerald-600 dark:text-emerald-400">{SITE_CONFIG.phone}</p>
                     </div>
                   </a>

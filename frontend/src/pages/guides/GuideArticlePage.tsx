@@ -37,7 +37,7 @@ const GuideArticlePage: React.FC = () => {
           <div className="flex items-center text-gray-500 text-sm space-x-4">
             <span>By {fm.author}</span>
             <span>&bull;</span>
-            <span>Updated {new Date(fm.dateModified).toLocaleDateString()}</span>
+            <span>Updated {fm.dateModified}</span>
           </div>
         </header>
         

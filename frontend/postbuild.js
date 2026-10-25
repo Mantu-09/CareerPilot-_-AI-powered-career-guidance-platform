@@ -1438,7 +1438,7 @@ async function prerenderAll() {
       const { pathToFileURL } = require('url');
       const ssrMod = await import(pathToFileURL(ssrEntryMjs).href);
       if (typeof ssrMod.renderAllPages === 'function') {
-        const rendered = ssrMod.renderAllPages();
+        const rendered = await ssrMod.renderAllPages();
         for (const p of rendered) {
           ssrPagesMap.set(p.path, p.bodyHtml);
         }
@@ -1720,7 +1720,9 @@ function buildGuideHtml(baseHtml, opts) {
   out = out.replace('</head>', `${schemaTags}\n</head>`);
 
   // Inject real body into #root — replaces app-shell placeholder
-  const fullBody = `<div style="max-width:900px;margin:0 auto;padding:24px 16px 48px">${bodyHtml}</div>`;
+  const fullBody = (bodyHtml && bodyHtml.includes('min-h-screen'))
+    ? bodyHtml
+    : `<div style="max-width:900px;margin:0 auto;padding:24px 16px 48px">${bodyHtml}</div>`;
   const rootOpen = out.indexOf('<div id="root">');
   if (rootOpen !== -1) {
     const scriptAfterRoot = out.indexOf('<script', rootOpen);

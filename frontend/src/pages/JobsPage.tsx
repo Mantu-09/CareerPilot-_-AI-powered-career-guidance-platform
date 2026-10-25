@@ -497,7 +497,7 @@ const JobsPage: React.FC = () => {
                 CareerPilot's Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find verified entry-level roles, summer internships, and graduate trainee openings. We aggregate career listings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
               </p>
               <p>
-                <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is 100% free with no paywall. To submit direct applications, save shortlisted jobs, or track ongoing application statuses, users can sign in with a free CareerPilot student account.
+                <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is free to browse with no paywall. To submit direct applications, save shortlisted jobs, or track ongoing application statuses, users can sign in with a free CareerPilot student account.
               </p>
               <p>
                 <strong>How to Apply:</strong> Browse active roles by role title, job location (onsite, hybrid, or remote), experience level, or target graduation year. Each job card provides a direct application link to the employer's official recruitment portal or our integrated one-click application system.

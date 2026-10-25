@@ -1,5 +1,4 @@
 import { SITE_CONFIG } from '../config/siteConfig';
-import { getPublishedGuides } from '../content/guides';
 import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
@@ -60,9 +59,34 @@ const InitialsAvatar: React.FC<{ name: string; colorClass: string }> = ({ name, 
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const HomePage: React.FC = () => {
-  const publishedGuides = getPublishedGuides();
-  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
-  const latestGuides = publishedGuides.slice(0, 3);
+  const LATEST_GUIDES = [
+    {
+      frontmatter: {
+        slug: 'choose-stream-after-class-10',
+        title: 'How to Choose Between Science, Commerce, and Arts After Class 10',
+        description: 'A structured evaluation framework covering academic affinity, aptitude alignment, workload realities, and long-term career pathways in India.',
+        category: 'Career Streams',
+      }
+    },
+    {
+      frontmatter: {
+        slug: 'pcm-vs-pcb-vs-pcmb',
+        title: 'PCM vs PCB vs PCMB: Subject Combination Guide After Class 10',
+        description: 'A realistic, data-informed guide comparing syllabus demands, entrance exam requirements, career options, and workload strategies for Indian science students.',
+        category: 'Career Streams',
+      }
+    },
+    {
+      frontmatter: {
+        slug: 'commerce-careers-after-12th',
+        title: 'Career Options in Commerce After Class 12: Beyond Traditional Paths',
+        description: 'An actionable career decision guide comparing CA, CS, CMA, CFA, corporate finance, management consulting, and emerging fintech roles in India.',
+        category: 'Career Streams',
+      }
+    },
+  ];
+  const showGuidesHub = true;
+  const latestGuides = LATEST_GUIDES;
 
   const { isAuthenticated, user } = useAuth();
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
@@ -121,7 +145,7 @@ const HomePage: React.FC = () => {
 
   const features = SHOW_EMPTY_NAV
     ? rawFeatures
-    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors'].includes(f.link));
+    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(f.link));
 
   // ── Stats ──────────────────────────────────────────────────────────────────
   const stats = [
@@ -243,7 +267,7 @@ const HomePage: React.FC = () => {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  100% Free Assessment
+                  Free Career Assessment
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
@@ -406,10 +430,10 @@ const HomePage: React.FC = () => {
 
                 {/* Live Action Quick-Pills (Colleges, Counselor, Accommodations) */}
                 <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <Link to="/colleges" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
-                    <Building2 className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Top Colleges</p>
-                    <p className="text-[9px] text-slate-400 font-medium">Cutoffs &amp; Fees</p>
+                  <Link to={SHOW_EMPTY_NAV ? "/colleges" : "/papers"} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
+                    {SHOW_EMPTY_NAV ? <Building2 className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" /> : <FileText className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />}
+                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{SHOW_EMPTY_NAV ? "Top Colleges" : "Past Papers"}</p>
+                    <p className="text-[9px] text-slate-400 font-medium">{SHOW_EMPTY_NAV ? "Cutoffs & Fees" : "Solved & Verified"}</p>
                   </Link>
                   <Link to="/guides" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <BookOpen className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
@@ -458,7 +482,7 @@ const HomePage: React.FC = () => {
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded">
-                      100% Free
+                      Free to Explore
                     </span>
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-100">AI Aptitude Test</span>
                   </div>
@@ -702,6 +726,7 @@ const HomePage: React.FC = () => {
           </div>
 
           {/* Write a Review CTA */}
+          {SHOW_EMPTY_NAV && (
           <motion.div variants={fadeUp} className="text-center mt-10">
             <p className="text-slate-400 text-base mb-5">Experienced CareerPilot? Share your story.</p>
             <Link
@@ -712,6 +737,7 @@ const HomePage: React.FC = () => {
               Write a Review
             </Link>
           </motion.div>
+          )}
         </div>
       </motion.section>
 
@@ -776,7 +802,7 @@ const HomePage: React.FC = () => {
                 {/* Front */}
                 <div className="absolute inset-0 backface-hidden">
                   <div className="w-full h-full rounded-3xl overflow-hidden shadow-premium border-2 border-white/10">
-                    <img src="/images/founder.png" alt="Founder & CEO" className="w-full h-full object-contain bg-slate-900" />
+                    <img src="/images/founder.png" alt="Founder & CEO" width="320" height="420" loading="lazy" decoding="async" className="w-full h-full object-contain bg-slate-900" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                       <p className="text-sm font-medium text-primary-300 mb-1">Founder & CEO</p>

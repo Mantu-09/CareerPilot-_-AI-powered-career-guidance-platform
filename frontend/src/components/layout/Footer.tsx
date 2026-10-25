@@ -1,4 +1,3 @@
-import { getPublishedGuides } from '../../content/guides';
 import React from 'react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { Link } from 'react-router-dom';
@@ -28,12 +27,11 @@ const Footer: React.FC = () => {
   const isDeadOrEmptyFooterPath = (path: string) => {
     if (SHOW_EMPTY_NAV) return false;
     if (path.startsWith('/colleges')) return true;
-    if (path === '/teachers' || path === '/counselors' || path === '/roadmaps' || path === '/faq') return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
     return false;
   };
 
-  const publishedGuides = getPublishedGuides();
-  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+  const showGuidesHub = true;
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -106,7 +104,7 @@ const Footer: React.FC = () => {
             </Link>
             <p className="text-gray-400 dark:text-gray-500 dark:text-gray-400 mb-6 leading-relaxed">
               Empowering students and professionals to navigate their career journey 
-              with expert guidance, personalized assessments, and AI-powered insights.
+              with structured guidance, personalized assessments, and AI-powered insights.
             </p>
             
             {/* Contact Info */}
@@ -164,7 +162,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-white font-semibold text-lg mb-6">Student Living</h3>
             <ul className="space-y-3">
-              {footerLinks.studentLiving.map((link) => (
+              {footerLinks.studentLiving.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -180,7 +178,7 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-white font-semibold text-lg mb-6">Company & Support</h3>
             <ul className="space-y-3">
-              {footerLinks.companySupport.map((link) => (
+              {footerLinks.companySupport.filter(link => !isDeadOrEmptyFooterPath(link.path)).map((link) => (
                 <li key={link.name}>
                   <Link 
                     to={link.path}
@@ -381,6 +379,7 @@ const Footer: React.FC = () => {
       </div>
 
       {/* Floating Rate Us Button */}
+      {SHOW_EMPTY_NAV && (
       <Link
         to="/feedback"
         className="fixed bottom-24 right-8 z-40 flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-yellow-400 to-orange-500 text-white font-semibold rounded-full shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300 text-sm group"
@@ -391,6 +390,7 @@ const Footer: React.FC = () => {
           Rate Us
         </span>
       </Link>
+      )}
 
       {/* Scroll to Top Button */}
       <button
