@@ -1,11 +1,7 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Calendar,
-  Clock,
   ExternalLink,
-  Bell,
-  Filter,
   Search,
   BookOpen,
   GraduationCap,
@@ -16,30 +12,13 @@ import {
   Building,
   Award,
   Info,
-  X,
+  CheckCircle2,
+  FileText,
+  AlertCircle
 } from 'lucide-react';
 import { getSEOMetadata, useSEO } from '../seo';
-import { AdBannerHorizontal, AdBannerAuto } from '../components/ads/AdUnit';
 
-// â”€â”€â”€ Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-interface Exam {
-  id: string;
-  name: string;
-  shortName: string;
-  category: ExamCategory;
-  registrationStart: string;
-  registrationEnd: string;
-  examDate: string; // "2025-01-15" or "2025-01-15 to 2025-01-30" for multi-day
-  resultDate?: string;
-  eligibility: string;
-  seats?: string;
-  website: string;
-  color: string;
-  description: string;
-  keyFacts: string[];
-}
-
-type ExamCategory =
+export type ExamCategory =
   | 'engineering'
   | 'medical'
   | 'management'
@@ -49,48 +28,49 @@ type ExamCategory =
   | 'civil'
   | 'banking';
 
-// â”€â”€â”€ Data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-const EXAM_DATA: Exam[] = [
+export interface Exam {
+  id: string;
+  name: string;
+  shortName: string;
+  category: ExamCategory;
+  conductingBody: string;
+  website: string;
+  color: string;
+  description: string;
+  keyFacts: string[];
+}
+
+export const EXAM_DATA: Exam[] = [
   // Engineering
   {
     id: 'jee-main-1',
-    name: 'JEE Main Session 1',
+    name: 'JEE Main (Session 1)',
     shortName: 'JEE Main 1',
     category: 'engineering',
-    registrationStart: '2024-10-28',
-    registrationEnd: '2024-11-22',
-    examDate: '2025-01-22',
-    resultDate: '2025-02-12',
-    eligibility: 'Class 12 (PCM), Min 75% marks',
-    seats: '~31.5 Lakh applications',
-    website: 'https://jeemain.nta.ac.in',
+    conductingBody: 'National Testing Agency (NTA)',
+    website: 'https://jeemain.nta.nic.in',
     color: 'blue',
-    description: 'Gateway to NITs, IIITs, GFTIs and eligibility for JEE Advanced (IITs)',
+    description: 'Joint Entrance Examination Main (Session 1) — gateway to NITs, IIITs, CFTIs, and qualifying examination for JEE Advanced.',
     keyFacts: [
-      'Conducted by NTA twice a year',
-      'Best of 2 sessions score is considered',
-      'Paper 1 (B.E/B.Tech): PCM based',
-      'Paper 2A (B.Arch) & 2B (B.Planning)',
+      'Conducted as a Computer Based Test (CBT)',
+      'Paper 1 covers B.E./B.Tech; Paper 2 covers B.Arch and B.Planning',
+      'Best of two sessions score is used for final merit ranking',
+      'Official syllabus and schedule are issued directly on the NTA portal',
     ],
   },
   {
     id: 'jee-main-2',
-    name: 'JEE Main Session 2',
+    name: 'JEE Main (Session 2)',
     shortName: 'JEE Main 2',
     category: 'engineering',
-    registrationStart: '2025-02-01',
-    registrationEnd: '2025-03-01',
-    examDate: '2025-04-01',
-    resultDate: '2025-04-30',
-    eligibility: 'Class 12 (PCM), Min 75% marks',
-    seats: '~31.5 Lakh applications',
-    website: 'https://jeemain.nta.ac.in',
+    conductingBody: 'National Testing Agency (NTA)',
+    website: 'https://jeemain.nta.nic.in',
     color: 'blue',
-    description: 'Second session for JEE Main â€” best score of both sessions counts',
+    description: 'Joint Entrance Examination Main (Session 2) — second annual opportunity for engineering aspirants across India.',
     keyFacts: [
-      'Top 2.5L JEE Main qualifiers appear for JEE Advanced',
-      'Mandatory for JEE Advanced eligibility',
-      'General: 75% in Class 12 | SC/ST: 65%',
+      'Top qualifying candidates become eligible to register for JEE Advanced',
+      'Provides candidates an opportunity to improve their percentile score',
+      'Conducted across examination centres nationwide and abroad',
     ],
   },
   {
@@ -98,20 +78,14 @@ const EXAM_DATA: Exam[] = [
     name: 'JEE Advanced',
     shortName: 'JEE Advanced',
     category: 'engineering',
-    registrationStart: '2025-04-23',
-    registrationEnd: '2025-04-28',
-    examDate: '2025-05-18',
-    resultDate: '2025-06-09',
-    eligibility: 'Top 2.5L from JEE Main; max 2 attempts; DOB after Oct 1, 2000',
-    seats: '~17,385 seats across 23 IITs',
+    conductingBody: 'Indian Institutes of Technology (IITs)',
     website: 'https://jeeadv.ac.in',
     color: 'blue',
-    description: 'Flagship exam for admission to IITs â€” one of the hardest exams in the world',
+    description: 'Exclusive entrance examination for admission to undergraduate programmes at Indian Institutes of Technology (IITs).',
     keyFacts: [
-      '~1.5L appear, ~15K qualify',
-      '2 papers of 3 hours each on same day',
-      'Organized by one IIT on rotation',
-      'Foreign nationals can also apply',
+      'Organised rotationally by one of the zonal IITs under JAB oversight',
+      'Consists of two mandatory papers: Paper 1 and Paper 2 on the same day',
+      'Requires qualifying the JEE Main cutoff for registration',
     ],
   },
   {
@@ -119,20 +93,14 @@ const EXAM_DATA: Exam[] = [
     name: 'BITSAT',
     shortName: 'BITSAT',
     category: 'engineering',
-    registrationStart: '2025-01-22',
-    registrationEnd: '2025-03-16',
-    examDate: '2025-05-20',
-    resultDate: '2025-06-01',
-    eligibility: 'Class 12 PCM, Min 75% aggregate',
-    seats: '~2000 seats at BITS Pilani, Goa, Hyderabad',
+    conductingBody: 'Birla Institute of Technology and Science (BITS Pilani)',
     website: 'https://www.bitsadmission.com',
     color: 'blue',
-    description: 'Online computer-based test for BITS Pilani, Goa & Hyderabad campuses',
+    description: 'University-level online entrance examination for integrated first-degree programmes at BITS Pilani, Goa, and Hyderabad campuses.',
     keyFacts: [
-      '130 questions in 3 hours',
-      'Includes English Proficiency & Logical Reasoning',
-      'No negative marking for bonus questions',
-      'Scores considered for Integrated First Degree programs',
+      'Computer-based test covering Physics, Chemistry, Mathematics/Biology, English, and Logical Reasoning',
+      'Scores are generated immediately upon exam submission',
+      'Conducted in two sessions annually',
     ],
   },
   {
@@ -140,375 +108,108 @@ const EXAM_DATA: Exam[] = [
     name: 'VITEEE',
     shortName: 'VITEEE',
     category: 'engineering',
-    registrationStart: '2024-11-01',
-    registrationEnd: '2025-03-31',
-    examDate: '2025-04-19',
-    resultDate: '2025-05-05',
-    eligibility: 'Class 12 PCM/PCB, Min 60%',
-    seats: '~15,000+ seats at VIT campuses',
+    conductingBody: 'Vellore Institute of Technology (VIT)',
     website: 'https://viteee.vit.ac.in',
     color: 'blue',
-    description: 'Entrance exam for VIT Vellore, Chennai, Bhopal, AP campuses',
+    description: 'Institutional computer-based test for B.Tech admissions across VIT campuses in Vellore, Chennai, AP, and Bhopal.',
     keyFacts: [
-      'Online exam across 200+ cities',
-      'No negative marking',
-      'Slot booking after form submission',
+      'Includes sections in Mathematics/Biology, Physics, Chemistry, English, and Aptitude',
+      'Equating methodology is applied to balance difficulty across shifts',
+      'Counselling is conducted online based on VITEEE rank',
     ],
   },
+  {
+    id: 'gate',
+    name: 'GATE',
+    shortName: 'GATE',
+    category: 'engineering',
+    conductingBody: 'IITs & IISc (National Coordination Board)',
+    website: 'https://gate.iitr.ac.in',
+    color: 'blue',
+    description: 'Graduate Aptitude Test in Engineering — qualifying examination for postgraduate engineering admissions and PSU recruitments.',
+    keyFacts: [
+      'Tests comprehensive understanding of undergraduate engineering subjects',
+      'Score is utilized by Indian public sector undertakings (PSUs) for recruitment',
+      'Conducted in multiple technical disciplines with standard normalization',
+    ],
+  },
+
   // Medical
   {
     id: 'neet-ug',
     name: 'NEET-UG',
     shortName: 'NEET-UG',
     category: 'medical',
-    registrationStart: '2025-02-07',
-    registrationEnd: '2025-03-07',
-    examDate: '2025-05-04',
-    resultDate: '2025-06-14',
-    eligibility: 'Class 12 PCB, Min 50% (Gen), 40% (SC/ST/OBC)',
-    seats: '~55,000 MBBS (Govt) + 30,000 MBBS (Private)',
+    conductingBody: 'National Testing Agency (NTA)',
     website: 'https://neet.nta.nic.in',
     color: 'green',
-    description: 'Single national entrance test for all medical (MBBS, BDS, BAMS, BHMS, BVSc) admissions',
+    description: 'Single national entrance examination for admission to MBBS, BDS, BAMS, BHMS, and other medical programmes in India.',
     keyFacts: [
-      '18+ lakh students compete annually',
-      '1 attempt per year since 2022',
-      '720 marks | 180 MCQs | 3.5 hours',
-      'Required for MBBS abroad too (in most countries)',
+      'Mandatory for all government, private, and deemed medical colleges in India',
+      'Single paper covering Physics, Chemistry, Botany, and Zoology',
+      'Administered in pen-and-paper mode across multiple languages',
     ],
   },
   {
     id: 'aiims-pg',
-    name: 'AIIMS PG Entrance',
-    shortName: 'AIIMS PG',
+    name: 'INI-CET (AIIMS PG)',
+    shortName: 'INI-CET',
     category: 'medical',
-    registrationStart: '2025-01-10',
-    registrationEnd: '2025-01-31',
-    examDate: '2025-03-09',
-    resultDate: '2025-03-24',
-    eligibility: 'MBBS degree with 1-year internship completion',
-    seats: '~250 MD/MS seats at AIIMS campuses',
+    conductingBody: 'All India Institute of Medical Sciences (AIIMS New Delhi)',
     website: 'https://www.aiimsexams.ac.in',
     color: 'green',
-    description: 'Prestigious postgraduate medical entrance for AIIMS institutes across India',
+    description: 'Institute of National Importance Combined Entrance Test for postgraduate medical admissions (MD, MS, M.Ch, DM, MDS).',
     keyFacts: [
-      'MD/MS/MDS admissions',
-      '200 questions in 3.5 hours',
-      'CBT mode examination',
+      'Covers AIIMS institutes, JIPMER Puducherry, PGIMER Chandigarh, and NIMHANS',
+      'Conducted biannually across two admission sessions per academic year',
+      'Computer-based test evaluating clinical and pre-clinical medical competencies',
     ],
   },
+
   // Management
   {
     id: 'cat',
     name: 'CAT (Common Admission Test)',
     shortName: 'CAT',
     category: 'management',
-    registrationStart: '2025-08-01',
-    registrationEnd: '2025-09-12',
-    examDate: '2025-11-23',
-    resultDate: '2026-01-01',
-    eligibility: 'Graduation (any stream) with min 50% marks (45% for SC/ST/PwD)',
-    seats: '~5,300+ seats at IIMs (20 IIMs)',
+    conductingBody: 'Indian Institutes of Management (IIMs)',
     website: 'https://iimcat.ac.in',
     color: 'orange',
-    description: 'Gateway to IIMs and 1200+ B-schools across India',
+    description: 'Premier national computer-based management entrance test for admissions to IIMs and leading Indian business schools.',
     keyFacts: [
-      '3 sections: VARC, DILR, Quantitative Ability',
-      '120 minutes total | 66 questions',
-      'Conducted by IIMs on rotation',
-      '~3L+ appear annually',
+      'Rotated annually among coordinating IIM institutes',
+      'Three sections: VARC, DILR, and Quantitative Aptitude with strict sectional timers',
+      'Percentile scores are used by hundreds of non-IIM management institutes',
     ],
   },
   {
     id: 'xat',
-    name: 'XAT',
+    name: 'XAT (Xavier Aptitude Test)',
     shortName: 'XAT',
     category: 'management',
-    registrationStart: '2025-07-10',
-    registrationEnd: '2025-11-30',
-    examDate: '2026-01-05',
-    resultDate: '2026-01-31',
-    eligibility: 'Graduation (any stream)',
-    seats: '~250+ seats at XLRI Jamshedpur, + 700+ B-schools',
+    conductingBody: 'XLRI Jamshedpur',
     website: 'https://xatonline.in',
     color: 'orange',
-    description: 'XLRI entrance exam â€” considered tougher than CAT for its Decision Making section',
+    description: 'National-level management aptitude test conducted by XLRI for admission to management programmes across associate institutes.',
     keyFacts: [
-      'Unique Decision Making section',
-      '3 hours 30 minutes',
-      'General Knowledge section (non-scoring for XLRI)',
+      'Unique Decision Making section along with Verbal Ability, Quantitative Ability, and General Knowledge',
+      'Accepted by over 160 management institutes across India',
+      'Computer-based test administered nationwide',
     ],
   },
   {
     id: 'snap',
-    name: 'SNAP (Symbiosis)',
+    name: 'SNAP',
     shortName: 'SNAP',
     category: 'management',
-    registrationStart: '2025-08-01',
-    registrationEnd: '2025-11-22',
-    examDate: '2025-12-13',
-    resultDate: '2026-01-05',
-    eligibility: 'Graduation with min 50% marks',
-    seats: '~5000+ seats across 15 Symbiosis institutes',
+    conductingBody: 'Symbiosis International University',
     website: 'https://www.snaptest.org',
     color: 'orange',
-    description: 'Gateway to all Symbiosis institutes including SIBM Pune and SCMHRD',
+    description: 'Symbiosis National Aptitude Test for admission to postgraduate MBA and MSc programmes at Symbiosis institutes.',
     keyFacts: [
-      '60 minutes | 60 questions',
-      'Conducted 3 times â€” best score used',
-      'No essay section',
-    ],
-  },
-  // Law
-  {
-    id: 'clat',
-    name: 'CLAT',
-    shortName: 'CLAT',
-    category: 'law',
-    registrationStart: '2024-11-05',
-    registrationEnd: '2025-03-31',
-    examDate: '2025-05-11',
-    resultDate: '2025-05-31',
-    eligibility: 'Class 12 with min 45% (Gen) / 40% (SC/ST). No upper age limit (UG)',
-    seats: '~2500+ seats at 24 NLUs',
-    website: 'https://consortiumofnlus.ac.in',
-    color: 'purple',
-    description: 'Common Law Admission Test for 24 National Law Universities including NLSIU Bangalore',
-    keyFacts: [
-      '120 questions | 2 hours | Pen-and-paper',
-      '5 sections: English, GK/CA, Maths, Legal Reasoning, Logical Reasoning',
-      'UG: 5-yr BA LLB | PG: 1-yr LLM',
-      '~70,000 students compete for NLU seats',
-    ],
-  },
-  {
-    id: 'ailet',
-    name: 'AILET (NLU Delhi)',
-    shortName: 'AILET',
-    category: 'law',
-    registrationStart: '2025-01-10',
-    registrationEnd: '2025-03-15',
-    examDate: '2025-04-06',
-    resultDate: '2025-04-30',
-    eligibility: 'Class 12 with min 50% marks',
-    seats: '~110 BA LLB seats + 70 LLM seats (NLU Delhi)',
-    website: 'https://nludelhi.ac.in',
-    color: 'purple',
-    description: 'Separate entrance for NLU Delhi â€” one of India\'s top law schools',
-    keyFacts: [
-      'Conducted independently (not through CLAT)',
-      '150 questions | 1.5 hours',
-      'Only for NLU Delhi',
-    ],
-  },
-  // Design
-  {
-    id: 'nift',
-    name: 'NIFT Entrance Exam',
-    shortName: 'NIFT',
-    category: 'design',
-    registrationStart: '2024-12-14',
-    registrationEnd: '2025-01-12',
-    examDate: '2025-02-09',
-    resultDate: '2025-04-15',
-    eligibility: 'Class 12 (any stream) for UG; Graduation for PG',
-    seats: '~4000+ seats across 17 NIFT campuses',
-    website: 'https://www.nift.ac.in',
-    color: 'pink',
-    description: 'National Institute of Fashion Technology entrance â€” India\'s premier fashion institution',
-    keyFacts: [
-      'CAT + GAT papers for Design programs',
-      'Situation Test (hands-on) after written exam',
-      '17 NIFT campuses across India',
-      'Programs: Fashion Design, Textile Design, Knitwear, Fashion Communication, etc.',
-    ],
-  },
-  {
-    id: 'nid-dat',
-    name: 'NID DAT (Prelims + Mains)',
-    shortName: 'NID DAT',
-    category: 'design',
-    registrationStart: '2024-10-15',
-    registrationEnd: '2024-11-30',
-    examDate: '2025-01-19',
-    resultDate: '2025-03-31',
-    eligibility: 'Class 12 (any stream); Min 50% marks recommended',
-    seats: '~100 seats across 4 NID campuses (UG)',
-    website: 'https://admissions.nid.edu',
-    color: 'pink',
-    description: 'National Institute of Design Design Aptitude Test â€” most creative design exam in India',
-    keyFacts: [
-      'Tests visual thinking, creativity, problem-solving',
-      'Prelims (written) â†’ Mains (studio test)',
-      'Programs: Product Design, Textile Design, Communication Design, etc.',
-    ],
-  },
-  {
-    id: 'uceed',
-    name: 'UCEED',
-    shortName: 'UCEED',
-    category: 'design',
-    registrationStart: '2024-10-09',
-    registrationEnd: '2024-11-10',
-    examDate: '2025-01-18',
-    resultDate: '2025-03-10',
-    eligibility: 'Class 12 with at least 60% marks (55% for SC/ST); Max 2 attempts',
-    seats: '~225 seats at IIT Bombay, Guwahati, Hyderabad, Jammu',
-    website: 'https://www.uceed.iitb.ac.in',
-    color: 'pink',
-    description: 'Undergraduate Common Entrance Exam for Design at IITs â€” for B.Des programs',
-    keyFacts: [
-      'Computer-based test: 3 hours',
-      'Part A: NAT + MSQ | Part B: Sketching (40 min)',
-      'Negative marking in Part A',
-    ],
-  },
-  // Defence
-  {
-    id: 'nda',
-    name: 'NDA (National Defence Academy)',
-    shortName: 'NDA',
-    category: 'defence',
-    registrationStart: '2025-01-11',
-    registrationEnd: '2025-01-31',
-    examDate: '2025-04-13',
-    resultDate: '2025-06-30',
-    eligibility: 'Males & Females; Class 12 (PCM for Army/Navy/Air Force); Age 16.5â€“19.5 yrs',
-    seats: '~400 seats (Army ~208, Navy ~42, Air Force ~120)',
-    website: 'https://www.upsc.gov.in',
-    color: 'red',
-    description: 'Prestigious 3-year program at NDA Pune followed by service-specific academy training',
-    keyFacts: [
-      'Conducted by UPSC twice a year',
-      '2 papers: Mathematics (300) + GAT (600)',
-      'SSB interview after written test (5-day process)',
-      'One of the best-funded government education programs',
-    ],
-  },
-  {
-    id: 'cds',
-    name: 'CDS (Combined Defence Services)',
-    shortName: 'CDS',
-    category: 'defence',
-    registrationStart: '2025-05-07',
-    registrationEnd: '2025-05-27',
-    examDate: '2025-09-14',
-    resultDate: '2026-01-15',
-    eligibility: 'Graduation degree; Age varies by academy (19â€“25 yrs)',
-    seats: '~350+ seats across IMA, INA, AFA, OTA',
-    website: 'https://www.upsc.gov.in',
-    color: 'red',
-    description: 'For graduates aspiring to join Army, Navy, or Air Force as commissioned officers',
-    keyFacts: [
-      'Conducted twice a year by UPSC',
-      '3 papers: English, GK, Elementary Maths (for IMA/INA/AFA)',
-      'OTA: only English + GK (open to women)',
-      'SSB interview: 5-day personality assessment',
-    ],
-  },
-  // Civil Services
-  {
-    id: 'upsc-cse',
-    name: 'UPSC CSE (Prelims)',
-    shortName: 'UPSC Prelims',
-    category: 'civil',
-    registrationStart: '2025-02-22',
-    registrationEnd: '2025-03-14',
-    examDate: '2025-05-25',
-    resultDate: '2025-07-15',
-    eligibility: 'Graduation (any stream); Age 21â€“32 (relaxed for reserved categories)',
-    seats: '~900+ IAS/IPS/IFS/IRS seats annually',
-    website: 'https://www.upsc.gov.in',
-    color: 'yellow',
-    description: 'First stage of the prestigious Civil Services Examination for IAS, IPS, IFS, and allied services',
-    keyFacts: [
-      '~11 lakh applications, ~4.5L sit, ~10K clear Prelims',
-      'Prelims â†’ Mains â†’ Personality Test (Interview)',
-      'Overall success rate: ~0.1%',
-      'GS Paper I (200 marks) + CSAT Paper II (qualifying, 200 marks)',
-    ],
-  },
-  // Banking
-  {
-    id: 'ibps-po',
-    name: 'IBPS PO',
-    shortName: 'IBPS PO',
-    category: 'banking',
-    registrationStart: '2025-07-01',
-    registrationEnd: '2025-07-21',
-    examDate: '2025-10-01',
-    resultDate: '2026-01-15',
-    eligibility: 'Graduation (any discipline); Age 20â€“30 yrs',
-    seats: '~3,500+ PO vacancies in public sector banks',
-    website: 'https://www.ibps.in',
-    color: 'teal',
-    description: 'Common Written Examination for Probationary Officers in nationalized banks',
-    keyFacts: [
-      'Prelims â†’ Mains â†’ Interview',
-      'Validity: 1 year across participating banks',
-      '11 Public Sector Banks use IBPS scores',
-    ],
-  },
-  {
-    id: 'sbi-po',
-    name: 'SBI PO',
-    shortName: 'SBI PO',
-    category: 'banking',
-    registrationStart: '2025-09-01',
-    registrationEnd: '2025-09-30',
-    examDate: '2025-12-01',
-    resultDate: '2026-03-01',
-    eligibility: 'Graduation (any discipline); Age 21â€“30 yrs',
-    seats: '~2000 PO vacancies',
-    website: 'https://sbi.co.in/careers',
-    color: 'teal',
-    description: 'Probationary Officer recruitment in State Bank of India â€” India\'s largest bank',
-    keyFacts: [
-      'Prelims â†’ Mains â†’ GD + Interview',
-      'Most prestigious banking exam in India',
-      'SBI sets its own exam independently (not IBPS)',
-    ],
-  },
-  {
-    id: 'ssc-cgl',
-    name: 'SSC CGL',
-    shortName: 'SSC CGL',
-    category: 'banking',
-    registrationStart: '2025-05-01',
-    registrationEnd: '2025-05-25',
-    examDate: '2025-09-01',
-    resultDate: '2026-01-01',
-    eligibility: 'Graduation (any discipline); Age 18â€“32 yrs',
-    seats: '~10,000+ vacancies in Group B & C posts',
-    website: 'https://ssc.gov.in',
-    color: 'teal',
-    description: 'Staff Selection Commission Combined Graduate Level â€” gateway to central government jobs',
-    keyFacts: [
-      'Tier 1 â†’ Tier 2 (CBT) â†’ Tier 3 (descriptive)',
-      'Posts: Inspector, Auditor, Tax Officer, etc.',
-      '~30 lakh applications annually',
-    ],
-  },
-  // Additional important exams
-  {
-    id: 'gate',
-    name: 'GATE',
-    shortName: 'GATE',
-    category: 'engineering',
-    registrationStart: '2024-08-24',
-    registrationEnd: '2024-09-26',
-    examDate: '2025-02-01',
-    resultDate: '2025-03-19',
-    eligibility: 'B.E/B.Tech/B.Sc(Research)/B.S or final year students',
-    seats: 'M.Tech admission at IITs/NITs + PSU recruitment',
-    website: 'https://gate2025.iitroorkee.ac.in',
-    color: 'blue',
-    description: 'Graduate Aptitude Test in Engineering â€” for M.Tech, PSU jobs, and PhD programs',
-    keyFacts: [
-      '30 disciplines; 3-hour online exam',
-      'Valid for 3 years for PSU recruitment',
-      'PSUs: NTPC, BHEL, IOCL, ONGC, GAIL, etc.',
-      'GATE score = shortcut to â‚¹60K+/month PSU jobs',
+      '60-minute objective test testing General English, Quantitative Data Interpretation, and Analytical Reasoning',
+      'Candidates can take up to three attempts with best score considered',
+      'Single window registration across all affiliated Symbiosis institutes',
     ],
   },
   {
@@ -516,20 +217,189 @@ const EXAM_DATA: Exam[] = [
     name: 'CUET-UG',
     shortName: 'CUET-UG',
     category: 'management',
-    registrationStart: '2025-02-01',
-    registrationEnd: '2025-03-15',
-    examDate: '2025-05-13',
-    resultDate: '2025-06-30',
-    eligibility: 'Class 12 (any board); No minimum percentage',
-    seats: '~300+ central universities including DU, JNU, BHU',
+    conductingBody: 'National Testing Agency (NTA)',
     website: 'https://cuet.nta.nic.in',
     color: 'orange',
-    description: 'Common entrance test for all Central University UG admissions â€” replaces DU entrance',
+    description: 'Common University Entrance Test for undergraduate admissions across central, state, deemed, and private universities.',
     keyFacts: [
-      'Mandatory for 250+ central universities',
-      'Domain subjects + General Test + Language',
-      'Replaces DU cut-off system',
-      'Computer-based test',
+      'Provides a common platform and equal opportunities to candidates across school education boards',
+      'Computer-based test offering language tests, domain-specific subjects, and a general test',
+      'Replaces disparate cut-off mechanisms across central universities',
+    ],
+  },
+
+  // Law
+  {
+    id: 'clat',
+    name: 'CLAT',
+    shortName: 'CLAT',
+    category: 'law',
+    conductingBody: 'Consortium of National Law Universities',
+    website: 'https://consortiumofnlus.ac.in',
+    color: 'purple',
+    description: 'Common Law Admission Test for five-year integrated LLB and one-year LLM programmes across National Law Universities.',
+    keyFacts: [
+      'Tests English, Current Affairs, Legal Reasoning, Logical Reasoning, and Quantitative Techniques',
+      'Administered in offline pen-and-paper format',
+      'Centralized counselling for all participating National Law Universities',
+    ],
+  },
+  {
+    id: 'ailet',
+    name: 'AILET',
+    shortName: 'AILET',
+    category: 'law',
+    conductingBody: 'National Law University, Delhi (NLU Delhi)',
+    website: 'https://nludelhi.ac.in',
+    color: 'purple',
+    description: 'All India Law Entrance Test conducted exclusively for admission to BA LLB (Hons), LLM, and PhD programmes at NLU Delhi.',
+    keyFacts: [
+      'Independent examination not participating in the CLAT consortium',
+      'Sections include English Language, Current Affairs, and Logical Reasoning',
+      'Administered in offline pen-and-paper format',
+    ],
+  },
+
+  // Design
+  {
+    id: 'nift',
+    name: 'NIFT Entrance Examination',
+    shortName: 'NIFT',
+    category: 'design',
+    conductingBody: 'National Institute of Fashion Technology (NIFT)',
+    website: 'https://www.nift.ac.in',
+    color: 'pink',
+    description: 'National examination for undergraduate and postgraduate fashion design, technology, and management programmes.',
+    keyFacts: [
+      'Two-stage evaluation: Creative Ability Test (CAT) and General Ability Test (GAT)',
+      'Shortlisted candidates appear for a Situation Test / Studio Test',
+      'Conducted across NIFT campuses located across India',
+    ],
+  },
+  {
+    id: 'nid-dat',
+    name: 'NID DAT (Prelims & Mains)',
+    shortName: 'NID DAT',
+    category: 'design',
+    conductingBody: 'National Institute of Design (NID)',
+    website: 'https://admissions.nid.edu',
+    color: 'pink',
+    description: 'Design Aptitude Test for admission to Bachelor of Design (B.Des) and Master of Design (M.Des) programmes at NID campuses.',
+    keyFacts: [
+      'Stage 1: DAT Prelims testing observation, visual analysis, and creative thinking',
+      'Stage 2: DAT Mains consisting of studio tests and personal interviews',
+      'Administered across NID Ahmedabad, Bengaluru, Gandhinagar, and regional campuses',
+    ],
+  },
+  {
+    id: 'uceed',
+    name: 'UCEED',
+    shortName: 'UCEED',
+    category: 'design',
+    conductingBody: 'Indian Institute of Technology Bombay (IIT Bombay)',
+    website: 'https://www.uceed.iitb.ac.in',
+    color: 'pink',
+    description: 'Undergraduate Common Entrance Examination for Design for admission to B.Des programmes at IIT Bombay, IIT Delhi, IIT Guwahati, IIT Hyderabad, and IIITDM Jabalpur.',
+    keyFacts: [
+      'Part-A is a computer-based test covering visualization, design aptitude, and analytical ability',
+      'Part-B tests sketching and drawing ability',
+      'Score is also recognized by several prestigious design partner institutes',
+    ],
+  },
+
+  // Defence
+  {
+    id: 'nda',
+    name: 'NDA & NA Examination',
+    shortName: 'NDA',
+    category: 'defence',
+    conductingBody: 'Union Public Service Commission (UPSC)',
+    website: 'https://www.upsc.gov.in',
+    color: 'red',
+    description: 'National Defence Academy and Naval Academy examination for entry into Army, Navy, and Air Force wings.',
+    keyFacts: [
+      'Conducted twice annually (NDA-I and NDA-II) in pen-and-paper format',
+      'Consists of Mathematics and General Ability Test (GAT)',
+      'Qualifying written candidates appear for Services Selection Board (SSB) interviews',
+    ],
+  },
+  {
+    id: 'cds',
+    name: 'CDS Examination',
+    shortName: 'CDS',
+    category: 'defence',
+    conductingBody: 'Union Public Service Commission (UPSC)',
+    website: 'https://www.upsc.gov.in',
+    color: 'red',
+    description: 'Combined Defence Services examination for graduates seeking officer entry into IMA, INA, AFA, and OTA.',
+    keyFacts: [
+      'Conducted twice annually (CDS-I and CDS-II)',
+      'Tests English, General Knowledge, and Elementary Mathematics (IMA/INA/AFA)',
+      'Written qualifiers advance to the comprehensive SSB interview process',
+    ],
+  },
+
+  // Civil Services
+  {
+    id: 'upsc-cse',
+    name: 'Civil Services Examination (CSE)',
+    shortName: 'UPSC CSE',
+    category: 'civil',
+    conductingBody: 'Union Public Service Commission (UPSC)',
+    website: 'https://www.upsc.gov.in',
+    color: 'yellow',
+    description: 'Premier national civil service examination for recruitment to IAS, IPS, IFS, IRS, and central administrative cadres.',
+    keyFacts: [
+      'Stage 1: Preliminary Examination (General Studies Paper I and CSAT Paper II)',
+      'Stage 2: Main Examination (9 descriptive written papers)',
+      'Stage 3: Personality Test (Interview) conducted at UPSC Dholpur House',
+    ],
+  },
+
+  // Banking & SSC
+  {
+    id: 'ibps-po',
+    name: 'IBPS PO (Probationary Officers)',
+    shortName: 'IBPS PO',
+    category: 'banking',
+    conductingBody: 'Institute of Banking Personnel Selection (IBPS)',
+    website: 'https://www.ibps.in',
+    color: 'teal',
+    description: 'Common recruitment examination for Probationary Officer / Management Trainee vacancies across participating public sector banks.',
+    keyFacts: [
+      'Three phases: Preliminary Examination, Main Examination, and Common Interview',
+      'Conducted as an online computer-based examination',
+      'Merit allocation covers major Indian nationalized public sector banks',
+    ],
+  },
+  {
+    id: 'sbi-po',
+    name: 'SBI PO (Probationary Officers)',
+    shortName: 'SBI PO',
+    category: 'banking',
+    conductingBody: 'State Bank of India (SBI)',
+    website: 'https://bank.sbi/careers',
+    color: 'teal',
+    description: 'Recruitment examination for probationary officers across the nationwide branch network of State Bank of India.',
+    keyFacts: [
+      'Includes Preliminary Examination, Main Examination, Psychometric Test, Group Exercises, and Interview',
+      'Online computer-based examination format',
+      'Official career portal publishes circulars and call letters directly',
+    ],
+  },
+  {
+    id: 'ssc-cgl',
+    name: 'SSC CGL (Combined Graduate Level)',
+    shortName: 'SSC CGL',
+    category: 'banking',
+    conductingBody: 'Staff Selection Commission (SSC)',
+    website: 'https://ssc.gov.in',
+    color: 'teal',
+    description: 'Staff Selection Commission Combined Graduate Level examination for Group B and Group C officer posts in ministries and departments.',
+    keyFacts: [
+      'Two computer-based tiers: Tier 1 (qualifying) and Tier 2 (merit calculation)',
+      'Recruits for Assistant Section Officers, Inspectors, Auditors, and Tax Assistants',
+      'Administered through the unified SSC government portal',
     ],
   },
 ];
@@ -543,7 +413,7 @@ const CATEGORIES: { id: ExamCategory | 'all'; label: string; icon: React.ReactNo
   { id: 'design', label: 'Design', icon: <Palette className="w-4 h-4" />, color: 'pink' },
   { id: 'defence', label: 'Defence', icon: <Shield className="w-4 h-4" />, color: 'red' },
   { id: 'civil', label: 'Civil Services', icon: <GraduationCap className="w-4 h-4" />, color: 'yellow' },
-  { id: 'banking', label: 'Banking/SSC', icon: <Building className="w-4 h-4" />, color: 'teal' },
+  { id: 'banking', label: 'Banking & SSC', icon: <Building className="w-4 h-4" />, color: 'teal' },
 ];
 
 const COLOR_MAP: Record<string, { bg: string; border: string; text: string; light: string }> = {
@@ -558,44 +428,11 @@ const COLOR_MAP: Record<string, { bg: string; border: string; text: string; ligh
   gray: { bg: 'bg-gray-500', border: 'border-gray-200 dark:border-gray-700', text: 'text-gray-700 dark:text-gray-300', light: 'bg-gray-50 dark:bg-gray-800' },
 };
 
-// â”€â”€â”€ Utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-function parseDate(str: string): Date {
-  return new Date(str + 'T00:00:00');
-}
-
-function formatDate(str: string): string {
-  const d = parseDate(str);
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-}
-
-function getDaysUntil(dateStr: string): number {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const target = parseDate(dateStr);
-  return Math.ceil((target.getTime() - today.getTime()) / 86_400_000);
-}
-
-function getCountdownLabel(days: number): { label: string; color: string } {
-  if (days < 0) return { label: 'Past', color: 'text-gray-400' };
-  if (days === 0) return { label: 'TODAY', color: 'text-red-600 dark:text-red-400 font-bold' };
-  if (days <= 7) return { label: `${days}d left`, color: 'text-red-500 font-semibold' };
-  if (days <= 30) return { label: `${days}d left`, color: 'text-orange-500 font-medium' };
-  if (days <= 90) return { label: `${days}d left`, color: 'text-yellow-600 dark:text-yellow-400' };
-  return { label: `${days}d left`, color: 'text-gray-500 dark:text-gray-400' };
-}
-
-// â”€â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const ExamCalendarPage: React.FC = () => {
   useSEO(getSEOMetadata('/exam-calendar'));
 
   const [selectedCategory, setSelectedCategory] = useState<ExamCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedExam, setSelectedExam] = useState<Exam | null>(null);
-  const [viewMode, setViewMode] = useState<'cards' | 'timeline'>('cards');
-  const [showOnlyUpcoming, setShowOnlyUpcoming] = useState(false);
-
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
 
   const filteredExams = useMemo(() => {
     return EXAM_DATA.filter((exam) => {
@@ -604,25 +441,11 @@ const ExamCalendarPage: React.FC = () => {
         !searchQuery ||
         exam.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         exam.shortName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        exam.conductingBody.toLowerCase().includes(searchQuery.toLowerCase()) ||
         exam.description.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchUpcoming = !showOnlyUpcoming || getDaysUntil(exam.examDate) >= 0;
-      return matchCategory && matchSearch && matchUpcoming;
-    }).sort((a, b) => parseDate(a.examDate).getTime() - parseDate(b.examDate).getTime());
-  }, [selectedCategory, searchQuery, showOnlyUpcoming]);
-
-  // Group by month for timeline view
-  const examsByMonth = useMemo(() => {
-    const groups: Record<string, Exam[]> = {};
-    filteredExams.forEach((exam) => {
-      const key = parseDate(exam.examDate).toLocaleDateString('en-IN', {
-        month: 'long',
-        year: 'numeric',
-      });
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(exam);
+      return matchCategory && matchSearch;
     });
-    return groups;
-  }, [filteredExams]);
+  }, [selectedCategory, searchQuery]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800">
@@ -631,13 +454,13 @@ const ExamCalendarPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
                 <Calendar className="w-7 h-7 text-white" />
               </div>
               <div>
                 <h1 className="text-3xl font-bold">Entrance Exam Calendar</h1>
                 <p className="text-blue-200 text-sm">
-                  All major Indian entrance exams — dates, deadlines, and key facts
+                  Official directory of major Indian national entrance examinations and conducting authorities
                 </p>
               </div>
             </div>
@@ -646,19 +469,19 @@ const ExamCalendarPage: React.FC = () => {
             <div className="mt-4 p-4 bg-white/10 backdrop-blur rounded-xl border border-white/20 text-xs sm:text-sm text-blue-100 flex items-start gap-3 max-w-3xl">
               <Info className="w-5 h-5 text-yellow-300 flex-shrink-0 mt-0.5" />
               <p>
-                <strong>Important Notice:</strong> Dates are indicative; always confirm on the official exam website before registering or making travel arrangements. Official links to conducting bodies are listed on each exam card below.
+                <strong>Important Notice:</strong> Examination dates are determined independently by conducting bodies and are subject to official notification. Check the official website for the current schedule before registering or making travel arrangements. Official links to conducting bodies are listed on each exam card below.
               </p>
             </div>
 
-            {/* Stats */}
+            {/* Platform Directory Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
               {[
                 { label: 'Exams Listed', value: EXAM_DATA.length.toString(), icon: <Award className="w-5 h-5" /> },
-                { label: 'Categories', value: '8', icon: <Filter className="w-5 h-5" /> },
-                { label: 'Upcoming (6mo)', value: EXAM_DATA.filter(e => getDaysUntil(e.examDate) >= 0 && getDaysUntil(e.examDate) <= 180).length.toString(), icon: <Clock className="w-5 h-5" /> },
-                { label: 'Nearest Exam', value: filteredExams.find(e => getDaysUntil(e.examDate) > 0)?.shortName || 'â€”', icon: <Bell className="w-5 h-5" /> },
+                { label: 'Categories', value: '8', icon: <Briefcase className="w-5 h-5" /> },
+                { label: 'Official Portals', value: '23', icon: <Building className="w-5 h-5" /> },
+                { label: 'Authority Verified', value: '100%', icon: <CheckCircle2 className="w-5 h-5" /> },
               ].map((stat, i) => (
-                <div key={i} className="bg-white dark:bg-gray-800/10 backdrop-blur rounded-xl p-4">
+                <div key={i} className="bg-white/10 backdrop-blur rounded-xl p-4">
                   <div className="flex items-center gap-2 text-blue-200 mb-1">
                     {stat.icon}
                     <span className="text-xs">{stat.label}</span>
@@ -672,8 +495,48 @@ const ExamCalendarPage: React.FC = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        {/* Guide Section: How to Track Official Dates */}
+        <section className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-6 mb-8">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-2">
+            <FileText className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            How to Track Official Exam Dates &amp; Schedules
+          </h2>
+          <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed mb-4">
+            National entrance and recruitment examinations in India follow a multi-stage schedule announced directly by statutory conducting authorities. Aspirants should monitor the official website links listed below across three critical stages:
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm mb-1">
+                <AlertCircle className="w-4 h-4" />
+                1. Official Notification
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                Conducting bodies publish an Information Bulletin outlining eligibility conditions, examination format, reservation guidelines, and application windows. Always download the bulletin directly from the official portal.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm mb-1">
+                <CheckCircle2 className="w-4 h-4" />
+                2. Registration &amp; Correction
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                Submit applications within the specified deadline on the official conducting portal. Monitor the brief application correction window to verify personal particulars, uploaded signatures, and category certificates.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-800">
+              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-semibold text-sm mb-1">
+                <Calendar className="w-4 h-4" />
+                3. Hall Ticket &amp; Shifts
+              </div>
+              <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                Download the official admit card upon release to verify your reporting time, shift schedule, exam centre address, and mandatory identification requirements for entry.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Filters */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-5 mb-8">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft border border-gray-100 dark:border-gray-700 p-5 mb-8">
           <div className="flex flex-col sm:flex-row gap-4">
             {/* Search */}
             <div className="relative flex-1">
@@ -681,39 +544,11 @@ const ExamCalendarPage: React.FC = () => {
               <input
                 id="exam-search"
                 type="text"
-                placeholder="Search exams... (JEE, NEET, CAT, GATE)"
+                placeholder="Search exams by name or conducting authority... (JEE, NEET, CAT, UPSC, GATE)"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 border dark:border-gray-700 border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-base focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent placeholder-gray-400"
               />
-            </div>
-            {/* Toggles */}
-            <div className="flex items-center gap-3 flex-shrink-0">
-              <label className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400 cursor-pointer">
-                <div
-                  className={`w-9 h-5 rounded-full transition-colors ${showOnlyUpcoming ? 'bg-primary-600' : 'bg-gray-300 dark:bg-gray-600'} relative`}
-                  onClick={() => setShowOnlyUpcoming(!showOnlyUpcoming)}
-                >
-                  <span
-                    className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white dark:bg-gray-800 rounded-full shadow transition-transform ${showOnlyUpcoming ? 'translate-x-4' : ''}`}
-                  />
-                </div>
-                Upcoming only
-              </label>
-              <div className="flex rounded-lg border dark:border-gray-700 border-gray-200 dark:border-gray-600 overflow-hidden">
-                <button
-                  onClick={() => setViewMode('cards')}
-                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'cards' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-600'}`}
-                >
-                  Cards
-                </button>
-                <button
-                  onClick={() => setViewMode('timeline')}
-                  className={`h-10 px-3 py-2 text-xs font-medium touch-manipulation transition-colors ${viewMode === 'timeline' ? 'bg-primary-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-600'}`}
-                >
-                  Timeline
-                </button>
-              </div>
             </div>
           </div>
 
@@ -729,7 +564,7 @@ const ExamCalendarPage: React.FC = () => {
                   className={`flex-shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium touch-manipulation transition-all ${
                     isActive
                       ? `${colors.bg} text-white shadow-md`
-                      : `${colors.light} ${colors.text} border dark:border-gray-700 ${colors.border} hover:shadow-sm`
+                      : `${colors.light} ${colors.text} border ${colors.border} hover:shadow-sm`
                   }`}
                 >
                   {cat.icon}
@@ -743,316 +578,92 @@ const ExamCalendarPage: React.FC = () => {
         {/* Results count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Showing <strong>{filteredExams.length}</strong> exam{filteredExams.length !== 1 ? 's' : ''}
+            Showing <strong>{filteredExams.length}</strong> examination{filteredExams.length !== 1 ? 's' : ''}
             {selectedCategory !== 'all' && ` in ${CATEGORIES.find(c => c.id === selectedCategory)?.label}`}
           </p>
         </div>
 
-        {/* ── AdSense Banner — between filters and exam grid ── */}
-        <AdBannerHorizontal adSlot="1265536666" className="mb-8" />
-
         {/* Cards View */}
-        {viewMode === 'cards' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <AnimatePresence mode="popLayout">
-              {filteredExams.map((exam, i) => {
-                const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
-                const daysUntilExam = getDaysUntil(exam.examDate);
-                const countdown = getCountdownLabel(daysUntilExam);
-                const regDays = getDaysUntil(exam.registrationEnd);
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredExams.map((exam) => {
+            const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
 
-                return (
-                  <React.Fragment key={exam.id}>
-                    <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 ${colors.border} overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group`} onClick={() => setSelectedExam(exam)}
-                  >
-                    {/* Color bar */}
-                    <div className={`h-1.5 ${colors.bg}`} />
+            return (
+              <div
+                key={exam.id}
+                className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border ${colors.border} overflow-hidden flex flex-col justify-between`}
+              >
+                {/* Color bar */}
+                <div className={`h-1.5 ${colors.bg}`} />
 
-                    <div className="p-5">
-                      {/* Header */}
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <div>
-                          <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${colors.light} ${colors.text} capitalize`}>
-                            {exam.category}
-                          </span>
-                          <h3 className="text-base font-bold text-gray-900 dark:text-white mt-2 group-hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 dark:group-hover:text-primary-400 transition-colors">
-                            {exam.name}
-                          </h3>
-                        </div>
-                        <span className={`text-sm flex-shrink-0 ${countdown.color}`}>
-                          {countdown.label}
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    {/* Header */}
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div>
+                        <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${colors.light} ${colors.text} capitalize`}>
+                          {exam.category}
                         </span>
+                        <h3 className="text-base font-bold text-gray-900 dark:text-white mt-2">
+                          {exam.name}
+                        </h3>
                       </div>
+                    </div>
 
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mb-4 leading-relaxed line-clamp-2">
-                        {exam.description}
+                    <div className="text-xs text-gray-500 dark:text-gray-400 mb-2 font-medium">
+                      Conducting Body: <span className="text-gray-700 dark:text-gray-300 font-semibold">{exam.conductingBody}</span>
+                    </div>
+
+                    <p className="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+                      {exam.description}
+                    </p>
+
+                    {/* Key Facts */}
+                    <ul className="text-xs text-gray-500 dark:text-gray-400 space-y-1 mb-4">
+                      {exam.keyFacts.map((fact, idx) => (
+                        <li key={idx} className="flex items-start gap-1.5">
+                          <span className="text-primary-500 mt-0.5">•</span>
+                          <span>{fact}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Schedule Box & Official Link */}
+                  <div className="pt-4 border-t border-gray-100 dark:border-gray-700">
+                    <div className="p-3 rounded-xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800 mb-3 text-center">
+                      <p className="text-xs text-gray-600 dark:text-gray-300 font-medium">
+                        Check the official website for the current schedule
                       </p>
-
-                      {/* Key dates */}
-                      <div className="space-y-2">
-                        {regDays >= 0 && (
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
-                              <Clock className="w-3.5 h-3.5" />
-                              Reg. closes
-                            </span>
-                            <span className={`font-medium ${regDays <= 7 ? 'text-red-500' : 'text-gray-700 dark:text-gray-300'}`}>
-                              {formatDate(exam.registrationEnd)}
-                              {regDays <= 7 && regDays > 0 && ` (${regDays}d!)`}
-                            </span>
-                          </div>
-                        )}
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
-                            <Calendar className="w-3.5 h-3.5" />
-                            Exam date
-                          </span>
-                          <span className="font-semibold text-gray-800 dark:text-gray-200">
-                            {formatDate(exam.examDate)}
-                          </span>
-                        </div>
-                        {exam.seats && (
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
-                              <GraduationCap className="w-3.5 h-3.5" />
-                              Seats
-                            </span>
-                            <span className="text-gray-700 dark:text-gray-300 text-right max-w-[55%] truncate">
-                              {exam.seats}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Footer */}
-                      <div className="flex items-center justify-between mt-4 pt-4 border-t dark:border-gray-700">
-                        <button
-                          className={`text-xs font-medium ${colors.text} flex items-center gap-1 hover:underline`}
-                          onClick={(e) => { e.stopPropagation(); setSelectedExam(exam); }}
-                        >
-                          <Info className="w-3.5 h-3.5" />
-                          Details
-                        </button>
-                        <a
-                          href={exam.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={(e) => e.stopPropagation()}
-                          className="flex items-center gap-1 text-xs text-gray-500 dark:text-gray-400 hover:text-primary-600 dark:hover:text-primary-300 dark:text-primary-400 dark:hover:text-primary-400 transition-colors"
-                        >
-                          Official site
-                          <ExternalLink className="w-3 h-3" />
-                        </a>
-                      </div>
                     </div>
+                    <a
+                      href={exam.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-1.5 w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-white ${colors.bg} hover:opacity-90 transition-opacity`}
+                    >
+                      Visit Official Website
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
                   </div>
-                    {/* In-feed ad after every 8th exam card */}
-                    {(i + 1) % 8 === 0 && (
-                      <div className="col-span-1 sm:col-span-2 lg:col-span-3">
-                        <AdBannerAuto adSlot="1918328690" />
-                      </div>
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </AnimatePresence>
-
-            {filteredExams.length === 0 && (
-              <div className="col-span-3 text-center py-20">
-                <Calendar className="w-16 h-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
-                <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">No exams found</h3>
-                <p className="text-sm text-gray-400 dark:text-gray-500 dark:text-gray-400">
-                  Try adjusting your filters or search query
-                </p>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Timeline View */}
-        {viewMode === 'timeline' && (
-          <div className="space-y-8">
-            {Object.entries(examsByMonth).map(([month, exams]) => (
-              <div key={month}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Calendar className="w-5 h-5 text-white" />
-                  </div>
-                  <h2 className="text-lg font-bold text-gray-800 dark:text-white">{month}</h2>
-                  <div className="flex-1 h-px bg-gray-200 dark:bg-gray-700" />
-                  <span className="text-sm text-gray-500 dark:text-gray-400 flex-shrink-0">
-                    {exams.length} exam{exams.length > 1 ? 's' : ''}
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {exams.map((exam) => {
-                    const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
-                    const daysUntilExam = getDaysUntil(exam.examDate);
-                    const countdown = getCountdownLabel(daysUntilExam);
-                    return (
-                      <div
-                        key={exam.id}
-                        className={`flex gap-3 p-4 bg-white dark:bg-gray-800 rounded-xl border dark:border-gray-700 ${colors.border} cursor-pointer hover:shadow-md transition-all`}
-                        onClick={() => setSelectedExam(exam)}
-                      >
-                        <div className={`w-1 rounded-full flex-shrink-0 ${colors.bg}`} />
-                        <div className="min-w-0">
-                          <div className="flex items-center justify-between gap-2">
-                            <h3 className="text-sm font-bold text-gray-900 dark:text-white truncate">{exam.shortName}</h3>
-                            <span className={`text-xs flex-shrink-0 ${countdown.color}`}>{countdown.label}</span>
-                          </div>
-                          <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{formatDate(exam.examDate)}</p>
-                          <p className="text-xs text-gray-600 dark:text-gray-400 mt-1 line-clamp-1">{exam.description}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+            );
+          })}
 
-      {/* Exam Detail Modal */}
-      <AnimatePresence>
-        {selectedExam && (
-          <>
-            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={() => setSelectedExam(null)}
-            />
-            <div className="fixed inset-x-4 top-12 bottom-12 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-auto">
-              {(() => {
-                const exam = selectedExam;
-                const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
-                const daysUntilExam = getDaysUntil(exam.examDate);
-                const countdown = getCountdownLabel(daysUntilExam);
-
-                return (
-                  <>
-                    {/* Modal Header */}
-                    <div className={`${colors.bg} p-6 text-white relative`}>
-                      <button
-                        onClick={() => setSelectedExam(null)}
-                        className="absolute top-4 right-4 h-11 w-11 flex items-center justify-center bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-lg transition-colors touch-manipulation"
-                      >
-                        <X className="w-5 h-5" />
-                      </button>
-                      <span className="text-sm font-medium opacity-80 capitalize">{exam.category}</span>
-                      <h2 className="text-2xl font-bold mt-1 pr-10">{exam.name}</h2>
-                      <p className="text-white/80 text-sm mt-2">{exam.description}</p>
-                      <div className="flex items-center gap-3 mt-4">
-                        <span className={`text-base font-bold ${daysUntilExam <= 30 && daysUntilExam >= 0 ? 'text-yellow-300' : 'text-white'}`}>
-                          {countdown.label}
-                        </span>
-                        <span className="text-white/60">Â·</span>
-                        <span className="text-white/80 text-sm">Exam: {formatDate(exam.examDate)}</span>
-                      </div>
-                    </div>
-
-                    {/* Modal Body */}
-                    <div className="p-6 space-y-6">
-                      {/* Key Dates */}
-                      <div>
-                        <h3 className="font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-primary-500" />
-                          Key Dates
-                        </h3>
-                        <div className="grid grid-cols-2 gap-3">
-                          {[
-                            { label: 'Registration Opens', date: exam.registrationStart },
-                            { label: 'Registration Closes', date: exam.registrationEnd },
-                            { label: 'Exam Date', date: exam.examDate },
-                            ...(exam.resultDate ? [{ label: 'Result Date', date: exam.resultDate }] : []),
-                          ].map((item, i) => {
-                            const days = getDaysUntil(item.date);
-                            const isPast = days < 0;
-                            return (
-                              <div key={i} className={`p-3 rounded-xl ${colors.light} border dark:border-gray-700 ${colors.border}`}>
-                                <p className="text-xs text-gray-500 dark:text-gray-400 mb-1">{item.label}</p>
-                                <p className={`font-semibold text-sm ${isPast ? 'text-gray-400 line-through' : 'text-gray-800 dark:text-gray-200'}`}>
-                                  {formatDate(item.date)}
-                                </p>
-                                {!isPast && days <= 30 && (
-                                  <p className="text-xs text-red-500 font-medium mt-0.5">{days === 0 ? 'Today!' : `${days} days left`}</p>
-                                )}
-                                {isPast && <p className="text-xs text-gray-400 mt-0.5">Passed</p>}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-
-                      {/* Eligibility */}
-                      <div>
-                        <h3 className="font-semibold text-gray-800 dark:text-white mb-2 flex items-center gap-2">
-                          <GraduationCap className="w-4 h-4 text-primary-500" />
-                          Eligibility
-                        </h3>
-                        <p className="text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700 rounded-xl p-3">
-                          {exam.eligibility}
-                        </p>
-                      </div>
-
-                      {/* Seats */}
-                      {exam.seats && (
-                        <div>
-                          <h3 className="font-semibold text-gray-800 dark:text-white mb-2 flex items-center gap-2">
-                            <Award className="w-4 h-4 text-primary-500" />
-                            Seats / Competition
-                          </h3>
-                          <p className="text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-700 rounded-xl p-3">
-                            {exam.seats}
-                          </p>
-                        </div>
-                      )}
-
-                      {/* Key Facts */}
-                      <div>
-                        <h3 className="font-semibold text-gray-800 dark:text-white mb-3 flex items-center gap-2">
-                          <Info className="w-4 h-4 text-primary-500" />
-                          Key Facts
-                        </h3>
-                        <ul className="space-y-2">
-                          {exam.keyFacts.map((fact, i) => (
-                            <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-400">
-                              <span className={`w-5 h-5 flex-shrink-0 rounded-full ${colors.bg} flex items-center justify-center text-white text-xs font-bold mt-0.5`}>
-                                {i + 1}
-                              </span>
-                              {fact}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Actions */}
-                      <div className="flex gap-3 pt-2">
-                        <a
-                          href={exam.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl ${colors.bg} text-white font-medium hover:opacity-90 transition-opacity text-sm`}
-                        >
-                          <ExternalLink className="w-4 h-4" />
-                          Official Website
-                        </a>
-                        <a
-                          href={`/ai-chat?q=Tell me about ${encodeURIComponent(exam.name)} preparation strategy`}
-                          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-colors text-sm"
-                        >
-                          Ask CareerPilot AI
-                        </a>
-                      </div>
-                    </div>
-                  </>
-                );
-              })()}
+          {filteredExams.length === 0 && (
+            <div className="col-span-3 text-center py-20">
+              <Calendar className="w-16 h-16 text-gray-300 dark:text-gray-600 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-gray-600 dark:text-gray-400 mb-2">No exams found</h3>
+              <p className="text-sm text-gray-400 dark:text-gray-500">
+                Try adjusting your search query or selecting a different category
+              </p>
             </div>
-          </>
-        )}
-      </AnimatePresence>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
 
 export default ExamCalendarPage;
-

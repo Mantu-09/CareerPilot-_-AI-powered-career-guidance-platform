@@ -59,7 +59,7 @@ const selfPromoAds: Ad[] = [
     sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=0f766e&color=fff&size=32',
     bgGradient: 'from-slate-900 via-slate-800 to-teal-950',
     badge: 'TRENDING',
-    rating: 4.8
+    // rating removed
   },
   {
     id: 's3',
@@ -77,7 +77,7 @@ const selfPromoAds: Ad[] = [
   {
     id: 's4',
     type: 'promo',
-    title: 'Free Career Assessment Worth ₹999',
+    title: 'Free Self-Paced Career Assessment',
     description: 'Discover your strengths, interests & ideal career path with our AI-powered assessment test.',
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Start Free Test',
@@ -85,12 +85,12 @@ const selfPromoAds: Ad[] = [
     sponsor: 'CareerPilot',
     bgGradient: 'from-slate-900 via-slate-800 to-purple-950',
     badge: 'FREE',
-    discount: '₹999 Value'
+    // no discount value
   },
   {
     id: 's5',
     type: 'banner',
-    title: 'Explore 10,000+ Colleges & Universities',
+    title: 'Explore Colleges & Universities Across India',
     description: 'Compare rankings, fees, placements & reviews. Find the perfect college for your future.',
     image: 'https://images.unsplash.com/photo-1562774053-701939374585?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Explore Colleges',
@@ -99,7 +99,7 @@ const selfPromoAds: Ad[] = [
     sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=d97706&color=fff&size=32',
     bgGradient: 'from-slate-900 via-slate-800 to-indigo-950',
     badge: 'POPULAR',
-    rating: 4.7
+    // rating removed
   }
 ];
 
@@ -192,7 +192,7 @@ const externalAds: Ad[] = [
   {
     id: '4',
     type: 'promo',
-    title: 'Free Career Assessment Worth ₹999',
+    title: 'Free Self-Paced Career Assessment',
     description: 'Discover your ideal career path with our AI-powered assessment',
     image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Start Free Test',
@@ -200,7 +200,7 @@ const externalAds: Ad[] = [
     sponsor: 'CareerPilot',
     bgGradient: 'from-orange-500 via-rose-500 to-pink-600',
     badge: 'FREE',
-    discount: '₹999 Value'
+    // no discount value
   },
   {
     id: '5',
@@ -214,7 +214,7 @@ const externalAds: Ad[] = [
     sponsorLogo: 'https://ui-avatars.com/api/?name=CSA&background=f59e0b&color=fff&size=32',
     bgGradient: 'from-amber-500 via-orange-600 to-red-600',
     badge: 'NEW BATCH',
-    rating: 4.8
+    // rating removed
   }
 ];
 

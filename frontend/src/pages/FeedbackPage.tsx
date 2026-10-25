@@ -507,11 +507,10 @@ const FeedbackPage: React.FC = () => {
           </div>
 
           {/* Stats row */}
-          <div className="grid grid-cols-3 gap-4 mt-12 max-w-md mx-auto">
+          <div className="grid grid-cols-2 gap-4 mt-12 max-w-xs mx-auto">
             {[
               { icon: Star, label: 'Avg Rating', value: stats.avgRating > 0 ? `${stats.avgRating}/5` : '—' },
-              { icon: MessageSquare, label: 'Reviews', value: stats.total || '—' },
-              { icon: Users, label: 'Students', value: '10K+' },
+              { icon: MessageSquare, label: 'Reviews', value: stats.total > 0 ? `${stats.total}` : '0' },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label} className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-4">
                 <Icon className="w-6 h-6 text-accent-300 mx-auto mb-1" />
