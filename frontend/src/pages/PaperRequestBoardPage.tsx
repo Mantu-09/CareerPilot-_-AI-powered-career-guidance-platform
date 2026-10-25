@@ -101,7 +101,8 @@ const PaperRequestBoardPage: React.FC = () => {
   // State
   const [requests, setRequests] = useState<PaperRequest[]>([]);
   const [pagination, setPagination] = useState<Pagination | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [statusFilter, setStatusFilter] = useState<RequestStatus | 'all'>('pending');
   const [sortMode, setSortMode] = useState<SortMode>('upvotes');
   const [searchQuery, setSearchQuery] = useState('');
@@ -130,7 +131,7 @@ const PaperRequestBoardPage: React.FC = () => {
         limit: 12,
       };
 
-      const response = await axios.get(`${PAPERS_API_BASE_URL}/v1/papers/requests/list`, {
+      const response = await axios.get(`${PAPERS_API_BASE_URL}/papers/requests/list`, {
         params,
       });
 
@@ -155,6 +156,7 @@ const PaperRequestBoardPage: React.FC = () => {
       toast.error('Failed to load paper requests');
     } finally {
       setIsLoading(false);
+      setHasFetched(true);
     }
   }, [statusFilter, sortMode, currentPage, searchQuery]);
 
@@ -170,7 +172,7 @@ const PaperRequestBoardPage: React.FC = () => {
     const token = localStorage.getItem('token');
     try {
       const response = await axios.post(
-        `${PAPERS_API_BASE_URL}/v1/papers/requests/${requestId}/upvote`,
+        `${PAPERS_API_BASE_URL}/papers/requests/${requestId}/upvote`,
         {},
         { headers: token ? { Authorization: `Bearer ${token}` } : {} },
       );
@@ -202,7 +204,7 @@ const PaperRequestBoardPage: React.FC = () => {
     const token = localStorage.getItem('token');
     try {
       const response = await axios.post(
-        `${PAPERS_API_BASE_URL}/v1/papers/requests`,
+        `${PAPERS_API_BASE_URL}/papers/requests`,
         {
           title: form.title.trim(),
           examName: form.examName.trim() || undefined,
@@ -366,8 +368,8 @@ const PaperRequestBoardPage: React.FC = () => {
 
         {/* Requests Grid */}
         <div data-dynamic-region="true">
-        {isLoading ? (
-          <div className="grid sm:grid-cols-2 gap-4">
+        {!hasFetched || isLoading ? (
+          <div className="min-h-[500px] grid sm:grid-cols-2 gap-4" aria-hidden="true">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-5 animate-pulse border dark:border-gray-700 border-gray-100 dark:border-gray-700">
                 <div className="flex gap-4">

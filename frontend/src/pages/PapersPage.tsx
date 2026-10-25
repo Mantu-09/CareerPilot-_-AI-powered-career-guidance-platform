@@ -308,7 +308,7 @@ const PapersPage: React.FC = () => {
         </div>
 
         {/* Category Cards (Live Data Dynamic Region) */}
-        <div data-dynamic-region="true" className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
+        <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* School Board Exams */}
@@ -337,11 +337,9 @@ const PapersPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
-                {categoryCounts['school'] !== undefined && (
-                  <div className="mt-1 text-xs text-blue-500 font-medium">
-                    {categoryCounts['school'].toLocaleString()} papers available
-                  </div>
-                )}
+                <div data-dynamic-region="true" className="mt-1 text-xs text-blue-500 font-medium">
+                  {categoryCounts['school'] !== undefined ? `${categoryCounts['school'].toLocaleString()} papers available` : <span className="inline-block w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
+                </div>
               </div>
             </button>
 
@@ -371,11 +369,9 @@ const PapersPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
-                {categoryCounts['college'] !== undefined && (
-                  <div className="mt-1 text-xs text-purple-500 font-medium">
-                    {categoryCounts['college'].toLocaleString()} papers available
-                  </div>
-                )}
+                <div data-dynamic-region="true" className="mt-1 text-xs text-purple-500 font-medium">
+                  {categoryCounts['college'] !== undefined ? `${categoryCounts['college'].toLocaleString()} papers available` : <span className="inline-block w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
+                </div>
               </div>
             </button>
 
@@ -405,11 +401,9 @@ const PapersPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
-                {categoryCounts['competitive'] !== undefined && (
-                  <div className="mt-1 text-xs text-orange-500 font-medium">
-                    {categoryCounts['competitive'].toLocaleString()} papers available
-                  </div>
-                )}
+                <div data-dynamic-region="true" className="mt-1 text-xs text-orange-500 font-medium">
+                  {categoryCounts['competitive'] !== undefined ? `${categoryCounts['competitive'].toLocaleString()} papers available` : <span className="inline-block w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
+                </div>
               </div>
             </button>
 
@@ -439,8 +433,8 @@ const PapersPage: React.FC = () => {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                   </svg>
                 </div>
-                <div className="mt-1 text-xs text-teal-500 font-medium">
-                  {notesCount === null ? 'Loading…' : `${notesCount.toLocaleString()} notes available`}
+                <div data-dynamic-region="true" className="mt-1 text-xs text-teal-500 font-medium">
+                  {notesCount === null ? <span className="inline-block w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" /> : `${notesCount.toLocaleString()} notes available`}
                 </div>
               </div>
             </Link>

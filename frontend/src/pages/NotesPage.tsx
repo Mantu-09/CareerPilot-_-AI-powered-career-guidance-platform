@@ -69,6 +69,7 @@ const StreamCard: React.FC<{ stream: NoteStream }> = ({ stream }) => (
 const NotesPage: React.FC = () => {
   const [streams, setStreams] = useState<NoteStream[]>([]);
   const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useSEO({
@@ -82,7 +83,7 @@ const NotesPage: React.FC = () => {
     notesApi.getStreams()
       .then((data) => { if (!cancelled && Array.isArray(data) && data.length > 0) { setStreams(data); } })
       .catch((err) => { console.warn('Could not fetch remote streams:', err); })
-      .finally(() => { if (!cancelled) setLoading(false); });
+      .finally(() => { if (!cancelled) { setLoading(false); setHasFetched(true); } });
     return () => { cancelled = true; };
   }, []);
 
@@ -105,10 +106,14 @@ const NotesPage: React.FC = () => {
             CareerPilot brings topper-quality handwritten notes across all major exam streams.
             View for free right here — download available after a one-time purchase.
           </p>
-          {!loading && streams.length > 0 && (
+          {hasFetched && !loading && streams.length > 0 ? (
             <div data-dynamic-region="true" className="inline-flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full text-sm font-medium backdrop-blur-sm">
               <FileText className="w-4 h-4" />
               {totalNotes.toLocaleString()} notes across {streams.length} streams
+            </div>
+          ) : (
+            <div data-dynamic-region="true" className="inline-flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full text-sm font-medium backdrop-blur-sm" aria-hidden="true">
+              <span className="inline-block w-28 h-4 bg-white/20 rounded animate-pulse" />
             </div>
           )}
 
@@ -154,8 +159,8 @@ const NotesPage: React.FC = () => {
               Try Again
             </button>
           </div>
-        ) : loading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        ) : !hasFetched || loading ? (
+          <div className="min-h-[500px] grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
             {[...Array(6)].map((_, i) => <SkeletonCard key={i} />)}
           </div>
         ) : streams.length === 0 ? (

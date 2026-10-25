@@ -582,10 +582,21 @@ const PapersCategoryPage: React.FC = () => {
   const config = CATEGORY_CONFIG[category];
 
   const [papers, setPapers] = useState<Paper[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
+  const DEFAULT_SUBJECTS: Subject[] = [
+    { id: '67b936d9-f538-444a-939e-2f22b74070a2', name: 'Biology', slug: 'biology', code: 'BIO', icon: '', color: '' },
+    { id: '7878d2b9-623c-42cb-b700-4b2a95fffa7d', name: 'Chemistry', slug: 'chemistry', code: 'CHEM', icon: '', color: '' },
+    { id: '50c8e31a-e70a-47d0-a078-43d9a04a0808', name: 'Computer Science', slug: 'computer-science', code: 'CS', icon: '', color: '' },
+    { id: 'ef8b43f9-7ea2-4a0b-a36a-2ee58db8a230', name: 'English', slug: 'english', code: 'ENG', icon: '', color: '' },
+    { id: 'c16ba208-b80c-4c4f-94a5-926d5fe06be6', name: 'Mathematics', slug: 'mathematics', code: 'MATH', icon: '', color: '' },
+    { id: '400492cb-5e76-4be9-813d-a511394f4c4a', name: 'Physics', slug: 'physics', code: 'PHY', icon: '', color: '' },
+    { id: '6fdf0f4e-2895-46aa-b2b9-4d6d338db7c4', name: 'Reasoning', slug: 'reasoning', code: 'REAS', icon: '', color: '' },
+  ];
+
   const [boards, setBoards] = useState<Board[]>([]);
-  const [subjects, setSubjects] = useState<Subject[]>([]);
-  const [years, setYears] = useState<number[]>([]);
+  const [subjects, setSubjects] = useState<Subject[]>(DEFAULT_SUBJECTS);
+  const [years, setYears] = useState<number[]>([2024]);
   const [totalPapers, setTotalPapers] = useState(0);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -670,8 +681,10 @@ const PapersCategoryPage: React.FC = () => {
       setCurrentPage(result.pagination.page);
     } catch (err) {
       console.error('Failed to fetch papers:', err);
+    } finally {
+      setLoading(false);
+      setHasFetched(true);
     }
-    setLoading(false);
   }, [category, searchParams]);
 
   useEffect(() => { fetchPapers(); }, [fetchPapers]);
@@ -780,7 +793,7 @@ const PapersCategoryPage: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const yearOptions = years.length > 0 ? years : Array.from({ length: 15 }, (_, i) => 2024 - i);
+  const yearOptions = years.length > 0 ? years : [2024];
 
   // ─── Filter Sidebar Content ──────────────────────────────────────────────
   const FilterSidebar = () => (
@@ -963,7 +976,7 @@ const PapersCategoryPage: React.FC = () => {
           <p className="text-white/80 text-lg max-w-2xl">{config.description}</p>
           <div className="mt-4 flex items-center gap-4">
             <div data-dynamic-region="true" className="bg-white dark:bg-gray-800/20 rounded-xl px-4 py-2 text-white font-semibold">
-              {totalPapers.toLocaleString()} papers found
+              {hasFetched ? `${totalPapers.toLocaleString()} papers found` : <span className="inline-block w-24 h-5 bg-white/20 rounded animate-pulse" aria-hidden="true" />}
             </div>
           </div>
         </div>
@@ -972,7 +985,7 @@ const PapersCategoryPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex gap-8">
           {/* Sidebar — desktop */}
-          <aside data-dynamic-region="true" className="hidden lg:block w-72 flex-shrink-0">
+          <aside className="hidden lg:block w-72 flex-shrink-0">
             <div className="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <FilterSidebar />
             </div>
@@ -983,7 +996,7 @@ const PapersCategoryPage: React.FC = () => {
             {/* Sort + filter toggle */}
             <div className="flex items-center justify-between mb-6 gap-4">
               <div data-dynamic-region="true" className="text-sm text-gray-600 dark:text-gray-400">
-                {loading ? 'Loading...' : `Showing ${papers.length} of ${totalPapers} papers`}
+                {hasFetched ? (loading ? 'Loading...' : `Showing ${papers.length} of ${totalPapers} papers`) : <span className="inline-block w-32 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
               </div>
               <div className="flex items-center gap-3">
                 <select
@@ -1007,8 +1020,8 @@ const PapersCategoryPage: React.FC = () => {
 
             {/* Papers Grid (Live Data Dynamic Region) */}
             <div data-dynamic-region="true">
-            {loading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            {!hasFetched || loading ? (
+              <div className="min-h-[500px] grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5" aria-hidden="true">
                 {Array(6).fill(0).map((_, i) => <SkeletonCard key={i} />)}
               </div>
             ) : papers.length === 0 ? (
