@@ -772,7 +772,6 @@ const HomePage: React.FC = () => {
                       {[
                         { icon: GraduationCap, text: 'B.Tech CSE Student' },
                         { icon: Award, text: 'Lovely Professional University' },
-                        { icon: Target, text: '3+ Years in EdTech' },
                       ].map((item) => (
                         <div key={item.text} className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
                           <item.icon className="w-4 h-4 text-primary-300 flex-shrink-0" />

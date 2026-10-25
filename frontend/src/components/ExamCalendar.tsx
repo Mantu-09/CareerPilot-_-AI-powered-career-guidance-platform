@@ -42,15 +42,17 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
                 </span>
               ))}
             </div>
-            <a
-              href={exam.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={e => e.stopPropagation()}
-              className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
-            >
-              Official Portal <ExternalLink size={10} />
-            </a>
+            {exam.website && (
+              <a
+                href={exam.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={e => e.stopPropagation()}
+                className="flex items-center gap-1 text-xs text-indigo-600 dark:text-indigo-400 hover:underline"
+              >
+                Official Portal <ExternalLink size={10} />
+              </a>
+            )}
           </div>
         </div>
       </div>

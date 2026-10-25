@@ -130,35 +130,29 @@ Our AI guides you to relevant courses, colleges, and resources tailored to your 
 
 ### [CLAIM] Ongoing support Start Free Assessment
 
-### Student Feedback & Experiences
+### Structured Career Pathways
 
-### [CLAIM] From students who made it
+### Guidance built for Indian education
 
-Real outcomes from real students across India.
+Factual, transparent frameworks designed for high school and college students. [CLAIM] Technical Careers Academic Guidance
 
-[CLAIM] " CareerPilot helped me evaluate engineering streams with clear roadmaps. The career guides saved me months of confusion. Highly recommend to every engineering student! " PS
+### Engineering Stream Evaluation
 
-### Priya Sharma
+Evaluate computer science, mechanical, electrical, and allied engineering streams using syllabus depth and NIRF institutional quality benchmarks.
 
-### B.Tech Student, IIT Delhi
+[CLAIM] Verified Framework Read Guide → Business & Law Career Planning
 
-### Student Review
+### Management & Commerce Options
 
-" The stream selection guides and NIRF ranking breakdowns provided clear, factual criteria before deciding on degree options. " RV
+Compare integrated management programmes (IPM), entrance exam paths, and placement reporting frameworks to make informed higher education decisions.
 
-### Rahul Verma
+[CLAIM] Verified Framework Read Guide → National Admissions Exam Directory
 
-### MBA Aspirant, Pune
+### Competitive Exam Tracking
 
-### Student Review
+[CLAIM] Access previous year question paper archives and official testing agency notification portals in a single structured directory.
 
-" The previous year question papers and exam calendar kept my preparation schedule structured throughout the year. " AS
-
-### Anjali Singh
-
-### NEET Aspirant, Jaipur
-
-### Student Review
+### Verified Framework Read Guide →
 
 Your career clarity starts today.
 
@@ -194,7 +188,7 @@ Your career clarity starts today.
 
 ### B.Tech CSE Student
 
-### [CLAIM] Lovely Professional University 3+ Years in EdTech
+### Lovely Professional University
 
 [CLAIM] "Every student deserves personalised guidance to unlock their true potential. [CLAIM] CareerPilot is my vision to democratise career counseling and make quality education accessible to all."
 
@@ -906,7 +900,7 @@ A step-by-step guide for Indian students with no prior experience to land their 
 
 We are committed to protecting your privacy and being transparent about how we collect, use, and share your information.
 
-### [CLAIM] Last updated: 1 October 2026
+### [CLAIM] Last updated: 26 October 2026
 
 ### Table of Contents
 
@@ -1231,7 +1225,7 @@ If you have any questions, concerns, or requests regarding this Privacy Policy o
 
 ### Terms of Service
 
-[CLAIM] Please read these terms carefully before using CareerPilot. [CLAIM] By using our platform, you agree to be bound by these terms. [CLAIM] Effective: 1 October 2026 • Last updated: 1 October 2026
+[CLAIM] Please read these terms carefully before using CareerPilot. [CLAIM] By using our platform, you agree to be bound by these terms. [CLAIM] Effective: 26 October 2026 • Last updated: 26 October 2026
 
 ### Table of Contents
 
@@ -1478,7 +1472,7 @@ These Terms shall be governed by the laws of India. Any disputes shall be subjec
 
 [CLAIM] Important information about the nature and limitations of the career guidance content and services available on CareerPilot.
 
-### [CLAIM] Last updated: 1 October 2026
+### [CLAIM] Last updated: 26 October 2026
 
 Please read this disclaimer carefully. [CLAIM] By using CareerPilot, you acknowledge that you have read, understood, and agree to be bound by the limitations described below.
 
@@ -1575,7 +1569,7 @@ If you have questions about the scope or application of this disclaimer, please 
 
 [CLAIM] A full explanation of every cookie and local storage entry we use on CareerPilot, why we use them, and how to manage your preferences.
 
-### [CLAIM] Last updated: 1 October 2026
+### [CLAIM] Last updated: 26 October 2026
 
 ### Your Current Consent
 
@@ -1698,7 +1692,7 @@ See also our full Privacy Policy and Terms of Service .
 
 [CLAIM] CareerPilot respects intellectual property rights. If you believe your copyright-protected work has been posted without authorisation, please use this page to submit a takedown request.
 
-### [CLAIM] Last updated: 1 October 2026
+### [CLAIM] Last updated: 26 October 2026
 
 ### Our Commitment to Copyright
 
