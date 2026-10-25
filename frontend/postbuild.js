@@ -340,159 +340,28 @@ bodyContent: `
   },
   {
     path: '/exam-calendar',
-    title: 'Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates',
-    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.',
+    title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
+    description: 'Comprehensive directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, and NDA. Official portal links and guidance on tracking current schedules.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
-    h1: 'Exam Calendar 2025  All Important Exam Dates',
+    h1: 'Indian Entrance Exams Directory — Official Portals & Schedule Guide',
     bodyContent: `
-      <p>Never miss an exam deadline. CareerPilot's exam calendar covers registration dates, exam schedules, admit card releases, and result announcements for 50+ major Indian competitive exams in 2025.</p>
-      <h2>Key Exams Tracked</h2>
+      <p>Never rely on unverified third-party exam dates. CareerPilot's Entrance Exam Directory provides direct links to the official examination portals and conducting authorities for over 20 major Indian competitive, technical, medical, and civil services examinations.</p>
+      <h2>How to Track Official Examination Schedules</h2>
+      <p>Official examination dates, application windows, and admit card releases are subject to notifications issued by the respective conducting bodies. To ensure candidate accuracy:</p>
       <ul>
-        <li>JEE Main  January and April sessions</li>
-        <li>JEE Advanced  registration, exam, and result dates</li>
-        <li>NEET UG  application, exam, and counselling dates</li>
-        <li>CAT, XAT, SNAP, NMAT, IIFT for MBA admissions</li>
-        <li>GATE for M.Tech and PSU recruitment</li>
-        <li>UPSC Civil Services Prelims and Mains schedule</li>
-        <li>CLAT, AILET for law admissions</li>
-        <li>CUET for central university admissions</li>
-        <li>NDA, CDS for defence services</li>
-        <li>SSC CGL, CHSL, MTS examination calendar</li>
+        <li>Always verify application start and closing dates through the official conducting authority portal.</li>
+        <li>Download the official information bulletin for syllabus, eligibility criteria, and examination pattern details.</li>
+        <li>Monitor public notices released by national testing agencies such as NTA, UPSC, SSC, and IIT/IIM convenors.</li>
+      </ul>
+      <h2>Key National Examinations Tracked</h2>
+      <ul>
+        <li><strong>Engineering Entrance:</strong> JEE Main, JEE Advanced, BITSAT, VITEEE, and GATE.</li>
+        <li><strong>Medical Entrance:</strong> NEET-UG and AIIMS INI-CET for medical programmes.</li>
+        <li><strong>Management &amp; Law:</strong> CAT, XAT, SNAP, and CLAT for premier business and law colleges.</li>
+        <li><strong>Public Services &amp; Defence:</strong> UPSC Civil Services, NDA, CDS, and SSC CGL.</li>
+        <li><strong>Design &amp; Architecture:</strong> NIFT, NID DAT, UCEED, and NATA.</li>
+        <li><strong>Central University Admissions:</strong> CUET-UG for central and participating universities.</li>
       </ul>`,
-    schema: [
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "JEE Main Session 1 2026",
-        "description": "Joint Entrance Examination Main Session 1  gateway to NITs, IIITs and CFTIs across India",
-        "startDate": "2026-01-22",
-        "endDate": "2026-01-31",
-        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://jeemain.nta.nic.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "VirtualLocation", "url": "https://jeemain.nta.nic.in" },
-        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://jeemain.nta.nic.in",
-          "name": "Register for JEE Main 2026",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "NEET-UG 2026",
-        "description": "National Eligibility cum Entrance Test for MBBS, BDS and AYUSH medical admissions in India",
-        "startDate": "2026-05-04",
-        "endDate": "2026-05-04",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://neet.nta.nic.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-        "organizer": { "@type": "Organization", "name": "National Testing Agency (NTA)", "url": "https://nta.ac.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://neet.nta.nic.in",
-          "name": "Register for NEET-UG 2026",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "JEE Advanced 2026",
-        "description": "Joint Entrance Examination Advanced  gateway to IITs. Only top 2.5 lakh JEE Main qualifiers are eligible.",
-        "startDate": "2026-05-18",
-        "endDate": "2026-05-18",
-        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://jeeadv.ac.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "VirtualLocation", "url": "https://jeeadv.ac.in" },
-        "organizer": { "@type": "Organization", "name": "IIT Kanpur", "url": "https://jeeadv.ac.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://jeeadv.ac.in",
-          "name": "Register for JEE Advanced 2026",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "UPSC Civil Services Preliminary Exam 2026",
-        "description": "UPSC Civil Services Examination Preliminary  first stage for IAS, IPS, IFS and other All India Services",
-        "startDate": "2026-05-25",
-        "endDate": "2026-05-25",
-        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://upsc.gov.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "Place", "name": "Exam Centres Across India", "address": { "@type": "PostalAddress", "addressCountry": "IN" } },
-        "organizer": { "@type": "Organization", "name": "Union Public Service Commission (UPSC)", "url": "https://upsc.gov.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://upsc.gov.in",
-          "name": "Apply for UPSC Civil Services 2026",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "CAT 2026",
-        "description": "Common Admission Test conducted by IIMs for MBA and PGDM admission to top management institutes in India",
-        "startDate": "2026-11-30",
-        "endDate": "2026-11-30",
-        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://iimcat.ac.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "VirtualLocation", "url": "https://iimcat.ac.in" },
-        "organizer": { "@type": "Organization", "name": "Indian Institutes of Management (IIM)", "url": "https://iimcat.ac.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://iimcat.ac.in",
-          "name": "Register for CAT 2026",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "Event",
-        "name": "GATE 2027",
-        "description": "Graduate Aptitude Test in Engineering for M.Tech admission and PSU recruitment across India",
-        "startDate": "2027-02-01",
-        "endDate": "2027-02-16",
-        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
-        "url": "https://gate2026.iitr.ac.in",
-        "image": "https://careerpilot.software/og-image-default.png",
-        "location": { "@type": "VirtualLocation", "url": "https://gate2026.iitr.ac.in" },
-        "organizer": { "@type": "Organization", "name": "IIT Roorkee", "url": "https://gate2026.iitr.ac.in" },
-        "offers": {
-          "@type": "Offer",
-          "url": "https://gate2026.iitr.ac.in",
-          "name": "Register for GATE 2027",
-          "price": "0",
-          "priceCurrency": "INR",
-          "availability": "https://schema.org/InStock"
-        }
-      }
-    ]
   },
 
 
@@ -1197,7 +1066,7 @@ const STATIC_LINKS = {
   '/': [
     { href: '/colleges',       text: 'Find and compare colleges in India' },
     { href: '/counselors',     text: 'Book career counselors online' },
-    { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC exam dates 2025' },
+    { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC entrance exam directory' },
     { href: '/teachers',       text: 'Browse qualified teachers and tutors' },
     { href: '/papers',         text: 'Download previous year question papers' },
     { href: '/paper-requests', text: 'Request missing question papers' },
