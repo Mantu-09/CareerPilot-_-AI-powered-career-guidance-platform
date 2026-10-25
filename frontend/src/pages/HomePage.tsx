@@ -217,12 +217,7 @@ const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* ── Left column ── */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col"
-            >
+            <div className="flex flex-col">
               {/* Eyebrow chip */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary-50 dark:bg-primary-950/60 border border-primary-100 dark:border-primary-800/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6 self-start">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -289,16 +284,10 @@ const HomePage: React.FC = () => {
                 </div>
                 <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 opacity-80" />
               </a>
-            </motion.div>
+            </div>
 
             {/* ── Right column: Modern Interactive Platform Showcase ── */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              style={{ transitionDelay: '0.15s' } as React.CSSProperties}
-              className="relative hidden lg:block"
-            >
+            <div className="relative hidden lg:block">
               {/* Ambient backlight glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary-500/25 via-purple-500/20 to-teal-400/20 rounded-3xl blur-2xl opacity-75 pointer-events-none" />
 
@@ -490,7 +479,7 @@ const HomePage: React.FC = () => {
                 </div>
               </motion.div>
 
-            </motion.div>
+            </div>
           </div>
         </div>
 
