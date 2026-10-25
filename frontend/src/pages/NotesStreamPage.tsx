@@ -272,6 +272,12 @@ const NotesStreamPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <SEOHead
+        title={`${streamName || 'Stream'} Handwritten Notes — CareerPilot`}
+        description={`Browse free handwritten notes for ${streamName || 'this stream'}. Filter by subject, semester, and language.`}
+        canonicalUrl={`https://careerpilot.software/notes/${slug}`}
+        robots="noindex,follow"
+      />
       {/* Hero */}
       <div className="bg-gradient-to-r from-teal-600 via-emerald-600 to-green-500 text-white pt-12 pb-24 px-4">
         <div className="max-w-6xl mx-auto">

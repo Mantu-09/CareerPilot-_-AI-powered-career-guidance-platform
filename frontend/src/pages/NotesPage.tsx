@@ -117,6 +117,25 @@ const NotesPage: React.FC = () => {
               {totalNotes.toLocaleString()} notes across {streams.length} streams
             </div>
           )}
+
+        {/* Informational Intro Block (150-250 words) */}
+        <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 mt-12 shadow-sm text-left">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Handwritten Study Notes</h2>
+          <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+            <p>
+              CareerPilot hosts curated handwritten revision notes created by student toppers and academic contributors across key Indian study streams, including Engineering, Medical, Commerce, Management, and Science disciplines. These notes provide concise summaries of complex formulas, conceptual diagrams, and exam-focused revision outlines.
+            </p>
+            <p>
+              <strong>Free Online Reading vs PDF Downloads:</strong> All handwritten study notes are completely free to read and review in full within the CareerPilot web application without any subscription paywall. If you wish to save offline PDF copies to your personal device, digital note downloads may carry a modest one-time processing fee that directly supports student contributors and platform hosting.
+            </p>
+            <p>
+              <strong>How to Use:</strong> Select your academic stream from the cards above to filter available subjects and semester modules. You can search by chapter name, toggle between English and Hindi notes where available, and preview handwritten pages directly before choosing to bookmark or download them.
+            </p>
+            <p>
+              <strong>Copyright &amp; Contributor Guidelines:</strong> Notes uploaded to CareerPilot are original summaries prepared by student contributors. Uploaders retain author credit and affirm that materials do not violate institutional copyright or third-party proprietary rights. If you notice any unauthorized material, please notify our Designated Copyright Agent via our <a href="/copyright" className="text-teal-600 dark:text-teal-400 underline">Copyright &amp; DMCA Policy</a>.
+            </p>
+          </div>
+        </div>
         </div>
       </div>
 

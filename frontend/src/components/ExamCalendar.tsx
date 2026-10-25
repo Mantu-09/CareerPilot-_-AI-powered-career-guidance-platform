@@ -168,17 +168,17 @@ const ExamCalendar: React.FC<{ defaultCategory?: CategoryFilter }> = ({ defaultC
       <div className="p-4 space-y-3 max-h-[480px] overflow-y-auto">
         <AnimatePresence mode="wait">
           {displayedExams.length === 0 ? (
-            <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            <div key="empty"
               className="text-center py-8 text-gray-400">
               <Clock size={28} className="mx-auto mb-2 opacity-50" />
               <p className="text-sm">No upcoming exams in this category</p>
-            </motion.div>
+            </div>
           ) : (
-            <motion.div key={filter} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-3">
+            <div key={filter} className="space-y-3">
               {displayedExams.map((exam, i) => (
                 <ExamCard key={exam.id} exam={exam} />
               ))}
-            </motion.div>
+            </div>
           )}
         </AnimatePresence>
       </div>

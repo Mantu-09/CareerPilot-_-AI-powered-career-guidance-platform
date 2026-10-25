@@ -286,6 +286,27 @@ const PapersPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Informational Intro Block (150-250 words) */}
+        <div className="max-w-6xl mx-auto px-4 mt-8">
+          <div className="bg-white dark:bg-gray-800/90 rounded-2xl border border-gray-200 dark:border-gray-700 p-6 md:p-8 shadow-sm text-left">
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Examination Archives</h2>
+            <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              <p>
+                CareerPilot provides an organized repository of previous year question papers spanning School Boards (CBSE, ICSE, State Boards), Higher Education Semesters, and Competitive Entrance Examinations across India. Our goal is to assist students with genuine exam preparation resources in a distraction-free environment.
+              </p>
+              <p>
+                <strong>Free Access vs Account Features:</strong> Browsing, searching, and viewing examination papers online is completely free and requires no account. Students who create a free account can bookmark papers for quick revision, track practiced attempts, submit requests for missing year papers, and collaborate with peer study groups.
+              </p>
+              <p>
+                <strong>How to Use:</strong> Select your category above or filter papers by board, academic year, subject, and solution availability. You can preview question papers in-browser or download PDF copies where available to practice offline under timed test conditions.
+              </p>
+              <p>
+                <strong>Copyright &amp; Fair Use:</strong> Past examination question papers are published for non-commercial educational reference and fair use under the Indian Copyright Act, 1957. All exam trademarks and question formats remain the property of their respective examining bodies. If you represent an examining authority and have inquiries, please review our <a href="/copyright" className="text-indigo-600 dark:text-indigo-400 underline">Copyright Policy</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+
         {/* Category Cards */}
         <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">

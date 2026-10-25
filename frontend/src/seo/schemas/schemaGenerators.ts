@@ -130,7 +130,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'Can I find home tutors and coaching institutes on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse verified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
+          'text': 'Yes, CareerPilot has a comprehensive Teacher Directory and Home Tuition Finder. Browse qualified tutors and coaching institutes filtered by subject, location, qualifications, and student reviews. Connect directly for tuition sessions.'
         }
       },
       {
@@ -146,7 +146,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'How can I find student accommodation on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot\'s FindPG feature helps you find verified student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
+          'text': 'CareerPilot\'s FindPG feature helps you find student accommodation, hostels, and paying guest options across India. Filter by price, amenities, location, and read reviews from other students before booking.'
         }
       },
       {
@@ -170,7 +170,7 @@ export function getFAQSchema(customFAQs?: { question: string; answer: string }[]
         'name': 'How can I talk to a career counselor on CareerPilot?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'CareerPilot\'s Counselor Connect feature lets you book sessions with certified career counselors. Get expert guidance on college selection, career choices, entrance exam strategies, and personalized roadmaps for your future.'
+          'text': 'CareerPilot\'s Counselor Connect feature lets you book sessions with experienced career counselors. Get expert guidance on college selection, career choices, entrance exam strategies, and personalized roadmaps for your future.'
         }
       }
     ]
@@ -560,7 +560,7 @@ export function getSoftwareApplicationSchema() {
       'Jobs and Internships',
       'Previous Year Papers',
       'Home Tutor Finder',
-      'Career Counselor Booking',
+      'Career Guidance',
       'Student Accommodation Finder'
     ]
   };

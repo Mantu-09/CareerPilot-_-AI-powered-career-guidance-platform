@@ -81,42 +81,42 @@
     "title": "About CareerPilot - Our Mission & Vision",
     "description": "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
     "h1": "About CareerPilot — Democratising Career Guidance in India",
-    "bodyContent": "\n      <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>\n      <h2>Our Mission</h2>\n      <p>We believe every student deserves objective guidance when making life-defining career decisions. CareerPilot brings together AI-powered tools, structured counseling, and a vast knowledge base to level the playing field.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India.</p>"
+    "bodyContent": "\n      <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>\n      <h2>Our Mission</h2>\n      <p>We believe every student deserves objective guidance when making life-defining career decisions. CareerPilot brings together AI-powered tools, structured counseling, and a vast knowledge base to level the playing field.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot educational guidance platform.</p>"
   },
   {
     "path": "/contact",
     "title": "Contact CareerPilot - Get in Touch",
     "description": "Have questions? Contact our support team. We're here to help with queries about careers, counseling, or any service.",
     "h1": "",
-    "bodyContent": "\n      <p>Get in touch with CareerPilot for any questions regarding our career guides, platform features, or educational resources.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India.</p>\n      <p><strong>Email:</strong> mantukumar.in09@gmail.com | <strong>Phone:</strong> +91 7366832058</p>"
+    "bodyContent": "\n      <p>Get in touch with CareerPilot for any questions regarding our career guides, platform features, or educational resources.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot educational guidance platform.</p>\n      <p>Contact our support desk for inquiries.</p>"
   },
   {
     "path": "/privacy",
     "title": "Privacy Policy - CareerPilot",
     "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
     "h1": "Privacy Policy — CareerPilot",
-    "bodyContent": "\n      <p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. CareerPilot is operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India.</p>\n      <p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at Google Ad Settings.</p>\n      <p>Grievance Officer: Mantu Kumar, Sole Proprietor (email: grievance@careerpilot.software, address: Near Lovely Professional University, Phagwara, Punjab 144411, India).</p>"
+    "bodyContent": "\n      <p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. </p>\n      <p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at Google Ad Settings.</p>\n      <p>Grievance inquiries are reviewed in accordance with statutory guidelines.</p>"
   },
   {
     "path": "/privacy-policy",
     "title": "Privacy Policy - CareerPilot",
     "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
     "h1": "Privacy Policy — CareerPilot",
-    "bodyContent": "<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>\n<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href=\"https://www.google.com/settings/ads\">Google Ad Settings</a>.</p>\n<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>\n<p>For privacy questions or data deletion requests, contact us at <a href=\"mailto:privacy@careerpilot.software\">privacy@careerpilot.software</a>.</p>"
+    "bodyContent": "<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>\n<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href=\"https://www.google.com/settings/ads\">Google Ad Settings</a>.</p>\n<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>\n<p>For privacy questions or data deletion requests, contact our privacy desk.</p>"
   },
   {
     "path": "/terms",
     "title": "Terms of Service - CareerPilot",
     "description": "Read CareerPilot's Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.",
     "h1": "Terms of Service — CareerPilot",
-    "bodyContent": "\n      <p>These Terms of Service govern your use of CareerPilot (careerpilot.software), operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India.</p>\n      <p>CareerPilot provides career guidance, student resources, examination archives, and educational tools for students aged 16 and above.</p>\n      <p>For legal inquiries, contact legal@careerpilot.software.</p>"
+    "bodyContent": "\n      <p>These Terms of Service govern your use of CareerPilot (careerpilot.software), </p>\n      <p>CareerPilot provides career guidance, student resources, examination archives, and educational tools for students aged 16 and above.</p>\n      <p>For legal inquiries, contact our administrative desk.</p>"
   },
   {
     "path": "/disclaimer",
     "title": "Disclaimer - CareerPilot",
     "description": "Read CareerPilot's Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.",
     "h1": "Disclaimer — CareerPilot",
-    "bodyContent": "<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>\n<p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>\n<p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>\n<p>For questions about this disclaimer, contact <a href=\"mailto:support@careerpilot.software\">support@careerpilot.software</a>.</p>"
+    "bodyContent": "<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>\n<p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>\n<p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>\n<p>For questions about this disclaimer, contact our support desk.</p>"
   },
   {
     "path": "/cookie-policy",
@@ -130,7 +130,7 @@
     "title": "Copyright & DMCA Policy - CareerPilot",
     "description": "CareerPilot's copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.",
     "h1": "Copyright & DMCA Policy — CareerPilot",
-    "bodyContent": "\n      <p>CareerPilot respects intellectual property rights and complies with the Indian IT Act 2000 and copyright principles. Operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India.</p>\n      <p>Designated Copyright Agent: Mantu Kumar (email: copyright@careerpilot.software, address: Near Lovely Professional University, Phagwara, Punjab 144411, India).</p>"
+    "bodyContent": "\n      <p>CareerPilot respects intellectual property rights and complies with the Indian IT Act 2000 and copyright principles. </p>\n      <p>Notices can be submitted via our official copyright reporting channel.</p>"
   },
   {
     "path": "/notes",
@@ -144,6 +144,6 @@
     "title": "Student Reviews & Ratings - CareerPilot",
     "description": "Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.",
     "h1": "Student Reviews & Ratings — CareerPilot",
-    "bodyContent": "<p>CareerPilot has helped students across India explore career paths through expert mentors, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>\n<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>\n<p>Share your experience with CareerPilot and help other students make informed career choices.</p>"
+    "bodyContent": "<p>CareerPilot has helped students across India explore career paths through structured career roadmaps, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>\n<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>\n<p>Share your experience with CareerPilot and help other students make informed career choices.</p>"
   }
 ]

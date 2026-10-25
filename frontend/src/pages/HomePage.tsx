@@ -1,3 +1,4 @@
+import { SITE_CONFIG } from '../config/siteConfig';
 import { getPublishedGuides } from '../content/guides';
 import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
@@ -221,8 +222,8 @@ const HomePage: React.FC = () => {
                   Take Free Assessment
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link to="/counselors" className="btn-secondary inline-flex items-center justify-center gap-2 text-base px-7 py-3.5">
-                  Find a Mentor
+                <Link to="/guides" className="btn-secondary inline-flex items-center justify-center gap-2 text-base px-7 py-3.5">
+                  Career Guides
                 </Link>
                 {/* Download App — desktop */}
                 <button
@@ -367,7 +368,7 @@ const HomePage: React.FC = () => {
                       <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 flex items-center justify-center border border-slate-200 dark:border-slate-600">
                         <Award className="w-4 h-4" />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1.5">Mentorship</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1.5">Exam Prep</span>
                       <span className="text-[9px] text-slate-400">1-on-1 Prep</span>
                     </div>
 
@@ -410,10 +411,10 @@ const HomePage: React.FC = () => {
                     <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Top Colleges</p>
                     <p className="text-[9px] text-slate-400 font-medium">Cutoffs &amp; Fees</p>
                   </Link>
-                  <Link to="/counselors" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
-                    <Users className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Career Mentors</p>
-                    <p className="text-[9px] text-slate-400 font-medium">Guidance Sessions</p>
+                  <Link to="/guides" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
+                    <BookOpen className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Career Guides</p>
+                    <p className="text-[9px] text-slate-400 font-medium">Streams &amp; Roadmaps</p>
                   </Link>
                   <Link to="/accommodation" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <Home className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
@@ -517,7 +518,7 @@ const HomePage: React.FC = () => {
           <motion.div variants={fadeUp} className="text-center mb-14">
             <h2 className="section-heading">One platform, every tool you need</h2>
             <p className="section-subheading">
-              Career assessment · College finder · PG locator · AI counselor · Study planner — all free.
+              Career assessment · College finder · PG locator · AI career guide · Study planner — all free.
             </p>
           </motion.div>
 
@@ -814,7 +815,7 @@ const HomePage: React.FC = () => {
                       <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Twitter className="w-4 h-4 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                      <button onClick={() => window.location.href = `mailto:${SITE_CONFIG.emails.primary}`} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Mail className="w-4 h-4 text-white" />
                       </button>
                     </div>

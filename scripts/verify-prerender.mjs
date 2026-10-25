@@ -1,17 +1,25 @@
 /**
- * Prerender Sync Guard (Phase 8)
+ * Prerender Sync Guard (Phase 9)
  * 
  * Verifies that static raw HTML generated at build time matches
  * the client-rendered DOM produced by React after mount (Playwright).
  * 
- * Metrics:
- * - MAIN CONTENT region visible text comparison (excludes header/nav/footer/cookie banner chrome)
- * - 5-word shingles:
- *   PRECISION >= 98%: share of raw-main shingles present in rendered-main
- *   RECALL >= 90%: share of rendered-main shingles present in raw-main
- * - Assertions: <h1>, entity name ("CareerPilot"), official email ("mantukumar.in18@gmail.com"),
- *   phone ("7366832058"), last-updated date ("October 1, 2026").
- * - Self-test: --self-test flag simulates a defect, proves non-zero failure, then restores.
+ * Dual Evaluation:
+ * (a) Raw HTML with JS disabled (extracts exact bot-visible text with CSS layout rules applied)
+ * (b) Fully rendered DOM after React mounts (extracts real user-visible text)
+ * 
+ * Strict Multi-Metric Verification:
+ * 1. MAIN CONTENT Region:
+ *    - Precision >= 98.0%: share of raw-main shingles present in rendered-main
+ *    - Recall >= 90.0%: share of rendered-main shingles present in raw-main
+ * 2. WHOLE-BODY Region (Anti-Cloaking):
+ *    - Precision >= 98.0%: all visible raw body text (nav, main, footer, seo-internal-links)
+ *      must be present in rendered DOM (cookie banner excluded).
+ * 3. HIDDEN TEXT SCANNER:
+ *    - Scans raw HTML for display:none, visibility:hidden, opacity:0, font-size:0,
+ *      negative text-indent, offscreen positioning, clip hiding, or aria-hidden text.
+ * 4. CENTRALIZED IDENTITY ASSERTIONS:
+ *    - Expected entity, email, phone, and policy date imported dynamically from siteConfig.ts.
  */
 
 import fs from 'fs';
@@ -19,12 +27,12 @@ import path from 'path';
 import http from 'http';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
+import { SITE_CONFIG } from '../frontend/src/config/siteConfig.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const require = createRequire(import.meta.url);
 
-// Dynamically load Playwright from d:/audit-tools or local node_modules
 let chromium;
 try {
   ({ chromium } = require('d:/audit-tools/node_modules/playwright'));
@@ -85,12 +93,11 @@ const ROUTES = [
   '/notes/upsc'
 ];
 
-// Clean text for shingling
 function cleanForShingles(text) {
   if (!text) return [];
   return text
     .toLowerCase()
-    .replace(/['’]/g, '') // Normalize contractions (e.g. "it's" -> "its", "google's" -> "googles")
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
     .trim()
     .split(/\s+/)
@@ -116,71 +123,48 @@ function computeShingles(words, n = 5) {
   return { set: shingles, list };
 }
 
-// Extract raw main content from static HTML
-function extractRawMain(html) {
-  if (!html) return { text: '', h1: '' };
+// Hidden text scanner: checks raw HTML for inline hiding techniques and aria-hidden text
+function scanHiddenText(html) {
+  const violations = [];
+  if (!html) return violations;
 
-  // Extract h1
-  const h1Match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
-  let h1 = '';
-  if (h1Match) {
-    h1 = h1Match[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const hidePatterns = [
+    /style="[^"]*display\s*:\s*none[^"]*"/gi,
+    /style="[^"]*visibility\s*:\s*hidden[^"]*"/gi,
+    /style="[^"]*opacity\s*:\s*0(\.0*)?[^0-9]/gi,
+    /style="[^"]*font-size\s*:\s*0(px|rem|em)?[^0-9]/gi,
+    /style="[^"]*text-indent\s*:\s*-[0-9]{2,}px/gi,
+    /style="[^"]*position\s*:\s*absolute[^"]*left\s*:\s*-[0-9]{3,}px/gi,
+    /style="[^"]*clip\s*:\s*rect\([^)]+\)/gi,
+    /style="[^"]*clip-path\s*:\s*inset\(100%\)/gi
+  ];
+
+  const tagRegex = /<([a-z0-9]+)\b([^>]*)>/gi;
+  let match;
+  while ((match = tagRegex.exec(html)) !== null) {
+    const tagName = match[1].toLowerCase();
+    const attrs = match[2];
+
+    if (['script', 'style', 'noscript', 'svg', 'path', 'template', 'defs'].includes(tagName)) continue;
+
+    for (const pat of hidePatterns) {
+      if (pat.test(attrs)) {
+        // Classify: Skip legitimate animation initial states (e.g. Framer Motion opacity:0 paired with transforms)
+        const isAnimation = (pat.source.includes('opacity') && (attrs.includes('transform:') || attrs.includes('transition')));
+        if (isAnimation) continue;
+
+        violations.push({
+          tag: tagName,
+          pattern: pat.source,
+          snippet: attrs.slice(0, 60)
+        });
+      }
+    }
   }
 
-  // Extract content inside <div id="root">
-  let rootHtml = html;
-  const rootStart = html.indexOf('<div id="root">');
-  if (rootStart !== -1) {
-    const contentStart = rootStart + '<div id="root">'.length;
-    const jsonLdIdx = html.indexOf('<!-- JSON-LD', contentStart);
-    const scriptIdx = html.indexOf('<script', contentStart);
-    const navIdx = html.indexOf('<nav id="seo-internal-links"', contentStart);
-    const candidates = [jsonLdIdx, scriptIdx, navIdx].filter(x => x > contentStart);
-    const contentEnd = candidates.length > 0 ? Math.min(...candidates) : html.length;
-    rootHtml = html.substring(contentStart, contentEnd);
-    rootHtml = rootHtml.replace(/<\/div>\s*$/, '');
-  }
-
-  // Remove elements that are mobile-only (e.g. xl:hidden, lg:hidden, md:hidden) so raw matches desktop rendered DOM
-  rootHtml = rootHtml.replace(/<(div|button|span|p|a)[^>]*class="[^"]*\b(xl:hidden|lg:hidden|md:hidden|sm:hidden)\b[^"]*"[\s\S]*?<\/\1>/gi, ' ');
-
-  // Remove any static header/footer/nav or internal-links if inside rootHtml
-  rootHtml = rootHtml
-    .replace(/<header[\s\S]*?<\/header>/gi, ' ')
-    .replace(/<nav id="seo-internal-links"[\s\S]*?<\/nav>/gi, ' ')
-    .replace(/<footer[\s\S]*?<\/footer>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<svg[\s\S]*?<\/svg>/gi, ' ')
-    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
-    .replace(/<!--[\s\S]*?-->/g, ' ');
-
-  // 1. Strip HTML tags first
-  const stripped = rootHtml.replace(/<[^>]+>/g, ' ');
-
-  // 2. Decode HTML entities second (preserves mathematical/comparison entities like < 5k)
-  const decoded = stripped
-    .replace(/&#x27;/g, "'")
-    .replace(/&#39;/g, "'")
-    .replace(/&apos;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&middot;/g, '·')
-    .replace(/&bull;/g, '•')
-    .replace(/&ndash;/g, '–')
-    .replace(/&mdash;/g, '—')
-    .replace(/&nbsp;/g, ' ');
-
-  const text = decoded
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  return { text, h1 };
+  return violations;
 }
 
-// Simple static server for frontend/build
 function createStaticServer() {
   return http.createServer((req, res) => {
     let reqPath = req.url.split('?')[0];
@@ -221,6 +205,7 @@ function createStaticServer() {
 
 export async function runPrerenderAudit(options = {}) {
   const targetBase = options.targetBase || null;
+  const auditRoutes = options.routes || ROUTES;
   let server = null;
   let baseUrl = targetBase;
 
@@ -238,22 +223,25 @@ export async function runPrerenderAudit(options = {}) {
   }
 
   const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext();
-  const page = await context.newPage();
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
 
-  console.log('\n===================================================================================================================');
-  console.log('| Route                                 | Raw Words | Ren Words | Precision | Recall    | Status    | Verdict       |');
-  console.log('===================================================================================================================');
+  console.log('\n=======================================================================================================================================');
+  console.log('| Route                                 | Main Prec | Main Rec  | Body Prec | HiddenTxt | Status    | Verdict       | Assertions          |');
+  console.log('=======================================================================================================================================');
 
   let passed = 0;
   let failed = 0;
-  const discrepancies = {};
+  const sampleNavAudits = [];
 
-  for (const route of ROUTES) {
+  const EXPECTED_EMAIL = SITE_CONFIG.emails.primary.toLowerCase();
+  const EXPECTED_PHONE = SITE_CONFIG.phoneRaw.replace(/\+/g, '').slice(-10);
+  const EXPECTED_DATE = SITE_CONFIG.policyLastUpdated.toLowerCase();
+  const EXPECTED_ENTITY = SITE_CONFIG.brandName.toLowerCase();
+
+  for (const route of auditRoutes) {
     const routeUrl = `${baseUrl}${route}`;
     let rawHtml = '';
 
-    // Get raw HTML from disk if testing local build, otherwise via HTTP
     if (!targetBase) {
       let localFile = path.join(buildDir, route === '/' ? 'index.html' : path.join(route, 'index.html'));
       if (fs.existsSync(localFile)) {
@@ -270,144 +258,281 @@ export async function runPrerenderAudit(options = {}) {
       }
     }
 
-    const rawExtracted = extractRawMain(rawHtml);
-    const rawWords = cleanForShingles(rawExtracted.text);
-    const rawShingles = computeShingles(rawWords);
+    const hiddenViolations = scanHiddenText(rawHtml);
 
-    let renderedText = '';
+    let rawMainText = '';
+    let rawBodySections = [];
+    let rawH1 = '';
+
+    let renderedMainText = '';
+    let renderedBodySections = [];
     let renderedH1 = '';
+    let internalLinksAudit = null;
 
     try {
-      await page.goto(routeUrl, { waitUntil: 'networkidle', timeout: 20000 });
-      // Open all details tags (e.g. FAQs on contact page) so their innerText is accessible
-      await page.evaluate(() => {
-        document.querySelectorAll('details').forEach(d => { d.open = true; });
-      });
+      // 1. Evaluate RAW HTML with NO JS (pure browser CSS/HTML rendering)
+      const rawPage = await context.newPage();
+      await rawPage.route('**/*.js', r => r.abort());
+      await rawPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 15000 });
 
-      // Extract main content from rendered DOM
-      const renderedData = await page.evaluate(() => {
+      const rawData = await rawPage.evaluate(() => {
+        const banner = document.getElementById('cookie-consent-banner') || document.querySelector('.cookie-consent-banner');
+        if (banner) banner.style.display = 'none';
+
+        function extractVisible(root) {
+          if (!root) return '';
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          let text = '';
+          let prevParent = null;
+          let node;
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent) continue;
+            if (parent.tagName === 'NOSCRIPT' || parent.closest('noscript')) continue;
+            if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(parent.tagName)) continue;
+            const style = window.getComputedStyle(parent);
+            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+            const rawVal = node.nodeValue;
+            if (!rawVal || !rawVal.trim()) {
+              if (rawVal && (rawVal.includes(' ') || rawVal.includes('\n')) && text && !text.endsWith(' ')) {
+                text += ' ';
+              }
+              continue;
+            }
+            const isBlock = style.display === 'block' || style.display === 'flex' || style.display === 'grid' || ['DIV','P','H1','H2','H3','H4','H5','H6','LI','SECTION','NAV','HEADER','FOOTER'].includes(parent.tagName);
+            if (isBlock && prevParent !== parent) {
+              if (text && !text.endsWith(' ')) text += ' ';
+            } else if (rawVal.startsWith(' ') || rawVal.startsWith('\n') || rawVal.startsWith('\t')) {
+              if (text && !text.endsWith(' ')) text += ' ';
+            }
+            text += rawVal.trim();
+            if (rawVal.endsWith(' ') || rawVal.endsWith('\n') || rawVal.endsWith('\t')) {
+              text += ' ';
+            }
+            prevParent = parent;
+          }
+          return text.replace(/\s+/g, ' ').trim();
+        }
+
         const mainEl = document.querySelector('main') || document.querySelector('#root');
         const h1El = document.querySelector('h1');
+        const rootEl = document.querySelector('#root');
+        const navEl = document.getElementById('seo-internal-links');
+
         return {
-          text: mainEl ? mainEl.innerText : '',
+          mainText: extractVisible(mainEl),
+          bodySections: [extractVisible(rootEl), extractVisible(navEl)].filter(Boolean),
           h1: h1El ? h1El.innerText.trim() : ''
         };
       });
 
-      renderedText = renderedData.text;
+      rawMainText = rawData.mainText;
+      rawBodySections = rawData.bodySections;
+      rawH1 = rawData.h1;
+      await rawPage.close();
+
+      // 2. Evaluate LIVE Rendered DOM after React mounts
+      const renPage = await context.newPage();
+      await renPage.goto(routeUrl, { waitUntil: 'networkidle', timeout: 20000 });
+      await renPage.evaluate(() => {
+        document.querySelectorAll('details').forEach(d => { d.open = true; });
+      });
+
+      const renderedData = await renPage.evaluate(() => {
+        const banner = document.getElementById('cookie-consent-banner') || document.querySelector('.cookie-consent-banner');
+        if (banner) banner.style.display = 'none';
+
+        function extractVisible(root) {
+          if (!root) return '';
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+          let text = '';
+          let prevParent = null;
+          let node;
+          while ((node = walker.nextNode())) {
+            const parent = node.parentElement;
+            if (!parent) continue;
+            if (parent.tagName === 'NOSCRIPT' || parent.closest('noscript')) continue;
+            if (['SCRIPT', 'STYLE', 'TEMPLATE'].includes(parent.tagName)) continue;
+            const style = window.getComputedStyle(parent);
+            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+            const rawVal = node.nodeValue;
+            if (!rawVal || !rawVal.trim()) {
+              if (rawVal && (rawVal.includes(' ') || rawVal.includes('\n')) && text && !text.endsWith(' ')) {
+                text += ' ';
+              }
+              continue;
+            }
+            const isBlock = style.display === 'block' || style.display === 'flex' || style.display === 'grid' || ['DIV','P','H1','H2','H3','H4','H5','H6','LI','SECTION','NAV','HEADER','FOOTER'].includes(parent.tagName);
+            if (isBlock && prevParent !== parent) {
+              if (text && !text.endsWith(' ')) text += ' ';
+            } else if (rawVal.startsWith(' ') || rawVal.startsWith('\n') || rawVal.startsWith('\t')) {
+              if (text && !text.endsWith(' ')) text += ' ';
+            }
+            text += rawVal.trim();
+            if (rawVal.endsWith(' ') || rawVal.endsWith('\n') || rawVal.endsWith('\t')) {
+              text += ' ';
+            }
+            prevParent = parent;
+          }
+          return text.replace(/\s+/g, ' ').trim();
+        }
+
+        const mainEl = document.querySelector('main') || document.querySelector('#root');
+        const h1El = document.querySelector('h1');
+        const rootEl = document.querySelector('#root');
+        const navEl = document.getElementById('seo-internal-links');
+        let navData = null;
+        if (navEl) {
+          const style = window.getComputedStyle(navEl);
+          navData = {
+            text: navEl.innerText.trim(),
+            isVisible: style.display !== 'none' && style.visibility !== 'hidden' && style.opacity !== '0' && navEl.offsetHeight > 0
+          };
+        }
+
+        return {
+          mainText: extractVisible(mainEl),
+          bodySections: [extractVisible(rootEl), extractVisible(navEl)].filter(Boolean),
+          h1: h1El ? h1El.innerText.trim() : '',
+          navData
+        };
+      });
+
+      renderedMainText = renderedData.mainText;
+      renderedBodySections = renderedData.bodySections;
       renderedH1 = renderedData.h1;
+      internalLinksAudit = renderedData.navData;
+      await renPage.close();
+
+      if (['/', '/about', '/contact'].includes(route)) {
+        const navRawMatch = rawHtml.match(/<nav id="seo-internal-links"[^>]*>([\s\S]*?)<\/nav>/i);
+        const navRawText = navRawMatch ? navRawMatch[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : 'N/A';
+        sampleNavAudits.push({
+          route,
+          rawText: navRawText,
+          renderedText: internalLinksAudit ? internalLinksAudit.text : 'N/A',
+          isVisible: internalLinksAudit ? internalLinksAudit.isVisible : false
+        });
+      }
     } catch (err) {
       console.log(`| ${route.padEnd(37)} | ERROR: ${err.message.slice(0, 45).padEnd(45)} | FAIL          |`);
       failed++;
       continue;
     }
 
-    const renWords = cleanForShingles(renderedText);
+    const rawWords = cleanForShingles(rawMainText);
+    const rawShingles = computeShingles(rawWords);
+
+    const renWords = cleanForShingles(renderedMainText);
     const renShingles = computeShingles(renWords);
 
-    // Compute Precision: share of raw shingles present in rendered
+    function computeSectionsShingles(sections) {
+      const set = new Set();
+      const list = [];
+      for (const sec of sections) {
+        const words = cleanForShingles(sec);
+        const res = computeShingles(words);
+        for (const s of res.list) {
+          set.add(s);
+          list.push(s);
+        }
+      }
+      return { set, list };
+    }
+
+    const rawBodyShingles = computeSectionsShingles(rawBodySections);
+    const renBodyShingles = computeSectionsShingles(renderedBodySections);
+
+    // Compute Main Precision & Recall
     let rawInRenCount = 0;
-    const rawMissingFromRen = [];
     for (const s of rawShingles.list) {
-      if (renShingles.set.has(s)) {
-        rawInRenCount++;
-      } else {
-        if (rawMissingFromRen.length < 40) rawMissingFromRen.push(s);
-      }
+      if (renShingles.set.has(s)) rawInRenCount++;
     }
-
-    // Compute Recall: share of rendered shingles present in raw
     let renInRawCount = 0;
-    const renMissingFromRaw = [];
     for (const s of renShingles.list) {
-      if (rawShingles.set.has(s)) {
-        renInRawCount++;
-      } else {
-        if (renMissingFromRaw.length < 40) renMissingFromRaw.push(s);
-      }
+      if (rawShingles.set.has(s)) renInRawCount++;
     }
+    const mainPrecision = rawShingles.list.length > 0 ? (rawInRenCount / rawShingles.list.length) * 100 : 100.0;
+    const mainRecall = renShingles.list.length > 0 ? (renInRawCount / renShingles.list.length) * 100 : 100.0;
 
-    const precision = rawShingles.list.length > 0 ? (rawInRenCount / rawShingles.list.length) * 100 : 100.0;
-    const recall = renShingles.list.length > 0 ? (renInRawCount / renShingles.list.length) * 100 : 100.0;
+    // Compute Whole-Body Precision
+    let rawBodyInRenCount = 0;
+    for (const s of rawBodyShingles.list) {
+      if (renBodyShingles.set.has(s)) rawBodyInRenCount++;
+    }
+    const bodyPrecision = rawBodyShingles.list.length > 0 ? (rawBodyInRenCount / rawBodyShingles.list.length) * 100 : 100.0;
 
-    // Route-specific assertions
+    // Dynamic Assertions
     let assertionFailures = [];
+    const rawLower = rawMainText.toLowerCase();
+    const renLower = renderedMainText.toLowerCase();
 
-    // Entity name assertion: "careerpilot" must appear in both on primary hub and trust pages
+    // 1. Entity assertion
     const entityRoutes = ['/', '/about', '/contact', '/privacy', '/privacy-policy', '/terms', '/disclaimer', '/cookie-policy', '/copyright', '/guides', '/notes', '/papers'];
-    const rawLower = rawExtracted.text.toLowerCase();
-    const renLower = renderedText.toLowerCase();
     if (entityRoutes.includes(route)) {
-      if (!rawLower.includes('careerpilot')) assertionFailures.push('raw missing CareerPilot');
-      if (!renLower.includes('careerpilot')) assertionFailures.push('rendered missing CareerPilot');
+      if (!rawLower.includes(EXPECTED_ENTITY)) assertionFailures.push(`raw missing ${EXPECTED_ENTITY}`);
+      if (!renLower.includes(EXPECTED_ENTITY)) assertionFailures.push(`rendered missing ${EXPECTED_ENTITY}`);
     }
 
-    // Official email check on trust pages
+    // 2. Official email assertion on trust pages
     const isTrustPage = ['/privacy-policy', '/privacy', '/terms', '/disclaimer', '/contact', '/copyright', '/cookie-policy'].includes(route);
     if (isTrustPage) {
-      if (!rawLower.includes('mantukumar.in18@gmail.com')) assertionFailures.push('raw missing mantukumar.in18@gmail.com');
-      if (!renLower.includes('mantukumar.in18@gmail.com')) assertionFailures.push('rendered missing mantukumar.in18@gmail.com');
+      if (!rawLower.includes(EXPECTED_EMAIL)) assertionFailures.push(`raw missing ${EXPECTED_EMAIL}`);
+      if (!renLower.includes(EXPECTED_EMAIL)) assertionFailures.push(`rendered missing ${EXPECTED_EMAIL}`);
     }
 
-    // Phone check on contact page
+    // 3. Phone assertion on contact page
     if (route === '/contact') {
-      if (!rawLower.includes('7366832058')) assertionFailures.push('raw missing 7366832058');
-      if (!renLower.includes('7366832058')) assertionFailures.push('rendered missing 7366832058');
+      if (!rawLower.includes(EXPECTED_PHONE)) assertionFailures.push(`raw missing ${EXPECTED_PHONE}`);
+      if (!renLower.includes(EXPECTED_PHONE)) assertionFailures.push(`rendered missing ${EXPECTED_PHONE}`);
     }
 
-    // Last-updated date check on privacy and terms
+    // 4. Policy date assertion
     if (['/privacy-policy', '/privacy', '/terms'].includes(route)) {
-      if (!rawLower.includes('october 1, 2026')) assertionFailures.push('raw missing October 1, 2026');
-      if (!renLower.includes('october 1, 2026')) assertionFailures.push('rendered missing October 1, 2026');
+      if (!rawLower.includes(EXPECTED_DATE)) assertionFailures.push(`raw missing ${EXPECTED_DATE}`);
+      if (!renLower.includes(EXPECTED_DATE)) assertionFailures.push(`rendered missing ${EXPECTED_DATE}`);
     }
 
-    // Threshold evaluation: PRECISION >= 98%, RECALL >= 90%
-    const precisionPass = precision >= 98.0;
-    const recallPass = recall >= 90.0;
+    const precisionPass = mainPrecision >= 98.0;
+    const recallPass = mainRecall >= 90.0;
+    const bodyPass = bodyPrecision >= 98.0;
+    const hiddenPass = hiddenViolations.length === 0;
     const assertionsPass = assertionFailures.length === 0;
 
     let verdict = 'PASS';
     let status = 'OK';
-    if (!precisionPass || !recallPass || !assertionsPass) {
+    if (!precisionPass || !recallPass || !bodyPass || !hiddenPass || !assertionsPass) {
       verdict = 'FAIL';
-      status = !precisionPass ? 'LOW_PREC' : !recallPass ? 'LOW_REC' : 'ASSERT_ERR';
+      status = !precisionPass ? 'LOW_PREC' : !recallPass ? 'LOW_REC' : !bodyPass ? 'LOW_BODY' : !hiddenPass ? 'HIDDEN_TXT' : 'ASSERT_ERR';
       failed++;
     } else {
       passed++;
     }
 
     console.log(
-      `| ${route.padEnd(37)} | ${String(rawWords.length).padStart(9)} | ${String(renWords.length).padStart(9)} | ${precision.toFixed(1).padStart(8)}% | ${recall.toFixed(1).padStart(8)}% | ${status.padEnd(9)} | ${verdict.padEnd(13)} |`
+      `| ${route.padEnd(37)} | ${mainPrecision.toFixed(1).padStart(8)}% | ${mainRecall.toFixed(1).padStart(8)}% | ${bodyPrecision.toFixed(1).padStart(8)}% | ${String(hiddenViolations.length).padStart(9)} | ${status.padEnd(9)} | ${verdict.padEnd(13)} | ${(assertionsPass ? 'OK' : 'ERRORS').padEnd(19)} |`
     );
 
     if (assertionFailures.length > 0) {
       console.log(`  └─ Assertion errors: ${assertionFailures.join('; ')}`);
     }
-
-    // Collect discrepancy phrases for designated routes
-    if (['/', '/privacy-policy', '/terms', '/disclaimer'].includes(route)) {
-      discrepancies[route] = {
-        rawMissingFromRen,
-        renMissingFromRaw
-      };
+    if (hiddenViolations.length > 0) {
+      console.log(`  └─ Hidden text violations: ${hiddenViolations.map(v => `${v.tag}[${v.pattern}]: "${v.snippet}"`).join('; ')}`);
     }
   }
 
-  console.log('===================================================================================================================');
+  console.log('=======================================================================================================================================');
   console.log(`SUMMARY: Total Routes: ${ROUTES.length} | Passed: ${passed} | Failed: ${failed}\n`);
 
-  // Print discrepancies for key pages
-  for (const [r, diff] of Object.entries(discrepancies)) {
-    console.log(`\n── Discrepancy Sample for ${r} ──`);
-    console.log(`Raw phrases missing from rendered (up to 40): ${diff.rawMissingFromRen.length}`);
-    if (diff.rawMissingFromRen.length > 0) {
-      diff.rawMissingFromRen.slice(0, 15).forEach((p, i) => console.log(`   ${i + 1}. [RAW-ONLY] "${p}"`));
-    }
-    console.log(`Rendered phrases missing from raw (up to 40): ${diff.renMissingFromRaw.length}`);
-    if (diff.renMissingFromRaw.length > 0) {
-      diff.renMissingFromRaw.slice(0, 15).forEach((p, i) => console.log(`   ${i + 1}. [REN-ONLY] "${p}"`));
-    }
+  // Print sample "SEO internal links" audit on 3 routes
+  console.log('\n─── SEO Internal Links Audit on Sample Routes ─────────────────────────────────────────────────────────────');
+  for (const item of sampleNavAudits) {
+    console.log(`\nRoute: ${item.route}`);
+    console.log(`  - Raw HTML nav text     : "${item.rawText}"`);
+    console.log(`  - Rendered DOM nav text : "${item.renderedText}"`);
+    console.log(`  - Rendered Visibility   : ${item.isVisible ? 'VISIBLE (offsetParent > 0, display!=none)' : 'HIDDEN/ABSENT'}`);
   }
+  console.log('──────────────────────────────────────────────────────────────────────────────────────────────────────────\n');
 
   await browser.close();
   if (server) server.close();
@@ -418,30 +543,32 @@ export async function runPrerenderAudit(options = {}) {
 // Self-test execution to verify guard catches discrepancies
 async function runSelfTest() {
   console.log('\n[verify-prerender] Starting GUARD SELF-TEST...');
-  const testFile = path.join(buildDir, 'terms/index.html');
+  const testFile = path.join(buildDir, 'about/index.html');
   if (!fs.existsSync(testFile)) {
-    console.error('[verify-prerender] terms/index.html does not exist for self-test. Run build first.');
+    console.error('[verify-prerender] about/index.html does not exist for self-test. Run build first.');
     process.exit(1);
   }
 
   const originalContent = fs.readFileSync(testFile, 'utf8');
 
-  // Inject intentional alteration that breaks recall/precision and assertions
-  console.log('[verify-prerender] Injecting intentional defect into terms/index.html...');
-  const defectContent = originalContent
-    .replaceAll('mantukumar.in18@gmail.com', 'tampered-email@unauthorized-domain.com')
-    .replaceAll('October 1, 2026', 'January 1, 1999')
-    .replace('Terms of Service', 'Terms of Service - TAMPERED DEFECT')
-    .replace('id="root">', 'id="root"><div class="unauthorized-injected-block">This is unauthorized injected content that does not exist in React component and should immediately trigger prerender guard failure across shingles and assertions.</div>');
+  // Inject intentional defect inside the <nav id="seo-internal-links"> region
+  console.log('[verify-prerender] Injecting intentional defect into <nav id="seo-internal-links"> in about/index.html...');
+  const defectContent = originalContent.replace(
+    'style="padding:24px',
+    'style="display:none;padding:24px'
+  ).replace(
+    'Explore CareerPilot',
+    'Explore CareerPilot - TAMPERED PHANTOM KEYWORDS FOR BOT CLOAKING'
+  );
 
   fs.writeFileSync(testFile, defectContent, 'utf8');
 
   let failedAsExpected = false;
   try {
-    const result = await runPrerenderAudit();
+    const result = await runPrerenderAudit({ routes: ['/about'] });
     if (result.failed > 0) {
       failedAsExpected = true;
-      console.log('\n[verify-prerender] SUCCESS: Guard correctly detected defect and flagged failure!');
+      console.log('\n[verify-prerender] SUCCESS: Guard correctly detected defect in SEO internal links and flagged failure!');
     } else {
       console.error('\n[verify-prerender] FAILURE: Guard unexpectedly passed despite defect!');
     }
@@ -449,9 +576,8 @@ async function runSelfTest() {
     failedAsExpected = true;
     console.log('\n[verify-prerender] SUCCESS: Guard threw error as expected on defect:', e.message);
   } finally {
-    // Restore file
     fs.writeFileSync(testFile, originalContent, 'utf8');
-    console.log('[verify-prerender] Restored original terms/index.html cleanly.\n');
+    console.log('[verify-prerender] Restored original about/index.html cleanly.\n');
   }
 
   if (!failedAsExpected) {
@@ -462,7 +588,6 @@ async function runSelfTest() {
   console.log('[verify-prerender] Self-test completed successfully.');
 }
 
-// Main CLI dispatch
 const isSelfTest = process.argv.includes('--self-test');
 const targetArg = process.argv.find(arg => arg && (arg.startsWith('http://') || arg.startsWith('https://')));
 
@@ -480,7 +605,7 @@ if (isSelfTest) {
         console.error(`[verify-prerender] Guard FAILED: ${result.failed} route(s) failed thresholds.`);
         process.exit(1);
       }
-      console.log('[verify-prerender] Guard PASSED: All routes satisfy Precision >= 98% and Recall >= 90%.');
+      console.log('[verify-prerender] Guard PASSED: All routes satisfy Main Prec >= 98%, Main Rec >= 90%, Body Prec >= 98%, and 0 hidden text violations.');
       process.exit(0);
     })
     .catch(err => {

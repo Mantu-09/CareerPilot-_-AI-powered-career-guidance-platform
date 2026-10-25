@@ -92,41 +92,29 @@ const EmptyState: React.FC<EmptyStateProps> = ({
         </motion.div>
 
         {/* Title */}
-        <motion.h3
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
+        <h3
           className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3"
         >
           {title || 'Coming Soon!'}
-        </motion.h3>
+        </h3>
 
         {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
+        <p
           className="text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6 text-lg"
         >
           {description || `${featureName} is launching soon. ${launchInfo}.`}
-        </motion.p>
+        </p>
 
         {/* Info Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+        <div
           className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <Clock className="w-4 h-4 text-indigo-500" />
           <span className="text-sm text-gray-600 dark:text-gray-300">We're collecting data to provide you the best results</span>
-        </motion.div>
+        </div>
 
         {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+        <div
           className="flex flex-wrap justify-center gap-3"
         >
           {showNotifyButton && (
@@ -144,13 +132,10 @@ const EmptyState: React.FC<EmptyStateProps> = ({
               Check Again
             </button>
           )}
-        </motion.div>
+        </div>
 
         {/* Progress indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
+        <div
           className="mt-8 max-w-xs mx-auto"
         >
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
@@ -165,7 +150,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
               className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
             />
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     );
   }

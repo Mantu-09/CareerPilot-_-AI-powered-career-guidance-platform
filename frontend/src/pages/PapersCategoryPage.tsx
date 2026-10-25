@@ -940,6 +940,12 @@ const PapersCategoryPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+      <SEOHead
+        title={`${config.title} — CareerPilot`}
+        description={config.description}
+        canonicalUrl={`https://careerpilot.software/papers/${category}`}
+        robots="noindex,follow"
+      />
       {/* Hero Banner */}
       <div className={`bg-gradient-to-r ${config.gradient} relative overflow-hidden`}>
         <div className="absolute inset-0 opacity-10">
