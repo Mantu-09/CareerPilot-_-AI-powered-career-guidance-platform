@@ -1,0 +1,50 @@
+/**
+ * Central site configuration for CareerPilot
+ * Single source of truth for entity identity, contact info, and legal metadata.
+ * Read by Contact, Privacy Policy, Terms, DMCA, Footer, SEO schemas, and postbuild.js.
+ */
+
+export const SITE_CONFIG = {
+  brandName: 'CareerPilot',
+  legalOwner: 'Mantu Kumar',
+  legalType: 'Sole Proprietor',
+  entityName: 'CareerPilot, operated by Mantu Kumar (Sole Proprietor)',
+  fullEntityString: 'CareerPilot, operated by Mantu Kumar (Sole Proprietor), Near Lovely Professional University, Phagwara, Punjab 144411, India',
+  address: {
+    line1: 'Near Lovely Professional University',
+    city: 'Phagwara',
+    state: 'Punjab',
+    postalCode: '144411',
+    country: 'India',
+    full: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
+  },
+  phone: '+91 7366832058',
+  phoneRaw: '+917366832058',
+  emails: {
+    primary: 'mantu@careerpilot.software',
+    support: 'support@careerpilot.software',
+    privacy: 'privacy@careerpilot.software',
+    grievance: 'mantu@careerpilot.software',
+    copyright: 'mantu@careerpilot.software',
+    legal: 'legal@careerpilot.software',
+    billing: 'billing@careerpilot.software',
+  },
+  grievanceOfficer: {
+    name: 'Mantu Kumar',
+    title: 'Grievance Officer (Sole Proprietor)',
+    email: 'mantu@careerpilot.software',
+    address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
+  },
+  copyrightAgent: {
+    name: 'Mantu Kumar',
+    title: 'Designated Copyright Agent',
+    email: 'mantu@careerpilot.software',
+    address: 'Near Lovely Professional University, Phagwara, Punjab 144411, India',
+  },
+  policyLastUpdated: '26 October 2026',
+  effectiveDate: '26 October 2026',
+  baseUrl: 'https://careerpilot.software',
+} as const;
+
+export type SiteConfig = typeof SITE_CONFIG;
+export default SITE_CONFIG;

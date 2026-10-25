@@ -499,7 +499,7 @@ const jobsData: Job[] = [
   {
     id: 'j3',
     title: 'Mechanical Design Engineer',
-    company: 'AutoMech Pvt Ltd',
+    company: 'AutoMech Engineering',
     location: 'Pune, Maharashtra',
     country: 'India',
     domain: 'Mechanical Engineering',

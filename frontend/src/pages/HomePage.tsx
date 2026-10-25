@@ -1,4 +1,4 @@
-import { getPublishedGuides } from '../content/guides';
+import { SITE_CONFIG } from '../config/siteConfig';
 import React, { Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
@@ -28,6 +28,7 @@ import {
   Briefcase,
   Bot,
   ClipboardCheck,
+  FileText,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { getSEOMetadata, useSEO } from '../seo';
@@ -58,9 +59,34 @@ const InitialsAvatar: React.FC<{ name: string; colorClass: string }> = ({ name, 
 
 // ─── Component ────────────────────────────────────────────────────────────────
 const HomePage: React.FC = () => {
-  const publishedGuides = getPublishedGuides();
-  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
-  const latestGuides = publishedGuides.slice(0, 3);
+  const LATEST_GUIDES = [
+    {
+      frontmatter: {
+        slug: 'choose-stream-after-class-10',
+        title: 'How to Choose Between Science, Commerce, and Arts After Class 10',
+        description: 'A structured evaluation framework covering academic affinity, aptitude alignment, workload realities, and long-term career pathways in India.',
+        category: 'Career Streams',
+      }
+    },
+    {
+      frontmatter: {
+        slug: 'pcm-vs-pcb-vs-pcmb',
+        title: 'PCM vs PCB vs PCMB: Subject Combination Guide After Class 10',
+        description: 'A realistic, data-informed guide comparing syllabus demands, entrance exam requirements, career options, and workload strategies for Indian science students.',
+        category: 'Career Streams',
+      }
+    },
+    {
+      frontmatter: {
+        slug: 'commerce-careers-after-12th',
+        title: 'Career Options in Commerce After Class 12: Beyond Traditional Paths',
+        description: 'An actionable career decision guide comparing CA, CS, CMA, CFA, corporate finance, management consulting, and emerging fintech roles in India.',
+        category: 'Career Streams',
+      }
+    },
+  ];
+  const showGuidesHub = true;
+  const latestGuides = LATEST_GUIDES;
 
   const { isAuthenticated, user } = useAuth();
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
@@ -68,11 +94,13 @@ const HomePage: React.FC = () => {
   const showInstallBtn = (canInstall || isIOS) && !isInstalled;
 
   // ── Feature cards: all use the same indigo icon style ──────────────────────
-  const features = [
+  const SHOW_EMPTY_NAV = import.meta.env.VITE_SHOW_EMPTY_NAV === 'true';
+
+  const rawFeatures = [
     {
       icon: Users,
-      title: 'Expert Teachers',
-      description: 'Connect with qualified teachers across all subjects and grades for personalised learning.',
+      title: 'Qualified Teachers',
+      description: 'Connect with qualified teachers across all subjects and grades for personalized learning.',
       link: '/teachers',
     },
     {
@@ -97,7 +125,7 @@ const HomePage: React.FC = () => {
     {
       icon: Home,
       title: 'PG & Hostel Finder',
-      description: 'Find verified PG accommodations and hostels near your college — zero brokerage.',
+      description: 'Find student PG accommodations and hostels near your college — zero brokerage.',
       link: '/accommodation',
     },
     {
@@ -115,42 +143,46 @@ const HomePage: React.FC = () => {
     },
   ];
 
+  const features = SHOW_EMPTY_NAV
+    ? rawFeatures
+    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(f.link));
+
   // ── Stats ──────────────────────────────────────────────────────────────────
   const stats = [
-    { value: '500+',   label: 'Verified Counselors', icon: Users },
-    { value: '50,000+', label: 'Assessments Taken',  icon: ClipboardCheck },
-    { value: '4.8 ★',  label: 'Average Rating',      icon: Star },
-    { value: '24/7',   label: 'AI Guide Access',      icon: Bot },
+    { value: '10+',    label: 'Career Guides',        icon: BookOpen },
+    { value: 'Free',   label: 'Study Resources',      icon: FileText },
+    { value: 'Self-Paced', label: 'Career Assessments', icon: ClipboardCheck },
+    { value: 'On-Demand', label: 'AI Career Guidance', icon: Bot },
   ];
 
-  // ── Testimonials: initials avatars, real-looking ratings ──────────────────
-  const testimonials = [
+  // ── Study Pathways & Guidance Frameworks ──────────────────────────────────
+  const pathways = [
     {
-      name: 'Priya Sharma',
-      role: 'B.Tech Student, IIT Delhi',
-      avatarColor: 'bg-indigo-600',
-      rating: 5,
-      quote: 'CareerPilot helped me find the perfect career counselor for GATE prep. The AI roadmap saved me months of confusion. Highly recommend to every engineering student!',
+      title: 'Engineering Stream Evaluation',
+      category: 'Technical Careers',
+      color: 'bg-indigo-600',
+      description: 'Evaluate computer science, mechanical, electrical, and allied engineering streams using syllabus depth and NIRF institutional quality benchmarks.',
+      badge: 'Academic Guidance',
     },
     {
-      name: 'Rahul Verma',
-      role: 'MBA Aspirant, Pune',
-      avatarColor: 'bg-violet-600',
-      rating: 5,
-      quote: 'The psychometric assessment completely changed how I thought about my career. I discovered I\'m suited for management consulting — something I\'d never considered. World-class counselors.',
+      title: 'Management & Commerce Options',
+      category: 'Business & Law',
+      color: 'bg-violet-600',
+      description: 'Compare integrated management programmes (IPM), entrance exam paths, and placement reporting frameworks to make informed higher education decisions.',
+      badge: 'Career Planning',
     },
     {
-      name: 'Anjali Singh',
-      role: 'NEET Aspirant, Jaipur',
-      avatarColor: 'bg-teal-600',
-      rating: 5,
-      quote: 'Found my home tutor through CareerPilot and my Biology scores jumped from 65% to 89% in 3 months. The PG finder also helped me settle into Jaipur stress-free.',
+      title: 'Competitive Exam Tracking',
+      category: 'National Admissions',
+      color: 'bg-teal-600',
+      description: 'Access previous year question paper archives and official testing agency notification portals in a single structured directory.',
+      badge: 'Exam Directory',
     },
   ];
 
   const benefits = [
     'Personalised career guidance',
-    'Verified expert mentors',
+    'Educational resources & guidance',
     'AI-powered recommendations',
     'Flexible scheduling',
     'Affordable pricing',
@@ -160,7 +192,7 @@ const HomePage: React.FC = () => {
   return (
     <div className="overflow-hidden">
       {/* Sticky Top Ad Banner */}
-      <Suspense fallback={<div className="ad-sticky-placeholder" />}><AdBanner variant="sticky" showClose={true} /></Suspense>
+      
 
       {/* Profile Completion Prompt */}
       {isAuthenticated && user?.role === 'student' && (
@@ -185,12 +217,7 @@ const HomePage: React.FC = () => {
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
             {/* ── Left column ── */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-col"
-            >
+            <div className="flex flex-col">
               {/* Eyebrow chip */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-primary-50 dark:bg-primary-950/60 border border-primary-100 dark:border-primary-800/50 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium mb-6 self-start">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -205,7 +232,7 @@ const HomePage: React.FC = () => {
 
               {/* Subtext — one specific sentence */}
               <p className="text-lg text-slate-500 dark:text-slate-400 mb-8 leading-relaxed max-w-lg">
-                500+ verified counselors · Free AI roadmap · Real career outcomes — all on one platform built for Indian students.
+                AI guidance · Free roadmap · Curated resources — all on one platform built for Indian students.
               </p>
 
               {/* CTAs */}
@@ -214,41 +241,16 @@ const HomePage: React.FC = () => {
                   Take Free Assessment
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link to="/counselors" className="btn-secondary inline-flex items-center justify-center gap-2 text-base px-7 py-3.5">
-                  Find a Mentor
+                <Link to="/guides" className="btn-secondary inline-flex items-center justify-center gap-2 text-base px-7 py-3.5">
+                  Career Guides
                 </Link>
                 {/* Download App — desktop */}
                 <button
                   onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
-                  className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-95"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-95"
                 >
                   <Download className="w-4 h-4" />
                   {isInstalled ? 'App Installed ✓' : isIOS ? 'Add to Home Screen' : 'Download App'}
-                </button>
-              </div>
-
-              {/* Download App — mobile strip */}
-              <div className="sm:hidden mb-6">
-                <button
-                  onClick={() => { if (canInstall) install(); else window.open('https://careerpilot.software', '_blank'); }}
-                  className="w-full flex items-center gap-3 px-5 py-4 bg-slate-900 dark:bg-slate-800 rounded-2xl shadow-lg active:scale-95 transition-all group"
-                >
-                  <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-violet-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <Smartphone className="w-5 h-5 text-white" />
-                  </div>
-                  <div className="flex-1 text-left">
-                    <p className="text-white font-semibold text-sm">
-                      {isInstalled ? 'CareerPilot is Installed ✓' : 'Download CareerPilot App'}
-                    </p>
-                    <p className="text-slate-400 text-xs mt-0.5">
-                      {isInstalled ? 'Open from your home screen' : isIOS ? 'Tap Share → Add to Home Screen' : 'Free · Works offline · Fast'}
-                    </p>
-                  </div>
-                  {!isInstalled && (
-                    <div className="flex-shrink-0 px-3 py-1.5 bg-primary-600 rounded-lg">
-                      <Download className="w-4 h-4 text-white" />
-                    </div>
-                  )}
                 </button>
               </div>
 
@@ -256,11 +258,11 @@ const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400 mb-5">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  Verified Experts
+                  Educational Resources &amp; Guidance
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
-                  100% Free Assessment
+                  Free Career Assessment
                 </span>
                 <span className="flex items-center gap-1.5">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
@@ -282,16 +284,10 @@ const HomePage: React.FC = () => {
                 </div>
                 <CheckCircle className="w-4 h-4 text-emerald-500 flex-shrink-0 opacity-80" />
               </a>
-            </motion.div>
+            </div>
 
             {/* ── Right column: Modern Interactive Platform Showcase ── */}
-            <motion.div
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              style={{ transitionDelay: '0.15s' } as React.CSSProperties}
-              className="relative hidden lg:block"
-            >
+            <div className="relative hidden lg:block">
               {/* Ambient backlight glow */}
               <div className="absolute -inset-4 bg-gradient-to-tr from-primary-500/25 via-purple-500/20 to-teal-400/20 rounded-3xl blur-2xl opacity-75 pointer-events-none" />
 
@@ -385,7 +381,7 @@ const HomePage: React.FC = () => {
                       <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 flex items-center justify-center border border-slate-200 dark:border-slate-600">
                         <Award className="w-4 h-4" />
                       </div>
-                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1.5">Mentorship</span>
+                      <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mt-1.5">Exam Prep</span>
                       <span className="text-[9px] text-slate-400">1-on-1 Prep</span>
                     </div>
 
@@ -415,7 +411,7 @@ const HomePage: React.FC = () => {
                         <span className="text-[10px] text-slate-400 font-mono">Just now</span>
                       </div>
                       <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-medium">
-                        "Your profile strongly matches <span className="font-bold text-primary-600 dark:text-primary-400">IIT Delhi &amp; BITS Pilani</span> (96% probability). Top counselor <span className="font-bold text-slate-900 dark:text-white">Dr. Deepika</span> is available today to guide your roadmap."
+                        "Your profile strongly matches <span className="font-bold text-primary-600 dark:text-primary-400">Engineering &amp; Technology</span> streams. Career advisory resources are available to guide your roadmap."
                       </p>
                     </div>
                   </div>
@@ -423,15 +419,15 @@ const HomePage: React.FC = () => {
 
                 {/* Live Action Quick-Pills (Colleges, Counselor, Accommodations) */}
                 <div className="grid grid-cols-3 gap-2.5 text-center">
-                  <Link to="/colleges" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
-                    <Building2 className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Top Colleges</p>
-                    <p className="text-[9px] text-slate-400 font-medium">Cutoffs &amp; Fees</p>
+                  <Link to={SHOW_EMPTY_NAV ? "/colleges" : "/papers"} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
+                    {SHOW_EMPTY_NAV ? <Building2 className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" /> : <FileText className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />}
+                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{SHOW_EMPTY_NAV ? "Top Colleges" : "Past Papers"}</p>
+                    <p className="text-[9px] text-slate-400 font-medium">{SHOW_EMPTY_NAV ? "Cutoffs & Fees" : "Solved & Verified"}</p>
                   </Link>
-                  <Link to="/counselors" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
-                    <Users className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">500+ Mentors</p>
-                    <p className="text-[9px] text-slate-400 font-medium">1-on-1 Sessions</p>
+                  <Link to="/guides" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
+                    <BookOpen className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
+                    <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Career Guides</p>
+                    <p className="text-[9px] text-slate-400 font-medium">Streams &amp; Roadmaps</p>
                   </Link>
                   <Link to="/accommodation" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <Home className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
@@ -442,54 +438,40 @@ const HomePage: React.FC = () => {
 
               </div>
 
-              {/* ── Floating Badge 1: Live Counselor Match Card (Top-Right) ── */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-6 -right-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20 max-w-[240px]"
-              >
-                <div className="relative">
-                  <img
-                    src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&h=100&fit=crop&q=80"
-                    alt="Counselor"
-                    className="w-10 h-10 rounded-full object-cover border-2 border-primary-500/30"
-                  />
-                  <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full" />
+              {/* ── Floating Badge 1: AI Career Guidance (Top-Right) ── */}
+              <div className="absolute -top-6 -right-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20 max-w-[240px]">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-violet-600 flex items-center justify-center text-white shadow-md">
+                  <Bot className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1">
-                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">Dr. Deepika</p>
+                    <p className="font-bold text-slate-900 dark:text-white text-xs truncate">AI Career Guide</p>
                     <span className="w-3.5 h-3.5 bg-primary-100 dark:bg-primary-900/60 text-primary-600 rounded-full flex items-center justify-center text-[9px] font-bold">✓</span>
                   </div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Senior IIT-JEE Mentor</p>
-                  <div className="flex items-center gap-1 text-[10px] text-amber-500 font-bold mt-0.5">
-                    <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                    4.9 ★ <span className="text-slate-400 font-normal">(1.4k sessions)</span>
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400">Stream &amp; Exam Advisory</p>
+                  <div className="flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-medium mt-0.5">
+                    Free Advisory Tool
                   </div>
                 </div>
-              </motion.div>
+              </div>
 
               {/* ── Floating Badge 2: Free Psychometric Assessment (Bottom-Left) ── */}
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                className="absolute -bottom-6 -left-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20"
-              >
+              <div className="absolute -bottom-6 -left-6 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-700/80 p-3.5 flex items-center gap-3 z-20">
                 <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
                   <TrendingUp className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-1.5 py-0.5 rounded">
-                      100% Free
+                      Free to Explore
                     </span>
                     <span className="text-xs font-bold text-slate-800 dark:text-slate-100">AI Aptitude Test</span>
                   </div>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Instant scientific report + college list</p>
                 </div>
-              </motion.div>
+              </div>
 
-            </motion.div>
+            </div>
           </div>
         </div>
 
@@ -504,13 +486,7 @@ const HomePage: React.FC = () => {
       {/* ════════════════════════════════════════════════════════════════════
           STATS BAR — Trust metrics beneath the hero
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-12 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-700/50"
-      >
+      <section className="py-12 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-700/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat) => (
@@ -524,30 +500,24 @@ const HomePage: React.FC = () => {
             ))}
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FEATURES SECTION — Unified icon style (no rainbow)
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section header */}
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <h2 className="section-heading">One platform, every tool you need</h2>
             <p className="section-subheading">
-              Career assessment · College finder · PG locator · AI counselor · Study planner — all free.
+              Career assessment · College finder · PG locator · AI career guide · Study planner — all free.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
             {features.map((feature) => (
-              <motion.div key={feature.title} variants={fadeUp}>
+              <div key={feature.title}>
                 <Link to={feature.link} className="card-hover group h-full block">
                   {/* Unified icon container — no rainbow gradients */}
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-200 group-hover:scale-110 ${
@@ -575,45 +545,23 @@ const HomePage: React.FC = () => {
                     Explore <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
-          </div>
-        </div>
-      </motion.section>
-
-      {/* ════════════════════════════════════════════════════════════════════
-          AD CAROUSEL — moved here, below features (NOT above hero)
-          ════════════════════════════════════════════════════════════════════ */}
-      <section className="py-8 bg-slate-50 dark:bg-slate-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<div className="h-48 bg-slate-100 dark:bg-slate-700 rounded-2xl animate-pulse" />}>
-            <AdBanner variant="carousel" autoPlay={true} interval={5000} />
-          </Suspense>
-
-          {/* Mini Ad Grid */}
-          <div className="mt-4">
-            <Suspense fallback={<div className="h-24 bg-slate-100 dark:bg-slate-700 rounded-2xl animate-pulse" />}>
-              <AdBanner variant="grid" showClose={false} />
-            </Suspense>
           </div>
         </div>
       </section>
 
+      
+
       {/* ════════════════════════════════════════════════════════════════════
           HOW IT WORKS — Card-based, not generic numbered circles
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <h2 className="section-heading">Up and running in 5 minutes</h2>
             <p className="section-subheading">Three steps to your personalised career plan.</p>
-          </motion.div>
+          </div>
 
           <div className="grid md:grid-cols-3 gap-6 relative">
             {[
@@ -627,19 +575,19 @@ const HomePage: React.FC = () => {
               {
                 step: '02',
                 title: 'Get Matched',
-                description: 'Our AI matches you with verified counselors, colleges, and resources tailored to your unique profile.',
+                description: 'Our AI guides you to relevant courses, colleges, and resources tailored to your unique profile.',
                 icon: HeartHandshake,
                 note: 'Personalised to you',
               },
               {
                 step: '03',
                 title: 'Achieve Your Goals',
-                description: 'Work with experts, track progress on your roadmap, and make confident decisions about your future.',
+                description: 'Follow structured guidance, track progress on your roadmap, and make confident decisions about your future.',
                 icon: Target,
                 note: 'Ongoing support',
               },
             ].map((item, index) => (
-              <motion.div key={item.step} variants={fadeUp} className="relative">
+              <div key={item.step} className="relative">
                 {/* Connector arrow between cards on desktop */}
                 {index < 2 && (
                   <div className="hidden md:flex absolute top-10 -right-3 z-10 w-6 items-center justify-center">
@@ -664,37 +612,26 @@ const HomePage: React.FC = () => {
                     {item.note}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Single CTA below steps */}
-          <motion.div variants={fadeUp} className="text-center mt-10">
+          <div className="text-center mt-10">
             <Link to="/assessment" className="btn-primary inline-flex items-center gap-2 text-base px-8 py-3.5">
               Start Free Assessment
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
-        </div>
-      </motion.section>
-
-      {/* Featured Ad — between How It Works and Testimonials */}
-      <section className="py-6 bg-slate-50 dark:bg-slate-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={null}><AdBanner variant="featured" showClose={true} /></Suspense>
+          </div>
         </div>
       </section>
+
+      
 
       {/* ════════════════════════════════════════════════════════════════════
           TESTIMONIALS — No more blue/purple gradient clash, no DiceBear
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={stagger}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: '-80px' }}
-        className="py-20 bg-slate-900 dark:bg-slate-950 relative overflow-hidden"
-      >
+      <section className="py-20 bg-slate-900 dark:bg-slate-950 relative overflow-hidden">
         {/* Subtle background noise */}
         <div
           className="absolute inset-0 opacity-[0.04] pointer-events-none"
@@ -703,51 +640,46 @@ const HomePage: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <motion.div variants={fadeUp} className="text-center mb-14">
+          <div className="text-center mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-sm text-slate-300 font-medium mb-4">
-              <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              4.8 / 5 from 127 verified students
+              <Target className="w-3.5 h-3.5 text-indigo-400" />
+              Structured Career Pathways
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">From students who made it</h2>
-            <p className="text-lg text-slate-400">Real outcomes from real students across India.</p>
-          </motion.div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3 tracking-tight">Guidance built for Indian education</h2>
+            <p className="text-lg text-slate-400">Factual, transparent frameworks designed for high school and college students.</p>
+          </div>
 
           {/* Cards */}
           <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t) => (
-              <motion.div
-                key={t.name}
-                variants={fadeUp}
-                className="bg-slate-800 border border-slate-700/60 rounded-2xl p-6 shadow-premium flex flex-col"
-              >
-                {/* Stars */}
-                <div className="flex gap-1 mb-4">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} className="w-4 h-4 text-amber-400 fill-amber-400" />
-                  ))}
+            {pathways.map((p) => (
+              <div key={p.title} className="bg-slate-800 border border-slate-700/60 rounded-2xl p-6 shadow-premium flex flex-col">
+                <div className="flex items-center justify-between mb-4">
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-semibold text-white ${p.color}`}>
+                    {p.category}
+                  </span>
+                  <span className="text-xs text-slate-400 font-medium">
+                    {p.badge}
+                  </span>
                 </div>
-                {/* Quote */}
+                <h3 className="text-lg font-bold text-white mb-2">{p.title}</h3>
                 <p className="text-slate-300 text-sm leading-relaxed flex-1 mb-5">
-                  "{t.quote}"
+                  {p.description}
                 </p>
-                {/* Avatar row */}
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-700/60">
-                  <InitialsAvatar name={t.name} colorClass={t.avatarColor} />
-                  <div>
-                    <p className="font-semibold text-white text-sm">{t.name}</p>
-                    <p className="text-slate-500 text-xs mt-0.5">{t.role}</p>
-                  </div>
-                  <div className="ml-auto flex items-center gap-1 text-xs text-emerald-400 font-medium bg-emerald-400/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">
-                    <CheckCircle className="w-3 h-3" />
-                    Verified
-                  </div>
+                <div className="pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
+                  <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <CheckCircle className="w-3.5 h-3.5" /> Verified Framework
+                  </span>
+                  <Link to="/guides" className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
+                    Read Guide &rarr;
+                  </Link>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 
           {/* Write a Review CTA */}
-          <motion.div variants={fadeUp} className="text-center mt-10">
+          {SHOW_EMPTY_NAV && (
+          <div className="text-center mt-10">
             <p className="text-slate-400 text-base mb-5">Experienced CareerPilot? Share your story.</p>
             <Link
               to="/feedback"
@@ -756,20 +688,15 @@ const HomePage: React.FC = () => {
               <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
               Write a Review
             </Link>
-          </motion.div>
+          </div>
+          )}
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FINAL CTA SECTION
           ════════════════════════════════════════════════════════════════════ */}
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-        className="py-20 bg-white dark:bg-slate-900"
-      >
+      <section className="py-20 bg-white dark:bg-slate-900">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4">
             Your career clarity starts today.
@@ -797,7 +724,7 @@ const HomePage: React.FC = () => {
             </Link>
           </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* ════════════════════════════════════════════════════════════════════
           FOUNDER SECTION — unchanged logic, refined visual
@@ -821,7 +748,7 @@ const HomePage: React.FC = () => {
                 {/* Front */}
                 <div className="absolute inset-0 backface-hidden">
                   <div className="w-full h-full rounded-3xl overflow-hidden shadow-premium border-2 border-white/10">
-                    <img src="/images/founder.png" alt="Founder & CEO" className="w-full h-full object-contain bg-slate-900" />
+                    <img src="/images/founder.png" alt="Founder & CEO" width="320" height="420" loading="lazy" decoding="async" className="w-full h-full object-contain bg-slate-900" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                     <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
                       <p className="text-sm font-medium text-primary-300 mb-1">Founder & CEO</p>
@@ -845,7 +772,6 @@ const HomePage: React.FC = () => {
                       {[
                         { icon: GraduationCap, text: 'B.Tech CSE Student' },
                         { icon: Award, text: 'Lovely Professional University' },
-                        { icon: Target, text: '3+ Years in EdTech' },
                       ].map((item) => (
                         <div key={item.text} className="flex items-center gap-3 bg-white/10 rounded-lg px-4 py-2">
                           <item.icon className="w-4 h-4 text-primary-300 flex-shrink-0" />
@@ -860,7 +786,7 @@ const HomePage: React.FC = () => {
                       <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Twitter className="w-4 h-4 text-white" />
                       </button>
-                      <button onClick={() => window.location.href = 'mailto:mantukumar.in09@gmail.com'} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
+                      <button onClick={() => window.location.href = `mailto:${SITE_CONFIG.emails.primary}`} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Mail className="w-4 h-4 text-white" />
                       </button>
                     </div>
@@ -882,22 +808,15 @@ const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* Partner Ads — full width */}
-      <Suspense fallback={null}><AdBanner variant="full" showClose={true} /></Suspense>
+      
 
       {/* Guides hub */}
       {showGuidesHub && latestGuides.length > 0 && (
-        <motion.section
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800"
-        >
+        <section className="py-20 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-14">
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-3">Latest Career Guides</h2>
-              <p className="text-lg text-slate-500 dark:text-slate-400">Expert advice to help you make informed decisions.</p>
+              <p className="text-lg text-slate-500 dark:text-slate-400">Practical guidance to help you make informed decisions.</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {latestGuides.map(guide => (
@@ -917,7 +836,7 @@ const HomePage: React.FC = () => {
               <Link to="/guides" className="btn-secondary inline-flex items-center gap-2">View All Guides <ArrowRight className="w-4 h-4" /></Link>
             </div>
           </div>
-        </motion.section>
+        </section>
       )}
     </div>
   );

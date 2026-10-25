@@ -63,9 +63,9 @@ const SEOHead: React.FC<SEOHeadProps> = ({
   // Enforce 160-char description cap
   const safeDescription = description.length > 160 ? description.slice(0, 157) + '...' : description;
 
-  const robotsContent = noindex
+  const robotsContent = robots || (noindex
     ? 'noindex,nofollow'
-    : robots || 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1';
+    : 'index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1');
 
   return (
     <Helmet>

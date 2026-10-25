@@ -44,89 +44,45 @@ const EmptyState: React.FC<EmptyStateProps> = ({
   // Coming Soon State - Platform is new, no data yet
   if (type === 'coming-soon') {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border dark:border-gray-700 border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30"
-      >
+      <div className="text-center py-16 px-6 bg-gradient-to-br from-indigo-50 via-white to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-800 rounded-3xl border dark:border-gray-700 border-indigo-100 dark:border-gray-700 shadow-lg dark:shadow-gray-900/30">
         {/* Animated Icon */}
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ type: 'spring', duration: 0.6 }}
-          className="relative mx-auto mb-6"
-        >
+        <div className="relative mx-auto mb-6">
           <div className="w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center shadow-xl dark:shadow-gray-900/40">
             <Rocket className="w-12 h-12 text-white" />
           </div>
           {/* Sparkle decorations */}
-          <motion.div
-            animate={{ 
-              scale: [1, 1.2, 1],
-              opacity: [0.5, 1, 0.5]
-            }}
-            transition={{ 
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            }}
-            className="absolute -top-2 -right-2"
-          >
+          <div className="absolute -top-2 -right-2">
             <Sparkles className="w-6 h-6 text-yellow-400" />
-          </motion.div>
-          <motion.div
-            animate={{ 
-              scale: [1, 1.3, 1],
-              opacity: [0.5, 1, 0.5]
-            }}
-            transition={{ 
-              duration: 2.5,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: 0.5
-            }}
-            className="absolute -bottom-1 -left-3"
-          >
+          </div>
+          <div className="absolute -bottom-1 -left-3">
             <Sparkles className="w-5 h-5 text-purple-400" />
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Title */}
-        <motion.h3
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
+        <h3
           className="text-2xl md:text-3xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3"
         >
           {title || 'Coming Soon!'}
-        </motion.h3>
+        </h3>
 
         {/* Description */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
+        <p
           className="text-gray-600 dark:text-gray-300 max-w-md mx-auto mb-6 text-lg"
         >
           {description || `${featureName} is launching soon. ${launchInfo}.`}
-        </motion.p>
+        </p>
 
         {/* Info Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4 }}
+        <div
           className="inline-flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 rounded-full shadow-md border dark:border-gray-700 border-gray-100 dark:border-gray-700 mb-6"
         >
           <Clock className="w-4 h-4 text-indigo-500" />
           <span className="text-sm text-gray-600 dark:text-gray-300">We're collecting data to provide you the best results</span>
-        </motion.div>
+        </div>
 
         {/* Action Buttons */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
+        <div
           className="flex flex-wrap justify-center gap-3"
         >
           {showNotifyButton && (
@@ -144,13 +100,10 @@ const EmptyState: React.FC<EmptyStateProps> = ({
               Check Again
             </button>
           )}
-        </motion.div>
+        </div>
 
         {/* Progress indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
+        <div
           className="mt-8 max-w-xs mx-auto"
         >
           <div className="flex justify-between text-xs text-gray-500 dark:text-gray-400 mb-2">
@@ -158,26 +111,17 @@ const EmptyState: React.FC<EmptyStateProps> = ({
             <span>Almost there!</span>
           </div>
           <div className="h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
-            <motion.div
-              initial={{ width: 0 }}
-              animate={{ width: '75%' }}
-              transition={{ duration: 1.5, ease: 'easeOut' }}
-              className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full"
-            />
+            <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" />
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     );
   }
 
   // No Results - User searched but nothing matches filters
   if (type === 'no-results') {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700"
-      >
+      <div className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
         <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
           {icon || <Search className="w-10 h-10 text-gray-400" />}
         </div>
@@ -209,17 +153,13 @@ const EmptyState: React.FC<EmptyStateProps> = ({
             </button>
           )}
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   // No Data - Generic empty state
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700"
-    >
+    <div className="text-center py-16 px-6 bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 border dark:border-gray-700 border-gray-100 dark:border-gray-700">
       <div className="w-20 h-20 bg-gray-100 dark:bg-gray-700 rounded-full flex items-center justify-center mx-auto mb-4">
         {icon || <Search className="w-10 h-10 text-gray-400" />}
       </div>
@@ -241,7 +181,7 @@ const EmptyState: React.FC<EmptyStateProps> = ({
           Refresh
         </button>
       )}
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,8 +1,9 @@
 import React from 'react';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { Shield, Eye, Lock, Mail, Phone, FileText, Globe, Cookie, UserCheck } from 'lucide-react';
 
 const PrivacyPolicyPage: React.FC = () => {
-  const lastUpdated = 'August 1, 2026';
+  const lastUpdated = SITE_CONFIG.policyLastUpdated;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
@@ -220,14 +221,14 @@ const PrivacyPolicyPage: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-sm">To exercise any of these rights, contact us at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> or through your account Settings page.</p>
+              <p className="mt-4 text-sm">To exercise any of these rights, contact us at <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a> or through your account Settings page.</p>
             </section>
 
                         {/* 8. Children and Minors */}
             <section id="children">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Children's Privacy and Minors</h2>
               <p className="text-sm leading-relaxed mb-3">
-                CareerPilot is designed for students and career seekers aged 16 and above. We require all users to confirm they are at least 16 years old during registration. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe a child under 16 has registered, please contact us at <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">privacy@careerpilot.software</a> and we will promptly delete the account and associated data.
+                CareerPilot is designed for students and career seekers aged 16 and above. We require all users to confirm they are at least 16 years old during registration. We do not knowingly collect personal information from children under 16. If you are a parent or guardian and believe a child under 16 has registered, please contact us at <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a> and we will promptly delete the account and associated data.
               </p>
             </section>
 
@@ -253,9 +254,9 @@ const PrivacyPolicyPage: React.FC = () => {
                       { name: 'Gemini API', provider: 'Google', purpose: 'AI career guidance, roadmaps, chat', data: 'User messages, career profile data' },
                       { name: 'Groq API', provider: 'Groq Inc.', purpose: 'Fast AI inference for chat responses', data: 'User messages (no PII stored by Groq)' },
                       { name: 'Firebase', provider: 'Google', purpose: 'User authentication, Google OAuth login', data: 'Email, name, profile photo' },
-                      { name: 'Razorpay', provider: 'Razorpay Software Pvt. Ltd.', purpose: 'Payment processing for Notes downloads', data: 'Order amount, email; card data handled by Razorpay — not by CareerPilot' },
+                      { name: 'Razorpay', provider: 'Razorpay Software', purpose: 'Payment processing for Notes downloads', data: 'Order amount, email; card data handled by Razorpay — not by CareerPilot' },
                       { name: 'Cloudflare R2', provider: 'Cloudflare Inc.', purpose: 'Storage of handwritten Notes PDFs and thumbnails', data: 'Uploaded PDF files' },
-                      { name: 'Cloudinary', provider: 'Cloudinary Ltd.', purpose: 'Image storage and delivery (profile photos, accommodation images)', data: 'Uploaded images' },
+                      { name: 'Cloudinary', provider: 'Cloudinary', purpose: 'Image storage and delivery (profile photos, accommodation images)', data: 'Uploaded images' },
                       { name: 'Supabase', provider: 'Supabase Inc.', purpose: 'Secondary database for Notes service', data: 'Notes metadata, user IDs' },
                       { name: 'Google Analytics 4', provider: 'Google', purpose: 'Usage analytics (with cookie consent)', data: 'Page views, events (anonymised)' },
                       { name: 'Google AdSense', provider: 'Google', purpose: 'Display advertising (with cookie consent)', data: 'Cookies for ad personalisation' },
@@ -297,9 +298,7 @@ const PrivacyPolicyPage: React.FC = () => {
               </ul>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
                 To request early deletion of your account and data, email{' '}
-                <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">
-                  privacy@careerpilot.software
-                </a>.
+                <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.privacy}</a>.
               </p>
             </section>
 
@@ -345,13 +344,13 @@ const PrivacyPolicyPage: React.FC = () => {
               <div className="space-y-3 text-sm">
                 {/* Grievance Officer — solo founder, CareerPilot */}
                 <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-yellow-200 dark:border-yellow-700">
-                  <p className="font-semibold text-gray-900 dark:text-white mb-2">Grievance Officer</p>
-                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-1">Mantu Kumar</p>
+                  <p className="font-semibold text-gray-900 dark:text-white mb-2">{SITE_CONFIG.grievanceOfficer.title}</p>
+                  <p className="text-gray-700 dark:text-gray-300 text-sm mb-1">{SITE_CONFIG.grievanceOfficer.name}</p>
                   <p className="text-gray-700 dark:text-gray-300 text-sm mb-3">
-                    CareerPilot (Sole Proprietor), India
+                    {SITE_CONFIG.entityName}, {SITE_CONFIG.address.country}
                   </p>
-                  <a href="mailto:grievance@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline block">
-                    grievance@careerpilot.software
+                  <a href={`mailto:${SITE_CONFIG.grievanceOfficer.email}`} className="text-primary-600 dark:text-primary-400 hover:underline block">
+                    {SITE_CONFIG.grievanceOfficer.email}
                   </a>
                   <p className="text-gray-500 dark:text-gray-400 text-xs mt-2">
                     We acknowledge grievances within 48 hours and aim to resolve them within 30 days.
@@ -385,14 +384,14 @@ const PrivacyPolicyPage: React.FC = () => {
                   <Mail className="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0" />
                   <div>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Privacy Inquiries</p>
-                    <a href="mailto:privacy@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline font-medium">privacy@careerpilot.software</a>
+                    <a href={`mailto:${SITE_CONFIG.emails.privacy}`} className="text-primary-600 dark:text-primary-400 hover:underline font-medium">{SITE_CONFIG.emails.privacy}</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail className="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0" />
                   <div>
                     <p className="text-xs text-gray-500 dark:text-gray-400">General Support</p>
-                    <a href="mailto:support@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline font-medium">support@careerpilot.software</a>
+                    <a href={`mailto:${SITE_CONFIG.emails.support}`} className="text-primary-600 dark:text-primary-400 hover:underline font-medium">{SITE_CONFIG.emails.support}</a>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -406,7 +405,7 @@ const PrivacyPolicyPage: React.FC = () => {
                   <Phone className="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0 mt-0.5" />
                   <div>
                     <p className="text-xs text-gray-500 dark:text-gray-400">Address</p>
-                    <p className="text-sm text-gray-700 dark:text-gray-300">CareerPilot, Lovely Professional University, Phagwara, Punjab, India – 144411</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300">{SITE_CONFIG.fullEntityString}</p>
                   </div>
                 </div>
               </div>

@@ -88,7 +88,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       'best medical colleges india',
       'top mba colleges india',
       'college fees in india',
-      'private college admission 2025'
+      'private college admission'
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
@@ -432,7 +432,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         'Campus Placements, Graduate Jobs, and Internship Programs'
       ],
       primaryKeyword: 'jobs for freshers india',
-      lsiKeywords: ['internships india 2025', 'entry level jobs india', 'government jobs 2025', 'work from home jobs']
+      lsiKeywords: ['internships india', 'entry level jobs india', 'government jobs', 'work from home jobs']
     },
     schema: [
       getJobPostingSchema({
@@ -447,7 +447,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         skills: ['JavaScript', 'Python', 'Java', 'Communication']
       }),
       getJobPostingSchema({
-        title: 'Marketing Internship — Summer 2025',
+        title: 'Marketing Internship — Summer Session',
         description: 'Paid summer internship for marketing students. Build real-world experience in digital marketing, SEO, and content creation.',
         employmentType: 'INTERN',
         companyName: 'CareerPilot Partner Network',
@@ -464,39 +464,39 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // EXAM CALENDAR
   '/exam-calendar': {
-    title: 'Exam Calendar 2026 | JEE, NEET, CAT, GATE, UPSC Dates',
-    description: 'All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2026. Registration deadlines, exam schedule, and result dates in one place.',
+    title: 'Entrance Exam Directory | Official Portals & Schedule Guide',
+    description: 'Comprehensive directory of major Indian entrance exams: JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, and NDA. Official portal links and guidance on tracking current schedules.',
     keywords: [
-      'exam calendar 2026',
-      'jee main 2026 exam dates',
-      'neet 2026 schedule',
-      'cat 2026 registration',
-      'gate 2026 exam date',
-      'entrance exam dates india',
-      'competitive exam schedule 2026',
-      'upsc 2026 exam calendar',
-      'ssc exam dates 2026',
-      'clat 2026 date'
+      'exam calendar',
+      'jee main official portal',
+      'neet schedule guide',
+      'cat exam registration',
+      'gate official website',
+      'entrance exam directory india',
+      'competitive exam portals',
+      'upsc exam calendar',
+      'ssc exam official website',
+      'clat information portal'
     ],
     ogImage: `${BASE_URL}/og-image-papers.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/exam-calendar`,
     onPage: {
-      h1: 'Exam Calendar 2026 — All Indian Entrance Exam Dates',
+      h1: 'Indian Entrance Exams Directory — Official Portals & Schedule Guide',
       h2: [
         'Engineering Entrance Exams: JEE Main, JEE Advanced, BITSAT, GATE',
-        'Medical Entrance Exams: NEET-UG, AIIMS PG',
+        'Medical Entrance Exams: NEET-UG, AIIMS INI-CET',
         'Management and Law: CAT, XAT, CLAT, CUET',
         'Design, Defence, Civil Services, and Banking Exams'
       ],
-      primaryKeyword: 'exam calendar 2026',
-      lsiKeywords: ['jee main 2026 exam dates', 'neet 2026 schedule', 'entrance exam dates india', 'upsc 2026 calendar']
+      primaryKeyword: 'entrance exam directory',
+      lsiKeywords: ['jee main official portal', 'neet schedule guide', 'entrance exam directory india', 'upsc exam calendar']
     },
     schema: getFAQSchema([
-      { question: 'When is JEE Main 2026?', answer: 'JEE Main 2026 is expected to be conducted in January and April 2026 by NTA. Check the CareerPilot Exam Calendar for official dates and registration deadlines.' },
-      { question: 'When is NEET 2026 exam date?', answer: 'NEET-UG 2026 is expected in May 2026. CareerPilot Exam Calendar is updated with the latest NTA notifications for registration, admit card, and result dates.' },
-      { question: 'What is CAT 2026 exam date?', answer: 'CAT 2026 is typically conducted in November. IIM releases the official schedule around July. Follow CareerPilot Exam Calendar for real-time updates.' },
-      { question: 'When does UPSC Civil Services 2026 notification come?', answer: 'UPSC releases the Civil Services notification usually in February. The Preliminary exam is in May and Mains in September. Track all dates on CareerPilot.' }
+      { question: 'Where can I find the official JEE Main exam schedule?', answer: 'The official examination schedule and registration notifications for JEE Main are published exclusively on the NTA JEE Main portal (jeemain.nta.nic.in). Always consult the official information bulletin for verified dates.' },
+      { question: 'Where are NEET-UG notifications published?', answer: 'NEET-UG examination dates, application deadlines, and admit card release notifications are issued directly by the National Testing Agency on neet.nta.nic.in.' },
+      { question: 'How do I check official CAT exam dates?', answer: 'The Indian Institutes of Management release the official CAT registration window and exam dates on iimcat.ac.in.' },
+      { question: 'Where does UPSC publish the annual examination calendar?', answer: 'The Union Public Service Commission publishes its annual examination programme and official notifications on upsc.gov.in.' }
     ])
   },
 
