@@ -9,16 +9,16 @@ import { useAuth } from '../../context/AuthContext';
 // API Base URL for accommodation service
 
 // Accommodation service URL for serving static uploaded images
-const ACCOMMODATION_BACKEND_URL =
-  typeof window !== 'undefined' && window.location.hostname === 'localhost'
-    ? 'http://localhost:3001'
-    : 'https://careerpilot-apii.onrender.com';
+const ACCOMMODATION_BACKEND_URL = 'https://careerpilot-apii.onrender.com';
 
 // Helper to resolve image URLs - converts relative paths to full backend URLs
 const resolveImageUrl = (url: string | undefined): string => {
   if (!url) return '';
-  // If already a full URL (Cloudinary, etc.), return as is
+  // If already a full URL (Cloudinary, etc.), return as is (rewriting stale localhost URLs)
   if (url.startsWith('http://') || url.startsWith('https://')) {
+    if (url.includes('localhost:') || url.includes('127.0.0.1:')) {
+      return url.replace(/http:\/\/(localhost|127\.0\.0\.1):\d+/, ACCOMMODATION_BACKEND_URL);
+    }
     return url;
   }
   // If relative path, prepend accommodation service URL (where uploads are stored)
@@ -155,7 +155,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
         : property.highlights;
       if (Array.isArray(parsed) && parsed.length > 0) {
         const firstUrl = parsed[0];
-        if (typeof firstUrl === 'string' && (firstUrl.startsWith('/') || firstUrl.startsWith('http'))) {
+        if (typeof firstUrl === 'string' && (firstUrl.startsWith('http://') || firstUrl.startsWith('https://'))) {
           rawImageUrl = firstUrl;
         }
       }
@@ -192,7 +192,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
     return (
       <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden flex">
         <div className="relative w-72 h-52 flex-shrink-0">
-          <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover" />
+          <img src={primaryImage} alt={property.property_name} loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"; }} className="w-full h-full object-cover" />
           <button
             onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
             aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -303,7 +303,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
   return (
     <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group">
       <div className="relative h-36">
-        <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+        <img src={primaryImage} alt={property.property_name} loading="lazy" onError={(e) => { (e.currentTarget as HTMLImageElement).src = "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"; }} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         <button
           onClick={(e) => { e.preventDefault(); setIsWishlisted(!isWishlisted); }}
           aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -733,7 +733,8 @@ const AccommodationSearchPage: React.FC = () => {
   const { isAuthenticated } = useAuth();
   const [searchParams] = useSearchParams();
   const [properties, setProperties] = useState<Property[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [showFilters, setShowFilters] = useState(false);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('city') || '');
@@ -791,6 +792,7 @@ const AccommodationSearchPage: React.FC = () => {
       setProperties([]);
     } finally {
       setLoading(false);
+      setHasFetched(true);
     }
   }, [filters, currentPage]);
 
@@ -965,7 +967,7 @@ const AccommodationSearchPage: React.FC = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {filters.city ? `PG in ${filters.city}` : 'All Properties'}
                 </h2>
-                <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{totalResults} properties found</p>
+                <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{hasFetched ? `${totalResults} properties found` : <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
               </div>
 
               <div className="flex items-center gap-4">
@@ -1038,8 +1040,8 @@ const AccommodationSearchPage: React.FC = () => {
 
             {/* Results / Empty Container (Live Data Dynamic Region) */}
             <div data-dynamic-region="true">
-            {loading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {!hasFetched || loading ? (
+              <div className="min-h-[500px] grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" aria-hidden="true">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div key={i} className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden animate-pulse">
                     <div className="h-44 bg-gray-200 dark:bg-gray-700" />

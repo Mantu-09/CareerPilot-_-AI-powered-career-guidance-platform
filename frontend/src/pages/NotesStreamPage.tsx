@@ -169,7 +169,8 @@ const NotesStreamPage: React.FC = () => {
   const [subjects, setSubjects] = useState<NoteSubject[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [pagination, setPagination] = useState<NotesPagination | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   // Filter state (kept in sync with URL searchParams)
@@ -217,8 +218,9 @@ const NotesStreamPage: React.FC = () => {
       limit: 12,
     };
     notesApi.getNotes(slug, filters)
-      .then(({ notes: n, pagination: pg }) => { setNotes(n); setPagination(pg); setLoading(false); })
-      .catch(() => setLoading(false));
+      .then(({ notes: n, pagination: pg }) => { setNotes(n); setPagination(pg); })
+      .catch(() => {})
+      .finally(() => { setLoading(false); setHasFetched(true); });
   }, [slug, subjectFilter, semesterFilter, search, sortFilter, page]);
 
   useEffect(() => { fetchNotes(); }, [fetchNotes]);
@@ -299,7 +301,7 @@ const NotesStreamPage: React.FC = () => {
       </div>
 
       {/* Sticky filter bar */}
-      <div data-dynamic-region="true" className="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow-md border-b border-gray-100 dark:border-gray-700 -mt-14">
+      <div className="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow-md border-b border-gray-100 dark:border-gray-700 -mt-14">
         <div className="max-w-6xl mx-auto px-4 py-3">
           <div className="flex flex-wrap gap-2 items-center">
             {/* Search */}
@@ -365,8 +367,8 @@ const NotesStreamPage: React.FC = () => {
 
       {/* Notes Grid */}
       <div data-dynamic-region="true" className="max-w-6xl mx-auto px-4 py-8">
-        {loading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {!hasFetched || loading ? (
+          <div className="min-h-[500px] grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-hidden="true">
             {[...Array(9)].map((_, i) => <SkeletonNoteCard key={i} />)}
           </div>
         ) : notes.length === 0 ? (
@@ -388,8 +390,8 @@ const NotesStreamPage: React.FC = () => {
         ) : (
           <>
             {/* Count */}
-            <p className="text-sm text-gray-500 dark:text-gray-400 mb-5">
-              {pagination?.total.toLocaleString()} {pagination?.total === 1 ? 'note' : 'notes'} found
+            <p data-dynamic-region="true" className="text-sm text-gray-500 dark:text-gray-400 mb-5">
+              {hasFetched ? `${pagination?.total.toLocaleString() || 0} ${pagination?.total === 1 ? 'note' : 'notes'} found` : <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
             </p>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {notes.map((note) => (

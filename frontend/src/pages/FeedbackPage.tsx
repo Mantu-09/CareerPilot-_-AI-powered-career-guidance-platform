@@ -366,8 +366,9 @@ const FeedbackPage: React.FC = () => {
   const navigate = useNavigate();
 
   const [feedbackList, setFeedbackList] = useState<Feedback[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [hasFetched, setHasFetched] = useState(false);
   const [lastPage, setLastPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [stats, setStats] = useState({ total: 0, avgRating: 0 });
@@ -393,6 +394,7 @@ const FeedbackPage: React.FC = () => {
     } finally {
       setLoading(false);
       setLoadingMore(false);
+      setHasFetched(true);
     }
   }, [category, sortBy, lastPage]);
 
@@ -507,14 +509,14 @@ const FeedbackPage: React.FC = () => {
           </div>
 
           {/* Stats row (Live Data Dynamic Region) */}
-          <div data-dynamic-region="true" className="grid grid-cols-2 gap-4 mt-12 max-w-xs mx-auto">
+          <div className="grid grid-cols-2 gap-4 mt-12 max-w-xs mx-auto">
             {[
               { icon: Star, label: 'Avg Rating', value: stats.avgRating > 0 ? `${stats.avgRating}/5` : '—' },
               { icon: MessageSquare, label: 'Reviews', value: stats.total > 0 ? `${stats.total}` : '0' },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label} className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-4">
                 <Icon className="w-6 h-6 text-accent-300 mx-auto mb-1" />
-                <p className="text-2xl font-bold text-white">{value}</p>
+                <p data-dynamic-region="true" className="text-2xl font-bold text-white">{hasFetched ? value : <span className="inline-block w-8 h-4 bg-white/20 rounded animate-pulse" aria-hidden="true" />}</p>
                 <p className="text-xs text-primary-200">{label}</p>
               </div>
             ))}
@@ -549,29 +551,37 @@ const FeedbackPage: React.FC = () => {
           <div className="lg:col-span-1 space-y-6">
 
             {/* Rating breakdown (Live Data Dynamic Region) */}
-            <div data-dynamic-region="true" className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
               <h2 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-primary-600 dark:text-primary-400" /> Rating Breakdown
               </h2>
               <div className="text-center mb-4">
-                <p className="text-5xl font-bold text-gray-900 dark:text-white">{stats.avgRating || '—'}</p>
+                <p data-dynamic-region="true" className="text-5xl font-bold text-gray-900 dark:text-white">{hasFetched ? (stats.avgRating || '—') : <span className="inline-block w-12 h-8 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
                 <StarRating value={Math.round(stats.avgRating)} readonly size="sm" />
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{stats.total} reviews</p>
+                <p data-dynamic-region="true" className="text-xs text-gray-500 dark:text-gray-400 mt-1">{hasFetched ? `${stats.total} reviews` : <span className="inline-block w-16 h-3 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
               </div>
-              <div className="space-y-2">
-                {ratingDist.map(({ stars, count, pct }) => (
-                  <div key={stars} className="flex items-center gap-2 text-xs">
-                    <span className="text-gray-600 dark:text-gray-400 w-3">{stars}</span>
-                    <Star className="w-3 h-3 text-yellow-400 fill-yellow-400 flex-shrink-0" />
-                    <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-yellow-400 rounded-full transition-all duration-500"
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                    <span className="text-gray-400 dark:text-gray-500 w-6 text-right">{count}</span>
+              <div data-dynamic-region="true" className="space-y-2">
+                {!hasFetched ? (
+                  <div className="space-y-2 animate-pulse" aria-hidden="true">
+                    {[5,4,3,2,1].map(s => (
+                      <div key={s} className="h-4 bg-gray-200 dark:bg-gray-700 rounded" />
+                    ))}
                   </div>
-                ))}
+                ) : (
+                  ratingDist.map(({ stars, count, pct }) => (
+                    <div key={stars} className="flex items-center gap-2 text-xs">
+                      <span className="text-gray-600 dark:text-gray-400 w-3">{stars}</span>
+                      <Star className="w-3 h-3 text-yellow-400 fill-yellow-400 flex-shrink-0" />
+                      <div className="flex-1 h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-yellow-400 rounded-full transition-all duration-500"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <span className="text-gray-400 dark:text-gray-500 w-6 text-right">{count}</span>
+                    </div>
+                  ))
+                )}
               </div>
             </div>
 
@@ -616,8 +626,11 @@ const FeedbackPage: React.FC = () => {
             {/* Sort bar */}
             <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
               <p data-dynamic-region="true" className="text-gray-600 dark:text-gray-400 text-sm">
-                {loading ? 'Loading...' : `${stats.total} review${stats.total !== 1 ? 's' : ''}`}
-                {category !== 'all' && ` in ${CATEGORIES.find(c => c.value === category)?.label}`}
+                {hasFetched ? (
+                  loading ? 'Loading...' : `${stats.total} review${stats.total !== 1 ? 's' : ''}${category !== 'all' ? ` in ${CATEGORIES.find(c => c.value === category)?.label}` : ''}`
+                ) : (
+                  <span className="inline-block w-20 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />
+                )}
               </p>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-gray-500 dark:text-gray-400">Sort by:</span>
@@ -649,8 +662,8 @@ const FeedbackPage: React.FC = () => {
 
             {/* Feedback grid (Live Data Dynamic Region) */}
             <div data-dynamic-region="true">
-            {loading ? (
-              <div className="grid md:grid-cols-2 gap-5">
+            {!hasFetched || loading ? (
+              <div className="min-h-[500px] grid md:grid-cols-2 gap-5" aria-hidden="true">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 animate-pulse">
                     <div className="flex gap-3 mb-4">

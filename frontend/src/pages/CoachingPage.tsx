@@ -135,7 +135,8 @@ const RatingStars: React.FC<{ rating: number; size?: 'sm' | 'md' }> = ({ rating,
 const CoachingPage: React.FC = () => {
   useSEO(getSEOMetadata('/coaching'));
   const [institutes, setInstitutes] = useState<Coaching[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
@@ -257,6 +258,7 @@ const CoachingPage: React.FC = () => {
       console.error('Failed to fetch institutes');
     } finally {
       setLoading(false);
+      setHasFetched(true);
     }
   }, [page, search, selectedType, selectedCategory, selectedCity, selectedState, 
       selectedCourseMode, hasOnline, hasHostel, hasScholarship, minRating, sortBy, sortOrder]);
@@ -790,7 +792,7 @@ const CoachingPage: React.FC = () => {
             {/* Quick Stats */}
             <div className="flex justify-center gap-12 mt-12">
               <div>
-                <p className="text-3xl font-bold">{`${total}+`}</p>
+                <p data-dynamic-region="true" className="text-3xl font-bold">{hasFetched ? `${total}+` : <span className="inline-block w-12 h-8 bg-white/20 rounded animate-pulse" aria-hidden="true" />}</p>
                 <p className="text-white/70">Coaching Institutes</p>
               </div>
               <div>
@@ -816,7 +818,7 @@ const CoachingPage: React.FC = () => {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">All Coaching Institutes</h2>
-              <p className="text-gray-500 dark:text-gray-400">{total} institutes found</p>
+              <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{hasFetched ? `${total} institutes found` : <span className="inline-block w-24 h-4 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}</p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -998,9 +1000,16 @@ const CoachingPage: React.FC = () => {
 
           {/* Loading State */}
           <div data-dynamic-region="true">
-          {loading ? (
-            <div className="flex items-center justify-center py-20">
-              <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
+          {!hasFetched || loading ? (
+            <div className="min-h-[500px] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
+              {[1, 2, 3, 4, 5, 6].map(i => (
+                <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl p-6 border border-gray-100 dark:border-gray-700 animate-pulse space-y-4">
+                  <div className="h-40 bg-gray-200 dark:bg-gray-700 rounded-xl" />
+                  <div className="h-5 bg-gray-200 dark:bg-gray-700 rounded w-2/3" />
+                  <div className="h-4 bg-gray-200 dark:bg-gray-700 rounded w-1/3" />
+                  <div className="h-8 bg-gray-200 dark:bg-gray-700 rounded w-full" />
+                </div>
+              ))}
             </div>
           ) : institutes.length === 0 ? (
             <div className="text-center py-20">

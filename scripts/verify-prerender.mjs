@@ -340,6 +340,7 @@ export async function runPrerenderAudit(options = {}) {
 
     let rawMainText = '';
     let rawDynamicText = '';
+    let firstPaintDynamicText = '';
     let rawBodySections = [];
     let rawH1 = '';
 
@@ -464,17 +465,24 @@ export async function runPrerenderAudit(options = {}) {
       // 2. Evaluate LIVE Rendered DOM after React mounts
       const renPage = await context.newPage();
 
-      // Live-Data API Interception
-      if (isLiveData) {
-        await renPage.route('**/*', async (route) => {
-          const req = route.request();
-          const url = req.url();
-          const method = req.method();
+      firstPaintDynamicText = '';
+      let releaseApiCalls = null;
+      const apiHoldPromise = new Promise(resolve => { releaseApiCalls = resolve; });
 
-          const isApiCall = url.includes('careerpilot-apii.onrender.com') ||
-                            url.includes('/api/');
+      // Live-Data API Interception with First-Paint Hold
+      await renPage.route('**/*', async (route) => {
+        const req = route.request();
+        const url = req.url();
+        const method = req.method();
 
-          if (isApiCall && method === 'GET') {
+        const isApiCall = url.includes('careerpilot-apii.onrender.com') ||
+                          url.includes('/api/');
+
+        if (isApiCall) {
+          // HOLD API requests pending until first-paint text is sampled
+          await apiHoldPromise;
+
+          if (isLiveData && method === 'GET') {
             try {
               let targetUrl = url;
               if (url.includes('localhost') || url.includes('127.0.0.1')) {
@@ -511,11 +519,38 @@ export async function runPrerenderAudit(options = {}) {
               return;
             }
           }
-          await route.continue();
-        });
-      }
+        }
+        await route.continue();
+      });
 
       await renPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      try { await renPage.waitForSelector('#root, main', { timeout: 10000 }); } catch (e) {}
+      await renPage.waitForTimeout(300); // Allow React first paint to mount/hydrate
+
+      // Extract First-Paint dynamic region text (API requests held pending)
+      firstPaintDynamicText = await renPage.evaluate(() => {
+        const root = document.querySelector('main') || document.querySelector('#root');
+        if (!root) return '';
+        const dynamicEls = root.querySelectorAll('[data-dynamic-region]');
+        let text = '';
+        dynamicEls.forEach(el => {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          let node;
+          while ((node = walker.nextNode())) {
+            const p = node.parentElement;
+            if (!p || ['SCRIPT', 'STYLE', 'NOSCRIPT'].includes(p.tagName)) continue;
+            const style = window.getComputedStyle(p);
+            if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') continue;
+            const val = node.nodeValue?.trim();
+            if (val) text += ' ' + val;
+          }
+        });
+        return text.replace(/\s+/g, ' ').trim();
+      });
+
+      // RELEASE held API requests to allow full live rendering
+      if (releaseApiCalls) releaseApiCalls();
+
       try { await renPage.waitForLoadState('networkidle', { timeout: 6000 }); } catch (e) {}
       try { await renPage.waitForSelector('#root, main', { timeout: 15000 }); } catch (e) {}
 
@@ -694,6 +729,29 @@ export async function runPrerenderAudit(options = {}) {
       if (!renLower.includes(EXPECTED_DATE)) assertionFailures.push(`rendered missing ${EXPECTED_DATE}`);
     }
 
+    // 6. Task B Rule 1: Dynamic region first-paint parity (raw vs React first-paint with API pending)
+    if (rawDynamicText !== firstPaintDynamicText) {
+      assertionFailures.push(
+        `First-paint parity mismatch in dynamic region: raw="${rawDynamicText.slice(0, 40)}" vs firstPaint="${firstPaintDynamicText.slice(0, 40)}"`
+      );
+    }
+
+    // 7. Task B Rule 2: Forbidden empty/count phrases in raw dynamic regions
+    const forbiddenPatterns = [
+      { pattern: /\bcoming\s*soon\b/i, label: 'coming soon' },
+      { pattern: /\bno\s*results\b/i, label: 'no results' },
+      { pattern: /\bnot\s*found\b/i, label: 'not found' },
+      { pattern: /\bno\s*reviews\b/i, label: 'no reviews' },
+      { pattern: /\b0\s+[a-z]+s\b/i, label: '0 followed by plural noun' },
+      { pattern: /\b\d+\s+(reviews|jobs|tutors|properties|notes|institutes|requests|papers)\s+(found|available)\b/i, label: 'count found/available' }
+    ];
+    for (const fp of forbiddenPatterns) {
+      const m = rawDynamicText.match(fp.pattern);
+      if (m) {
+        assertionFailures.push(`Raw dynamic region contains forbidden phrase "${m[0]}" (${fp.label})`);
+      }
+    }
+
     const precisionPass = mainPrecision >= 98.0;
     const recallPass = mainRecall >= 90.0;
     const bodyPass = bodyPrecision >= 98.0;
@@ -825,9 +883,59 @@ async function runSelfTest() {
     fs.writeFileSync(feedbackFile, origFeedback, 'utf8');
   }
 
-  if (test1Passed && test2Passed && test3Passed) {
+  // Test 4: Task B Rule 1 - Dynamic region first-paint parity defect on /jobs
+  console.log('\n--- Self-Test 4: Dynamic region first-paint parity defect on /jobs ---');
+  const jobsFile = path.join(buildDir, 'jobs/index.html');
+  if (!fs.existsSync(jobsFile)) {
+    console.error('[verify-prerender] jobs/index.html does not exist for self-test. Run build first.');
+    process.exit(1);
+  }
+
+  const origJobs = fs.readFileSync(jobsFile, 'utf8');
+  const defectJobs = origJobs.replace(
+    'data-dynamic-region="true"',
+    'data-dynamic-region="true"><p>Defect Text Not In First Paint</p>'
+  );
+  fs.writeFileSync(jobsFile, defectJobs, 'utf8');
+
+  let test4Passed = false;
+  try {
+    const res = await runPrerenderAudit({ routes: ['/jobs'], liveData: false });
+    if (res.failed > 0) {
+      test4Passed = true;
+      console.log('✅ Self-Test 4 PASSED: Guard correctly detected first-paint parity mismatch in dynamic region!');
+    } else {
+      console.error('❌ Self-Test 4 FAILED: Guard unexpectedly passed despite first-paint parity mismatch!');
+    }
+  } finally {
+    fs.writeFileSync(jobsFile, origJobs, 'utf8');
+  }
+
+  // Test 5: Task B Rule 2 - Forbidden empty/count phrase inside data-dynamic-region on /feedback
+  console.log('\n--- Self-Test 5: Forbidden empty/count phrase in dynamic region on /feedback ---');
+  const origFeedback5 = fs.readFileSync(feedbackFile, 'utf8');
+  const defectFeedback5 = origFeedback5.replace(
+    'data-dynamic-region="true"',
+    'data-dynamic-region="true"><p>Coming Soon - 0 Reviews Found</p>'
+  );
+  fs.writeFileSync(feedbackFile, defectFeedback5, 'utf8');
+
+  let test5Passed = false;
+  try {
+    const res = await runPrerenderAudit({ routes: ['/feedback'], liveData: false });
+    if (res.failed > 0) {
+      test5Passed = true;
+      console.log('✅ Self-Test 5 PASSED: Guard correctly detected forbidden phrase in dynamic region!');
+    } else {
+      console.error('❌ Self-Test 5 FAILED: Guard unexpectedly passed despite forbidden phrase in dynamic region!');
+    }
+  } finally {
+    fs.writeFileSync(feedbackFile, origFeedback5, 'utf8');
+  }
+
+  if (test1Passed && test2Passed && test3Passed && test4Passed && test5Passed) {
     console.log('\n======================================================================');
-    console.log('✅ ALL 3 SELF-TESTS PASSED: Guard is verified sensitive & calibrated!');
+    console.log('✅ ALL 5 SELF-TESTS PASSED: Guard is verified sensitive & calibrated!');
     console.log('======================================================================\n');
   } else {
     console.error('\n❌ SELF-TEST FAILURE: One or more self-tests failed.');

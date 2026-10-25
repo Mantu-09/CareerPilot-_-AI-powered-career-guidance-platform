@@ -143,7 +143,8 @@ const JobsPage: React.FC = () => {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [featuredJobs, setFeaturedJobs] = useState<Job[]>([]);
   const [myApplications, setMyApplications] = useState<JobApplication[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('');
   const [filterLocation, setFilterLocation] = useState('');
@@ -190,6 +191,7 @@ const JobsPage: React.FC = () => {
       console.error('Error fetching jobs:', error);
     } finally {
       setLoading(false);
+      setHasFetched(true);
     }
   }, [search, filterType, filterLocation, filterExperience]);
 
@@ -448,7 +450,7 @@ const JobsPage: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-8 mt-8">
               <div className="flex items-center gap-2">
                 <Briefcase className="text-indigo-300" />
-                <span data-dynamic-region="true" className="text-lg">{jobs.length}+ Active Jobs</span>
+                <span data-dynamic-region="true" className="text-lg">{hasFetched ? `${jobs.length}+ Active Jobs` : <span className="inline-block w-20 h-5 bg-indigo-400/40 rounded animate-pulse" aria-hidden="true" />}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Building2 className="text-indigo-300" />
@@ -585,10 +587,11 @@ const JobsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Jobs List (Live Data Dynamic Region) */}
-              <div data-dynamic-region="true" className="lg:col-span-3 space-y-6">
-                {/* Featured Jobs */}
-                {featuredJobs.length > 0 && !filterType && !filterLocation && !filterExperience && !search && (
+              {/* Jobs List (Main Content Column) */}
+              <div className="lg:col-span-3 space-y-6">
+                {/* Featured Jobs (Dynamic Region) */}
+                <div data-dynamic-region="true">
+                  {featuredJobs.length > 0 && !filterType && !filterLocation && !filterExperience && !search && (
                   <div className="mb-8">
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                       <Sparkles className="text-yellow-500" size={24} />
@@ -636,14 +639,20 @@ const JobsPage: React.FC = () => {
                     </div>
                   </div>
                 )}
+                </div>
 
                 {/* All Jobs Header + View Toggle */}
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                    {search || filterType || filterLocation || filterExperience
-                      ? <><span className="text-indigo-500">{jobs.length}</span> Results</>
-                      : <><span className="text-indigo-500">{jobs.length}</span> Opportunities</>
-                    }
+                    <span data-dynamic-region="true">
+                      {hasFetched ? (
+                        search || filterType || filterLocation || filterExperience
+                          ? <><span className="text-indigo-500">{jobs.length}</span> Results</>
+                          : <><span className="text-indigo-500">{jobs.length}</span> Opportunities</>
+                      ) : (
+                        <span className="inline-block w-28 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />
+                      )}
+                    </span>
                   </h2>
                   {/* View Toggle */}
                   <div className="flex items-center gap-1 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
@@ -666,8 +675,10 @@ const JobsPage: React.FC = () => {
                   </div>
                 </div>
 
-                {loading ? (
-                  <div className={viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 gap-3' : 'space-y-3'}>
+                {/* Jobs Dynamic Region */}
+                <div data-dynamic-region="true">
+                  {!hasFetched || loading ? (
+                  <div className="min-h-[500px] space-y-3" aria-hidden="true">
                     {[1,2,3,4].map(i => (
                       <div key={i} className="bg-white dark:bg-gray-800 rounded-xl p-5 animate-pulse">
                         <div className="flex gap-3">
@@ -910,6 +921,7 @@ const JobsPage: React.FC = () => {
                     ))}
                   </div>
                 )}
+                </div>
               </div>
             </div>
           ) : (

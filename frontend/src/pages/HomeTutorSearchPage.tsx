@@ -81,7 +81,8 @@ const HomeTutorSearchPage: React.FC = () => {
   useSEO(getSEOMetadata('/home-tutors'));
   
   const [tutors, setTutors] = useState<HomeTutor[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [hasFetched, setHasFetched] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
@@ -162,6 +163,7 @@ const HomeTutorSearchPage: React.FC = () => {
       console.error('Error fetching tutors:', error);
     } finally {
       setLoading(false);
+      setHasFetched(true);
     }
   };
 
@@ -1260,7 +1262,7 @@ const HomeTutorSearchPage: React.FC = () => {
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h2 data-dynamic-region="true" className="text-xl font-bold text-gray-800 dark:text-gray-100">
-                  {loading ? 'Searching...' : `${pagination.total} Tutors Found`}
+                  {hasFetched ? (loading ? 'Searching...' : `${pagination.total} Tutors Found`) : <span className="inline-block w-36 h-6 bg-gray-200 dark:bg-gray-700 rounded animate-pulse" aria-hidden="true" />}
                 </h2>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">Verified home tutors in your area</p>
               </div>
@@ -1268,8 +1270,8 @@ const HomeTutorSearchPage: React.FC = () => {
 
             {/* Tutors Grid (Live Data Dynamic Region) */}
             <div data-dynamic-region="true">
-            {loading ? (
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {!hasFetched || loading ? (
+              <div className="min-h-[500px] grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-hidden="true">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 p-6 animate-pulse">
                     <div className="h-24 bg-gray-200 dark:bg-gray-700 rounded-xl mb-4"></div>
