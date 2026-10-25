@@ -130,12 +130,12 @@ const ListIcon = () => (
 
 // Popular Cities Data
 const popularCities = [
-  { name: 'Delhi', count: 2500, image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400' },
-  { name: 'Mumbai', count: 3200, image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400' },
-  { name: 'Bangalore', count: 2800, image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=400' },
-  { name: 'Pune', count: 1800, image: 'https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=400' },
-  { name: 'Kota', count: 1200, image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400' },
-  { name: 'Hyderabad', count: 2100, image: 'https://images.unsplash.com/photo-1572679959406-a2e2bf901c06?w=400' },
+  { name: 'Delhi', hub: 'NCR & North Campus', image: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?w=400' },
+  { name: 'Mumbai', hub: 'Western & Central Hub', image: 'https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=400' },
+  { name: 'Bangalore', hub: 'IT & Student Hub', image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=400' },
+  { name: 'Pune', hub: 'Kothrud & Viman Nagar', image: 'https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=400' },
+  { name: 'Kota', hub: 'Coaching Corridor', image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400' },
+  { name: 'Hyderabad', hub: 'Madhapur & Cyberabad', image: 'https://images.unsplash.com/photo-1572679959406-a2e2bf901c06?w=400' },
 ];
 
 // Property Card Component
@@ -190,11 +190,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
 
   if (viewMode === 'list') {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden flex"
-      >
+      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden flex">
         <div className="relative w-72 h-52 flex-shrink-0">
           <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover" />
           <button
@@ -299,17 +295,13 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
     );
   }
 
   // Grid View
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group"
-    >
+    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl dark:shadow-gray-900/40 transition-all duration-300 overflow-hidden group">
       <div className="relative h-36">
         <img src={primaryImage} alt={property.property_name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
         <button
@@ -417,7 +409,7 @@ const PropertyCard: React.FC<{ property: Property; viewMode: 'grid' | 'list'; on
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -442,13 +434,7 @@ const FilterSidebar: React.FC<{
       {/* Mobile overlay */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/50 z-40 xl:hidden"
-            onClick={onClose}
-          />
+          <div className="fixed inset-0 bg-black/50 z-40 xl:hidden" onClick={onClose} />
         )}
       </AnimatePresence>
 
@@ -848,22 +834,13 @@ const AccommodationSearchPage: React.FC = () => {
       {/* Hero Search Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-8"
-          >
+          <div className="text-center mb-8">
             <h1 className="text-4xl font-bold mb-3">Find Your Perfect PG & Hostel</h1>
             <p className="text-indigo-200 text-lg">Discover verified accommodations near your college or workplace</p>
-          </motion.div>
+          </div>
 
           {/* Search Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="max-w-3xl mx-auto relative"
-          >
+          <div className="max-w-3xl mx-auto relative">
             <div className="flex gap-2">
               <div className="flex-1 relative">
                 <input
@@ -884,12 +861,7 @@ const AccommodationSearchPage: React.FC = () => {
                 {/* Suggestions Dropdown */}
                 <AnimatePresence>
                   {showSuggestions && suggestions.length > 0 && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 overflow-hidden z-50"
-                    >
+                    <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 overflow-hidden z-50">
                       {suggestions.map((suggestion, idx) => (
                         <button
                           key={idx}
@@ -904,7 +876,7 @@ const AccommodationSearchPage: React.FC = () => {
                           {suggestion}
                         </button>
                       ))}
-                    </motion.div>
+                    </div>
                   )}
                 </AnimatePresence>
               </div>
@@ -915,7 +887,7 @@ const AccommodationSearchPage: React.FC = () => {
                 Search
               </button>
             </div>
-          </motion.div>
+          </div>
 
           {/* Popular Cities */}
           <div
@@ -940,11 +912,7 @@ const AccommodationSearchPage: React.FC = () => {
 
       {/* Find Roommate - Roommate Matching Banner */}
       <section className="max-w-7xl mx-auto px-4 -mt-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-        >
+        <div>
           <Link
             to="/roommate/search"
             className="block bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 rounded-2xl shadow-xl dark:shadow-gray-900/40 overflow-hidden hover:shadow-2xl transition-shadow"
@@ -975,7 +943,7 @@ const AccommodationSearchPage: React.FC = () => {
               </svg>
             </div>
           </Link>
-        </motion.div>
+        </div>
       </section>
 
       {/* Main Content */}
@@ -1173,11 +1141,7 @@ const AccommodationSearchPage: React.FC = () => {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Popular Cities for PG</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3">
               {popularCities.map((city) => (
-                <motion.button
-                  key={city.name}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => {
+                <button key={city.name} onClick={() => {
                     setSearchQuery(city.name);
                     setFilters(prev => ({ ...prev, city: city.name }));
                   }}
@@ -1187,24 +1151,51 @@ const AccommodationSearchPage: React.FC = () => {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                   <div className="absolute bottom-3 left-3 text-white">
                     <h3 className="font-semibold">{city.name}</h3>
-                    <p className="text-sm text-gray-300">{city.count}+ PGs</p>
+                    <p className="text-sm text-gray-300">{city.hub}</p>
                   </div>
-                </motion.button>
+                </button>
               ))}
             </div>
           </section>
         )}
       </div>
 
+      
+      {/* Student Accommodation Advisory Guide */}
+      <section className="max-w-7xl mx-auto px-4 mt-12 mb-12">
+        <div className="bg-white dark:bg-gray-800 rounded-3xl p-8 md:p-10 border border-gray-100 dark:border-gray-700 shadow-sm">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-4">
+            Student PG &amp; Hostel Checklist: What to Verify Before Paying a Deposit
+          </h2>
+          <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+            Finding student housing away from home requires careful verification. Never pay a booking deposit without inspecting the premises in person or having a trusted colleague verify the living conditions.
+          </p>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">1. Essential Amenities &amp; Safety</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Check reliable drinking water supply (RO/purifier), electricity backup / inverters, functioning geysers, CCTV coverage at entryways, and 24/7 security guard availability before committing.
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">2. Clear Financial Terms</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Demand a written rental receipt and agreement. Clarify monthly rent inclusions (Wi-Fi, meals, housekeeping), security deposit refund conditions, electricity sub-meter charges, and notice period (typically 30 days).
+              </p>
+            </div>
+            <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
+              <h3 className="font-bold text-gray-900 dark:text-white mb-2">3. Transit &amp; Campus Proximity</h3>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                Measure actual commute time to your college during peak morning hours. Proximity to metro stations, bus stops, local markets, and medical clinics reduces daily stress and transit expenses.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== PG Owner CTA Banner ===== */}
       <section className="max-w-7xl mx-auto px-4 mt-12 mb-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl shadow-2xl"
-        >
+        <div className="relative overflow-hidden rounded-3xl shadow-2xl">
           {/* Background gradient */}
           <div className="absolute inset-0 bg-gradient-to-br from-indigo-700 via-purple-700 to-pink-600" />
 
@@ -1258,7 +1249,7 @@ const AccommodationSearchPage: React.FC = () => {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                <div>
                   <button
                     onClick={() => {
                       if (isAuthenticated) {
@@ -1274,8 +1265,8 @@ const AccommodationSearchPage: React.FC = () => {
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
                   </button>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.97 }}>
+                </div>
+                <div>
                   <button
                     onClick={() => {
                       if (isAuthenticated) {
@@ -1288,7 +1279,7 @@ const AccommodationSearchPage: React.FC = () => {
                   >
                     Learn More
                   </button>
-                </motion.div>
+                </div>
               </div>
             </div>
 
@@ -1309,29 +1300,19 @@ const AccommodationSearchPage: React.FC = () => {
                 ))}
               </div>
               <p className="text-center text-white/50 text-xs mt-3">
-                Trusted by PG owners across India 🇮🇳
+                Connecting student tenants and accommodation owners directly 🇮🇳
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Auth Required Modal */}
       <AnimatePresence>
         {showAuthModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
-            onClick={() => setShowAuthModal(false)}
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={() => setShowAuthModal(false)}
           >
-            <motion.div
-              initial={{ scale: 0.9, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-              onClick={(e) => e.stopPropagation()}
+            <div onClick={(e) => e.stopPropagation()}
               className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border dark:border-gray-700 border-gray-200 dark:border-gray-700"
             >
               {/* Header with gradient */}
@@ -1392,8 +1373,8 @@ const AccommodationSearchPage: React.FC = () => {
                   Free to join · 1,000+ PGs listed · Trusted by students
                 </p>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
     </div>

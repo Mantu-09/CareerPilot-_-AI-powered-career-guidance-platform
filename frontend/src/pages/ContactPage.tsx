@@ -95,6 +95,14 @@ const ContactPage: React.FC = () => {
     {
       question: 'What is CareerPilot operating identity?',
       answer: `CareerPilot is an educational guidance resource operated by ${SITE_CONFIG.entityName} as an independent sole proprietorship.`
+    },
+    {
+      question: 'What are CareerPilot support hours and average response times?',
+      answer: `Our support desk operates Monday through Friday from 9:00 AM to 7:00 PM IST, and Saturday from 10:00 AM to 5:00 PM IST. We strive to review and reply to all student questions, counseling requests, and academic inquiries within 24 to 48 business hours via ${SITE_CONFIG.emails.primary}.`
+    },
+    {
+      question: 'How do I submit personal data access or correction requests?',
+      answer: `Under our Privacy Policy and relevant Indian data protection norms, you may request access, rectification, or withdrawal of consent for personal profile information by writing directly to our designated Privacy Desk at ${SITE_CONFIG.emails.privacy}.`
     }
   ];
 
@@ -114,12 +122,7 @@ const ContactPage: React.FC = () => {
         <div className="absolute bottom-10 left-10 w-40 h-40 bg-blue-400/20 rounded-full blur-3xl"></div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center text-white"
-          >
+          <div className="text-center text-white">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               Get in Touch
             </h1>
@@ -127,7 +130,7 @@ const ContactPage: React.FC = () => {
               Have questions? We'd love to hear from you. Send us a message 
               and we'll respond as soon as possible.
             </p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -136,25 +139,16 @@ const ContactPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-2"
-            >
+            <div className="lg:col-span-2">
               <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-8">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Send us a Message</h2>
                 
                 {isSubmitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="bg-green-50 dark:bg-green-900/30 rounded-xl p-6 text-center"
-                  >
+                  <div className="bg-green-50 dark:bg-green-900/30 rounded-xl p-6 text-center">
                     <CheckCircle className="w-12 h-12 mx-auto text-green-500 mb-4" />
                     <h3 className="text-xl font-semibold text-green-700 dark:text-green-300 mb-2">Message Sent!</h3>
                     <p className="text-green-600 dark:text-green-400">Thank you for reaching out. We'll get back to you within 24 hours.</p>
-                  </motion.div>
+                  </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid md:grid-cols-2 gap-6">
@@ -259,14 +253,10 @@ const ContactPage: React.FC = () => {
                   </form>
                 )}
               </div>
-            </motion.div>
+            </div>
 
             {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            <div>
               <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-8 mb-8">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-6">Contact Info</h2>
                 <div className="space-y-6">
@@ -305,7 +295,7 @@ const ContactPage: React.FC = () => {
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -328,13 +318,7 @@ const ContactPage: React.FC = () => {
       {/* FAQ Section */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
+          <div className="text-center mb-12">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 dark:bg-primary-900/40 text-primary-700 dark:text-primary-300 rounded-full text-sm mb-4">
               <HelpCircle className="w-4 h-4" />
               Frequently Asked Questions
@@ -342,18 +326,11 @@ const ContactPage: React.FC = () => {
             <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
               Common Questions
             </h2>
-          </motion.div>
+          </div>
 
           <div className="space-y-4">
             {faqs.map((faq, index) => (
-              <motion.details open
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-soft group"
-              >
+              <details open key={index} className="bg-white dark:bg-gray-800 rounded-xl shadow-soft group">
                 <summary className="flex items-center justify-between p-6 cursor-pointer list-none">
                   <span className="font-semibold text-gray-800 dark:text-gray-100">{faq.question}</span>
                   <span className="text-primary-600 dark:text-primary-400 group-open:rotate-180 transition-transform">
@@ -365,7 +342,7 @@ const ContactPage: React.FC = () => {
                 <div className="px-6 pb-6 text-gray-600 dark:text-gray-300">
                   {faq.answer}
                 </div>
-              </motion.details>
+              </details>
             ))}
           </div>
         </div>
@@ -375,13 +352,7 @@ const ContactPage: React.FC = () => {
       <section className="py-20 bg-gray-100 dark:bg-gray-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center"
-            >
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center">
               <MessageCircle className="w-12 h-12 mx-auto text-primary-600 dark:text-primary-400 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Live Chat Support</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -390,15 +361,9 @@ const ContactPage: React.FC = () => {
               <button className="btn-primary">
                 Start Chat
               </button>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center"
-            >
+            <div className="bg-white dark:bg-gray-800 rounded-2xl p-8 text-center">
               <Phone className="w-12 h-12 mx-auto text-secondary-600 dark:text-secondary-400 mb-4" />
               <h3 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">Call Us</h3>
               <p className="text-gray-600 dark:text-gray-400 mb-6">
@@ -407,7 +372,7 @@ const ContactPage: React.FC = () => {
               <a href={`tel:${SITE_CONFIG.phoneRaw}`} className="btn-teal">
                 {SITE_CONFIG.phone}
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

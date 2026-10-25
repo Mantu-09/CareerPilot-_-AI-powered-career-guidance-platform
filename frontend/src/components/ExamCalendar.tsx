@@ -23,15 +23,7 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className={`group relative bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 p-4 hover:shadow-md transition-all duration-200 ${
-        isPast ? 'opacity-50 border-gray-100 dark:border-gray-800' :
-        isUrgent ? 'border-red-200 dark:border-red-800/50 shadow-sm' :
-        'border-gray-100 dark:border-gray-700'
-      }`}
-    >
+    <div className={`group relative bg-white dark:bg-gray-800 rounded-2xl border dark:border-gray-700 p-4 hover:shadow-md transition-all duration-200 ${ isPast ? 'opacity-50 border-gray-100 dark:border-gray-800' : isUrgent ? 'border-red-200 dark:border-red-800/50 shadow-sm' : 'border-gray-100 dark:border-gray-700' }`}>
       {/* Urgency glow for very close exams */}
       {days >= 0 && days <= 7 && (
         <div className="absolute inset-0 rounded-2xl bg-red-500/5 pointer-events-none" />
@@ -99,7 +91,7 @@ const ExamCard: React.FC<{ exam: ExamEvent }> = ({ exam }) => {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

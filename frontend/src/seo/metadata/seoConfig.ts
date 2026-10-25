@@ -447,7 +447,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
         skills: ['JavaScript', 'Python', 'Java', 'Communication']
       }),
       getJobPostingSchema({
-        title: 'Marketing Internship — Summer 2025',
+        title: 'Marketing Internship — Summer Session',
         description: 'Paid summer internship for marketing students. Build real-world experience in digital marketing, SEO, and content creation.',
         employmentType: 'INTERN',
         companyName: 'CareerPilot Partner Network',

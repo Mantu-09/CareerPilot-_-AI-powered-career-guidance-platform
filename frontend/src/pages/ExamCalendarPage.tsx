@@ -629,17 +629,25 @@ const ExamCalendarPage: React.FC = () => {
       {/* Hero Header */}
       <div className="bg-gradient-to-r from-primary-700 via-blue-700 to-indigo-700 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
+          <div>
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 bg-white dark:bg-gray-800/20 rounded-2xl flex items-center justify-center">
                 <Calendar className="w-7 h-7 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Exam Calendar 2025</h1>
+                <h1 className="text-3xl font-bold">Entrance Exam Calendar</h1>
                 <p className="text-blue-200 text-sm">
-                  All major Indian entrance exams â€” dates, deadlines, and key facts
+                  All major Indian entrance exams — dates, deadlines, and key facts
                 </p>
               </div>
+            </div>
+
+            {/* Official Confirmation Notice */}
+            <div className="mt-4 p-4 bg-white/10 backdrop-blur rounded-xl border border-white/20 text-xs sm:text-sm text-blue-100 flex items-start gap-3 max-w-3xl">
+              <Info className="w-5 h-5 text-yellow-300 flex-shrink-0 mt-0.5" />
+              <p>
+                <strong>Important Notice:</strong> Dates are indicative; always confirm on the official exam website before registering or making travel arrangements. Official links to conducting bodies are listed on each exam card below.
+              </p>
             </div>
 
             {/* Stats */}
@@ -650,22 +658,16 @@ const ExamCalendarPage: React.FC = () => {
                 { label: 'Upcoming (6mo)', value: EXAM_DATA.filter(e => getDaysUntil(e.examDate) >= 0 && getDaysUntil(e.examDate) <= 180).length.toString(), icon: <Clock className="w-5 h-5" /> },
                 { label: 'Nearest Exam', value: filteredExams.find(e => getDaysUntil(e.examDate) > 0)?.shortName || 'â€”', icon: <Bell className="w-5 h-5" /> },
               ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * i }}
-                  className="bg-white dark:bg-gray-800/10 backdrop-blur rounded-xl p-4"
-                >
+                <div key={i} className="bg-white dark:bg-gray-800/10 backdrop-blur rounded-xl p-4">
                   <div className="flex items-center gap-2 text-blue-200 mb-1">
                     {stat.icon}
                     <span className="text-xs">{stat.label}</span>
                   </div>
                   <p className="text-xl font-bold truncate">{stat.value}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -761,14 +763,7 @@ const ExamCalendarPage: React.FC = () => {
 
                 return (
                   <React.Fragment key={exam.id}>
-                    <motion.div
-                    layout
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ delay: Math.min(i * 0.03, 0.3) }}
-                    className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 ${colors.border} overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group`}
-                    onClick={() => setSelectedExam(exam)}
+                    <div className={`bg-white dark:bg-gray-800 rounded-2xl shadow-soft border dark:border-gray-700 ${colors.border} overflow-hidden cursor-pointer hover:shadow-lg hover:-translate-y-1 transition-all duration-200 group`} onClick={() => setSelectedExam(exam)}
                   >
                     {/* Color bar */}
                     <div className={`h-1.5 ${colors.bg}`} />
@@ -850,7 +845,7 @@ const ExamCalendarPage: React.FC = () => {
                         </a>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                     {/* In-feed ad after every 8th exam card */}
                     {(i + 1) % 8 === 0 && (
                       <div className="col-span-1 sm:col-span-2 lg:col-span-3">
@@ -878,7 +873,7 @@ const ExamCalendarPage: React.FC = () => {
         {viewMode === 'timeline' && (
           <div className="space-y-8">
             {Object.entries(examsByMonth).map(([month, exams]) => (
-              <motion.div key={month} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+              <div key={month}>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center flex-shrink-0">
                     <Calendar className="w-5 h-5 text-white" />
@@ -913,7 +908,7 @@ const ExamCalendarPage: React.FC = () => {
                     );
                   })}
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         )}
@@ -923,20 +918,9 @@ const ExamCalendarPage: React.FC = () => {
       <AnimatePresence>
         {selectedExam && (
           <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50"
-              onClick={() => setSelectedExam(null)}
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50" onClick={() => setSelectedExam(null)}
             />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              transition={{ type: 'spring', damping: 25 }}
-              className="fixed inset-x-4 top-12 bottom-12 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-auto"
-            >
+            <div className="fixed inset-x-4 top-12 bottom-12 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-50 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-auto">
               {(() => {
                 const exam = selectedExam;
                 const colors = COLOR_MAP[exam.color] || COLOR_MAP.gray;
@@ -1062,7 +1046,7 @@ const ExamCalendarPage: React.FC = () => {
                   </>
                 );
               })()}
-            </motion.div>
+            </div>
           </>
         )}
       </AnimatePresence>

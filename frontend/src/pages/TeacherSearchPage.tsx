@@ -437,12 +437,7 @@ const TeacherSearchPage: React.FC = () => {
       <section className="bg-gradient-to-br from-primary-600 via-primary-700 to-blue-800 py-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-pattern opacity-10"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center text-white"
-          >
+          <div className="text-center text-white">
             {/* Tab Switcher */}
             <div className="flex justify-center gap-4 mb-6">
               <button
@@ -569,7 +564,7 @@ const TeacherSearchPage: React.FC = () => {
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -613,12 +608,7 @@ const TeacherSearchPage: React.FC = () => {
           <div className="flex flex-col lg:flex-row gap-8">
             {/* Filters Sidebar - Teachers */}
             {activeTab === 'teachers' && (
-              <motion.aside
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-                className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
-              >
+              <aside className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}>
               <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                 <div className="flex items-center justify-between mb-6">
                   <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
@@ -677,17 +667,12 @@ const TeacherSearchPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-              </motion.aside>
+              </aside>
             )}
 
             {/* Filters Sidebar - Coaching */}
             {activeTab === 'coaching' && (
-              <motion.aside
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5 }}
-                className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}
-              >
+              <aside className={`lg:w-72 ${showFilters ? 'block' : 'hidden lg:block'}`}>
                 <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft p-6 sticky top-24">
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-semibold text-gray-800 dark:text-gray-100 flex items-center gap-2">
@@ -761,7 +746,7 @@ const TeacherSearchPage: React.FC = () => {
                     </div>
                   </div>
                 </div>
-              </motion.aside>
+              </aside>
             )}
 
             {/* Results Grid - Teachers */}
@@ -810,12 +795,7 @@ const TeacherSearchPage: React.FC = () => {
                   <div className="grid md:grid-cols-2 gap-6">
                     {filteredTeachers.map((teacher, index) => (
                       <React.Fragment key={teacher.id}>
-                      <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.1 }}
-                        className="card-hover overflow-hidden !p-0 cursor-pointer"
-                        onClick={() => setSelectedTeacher(teacher)}
+                      <div className="card-hover overflow-hidden !p-0 cursor-pointer" onClick={() => setSelectedTeacher(teacher)}
                       >
                         {/* Cover Photo Banner */}
                         <div className="relative h-28 w-full">
@@ -967,7 +947,7 @@ const TeacherSearchPage: React.FC = () => {
                           </a>
                         </div>
                         </div>
-                      </motion.div>
+                      </div>
                         {/* In-feed ad after every 8th teacher — spans both columns */}
                         {(index + 1) % 8 === 0 && (
                           <div className="md:col-span-2">
@@ -1019,13 +999,7 @@ const TeacherSearchPage: React.FC = () => {
                 ) : (
                   <div className="grid gap-6">
                     {filteredInstitutes.map((institute, index) => (
-                      <motion.div
-                        key={institute.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: index * 0.05 }}
-                        className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all cursor-pointer"
-                        onClick={() => setSelectedInstitute(institute)}
+                      <div key={institute.id} className="bg-white dark:bg-gray-800 rounded-2xl shadow-soft overflow-hidden hover:shadow-xl dark:shadow-gray-900/40 transition-all cursor-pointer" onClick={() => setSelectedInstitute(institute)}
                       >
                         <div className="flex flex-col md:flex-row">
                           {/* Image / Logo */}
@@ -1164,7 +1138,7 @@ const TeacherSearchPage: React.FC = () => {
                             </div>
                           </div>
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
                   </div>
                 )}
@@ -1177,11 +1151,7 @@ const TeacherSearchPage: React.FC = () => {
       {/* Teacher Detail Modal */}
       {selectedTeacher && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-          >
+          <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             {/* Cover Photo Banner in Modal */}
             <div className="relative h-36 w-full">
               {selectedTeacher.cover_image ? (
@@ -1297,12 +1267,7 @@ const TeacherSearchPage: React.FC = () => {
                   </div>
 
                   {showReviewForm && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="space-y-4"
-                    >
+                    <div className="space-y-4">
                       {/* Star Rating */}
                       <div>
                         <label className="block text-sm text-gray-600 dark:text-gray-300 mb-2">Your Rating</label>
@@ -1367,7 +1332,7 @@ const TeacherSearchPage: React.FC = () => {
                           </>
                         )}
                       </button>
-                    </motion.div>
+                    </div>
                   )}
                 </div>
 
@@ -1389,18 +1354,14 @@ const TeacherSearchPage: React.FC = () => {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
 
       {/* Coaching Institute Detail Modal */}
       {selectedInstitute && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto"
-          >
+          <div className="bg-white dark:bg-gray-800 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto">
             {/* Header Image */}
             <div className="relative h-48 bg-gradient-to-r from-primary-600 to-blue-600">
               {(selectedInstitute.cover_image || selectedInstitute.logo) ? (
@@ -1630,7 +1591,7 @@ const TeacherSearchPage: React.FC = () => {
                 )}
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       )}
     </div>

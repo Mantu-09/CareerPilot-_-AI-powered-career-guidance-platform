@@ -418,29 +418,14 @@ const JobsPage: React.FC = () => {
       <section className="bg-gradient-to-br from-indigo-900 via-indigo-800 to-purple-900 text-white py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl md:text-5xl font-bold mb-4"
-            >
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Find Your Dream Career
-            </motion.h1>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="text-xl text-indigo-200 mb-8"
-            >
+            </h1>
+            <p className="text-xl text-indigo-200 mb-8">
               Discover internships and job opportunities from top companies
-            </motion.p>
+            </p>
 
-            <motion.form
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              onSubmit={handleSearch}
-              className="flex flex-col md:flex-row gap-4"
-            >
+            <form onSubmit={handleSearch} className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                 <input
@@ -458,14 +443,9 @@ const JobsPage: React.FC = () => {
                 <Search size={20} />
                 Search Jobs
               </button>
-            </motion.form>
+            </form>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-wrap justify-center gap-8 mt-8"
-            >
+            <div className="flex flex-wrap justify-center gap-8 mt-8">
               <div className="flex items-center gap-2">
                 <Briefcase className="text-indigo-300" />
                 <span className="text-lg">{jobs.length}+ Active Jobs</span>
@@ -478,7 +458,7 @@ const JobsPage: React.FC = () => {
                 <GraduationCap className="text-indigo-300" />
                 <span className="text-lg">Internships Available</span>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -616,12 +596,7 @@ const JobsPage: React.FC = () => {
                     </h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {featuredJobs.slice(0, 4).map(job => (
-                        <motion.div
-                          key={job.id}
-                          initial={{ opacity: 0, y: 20 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-2 border-indigo-200 dark:border-indigo-800 rounded-xl p-6 hover:shadow-lg transition-all cursor-pointer"
-                          onClick={() => handleViewJob(job)}
+                        <div key={job.id} className="bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 border-2 border-indigo-200 dark:border-indigo-800 rounded-xl p-6 hover:shadow-lg transition-all cursor-pointer" onClick={() => handleViewJob(job)}
                         >
                           <div className="flex items-start justify-between mb-3">
                             <div className="flex items-center gap-3">
@@ -656,7 +631,7 @@ const JobsPage: React.FC = () => {
                             <span className="flex items-center gap-1"><MapPin size={14} />{job.location}</span>
                             <span className="flex items-center gap-1"><IndianRupee size={14} />{formatSalary(job.salaryMin, job.salaryMax, job.salaryType, job.currency)}</span>
                           </div>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -733,12 +708,7 @@ const JobsPage: React.FC = () => {
                   <div className="space-y-3">
                     {jobs.map((job, jobIndex) => (
                       <React.Fragment key={job.id}>
-                        <motion.div
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: jobIndex * 0.03 }}
-                          className={`group bg-white dark:bg-gray-800 rounded-xl border border-transparent hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm hover:shadow-md transition-all cursor-pointer ${isApplied(job.id) ? 'border-l-4 border-l-green-500' : job.isUrgent ? 'border-l-4 border-l-red-500' : job.isFeatured ? 'border-l-4 border-l-yellow-400' : ''}`}
-                          onClick={() => handleViewJob(job)}
+                        <div className={`group bg-white dark:bg-gray-800 rounded-xl border border-transparent hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm hover:shadow-md transition-all cursor-pointer ${isApplied(job.id) ? 'border-l-4 border-l-green-500' : job.isUrgent ? 'border-l-4 border-l-red-500' : job.isFeatured ? 'border-l-4 border-l-yellow-400' : ''}`} onClick={() => handleViewJob(job)}
                         >
                           <div className="p-4">
                             {/* Row 1: Logo + Title + Badges + Actions */}
@@ -829,7 +799,7 @@ const JobsPage: React.FC = () => {
                               </div>
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                         {(jobIndex + 1) % 8 === 0 && (
                           <AdBannerAuto adSlot="1918328690" className="my-4" />
                         )}
@@ -841,12 +811,7 @@ const JobsPage: React.FC = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {jobs.map((job, jobIndex) => (
                       <React.Fragment key={job.id}>
-                        <motion.div
-                          initial={{ opacity: 0, scale: 0.97 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: jobIndex * 0.03 }}
-                          className={`group bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col ${isApplied(job.id) ? 'ring-1 ring-green-400' : ''}`}
-                          onClick={() => handleViewJob(job)}
+                        <div className={`group bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700/50 hover:border-indigo-200 dark:hover:border-indigo-800 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col ${isApplied(job.id) ? 'ring-1 ring-green-400' : ''}`} onClick={() => handleViewJob(job)}
                         >
                           <div className="p-4 flex-1 flex flex-col">
                             {/* Header */}
@@ -935,7 +900,7 @@ const JobsPage: React.FC = () => {
                               )}
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                         {(jobIndex + 1) % 8 === 0 && (
                           <div className="col-span-full">
                             <AdBannerAuto adSlot="1918328690" className="my-4" />
@@ -972,12 +937,7 @@ const JobsPage: React.FC = () => {
               ) : (
                 <div className="space-y-4">
                   {myApplications.map(app => (
-                    <motion.div
-                      key={app.id}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6"
-                    >
+                    <div key={app.id} className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex items-start gap-4 flex-1 min-w-0">
                           <div className="w-12 h-12 rounded-lg bg-indigo-100 dark:bg-indigo-900/40 flex items-center justify-center flex-shrink-0">
@@ -1033,7 +993,7 @@ const JobsPage: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
               )}
@@ -1045,20 +1005,9 @@ const JobsPage: React.FC = () => {
       {/* ── Modern Job Details Modal ── */}
       <AnimatePresence>
         {showJobModal && selectedJob && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-16 sm:p-4"
-            onClick={() => setShowJobModal(false)}
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-end sm:items-center justify-center z-50 pb-16 sm:p-4" onClick={() => setShowJobModal(false)}
           >
-            <motion.div
-              initial={{ scale: 0.96, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0, y: 20 }}
-              transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-              className="bg-white dark:bg-gray-900 rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[95vh] sm:max-h-[92vh] overflow-hidden flex flex-col shadow-2xl"
-              onClick={e => e.stopPropagation()}
+            <div className="bg-white dark:bg-gray-900 rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[95vh] sm:max-h-[92vh] overflow-hidden flex flex-col shadow-2xl" onClick={e => e.stopPropagation()}
             >
               {/* ── Top action bar ── */}
               <div className="flex items-center justify-between px-5 py-3 border-b border-gray-100 dark:border-gray-800 bg-white dark:bg-gray-900 flex-shrink-0">
@@ -1572,28 +1521,16 @@ const JobsPage: React.FC = () => {
                   </div>
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
 
       {/* ── 2-Step Apply Modal ── */}
       <AnimatePresence>
         {showApplyModal && applyingJob && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-            onClick={handleApplyLater}
-          >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0, y: 20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.92, opacity: 0, y: 20 }}
-              transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden"
-              onClick={e => e.stopPropagation()}
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4" onClick={handleApplyLater}>
+            <div className="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}
             >
               {/* Modal Header */}
               <div className="relative bg-gradient-to-br from-indigo-600 to-indigo-700 p-6 text-white">
@@ -1620,13 +1557,7 @@ const JobsPage: React.FC = () => {
               {/* Step content */}
               <AnimatePresence mode="wait">
                 {applyStep === 'redirect' && (
-                  <motion.div
-                    key="redirect"
-                    initial={{ opacity: 0, x: -16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -16 }}
-                    className="p-6"
-                  >
+                  <div key="redirect" className="p-6">
                     <p className="text-gray-600 dark:text-gray-300 text-sm mb-5 leading-relaxed">
                       This job is directly hosted on <strong className="text-gray-900 dark:text-white">{applyingJob.company}</strong>'s career page. Click below to visit their portal and submit your application there.
                     </p>
@@ -1653,17 +1584,11 @@ const JobsPage: React.FC = () => {
                         Cancel
                       </button>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
 
                 {applyStep === 'confirm' && (
-                  <motion.div
-                    key="confirm"
-                    initial={{ opacity: 0, x: 16 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: 16 }}
-                    className="p-6"
-                  >
+                  <div key="confirm" className="p-6">
                     <div className="text-center mb-6">
                       <div className="w-16 h-16 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="text-green-500" size={32} />
@@ -1711,11 +1636,11 @@ const JobsPage: React.FC = () => {
                         Not yet — I'll apply later
                       </button>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
               </AnimatePresence>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
       </AnimatePresence>
     </>
