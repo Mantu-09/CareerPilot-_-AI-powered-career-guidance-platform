@@ -307,8 +307,8 @@ const PapersPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Category Cards */}
-        <div className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
+        {/* Category Cards (Live Data Dynamic Region) */}
+        <div data-dynamic-region="true" className="max-w-6xl mx-auto px-4 -mt-12 relative z-10">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* School Board Exams */}

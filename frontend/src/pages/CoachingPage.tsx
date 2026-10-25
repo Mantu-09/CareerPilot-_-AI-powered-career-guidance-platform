@@ -997,6 +997,7 @@ const CoachingPage: React.FC = () => {
           </AnimatePresence>
 
           {/* Loading State */}
+          <div data-dynamic-region="true">
           {loading ? (
             <div className="flex items-center justify-center py-20">
               <div className="animate-spin rounded-full h-12 w-12 border-4 border-purple-600 border-t-transparent"></div>
@@ -1068,6 +1069,7 @@ const CoachingPage: React.FC = () => {
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
 

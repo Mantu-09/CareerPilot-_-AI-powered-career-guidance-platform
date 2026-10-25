@@ -1259,14 +1259,15 @@ const HomeTutorSearchPage: React.FC = () => {
             {/* Results Header */}
             <div className="flex items-center justify-between mb-6">
               <div>
-                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100">
+                <h2 data-dynamic-region="true" className="text-xl font-bold text-gray-800 dark:text-gray-100">
                   {loading ? 'Searching...' : `${pagination.total} Tutors Found`}
                 </h2>
                 <p className="text-gray-500 dark:text-gray-400 text-sm">Verified home tutors in your area</p>
               </div>
             </div>
 
-            {/* Tutors Grid */}
+            {/* Tutors Grid (Live Data Dynamic Region) */}
+            <div data-dynamic-region="true">
             {loading ? (
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {[...Array(6)].map((_, i) => (
@@ -1324,6 +1325,7 @@ const HomeTutorSearchPage: React.FC = () => {
                 ))}
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>

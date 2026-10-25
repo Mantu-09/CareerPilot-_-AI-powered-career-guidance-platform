@@ -25,6 +25,15 @@ import GuideCategoryPage from './pages/guides/GuideCategoryPage';
 import GuideArticlePage from './pages/guides/GuideArticlePage';
 import PapersPage from './pages/PapersPage';
 import FeedbackPage from './pages/FeedbackPage';
+import ExamCalendarPage from './pages/ExamCalendarPage';
+import JobsPage from './pages/JobsPage';
+import NotesPage from './pages/NotesPage';
+import NotesStreamPage from './pages/NotesStreamPage';
+import PapersCategoryPage from './pages/PapersCategoryPage';
+import CoachingPage from './pages/CoachingPage';
+import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
+import PaperRequestBoardPage from './pages/PaperRequestBoardPage';
+import { AccommodationSearchPage } from './pages/accommodation';
 
 // Lazy loaded portal / authenticated / secondary pages
 const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
@@ -45,7 +54,6 @@ const AIChatPage = lazy(() => import('./pages/AIChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
-const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
 const DashboardPage = lazy(() => import('./pages/DashboardPage'));
@@ -53,17 +61,9 @@ const SharedRoadmapPage = lazy(() => import('./pages/SharedRoadmapPage'));
 const StudyGroupCreatePage = lazy(() => import('./pages/StudyGroupCreatePage'));
 const StudyGroupJoinPage = lazy(() => import('./pages/StudyGroupJoinPage'));
 const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
-const ExamCalendarPage = lazy(() => import('./pages/ExamCalendarPage'));
-const PaperRequestBoardPage = lazy(() => import('./pages/PaperRequestBoardPage'));
 
-// Handwritten Notes
-const NotesPage = lazy(() => import('./pages/NotesPage'));
-const NotesStreamPage = lazy(() => import('./pages/NotesStreamPage'));
+// Handwritten Notes (viewers / modals remain lazy)
 const NoteViewerPage = lazy(() => import('./pages/NoteViewerPage'));
-
-const AccommodationSearchPage = lazy(() =>
-  import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
-);
 const PropertyDetailPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.PropertyDetailPage }))
 );
@@ -79,10 +79,7 @@ const ConnectionRequestsPage = lazy(() => import('./pages/accommodation/Connecti
 const ChatPage = lazy(() => import('./pages/accommodation/ChatPage'));
 const EditRentMateProfile = lazy(() => import('./pages/accommodation/EditRentMateProfile'));
 
-const JobsPage = lazy(() => import('./pages/JobsPage'));
-const CoachingPage = lazy(() => import('./pages/CoachingPage'));
 
-const HomeTutorSearchPage = lazy(() => import('./pages/HomeTutorSearchPage'));
 const HomeTutorOnboarding = lazy(() => import('./pages/HomeTutorOnboarding'));
 const HomeTutorProfilePage = lazy(() => import('./pages/HomeTutorProfilePage'));
 
@@ -104,7 +101,7 @@ const CounselorLayout = lazy(() =>
 const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
   '/':              () => Promise.resolve(),
   '/ai-chat':       () => import('./pages/AIChatPage'),
-  '/exam-calendar': () => import('./pages/ExamCalendarPage'),
+  '/exam-calendar': () => Promise.resolve(),
   '/dashboard':     () => import('./pages/DashboardPage'),
   '/profile':       () => import('./pages/ProfilePage'),
   '/colleges':      () => import('./pages/CollegesPage'),
@@ -113,8 +110,8 @@ const PREFETCH_MAP: Record<string, () => Promise<unknown>> = {
   '/counselors':    () => import('./pages/CounselorSearchPage'),
   '/study-planner': () => import('./pages/StudyPlannerPage'),
   '/assessment':    () => import('./pages/AssessmentPage'),
-  '/accommodation': () => import('./pages/accommodation/AccommodationSearchPage' as any),
-  '/jobs':          () => import('./pages/JobsPage'),
+  '/accommodation': () => Promise.resolve(),
+  '/jobs':          () => Promise.resolve(),
 };
 
 /**

@@ -365,6 +365,7 @@ const PaperRequestBoardPage: React.FC = () => {
         </div>
 
         {/* Requests Grid */}
+        <div data-dynamic-region="true">
         {isLoading ? (
           <div className="grid sm:grid-cols-2 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -504,6 +505,7 @@ const PaperRequestBoardPage: React.FC = () => {
             )}
           </>
         )}
+        </div>
       </div>
 
       {/* ─── New Request Modal ─────────────────────────────────────────────── */}
