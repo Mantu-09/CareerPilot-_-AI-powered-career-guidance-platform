@@ -141,13 +141,13 @@ const AboutPage: React.FC = () => {
               </p>
               <p className="text-gray-600 dark:text-gray-300 mb-6">
                 CareerPilot was founded to change this. We combine cutting-edge technology 
-                with expert human guidance to help students discover their true calling and 
+                with human mentorship and guidance to help students discover their true calling and 
                 navigate their career journey with confidence.
               </p>
               <div className="space-y-3">
                 {[
                   'Scientific career assessments',
-                  'Personalized guidance from certified counselors',
+                  'Personalized guidance from qualified counselors',
                   'AI-powered career matching',
                   'Affordable and accessible to all'
                 ].map((item, index) => (

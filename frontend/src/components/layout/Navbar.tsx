@@ -1,4 +1,3 @@
-import { getPublishedGuides } from '../../content/guides';
 import React, { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
@@ -73,7 +72,7 @@ const menuConfig = {
         items: [
           { to: '/papers',        icon: FileQuestion, label: 'Question Papers', description: 'Previous year papers',       badge: null },
           { to: '/study-planner', icon: BookMarked,   label: 'Study Materials', description: 'Curated study content',      badge: null },
-          { to: '/teachers',      icon: Lightbulb,    label: 'Expert Tips',     description: 'Learning strategies',        badge: null },
+          { to: '/teachers',      icon: Lightbulb,    label: 'Study Tips',     description: 'Learning strategies',        badge: null },
         ],
       },
       {
@@ -111,7 +110,7 @@ const menuConfig = {
       {
         title: 'ADMISSION HELP',
         items: [
-          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Expert guidance', badge: null },
+          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Guidance', badge: null },
           { to: '/assessment', icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
         ],
       },
@@ -134,7 +133,7 @@ const Navbar: React.FC = () => {
     if (SHOW_EMPTY_NAV) return false;
     if (!path) return false;
     if (path.startsWith('/colleges')) return true;
-    if (path === '/teachers' || path === '/counselors' || path === '/roadmaps' || path === '/faq') return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
     return false;
   };
 
@@ -142,8 +141,7 @@ const Navbar: React.FC = () => {
     ? (['services', 'resources', 'colleges'] as const)
     : (['services', 'resources'] as const);
 
-  const publishedGuides = getPublishedGuides();
-  const showGuidesHub = publishedGuides.length >= 8 || import.meta.env?.VITE_DEV_PUBLISH_ALL === 'true';
+  const showGuidesHub = true;
 
   const [isOpen, setIsOpen]               = useState(false);
   const [activeMenu, setActiveMenu]       = useState<string | null>(null);
