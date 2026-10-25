@@ -505,6 +505,9 @@ const JobsPage: React.FC = () => {
               <p>
                 <strong>Accuracy &amp; Employer Verification:</strong> Job postings are curated from public corporate career pages, verified recruiting partners, and direct employer submissions. CareerPilot never charges candidates any fees for job placement or interview scheduling. For questions or employer listing inquiries, contact our support team.
               </p>
+              <p>
+                <strong>Guidelines for Freshers:</strong> Ensure your resume highlights real academic coursework projects, GitHub or portfolio repositories, and tangible skills rather than generic objective statements. Always verify company communications originate from official corporate email domains, and report any suspicious recruitment activity immediately to our support desk.
+              </p>
             </div>
           </div>
         </div>

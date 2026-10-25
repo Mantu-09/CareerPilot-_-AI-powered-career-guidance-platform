@@ -133,7 +133,7 @@ const TermsOfServicePage: React.FC = () => {
                   <li>Provide accurate, current, and complete registration information</li>
                   <li>Maintain and update your information to keep it accurate</li>
                   <li>Keep your password confidential and not share it with others</li>
-                  <li>Notify us immediately of any unauthorized account access at <a href="mailto:support@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">support@careerpilot.software</a></li>
+                  <li>Notify us immediately of any unauthorized account access at <a href={`mailto:${SITE_CONFIG.emails.support}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.support}</a></li>
                   <li>Accept responsibility for all activity that occurs under your account</li>
                   <li>Not create multiple accounts to circumvent bans or restrictions</li>
                 </ul>
@@ -203,7 +203,7 @@ const TermsOfServicePage: React.FC = () => {
                 </ul>
                 <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl p-4 mt-3">
                   <h4 className="font-semibold text-green-900 dark:text-green-200 mb-1">Refund Policy</h4>
-                  <p>Refund requests must be made within 7 days of purchase. Session bookings with teachers or counselors that have been completed are non-refundable. For disputes, contact <a href="mailto:billing@careerpilot.software" className="text-primary-600 dark:text-primary-400 hover:underline">billing@careerpilot.software</a>.</p>
+                  <p>Refund requests must be made within 7 days of purchase. Session bookings with teachers or counselors that have been completed are non-refundable. For disputes, contact <a href={`mailto:${SITE_CONFIG.emails.billing}`} className="text-primary-600 dark:text-primary-400 hover:underline">{SITE_CONFIG.emails.billing}</a>.</p>
                 </div>
               </div>
             </section>

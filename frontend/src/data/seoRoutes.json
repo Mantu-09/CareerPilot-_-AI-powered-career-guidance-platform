@@ -4,7 +4,7 @@
     "title": "CareerPilot | AI Career Guidance for Students",
     "description": "Get AI-powered career guidance for Indian students. Explore colleges, tutors, assessments, study plans, and jobs on one platform.",
     "h1": "AI-Powered Career Guidance for Indian Students",
-    "bodyContent": "\n      <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage — from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>\n      <h2>What You Can Do on CareerPilot</h2>\n      <ul>\n        <li><a href=\"/colleges\">Explore colleges</a> by course, fees, location, and placements</li>\n        <li><a href=\"/counselors\">Explore career counseling</a> for personalised guidance</li>\n        <li><a href=\"/exam-calendar\">Track exam dates</a> for JEE, NEET, CAT, GATE, UPSC, and 50+ exams</li>\n        <li><a href=\"/papers\">Download previous year question papers</a> for major Indian exams</li>\n        <li><a href=\"/teachers\">Browse academic resources</a> by subject and class</li>\n        <li><a href=\"/accommodation\">Search student PGs and hostels</a> near your college</li>\n        <li><a href=\"/jobs\">Explore internships and entry-level jobs</a> for freshers</li>\n        <li><a href=\"/coaching\">Compare coaching institutes</a> for JEE, NEET, UPSC, CAT, SSC</li>\n      </ul>"
+    "bodyContent": "\n      <p>CareerPilot is an AI-powered career guidance platform designed for Indian students. We help students at every stage \u2014 from stream selection after Class 10, to college admissions, exam preparation, and first job placement.</p>\n      <h2>What You Can Do on CareerPilot</h2>\n      <ul>\n        <li><a href=\"/colleges\">Explore colleges</a> by course, fees, location, and placements</li>\n        <li><a href=\"/counselors\">Explore career counseling</a> for personalised guidance</li>\n        <li><a href=\"/exam-calendar\">Track exam dates</a> for JEE, NEET, CAT, GATE, UPSC, and 50+ exams</li>\n        <li><a href=\"/papers\">Download previous year question papers</a> for major Indian exams</li>\n        <li><a href=\"/teachers\">Browse academic resources</a> by subject and class</li>\n        <li><a href=\"/accommodation\">Search student PGs and hostels</a> near your college</li>\n        <li><a href=\"/jobs\">Explore internships and entry-level jobs</a> for freshers</li>\n        <li><a href=\"/coaching\">Compare coaching institutes</a> for JEE, NEET, UPSC, CAT, SSC</li>\n      </ul>"
   },
   {
     "path": "/colleges",
@@ -18,35 +18,36 @@
     "title": "Teacher Directory | Find Qualified Tutors Near You",
     "description": "Discover qualified tutors by subject, class, and city. Compare profiles, ratings, and fees before booking.",
     "h1": "Find Qualified Teachers and Tutors Near You",
-    "bodyContent": "\n      <p>Browse CareerPilot's directory of qualified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read student reviews and compare fees before booking.</p>\n      <h2>Popular Subjects</h2>\n      <ul>\n        <li>Mathematics, Physics, Chemistry for Class 10–12 and JEE</li>\n        <li>Biology for NEET preparation</li>\n        <li>English, Hindi, and regional language tutors</li>\n        <li>Computer Science and coding tutors</li>\n        <li>Economics and Commerce for CA foundation</li>\n      </ul>"
+    "bodyContent": "\n      <p>Browse CareerPilot's directory of qualified teachers and tutors. Search by subject, class level, city, and teaching mode (online or home tuition). Read student reviews and compare fees before booking.</p>\n      <h2>Popular Subjects</h2>\n      <ul>\n        <li>Mathematics, Physics, Chemistry for Class 10\u201312 and JEE</li>\n        <li>Biology for NEET preparation</li>\n        <li>English, Hindi, and regional language tutors</li>\n        <li>Computer Science and coding tutors</li>\n        <li>Economics and Commerce for CA foundation</li>\n      </ul>"
   },
   {
     "path": "/home-tutors",
     "title": "Home Tuition Finder | Home Tutors in India",
     "description": "Find dedicated home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.",
     "h1": "Find Home Tutors in Your City",
-    "bodyContent": "\n      <p>Connect with home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. Explore profiles and student reviews before booking.</p>\n      <h2>Why Choose Home Tuition?</h2>\n      <ul>\n        <li>Personalised attention in the comfort of your home</li>\n        <li>Flexible scheduling around your routine</li>\n        <li>Affordable rates compared to coaching centres</li>\n        <li>Subject-specific expertise for focused improvement</li>\n      </ul>"
+    "bodyContent": "\n      <p>Connect with home tutors who come to your doorstep. Find tutors for school subjects, board exam preparation, JEE, NEET, and more. Explore profiles and student reviews before booking.</p>\n      <h2>Why Choose Home Tuition?</h2>\n      <ul>\n        <li>Personalised attention in the comfort of your home</li>\n        <li>Flexible scheduling around your routine</li>\n        <li>Affordable rates compared to coaching centres</li>\n        <li>Subject-specific expertise for focused improvement</li>\n      </ul>",
+    "robots": "noindex, follow"
   },
   {
     "path": "/counselors",
     "title": "Counselor Connect | Book Career Counselors Online",
     "description": "Book career counselors for stream selection, college planning, and long-term career strategy.",
     "h1": "Book Career Counselors Online",
-    "bodyContent": "\n      <p>CareerPilot connects students with career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy — our counselors guide you at every step.</p>\n      <h2>What Our Counselors Help With</h2>\n      <ul>\n        <li>Stream selection after Class 10 and 12 (Science, Commerce, Arts)</li>\n        <li>College shortlisting for engineering, medicine, law, and management</li>\n        <li>Entrance exam strategy for JEE, NEET, CLAT, CAT, UPSC</li>\n        <li>Scholarship and financial aid guidance</li>\n        <li>Career path planning based on psychometric assessment results</li>\n        <li>Study abroad counseling — UK, US, Canada, Australia, Germany</li>\n        <li>Resume building and interview preparation for freshers</li>\n      </ul>\n      <h2>Why Choose CareerPilot Counselors?</h2>\n      <ul>\n        <li>Professional counselors for academic and entrance exam guidance</li>\n        <li>Book 1-on-1 sessions online from anywhere in India</li>\n        <li>Affordable pricing — sessions starting from ₹299</li>\n        <li>Specialised counselors for every stream and entrance exam</li>\n        <li>Post-session follow-up and action plan provided</li>\n      </ul>"
+    "bodyContent": "\n      <p>CareerPilot connects students with career counselors across India. Whether you need help with stream selection after Class 10, college planning for JEE or NEET qualifiers, or long-term career strategy \u2014 our counselors guide you at every step.</p>\n      <h2>What Our Counselors Help With</h2>\n      <ul>\n        <li>Stream selection after Class 10 and 12 (Science, Commerce, Arts)</li>\n        <li>College shortlisting for engineering, medicine, law, and management</li>\n        <li>Entrance exam strategy for JEE, NEET, CLAT, CAT, UPSC</li>\n        <li>Scholarship and financial aid guidance</li>\n        <li>Career path planning based on psychometric assessment results</li>\n        <li>Study abroad counseling \u2014 UK, US, Canada, Australia, Germany</li>\n        <li>Resume building and interview preparation for freshers</li>\n      </ul>\n      <h2>Why Choose CareerPilot Counselors?</h2>\n      <ul>\n        <li>Professional counselors for academic and entrance exam guidance</li>\n        <li>Book 1-on-1 sessions online from anywhere in India</li>\n        <li>Affordable pricing \u2014 sessions starting from \u20b9299</li>\n        <li>Specialised counselors for every stream and entrance exam</li>\n        <li>Post-session follow-up and action plan provided</li>\n      </ul>"
   },
   {
     "path": "/papers",
     "title": "Previous Year Papers | JEE, NEET, CUET, UPSC",
     "description": "Download previous year question papers for JEE, NEET, CUET, UPSC, and board exams with easy search filters.",
     "h1": "Download Previous Year Question Papers",
-    "bodyContent": "\n      <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>\n      <h2>Available Papers</h2>\n      <ul>\n        <li>JEE Main and Advanced (2010–2024)</li>\n        <li>NEET UG (2010–2024) with detailed solutions</li>\n        <li>CUET UG and PG entrance papers</li>\n        <li>GATE papers for all 29 branches</li>\n        <li>CAT, XAT, SNAP, NMAT management entrance papers</li>\n        <li>UPSC Civil Services Prelims and Mains papers</li>\n        <li>CBSE, ICSE, and state board Class 10 and 12 papers</li>\n      </ul>"
+    "bodyContent": "\n      <p>Access a comprehensive library of previous year question papers for all major Indian entrance exams and board exams. Download free PDFs with solutions and answer keys.</p>\n      <h2>Available Papers</h2>\n      <ul>\n        <li>JEE Main and Advanced (2010\u20132024)</li>\n        <li>NEET UG (2010\u20132024) with detailed solutions</li>\n        <li>CUET UG and PG entrance papers</li>\n        <li>GATE papers for all 29 branches</li>\n        <li>CAT, XAT, SNAP, NMAT management entrance papers</li>\n        <li>UPSC Civil Services Prelims and Mains papers</li>\n        <li>CBSE, ICSE, and state board Class 10 and 12 papers</li>\n      </ul>"
   },
   {
     "path": "/accommodation",
     "title": "FindPG | Student PG and Hostel Search in India",
     "description": "Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.",
     "h1": "Find Student PGs and Hostels Near Your College",
-    "bodyContent": "\n      <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>\n      <h2>Top Cities for Student Accommodation</h2>\n      <ul>\n        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>\n        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>\n        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>\n        <li>Pune — near COEP, Symbiosis, Fergusson College</li>\n        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>\n      </ul>"
+    "bodyContent": "\n      <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>\n      <h2>Top Cities for Student Accommodation</h2>\n      <ul>\n        <li>Delhi NCR \u2014 near DU, JNU, IIT Delhi, Jamia</li>\n        <li>Mumbai \u2014 near IIT Bombay, Mumbai University, TISS</li>\n        <li>Bengaluru \u2014 near IISc, IIM Bangalore, top IT colleges</li>\n        <li>Pune \u2014 near COEP, Symbiosis, Fergusson College</li>\n        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>\n      </ul>"
   },
   {
     "path": "/jobs",
@@ -60,27 +61,29 @@
     "title": "Coaching Institutes in India - Compare Exam Prep Centers",
     "description": "Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.",
     "h1": "Compare Coaching Institutes for JEE, NEET, UPSC, CAT",
-    "bodyContent": "\n      <p>Find and compare the coaching institutes near you. Read student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>\n      <h2>Top Coaching Categories</h2>\n      <ul>\n        <li>JEE Main and Advanced coaching — Kota, Delhi, Hyderabad</li>\n        <li>NEET UG coaching institutes across India</li>\n        <li>UPSC IAS coaching in Delhi and online</li>\n        <li>CAT, XAT, GMAT coaching for MBA aspirants</li>\n        <li>SSC CGL, CHSL, and Banking exam coaching</li>\n        <li>GATE coaching for engineering graduates</li>\n      </ul>"
+    "bodyContent": "\n      <p>Find and compare the coaching institutes near you. Read student reviews, compare batch sizes, fee structures, faculty profiles, and selection records before enrolling.</p>\n      <h2>Top Coaching Categories</h2>\n      <ul>\n        <li>JEE Main and Advanced coaching \u2014 Kota, Delhi, Hyderabad</li>\n        <li>NEET UG coaching institutes across India</li>\n        <li>UPSC IAS coaching in Delhi and online</li>\n        <li>CAT, XAT, GMAT coaching for MBA aspirants</li>\n        <li>SSC CGL, CHSL, and Banking exam coaching</li>\n        <li>GATE coaching for engineering graduates</li>\n      </ul>",
+    "robots": "noindex, follow"
   },
   {
     "path": "/exam-calendar",
     "title": "Exam Calendar 2025 | JEE, NEET, CAT, GATE, UPSC Dates",
     "description": "All important exam dates for JEE, NEET, CAT, GATE, CLAT, UPSC, NIFT, NDA 2025. Registration deadlines, exam schedule, and result dates in one place.",
-    "h1": "Exam Calendar 2025 — All Important Exam Dates",
-    "bodyContent": "\n      <p>Never miss an exam deadline. CareerPilot's exam calendar covers registration dates, exam schedules, admit card releases, and result announcements for 50+ major Indian competitive exams in 2025.</p>\n      <h2>Key Exams Tracked</h2>\n      <ul>\n        <li>JEE Main — January and April sessions</li>\n        <li>JEE Advanced — registration, exam, and result dates</li>\n        <li>NEET UG — application, exam, and counselling dates</li>\n        <li>CAT, XAT, SNAP, NMAT, IIFT for MBA admissions</li>\n        <li>GATE for M.Tech and PSU recruitment</li>\n        <li>UPSC Civil Services Prelims and Mains schedule</li>\n        <li>CLAT, AILET for law admissions</li>\n        <li>CUET for central university admissions</li>\n        <li>NDA, CDS for defence services</li>\n        <li>SSC CGL, CHSL, MTS examination calendar</li>\n      </ul>"
+    "h1": "Exam Calendar 2025 \u2014 All Important Exam Dates",
+    "bodyContent": "\n      <p>Never miss an exam deadline. CareerPilot's exam calendar covers registration dates, exam schedules, admit card releases, and result announcements for 50+ major Indian competitive exams in 2025.</p>\n      <h2>Key Exams Tracked</h2>\n      <ul>\n        <li>JEE Main \u2014 January and April sessions</li>\n        <li>JEE Advanced \u2014 registration, exam, and result dates</li>\n        <li>NEET UG \u2014 application, exam, and counselling dates</li>\n        <li>CAT, XAT, SNAP, NMAT, IIFT for MBA admissions</li>\n        <li>GATE for M.Tech and PSU recruitment</li>\n        <li>UPSC Civil Services Prelims and Mains schedule</li>\n        <li>CLAT, AILET for law admissions</li>\n        <li>CUET for central university admissions</li>\n        <li>NDA, CDS for defence services</li>\n        <li>SSC CGL, CHSL, MTS examination calendar</li>\n      </ul>"
   },
   {
     "path": "/paper-requests",
     "title": "Paper Request Board | Vote for Question Papers You Need",
     "description": "Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.",
-    "h1": "Request Missing Question Papers — Community Vote Board",
-    "bodyContent": "\n      <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>\n      <h2>How the Paper Request Board Works</h2>\n      <ul>\n        <li>Submit a request for any missing question paper — JEE, NEET, GATE, CAT, UPSC, board exams, university papers</li>\n        <li>Upvote existing requests to boost their priority in the upload queue</li>\n        <li>Get notified when your requested paper is uploaded</li>\n        <li>Completely free — no registration required to browse or request</li>\n      </ul>\n      <h2>Most Frequently Requested Papers</h2>\n      <ul>\n        <li>JEE Main and JEE Advanced previous year papers with solutions</li>\n        <li>NEET UG papers with detailed answer keys</li>\n        <li>GATE papers for all 29 engineering and science branches</li>\n        <li>CAT, XAT, SNAP management entrance exam papers</li>\n        <li>UPSC Civil Services IAS Prelims and Mains papers</li>\n        <li>State board Class 10 and Class 12 papers (CBSE, ICSE, Maharashtra, Tamil Nadu, UP Board, Rajasthan Board)</li>\n        <li>University semester exam papers (DU, Mumbai University, Pune University, Anna University)</li>\n      </ul>"
+    "h1": "Request Missing Question Papers \u2014 Community Vote Board",
+    "bodyContent": "\n      <p>Can't find the question paper you need? Submit a request on CareerPilot's Paper Request Board. Our community upvoting system ensures the most-needed papers are sourced and uploaded first.</p>\n      <h2>How the Paper Request Board Works</h2>\n      <ul>\n        <li>Submit a request for any missing question paper \u2014 JEE, NEET, GATE, CAT, UPSC, board exams, university papers</li>\n        <li>Upvote existing requests to boost their priority in the upload queue</li>\n        <li>Get notified when your requested paper is uploaded</li>\n        <li>Completely free \u2014 no registration required to browse or request</li>\n      </ul>\n      <h2>Most Frequently Requested Papers</h2>\n      <ul>\n        <li>JEE Main and JEE Advanced previous year papers with solutions</li>\n        <li>NEET UG papers with detailed answer keys</li>\n        <li>GATE papers for all 29 engineering and science branches</li>\n        <li>CAT, XAT, SNAP management entrance exam papers</li>\n        <li>UPSC Civil Services IAS Prelims and Mains papers</li>\n        <li>State board Class 10 and Class 12 papers (CBSE, ICSE, Maharashtra, Tamil Nadu, UP Board, Rajasthan Board)</li>\n        <li>University semester exam papers (DU, Mumbai University, Pune University, Anna University)</li>\n      </ul>",
+    "robots": "noindex, follow"
   },
   {
     "path": "/about",
     "title": "About CareerPilot - Our Mission & Vision",
     "description": "Learn about CareerPilot's mission to democratize career guidance in India. Meet our team and discover how we're transforming education.",
-    "h1": "About CareerPilot — Democratising Career Guidance in India",
+    "h1": "About CareerPilot \u2014 Democratising Career Guidance in India",
     "bodyContent": "\n      <p>CareerPilot was founded with a single mission: to make quality career guidance accessible to every student in India, regardless of their city, background, or financial situation.</p>\n      <h2>Our Mission</h2>\n      <p>We believe every student deserves objective guidance when making life-defining career decisions. CareerPilot brings together AI-powered tools, structured counseling, and a vast knowledge base to level the playing field.</p>\n      <p><strong>Operating Entity:</strong> CareerPilot educational guidance platform.</p>"
   },
   {
@@ -94,42 +97,42 @@
     "path": "/privacy",
     "title": "Privacy Policy - CareerPilot",
     "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
-    "h1": "Privacy Policy — CareerPilot",
+    "h1": "Privacy Policy \u2014 CareerPilot",
     "bodyContent": "\n      <p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. </p>\n      <p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at Google Ad Settings.</p>\n      <p>Grievance inquiries are reviewed in accordance with statutory guidelines.</p>"
   },
   {
     "path": "/privacy-policy",
     "title": "Privacy Policy - CareerPilot",
     "description": "Read CareerPilot's Privacy Policy. Learn how we collect, use, and protect your personal information, including our use of Google AdSense and cookies.",
-    "h1": "Privacy Policy — CareerPilot",
+    "h1": "Privacy Policy \u2014 CareerPilot",
     "bodyContent": "<p>This Privacy Policy describes how CareerPilot collects, uses, and shares information about you when you use our platform at careerpilot.software. We are committed to transparency about our data practices.</p>\n<p>We use Google AdSense (ca-pub-4743582274674079) to display advertisements. Google AdSense uses cookies to serve ads based on your prior visits. You may opt out of personalised advertising at <a href=\"https://www.google.com/settings/ads\">Google Ad Settings</a>.</p>\n<p>We collect: information you provide directly (name, email, profile data); information collected automatically (usage data, cookies, log data); and information from third-party partners (Google Analytics, Firebase, Google AdSense).</p>\n<p>For privacy questions or data deletion requests, contact our privacy desk.</p>"
   },
   {
     "path": "/terms",
     "title": "Terms of Service - CareerPilot",
     "description": "Read CareerPilot's Terms of Service. Understand your rights and responsibilities when using our AI-powered career guidance platform for Indian students.",
-    "h1": "Terms of Service — CareerPilot",
+    "h1": "Terms of Service \u2014 CareerPilot",
     "bodyContent": "\n      <p>These Terms of Service govern your use of CareerPilot (careerpilot.software), </p>\n      <p>CareerPilot provides career guidance, student resources, examination archives, and educational tools for students aged 16 and above.</p>\n      <p>For legal inquiries, contact our administrative desk.</p>"
   },
   {
     "path": "/disclaimer",
     "title": "Disclaimer - CareerPilot",
     "description": "Read CareerPilot's Disclaimer. All career guidance content is for informational purposes only. No admissions, placement, or salary outcomes are guaranteed.",
-    "h1": "Disclaimer — CareerPilot",
+    "h1": "Disclaimer \u2014 CareerPilot",
     "bodyContent": "<p>CareerPilot provides career guidance, college information, exam resources, and AI-powered tools for Indian students strictly for <strong>informational and educational purposes</strong>.</p>\n<p><strong>No guarantees of outcomes:</strong> CareerPilot makes no representation or warranty regarding admission to any college, selection in any job, success in any examination, or specific salary outcomes as a result of using the platform.</p>\n<p>AI-generated career roadmaps and study plans should be independently verified. Exam dates, fee structures, and institutional data should always be confirmed directly with the relevant college or examination body.</p>\n<p>For questions about this disclaimer, contact our support desk.</p>"
   },
   {
     "path": "/cookie-policy",
     "title": "Cookie Policy - CareerPilot",
     "description": "Read CareerPilot's Cookie Policy. Understand what cookies and local storage we use, why, and how to manage your preferences including Google Analytics and AdSense.",
-    "h1": "Cookie Policy — CareerPilot",
-    "bodyContent": "<p>CareerPilot uses cookies and browser local storage to provide essential functionality, analyse usage, and (with your consent) display personalised advertisements via Google AdSense.</p>\n<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings — required for the platform to function.</p>\n<p><strong>Analytics cookies</strong> are set by Google Analytics (G-BMRTGJ05V0) when you accept cookies. They help us understand page performance and user navigation in aggregate.</p>\n<p><strong>Advertising cookies</strong> are set by Google AdSense (ca-pub-4743582274674079) when you accept cookies. Opt out at any time via <a href=\"https://www.google.com/settings/ads\">Google Ad Settings</a> or by selecting \"Essential Only\" in the cookie banner.</p>"
+    "h1": "Cookie Policy \u2014 CareerPilot",
+    "bodyContent": "<p>CareerPilot uses cookies and browser local storage to provide essential functionality, analyse usage, and (with your consent) display personalised advertisements via Google AdSense.</p>\n<p><strong>Essential cookies</strong> include your consent record, authentication tokens (Firebase), and PWA install prompt settings \u2014 required for the platform to function.</p>\n<p><strong>Analytics cookies</strong> are set by Google Analytics (G-BMRTGJ05V0) when you accept cookies. They help us understand page performance and user navigation in aggregate.</p>\n<p><strong>Advertising cookies</strong> are set by Google AdSense (ca-pub-4743582274674079) when you accept cookies. Opt out at any time via <a href=\"https://www.google.com/settings/ads\">Google Ad Settings</a> or by selecting \"Essential Only\" in the cookie banner.</p>"
   },
   {
     "path": "/copyright",
     "title": "Copyright & DMCA Policy - CareerPilot",
     "description": "CareerPilot's copyright and DMCA takedown policy. How to report infringing content in our handwritten notes and previous year papers sections.",
-    "h1": "Copyright & DMCA Policy — CareerPilot",
+    "h1": "Copyright & DMCA Policy \u2014 CareerPilot",
     "bodyContent": "\n      <p>CareerPilot respects intellectual property rights and complies with the Indian IT Act 2000 and copyright principles. </p>\n      <p>Notices can be submitted via our official copyright reporting channel.</p>"
   },
   {
@@ -137,13 +140,14 @@
     "title": "Handwritten Notes for Students - CareerPilot",
     "description": "Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.",
     "h1": "Handwritten Notes for Indian Students",
-    "bodyContent": "<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app — download available after a one-time purchase.</p>\n<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 11–12, and more. Each stream covers multiple subjects organised by semester or topic.</p>\n<p>Notes are categorised by subject, language (English/Hindi), and contributor. Browse the full library or search by subject to find notes that match your syllabus and exam needs.</p>"
+    "bodyContent": "<p>CareerPilot hosts a growing library of handwritten study notes contributed by students and toppers across major Indian exam streams. Notes are free to view in-app \u2014 download available after a one-time purchase.</p>\n<p><strong>Available streams:</strong> JEE (Engineering entrance), NEET (Medical entrance), UPSC Civil Services, GATE, CBSE Class 11\u201312, and more. Each stream covers multiple subjects organised by semester or topic.</p>\n<p>Notes are categorised by subject, language (English/Hindi), and contributor. Browse the full library or search by subject to find notes that match your syllabus and exam needs.</p>"
   },
   {
     "path": "/feedback",
     "title": "Student Reviews & Ratings - CareerPilot",
     "description": "Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.",
-    "h1": "Student Reviews & Ratings — CareerPilot",
-    "bodyContent": "<p>CareerPilot has helped students across India explore career paths through structured career roadmaps, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>\n<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>\n<p>Share your experience with CareerPilot and help other students make informed career choices.</p>"
+    "h1": "Student Reviews & Ratings \u2014 CareerPilot",
+    "bodyContent": "<p>CareerPilot has helped students across India explore career paths through structured career roadmaps, AI-powered guidance, and comprehensive career tools. Read what students and users think about the platform.</p>\n<p>Students rate CareerPilot for features including career counseling, teacher discovery, college finder, AI career guide, PG accommodation search, and study tools.</p>\n<p>Share your experience with CareerPilot and help other students make informed career choices.</p>",
+    "robots": "noindex, follow"
   }
 ]

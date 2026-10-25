@@ -9,16 +9,29 @@ import { Toaster } from 'react-hot-toast';
 // Lazy-loading it would mean Googlebot sees the shell title for all pages.
 import SEORouter from './seo/components/SEORouter';
 
-// Navbar is 44KB — lazy load it since app shell nav covers the initial view
-const Navbar = lazy(() => import('./components/layout/Navbar'));
-const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
-const MobileBottomNav = lazy(() => import('./components/layout/MobileBottomNav'));
-const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
-const Footer = lazy(() => import('./components/layout/Footer'));
-const InternalLinksSection = lazy(() => import('./components/seo/InternalLinksSection'));
-const CookieConsentBanner = lazy(() => import('./components/CookieConsentBanner'));
+// Synchronous imports for critical layout and prerendered trust pages (eliminates initial layout shift & Suspense flash)
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import MobileBottomNav from './components/layout/MobileBottomNav';
+import InternalLinksSection from './components/seo/InternalLinksSection';
+import CookieConsentBanner from './components/CookieConsentBanner';
 
-const HomePage = lazy(() => import('./pages/HomePage'));
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
+import TermsOfServicePage from './pages/TermsOfServicePage';
+import DisclaimerPage from './pages/DisclaimerPage';
+import CookiePolicyPage from './pages/CookiePolicyPage';
+import DMCAPage from './pages/DMCAPage';
+import GuidesIndexPage from './pages/guides/GuidesIndexPage';
+import GuideCategoryPage from './pages/guides/GuideCategoryPage';
+import GuideArticlePage from './pages/guides/GuideArticlePage';
+import PapersPage from './pages/PapersPage';
+
+// Lazy loaded portal / authenticated / secondary pages
+const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
+const PWAInstallPrompt = lazy(() => import('./components/PWAInstallPrompt'));
 const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
 const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
@@ -27,16 +40,6 @@ const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
 const AssessmentResultPage = lazy(() => import('./pages/AssessmentResultPage'));
-const GuidesIndexPage = lazy(() => import('./pages/guides/GuidesIndexPage'));
-const GuideCategoryPage = lazy(() => import('./pages/guides/GuideCategoryPage'));
-const GuideArticlePage = lazy(() => import('./pages/guides/GuideArticlePage'));
-const AboutPage = lazy(() => import('./pages/AboutPage'));
-const ContactPage = lazy(() => import('./pages/ContactPage'));
-const PrivacyPolicyPage = lazy(() => import('./pages/PrivacyPolicyPage'));
-const TermsOfServicePage = lazy(() => import('./pages/TermsOfServicePage'));
-const DisclaimerPage = lazy(() => import('./pages/DisclaimerPage'));
-const CookiePolicyPage = lazy(() => import('./pages/CookiePolicyPage'));
-const DMCAPage = lazy(() => import('./pages/DMCAPage'));
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 const RegisterPage = lazy(() => import('./pages/RegisterPage'));
@@ -46,7 +49,6 @@ const AIChatPage = lazy(() => import('./pages/AIChatPage'));
 const ProfilePage = lazy(() => import('./pages/ProfilePage'));
 const ProfileCompletionPage = lazy(() => import('./pages/ProfileCompletionPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
-const PapersPage = lazy(() => import('./pages/PapersPage'));
 const PapersCategoryPage = lazy(() => import('./pages/PapersCategoryPage'));
 const ExamPage = lazy(() => import('./pages/ExamPage'));
 const ExamResultPage = lazy(() => import('./pages/ExamResultPage'));
@@ -177,18 +179,18 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     );
   }
 
-  // For main app, use the horizontal navbar layout
+  // For main app, use the horizontal navbar layout with zero-CLS static mounts
   return (
     <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-      <Suspense fallback={null}><Navbar /></Suspense>
+      <Navbar />
       <main className="flex-1 pb-20 md:pb-0 pt-[76px] lg:pt-[112px]">
-                {children}
+        {children}
       </main>
-      <Suspense fallback={null}><InternalLinksSection /></Suspense>
-      {!shouldHideFooter && <Suspense fallback={null}><Footer /></Suspense>}
-      <Suspense fallback={null}><MobileBottomNav /></Suspense>
+      <InternalLinksSection />
+      {!shouldHideFooter && <Footer />}
+      <MobileBottomNav />
       <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
-      <Suspense fallback={null}><CookieConsentBanner /></Suspense>
+      <CookieConsentBanner />
     </div>
   );
 };

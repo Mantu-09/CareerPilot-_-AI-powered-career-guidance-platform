@@ -192,6 +192,8 @@ bodyContent: `
   },
   {
     path: '/home-tutors',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Home Tuition Finder | Home Tutors in India',
     description: 'Find dedicated home tutors for school and competitive exams. Browse profiles, reviews, and pricing in your city.',
     ogImage: `${BASE_URL}/og-image-home-tutors.png`,
@@ -301,19 +303,25 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-jobs.png`,
     h1: 'Internships and Entry-Level Jobs for Students',
     bodyContent: `
-      <p>Find internships and entry-level job opportunities across India. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
-      <h2>Popular Internship Categories</h2>
+      <p>Find verified internships and entry-level job opportunities across India for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
+      <h2>Popular Internship &amp; Career Categories</h2>
       <ul>
-        <li>Software development and web development internships</li>
-        <li>Data science and machine learning internships</li>
-        <li>Marketing, content, and social media internships</li>
-        <li>Finance, accounting, and investment banking internships</li>
-        <li>Research and academic internships</li>
-        <li>Government and PSU internship programmes</li>
-      </ul>`,
+        <li>Software engineering, frontend, backend, full stack, and mobile application development internships</li>
+        <li>Data science, business analytics, data engineering, and machine learning research roles</li>
+        <li>Digital marketing, content writing, search engine optimization, and social media management internships</li>
+        <li>Finance, chartered accountancy articleship, equity research, and investment banking analyst internships</li>
+        <li>Product management, UI/UX design, user research, and technical design trainee positions</li>
+        <li>Research assistantships, think tank fellowships, and university laboratory internships</li>
+        <li>Government ministry schemes and PSU summer internship programmes across Indian states</li>
+      </ul>
+      <h2>Guidelines for Freshers and College Job Seekers</h2>
+      <p>Landing your first internship or graduate position requires strategic preparation. Focus on highlighting concrete academic coursework projects, published GitHub repositories, live demo links, and quantifiable outcomes rather than generic resume summaries.</p>
+      <p>Ensure that your technical profiles and professional summaries accurately reflect the tools and languages you have practiced. CareerPilot never charges candidates any fees for job applications, interview scheduling, or placement assistance. Always verify that employer communications come from official corporate email addresses, and report any suspicious requests immediately.</p>`,
   },
   {
     path: '/coaching',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Coaching Institutes in India - Compare Exam Prep Centers',
     description: 'Search coaching institutes for JEE, NEET, UPSC, CAT, SSC, and more. Compare fees, batch sizes, reviews, and programs across India.',
     ogImage: `${BASE_URL}/og-image-teachers.png`,
@@ -491,6 +499,8 @@ bodyContent: `
 
   {
     path: '/paper-requests',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Paper Request Board | Vote for Question Papers You Need',
     description: 'Request and vote for missing question papers. Community-driven upvoting ensures the most-needed JEE, NEET, GATE, CAT papers get uploaded first.',
     ogImage: `${BASE_URL}/og-image-papers.png`,
@@ -616,11 +626,11 @@ bodyContent: `
             <span style="font-size:14px;color:#64748b">Agent: Mantu Kumar. Designated contact for intellectual property inquiries and formal takedown notices under the Indian Copyright Act, 1957 and international DMCA standards.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
-            <strong>Privacy &amp; Data Protection Desk:</strong> <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a><br>
+            <strong>Privacy &amp; Data Protection Desk:</strong> <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a><br>
             <span style="font-size:14px;color:#64748b">Dedicated channel for personal data requests, account deletion petitions, and cookie consent adjustments.</span>
           </li>
           <li style="margin-bottom:16px;padding-left:16px;border-left:3px solid #6366f1">
-            <strong>Technical &amp; Account Support:</strong> <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a><br>
+            <strong>Technical &amp; Account Support:</strong> <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a><br>
             <span style="font-size:14px;color:#64748b">For assistance with student login credentials, website errors, study planner issues, or digital note download inquiries.</span>
           </li>
         </ul>
@@ -710,7 +720,7 @@ bodyContent: `
           <li><strong>Data Deletion:</strong> You may request permanent deletion of your student account and associated assessment history.</li>
           <li><strong>Consent Withdrawal:</strong> You may withdraw consent for optional analytics tracking and marketing communications at any time.</li>
         </ul>
-        <p>To exercise any of these rights, email your request to <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+        <p>To exercise any of these rights, email your request to <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a>.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -797,7 +807,7 @@ bodyContent: `
           <li><strong>Data Deletion:</strong> You may request permanent deletion of your student account and associated assessment history.</li>
           <li><strong>Consent Withdrawal:</strong> You may withdraw consent for optional analytics tracking and marketing communications at any time.</li>
         </ul>
-        <p>To exercise any of these rights, email your request to <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+        <p>To exercise any of these rights, email your request to <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a>.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -848,7 +858,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>3. User Accounts &amp; Security</h2>
-        <p>Certain interactive tools require creating an account via email or third-party authentication. You agree to provide accurate, current, and complete registration information and to maintain the confidentiality of your credentials. You are solely responsible for all activities occurring under your account and must notify <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> immediately of any unauthorized breach.</p>
+        <p>Certain interactive tools require creating an account via email or third-party authentication. You agree to provide accurate, current, and complete registration information and to maintain the confidentiality of your credentials. You are solely responsible for all activities occurring under your account and must notify <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a> immediately of any unauthorized breach.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -870,7 +880,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>6. Payments, Downloads &amp; Refund Terms</h2>
-        <p>Access to general career guides and examination archives is free of charge. Where premium downloadable notes involve a one-time processing fee, payments are processed securely through licensed payment gateways. If a purchased digital download is corrupted, incomplete, or technically inaccessible, users may request a full refund within 48 hours of purchase by contacting <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a>.</p>
+        <p>Access to general career guides and examination archives is free of charge. Where premium downloadable notes involve a one-time processing fee, payments are processed securely through licensed payment gateways. If a purchased digital download is corrupted, incomplete, or technically inaccessible, users may request a full refund within 48 hours of purchase by contacting <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
       </section>
 
       <section style="margin-bottom:28px">
@@ -890,7 +900,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>10. Contact Information</h2>
-        <p>For legal inquiries, terms interpretation, or formal notices, contact <a href="mailto:legal@careerpilot.software" style="color:#4f46e5">legal@careerpilot.software</a> or <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a>.</p>
+        <p>For legal inquiries, terms interpretation, or formal notices, contact <a href="mailto:${SITE_CONFIG.emails.legal}" style="color:#4f46e5">${SITE_CONFIG.emails.legal}</a> or <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a>.</p>
       </section>`,
   },
   {
@@ -938,7 +948,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>7. Inquiries &amp; Clarifications</h2>
-        <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:support@careerpilot.software" style="color:#4f46e5">support@careerpilot.software</a> or call our helpline at <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5">${SITE_CONFIG.phone}</a>.</p>
+        <p>If you have questions regarding this disclaimer, please contact our team at <a href="mailto:${SITE_CONFIG.emails.support}" style="color:#4f46e5">${SITE_CONFIG.emails.support}</a> or call our helpline at <a href="tel:${SITE_CONFIG.phoneRaw}" style="color:#4f46e5">${SITE_CONFIG.phone}</a>.</p>
       </section>`,
   },
   {
@@ -976,7 +986,7 @@ bodyContent: `
 
       <section style="margin-bottom:28px">
         <h2>4. Policy Updates &amp; Contact</h2>
-        <p>We may periodically update this Cookie Policy to reflect technical or statutory changes. For questions about our cookie practices, please contact <a href="mailto:privacy@careerpilot.software" style="color:#4f46e5">privacy@careerpilot.software</a>.</p>
+        <p>We may periodically update this Cookie Policy to reflect technical or statutory changes. For questions about our cookie practices, please contact <a href="mailto:${SITE_CONFIG.emails.privacy}" style="color:#4f46e5">${SITE_CONFIG.emails.privacy}</a>.</p>
       </section>`,
   },
   {
@@ -1077,6 +1087,8 @@ bodyContent: `
   },
   {
     path: '/feedback',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Student Reviews & Ratings - CareerPilot',
     description: 'Read genuine student reviews and ratings for CareerPilot. See what students say about career counseling, teachers, college finder, AI guidance, and more.',
     ogImage: DEFAULT_OG_IMAGE,
@@ -1292,7 +1304,7 @@ ${items}
  */
 function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
   // F4: honour noindex flag from PUBLIC_ROUTES (e.g. empty listing pages)
-  const effectiveNoindex = noindex || (route.noindex === true);
+  const effectiveNoindex = noindex || (route.noindex === true) || Boolean(route.robots && route.robots.includes('noindex'));
   const canonical = route.path === '/' ? BASE_URL + '/' : BASE_URL + route.path;
   const ogImage = route.ogImage || DEFAULT_OG_IMAGE;
 
@@ -1405,7 +1417,7 @@ function buildRouteHtml(baseHtml, route, noindex = false, ssrBodyHtml = null) {
 
   // Inject static internal links nav before </body> (public pages only)
   // ANTI-CLOAKING: visible to all users, not hidden.
-  if (!noindex) {
+  if (!effectiveNoindex) {
     const staticNav = buildStaticLinksHtml(route.path);
     if (staticNav) {
       out = out.replace('</body>', `${staticNav}\n</body>`);
