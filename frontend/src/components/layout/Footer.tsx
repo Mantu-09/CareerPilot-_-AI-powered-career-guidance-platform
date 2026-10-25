@@ -54,7 +54,7 @@ const Footer: React.FC = () => {
     ],
     studentLiving: [
       { name: 'FindPG', path: '/accommodation' },
-      { name: 'RentMate', path: '/roommates' },
+      { name: 'RentMate', path: '/rentmate/discover' },
       { name: 'PG in Delhi for Students', path: '/accommodation' },
       { name: 'PG in Bangalore for Students', path: '/accommodation' },
       { name: 'Hostels Near Colleges', path: '/hostels' },

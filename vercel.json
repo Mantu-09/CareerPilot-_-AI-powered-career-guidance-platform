@@ -21,6 +21,11 @@
       "statusCode": 301
     },
     {
+      "source": "/roommates",
+      "destination": "/rentmate/discover",
+      "statusCode": 301
+    },
+    {
       "source": "/internships",
       "destination": "/jobs",
       "statusCode": 301
