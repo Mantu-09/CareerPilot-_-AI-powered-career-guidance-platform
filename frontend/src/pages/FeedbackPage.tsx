@@ -506,8 +506,8 @@ const FeedbackPage: React.FC = () => {
             </button>
           </div>
 
-          {/* Stats row */}
-          <div className="grid grid-cols-2 gap-4 mt-12 max-w-xs mx-auto">
+          {/* Stats row (Live Data Dynamic Region) */}
+          <div data-dynamic-region="true" className="grid grid-cols-2 gap-4 mt-12 max-w-xs mx-auto">
             {[
               { icon: Star, label: 'Avg Rating', value: stats.avgRating > 0 ? `${stats.avgRating}/5` : '—' },
               { icon: MessageSquare, label: 'Reviews', value: stats.total > 0 ? `${stats.total}` : '0' },
@@ -548,8 +548,8 @@ const FeedbackPage: React.FC = () => {
           {/* Sidebar */}
           <div className="lg:col-span-1 space-y-6">
 
-            {/* Rating breakdown */}
-            <div className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
+            {/* Rating breakdown (Live Data Dynamic Region) */}
+            <div data-dynamic-region="true" className="bg-white dark:bg-gray-800 rounded-2xl p-5 border border-gray-100 dark:border-gray-700 shadow-sm">
               <h2 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-primary-600 dark:text-primary-400" /> Rating Breakdown
               </h2>
@@ -615,7 +615,7 @@ const FeedbackPage: React.FC = () => {
 
             {/* Sort bar */}
             <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
-              <p className="text-gray-600 dark:text-gray-400 text-sm">
+              <p data-dynamic-region="true" className="text-gray-600 dark:text-gray-400 text-sm">
                 {loading ? 'Loading...' : `${stats.total} review${stats.total !== 1 ? 's' : ''}`}
                 {category !== 'all' && ` in ${CATEGORIES.find(c => c.value === category)?.label}`}
               </p>
@@ -647,7 +647,8 @@ const FeedbackPage: React.FC = () => {
               </button>
             )}
 
-            {/* Feedback grid */}
+            {/* Feedback grid (Live Data Dynamic Region) */}
+            <div data-dynamic-region="true">
             {loading ? (
               <div className="grid md:grid-cols-2 gap-5">
                 {[...Array(6)].map((_, i) => (
@@ -709,6 +710,7 @@ const FeedbackPage: React.FC = () => {
                 )}
               </>
             )}
+            </div>
           </div>
         </div>
       </div>

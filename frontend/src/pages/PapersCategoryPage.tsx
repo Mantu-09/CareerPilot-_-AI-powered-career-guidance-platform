@@ -962,7 +962,7 @@ const PapersCategoryPage: React.FC = () => {
           </div>
           <p className="text-white/80 text-lg max-w-2xl">{config.description}</p>
           <div className="mt-4 flex items-center gap-4">
-            <div className="bg-white dark:bg-gray-800/20 rounded-xl px-4 py-2 text-white font-semibold">
+            <div data-dynamic-region="true" className="bg-white dark:bg-gray-800/20 rounded-xl px-4 py-2 text-white font-semibold">
               {totalPapers.toLocaleString()} papers found
             </div>
           </div>
@@ -972,7 +972,7 @@ const PapersCategoryPage: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex gap-8">
           {/* Sidebar — desktop */}
-          <aside className="hidden lg:block w-72 flex-shrink-0">
+          <aside data-dynamic-region="true" className="hidden lg:block w-72 flex-shrink-0">
             <div className="sticky top-24 bg-white dark:bg-gray-800 rounded-2xl shadow-sm border dark:border-gray-700 border-gray-100 dark:border-gray-700 p-6">
               <FilterSidebar />
             </div>
@@ -982,7 +982,7 @@ const PapersCategoryPage: React.FC = () => {
           <div className="flex-1 min-w-0">
             {/* Sort + filter toggle */}
             <div className="flex items-center justify-between mb-6 gap-4">
-              <div className="text-sm text-gray-600 dark:text-gray-400">
+              <div data-dynamic-region="true" className="text-sm text-gray-600 dark:text-gray-400">
                 {loading ? 'Loading...' : `Showing ${papers.length} of ${totalPapers} papers`}
               </div>
               <div className="flex items-center gap-3">
@@ -1005,7 +1005,8 @@ const PapersCategoryPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Papers Grid */}
+            {/* Papers Grid (Live Data Dynamic Region) */}
+            <div data-dynamic-region="true">
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
                 {Array(6).fill(0).map((_, i) => <SkeletonCard key={i} />)}
@@ -1058,6 +1059,8 @@ const PapersCategoryPage: React.FC = () => {
                 ))}
               </motion.div>
             )}
+
+            </div>
 
             {/* Pagination */}
             {totalPages > 1 && (

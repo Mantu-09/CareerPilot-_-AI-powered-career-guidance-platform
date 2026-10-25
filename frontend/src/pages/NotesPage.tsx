@@ -64,17 +64,11 @@ const StreamCard: React.FC<{ stream: NoteStream }> = ({ stream }) => (
 );
 
 // ─── Default Streams for SSR ──────────────────────────────────────────────────
-const DEFAULT_STREAMS: NoteStream[] = [
-  { id: '1', name: 'Engineering', slug: 'engineering', icon: '⚙️', description: 'Handwritten notes for B.Tech, GATE, and Core Engineering branches.', order: 1, subjectCount: 12, notesCount: 45 },
-  { id: '2', name: 'Medical', slug: 'medical', icon: '🩺', description: 'Comprehensive notes for MBBS, NEET PG, and Allied Health Sciences.', order: 2, subjectCount: 8, notesCount: 32 },
-  { id: '3', name: 'Commerce & Management', slug: 'commerce', icon: '📊', description: 'Study notes for CA Foundation, CS, B.Com, and MBA core subjects.', order: 3, subjectCount: 10, notesCount: 28 },
-  { id: '4', name: 'Science & Arts', slug: 'science-arts', icon: '📚', description: 'Foundational lecture notes for B.Sc, B.A., and competitive humanities subjects.', order: 4, subjectCount: 6, notesCount: 18 },
-];
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 const NotesPage: React.FC = () => {
-  const [streams, setStreams] = useState<NoteStream[]>(DEFAULT_STREAMS);
-  const [loading, setLoading] = useState(false);
+  const [streams, setStreams] = useState<NoteStream[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useSEO({
@@ -111,8 +105,8 @@ const NotesPage: React.FC = () => {
             CareerPilot brings topper-quality handwritten notes across all major exam streams.
             View for free right here — download available after a one-time purchase.
           </p>
-          {!loading && (
-            <div className="inline-flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full text-sm font-medium backdrop-blur-sm">
+          {!loading && streams.length > 0 && (
+            <div data-dynamic-region="true" className="inline-flex items-center gap-2 bg-white/10 px-5 py-2.5 rounded-full text-sm font-medium backdrop-blur-sm">
               <FileText className="w-4 h-4" />
               {totalNotes.toLocaleString()} notes across {streams.length} streams
             </div>
@@ -148,8 +142,8 @@ const NotesPage: React.FC = () => {
         </nav>
       </div>
 
-      {/* Stream Cards Grid */}
-      <div className="max-w-6xl mx-auto px-4 -mt-8 relative z-10 pb-20">
+      {/* Stream Cards Grid (Live Data Dynamic Region) */}
+      <div data-dynamic-region="true" className="max-w-6xl mx-auto px-4 -mt-8 relative z-10 pb-20">
         {error ? (
           <div className="text-center py-16">
             <p className="text-red-500 dark:text-red-400 mb-4">{error}</p>

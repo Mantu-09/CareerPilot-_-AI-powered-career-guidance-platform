@@ -965,7 +965,7 @@ const AccommodationSearchPage: React.FC = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
                   {filters.city ? `PG in ${filters.city}` : 'All Properties'}
                 </h2>
-                <p className="text-gray-500 dark:text-gray-400">{totalResults} properties found</p>
+                <p data-dynamic-region="true" className="text-gray-500 dark:text-gray-400">{totalResults} properties found</p>
               </div>
 
               <div className="flex items-center gap-4">
@@ -1036,7 +1036,8 @@ const AccommodationSearchPage: React.FC = () => {
               </div>
             )}
 
-            {/* Loading State */}
+            {/* Results / Empty Container (Live Data Dynamic Region) */}
+            <div data-dynamic-region="true">
             {loading ? (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
@@ -1132,6 +1133,7 @@ const AccommodationSearchPage: React.FC = () => {
                 );
               })()
             )}
+            </div>
           </div>
         </div>
 

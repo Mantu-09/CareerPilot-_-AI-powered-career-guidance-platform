@@ -299,7 +299,7 @@ const NotesStreamPage: React.FC = () => {
       </div>
 
       {/* Sticky filter bar */}
-      <div className="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow-md border-b border-gray-100 dark:border-gray-700 -mt-14">
+      <div data-dynamic-region="true" className="sticky top-0 z-30 bg-white dark:bg-gray-800 shadow-md border-b border-gray-100 dark:border-gray-700 -mt-14">
         <div className="max-w-6xl mx-auto px-4 py-3">
           <div className="flex flex-wrap gap-2 items-center">
             {/* Search */}
@@ -364,7 +364,7 @@ const NotesStreamPage: React.FC = () => {
       </div>
 
       {/* Notes Grid */}
-      <div className="max-w-6xl mx-auto px-4 py-8">
+      <div data-dynamic-region="true" className="max-w-6xl mx-auto px-4 py-8">
         {loading ? (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[...Array(9)].map((_, i) => <SkeletonNoteCard key={i} />)}

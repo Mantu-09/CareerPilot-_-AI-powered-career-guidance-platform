@@ -448,7 +448,7 @@ const JobsPage: React.FC = () => {
             <div className="flex flex-wrap justify-center gap-8 mt-8">
               <div className="flex items-center gap-2">
                 <Briefcase className="text-indigo-300" />
-                <span className="text-lg">{jobs.length}+ Active Jobs</span>
+                <span data-dynamic-region="true" className="text-lg">{jobs.length}+ Active Jobs</span>
               </div>
               <div className="flex items-center gap-2">
                 <Building2 className="text-indigo-300" />
@@ -585,8 +585,8 @@ const JobsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Jobs List */}
-              <div className="lg:col-span-3 space-y-6">
+              {/* Jobs List (Live Data Dynamic Region) */}
+              <div data-dynamic-region="true" className="lg:col-span-3 space-y-6">
                 {/* Featured Jobs */}
                 {featuredJobs.length > 0 && !filterType && !filterLocation && !filterExperience && !search && (
                   <div className="mb-8">
