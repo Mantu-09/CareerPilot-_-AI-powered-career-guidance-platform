@@ -490,6 +490,9 @@ const JobsPage: React.FC = () => {
               <p>
                 <strong>Guidelines for Freshers:</strong> Ensure your resume highlights real academic coursework projects, GitHub or portfolio repositories, and tangible skills rather than generic objective statements. Always verify company communications originate from official corporate email domains, and report any suspicious recruitment activity immediately to our support desk.
               </p>
+              <p>
+                <strong>Evaluating Job Posts and Employer Authenticity:</strong> When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and verified hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.
+              </p>
             </div>
           </div>
         </div>

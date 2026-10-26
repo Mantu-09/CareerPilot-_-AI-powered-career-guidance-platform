@@ -1,5 +1,5 @@
 import { Toaster } from 'react-hot-toast';
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -11,6 +11,11 @@ const PWAInstallPrompt = lazy(() => import('../PWAInstallPrompt'));
 
 export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const hideFooterRoutes = [
     '/login',
@@ -78,7 +83,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       <InternalLinksSection />
       {!shouldHideFooter && <Footer />}
       <MobileBottomNav />
-      <Suspense fallback={null}><PWAInstallPrompt /></Suspense>
+      {mounted && <Suspense fallback={null}><PWAInstallPrompt /></Suspense>}
       <CookieConsentBanner />
     </div>
   );

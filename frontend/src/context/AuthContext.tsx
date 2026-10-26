@@ -285,12 +285,14 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       // ── FAST PATH: stored access token is still valid ─────────────────────
       // No network call needed. This handles the F5 case when access token < 15 min old.
       if (storedAccessToken && isTokenValid(storedAccessToken) && storedUser) {
-        setToken(storedAccessToken);
-        setUser(storedUser);
+        React.startTransition(() => {
+          setToken(storedAccessToken);
+          setUser(storedUser);
+          setIsLoading(false);
+        });
         sessionActiveRef.current = true;
         scheduleTokenRefresh(storedAccessToken);
         startInactivityWatchdog();
-        setIsLoading(false);
         return;
       }
 
@@ -303,7 +305,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         if (storedUser || storedAccessToken) {
           clearSession(); // remove stale data so next login starts clean
         }
-        setIsLoading(false);
+        React.startTransition(() => {
+          setIsLoading(false);
+        });
         return;
       }
 
@@ -316,8 +320,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       if (isTransient && storedUser) {
         // Transient error (rate limit, server down, offline) — use cached data temporarily
         // DO NOT log out. Try again in 30 seconds.
-        setToken(storedAccessToken);
-        setUser(storedUser);
+        React.startTransition(() => {
+          setToken(storedAccessToken);
+          setUser(storedUser);
+          setIsLoading(false);
+        });
         sessionActiveRef.current = true;
         setTimeout(async () => {
           const retry = await tryRefreshToken();
@@ -340,8 +347,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN_2, result.accessToken);
         if (result.refreshToken) localStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, result.refreshToken);
 
-        setToken(result.accessToken);
-        if (storedUser) setUser(storedUser);
+        React.startTransition(() => {
+          setToken(result.accessToken);
+          if (storedUser) setUser(storedUser);
+          setIsLoading(false);
+        });
         sessionActiveRef.current = true;
 
         // Fetch fresh profile in background
@@ -367,7 +377,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         clearSession();
       }
 
-      setIsLoading(false);
+      React.startTransition(() => {
+        setIsLoading(false);
+      });
     };
 
     init();

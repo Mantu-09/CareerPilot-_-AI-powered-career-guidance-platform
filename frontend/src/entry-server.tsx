@@ -81,11 +81,8 @@ function renderPath(urlPath: string): Promise<string> {
               AppLayout,
               null,
               React.createElement(
-                React.Suspense,
-                { fallback: null },
-                React.createElement(
-                  Routes,
-                  null,
+                Routes,
+                null,
                   React.createElement(Route, { path: '/', element: React.createElement(HomePage) }),
                   React.createElement(Route, { path: '/guides', element: React.createElement(GuidesIndexPage) }),
                   React.createElement(Route, { path: '/guides/category/:categorySlug', element: React.createElement(GuideCategoryPage) }),
@@ -117,7 +114,6 @@ function renderPath(urlPath: string): Promise<string> {
             )
           )
         )
-      )
     );
 
     const { pipe } = renderToPipeableStream(element, {
