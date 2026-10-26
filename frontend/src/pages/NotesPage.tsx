@@ -73,9 +73,10 @@ const NotesPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useSEO({
-    ...getSEOMetadata('/papers'),
+    ...getSEOMetadata('/notes'),
     title: 'Handwritten Notes — CareerPilot',
     description: 'Free in-app handwritten notes by toppers across Engineering, Medical, Agriculture and more streams. Browse by subject, semester, and language.',
+    robots: 'noindex, follow',
   });
 
   useEffect(() => {
