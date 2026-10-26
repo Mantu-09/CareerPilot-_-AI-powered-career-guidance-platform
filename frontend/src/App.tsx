@@ -25,15 +25,21 @@ import GuideCategoryPage from './pages/guides/GuideCategoryPage';
 import GuideArticlePage from './pages/guides/GuideArticlePage';
 import PapersPage from './pages/PapersPage';
 import FeedbackPage from './pages/FeedbackPage';
-import ExamCalendarPage from './pages/ExamCalendarPage';
-import JobsPage from './pages/JobsPage';
-import NotesPage from './pages/NotesPage';
-import NotesStreamPage from './pages/NotesStreamPage';
-import PapersCategoryPage from './pages/PapersCategoryPage';
-import CoachingPage from './pages/CoachingPage';
-import HomeTutorSearchPage from './pages/HomeTutorSearchPage';
-import PaperRequestBoardPage from './pages/PaperRequestBoardPage';
-import { AccommodationSearchPage } from './pages/accommodation';
+
+import { createPreloadable } from './utils/preloadable';
+
+// Code-split prerendered data routes (preloaded on matching routes before hydration)
+const ExamCalendarPage = createPreloadable('exam-calendar', () => import('./pages/ExamCalendarPage'));
+const JobsPage = createPreloadable('jobs', () => import('./pages/JobsPage'));
+const NotesPage = createPreloadable('notes', () => import('./pages/NotesPage'));
+const NotesStreamPage = createPreloadable('notes-stream', () => import('./pages/NotesStreamPage'));
+const PapersCategoryPage = createPreloadable('papers-category', () => import('./pages/PapersCategoryPage'));
+const CoachingPage = createPreloadable('coaching', () => import('./pages/CoachingPage'));
+const HomeTutorSearchPage = createPreloadable('home-tutors', () => import('./pages/HomeTutorSearchPage'));
+const PaperRequestBoardPage = createPreloadable('paper-requests', () => import('./pages/PaperRequestBoardPage'));
+const AccommodationSearchPage = createPreloadable('accommodation', () =>
+  import('./pages/accommodation').then((module) => ({ default: module.AccommodationSearchPage }))
+);
 
 // Lazy loaded portal / authenticated / secondary pages
 const ProtectedRoute = lazy(() => import('./components/ProtectedRoute'));
@@ -123,6 +129,13 @@ export function prefetchRoute(path: string): void {
   if (fn) fn().catch(() => { /* non-fatal — silently ignore network errors */ });
 }
 
+
+// Scoped Suspense boundary for lazy/authenticated routes only.
+// Public static routes remain outside Suspense so React hydration never triggers #421.
+const LazyRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <Suspense fallback={<div className="min-h-[calc(100vh-160px)]" />}>{children}</Suspense>
+);
+
 // Layout is provided by AppLayout
 
 function App() {
@@ -135,22 +148,21 @@ function App() {
           <OfflineIndicator />
 
           <AppLayout>
-          <Suspense fallback={<div className="min-h-[calc(100vh-160px)]" />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/teachers" element={<TeacherSearchPage />} />
-            <Route path="/teachers/:id" element={<TeacherDetailPage />} />
-            <Route path="/counselors" element={<CounselorSearchPage />} />
-            <Route path="/colleges" element={<CollegesPage />} />
-            <Route path="/universities" element={<CollegesPage />} />
-            <Route path="/study-planner" element={<ProtectedRoute><StudyPlannerPage /></ProtectedRoute>} />
-            <Route path="/assessment" element={<ProtectedRoute><AssessmentPage /></ProtectedRoute>} />
-            <Route path="/assessment/take" element={<ProtectedRoute><TakeAssessmentPage /></ProtectedRoute>} />
-            <Route path="/assessment/results" element={<ProtectedRoute><AssessmentResultPage /></ProtectedRoute>} />
-            <Route path="/ai-chat" element={<ProtectedRoute><AIChatPage /></ProtectedRoute>} />
+            <Route path="/teachers" element={<LazyRoute><TeacherSearchPage /></LazyRoute>} />
+            <Route path="/teachers/:id" element={<LazyRoute><TeacherDetailPage /></LazyRoute>} />
+            <Route path="/counselors" element={<LazyRoute><CounselorSearchPage /></LazyRoute>} />
+            <Route path="/colleges" element={<LazyRoute><CollegesPage /></LazyRoute>} />
+            <Route path="/universities" element={<LazyRoute><CollegesPage /></LazyRoute>} />
+            <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/assessment/take" element={<LazyRoute><ProtectedRoute><TakeAssessmentPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/assessment/results" element={<LazyRoute><ProtectedRoute><AssessmentResultPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/ai-chat" element={<LazyRoute><ProtectedRoute><AIChatPage /></ProtectedRoute></LazyRoute>} />
 
             {/* Public shared roadmap — no auth required */}
-            <Route path="/plan/:shareId" element={<SharedRoadmapPage />} />
+            <Route path="/plan/:shareId" element={<LazyRoute><SharedRoadmapPage /></LazyRoute>} />
                       <Route path="/guides" element={<GuidesIndexPage />} />
           <Route path="/guides/category/:categorySlug" element={<GuideCategoryPage />} />
           <Route path="/guides/:slug" element={<GuideArticlePage />} />
@@ -171,20 +183,20 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
-            <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
-            <Route path="/profile/complete" element={<ProtectedRoute><ProfileCompletionPage /></ProtectedRoute>} />
-            <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
+            <Route path="/profile" element={<LazyRoute><ProtectedRoute><ProfilePage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/profile/complete" element={<LazyRoute><ProtectedRoute><ProfileCompletionPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/settings" element={<LazyRoute><ProtectedRoute><SettingsPage /></ProtectedRoute></LazyRoute>} />
             
             {/* Previous Year Papers Routes */}
             <Route path="/papers" element={<PapersPage />} />
-            <Route path="/papers/group/create" element={<ProtectedRoute><StudyGroupCreatePage /></ProtectedRoute>} />
-            <Route path="/papers/group/:id" element={<ProtectedRoute><StudyGroupLobbyPage /></ProtectedRoute>} />
-            <Route path="/papers/exam/:attemptId" element={<ProtectedRoute><ExamPage /></ProtectedRoute>} />
-            <Route path="/papers/exam/:attemptId/result" element={<ProtectedRoute><ExamResultPage /></ProtectedRoute>} />
+            <Route path="/papers/group/create" element={<LazyRoute><ProtectedRoute><StudyGroupCreatePage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/papers/group/:id" element={<LazyRoute><ProtectedRoute><StudyGroupLobbyPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/papers/exam/:attemptId" element={<LazyRoute><ProtectedRoute><ExamPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/papers/exam/:attemptId/result" element={<LazyRoute><ProtectedRoute><ExamResultPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/papers/:category" element={<PapersCategoryPage />} />
 
             {/* Student Progress Dashboard */}
-            <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+            <Route path="/dashboard" element={<LazyRoute><ProtectedRoute><DashboardPage /></ProtectedRoute></LazyRoute>} />
 
             {/* Exam Calendar — upcoming real exam dates */}
             <Route path="/exam-calendar" element={<ExamCalendarPage />} />
@@ -196,15 +208,15 @@ function App() {
             <Route path="/notes" element={<NotesPage />} />
             <Route path="/notes/:slug" element={<NotesStreamPage />} />
             {/* Viewer requires auth — 401 from the API redirects to /login */}
-            <Route path="/notes/:slug/:id" element={<ProtectedRoute><NoteViewerPage /></ProtectedRoute>} />
+            <Route path="/notes/:slug/:id" element={<LazyRoute><ProtectedRoute><NoteViewerPage /></ProtectedRoute></LazyRoute>} />
 
             {/* Study Groups — Join via invite code (public) */}
-            <Route path="/join/:inviteCode" element={<StudyGroupJoinPage />} />
+            <Route path="/join/:inviteCode" element={<LazyRoute><StudyGroupJoinPage /></LazyRoute>} />
             
             {/* Accommodation/PG Finder Routes */}
             <Route path="/accommodation" element={<AccommodationSearchPage />} />
-            <Route path="/accommodation/my-inquiries" element={<ProtectedRoute><MyInquiriesPage /></ProtectedRoute>} />
-            <Route path="/accommodation/:id" element={<PropertyDetailPage />} />
+            <Route path="/accommodation/my-inquiries" element={<LazyRoute><ProtectedRoute><MyInquiriesPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/accommodation/:id" element={<LazyRoute><PropertyDetailPage /></LazyRoute>} />
             <Route path="/pg" element={<AccommodationSearchPage />} />
             <Route path="/pg/:id" element={<PropertyDetailPage />} />
             <Route path="/hostels" element={<AccommodationSearchPage />} />
@@ -213,21 +225,21 @@ function App() {
             <Route path="/roommates" element={<Navigate to="/rentmate/discover" replace />} />
             <Route path="/roommate/search" element={<Navigate to="/rentmate/discover" replace />} />
             <Route path="/roommate/matches" element={<Navigate to="/rentmate/matches" replace />} />
-            <Route path="/roommate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
-            <Route path="/roommate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
-            <Route path="/roommate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
+            <Route path="/roommate/onboarding" element={<LazyRoute><ProtectedRoute><RoommateOnboarding /></ProtectedRoute></LazyRoute>} />
+            <Route path="/roommate/my-profile" element={<LazyRoute><ProtectedRoute><RoommateProfileView /></ProtectedRoute></LazyRoute>} />
+            <Route path="/roommate/profile/:id" element={<LazyRoute><ProtectedRoute><RoommateProfileView /></ProtectedRoute></LazyRoute>} />
 
             {/* RentMate Enhanced: Discover, Matches, Connections, Chat, Profiles */}
-            <Route path="/rentmate/discover" element={<ProtectedRoute><DiscoverPage /></ProtectedRoute>} />
-            <Route path="/rentmate/matches" element={<ProtectedRoute><MatchesPage /></ProtectedRoute>} />
-            <Route path="/rentmate/requests" element={<ProtectedRoute><ConnectionRequestsPage /></ProtectedRoute>} />
-            <Route path="/rentmate/chat" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
+            <Route path="/rentmate/discover" element={<LazyRoute><ProtectedRoute><DiscoverPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/rentmate/matches" element={<LazyRoute><ProtectedRoute><MatchesPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/rentmate/requests" element={<LazyRoute><ProtectedRoute><ConnectionRequestsPage /></ProtectedRoute></LazyRoute>} />
+            <Route path="/rentmate/chat" element={<LazyRoute><ProtectedRoute><ChatPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/rentmate/chat/:convId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
-            <Route path="/rentmate/profile/:id" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
-            <Route path="/rentmate/my-profile" element={<ProtectedRoute><RoommateProfileView /></ProtectedRoute>} />
-            <Route path="/rentmate/edit-profile" element={<ProtectedRoute><EditRentMateProfile /></ProtectedRoute>} />
+            <Route path="/rentmate/profile/:id" element={<LazyRoute><ProtectedRoute><RoommateProfileView /></ProtectedRoute></LazyRoute>} />
+            <Route path="/rentmate/my-profile" element={<LazyRoute><ProtectedRoute><RoommateProfileView /></ProtectedRoute></LazyRoute>} />
+            <Route path="/rentmate/edit-profile" element={<LazyRoute><ProtectedRoute><EditRentMateProfile /></ProtectedRoute></LazyRoute>} />
             {/* /rentmate/onboarding alias — same component as /roommate/onboarding */}
-            <Route path="/rentmate/onboarding" element={<ProtectedRoute><RoommateOnboarding /></ProtectedRoute>} />
+            <Route path="/rentmate/onboarding" element={<LazyRoute><ProtectedRoute><RoommateOnboarding /></ProtectedRoute></LazyRoute>} />
 
             {/* Jobs and Internships */}
             <Route path="/jobs" element={<JobsPage />} />
@@ -272,7 +284,6 @@ function App() {
               </ProtectedRoute>
             } />
           </Routes>
-          </Suspense>
           </AppLayout>
         </Router>
       </AuthProvider>
