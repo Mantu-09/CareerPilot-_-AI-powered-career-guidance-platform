@@ -16,19 +16,27 @@ interface ThemeProviderProps {
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-  // Initialize theme from localStorage or system preference
-  const [theme, setThemeState] = useState<Theme>(() => {
-    // Check localStorage first
-    const savedTheme = localStorage.getItem('carrierpilot-theme') as Theme;
-    if (savedTheme) {
-      return savedTheme;
+  // Initialize theme to 'light' to match server SSR output on first paint (zero hydration mismatch)
+  const [theme, setThemeState] = useState<Theme>('light');
+
+  // Restore saved theme or system preference ONLY after mount via startTransition
+  useEffect(() => {
+    let initialTheme: Theme = 'light';
+    try {
+      const savedTheme = localStorage.getItem('carrierpilot-theme') as Theme;
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        initialTheme = savedTheme;
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        initialTheme = 'dark';
+      }
+    } catch {}
+
+    if (initialTheme !== 'light') {
+      React.startTransition(() => {
+        setThemeState(initialTheme);
+      });
     }
-    // Check system preference
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
-    return 'light';
-  });
+  }, []);
 
   // Apply theme class to document
   useEffect(() => {
@@ -41,7 +49,9 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     }
     
     // Save to localStorage
-    localStorage.setItem('carrierpilot-theme', theme);
+    try {
+      localStorage.setItem('carrierpilot-theme', theme);
+    } catch {}
   }, [theme]);
 
   // Listen for system theme changes
@@ -50,10 +60,14 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     
     const handleChange = (e: MediaQueryListEvent) => {
       // Only auto-switch if user hasn't manually set a preference
-      const savedTheme = localStorage.getItem('carrierpilot-theme');
-      if (!savedTheme) {
-        setThemeState(e.matches ? 'dark' : 'light');
-      }
+      try {
+        const savedTheme = localStorage.getItem('carrierpilot-theme');
+        if (!savedTheme) {
+          React.startTransition(() => {
+            setThemeState(e.matches ? 'dark' : 'light');
+          });
+        }
+      } catch {}
     };
 
     mediaQuery.addEventListener('change', handleChange);
@@ -61,11 +75,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   }, []);
 
   const toggleTheme = () => {
-    setThemeState(prev => prev === 'light' ? 'dark' : 'light');
+    React.startTransition(() => {
+      setThemeState(prev => prev === 'light' ? 'dark' : 'light');
+    });
   };
 
   const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
+    React.startTransition(() => {
+      setThemeState(newTheme);
+    });
   };
 
   const value: ThemeContextType = {

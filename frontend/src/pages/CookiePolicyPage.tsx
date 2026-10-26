@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/siteConfig';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Cookie, Settings, BarChart, Megaphone, Shield, CheckCircle, X, Mail } from 'lucide-react';
 
@@ -7,12 +7,18 @@ const COOKIE_CONSENT_KEY = 'careerpilot_cookie_consent';
 
 const CookiePolicyPage: React.FC = () => {
   const lastUpdated = SITE_CONFIG.policyLastUpdated;
-  const [consentStatus, setConsentStatus] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem(COOKIE_CONSENT_KEY) || 'not set';
-    }
-    return 'not set';
-  });
+  const [consentStatus, setConsentStatus] = useState<string>('not set');
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
+      if (stored) {
+        React.startTransition(() => {
+          setConsentStatus(stored);
+        });
+      }
+    } catch {}
+  }, []);
 
   const resetConsent = () => {
     localStorage.removeItem(COOKIE_CONSENT_KEY);

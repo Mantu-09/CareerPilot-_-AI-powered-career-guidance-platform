@@ -571,6 +571,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
 
   // HANDWRITTEN NOTES PAGE
   '/notes': {
+    robots: 'noindex, follow',
     title: 'Free Handwritten Notes | JEE, NEET, CBSE, UPSC Study Material',
     description: 'Download free handwritten notes for JEE, NEET, CBSE, CUET, GATE, CAT, and UPSC. High-quality student notes shared by toppers.',
     keywords: [

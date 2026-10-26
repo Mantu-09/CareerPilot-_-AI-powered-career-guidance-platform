@@ -1,5 +1,5 @@
 import { SITE_CONFIG } from '../config/siteConfig';
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, type Variants } from 'framer-motion';
 import {
@@ -89,6 +89,10 @@ const HomePage: React.FC = () => {
   const latestGuides = LATEST_GUIDES;
 
   const { isAuthenticated, user } = useAuth();
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
   const { canInstall, isInstalled, isIOS, install } = usePWAInstall();
   useSEO(getSEOMetadata('/'));
   const showInstallBtn = (canInstall || isIOS) && !isInstalled;
@@ -195,8 +199,8 @@ const HomePage: React.FC = () => {
       
 
       {/* Profile Completion Prompt */}
-      {isAuthenticated && user?.role === 'student' && (
-        <Suspense fallback={null}><ProfileCompletionPrompt variant="banner" /></Suspense>
+      {mounted && isAuthenticated && user?.role === 'student' && (
+        <Suspense fallback={null}><ProfileCompletionPrompt variant='banner' /></Suspense>
       )}
 
       {/* ════════════════════════════════════════════════════════════════════
@@ -250,7 +254,7 @@ const HomePage: React.FC = () => {
                   className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-900 dark:bg-white hover:bg-slate-700 dark:hover:bg-slate-100 text-white dark:text-slate-900 rounded-xl font-semibold text-sm transition-all shadow-card hover:shadow-card-hover active:scale-95"
                 >
                   <Download className="w-4 h-4" />
-                  {isInstalled ? 'App Installed ✓' : isIOS ? 'Add to Home Screen' : 'Download App'}
+                  {mounted && isInstalled ? 'App Installed ✓' : mounted && isIOS ? 'Add to Home Screen' : 'Download App'}
                 </button>
               </div>
 

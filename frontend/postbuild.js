@@ -316,7 +316,9 @@ bodyContent: `
       </ul>
       <h2>Guidelines for Freshers and College Job Seekers</h2>
       <p>Landing your first internship or graduate position requires strategic preparation. Focus on highlighting concrete academic coursework projects, published GitHub repositories, live demo links, and quantifiable outcomes rather than generic resume summaries.</p>
-      <p>Ensure that your technical profiles and professional summaries accurately reflect the tools and languages you have practiced. CareerPilot never charges candidates any fees for job applications, interview scheduling, or placement assistance. Always verify that employer communications come from official corporate email addresses, and report any suspicious requests immediately.</p>`,
+      <p>Ensure that your technical profiles and professional summaries accurately reflect the tools and languages you have practiced. CareerPilot never charges candidates any fees for job applications, interview scheduling, or placement assistance. Always verify that employer communications come from official corporate email addresses, and report any suspicious requests immediately.</p>
+      <h2>Evaluating Job Posts and Employer Authenticity</h2>
+      <p>When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and verified hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.</p>`,
   },
   {
     path: '/coaching',
@@ -916,6 +918,8 @@ bodyContent: `
   },
   {
     path: '/notes',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Handwritten Notes for Students - CareerPilot',
     description: 'Free handwritten study notes by student toppers across Engineering (JEE), Medical (NEET), UPSC, GATE, CBSE, and more. Browse by stream and subject on CareerPilot.',
     ogImage: DEFAULT_OG_IMAGE,
