@@ -16,6 +16,29 @@ const GuideArticlePage: React.FC = () => {
 
   const fm = guide.frontmatter;
 
+  let skippedFirstH1 = false;
+  const normalizeHeading = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+  const normalizedTitle = normalizeHeading(fm.title);
+
+  const getText = (node: any): string => {
+    if (!node) return '';
+    if (typeof node === 'string' || typeof node === 'number') return String(node);
+    if (Array.isArray(node)) return node.map(getText).join('');
+    if (node.props && node.props.children) return getText(node.props.children);
+    return '';
+  };
+
+  const markdownComponents = {
+    h1: ({ children, ...props }: any) => {
+      const text = getText(children);
+      if (!skippedFirstH1 && normalizeHeading(text) === normalizedTitle) {
+        skippedFirstH1 = true;
+        return null;
+      }
+      return <h2 {...props}>{children}</h2>;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-white dark:bg-gray-900 pt-20 pb-12">
       <Helmet>
@@ -42,7 +65,7 @@ const GuideArticlePage: React.FC = () => {
         </header>
         
         <div className="prose prose-blue dark:prose-invert max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]} components={markdownComponents}>
             {guide.content}
           </ReactMarkdown>
         </div>
