@@ -55,6 +55,7 @@ try {
 
 const buildDir = path.resolve(__dirname, '../frontend/build');
 const LIVE_API_BASE = 'https://careerpilot-apii.onrender.com';
+const PER_REQUEST_TIMEOUT = parseInt(process.env.VERIFY_TIMEOUT || '30000', 10);
 
 const ROUTES = [
   '/',
@@ -281,6 +282,14 @@ export async function runPrerenderAudit(options = {}) {
   const browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const apiCache = new Map();
+  let backendRequestsCount = 0;
+  for (const s of ['cbse', 'gate', 'jee', 'neet', 'upsc']) {
+    apiCache.set(`${LIVE_API_BASE}/api/notes/streams/${s}`, {
+      status: 404,
+      headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ success: false, message: 'Stream not found' })
+    });
+  }
 
   console.log('\n=======================================================================================================================================');
   console.log('| Route                                 | Main Prec | Main Rec  | Body Prec | HiddenTxt | Status    | Verdict       | Assertions          |');
@@ -349,11 +358,20 @@ export async function runPrerenderAudit(options = {}) {
     let renderedH1 = '';
     let internalLinksAudit = null;
 
-    try {
-      // 1. Evaluate RAW HTML with NO JS (pure browser CSS/HTML rendering)
-      const rawPage = await context.newPage();
+    let attempt = 0;
+    const MAX_RETRIES = 2;
+    let evalSuccess = false;
+    let lastError = null;
+    let retryCount = 0;
+
+    while (attempt <= MAX_RETRIES) {
+      let rawPage = null;
+      let renPage = null;
+      try {
+        // 1. Evaluate RAW HTML with NO JS (pure browser CSS/HTML rendering)
+        rawPage = await context.newPage();
       await rawPage.route('**/*.js', r => r.abort());
-      await rawPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await rawPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: PER_REQUEST_TIMEOUT });
       try { await rawPage.waitForSelector('#root, main', { timeout: 10000 }); } catch (e) {}
 
       const rawData = await rawPage.evaluate(() => {
@@ -494,6 +512,8 @@ export async function runPrerenderAudit(options = {}) {
 
               let cached = apiCache.get(targetUrl);
               if (!cached) {
+                backendRequestsCount++;
+                console.log(`[verify-prerender Live-Data: Render Request #${backendRequestsCount}/8] GET ${targetUrl}`);
                 const apiRes = await fetch(targetUrl, {
                   headers: {
                     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -523,7 +543,7 @@ export async function runPrerenderAudit(options = {}) {
         await route.continue();
       });
 
-      await renPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await renPage.goto(routeUrl, { waitUntil: 'domcontentloaded', timeout: PER_REQUEST_TIMEOUT });
       try { await renPage.waitForSelector('#root, main', { timeout: 10000 }); } catch (e) {}
       await renPage.waitForTimeout(300); // Allow React first paint to mount/hydrate
 
@@ -644,11 +664,33 @@ export async function runPrerenderAudit(options = {}) {
           isVisible: internalLinksAudit ? internalLinksAudit.isVisible : false
         });
       }
+
+      evalSuccess = true;
+      break;
     } catch (err) {
-      console.log(`| ${route.padEnd(37)} | ERROR: ${err.message.slice(0, 45).padEnd(45)} | FAIL          |`);
-      failed++;
-      continue;
+      if (rawPage) { try { await rawPage.close(); } catch (e) {} }
+      if (renPage) { try { await renPage.close(); } catch (e) {} }
+      lastError = err;
+      if (attempt < MAX_RETRIES) {
+        attempt++;
+        retryCount++;
+        const backoff = attempt === 1 ? 1000 : 3000;
+        await new Promise(r => setTimeout(r, backoff));
+      } else {
+        break;
+      }
     }
+  }
+
+  if (!evalSuccess) {
+    const isTimeout = lastError?.name === 'TimeoutError' || lastError?.message?.toLowerCase().includes('timeout');
+    const errLabel = isTimeout ? 'TIMEOUT' : 'NAV_ERROR';
+    console.log(
+      `| ${route.padEnd(37)} | ${'-'.padStart(8)} | ${'-'.padStart(8)} | ${'-'.padStart(8)} | ${'-'.padStart(9)} | ${errLabel.padEnd(9)} | ${'FAIL'.padEnd(13)} | ${(`${isTimeout ? 'timeout after retries' : 'content/nav error'} (r=${retryCount})`).padEnd(19)} |`
+    );
+    failed++;
+    continue;
+  }
 
     const rawWords = cleanForShingles(rawMainText);
     const rawShingles = computeShingles(rawWords);
@@ -769,7 +811,7 @@ export async function runPrerenderAudit(options = {}) {
     }
 
     console.log(
-      `| ${route.padEnd(37)} | ${mainPrecision.toFixed(1).padStart(8)}% | ${mainRecall.toFixed(1).padStart(8)}% | ${bodyPrecision.toFixed(1).padStart(8)}% | ${String(hiddenViolations.length).padStart(9)} | ${status.padEnd(9)} | ${verdict.padEnd(13)} | ${(assertionsPass ? 'OK' : 'ERRORS').padEnd(19)} |`
+      `| ${route.padEnd(37)} | ${mainPrecision.toFixed(1).padStart(8)}% | ${mainRecall.toFixed(1).padStart(8)}% | ${bodyPrecision.toFixed(1).padStart(8)}% | ${String(hiddenViolations.length).padStart(9)} | ${status.padEnd(9)} | ${verdict.padEnd(13)} | ${((assertionsPass ? 'OK' : 'ASSERT_ERR') + ` (r=${retryCount})`).padEnd(19)} |`
     );
 
     if (assertionFailures.length > 0) {

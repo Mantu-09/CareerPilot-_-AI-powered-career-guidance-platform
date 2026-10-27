@@ -72,7 +72,7 @@ const TermsOfServicePage: React.FC = () => {
                 <li>You have read, understood, and agree to be bound by these Terms</li>
                 <li>You are at least 13 years of age (or have parental consent if between 13–18)</li>
                 <li>You have the legal capacity to enter into a binding agreement</li>
-                <li>You agree to our <a href="/privacy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>, which is incorporated into these Terms</li>
+                <li>You agree to our <a href="/privacy-policy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>, which is incorporated into these Terms</li>
               </ul>
               <p className="mt-3 text-sm">If you do not agree to these Terms, you must not use the Service.</p>
             </section>
@@ -293,7 +293,7 @@ const TermsOfServicePage: React.FC = () => {
                 <div className="border-t border-gray-200 dark:border-gray-600 pt-4 mt-4">
                   <p className="text-xs text-gray-500 dark:text-gray-400">
                     By using CareerPilot, you acknowledge that you have read, understood, and agree to these Terms of Service.
-                    Also review our <a href="/privacy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>.
+                    Also review our <a href="/privacy-policy" className="text-primary-600 dark:text-primary-400 hover:underline">Privacy Policy</a>.
                   </p>
                 </div>
               </div>
