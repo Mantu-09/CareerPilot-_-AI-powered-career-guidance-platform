@@ -767,7 +767,7 @@ const CounselorOnboarding: React.FC = () => {
                   />
                   <span className="text-sm text-gray-700 dark:text-gray-300">
                     I agree to the <a href="/terms" className="text-teal-600 dark:text-teal-400 hover:underline">Terms of Service</a> and 
-                    <a href="/privacy" className="text-teal-600 dark:text-teal-400 hover:underline"> Privacy Policy</a>
+                    <a href="/privacy-policy" className="text-teal-600 dark:text-teal-400 hover:underline"> Privacy Policy</a>
                   </span>
                 </label>
                 {errors.agreeTerms && <p className="text-red-500 text-sm ml-8">{errors.agreeTerms}</p>}

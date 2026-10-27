@@ -284,7 +284,7 @@ const CookiePolicyPage: React.FC = () => {
                 {SITE_CONFIG.emails.primary}
               </a>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-3">
-                See also our full <Link to="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>{' '}
+                See also our full <Link to="/privacy-policy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>{' '}
                 and <Link to="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline">Terms of Service</Link>.
               </p>
             </section>

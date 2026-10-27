@@ -440,7 +440,7 @@ const RegisterPage: React.FC = () => {
                 I agree to the{' '}
                 <Link to="/terms" className="text-indigo-600 dark:text-indigo-400 hover:underline">Terms</Link>
                 {' & '}
-                <Link to="/privacy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>
+                <Link to="/privacy-policy" className="text-indigo-600 dark:text-indigo-400 hover:underline">Privacy Policy</Link>
               </span>
             </label>
             {errors.agreeTerms && <p className="text-red-500 text-xs -mt-1">{errors.agreeTerms}</p>}

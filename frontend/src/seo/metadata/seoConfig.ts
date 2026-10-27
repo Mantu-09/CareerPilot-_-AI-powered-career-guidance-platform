@@ -604,13 +604,22 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
   },
 
   // PRIVACY POLICY — noindex: legal page, no ranking value
+  '/privacy-policy': {
+    title: 'Privacy Policy | CareerPilot',
+    description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
+    keywords: ['privacy policy', 'careerpilot privacy'],
+    ogImage: DEFAULT_OG_IMAGE,
+    ogType: 'website',
+    canonicalUrl: `${BASE_URL}/privacy-policy`,
+    robots: 'noindex,follow'
+  },
   '/privacy': {
     title: 'Privacy Policy | CareerPilot',
     description: 'Read CareerPilot\'s privacy policy to understand how we collect, use, and protect your personal data.',
     keywords: ['privacy policy', 'careerpilot privacy'],
     ogImage: DEFAULT_OG_IMAGE,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/privacy`,
+    canonicalUrl: `${BASE_URL}/privacy-policy`,
     robots: 'noindex,follow'
   },
 
