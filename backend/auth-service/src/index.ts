@@ -28,6 +28,8 @@ import dashboardRoutes from './routes/dashboard.routes';
 import feedbackRoutes from './routes/feedback.routes';
 import { errorHandler } from './middleware/error.middleware';
 import { sequelize, ensureConnection } from './config/database';
+// ─── College Finder DB layer (rollout-gated) ───────────────────
+import { initCollegeFinderDb } from './models/college-finder';
 // Embedded papers + groups (no separate Render services needed)
 import './papers/models';              // registers Sequelize models with shared DB
 import './models/Feedback.model';      // register Feedback + FeedbackHelpful models
@@ -702,6 +704,18 @@ io.on('connection', (socket: any) => {
       logger.info('✅ AI Service DB (pgvector) initialized');
     } catch (aiErr: any) {
       logger.warn('⚠️ AI DB init failed (non-fatal):', aiErr.message);
+    }
+
+    // ─── Initialize College Finder database (rollout-gated) ─────────────────
+    if (process.env.NODE_ENV !== 'production' || process.env.CF_DB_BOOTSTRAP === 'true') {
+      try {
+        await initCollegeFinderDb(sequelize);
+        logger.info('✅ College Finder DB initialized');
+      } catch (cfErr: any) {
+        logger.warn('⚠️ College Finder DB init failed (non-fatal):', cfErr.message);
+      }
+    } else {
+      logger.info('ℹ️ College Finder DB skipped (production, CF_DB_BOOTSTRAP not set)');
     }
 
     httpServer.listen(PORT, '0.0.0.0', () => {

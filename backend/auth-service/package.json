@@ -6,7 +6,7 @@
   "scripts": {
     "prebuild": "cd ../notes-service && npm install && npx tsc && cd ../accommodation-service && npm install && npx tsc && cd ../ai-service && npm install && npx tsc",
     "build": "tsc",
-    "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('../notes-service/dist','dist/notes-service',{recursive:true}); fs.cpSync('../accommodation-service/dist','dist/accommodation-service',{recursive:true}); fs.cpSync('../ai-service/dist','dist/ai-service',{recursive:true}); console.log('\u2705 All service dists copied');\"",
+    "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('../notes-service/dist','dist/notes-service',{recursive:true}); fs.cpSync('../accommodation-service/dist','dist/accommodation-service',{recursive:true}); fs.cpSync('../ai-service/dist','dist/ai-service',{recursive:true}); console.log('✅ All service dists copied');\"",
     "dev": "nodemon --exec ts-node src/index.ts",
     "start": "node dist/index.js",
     "test": "jest"
@@ -31,6 +31,7 @@
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
     "express": "^4.18.2",
     "express-rate-limit": "^7.1.5",
     "firebase-admin": "^14.2.0",
@@ -45,6 +46,7 @@
     "razorpay": "^2.9.6",
     "sequelize": "^6.37.8",
     "sharp": "^0.35.3",
+    "slugify": "^1.6.9",
     "socket.io": "^4.7.5",
     "sqlite3": "^6.0.1",
     "typescript": "^5.3.2",

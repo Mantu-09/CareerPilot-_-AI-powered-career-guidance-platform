@@ -4,7 +4,7 @@ Thank you for contributing to CareerPilot! This guide will help you get started.
 
 ## 📋 Table of Contents
 
-1. [Code of Conduct](#code-of-conduct)
+1. [Contribution Principles](#contribution-principles)
 2. [Getting Started](#getting-started)
 3. [Development Process](#development-process)
 4. [Coding Standards](#coding-standards)
@@ -13,7 +13,7 @@ Thank you for contributing to CareerPilot! This guide will help you get started.
 
 ---
 
-## 🌟 Code of Conduct
+## 🌟 Contribution Principles
 
 - Be respectful and inclusive
 - Provide constructive feedback
@@ -40,6 +40,9 @@ Thank you for contributing to CareerPilot! This guide will help you get started.
 
 ### Initial Setup
 
+Run the following commands from the repository root unless a different
+working directory is shown:
+
 ```bash
 # 1. Fork the repository
 # Click "Fork" button on GitHub
@@ -48,34 +51,40 @@ Thank you for contributing to CareerPilot! This guide will help you get started.
 git clone https://github.com/YOUR_USERNAME/CarrierPilot.git
 cd CarrierPilot
 
-# 3. Add upstream remote
-git remote add upstream https://github.com/ORIGINAL_OWNER/CarrierPilot.git
+# 3. Install frontend dependencies
+cd frontend
+npm install
+```
 
-# 4. Install dependencies
-cd backend/shared
-npm install
-cd ../services/auth-service
-npm install
-cd ../../frontend
-npm install
+Set up the backend environment from the repository root:
 
-# 5. Setup environment
+```bash
 cd backend
 cp .env.example .env
 # Edit .env with your local configuration
+```
 
-# 6. Setup database
-# See docs/SETUP.md for detailed database setup
+Set up the database according to [`docs/SETUP.md`](./SETUP.md).
 
-# 7. Start development servers
+Start the development services in separate terminals. Each terminal should
+start from the repository root:
+
+```bash
 # Terminal 1: Auth Service
-cd backend/services/auth-service
+cd backend/auth-service
 npm run dev
+```
 
+```bash
 # Terminal 2: Frontend
 cd frontend
 npm run dev
 ```
+
+Backend workspace installation is not listed here because the current
+`backend/package.json` declares workspace directories that are absent from
+this checkout. See [`docs/SETUP.md`](./SETUP.md) for the limitation and the
+currently present backend package directories.
 
 ---
 
@@ -89,11 +98,11 @@ npm run dev
 
 ### 2. Create a Branch
 
-```bash
-# Update your local repository
-git checkout development
-git pull upstream development
+Create your working branch from the repository's designated base branch
+according to the maintainer workflow. This checkout does not establish a
+universal base branch name or upstream remote for all contributors.
 
+```bash
 # Create feature branch
 git checkout -b feature/issue-description
 
@@ -107,19 +116,25 @@ Follow our coding standards (see below)
 
 ### 4. Test Your Changes
 
+Run backend tests from the repository root:
+
 ```bash
-# Run unit tests
+cd backend
 npm test
+```
 
-# Run specific test file
-npm test auth.service.test.ts
+Run frontend tests from the repository root:
 
-# Run integration tests
-npm run test:integration
-
-# Run E2E tests
+```bash
+cd frontend
+npm test
 npm run test:e2e
 ```
+
+These commands are defined by the current backend and frontend package
+manifests. The backend workspace mismatch described in
+[`docs/SETUP.md`](./SETUP.md) may prevent the backend command from completing
+successfully. No test result is claimed by this guide.
 
 ### 5. Commit Changes
 

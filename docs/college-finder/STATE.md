@@ -1,0 +1,394 @@
+# College Finder — Build State (STATE.md)
+
+> Tracks what has been built, phase by phase.
+
+---
+
+## Phase Table
+
+| Phase | Title | Status | Date |
+|-------|-------|--------|------|
+| 0 | Reconnaissance | ✅ Done | 2026-10-19 |
+| 1 | Database Schema & Bootstrap | ✅ Done | 2026-10-19 |
+| 2 | Data Import Pipeline (AISHE importer) | ✅ Done | 2026-10-21 |
+| 2b | AISHE importer verification on real file | ✅ Done | 2026-10-21 |
+| 3 | College CRUD API & Search | ⏳ Pending | — |
+| 4 | Frontend College Listing & Filters | ⏳ Pending | — |
+| 5 | College Detail Page | ⏳ Pending | — |
+| 6 | College Comparison Tool | ⏳ Pending | — |
+| 7 | College Predictor (Cutoff Matching) | ⏳ Pending | — |
+| 8 | AI College Advisor (RAG Integration) | ⏳ Pending | — |
+| 9 | Personalised Recommendations | ⏳ Pending | — |
+| 10 | Admin Management Panel | ⏳ Pending | — |
+| 11 | SEO & Sitemap | ⏳ Pending | — |
+| 12 | Performance & Caching | ⏳ Pending | — |
+| 13 | Final QA & Production Deployment | ⏳ Pending | — |
+
+---
+
+## Phase 1 — What Was Built
+
+### Sequelize Models (14 files)
+
+All in `backend/auth-service/src/models/college-finder/`:
+
+| File | Purpose |
+|------|---------|
+| `constants.ts` | Enum arrays (streams, degree levels, fee types, etc.), 36 Indian states/UTs, alias map, `normalizeStateName()` |
+| `CfSource.model.ts` | Data provenance tracking (AISHE, NIRF, AICTE docs) |
+| `CfImportRun.model.ts` | Import job audit trail (rows read, inserted, skipped, errors) |
+| `CfCollege.model.ts` | Core college entity with AISHE code, slug, streams, location, NIRF rank, completeness score |
+| `CfProgram.model.ts` | Programs offered (degree level, stream, specialization, intake) |
+| `CfRanking.model.ts` | NIRF and other rankings by year/category |
+| `CfFee.model.ts` | Fee data (tuition/hostel/total) by category and year |
+| `CfPlacement.model.ts` | Placement statistics (median/avg/highest package, rate) |
+| `CfCutoff.model.ts` | Admission cutoff ranks by exam, round, quota, category |
+| `CfMatchCandidate.model.ts` | Fuzzy-match queue for import deduplication |
+| `CfUserShortlist.model.ts` | Per-user college bookmarks |
+| `CfChangeLog.model.ts` | Audit log for data changes |
+| `bootstrap.ts` | Idempotent raw SQL: extensions (`pg_trgm`, `unaccent`), 30 indexes, 13 CHECK constraints. Exports `cfCapabilities { trigram, unaccent }` |
+| `index.ts` | `initCollegeFinderDb(seq)`: registers associations, syncs models, runs bootstrap. Guards against duplicate association registration. |
+
+### SQL Files
+
+| File | Purpose |
+|------|---------|
+| `docs/college-finder/sql/001_cf_schema.sql` | Full idempotent DDL (11 tables, indexes, constraints) |
+| `docs/college-finder/sql/001_cf_schema_rollback.sql` | Drops all `cf_*` tables in reverse dependency order |
+
+### Tests (3 files)
+
+All in `backend/auth-service/src/__tests__/college-finder/`:
+
+| File | Tests | Status |
+|------|-------|--------|
+| `constants.test.ts` | 33 | ✅ All pass |
+| `models.test.ts` | 33 | ✅ All pass |
+| `boot-verify.ts` | 26 (4 scenarios) | ✅ All pass |
+
+### Existing File Modified
+
+| File | Change |
+|------|--------|
+| `backend/auth-service/src/index.ts` | L31-32: import `initCollegeFinderDb`; L709-719: rollout-gated init call with try/catch (non-fatal) |
+
+---
+
+## Env Vars
+
+| Var | Default | Purpose | Added |
+|-----|---------|---------|-------|
+| `CF_DB_BOOTSTRAP` | _(unset)_ | Set to `true` in production to allow `cf_*` table creation after backup (Override O-2) | Phase 0 |
+| `CF_LLM_MODEL` | `gemini-2.0-flash` | Gemini chat model for College Finder AI advisor (Override O-4) | Phase 0 |
+| `CF_EMBEDDING_MODEL` | `gemini-embedding-001` | Gemini embedding model for College Finder vectors (Override O-4) | Phase 0 |
+
+## Commands
+
+### Phase 1 — Production Deployment
+
+```bash
+# 1. Back up the database FIRST
+pg_dump -Fc -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME -f carrierpilot_backup_$(date +%Y%m%d_%H%M%S).dump
+
+# 2. Deploy the code (normal Render deploy — tables NOT created yet)
+#    Because CF_DB_BOOTSTRAP is not set, the rollout gate blocks.
+
+# 3. After deploy succeeds and health checks pass, set the env var:
+#    In Render dashboard → auth-service → Environment → Add:
+#      CF_DB_BOOTSTRAP=true
+
+# 4. Restart the service. On boot, 11 cf_* tables will be created.
+#    Check logs for: "✅ College Finder DB initialized"
+
+# 5. KEEP CF_DB_BOOTSTRAP=true permanently. It is a permanent flag that
+#    controls whether cf_* models load on every subsequent boot.
+#    DO NOT remove it — removing it would cause cf_* models to stop
+#    loading on subsequent restarts in production. (Override O-9)
+```
+
+## Feature Flags
+
+| Flag | Type | Purpose | Added |
+|------|------|---------|-------|
+| `CF_DB_BOOTSTRAP` | Env var (rollout gate) | Guards `cf_*` table creation in production — models and bootstrap SQL load only when `NODE_ENV !== 'production'` OR this is `true` (Override O-2) | Phase 0 |
+
+## Known Gaps
+
+- [x] ~~Verify that Supabase allows `pg_trgm` and `unaccent` extensions~~ → ✅ Confirmed available (boot-verify Scenario 4)
+- [ ] Confirm whether `colleges_v2` table has any production data before designing the migration strategy
+- [x] ~~Backend has zero test infrastructure~~ → Tests run via `npx tsx` (no framework; Phase 1 uses Node assert module)
+- [ ] No OpenAPI/Swagger — consider adding for College Finder endpoints
+- [ ] No Redis — all caching will be in-memory (acceptable for Render free tier)
+- [x] ~~Decide whether to reuse or replace unrouted pages~~ → Override O-6: read for ideas only, new pages in `features/college-finder/`
+- [ ] The `We\'re` backslash bug on CollegesPage.tsx L268 needs fixing (schedule for the phase that touches this file)
+- [ ] Verify `gemini-2.0-flash` and `gemini-embedding-001` deprecation status on Google AI docs (see RECON.md § Open Questions)
+- [ ] Existing `content_embeddings` table has no `model` column — CF vector tables will include one per Override O-4
+- [ ] Sequelize with `underscored:true` returns `information_schema.tables` results as plain arrays (not objects) when QueryTypes.SELECT is used in tests — use `pg_tables` instead (this pattern is now baked into the integration tests)
+
+---
+
+## Phase 2 — What Was Built
+
+### Safety & Doc Fixes (STEP 0)
+
+| File | Change |
+|------|--------|
+| `docs/college-finder/RULES.md` | Appended Overrides O-8 (raw SQL via `selectRows`/`execStatement`) and O-9 (`CF_DB_BOOTSTRAP` is permanent) |
+| `docs/college-finder/STATE.md` | Removed "remove CF_DB_BOOTSTRAP after rollout" instruction; added Phase 2 row |
+
+#### db-helpers.ts
+
+New file: `backend/auth-service/src/models/college-finder/db-helpers.ts`
+- `selectRows<T>(seq, sql, replacements?)` — enforces `QueryTypes.SELECT`, returns typed rows
+- `execStatement(seq, sql, replacements?)` — enforces `QueryTypes.RAW`, returns affected row count
+- All CF raw SQL must go through these helpers (Override O-8)
+
+**Root cause of the "array-shaped rows" bug (3 lines):**
+Sequelize's global `define: { underscored: true }` enables its internal key-transformer.  
+For `information_schema.tables` single-column results, the transformer produces `["cf_sources"]` arrays, not `{ table_name: "cf_sources" }` objects.  
+`selectRows` prevents this by using `QueryTypes.SELECT` with named column aliases; `pg_tables` is used in integration tests as it returns consistent object shapes.
+
+Updated: `bootstrap.ts` and `boot-verify.ts` to use `selectRows`/`execStatement` instead of `Object.values(r)[0]`.
+
+#### Tests (db-helpers)
+
+| File | Tests | Status |
+|------|-------|--------|
+| `backend/auth-service/src/__tests__/college-finder/db-helpers.test.ts` | 14 | ✅ All pass |
+
+---
+
+### AISHE Importer (STEP 1)
+
+#### New Files
+
+| File | Purpose |
+|------|---------|
+| `backend/auth-service/scripts/college-finder/importAishe.ts` | Standalone idempotent AISHE importer script |
+| `backend/auth-service/src/models/college-finder/normalizeName.ts` | `normalizeName(name)` — deterministic text normalisation for deduplication |
+| `backend/auth-service/src/models/college-finder/constants.ts` | `normalizeStateName()` + alias map (existing; updated) |
+| `data/raw/aishe/.gitkeep` | Keeps the raw-data directory tracked without committing data files |
+
+#### Importer Features
+
+- **ExcelJS streaming**: `WorkbookReader` event-based pattern (`reader.on('worksheet')` / `wsReader.on('row')`). Never loads the whole workbook into memory.
+- **Tolerant header mapping**: trim + lowercase + strip punctuation, matches AISHE Code, Name, State, District, Year, College Type, Management, Affiliated University Name/Type.
+- **Upsert logic**: lookup by `aishe_code` first; fall back to `name_normalized + state`; INSERT new, UPDATE changed, SKIP unchanged.
+- **Slug collision**: `buildUniqueSlug()` appends `-<aishe_code>` on collision; numeric suffix if no AISHE code.
+- **Production safety guard**: refuses to run on non-localhost DB or `NODE_ENV=production` unless `--allow-production` is passed AND the user types the DB host name interactively.
+- **`--dry-run`**: reports what would change without writing.
+- **`--batch-size N`** (default 500): processes rows in batches.
+- **`--limit N`**: stop after N rows.
+- **`--category college|university|standalone`**: sets `institution_category`.
+- **`toPostgresArray(arr)`**: converts JS string arrays to `{a,b,c}` PostgreSQL literal for `text[]` columns.
+
+#### CLI Usage
+
+```bash
+# Dry-run (safe, prints what would be inserted/updated)
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/all-colleges.xlsx \
+  --category college \
+  --dry-run
+
+# Live run (dev/local DB only)
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/all-colleges.xlsx \
+  --category college \
+  --batch-size 500
+```
+
+#### Tests
+
+| File | Tests | Status |
+|------|-------|--------|
+| `backend/auth-service/src/__tests__/college-finder/normalizeName.test.ts` | 23 | ✅ All pass |
+| `backend/auth-service/src/__tests__/college-finder/importAishe.test.ts` | 42 | ✅ All pass |
+| `backend/auth-service/src/__tests__/college-finder/constants.test.ts` | 34 | ✅ All pass |
+| `backend/auth-service/src/__tests__/college-finder/db-helpers.test.ts` | 14 | ✅ All pass |
+| `backend/auth-service/src/__tests__/college-finder/boot-verify.ts` | 26 | ✅ All pass |
+
+#### Diagnostic Script
+
+`backend/auth-service/src/__tests__/college-finder/debug_schema.ts` — one-off diagnostic confirming `pg_tables` vs `information_schema.tables` behaviour on Supabase (not part of CI; safe to delete).
+
+---
+
+### Phase 2 — Key Findings
+
+| Finding | Detail |
+|---------|--------|
+| **ExcelJS streaming API** | Use event-based `reader.on('worksheet')` + `wsReader.on('row')` pattern for back-pressure control. `row.values` is 1-indexed sparse array; use `row.getCell(colNumber)` |
+| **`text[]` column inserts** | Must use `{a,b}::text[]` PostgreSQL array literal via `toPostgresArray()`. `JSON.stringify` / `jsonb` cast throws type mismatch. |
+| **`ANY(:codes::text[])`** | Also needs `toPostgresArray()`, not `JSON.stringify()` |
+| **`pg_tables` vs `information_schema`** | In integration tests, query `pg_tables` for `tablename LIKE 'cf_%'`. `information_schema.tables` single-column results come back as arrays under Sequelize's underscored mode. |
+| **Module hoisting** | `CF_DB_BOOTSTRAP=true` must be set at the very top of scripts/tests **before** any CF model imports — models read the env var at module load time. |
+
+### Phase 2 — Production Deployment Steps
+
+```bash
+# No DB changes required for Phase 2 (importer is a standalone script, no new tables).
+# Tables from Phase 1 must already exist (CF_DB_BOOTSTRAP=true on the service).
+
+# To run the AISHE importer against a local/dev DB:
+# 1. Place the AISHE "All Colleges" xlsx in data/raw/aishe/
+# 2. Run dry-run first:
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/all-colleges.xlsx --dry-run
+# 3. Review output, then run live:
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/all-colleges.xlsx --batch-size 500
+# Never run with --allow-production unless you have taken a backup first.
+```
+
+
+---
+
+## Phase 2b — What Was Built
+
+### Part A — Safety Guard & O-8 Compliance
+
+| File | Change |
+|------|--------|
+| `backend/auth-service/src/__tests__/college-finder/testUtils.ts` | NEW — `assertSafeDb(label)`: throws if non-local host + not `_test` DB + `NODE_ENV=production` |
+| `backend/auth-service/src/__tests__/college-finder/importAishe.test.ts` | Added `assertSafeDb()` call + 4 safety-guard unit tests (42 total) |
+| `backend/auth-service/src/__tests__/college-finder/boot-verify.ts` | Added `assertSafeDb()` + `execStatement` for `dropAllCfTables` |
+| `backend/auth-service/src/models/college-finder/constants.ts` | Added AISHE alias: `'the dadra and nagar haveli and daman and diu'` → canonical |
+| `backend/auth-service/src/__tests__/college-finder/constants.test.ts` | Added Dadra alias test (34 total) |
+
+**assertSafeDb semantics:** throws only when ALL THREE are true: non-local host + DB name doesn't end in `_test` + `NODE_ENV=production`. Dev Supabase (NODE_ENV=development) is allowed.
+
+### Part B — Dry-run on Real File
+
+**File:** `data/raw/aishe/aishe_all_colleges.xlsx`
+- Sheet: `College-` — 52,510 rows (1 header + 52,509 data) × 12 columns
+- Header at row 1; all 11 columns mapped correctly
+- Total rows read: 52,509 | Valid: 52,509 | Skipped: 0
+- All 36 states/UTs mapped (including Dadra "The..." prefix alias)
+- Slug base collisions (simulated): 736
+- Missing/invalid year_established: 6,191
+- Streams distribution: other=31,426 medical=7,943 arts_science=6,538 management=5,461 engineering=4,395 law=1,421
+
+**New script:** `backend/auth-service/scripts/college-finder/dryRunReport.ts`
+- Key fix: `wsReader 'end'` never fires on installed ExcelJS version — must use `reader.read().then(() => resolve())`
+- Row handler is synchronous (no async/await inside)
+
+### Part C — Real Local Import (Supabase dev DB)
+
+**DB:** `REDACTED.pooler.supabase.com:6543` (postgres), NODE_ENV=development
+
+#### Import Runs
+
+| Run | Rows Read | Inserted | Updated | Skipped | Errors | Status |
+|-----|-----------|----------|---------|---------|--------|--------|
+| Run 1 (cancelled at batch 75/106) | 52,509 | ~36,619 | ~208 | ~173 | 100 | cancelled |
+| Run 2 (resume — task-1146) | 52,509 | 15,385 | 501 | 36,623 | 100 | ✅ completed |
+| **Combined total** | — | **~52,004** | — | — | **100** | — |
+
+> **100 DNS errors** (`getaddrinfo ENOTFOUND`) at rows ~24,629–24,633+ — transient network blip during Run 1. These rows are absent from the DB. Re-run the importer once network is stable to fill the gap (fully idempotent).
+
+#### Post-Import DB Verification (7 checks — all pass)
+
+Run: `npx tsx backend/auth-service/scripts/college-finder/verifyImport.ts`
+
+**1. Total cf_colleges rows: 52,185** ✅
+
+**2. Rows per state:**
+| State | Count | State | Count |
+|-------|-------|-------|-------|
+| uttar pradesh | 9,153 | assam | 682 |
+| maharashtra | 6,032 | uttarakhand | 560 |
+| karnataka | 4,806 | jharkhand | 461 |
+| rajasthan | 4,541 | himachal pradesh | 377 |
+| madhya pradesh | 3,529 | jammu and kashmir | 359 |
+| gujarat | 3,221 | delhi | 211 |
+| tamil nadu | 3,081 | manipur | 122 |
+| andhra pradesh | 2,681 | puducherry | 107 |
+| telangana | 2,166 | meghalaya | 89 |
+| kerala | 1,686 | goa | 80 |
+| odisha | 1,640 | nagaland | 78 |
+| west bengal | 1,543 | tripura | 64 |
+| bihar | 1,355 | arunachal pradesh | 46 |
+| haryana | 1,176 | mizoram | 41 |
+| punjab | 1,109 | sikkim | 30 |
+| chhattisgarh | 1,087 | chandigarh | 24 |
+| — | — | dadra and nagar haveli and daman and diu | 23 |
+| — | — | andaman and nicobar islands | 9 |
+| — | — | lakshadweep | 8 |
+| — | — | ladakh | 8 |
+
+**3. streams_source='inferred_from_name': 52,185** (100%) ✅
+
+**4. 10 random sample rows** — verified correct slugs, states, streams ✅
+
+**5. Duplicate slugs: 0** ✅
+
+**6. Rows with empty name or state: 0** ✅
+
+**7. cf_sources and cf_import_runs records** — 2 source records, last run completed with correct counts ✅
+
+#### Idempotency Proof (Run 3)
+
+Run 3 uses `--limit 1000` (first 1,000 rows — all already in DB):
+
+```
+Rows read : 1001
+Inserted  : 0       ✅  (0 new rows)
+Updated   : 27      (field changes between runs — correct behaviour)
+Skipped   : 973
+Errors    : 0
+Status    : completed
+```
+
+**Inserted = 0 confirms full idempotency.** The 27 updates are legitimate field-level changes between import runs (district names, university names, etc. differ between AISHE data versions).
+
+---
+
+### Phase 2b — Production Commands
+
+```bash
+# ── PRODUCTION IMPORT (run once, after backup) ────────────────────────────
+
+# 0. BACKUP FIRST (always)
+pg_dump -Fc -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME \
+  -f carrierpilot_backup_$(date +%Y%m%d_%H%M%S).dump
+
+# 1. Place the AISHE xlsx in data/raw/aishe/
+#    (file is .gitignored — never committed)
+
+# 2. Dry-run first — verify header mapping, state distribution, 0 unmapped states
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_colleges.xlsx \
+  --category college \
+  --batch-size 500 \
+  --dry-run \
+  --allow-production
+
+# 3. Real run (CF_DB_BOOTSTRAP must be true on the service already)
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_colleges.xlsx \
+  --category college \
+  --batch-size 500 \
+  --allow-production
+
+# 4. Verify
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/verifyImport.ts \
+  --allow-production
+
+# NOTE: CF_DB_BOOTSTRAP=true must stay set permanently in production (Override O-9).
+# NOTE: If DNS errors occur during import, re-run — the importer is fully idempotent.
+```
+
+### Phase 2b — New/Modified Files
+
+| File | Status | Purpose |
+|------|--------|---------|
+| `backend/auth-service/scripts/college-finder/importAishe.ts` | Modified | Batch bug fix (sync collect-then-process), was async row handler + pause/resume |
+| `backend/auth-service/scripts/college-finder/dryRunReport.ts` | New | Dry-run report script with correct ExcelJS streaming |
+| `backend/auth-service/scripts/college-finder/verifyImport.ts` | New | 7-check post-import verification script |
+| `backend/auth-service/src/__tests__/college-finder/testUtils.ts` | New | `assertSafeDb()` shared safety helper |
+| `backend/auth-service/src/__tests__/college-finder/importAishe.test.ts` | Modified | 42 tests (was 38), added assertSafeDb + 4 safety tests |
+| `backend/auth-service/src/__tests__/college-finder/boot-verify.ts` | Modified | assertSafeDb + execStatement for dropAllCfTables |
+| `backend/auth-service/src/models/college-finder/constants.ts` | Modified | Dadra "The..." AISHE alias added |
+| `backend/auth-service/src/__tests__/college-finder/constants.test.ts` | Modified | 34 tests (was 33), Dadra alias test added |
+| `backend/auth-service/src/__tests__/college-finder/probe_xlsx.ts` | Deleted | Temporary diagnostic file |

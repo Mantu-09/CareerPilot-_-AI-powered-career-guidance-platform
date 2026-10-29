@@ -1,340 +1,214 @@
-# 🚀 CareerPilot - Development Setup Guide
+# CareerPilot Development Setup
+
+This guide documents repository paths and package commands verified in the
+current checkout. It does not establish which infrastructure dependencies are
+required for every service or workflow.
 
 ## Prerequisites
 
-Before starting, ensure you have the following installed:
+The existing project documentation lists the following tools:
 
-- **Node.js** 18+ ([Download](https://nodejs.org/))
-- **Python** 3.10+ ([Download](https://python.org/))
-- **PostgreSQL** 15+ ([Download](https://postgresql.org/download/))
-- **MongoDB** 6+ ([Download](https://mongodb.com/try/download/community))
-- **Redis** 7+ ([Download](https://redis.io/download/))
-- **Git** ([Download](https://git-scm.com/))
-- **Flutter SDK** 3.x ([Download](https://flutter.dev/docs/get-started/install))
+- Node.js 18+
+- Python 3.10+
+- PostgreSQL 15+
+- MongoDB 6+
+- Redis 7+
+- Git
+- Flutter SDK 3.x
 
-## Quick Start (Windows)
+The required subset depends on the service or workflow being developed.
 
-### Step 1: Clone and Setup
+## Repository setup
+
+From the repository root:
 
 ```cmd
 cd "d:\MSM ORganization\CarrierPilot"
 ```
 
-### Step 2: Install Backend Dependencies
+Install frontend dependencies from the frontend directory:
 
 ```cmd
-REM Install root backend dependencies
-cd backend
-call npm install
-
-REM Install dependencies for each microservice
-cd shared
-call npm install
-cd ..
-
-cd auth-service
-call npm install
-cd ..
-
-cd assessment-service
-call npm install
-cd ..
-
-cd recommendation-service
-call npm install
-cd ..
-
-cd college-service
-call npm install
-cd ..
-
-cd application-service
-call npm install
-cd ..
-
-cd notification-service
-call npm install
-cd ..
-
-cd api-gateway
-call npm install
-cd ..
-```
-
-### Step 3: Install Frontend Dependencies
-
-```cmd
-cd ..\frontend
+cd frontend
 call npm install
 ```
 
-### Step 4: Install AI/ML Dependencies
+### Backend workspace limitation
+
+The current [`backend/package.json`](../backend/package.json) declares
+thirteen npm workspaces, but only these six corresponding package directories
+are present in this checkout:
+
+- `backend/shared`
+- `backend/auth-service`
+- `backend/accommodation-service`
+- `backend/ai-service`
+- `backend/notes-service`
+- `backend/study-groups-service`
+
+Because the manifest and checked-out directories do not match, this guide does
+not present `cd backend && npm install` as a verified working backend
+installation procedure. Do not create missing workspace directories or change
+the manifest as part of local setup without first confirming the intended
+repository state.
+
+## AI service
+
+The current AI service is located at `backend/ai-service`. Its package manifest
+defines the following development command:
 
 ```cmd
-cd ..\ai-ml
-pip install -r requirements.txt
+cd backend\ai-service
+npm run dev
 ```
 
-### Step 5: Setup Databases
+This invokes the configured `ts-node-dev --respawn --transpile-only
+src/index.ts` command. The repository inspection did not establish a service
+URL or port, so none is specified here.
 
-#### PostgreSQL Setup
+## Database bootstrap and migrations
 
-```cmd
-REM Connect to PostgreSQL
-psql -U postgres
+The repository contains [`setup-postgres.sql`](../setup-postgres.sql), an
+existing manual PostgreSQL bootstrap script. It creates the `careerpilot`
+database and an initial `users` table.
 
-REM In PostgreSQL prompt:
-CREATE DATABASE careerpilot;
-CREATE USER careerpilot_user WITH ENCRYPTED PASSWORD 'your_secure_password';
-GRANT ALL PRIVILEGES ON DATABASE careerpilot TO careerpilot_user;
-\q
-```
+It is **not** a migration system and has not been proven to initialize the
+complete current application schema. Review its statements and effects before
+running it against any existing database.
 
-#### MongoDB Setup
+The current `backend/auth-service/package.json` does not define an
+`npm run migrate` command. No migration command is prescribed here.
 
-```cmd
-REM Start MongoDB service
-net start MongoDB
+## Environment configuration
 
-REM MongoDB will create the database automatically on first connection
-```
-
-#### Redis Setup
-
-```cmd
-REM Start Redis service (if installed as service)
-net start Redis
-
-REM Or run Redis manually
-redis-server
-```
-
-### Step 6: Configure Environment Variables
+The backend repository contains an `.env.example` file. If you are setting up
+a local backend environment, copy it to a local `.env` file and provide values
+appropriate for that environment:
 
 ```cmd
 cd backend
 copy .env.example .env
-
-REM Edit .env file with your configurations
 notepad .env
 ```
 
-**Important: Update these values in `.env`:**
+Do not commit `.env` files, credentials, API keys, or other secrets.
 
-```env
-# Database
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5432
-POSTGRES_DB=careerpilot
-POSTGRES_USER=careerpilot_user
-POSTGRES_PASSWORD=your_secure_password
+## Development commands
 
-MONGODB_URI=mongodb://localhost:27017/careerpilot
+### Auth service
 
-REDIS_HOST=localhost
-REDIS_PORT=6379
-
-# JWT
-JWT_SECRET=your_super_secret_jwt_key_change_this
-JWT_REFRESH_SECRET=your_super_secret_refresh_key_change_this
-
-# AI APIs (Get from respective providers)
-OPENAI_API_KEY=sk-your-openai-key
-GEMINI_API_KEY=your-gemini-key
-PINECONE_API_KEY=your-pinecone-key
-```
-
-### Step 7: Run Database Migrations
-
-```cmd
-cd backend\auth-service
-npm run build
-npm run migrate
-```
-
-### Step 8: Start Development Servers
-
-#### Terminal 1: Auth Service
+The auth-service package defines:
 
 ```cmd
 cd backend\auth-service
 npm run dev
 ```
 
-#### Terminal 2: Frontend
+### Frontend
+
+The frontend package defines:
 
 ```cmd
 cd frontend
 npm run dev
 ```
 
-#### Terminal 3: AI/ML Service
+The configured Vite development server uses port 3000. This document does not
+assert that the server starts successfully in every local environment.
+
+## Tests
+
+The backend root package defines `npm test`, which delegates to its declared
+workspaces. The workspace mismatch described above may prevent that command
+from running successfully in this checkout:
 
 ```cmd
-cd ai-ml
-python -m uvicorn main:app --reload
-```
-
-### Step 9: Access the Application
-
-- **Frontend**: http://localhost:3000
-- **Backend API**: http://localhost:3001
-- **AI/ML API**: http://localhost:8000
-
-## Development Workflow
-
-### Adding a New Microservice
-
-1. Create service directory:
-```cmd
-cd backend
-mkdir new-service
-cd new-service
-npm init -y
-```
-
-2. Install dependencies:
-```cmd
-npm install express dotenv cors helmet
-npm install --save-dev typescript @types/node @types/express nodemon ts-node
-```
-
-3. Create `tsconfig.json`, `src/index.ts`, etc.
-
-### Running Tests
-
-```cmd
-REM Backend tests
 cd backend
 npm test
+```
 
-REM Frontend tests
+The frontend package defines:
+
+```cmd
 cd frontend
 npm test
+npm run test:e2e
 ```
 
-### Building for Production
+These commands are documented from the package manifest; no test result is
+claimed here.
+
+## Production builds
+
+The backend root package defines the following script:
+
+```json
+"build": "npm run build --workspaces"
+```
+
+From the repository root, invoke that configured workspace build from the
+backend directory:
 
 ```cmd
-REM Build all services
 cd backend
 npm run build --workspaces
+```
 
-REM Build frontend
+The command delegates `build` to the workspaces declared in
+`backend/package.json`. Because the manifest declares workspace directories
+that are absent from this checkout, this guide does not claim that all
+declared services build successfully here.
+
+From the repository root, the frontend package defines:
+
+```cmd
 cd frontend
 npm run build
 ```
+
+The frontend build runs TypeScript validation, Vite, and `postbuild.js`, and
+writes configured output to `frontend/build/`. These are configured commands
+only; this guide does not claim that either build currently passes.
 
 ## Troubleshooting
 
-### Port Already in Use
+### Port already in use
 
 ```cmd
-REM Find process using port 3000
 netstat -ano | findstr :3000
-
-REM Kill the process
-taskkill /PID <PID> /F
 ```
 
-### Database Connection Issues
+Use the displayed process identifier only after confirming that stopping the
+process is appropriate for your local environment.
 
-1. Check if PostgreSQL is running:
-```cmd
-net start | findstr PostgreSQL
-```
+### Database connection issues
 
-2. Verify connection settings in `.env`
+1. Verify the relevant local database service is running.
+2. Verify the connection settings in the local `.env`.
+3. Test the connection using the database client appropriate for the local
+   database configuration.
 
-3. Test connection:
-```cmd
-psql -U careerpilot_user -d careerpilot -h localhost
-```
+### Module-not-found errors
 
-### Module Not Found Errors
+Do not remove lockfiles or installed dependencies as a routine troubleshooting
+step. First verify that the relevant package directory and dependency
+installation are present, then follow the package manager's non-destructive
+diagnostics.
 
-```cmd
-REM Clear node_modules and reinstall
-rmdir /s /q node_modules
-del package-lock.json
-npm install
-```
+### TypeScript errors
 
-### TypeScript Errors
+Run the build command for the relevant package after checking its local
+dependencies and configuration.
 
-```cmd
-REM Rebuild TypeScript
-npm run build
-```
+## Backup and restore
 
-## Next Steps
-
-1. ✅ Complete backend microservices setup
-2. ✅ Build React frontend components
-3. ✅ Implement assessment system
-4. ✅ Integrate AI/ML models
-5. ✅ Setup Flutter mobile app
-6. ✅ Create web scraping system
-7. ✅ Deploy to staging environment
-
-## Useful Commands
+The following existing PostgreSQL backup commands are retained as operational
+examples. Review the target database and output path before running them:
 
 ```cmd
-REM Start all services (from root)
-npm run dev
-
-REM Format code
-npm run format
-
-REM Lint code
-npm run lint
-
-REM View logs
-cd backend\auth-service
-type logs\combined.log
-
-REM Database backup
-pg_dump -U careerpilot_user careerpilot > backup.sql
-
-REM Database restore
-psql -U careerpilot_user careerpilot < backup.sql
+pg_dump -U <database-user> <database-name> > backup.sql
+psql -U <database-user> <database-name> < backup.sql
 ```
 
-## Architecture Overview
-
-```
-┌─────────────────┐     ┌──────────────────┐     ┌─────────────────┐
-│   React App     │────▶│   API Gateway    │────▶│  Auth Service   │
-│   (Frontend)    │     │   (Port 3000)    │     │   (Port 3001)   │
-└─────────────────┘     └──────────────────┘     └─────────────────┘
-                               │                          │
-                               │                          ▼
-                               │                  ┌─────────────────┐
-                               │                  │   PostgreSQL    │
-                               │                  │   (Port 5432)   │
-                               │                  └─────────────────┘
-                               │
-                               ▼
-                        ┌──────────────────┐
-                        │  Other Services  │
-                        │  (Assessment,    │
-                        │   College, etc)  │
-                        └──────────────────┘
-                               │
-                               ▼
-                        ┌──────────────────┐
-                        │   MongoDB        │
-                        │   Redis          │
-                        └──────────────────┘
-```
-
-## Support
-
-For issues or questions:
-- 📧 Email: dev@careerpilot.ai
-- 💬 Slack: #careerpilot-dev
-- 📚 Docs: https://docs.careerpilot.ai
-
----
-
-**Happy Coding! 🚀**
+Do not run restore operations against production or any shared database without
+explicit authorization and a verified recovery plan.
