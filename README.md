@@ -463,6 +463,22 @@ Unauthorized copying, distribution, or modification is strictly prohibited.
 
 ---
 
+---
+
+## 📋 AdSense & Audit Documentation
+
+- [`docs/ADSENSE_READINESS.md`](docs/ADSENSE_READINESS.md) — AdSense resubmission runbook and checklist
+- [`docs/CHANGELOG-2026-10.md`](docs/CHANGELOG-2026-10.md) — Changelog for October 2026 phases
+
+**Verification scripts** (run from repo root):
+```bash
+node scripts/verify-routes.mjs       # Check all 23 sitemap routes
+node scripts/verify-prerender.mjs    # Check SSR prerender vs live parity (42 routes)
+node scripts/check-content.mjs       # Check guide article content quality
+```
+
+---
+
 <div align="center">
 
 **Built with ❤️ by students of [Lovely Professional University](https://www.lpu.in)**
