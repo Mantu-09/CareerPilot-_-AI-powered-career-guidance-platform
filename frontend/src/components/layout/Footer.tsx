@@ -2,11 +2,8 @@ import React from 'react';
 import { SITE_CONFIG } from '../../config/siteConfig';
 import { Link } from 'react-router-dom';
 import {
-  Facebook,
-  Twitter,
   Instagram,
   Linkedin,
-  Youtube,
   Mail,
   Phone,
   MapPin,
@@ -72,11 +69,8 @@ const Footer: React.FC = () => {
   };
 
   const socialLinks = [
-    { icon: Facebook, href: 'https://www.facebook.com/careerpilot', label: 'Facebook' },
-    { icon: Twitter, href: 'https://twitter.com/careerpilot_in', label: 'Twitter' },
     { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
-    
   ];
 
   return (
