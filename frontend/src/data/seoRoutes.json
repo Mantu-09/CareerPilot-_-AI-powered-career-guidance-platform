@@ -47,7 +47,7 @@
     "title": "FindPG | Student PG and Hostel Search in India",
     "description": "Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.",
     "h1": "Find Student PGs and Hostels Near Your College",
-    "bodyContent": "\n      <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>\n      <h2>Top Cities for Student Accommodation</h2>\n      <ul>\n        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>\n        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>\n        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>\n        <li>Pune — near COEP, Symbiosis, Fergusson College</li>\n        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>\n      </ul>"
+    "bodyContent": "\n      <p>Search student PGs, hostels, and apartments near top colleges and universities. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>\n      <h2>Top Cities for Student Accommodation</h2>\n      <ul>\n        <li>Delhi NCR — near DU, JNU, IIT Delhi, Jamia</li>\n        <li>Mumbai — near IIT Bombay, Mumbai University, TISS</li>\n        <li>Bengaluru — near IISc, IIM Bangalore, top IT colleges</li>\n        <li>Pune — near COEP, Symbiosis, Fergusson College</li>\n        <li>Chennai, Hyderabad, Kolkata, Jaipur, and more</li>\n      </ul>"
   },
   {
     "path": "/jobs",

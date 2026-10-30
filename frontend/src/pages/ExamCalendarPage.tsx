@@ -312,7 +312,7 @@ const ExamCalendarPage: React.FC = () => {
         <div className="text-center mb-10">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 text-xs font-semibold mb-3">
             <Calendar className="w-3.5 h-3.5" />
-            Verified Official Portals
+            Official Exam Portals
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 dark:text-white tracking-tight">
             Indian Entrance Exams Directory

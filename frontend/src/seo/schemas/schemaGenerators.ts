@@ -29,8 +29,6 @@ export function getOrganizationSchema() {
       'addressCountry': 'IN'
     },
     'sameAs': [
-      'https://www.facebook.com/careerpilot',
-      'https://twitter.com/careerpilot_in',
       'https://www.linkedin.com/in/mantu-kumar2004/',
       'https://www.instagram.com/careerpilot_in'
     ],
@@ -211,9 +209,8 @@ export function getEducationalOrganizationSchema() {
       'Graduate'
     ],
     'sameAs': [
-      'https://www.facebook.com/careerpilot',
-      'https://twitter.com/careerpilot_in',
-      'https://www.linkedin.com/in/mantu-kumar2004/'
+      'https://www.linkedin.com/in/mantu-kumar2004/',
+      'https://www.instagram.com/careerpilot_in'
     ]
   };
 }
