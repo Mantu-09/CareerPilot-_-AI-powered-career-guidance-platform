@@ -435,26 +435,6 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
       lsiKeywords: ['internships india', 'entry level jobs india', 'government jobs', 'work from home jobs']
     },
     schema: [
-      getJobPostingSchema({
-        title: 'Software Developer Fresher — Multiple Openings',
-        description: 'Entry-level software developer roles for freshers across India. 0-2 years experience. Apply through CareerPilot.',
-        employmentType: 'FULL_TIME',
-        companyName: 'CareerPilot Partner Network',
-        companyUrl: BASE_URL,
-        jobLocation: 'India',
-        postingDate: new Date().toISOString(),
-        educationRequired: "Bachelor's Degree in Engineering or Computer Science",
-        skills: ['JavaScript', 'Python', 'Java', 'Communication']
-      }),
-      getJobPostingSchema({
-        title: 'Marketing Internship — Summer Session',
-        description: 'Paid summer internship for marketing students. Build real-world experience in digital marketing, SEO, and content creation.',
-        employmentType: 'INTERN',
-        companyName: 'CareerPilot Partner Network',
-        companyUrl: BASE_URL,
-        jobLocation: 'India (Remote / Hybrid)',
-        postingDate: new Date().toISOString()
-      }),
       getBreadcrumbSchema([
         { name: 'Home', url: `${BASE_URL}/` },
         { name: 'Jobs & Internships', url: `${BASE_URL}/jobs` }

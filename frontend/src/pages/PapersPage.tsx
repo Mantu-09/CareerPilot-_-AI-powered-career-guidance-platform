@@ -445,20 +445,20 @@ const PapersPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 py-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">149+</div>
+              <div className="text-4xl font-bold text-indigo-600 dark:text-indigo-400">All Major</div>
               <div className="text-gray-600 dark:text-gray-400">Question Papers</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-purple-600 dark:text-purple-400">31</div>
+              <div className="text-4xl font-bold text-purple-600 dark:text-purple-400">National & State</div>
               <div className="text-gray-600 dark:text-gray-400">Boards & Universities</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-pink-600 dark:text-pink-400">25+</div>
+              <div className="text-4xl font-bold text-pink-600 dark:text-pink-400">Multiple</div>
               <div className="text-gray-600 dark:text-gray-400">Subjects</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-orange-600 dark:text-orange-400">1M+</div>
-              <div className="text-gray-600 dark:text-gray-400">Downloads</div>
+              <div className="text-4xl font-bold text-orange-600 dark:text-orange-400">Free</div>
+              <div className="text-gray-600 dark:text-gray-400">Direct Downloads</div>
             </div>
           </div>
         </div>
