@@ -136,7 +136,7 @@ const popularCities = [
   { name: 'Bangalore', hub: 'IT & Student Hub', image: 'https://images.unsplash.com/photo-1596176530529-78163a4f7af2?w=400' },
   { name: 'Pune', hub: 'Kothrud & Viman Nagar', image: 'https://images.unsplash.com/photo-1625758476104-f2ed6c81248f?w=400' },
   { name: 'Kota', hub: 'Coaching Corridor', image: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?w=400' },
-  { name: 'Hyderabad', hub: 'Madhapur & Cyberabad', image: 'https://images.unsplash.com/photo-1572679959406-a2e2bf901c06?w=400' },
+  { name: 'Hyderabad', hub: 'Madhapur & Cyberabad', image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=400' },
 ];
 
 // Property Card Component

@@ -136,6 +136,16 @@ const EXPERIENCE_LEVELS = [
   { value: '6+ years', label: '6+ years' }
 ];
 
+/**
+ * SHOW_JOB_DESCRIPTIONS (Phase 22)
+ * When false, job descriptions copied from external employer job postings are
+ * suppressed across all public user-facing surfaces (detail modals, drawers, share text,
+ * meta tags, schema). This prevents indexing copied employer job description text while
+ * preserving structured metadata (title, company, location, type, experience, salary,
+ * deadline, skills) and direct official employer application links.
+ */
+const SHOW_JOB_DESCRIPTIONS = false;
+
 const JobsPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -1137,7 +1147,7 @@ const JobsPage: React.FC = () => {
 
                   {/* Job details content (mobile) */}
                   <div className="p-4 space-y-4 bg-gray-50 dark:bg-gray-900">
-                    {selectedJob.description && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
                       <section>
                         <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1"><Info size={11} />About the Role</p>
                         <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">{selectedJob.description}</p>
@@ -1356,7 +1366,7 @@ const JobsPage: React.FC = () => {
                   <div className="p-5 space-y-5">
 
                     {/* About the Role */}
-                    {selectedJob.description && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
                       <section>
                         <h3 className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-2">
                           <Info size={12} />About the Role

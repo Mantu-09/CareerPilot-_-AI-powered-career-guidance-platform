@@ -39,11 +39,11 @@ const GuidesIndexPage: React.FC = () => {
           <section key={cat} className="mb-14">
             <div className="flex items-center justify-between mb-2">
               <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase().replace(/\s+/g, '-'))}`} className="hover:text-primary-600 transition-colors">
+                <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase())}`} className="hover:text-primary-600 transition-colors">
                   {cat}
                 </Link>
               </h2>
-              <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase().replace(/\s+/g, '-'))}`} className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
+              <Link to={`/guides/category/${encodeURIComponent(cat.toLowerCase())}`} className="text-sm font-semibold text-primary-600 dark:text-primary-400 hover:underline">
                 View All &rarr;
               </Link>
             </div>
