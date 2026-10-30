@@ -89,7 +89,7 @@ const TermsOfServicePage: React.FC = () => {
                 {[
                   'AI-powered career guidance and roadmap generation',
                   'Psychometric and career aptitude assessments',
-                  'Directory of verified teachers and tutors',
+                  'Directory of teachers and tutors',
                   'Career counselor discovery and booking',
                   'College finder and comparison tools',
                   'Previous year exam paper library',

@@ -10,8 +10,6 @@ import {
   HelpCircle,
   Building,
   CheckCircle,
-  Facebook,
-  Twitter,
   Linkedin,
   Instagram
 } from 'lucide-react';
@@ -107,8 +105,6 @@ const ContactPage: React.FC = () => {
   ];
 
   const socialLinks = [
-    { icon: Facebook, href: 'https://www.facebook.com/careerpilot', label: 'Facebook' },
-    { icon: Twitter, href: 'https://twitter.com/careerpilot_in', label: 'Twitter' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/mantu-kumar2004/', label: 'LinkedIn' },
     { icon: Instagram, href: 'https://www.instagram.com/careerpilot_in', label: 'Instagram' }
   ];

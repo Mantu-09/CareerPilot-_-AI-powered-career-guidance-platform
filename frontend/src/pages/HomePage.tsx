@@ -20,7 +20,6 @@ import {
   Calendar,
   Home,
   Linkedin,
-  Twitter,
   Mail,
   Download,
   Smartphone,
@@ -426,7 +425,7 @@ const HomePage: React.FC = () => {
                   <Link to={SHOW_EMPTY_NAV ? "/colleges" : "/papers"} className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     {SHOW_EMPTY_NAV ? <Building2 className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" /> : <FileText className="w-4 h-4 text-primary-600 dark:text-primary-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />}
                     <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">{SHOW_EMPTY_NAV ? "Top Colleges" : "Past Papers"}</p>
-                    <p className="text-[9px] text-slate-400 font-medium">{SHOW_EMPTY_NAV ? "Cutoffs & Fees" : "Solved & Verified"}</p>
+                    <p className="text-[9px] text-slate-400 font-medium">{SHOW_EMPTY_NAV ? "Cutoffs & Fees" : "Past Question Papers"}</p>
                   </Link>
                   <Link to="/guides" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <BookOpen className="w-4 h-4 text-violet-600 dark:text-violet-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
@@ -673,7 +672,7 @@ const HomePage: React.FC = () => {
                 </p>
                 <div className="pt-4 border-t border-slate-700/60 flex items-center justify-between text-xs text-slate-400">
                   <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                    <CheckCircle className="w-3.5 h-3.5" /> Verified Framework
+                    <CheckCircle className="w-3.5 h-3.5" /> Structured Framework
                   </span>
                   <Link to="/guides" className="text-indigo-400 hover:text-indigo-300 font-medium transition-colors">
                     Read Guide &rarr;
@@ -789,9 +788,6 @@ const HomePage: React.FC = () => {
                       <a href="https://www.linkedin.com/in/mantu-kumar2004" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Linkedin className="w-4 h-4 text-white" />
                       </a>
-                      <button onClick={() => window.open('https://twitter.com', '_blank')} aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                        <Twitter className="w-4 h-4 text-white" />
-                      </button>
                       <button onClick={() => window.location.href = `mailto:${SITE_CONFIG.emails.primary}`} aria-label="Email" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
                         <Mail className="w-4 h-4 text-white" />
                       </button>
