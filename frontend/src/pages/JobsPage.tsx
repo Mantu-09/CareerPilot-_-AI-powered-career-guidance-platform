@@ -476,7 +476,7 @@ const JobsPage: React.FC = () => {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">About CareerPilot Jobs &amp; Internships Hub</h2>
             <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
               <p>
-                CareerPilot's Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find verified entry-level roles, summer internships, and graduate trainee openings. We aggregate career listings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
+                CareerPilot's Jobs and Internships portal helps Indian students, fresh college graduates, and early-career jobseekers find curated entry-level roles, summer internships, and graduate trainee openings. We aggregate career listings across Software Engineering, Data Science, Marketing, Finance, and Core Engineering fields.
               </p>
               <p>
                 <strong>Free Job Exploration vs Candidate Profile:</strong> Searching and viewing job descriptions, salary brackets, required skills, and company eligibility requirements is free to browse with no paywall. To submit direct applications, save shortlisted jobs, or track ongoing application statuses, users can sign in with a free CareerPilot student account.

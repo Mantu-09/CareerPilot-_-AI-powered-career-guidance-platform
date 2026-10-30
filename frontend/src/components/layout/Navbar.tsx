@@ -34,13 +34,13 @@ const menuConfig = {
       {
         title: 'FEATURED SERVICES',
         items: [
-          { to: '/teachers',       icon: Users,        label: 'Find Teachers',      description: 'Connect with verified tutors & coaching', badge: null },
+          { to: '/teachers',       icon: Users,        label: 'Find Teachers',      description: 'Connect with tutors & coaching', badge: null },
           { to: '/home-tutors',    icon: Home,         label: 'Home Tuition',       description: 'Find home tutors near you',               badge: 'NEW' },
           { to: '/counselors',     icon: MessageSquare,label: 'Career Counselors',  description: 'Expert guidance for your career path',    badge: null },
           { to: '/colleges',       icon: GraduationCap,label: 'College Search',     description: 'Discover your perfect institution',       badge: null },
           { to: '/jobs',           icon: Briefcase,    label: 'Job Portal',         description: 'Find internships & job opportunities',    badge: 'NEW' },
           { to: '/papers',         icon: FileText,     label: 'Previous Papers',    description: 'Access exam papers & study materials',    badge: null },
-          { to: '/accommodation',  icon: Building2,    label: 'PG & Hostels',       description: 'Find verified accommodations',            badge: 'HOT' },
+          { to: '/accommodation',  icon: Building2,    label: 'PG & Hostels',       description: 'Find student accommodations',            badge: 'HOT' },
         ],
       },
       {
@@ -230,7 +230,7 @@ const Navbar: React.FC = () => {
                 <Home className="w-3.5 h-3.5 animate-pulse" />
                 <span className="font-semibold">TRENDING:</span>
               </div>
-              <span className="text-slate-300">Find verified PG &amp; Hostels near your college</span>
+              <span className="text-slate-300">Find PG &amp; Hostels near your college</span>
               <Link to="/accommodation" className="text-orange-400 hover:text-orange-300 font-semibold transition-colors flex items-center gap-1">
                 Find PG <ArrowRight className="w-3 h-3" />
               </Link>

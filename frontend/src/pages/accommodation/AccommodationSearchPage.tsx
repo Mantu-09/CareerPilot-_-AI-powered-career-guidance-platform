@@ -840,7 +840,7 @@ const AccommodationSearchPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold mb-3">Find Your Perfect PG & Hostel</h1>
-            <p className="text-indigo-200 text-lg">Discover verified accommodations near your college or workplace</p>
+            <p className="text-indigo-200 text-lg">Discover student accommodations near your college or workplace</p>
           </div>
 
           {/* Search Bar */}
@@ -1129,9 +1129,9 @@ const AccommodationSearchPage: React.FC = () => {
                   <EmptyState
                     type="coming-soon"
                     title="PG Listings Coming Soon!"
-                    description="We're onboarding verified PG owners and properties across India. Register your PG or check back soon!"
+                    description="We're onboarding PG owners and properties. Register your PG or check back soon!"
                     featureName="FindPG - Accommodation Finder"
-                    launchInfo="Properties are being verified for quality and safety"
+                    launchInfo="Direct student inquiries and zero brokerage"
                     onRefresh={fetchProperties}
                   />
                 );
@@ -1227,7 +1227,7 @@ const AccommodationSearchPage: React.FC = () => {
               <h2 className="text-3xl md:text-4xl font-extrabold text-white leading-tight mb-3">
                 List Your PG for{' '}
                 <span className="text-yellow-300">Free</span> &amp; Get{' '}
-                <span className="text-yellow-300">Verified Tenants</span>
+                <span className="text-yellow-300">Direct Inquiries</span>
               </h2>
 
               <p className="text-white/80 text-base md:text-lg mb-6 max-w-lg mx-auto lg:mx-0">

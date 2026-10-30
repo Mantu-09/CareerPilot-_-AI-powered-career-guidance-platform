@@ -50,7 +50,7 @@ const AboutPage: React.FC = () => {
     { year: 'Jan 2025', title: '💡 The Idea', description: 'As a B.Tech CSE student at LPU, Mantu Kumar noticed how students around him struggled to choose the right career path — and decided to build a solution from his hostel room.' },
     { year: 'Mar 2025', title: '🛠️ Development Begins', description: 'Started building CareerPilot solo — designing the UI, writing the backend, setting up the database, and integrating AI features all while managing college coursework.' },
     { year: 'Jun 2025', title: '🚀 First Launch (Beta)', description: 'Launched the first working version with core features: Teacher Listings, Career Counselor Directory, and the AI Career Guide chatbot.' },
-    { year: 'Aug 2025', title: '🏠 PG & Hostel Finder', description: 'Added the Accommodation module to help students moving to new cities find verified PG and hostel options — a real need seen among LPU peers.' },
+    { year: 'Aug 2025', title: '🏠 PG & Hostel Finder', description: 'Added the Accommodation module to help students moving to new cities find PG and hostel options — a real need seen among LPU peers.' },
     { year: 'Oct 2025', title: '📚 College Finder & Assessment', description: 'Launched the College Finder and Career Assessment tools, allowing students to explore institutions and understand their own strengths scientifically.' },
     { year: '2026', title: '🌱 Growing & Improving', description: 'Continuously improving the platform based on real user feedback. Adding more features, fixing bugs, and working towards making CareerPilot the most useful career guidance platform for Indian students.' }
   ];

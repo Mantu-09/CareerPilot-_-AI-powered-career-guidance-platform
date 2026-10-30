@@ -151,7 +151,7 @@ bodyContent: `
       "url": BASE_URL,
       "description": "AI-powered career guidance platform for Indian students",
       "areaServed": "IN",
-      "sameAs": ["https://twitter.com/careerpilot_in", "https://www.linkedin.com/in/mantu-kumar2004/"]
+      "sameAs": ["https://www.linkedin.com/in/mantu-kumar2004/", "https://www.instagram.com/careerpilot_in"]
     }
   },
   {
@@ -288,7 +288,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-accommodation.png`,
     h1: 'Find Student PGs and Hostels Near Your College',
     bodyContent: `
-      <p>Search verified PGs, hostels, and student apartments near top colleges and universities across India. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
+      <p>Search student PGs, hostels, and apartments near top colleges and universities. Filter by city, budget, gender preference, and amenities like Wi-Fi, food, and AC.</p>
       <h2>Top Cities for Student Accommodation</h2>
       <ul>
         <li>Delhi NCR  near DU, JNU, IIT Delhi, Jamia</li>
@@ -305,7 +305,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-jobs.png`,
     h1: 'Internships and Entry-Level Jobs for Students',
     bodyContent: `
-      <p>Find verified internships and entry-level job opportunities across India for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
+      <p>Find internships and entry-level job opportunities across India for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
       <h2>Popular Internship &amp; Career Categories</h2>
       <ul>
         <li>Software engineering, frontend, backend, full stack, and mobile application development internships</li>
@@ -320,7 +320,7 @@ bodyContent: `
       <p>Landing your first internship or graduate position requires strategic preparation. Focus on highlighting concrete academic coursework projects, published GitHub repositories, live demo links, and quantifiable outcomes rather than generic resume summaries.</p>
       <p>Ensure that your technical profiles and professional summaries accurately reflect the tools and languages you have practiced. CareerPilot never charges candidates any fees for job applications, interview scheduling, or placement assistance. Always verify that employer communications come from official corporate email addresses, and report any suspicious requests immediately.</p>
       <h2>Evaluating Job Posts and Employer Authenticity</h2>
-      <p>When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and verified hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.</p>`,
+      <p>When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.</p>`,
   },
   {
     path: '/coaching',
@@ -424,7 +424,7 @@ bodyContent: `
       <section style="margin-bottom:32px">
         <h2>Our Mission</h2>
         <p>CareerPilot was founded with a singular, transformative mission: to make high-quality, transparent, and comprehensive career guidance accessible to every student in India, regardless of their hometown, socio-economic background, or school type. We believe that choosing an academic stream, selecting an undergraduate degree, or entering the professional workforce should not be an isolating process dictated by commercial marketing or peer anxiety.</p>
-        <p>By uniting data-driven evaluation frameworks, curated examination archives, and verified educator networks, CareerPilot equips students and parents with the objective clarity necessary to navigate life-defining career milestones.</p>
+        <p>By uniting data-driven evaluation frameworks, curated examination archives, and educator networks, CareerPilot equips students and parents with the objective clarity necessary to navigate life-defining career milestones.</p>
       </section>
 
       <section style="margin-bottom:32px">
@@ -458,8 +458,8 @@ bodyContent: `
           <li><strong>In-Depth Career Guides:</strong> Curated guides covering stream selection after Class 10, Class 12 career roadmaps, college selection frameworks, and resume preparation.</li>
           <li><strong>University &amp; College Insights:</strong> Objective criteria for evaluating NIRF scores, NAAC accreditation grades, faculty-student ratios, and authentic median placement packages.</li>
           <li><strong>Previous Year Question Papers:</strong> Free repository of solved board, undergraduate, and competitive examination papers organized by category and year.</li>
-          <li><strong>Handwritten Study Notes:</strong> High-yield study notes contributed by verified academic toppers across engineering, medical, and school curricula.</li>
-          <li><strong>Student Accommodation &amp; PG Search:</strong> Verified listings for student hostels, PG rooms, and roommate discovery near major higher education hubs.</li>
+          <li><strong>Handwritten Study Notes:</strong> High-yield study notes contributed by academic toppers across engineering, medical, and school curricula.</li>
+          <li><strong>Student Accommodation &amp; PG Search:</strong> Listings for student hostels, PG rooms, and roommate discovery near major higher education hubs.</li>
         </ul>
       </section>`,
   },
@@ -517,7 +517,7 @@ bodyContent: `
         </div>
         <div style="margin-bottom:16px">
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Can educators and counselors partner with CareerPilot?</h3>
-          <p style="font-size:14px;color:#475569;margin:0">Yes. Verified tutors, coaching centers, and certified career counselors can request verified profile listings by submitting their credentials and qualifications to our general support email.</p>
+          <p style="font-size:14px;color:#475569;margin:0">Yes. Tutors, coaching centers, and career counselors can request verified profile listings by submitting their credentials and qualifications to our general support email.</p>
         </div>
         <div>
           <h3 style="font-size:17px;font-weight:600;color:#1e293b;margin-bottom:4px">Is telephone support available on weekends?</h3>
