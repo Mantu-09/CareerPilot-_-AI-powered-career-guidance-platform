@@ -8,10 +8,10 @@
   },
   {
     "path": "/colleges",
-    "title": "College Finder India | Compare 10,000+ Colleges",
-    "description": "Search and compare 10,000+ colleges in India by course, fees, location, placements, and admissions.",
+    "title": "College Finder India | Compare Top Colleges",
+    "description": "Search and compare Top Colleges in India by course, fees, location, placements, and admissions.",
     "h1": "Find and Compare Colleges in India",
-    "bodyContent": "\n      <p>Search from 10,000+ colleges across India. Filter by course (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>\n      <h2>Popular College Categories</h2>\n      <ul>\n        <li>IITs, NITs, and IIITs for engineering</li>\n        <li>AIIMS, JIPMER, and medical colleges for NEET qualifiers</li>\n        <li>IIMs, XLRI, and top MBA colleges for CAT/XAT scores</li>\n        <li>NLUs and law colleges for CLAT qualifiers</li>\n        <li>Central and state universities for arts and science</li>\n      </ul>"
+    "bodyContent": "\n      <p>Search from Top Colleges across India. Filter by course (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>\n      <h2>Popular College Categories</h2>\n      <ul>\n        <li>IITs, NITs, and IIITs for engineering</li>\n        <li>AIIMS, JIPMER, and medical colleges for NEET qualifiers</li>\n        <li>IIMs, XLRI, and top MBA colleges for CAT/XAT scores</li>\n        <li>NLUs and law colleges for CLAT qualifiers</li>\n        <li>Central and state universities for arts and science</li>\n      </ul>"
   },
   {
     "path": "/teachers",

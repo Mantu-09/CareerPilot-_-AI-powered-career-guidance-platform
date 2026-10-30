@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { EmptyState } from '../../components/common';
@@ -833,6 +834,7 @@ const AccommodationSearchPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <Helmet><meta name="robots" content="noindex, follow" /></Helmet>
       {/* Hero Search Section */}
       <section className="bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-800 text-white py-12">
         <div className="max-w-7xl mx-auto px-4">
@@ -1229,8 +1231,7 @@ const AccommodationSearchPage: React.FC = () => {
               </h2>
 
               <p className="text-white/80 text-base md:text-lg mb-6 max-w-lg mx-auto lg:mx-0">
-                Join <strong className="text-white">500+ property owners</strong> already on CareerPilot.
-                Reach thousands of students looking for PGs near their college — zero commission, full control.
+                Connect directly with PG and hostel owners — zero commission, full control.
               </p>
 
               {/* Feature pills */}
@@ -1291,10 +1292,8 @@ const AccommodationSearchPage: React.FC = () => {
             <div className="flex-shrink-0 w-full lg:w-auto">
               <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 grid grid-cols-2 gap-4 min-w-[260px]">
                 {[
-                  { number: '10K+', label: 'Students Searching', icon: '🎓' },
                   { number: '₹0', label: 'Listing Fee', icon: '💸' },
                   { number: '48h', label: 'Avg. Inquiry Time', icon: '⚡' },
-                  { number: '500+', label: 'PGs Listed', icon: '🏠' },
                 ].map((stat) => (
                   <div key={stat.label} className="text-center">
                     <div className="text-2xl mb-1">{stat.icon}</div>
@@ -1374,7 +1373,7 @@ const AccommodationSearchPage: React.FC = () => {
                 </div>
 
                 <p className="text-center text-xs text-gray-500 dark:text-gray-400 mt-4">
-                  Free to join · 1,000+ PGs listed · Trusted by students
+                  Free to join • Connect directly with PG and hostel owners
                 </p>
               </div>
             </div>

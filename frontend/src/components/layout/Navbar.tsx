@@ -62,7 +62,7 @@ const menuConfig = {
       {
         title: 'CAREER GUIDANCE',
         items: [
-          { to: '/careers',       icon: Compass,    label: 'Career Explorer',  description: 'Browse 500+ career options', badge: null },
+          { to: '/careers',       icon: Compass,    label: 'Career Explorer',  description: 'Browse career options and paths', badge: null },
           { to: '/assessment',    icon: Target,     label: 'Aptitude Tests',   description: 'Know your strengths',        badge: null },
           { to: '/roadmaps',      icon: TrendingUp, label: 'Career Roadmaps',  description: 'Step-by-step career plans',  badge: null },
         ],
@@ -133,7 +133,7 @@ const Navbar: React.FC = () => {
     if (SHOW_EMPTY_NAV) return false;
     if (!path) return false;
     if (path.startsWith('/colleges')) return true;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(path)) return true;
     return false;
   };
 

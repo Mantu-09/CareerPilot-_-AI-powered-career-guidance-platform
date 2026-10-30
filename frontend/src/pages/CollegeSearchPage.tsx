@@ -963,10 +963,10 @@ const CollegeSearchPage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
             {(activeTab === 'colleges' ? [
-              { value: '500+', label: 'Indian Colleges', icon: Building2 },
-              { value: '1000+', label: 'Global Universities', icon: Globe },
-              { value: '10K+', label: 'Courses Available', icon: BookOpen },
-              { value: '50+', label: 'Countries Covered', icon: MapPin }
+              { value: 'NIRF', label: 'Ranked Institutes', icon: Building2 },
+              { value: 'Global', label: 'University Profiles', icon: Globe },
+              { value: 'Curated', label: 'Course Directory', icon: BookOpen },
+              { value: 'Multi-State', label: 'Institutes Across India', icon: MapPin }
             ] : [
               { value: `${jobsData.length}+`, label: 'Open Positions', icon: Briefcase },
               { value: `${jobsData.filter(j => j.type === 'Internship').length}+`, label: 'Internships', icon: GraduationCap },

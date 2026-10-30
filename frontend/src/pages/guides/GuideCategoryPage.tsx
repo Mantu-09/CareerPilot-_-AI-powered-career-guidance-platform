@@ -18,6 +18,7 @@ const GuideCategoryPage: React.FC = () => {
       <Helmet>
         <title>{categoryName} Guides | CareerPilot</title>
         <meta name="description" content={`Read all our guides on ${categoryName}.`} />
+        <meta name="robots" content="noindex, follow" />
       </Helmet>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8">

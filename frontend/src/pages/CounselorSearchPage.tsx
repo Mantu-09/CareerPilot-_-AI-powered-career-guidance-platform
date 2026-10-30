@@ -435,7 +435,7 @@ const CounselorSearchPage: React.FC = () => {
               { value: 'Free', label: 'Initial Consultation' },
               { value: 'AI', label: 'Smart Matching' },
               { value: 'India', label: 'Nationwide Coverage' },
-              { value: '24/7', label: 'Platform Access' }
+              { value: 'Online', label: 'Platform Access' }
             ].map((stat, index) => (
               <div key={index}>
                 <div className="text-2xl font-bold text-teal-600 dark:text-teal-400">{stat.value}</div>
