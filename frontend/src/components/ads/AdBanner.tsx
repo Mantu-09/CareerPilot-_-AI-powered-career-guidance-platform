@@ -36,7 +36,7 @@ const selfPromoAds: Ad[] = [
   {
     id: 's1',
     type: 'featured',
-    title: 'AI Career Guide — Your 24/7 Mentor',
+    title: 'AI Career Guide • Your Interactive Career Mentor',
     description: 'Get instant, personalized career answers powered by AI. Ask anything about courses, exams, or career paths!',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=200&fit=crop&q=75&fm=webp',
     ctaText: 'Try AI Guide',
@@ -45,7 +45,7 @@ const selfPromoAds: Ad[] = [
     sponsorLogo: 'https://ui-avatars.com/api/?name=CP&background=4f46e5&color=fff&size=32',
     bgGradient: 'from-slate-900 via-indigo-950 to-slate-900',
     badge: 'NEW',
-    rating: 4.9
+    rating: undefined
   },
   {
     id: 's2',
@@ -174,7 +174,7 @@ const externalAds: Ad[] = [
     sponsorLogo: 'https://ui-avatars.com/api/?name=TR&background=6366f1&color=fff&size=32',
     bgGradient: 'from-blue-600 via-cyan-600 to-teal-500',
     badge: 'TRENDING',
-    rating: 4.9
+    rating: undefined
   },
   {
     id: '3',

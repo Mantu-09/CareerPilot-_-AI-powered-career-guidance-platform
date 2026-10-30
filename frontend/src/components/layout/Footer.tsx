@@ -27,7 +27,7 @@ const Footer: React.FC = () => {
   const isDeadOrEmptyFooterPath = (path: string) => {
     if (SHOW_EMPTY_NAV) return false;
     if (path.startsWith('/colleges')) return true;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(path)) return true;
     return false;
   };
 

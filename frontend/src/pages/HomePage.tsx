@@ -149,7 +149,7 @@ const HomePage: React.FC = () => {
 
   const features = SHOW_EMPTY_NAV
     ? rawFeatures
-    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(f.link));
+    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(f.link));
 
   // ── Stats ──────────────────────────────────────────────────────────────────
   const stats = [
@@ -433,11 +433,13 @@ const HomePage: React.FC = () => {
                     <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Career Guides</p>
                     <p className="text-[9px] text-slate-400 font-medium">Streams &amp; Roadmaps</p>
                   </Link>
+                  {SHOW_EMPTY_NAV && (
                   <Link to="/accommodation" className="p-2.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 rounded-xl hover:border-primary-300 hover:bg-primary-50/40 dark:hover:bg-primary-950/30 transition-all group">
                     <Home className="w-4 h-4 text-emerald-600 dark:text-emerald-400 mx-auto mb-1 group-hover:scale-110 transition-transform" />
                     <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200">Campus PGs</p>
                     <p className="text-[9px] text-slate-400 font-medium">0% Brokerage</p>
                   </Link>
+                  )}
                 </div>
 
               </div>

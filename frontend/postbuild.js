@@ -281,6 +281,8 @@ bodyContent: `
   },
   {
     path: '/accommodation',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'FindPG | Student PG and Hostel Search in India',
     description: 'Search student PGs and hostels by city, budget, and amenities. Compare options and shortlist the best stay.',
     ogImage: `${BASE_URL}/og-image-accommodation.png`,
@@ -1020,6 +1022,8 @@ if (fs.existsSync(guidesArticlesDir)) {
     for (const cat of guideCategories) {
       PUBLIC_ROUTES.push({
         path: '/guides/category/' + encodeURIComponent(cat.toLowerCase()),
+        noindex: true,
+        robots: 'noindex, follow',
         title: cat + ' Guides | CareerPilot',
         description: 'Read all our guides on ' + cat + '.',
         h1: cat,
@@ -1549,7 +1553,7 @@ function extractArticleTs(filepath) {
 function buildGuideHtml(baseHtml, opts) {
   const {
     routePath, title, description, datePublished, dateModified,
-    author, category, bodyHtml, schemaType,
+    author, category, bodyHtml, schemaType, robots,
   } = opts;
 
   const canonical = `${BASE_URL}${routePath}`;
@@ -1565,6 +1569,13 @@ function buildGuideHtml(baseHtml, opts) {
   out = out.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${ogImage}" />`);
   out = out.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${title}" />`);
   out = out.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${description}" />`);
+
+  // Robots directive for guide / category pages
+  const robotsDirective = robots || (routePath.startsWith('/guides/category/') ? 'noindex, follow' : null);
+  if (robotsDirective) {
+    out = out.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
+    out = out.replace('</head>', `  <meta name="robots" content="${robotsDirective}" />\n</head>`);
+  }
 
   // JSON-LD schema
   const schema = schemaType === 'Article' ? {
@@ -1801,6 +1812,7 @@ function runMarkdownFallback(baseHtml) {
       description: `Free guides on ${cat} for Indian students.`,
       bodyHtml: catBody,
       schemaType: 'WebPage',
+      robots: 'noindex, follow',
     });
     fs.writeFileSync(path.join(catDir, 'index.html'), catHtml);
     console.log(`  ✅ MD cat: build/guides/category/${catSlug}/index.html`);

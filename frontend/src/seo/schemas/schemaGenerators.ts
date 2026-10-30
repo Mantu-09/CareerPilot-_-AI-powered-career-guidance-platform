@@ -46,8 +46,7 @@ export function getOrganizationSchema() {
 }
 
 /**
- * WebSite Schema with SearchAction
- * Enables Google Sitelinks search box in search results
+ * WebSite Schema
  */
 export function getWebsiteSchema() {
   return {
@@ -55,15 +54,7 @@ export function getWebsiteSchema() {
     '@type': 'WebSite',
     'name': 'CareerPilot',
     'url': 'https://careerpilot.software',
-    'description': 'AI-powered career guidance platform for Indian students',
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': {
-        '@type': 'EntryPoint',
-        'urlTemplate': 'https://careerpilot.software?search={search_term_string}'
-      },
-      'query-input': 'required name=search_term_string'
-    }
+    'description': 'AI-powered career guidance platform for Indian students'
   };
 }
 
