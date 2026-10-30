@@ -598,7 +598,7 @@ const FilterSidebar: React.FC<{
             <div className="grid grid-cols-4 gap-1.5">
               {[
                 { min: 0, max: 5000, label: '< 5K' },
-                { min: 5000, max: 10000, label: '5-10K' },
+                { min: 5000, max: 10000, label: '₹5,000 - ₹10,000' },
                 { min: 10000, max: 15000, label: '10-15K' },
                 { min: 15000, max: 100000, label: '15K+' },
               ].map((range, idx) => (
@@ -1179,7 +1179,7 @@ const AccommodationSearchPage: React.FC = () => {
             <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
               <h3 className="font-bold text-gray-900 dark:text-white mb-2">1. Essential Amenities &amp; Safety</h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                Check reliable drinking water supply (RO/purifier), electricity backup / inverters, functioning geysers, CCTV coverage at entryways, and 24/7 security guard availability before committing.
+                Check reliable drinking water supply (RO/purifier), electricity backup / inverters, functioning geysers, CCTV coverage at entryways, and round-the-clock security guard availability before committing.
               </p>
             </div>
             <div className="p-5 rounded-2xl bg-gray-50 dark:bg-gray-900/60 border border-gray-100 dark:border-gray-800">
