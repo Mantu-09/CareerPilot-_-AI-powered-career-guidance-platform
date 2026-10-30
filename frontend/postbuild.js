@@ -134,7 +134,7 @@ bodyContent: `
           <li><strong>Structured Career Guides:</strong> In-depth, practical articles covering stream selection, college evaluation, resume writing, and placement preparation.</li>
           <li><strong>Previous Year Examination Papers:</strong> Download official previous year papers with answer keys for JEE, NEET, CUET, GATE, CAT, and UPSC exams.</li>
           <li><strong>Smart Study Planner:</strong> Generate customized study timetables, track syllabus milestones, and optimize daily revision habits.</li>
-          <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with zero brokerage.</li>
+          <li><strong>Student Accommodation (FindPG):</strong> Search student hostels and paying guest accommodations near major universities with direct inquiries.</li>
           <li><strong>Internship &amp; Job Board:</strong> Curated entry-level jobs, summer internships, and fresher opportunities across engineering, commerce, and creative industries.</li>
         </ul>
       </section>
@@ -305,7 +305,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-jobs.png`,
     h1: 'Internships and Entry-Level Jobs for Students',
     bodyContent: `
-      <p>Find internships and entry-level job opportunities across India for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
+      <p>Find internships and entry-level job opportunities for college students and fresh graduates. Filter by domain, stipend, duration, location, and work mode (remote, hybrid, or on-site).</p>
       <h2>Popular Internship &amp; Career Categories</h2>
       <ul>
         <li>Software engineering, frontend, backend, full stack, and mobile application development internships</li>
@@ -319,8 +319,10 @@ bodyContent: `
       <h2>Guidelines for Freshers and College Job Seekers</h2>
       <p>Landing your first internship or graduate position requires strategic preparation. Focus on highlighting concrete academic coursework projects, published GitHub repositories, live demo links, and quantifiable outcomes rather than generic resume summaries.</p>
       <p>Ensure that your technical profiles and professional summaries accurately reflect the tools and languages you have practiced. CareerPilot never charges candidates any fees for job applications, interview scheduling, or placement assistance. Always verify that employer communications come from official corporate email addresses, and report any suspicious requests immediately.</p>
+      <h2>About These Listings</h2>
+      <p>Listings are collected from publicly available employer career pages. We link to each employer's own application page. Details can change or close without notice, so always confirm on the employer's official site before applying. CareerPilot never charges candidates any fee.</p>
       <h2>Evaluating Job Posts and Employer Authenticity</h2>
-      <p>When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.</p>`,
+      <p>When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate employers never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.</p>`,
   },
   {
     path: '/coaching',
@@ -552,7 +554,7 @@ bodyContent: `
         <p>Your personal information is processed strictly for legitimate educational, operational, and regulatory purposes, including:</p>
         <ul>
           <li>Delivering customized career roadmaps, aptitude evaluations, and curriculum recommendations.</li>
-          <li>Facilitating connections with qualified local educators, verified coaching centers, and verified PG accommodations.</li>
+          <li>Facilitating connections with qualified local educators, coaching centers, and PG accommodations.</li>
           <li>Maintaining platform integrity, preventing fraudulent account creation, and protecting community safety.</li>
           <li>Aggregating anonymized usage statistics to improve article clarity, navigation pathways, and server performance.</li>
           <li>Communicating critical service updates, account notifications, and legal policy amendments.</li>
@@ -576,7 +578,7 @@ bodyContent: `
         <ul>
           <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
           <li><strong>Razorpay Software:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
-          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and accommodation photographs.</li>
         </ul>
       </section>
 
@@ -639,7 +641,7 @@ bodyContent: `
         <p>Your personal information is processed strictly for legitimate educational, operational, and regulatory purposes, including:</p>
         <ul>
           <li>Delivering customized career roadmaps, aptitude evaluations, and curriculum recommendations.</li>
-          <li>Facilitating connections with qualified local educators, verified coaching centers, and verified PG accommodations.</li>
+          <li>Facilitating connections with qualified local educators, coaching centers, and PG accommodations.</li>
           <li>Maintaining platform integrity, preventing fraudulent account creation, and protecting community safety.</li>
           <li>Aggregating anonymized usage statistics to improve article clarity, navigation pathways, and server performance.</li>
           <li>Communicating critical service updates, account notifications, and legal policy amendments.</li>
@@ -663,7 +665,7 @@ bodyContent: `
         <ul>
           <li><strong>Google LLC:</strong> Firebase Authentication for secure user logins; Google Analytics for site performance metrics; Google AdSense for display advertising.</li>
           <li><strong>Razorpay Software:</strong> Licensed payment gateway processing transactions for premium study notes downloads. CareerPilot does not store payment card numbers, UPI PINs, or net banking passwords.</li>
-          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and verified accommodation photographs.</li>
+          <li><strong>Cloudinary:</strong> Secure image delivery network for user profile pictures and accommodation photographs.</li>
         </ul>
       </section>
 

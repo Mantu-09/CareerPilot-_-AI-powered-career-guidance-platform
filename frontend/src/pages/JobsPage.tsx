@@ -485,13 +485,13 @@ const JobsPage: React.FC = () => {
                 <strong>How to Apply:</strong> Browse active roles by role title, job location (onsite, hybrid, or remote), experience level, or target graduation year. Each job card provides a direct application link to the employer's official recruitment portal or our integrated one-click application system.
               </p>
               <p>
-                <strong>Accuracy &amp; Employer Verification:</strong> Job postings are curated from public corporate career pages, verified recruiting partners, and direct employer submissions. CareerPilot never charges candidates any fees for job placement or interview scheduling. For questions or employer listing inquiries, contact our support team.
+                <strong>About These Listings:</strong> Listings are collected from publicly available employer career pages. We link to each employer's own application page. Details can change or close without notice, so always confirm on the employer's official site before applying. CareerPilot never charges candidates any fee.
               </p>
               <p>
                 <strong>Guidelines for Freshers:</strong> Ensure your resume highlights real academic coursework projects, GitHub or portfolio repositories, and tangible skills rather than generic objective statements. Always verify company communications originate from official corporate email domains, and report any suspicious recruitment activity immediately to our support desk.
               </p>
               <p>
-                <strong>Evaluating Job Posts and Employer Authenticity:</strong> When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate organizations and verified hiring partners never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.
+                <strong>Evaluating Job Posts and Employer Authenticity:</strong> When reviewing job postings, carefully examine the job responsibilities, required technical skills, and compensation structure. Legitimate employers never charge upfront fees for interviews, training material, background checks, or laptop deposits. Always verify that communications originate from an official company email address rather than generic public mailboxes. Cross-reference company profiles on official websites and corporate registries before sharing sensitive documents. If a listing guarantees unrealistic compensation without relevant evaluation or requests immediate payment for application processing, treat it as a red flag and report it immediately.
               </p>
             </div>
           </div>
@@ -705,7 +705,7 @@ const JobsPage: React.FC = () => {
                       <p className="text-gray-600 dark:text-gray-400 mb-4 max-w-md mx-auto">
                         {search || filterType || filterLocation || filterExperience
                           ? 'Try adjusting your search criteria or removing filters to see more opportunities.'
-                          : 'We\'re actively partnering with top companies to bring you the best career opportunities. Check back soon!'}
+                          : 'We regularly update job opportunities across engineering, business, and technology fields. Check back soon!'}
                       </p>
                       {(search || filterType || filterLocation || filterExperience) && (
                         <button
