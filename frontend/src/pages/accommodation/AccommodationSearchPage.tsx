@@ -1131,7 +1131,6 @@ const AccommodationSearchPage: React.FC = () => {
                     title="PG Listings Coming Soon!"
                     description="We're onboarding PG owners and properties. Register your PG or check back soon!"
                     featureName="FindPG - Accommodation Finder"
-                    launchInfo="Direct student inquiries and zero brokerage"
                     onRefresh={fetchProperties}
                   />
                 );
@@ -1240,7 +1239,7 @@ const AccommodationSearchPage: React.FC = () => {
                   { icon: '✅', text: 'Zero Commission' },
                   { icon: '🎓', text: 'Student-Ready Tenants' },
                   { icon: '📸', text: 'Free Photo Listing' },
-                  { icon: '🔒', text: 'Verified Platform' },
+                  { icon: '🔒', text: 'Direct Platform' },
                   { icon: '📊', text: 'Dashboard Analytics' },
                 ].map((pill) => (
                   <span
