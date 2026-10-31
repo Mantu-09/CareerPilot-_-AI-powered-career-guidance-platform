@@ -191,7 +191,7 @@ const HEADER_PATTERNS: Array<[RegExp, keyof HeaderMap]> = [
   // Location
   [/^locationtype$|^location$/,                         'location'],
   // College type
-  [/collegetype|institutiontype|^type$/,                'collegeType'],
+  [/collegetype|institutiontype|standalonetype|^type$/, 'collegeType'],
   // Management — includes "manegement" typo variant (colKey strips spaces/symbols)
   [/^managementtype$|^management$|^manegement$|^managment$/,  'management'],
   // Affiliated university name — "University Name" in AISHE
@@ -514,6 +514,200 @@ async function upsertCollege(
   return { action: 'inserted', id, slug };
 }
 
+
+// ─── Batch Upsert Acceleration ────────────────────────────────────────────────
+
+async function processBatch(
+  seq: any,
+  batchRows: ParsedRow[],
+  category: string,
+  dryRun: boolean,
+  usedSlugs: Set<string>,
+): Promise<{
+  inserted: number;
+  updated: number;
+  unchanged: number;
+  skipped: number;
+  errors: Array<{ row: number; message: string }>;
+}> {
+  let inserted  = 0;
+  let updated   = 0;
+  let unchanged = 0;
+  let skipped   = 0;
+  const errors: Array<{ row: number; message: string }> = [];
+
+  if (batchRows.length === 0) {
+    return { inserted, updated, unchanged, skipped, errors };
+  }
+
+  // 1. Bulk lookup by aishe_code
+  const validCodes = batchRows.map(r => r.aisheCode).filter((c): c is string => Boolean(c));
+  const existingMapByAishe = new Map<string, any>();
+
+  if (validCodes.length > 0) {
+    const existingByAishe = await selectRows<any>(
+      seq,
+      `SELECT ${SELECT_COLS} FROM cf_colleges WHERE aishe_code = ANY(:codes::text[])`,
+      { codes: toPostgresArray(validCodes) },
+    );
+    for (const ex of existingByAishe) {
+      existingMapByAishe.set(ex.aishe_code, ex);
+    }
+  }
+
+  // 2. Fallback lookup by name_normalized + state for rows not matched by aishe_code
+  const existingMapByNameState = new Map<string, any>();
+  const notFoundByAishe = batchRows.filter(r => !r.aisheCode || !existingMapByAishe.has(r.aisheCode));
+
+  if (notFoundByAishe.length > 0) {
+    const names = Array.from(new Set(notFoundByAishe.map(r => r.nameNormalized)));
+    try {
+      const nameMatches = await selectRows<any>(
+        seq,
+        `SELECT ${SELECT_COLS} FROM cf_colleges WHERE name_normalized = ANY(:names::text[])`,
+        { names: toPostgresArray(names) },
+      );
+      for (const ex of nameMatches) {
+        existingMapByNameState.set(`${ex.name_normalized}:::${ex.state}`, ex);
+      }
+    } catch (err: any) {
+      if (errors.length < 100) errors.push({ row: notFoundByAishe[0].rowIndex, message: err.message ?? String(err) });
+    }
+  }
+
+  // 3. Classify each row
+  const toInsert: Array<{ row: ParsedRow; id: string; slug: string }> = [];
+  const toUpdate: Array<{ id: string; changed: Record<string, any>; row: ParsedRow }> = [];
+
+  for (const row of batchRows) {
+    const existing = (row.aisheCode ? existingMapByAishe.get(row.aisheCode) : null) ||
+      existingMapByNameState.get(`${row.nameNormalized}:::${row.state}`);
+
+    const incoming: Record<string, any> = {
+      name:                       row.name,
+      name_normalized:            row.nameNormalized,
+      state:                      row.state,
+      district:                   row.district,
+      year_established:           row.yearEstablished,
+      college_type:               row.collegeType,
+      management:                 row.management,
+      affiliated_university_name: row.affiliatedUnivName,
+      affiliated_university_type: row.affiliatedUnivType,
+      streams:                    row.streams,
+      streams_source:             row.streamsSource,
+      institution_category:       category,
+      data_completeness_score:    computeScore(row),
+    };
+
+    if (existing) {
+      usedSlugs.add(existing.slug);
+      const changed = diffFields(existing, incoming);
+      if (Object.keys(changed).length === 0) {
+        unchanged++;
+      } else {
+        updated++;
+        toUpdate.push({ id: existing.id, changed, row });
+      }
+    } else {
+      const slugBase = makeBaseSlug(row.name);
+      const slug     = buildUniqueSlug(slugBase, row.aisheCode, usedSlugs);
+      const id       = uuidv4();
+      usedSlugs.add(slug);
+      inserted++;
+      toInsert.push({ row, id, slug });
+    }
+  }
+
+  // 4. Execute updates (if not dry-run)
+  if (!dryRun && toUpdate.length > 0) {
+    for (const u of toUpdate) {
+      try {
+        const ARRAY_COLS = new Set(['streams']);
+        const setClauses = Object.keys(u.changed)
+          .map(k => ARRAY_COLS.has(k) ? `"${k}" = :p_${k}::text[]` : `"${k}" = :p_${k}`)
+          .join(', ');
+        const replacements: Record<string, any> = { p_id: u.id };
+        for (const [k, v] of Object.entries(u.changed)) {
+          replacements[`p_${k}`] = Array.isArray(v) ? toPostgresArray(v) : v;
+        }
+        await execStatement(
+          seq,
+          `UPDATE cf_colleges SET ${setClauses}, updated_at = NOW() WHERE id = :p_id`,
+          replacements,
+        );
+      } catch (err: any) {
+        updated--;
+        skipped++;
+        if (errors.length < 100) errors.push({ row: u.row.rowIndex, message: err.message ?? String(err) });
+      }
+    }
+  }
+
+  // 5. Execute bulk inserts in chunks of 100 (if not dry-run)
+  if (!dryRun && toInsert.length > 0) {
+    const CHUNK_SIZE = 100;
+    for (let c = 0; c < toInsert.length; c += CHUNK_SIZE) {
+      const chunk = toInsert.slice(c, c + CHUNK_SIZE);
+      const valuePlaceholders: string[] = [];
+      const replacements: Record<string, any> = {};
+
+      chunk.forEach((item, i) => {
+        const { row, id, slug } = item;
+        valuePlaceholders.push(`(
+          :id_${i}, :aishe_${i}, :slug_${i}, :name_${i}, :norm_${i},
+          :state_${i}, :dist_${i}, :yr_${i},
+          :cat_${i}, :type_${i}, :mgmt_${i},
+          :affN_${i}, :affT_${i},
+          :str_${i}::text[], :strS_${i}, :score_${i},
+          'active', false, NOW(), NOW()
+        )`);
+        replacements[`id_${i}`]   = id;
+        replacements[`aishe_${i}`] = row.aisheCode;
+        replacements[`slug_${i}`]  = slug;
+        replacements[`name_${i}`]  = row.name;
+        replacements[`norm_${i}`]  = row.nameNormalized;
+        replacements[`state_${i}`] = row.state;
+        replacements[`dist_${i}`]  = row.district;
+        replacements[`yr_${i}`]    = row.yearEstablished;
+        replacements[`cat_${i}`]   = category;
+        replacements[`type_${i}`]  = row.collegeType;
+        replacements[`mgmt_${i}`]  = row.management;
+        replacements[`affN_${i}`]  = row.affiliatedUnivName;
+        replacements[`affT_${i}`]  = row.affiliatedUnivType;
+        replacements[`str_${i}`]   = toPostgresArray(row.streams);
+        replacements[`strS_${i}`]  = row.streamsSource;
+        replacements[`score_${i}`] = computeScore(row);
+      });
+
+      const sql = `INSERT INTO cf_colleges (
+        id, aishe_code, slug, name, name_normalized,
+        state, district, year_established,
+        institution_category, college_type, management,
+        affiliated_university_name, affiliated_university_type,
+        streams, streams_source, data_completeness_score,
+        status, is_nirf_ranked, created_at, updated_at
+      ) VALUES ${valuePlaceholders.join(', ')}`;
+
+      try {
+        await execStatement(seq, sql, replacements);
+      } catch (err: any) {
+        // Fall back to row-by-row on error
+        for (const item of chunk) {
+          try {
+            await upsertCollege(seq, item.row, category, dryRun, usedSlugs);
+          } catch (rErr: any) {
+            inserted--;
+            skipped++;
+            if (errors.length < 100) errors.push({ row: item.row.rowIndex, message: rErr.message ?? String(rErr) });
+          }
+        }
+      }
+    }
+  }
+
+  return { inserted, updated, unchanged, skipped, errors };
+}
+
 // ─── Main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -522,6 +716,7 @@ async function main() {
   // Load models (CF_DB_BOOTSTRAP is already 'true' from line 1 of this file)
   const seqModule = require('../../src/config/database');
   const seq = seqModule.default ?? seqModule;
+  seq.options.logging = false;
 
   const { initCollegeFinderDb, CfSource, CfImportRun } =
     await import('../../src/models/college-finder/index');
@@ -597,10 +792,17 @@ async function main() {
         const rn = row.number;
 
         if (headerMap === null) {
+          // Scan up to row 10 for the real header row.
+          // AISHE university/standalone files have a 2-row preamble
+          // (row 1 = title, row 2 = export date) before actual column headers.
+          const MAX_HEADER_SCAN = 10;
           const candidate = mapHeaders(row);
           const { fatal, warn } = validateHeaders(candidate);
           if (fatal.length > 0) {
-            reject(new Error(`Missing required columns: ${fatal.join(', ')}`));
+            if (rn >= MAX_HEADER_SCAN) {
+              reject(new Error(`No valid header row found in first ${MAX_HEADER_SCAN} rows. Missing: ${fatal.join(', ')}`));
+            }
+            // Preamble row — keep scanning for the real header
             return;
           }
           if (warn.length > 0) console.warn(`WARN: optional columns not found: ${warn.join(', ')}`);
@@ -612,8 +814,8 @@ async function main() {
 
         if (rn === headerRowNum) return;
 
+        if (rowsRead >= LIMIT) { done = true; return; }
         rowsRead++;
-        if (rowsRead > LIMIT) { done = true; return; }
 
         const parsed = parseRow(row, headerMap!, rn);
         if (!parsed) { skipped++; return; }
@@ -639,20 +841,17 @@ async function main() {
   for (let start = 0; start < allParsed.length; start += BATCH_SIZE) {
     const batchRows = allParsed.slice(start, start + BATCH_SIZE);
     const batchNum  = Math.floor(start / BATCH_SIZE) + 1;
+    const res = await processBatch(seq, batchRows, categoryArg, dryRun, usedSlugs);
+    inserted  += res.inserted;
+    updated   += res.updated;
+    unchanged += res.unchanged;
+    skipped   += res.skipped;
+    if (res.errors.length > 0 && errors.length < 100) {
+      errors.push(...res.errors.slice(0, 100 - errors.length));
+    }
     process.stdout.write(
       `\r  Batch ${batchNum}/${totalBatches} — read=${rowsRead} ins=${inserted} upd=${updated} unch=${unchanged} skp=${skipped} err=${errors.length}  `
     );
-    for (const row of batchRows) {
-      try {
-        const res = await upsertCollege(seq, row, categoryArg, dryRun, usedSlugs);
-        if      (res.action === 'inserted') inserted++;
-        else if (res.action === 'updated')  updated++;
-        else                                unchanged++; // 'skipped' = existed, no changes
-      } catch (err: any) {
-        if (errors.length < 100) errors.push({ row: row.rowIndex, message: err.message ?? String(err) });
-        skipped++; // errors count as skipped (parse failures + errors)
-      }
-    }
   }
   process.stdout.write('\n');
 

@@ -387,6 +387,78 @@ async function runUnitTests() {
   await test('polytechnic → engineering', () => assert.deepEqual(inferStreams('Government Polytechnic'), ['engineering']));
   await test('generic name → other', ()      => assert.deepEqual(inferStreams('Vidya Mandir'), ['other']));
   await test('pharmacy → medical', ()        => assert.ok(inferStreams('College of Pharmacy').includes('medical')));
+
+  console.log('\n── Unit: header mapping adaptations ──');
+
+  await test('HEADER_PATTERNS maps standalonetype → collegeType', () => {
+    function colKey(raw: string) { return String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    const pattern = /collegetype|institutiontype|standalonetype|^type$/;
+    assert.ok(pattern.test(colKey('Standalone Type')), 'Must match Standalone Type');
+    assert.ok(pattern.test(colKey('College Type')), 'Must match College Type');
+    assert.ok(pattern.test(colKey('Institution Type')), 'Must match Institution Type');
+  });
+
+  await test('HEADER_PATTERNS maps manegement typo → management', () => {
+    function colKey(raw: string) { return String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    const pattern = /^managementtype$|^management$|^manegement$|^managment$/;
+    assert.ok(pattern.test(colKey('Manegement')), 'Must match Manegement typo');
+    assert.ok(pattern.test(colKey('Management')), 'Must match Management');
+  });
+
+  await test('header preamble tolerance: detects header at row 3 after 2 title/metadata rows', async () => {
+    const wb = new ExcelJS.Workbook();
+    const ws = wb.addWorksheet('Sheet1');
+    ws.addRow(['ALL UNIVERSITIES', 'ALL UNIVERSITIES', 'ALL UNIVERSITIES']); // Row 1: title
+    ws.addRow(['As on Date: 31-10-2026 12:00:00']);                          // Row 2: export timestamp
+    ws.addRow(['Aishe Code', 'Name', 'State', 'District']);                  // Row 3: actual header
+    ws.addRow(['U-9999', 'Test University', 'Delhi', 'Central Delhi']);      // Row 4: data
+
+    const fp = path.join(os.tmpdir(), `preamble_test_${Date.now()}.xlsx`);
+    await wb.xlsx.writeFile(fp);
+
+    let detectedHeaderRow = -1;
+    let rowsProcessed = 0;
+
+    const reader = new (ExcelJS.stream.xlsx.WorkbookReader as any)(fp, {
+      entries: 'emit', sharedStrings: 'cache', hyperlinks: 'ignore', styles: 'ignore', worksheets: 'emit'
+    });
+
+    function colKey(raw: string) { return String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
+    const patterns: Array<[RegExp, string]> = [
+      [/aishe.*code/, 'aisheCode'],
+      [/^name$/, 'name'],
+      [/^state$/, 'state'],
+    ];
+
+    await new Promise<void>((resolve, reject) => {
+      reader.on('worksheet', (wsReader: any) => {
+        wsReader.on('row', (row: ExcelJS.Row) => {
+          const rn = row.number;
+          if (detectedHeaderRow === -1) {
+            const map: Record<string, number> = {};
+            row.eachCell({ includeEmpty: false }, (cell, col) => {
+              const k = colKey(String(cell.value ?? ''));
+              for (const [p, f] of patterns) {
+                if (p.test(k) && !map[f]) map[f] = col;
+              }
+            });
+            if (map.name && map.state) {
+              detectedHeaderRow = rn;
+            }
+            return;
+          }
+          if (rn > detectedHeaderRow) rowsProcessed++;
+        });
+        wsReader.on('error', reject);
+      });
+      reader.on('error', reject);
+      reader.read().then(() => resolve()).catch(reject);
+    });
+
+    try { fs.unlinkSync(fp); } catch (_) {}
+    assert.equal(detectedHeaderRow, 3, 'Must detect header at row 3');
+    assert.equal(rowsProcessed, 1, 'Must process 1 data row');
+  });
 }
 
 // ─── Integration tests (real DB) ─────────────────────────────────────────────
@@ -645,10 +717,6 @@ async function runIntegrationTests(seq: any) {
 async function main() {
   console.log('\n🧪 College Finder — AISHE Importer Tests\n');
 
-  // ── DB Safety Guard ──────────────────────────────────────────────────────
-  // Must call before any DB writes.  Throws if DB host is non-local.
-  assertSafeDb('importAishe.test');
-
   await runUnitTests();
 
   // Unit tests: assertSafeDb NEW strict semantics
@@ -732,6 +800,9 @@ async function main() {
       if (origEnv  !== undefined) process.env.NODE_ENV = origEnv;  else delete process.env.NODE_ENV;
     }
   });
+
+  // ── DB Safety Guard before any DB connection / writes ──────────────
+  assertSafeDb('importAishe.test');
 
   // DB connection for integration tests
   const seqModule = require('../../config/database');

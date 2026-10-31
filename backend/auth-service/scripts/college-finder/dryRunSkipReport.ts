@@ -272,7 +272,17 @@ async function main() {
         const rn = row.number;
 
         if (headerMap === null) {
-          headerMap    = mapHeaders(row);
+          // Scan up to row 10 — AISHE univ/standalone have a 2-row preamble.
+          const MAX_HEADER_SCAN = 10;
+          const candidate = mapHeaders(row);
+          const hasName  = candidate.name  !== null;
+          const hasState = candidate.state !== null;
+          if (!hasName || !hasState) {
+            if (rn >= MAX_HEADER_SCAN)
+              throw new Error(`No valid header in first ${MAX_HEADER_SCAN} rows`);
+            return; // preamble row — keep scanning
+          }
+          headerMap    = candidate;
           headerRowNum = rn;
           console.log(`📊 Header row detected at row ${rn}`);
           return;

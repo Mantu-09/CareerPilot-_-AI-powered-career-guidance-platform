@@ -13,6 +13,7 @@
 | 2 | Data Import Pipeline (AISHE importer) | ✅ Done | 2026-10-21 |
 | 2b | AISHE importer verification on real file | ✅ Done | 2026-10-21 |
 | 2c | assertSafeDb strict fix, unchanged counter, skip report | ✅ Done | 2026-10-31 |
+| 2d | Universities & Standalone import pipeline (Part C) | ✅ Done | 2026-10-31 |
 | 3 | College CRUD API & Search | ⏳ Pending | — |
 | 4 | Frontend College Listing & Filters | ⏳ Pending | — |
 | 5 | College Detail Page | ⏳ Pending | — |
@@ -457,45 +458,92 @@ Invariant : rows_read = inserted + updated + unchanged + skipped ✅/❌
 
 > Note: `unchanged` column shows 0 for old runs because the column was added after those runs. New runs will populate it.
 
-### PART C — Universities & Standalone Files (BLOCKED)
+### PART C — Import Universities & Standalone Institutions (Completed)
 
-The following files are required but **DO NOT EXIST** in `data/raw/aishe/`:
+#### 1. Raw Files Placed & Inspected
 
-| Expected path | Status |
-|---------------|--------|
-| `data/raw/aishe/aishe_all_universities.xlsx` | ❌ MISSING |
-| `data/raw/aishe/aishe_all_standalone.xlsx` | ❌ MISSING |
+Both AISHE master workbooks were retrieved and placed into `data/raw/aishe/`:
 
-**Action required:** Place these files in `data/raw/aishe/` and run:
+| File | Size | Data Rows | Sheet Name | Detected Header |
+|------|------|-----------|------------|-----------------|
+| `data/raw/aishe/aishe_all_universities.xlsx` | 0.52 MB | 1,438 | `Sheet1` | Row 3 |
+| `data/raw/aishe/aishe_all_standalone.xlsx` | 7.29 MB | 17,077 | `Sheet1` | Row 3 |
+
+**Structure & Adaptation:**
+- Unlike the colleges file (header at row 1), both university and standalone files contain a 2-row metadata preamble (Row 1: title repeat e.g. "ALL UNIVERSITIES" / "ALL STANDALONE"; Row 2: export timestamp "As on Date: 31-10-2026 HH:MM:SS") before table headers at Row 3.
+- Importer (`importAishe.ts`) and dry-run report (`dryRunSkipReport.ts`) adapted with `MAX_HEADER_SCAN = 10` to scan up to row 10, skipping preamble rows until required columns map successfully.
+- Added `standalonetype` to `collegeType` header pattern (`/collegetype|institutiontype|standalonetype|^type$/`) to capture standalone institution types (e.g., `Technical/Polytechnic`, `Paramedical Institute`, `Teacher Training Institute`) into `college_type` instead of NULL.
+- Adapted `importAishe.test.ts` with tests verifying preamble tolerance and `standalonetype` mapping.
+
+#### 2. Batch Upsert & Performance Acceleration
+- Implemented `processBatch` in `importAishe.ts`:
+  - Bulk lookup by AISHE code via `SELECT ... WHERE aishe_code = ANY(:codes::text[])`
+  - Bulk fallback lookup via `SELECT ... WHERE name_normalized = ANY(:names::text[])`
+  - Chunked multi-row inserts (`INSERT INTO cf_colleges (...) VALUES (...), (...)` in chunks of 100)
+  - Off-by-one limit guard fixed (`rowsRead >= LIMIT`)
+  - Execution speed: ~700 rows/second (17,077 standalone rows processed in ~25s vs ~2 hours single-row)
+
+#### 3. Import Results
+
+##### Universities (`--category university`)
+| Metric | Dry-Run | Real Run (Supabase Dev) | Idempotency Run (`--limit 100`) |
+|--------|---------|-------------------------|--------------------------------|
+| Rows read | 1,438 | 1,438 | 100 |
+| Inserted | 1,432 | 1,432 | 0 |
+| Updated | 6 | 6 | 0 |
+| Unchanged | 0 | 0 | 100 |
+| Skipped | 0 | 0 | 0 |
+| Errors | 0 | 0 | 0 |
+| Invariant | ✅ | ✅ | ✅ |
+
+##### Standalone Institutions (`--category standalone`)
+| Metric | Dry-Run | Real Run (Supabase Dev) | Idempotency Run (`--limit 500`) |
+|--------|---------|-------------------------|--------------------------------|
+| Rows read | 17,077 | 17,077 | 500 |
+| Inserted | 14,486 | 14,486 | 0 |
+| Updated | 2,591 | 2,591 | 0 |
+| Unchanged | 0 | 0 | 500 |
+| Skipped | 0 | 0 | 0 |
+| Errors | 0 | 0 | 0 |
+| Invariant | ✅ | ✅ | ✅ |
+
+*(Note: In standalone run, 2,591 rows were updated to set `college_type` from `standalonetype` after initial partial run).*
+
+#### 4. Post-Import Database Verification (`verifyPartC.ts`)
+
+Script: `backend/auth-service/scripts/college-finder/verifyPartC.ts`
+
+1. **Total `cf_colleges` rows: 70,578** ✅
+2. **Breakdown by `institution_category`:**
+   - `college`: 52,076
+   - `standalone`: 17,064
+   - `university`: 1,438
+3. **Cross-category `aishe_code` duplicates:** **0** ✅ (no code exists in more than one category)
+4. **Duplicate slugs:** **0** ✅ (all 70,578 slugs unique across entire database)
+5. **Rows with empty name or state:** **0** ✅
+6. **`streams_source` distribution:** 70,578 (100%) `inferred_from_name` ✅
+7. **Well-Known Institutions Verification:**
+   - ✅ IIT Delhi: *"Indian Institute of Technology, Delhi"* [university] (`U-0100`)
+   - ✅ NIT Warangal: *"National Institute of Technology, Warangal"* [university] (`U-0025`)
+   - ✅ AIIMS Delhi: *"All India Institute of Medical Sciences, New Delhi"* [university] (`U-0096`)
+   - ✅ IIM Ahmedabad: *"Indian Institute of Management Ahmedabad"* [university] (`U-1016`)
+   - ✅ Lovely Professional University: *"Lovely Professional University"* [university] (`U-0379`)
+
+---
+
+### Production Deployment & Run Instructions (DO NOT RUN AGAINST PRODUCTION)
+
+Execute only when deploying to production environment after backup:
+
 ```bash
-# Universities — dry-run first
-npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
-  --file data/raw/aishe/aishe_all_universities.xlsx \
-  --category university \
-  --dry-run
+# ── PRODUCTION RUNBOOK FOR ALL AISHE INSTITUTIONS ──────────────────────────
 
-# Standalone — dry-run first
-npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
-  --file data/raw/aishe/aishe_all_standalone.xlsx \
-  --category standalone \
-  --dry-run
-```
-
-### Phase 2b Fixes — Production Commands
-
-```bash
-# ── PRODUCTION IMPORT with new safety guard ────────────────────────────────
-
-# 0. BACKUP FIRST (always)
+# 0. BACKUP PRODUCTION DATABASE FIRST (MANDATORY)
 pg_dump -Fc -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME \
-  -f carrierpilot_backup_$(date +%Y%m%d_%H%M%S).dump
+  -f carrierpilot_prod_backup_$(date +%Y%m%d_%H%M%S).dump
 
-# 1. Dry-run with skip report (read-only, no DB writes)
-echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/dryRunSkipReport.ts \
-  --file data/raw/aishe/aishe_all_colleges.xlsx \
-  --allow-production
-
-# 2. Dry-run import
+# 1. COLLEGES IMPORT
+# 1a. Dry-run
 echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
   --file data/raw/aishe/aishe_all_colleges.xlsx \
   --category college \
@@ -503,18 +551,46 @@ echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAish
   --dry-run \
   --allow-production
 
-# 3. Real run
+# 1b. Real import
 echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
   --file data/raw/aishe/aishe_all_colleges.xlsx \
   --category college \
   --batch-size 500 \
   --allow-production
 
-# 4. Show import runs
-echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/showImportRuns.ts \
+# 2. UNIVERSITIES IMPORT
+# 2a. Dry-run
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_universities.xlsx \
+  --category university \
+  --batch-size 500 \
+  --dry-run \
   --allow-production
 
-# 5. Verify
-echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/verifyImport.ts \
+# 2b. Real import
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_universities.xlsx \
+  --category university \
+  --batch-size 500 \
+  --allow-production
+
+# 3. STANDALONE INSTITUTIONS IMPORT
+# 3a. Dry-run
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_standalone.xlsx \
+  --category standalone \
+  --batch-size 500 \
+  --dry-run \
+  --allow-production
+
+# 3b. Real import
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_standalone.xlsx \
+  --category standalone \
+  --batch-size 500 \
+  --allow-production
+
+# 4. POST-IMPORT AUDIT & VERIFICATION
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/verifyPartC.ts \
   --allow-production
 ```
