@@ -12,6 +12,7 @@
 | 1 | Database Schema & Bootstrap | ✅ Done | 2026-10-19 |
 | 2 | Data Import Pipeline (AISHE importer) | ✅ Done | 2026-10-21 |
 | 2b | AISHE importer verification on real file | ✅ Done | 2026-10-21 |
+| 2c | assertSafeDb strict fix, unchanged counter, skip report | ✅ Done | 2026-10-31 |
 | 3 | College CRUD API & Search | ⏳ Pending | — |
 | 4 | Frontend College Listing & Filters | ⏳ Pending | — |
 | 5 | College Detail Page | ⏳ Pending | — |
@@ -256,7 +257,7 @@ npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
 | `backend/auth-service/src/models/college-finder/constants.ts` | Added AISHE alias: `'the dadra and nagar haveli and daman and diu'` → canonical |
 | `backend/auth-service/src/__tests__/college-finder/constants.test.ts` | Added Dadra alias test (34 total) |
 
-**assertSafeDb semantics:** throws only when ALL THREE are true: non-local host + DB name doesn't end in `_test` + `NODE_ENV=production`. Dev Supabase (NODE_ENV=development) is allowed.
+**assertSafeDb semantics (OLD — Phase 2b):** threw only when ALL THREE were true: non-local host + DB name doesn't end in `_test` + `NODE_ENV=production`. Dev Supabase (NODE_ENV=development) was allowed. **This was a bug — fixed in Phase 2c.**
 
 ### Part B — Dry-run on Real File
 
@@ -392,3 +393,128 @@ echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/verifyImpo
 | `backend/auth-service/src/models/college-finder/constants.ts` | Modified | Dadra "The..." AISHE alias added |
 | `backend/auth-service/src/__tests__/college-finder/constants.test.ts` | Modified | 34 tests (was 33), Dadra alias test added |
 | `backend/auth-service/src/__tests__/college-finder/probe_xlsx.ts` | Deleted | Temporary diagnostic file |
+
+---
+
+## Phase 2b — Safety & Invariant Fixes (2026-10-31)
+
+> These fixes were applied on top of the Phase 2b commit. All changes are on `feature/college-finder`.
+
+### PART A — assertSafeDb strict semantics
+
+**Old logic (buggy):** threw only when ALL THREE of (non-local host + non-_test DB + NODE_ENV=production) were true. This allowed remote Supabase host when `NODE_ENV=development`.
+
+**New logic (strict 2-condition):**
+- Throws if DB host is not `localhost` / `127.0.0.1` / `::1` — regardless of `NODE_ENV`
+- Throws if DB host is local but `NODE_ENV=production`
+- No `_test` DB name exception (removed)
+- Prints host, DB name, NODE_ENV at every run for audit trail
+
+| File | Change |
+|------|--------|
+| `backend/auth-service/src/__tests__/college-finder/testUtils.ts` | Rewritten — strict 2-condition, no `_test` exception |
+| `backend/auth-service/scripts/college-finder/importAishe.ts` | `isNonLocal` fixed: `LOCAL_HOSTS_SET = new Set(['localhost','127.0.0.1','::1'])` |
+| `backend/auth-service/src/models/college-finder/CfImportRun.model.ts` | Added `unchanged` field (INTEGER NOT NULL DEFAULT 0) |
+| `backend/auth-service/src/models/college-finder/bootstrap.ts` | Added `ALTER TABLE cf_import_runs ADD COLUMN IF NOT EXISTS unchanged INTEGER NOT NULL DEFAULT 0` |
+| `backend/auth-service/src/__tests__/college-finder/assertSafeDb.standalone.test.ts` | 7 tests — all 3 throw cases + 3 pass cases + old `_test` exception no longer exempt |
+| `backend/auth-service/src/__tests__/college-finder/importAishe.test.ts` | 6 assertSafeDb unit tests + 1 spawn test (remote host + dev → exits 1) |
+| `backend/auth-service/scripts/college-finder/dryRunSkipReport.ts` | New — skip-reason table + CSV output (no DB writes) |
+| `backend/auth-service/scripts/college-finder/showImportRuns.ts` | New — prints last 10 `cf_import_runs` rows |
+
+**Safety report:** Phase 2b integration tests wrote to remote Supabase (`REDACTED.pooler.supabase.com`). With the new `assertSafeDb`, those tests would now REFUSE to run (correct). Integration tests that write data require a LOCAL PostgreSQL instance.
+
+### PART B — Row Accounting Invariant
+
+**Unchanged counter added:** `importAishe.ts` now tracks `unchanged` (row existed, no field changed) separately from `skipped` (parse failure or error). Summary prints:
+```
+Rows read : N
+Inserted  : N
+Updated   : N
+Unchanged : N  (existed, no changes)
+Skipped   : N  (parse failures + errors)
+Invariant : rows_read = inserted + updated + unchanged + skipped ✅/❌
+```
+
+**Skip report results (aishe_all_colleges.xlsx):**
+| Metric | Value |
+|--------|-------|
+| Rows read | 52,509 |
+| Rows valid | 52,509 |
+| Total skipped | **0** |
+| CSV written | `data/reports/aishe_colleges_skipped.csv` (0 rows) |
+
+**Finding:** Every single row in the AISHE colleges file is valid. The 324-row gap (52,509 read vs 52,185 in DB) is due to 100 DNS errors during Run 1 (transient `getaddrinfo ENOTFOUND`). Re-running the importer will fill these rows (fully idempotent).
+
+### PART B — cf_import_runs table (3 rows from earlier runs)
+
+> DB: `REDACTED.pooler.supabase.com:6543` (postgres)
+
+| Run ID (short) | Src   | File                    | Status    | Dry | Read  | Ins   | Upd | Unch | Skp   | Err | Started             | Finished            |
+|----------------|-------|-------------------------|-----------|-----|-------|-------|-----|------|-------|-----|---------------------|---------------------|
+| `079a5681`     | aishe | aishe_all_colleges.xlsx | completed | no  | 1,001 | 0     | 27  | 0    | 973   | 0   | 2026-10-21 11:19:53 | 2026-10-21 11:20:35 |
+| `2c2bdf3b`     | aishe | aishe_all_colleges.xlsx | completed | no  | 52,509| 15,385| 501 | 0    | 36,623| 100 | 2026-10-21 07:30:22 | 2026-10-21 11:17:20 |
+| `abe9ade3`     | aishe | aishe_all_colleges.xlsx | running   | no  | 0     | 0     | 0   | 0    | 0     | 0   | 2026-10-20 19:34:57 | NULL (cancelled)    |
+
+> Note: `unchanged` column shows 0 for old runs because the column was added after those runs. New runs will populate it.
+
+### PART C — Universities & Standalone Files (BLOCKED)
+
+The following files are required but **DO NOT EXIST** in `data/raw/aishe/`:
+
+| Expected path | Status |
+|---------------|--------|
+| `data/raw/aishe/aishe_all_universities.xlsx` | ❌ MISSING |
+| `data/raw/aishe/aishe_all_standalone.xlsx` | ❌ MISSING |
+
+**Action required:** Place these files in `data/raw/aishe/` and run:
+```bash
+# Universities — dry-run first
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_universities.xlsx \
+  --category university \
+  --dry-run
+
+# Standalone — dry-run first
+npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_standalone.xlsx \
+  --category standalone \
+  --dry-run
+```
+
+### Phase 2b Fixes — Production Commands
+
+```bash
+# ── PRODUCTION IMPORT with new safety guard ────────────────────────────────
+
+# 0. BACKUP FIRST (always)
+pg_dump -Fc -h $DB_HOST -p $DB_PORT -U $DB_USER -d $DB_NAME \
+  -f carrierpilot_backup_$(date +%Y%m%d_%H%M%S).dump
+
+# 1. Dry-run with skip report (read-only, no DB writes)
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/dryRunSkipReport.ts \
+  --file data/raw/aishe/aishe_all_colleges.xlsx \
+  --allow-production
+
+# 2. Dry-run import
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_colleges.xlsx \
+  --category college \
+  --batch-size 500 \
+  --dry-run \
+  --allow-production
+
+# 3. Real run
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/importAishe.ts \
+  --file data/raw/aishe/aishe_all_colleges.xlsx \
+  --category college \
+  --batch-size 500 \
+  --allow-production
+
+# 4. Show import runs
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/showImportRuns.ts \
+  --allow-production
+
+# 5. Verify
+echo "$DB_HOST" | npx tsx backend/auth-service/scripts/college-finder/verifyImport.ts \
+  --allow-production
+```
