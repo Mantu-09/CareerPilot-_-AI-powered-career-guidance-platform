@@ -146,6 +146,29 @@ const EXPERIENCE_LEVELS = [
  */
 const SHOW_JOB_DESCRIPTIONS = false;
 
+/**
+ * Sanitizes and filters skill items for public display in job modals and drawers.
+ * Retains only concise skill tags:
+ * - At most 30 characters after trimming
+ * - Does not contain "@", "http", "www.", or "•"
+ * - Capped at a maximum of 8 chips
+ * Discards sentence-length copied requirements, URLs, email addresses, and bullet lists.
+ */
+function getSanitizedSkillChips(skills?: string[] | null): string[] {
+  if (!skills || !Array.isArray(skills)) return [];
+  const filtered = skills
+    .map(s => (typeof s === 'string' ? s.trim() : ''))
+    .filter(s => {
+      if (!s || s.length > 30) return false;
+      const lower = s.toLowerCase();
+      if (s.includes('@') || lower.includes('http') || lower.includes('www.') || s.includes('•')) {
+        return false;
+      }
+      return true;
+    });
+  return filtered.slice(0, 8);
+}
+
 const JobsPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
@@ -1128,14 +1151,17 @@ const JobsPage: React.FC = () => {
                       );
                     })()}
                     {/* Skills */}
-                    {selectedJob.skills?.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5">
-                        {selectedJob.skills.slice(0, 6).map((skill, i) => (
-                          <span key={i} className="px-2 py-0.5 bg-white/10 text-white text-xs rounded-md border border-white/20">{skill}</span>
-                        ))}
-                        {selectedJob.skills.length > 6 && <span className="px-2 py-0.5 bg-white/10 text-indigo-200 text-xs rounded-md border border-white/20">+{selectedJob.skills.length - 6}</span>}
-                      </div>
-                    )}
+                    {(() => {
+                      const validSkills = getSanitizedSkillChips(selectedJob.skills);
+                      if (validSkills.length === 0) return null;
+                      return (
+                        <div className="flex flex-wrap gap-1.5">
+                          {validSkills.map((skill, i) => (
+                            <span key={i} className="px-2 py-0.5 bg-white/10 text-white text-xs rounded-md border border-white/20">{skill}</span>
+                          ))}
+                        </div>
+                      );
+                    })()}
                     {/* Contact */}
                     {(selectedJob.contactEmail || selectedJob.contactPhone) && (
                       <div className="mt-2 space-y-1">
@@ -1309,19 +1335,20 @@ const JobsPage: React.FC = () => {
                   </div>
 
                   {/* Skills */}
-                  {selectedJob.skills?.length > 0 && (
-                    <div className="mx-5 mb-3">
-                      <p className="text-xs font-semibold text-indigo-200 uppercase tracking-wider mb-2">Skills Required</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {selectedJob.skills.slice(0, 8).map((skill, i) => (
-                          <span key={i} className="px-2 py-0.5 bg-white/10 text-white text-xs rounded-md border border-white/20">{skill}</span>
-                        ))}
-                        {selectedJob.skills.length > 8 && (
-                          <span className="px-2 py-0.5 bg-white/10 text-indigo-200 text-xs rounded-md border border-white/20">+{selectedJob.skills.length - 8}</span>
-                        )}
+                  {(() => {
+                    const validSkills = getSanitizedSkillChips(selectedJob.skills);
+                    if (validSkills.length === 0) return null;
+                    return (
+                      <div className="mx-5 mb-3">
+                        <p className="text-xs font-semibold text-indigo-200 uppercase tracking-wider mb-2">Skills Required</p>
+                        <div className="flex flex-wrap gap-1.5">
+                          {validSkills.map((skill, i) => (
+                            <span key={i} className="px-2 py-0.5 bg-white/10 text-white text-xs rounded-md border border-white/20">{skill}</span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    );
+                  })()}
 
                   {/* Contact info */}
                   {(selectedJob.contactEmail || selectedJob.contactPhone) && (
