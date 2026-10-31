@@ -1067,6 +1067,8 @@ const NOINDEX_ROUTES = [
   { path: '/accommodation/my-inquiries', title: 'My Accommodation Inquiries - CareerPilot' },
 ];
 
+const SHOW_EMPTY_NAV = process.env.VITE_SHOW_EMPTY_NAV === 'true';
+
 /**
  * Static internal links injected into each page's prerendered HTML.
  * Googlebot reads <a href> tags from static HTML without JavaScript.
@@ -1074,88 +1076,129 @@ const NOINDEX_ROUTES = [
  */
 const STATIC_LINKS = {
   '/': [
-    { href: '/colleges',       text: 'Find and compare colleges in India' },
-    { href: '/counselors',     text: 'Book career counselors online' },
     { href: '/exam-calendar',  text: 'View JEE, NEET, UPSC entrance exam directory' },
-    { href: '/teachers',       text: 'Browse qualified teachers and tutors' },
     { href: '/papers',         text: 'Download previous year question papers' },
-    { href: '/paper-requests', text: 'Request missing question papers' },
-    { href: '/accommodation',  text: 'Find student PG and hostel options' },
-    { href: '/home-tutors',    text: 'Find home tutors near you' },
     { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
-    { href: '/coaching',       text: 'Compare coaching institutes in India' },
     { href: '/about',          text: 'About CareerPilot' },
     { href: '/contact',        text: 'Contact us' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/colleges',       text: 'Find and compare colleges in India' },
+      { href: '/counselors',     text: 'Book career counselors online' },
+      { href: '/teachers',       text: 'Browse qualified teachers and tutors' },
+      { href: '/paper-requests', text: 'Request missing question papers' },
+      { href: '/accommodation',  text: 'Find student PG and hostel options' },
+      { href: '/home-tutors',    text: 'Find home tutors near you' },
+      { href: '/coaching',       text: 'Compare coaching institutes in India' },
+    ] : []),
   ],
   '/colleges': [
-    { href: '/counselors',     text: 'Talk to a career counselor online' },
     { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
     { href: '/papers',         text: 'Practice with previous year papers' },
-    { href: '/accommodation',  text: 'Find PG near your shortlisted college' },
     { href: '/jobs',           text: 'Explore internships for college students' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/counselors',     text: 'Talk to a career counselor online' },
+      { href: '/accommodation',  text: 'Find PG near your shortlisted college' },
+    ] : []),
   ],
   '/papers': [
     { href: '/exam-calendar',  text: 'Check upcoming exam dates and schedules' },
-    { href: '/paper-requests', text: 'Request papers missing from our library' },
-    { href: '/teachers',       text: 'Find tutors for weak topics' },
-    { href: '/counselors',     text: 'Get personalised exam strategy from counselors' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    { href: '/about',          text: 'About CareerPilot' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/paper-requests', text: 'Request papers missing from our library' },
+      { href: '/teachers',       text: 'Find tutors for weak topics' },
+      { href: '/counselors',     text: 'Get personalised exam strategy from counselors' },
+    ] : []),
   ],
   '/teachers': [
-    { href: '/home-tutors',    text: 'Find home tuition in your city' },
+    { href: '/papers',         text: 'Practice exam papers with guidance' },
     { href: '/exam-calendar',  text: 'Never miss an exam registration deadline' },
-    { href: '/counselors',     text: 'Combine tutoring with career counseling' },
-    { href: '/paper-requests', text: 'Request missing question papers' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/home-tutors',    text: 'Find home tuition in your city' },
+      { href: '/counselors',     text: 'Combine tutoring with career counseling' },
+      { href: '/paper-requests', text: 'Request missing question papers' },
+    ] : []),
   ],
   '/home-tutors': [
-    { href: '/teachers',       text: 'Explore the full teacher directory' },
+    { href: '/papers',         text: 'Download previous year papers' },
     { href: '/exam-calendar',  text: 'Check JEE, NEET, board exam schedules' },
-    { href: '/counselors',     text: 'Book a career counseling session' },
-    { href: '/paper-requests', text: 'Request papers for your target exam' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/teachers',       text: 'Explore the full teacher directory' },
+      { href: '/counselors',     text: 'Book a career counseling session' },
+      { href: '/paper-requests', text: 'Request papers for your target exam' },
+    ] : []),
   ],
   '/accommodation': [
-    { href: '/colleges',       text: 'Explore colleges near your stay' },
-    { href: '/counselors',     text: 'Get career guidance and roadmaps' },
-    { href: '/exam-calendar',  text: 'Check exam dates while planning your move' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/colleges',       text: 'Explore colleges near your stay' },
+      { href: '/counselors',     text: 'Get career guidance and roadmaps' },
+      { href: '/exam-calendar',  text: 'Check exam dates while planning your move' },
+    ] : []),
   ],
   '/jobs': [
-    { href: '/counselors',     text: 'Get career guidance from experienced counselors' },
+    { href: '/papers',         text: 'Download previous year question papers' },
     { href: '/exam-calendar',  text: 'Check exam and placement test dates' },
-    { href: '/colleges',       text: 'Explore colleges for skill upgrades' },
+    { href: '/about',          text: 'About CareerPilot' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/counselors',     text: 'Get career guidance from experienced counselors' },
+      { href: '/colleges',       text: 'Explore colleges for skill upgrades' },
+    ] : []),
   ],
   '/coaching': [
     { href: '/exam-calendar',  text: 'Check exam dates for your target exam' },
     { href: '/papers',         text: 'Download papers for exam practice' },
-    { href: '/counselors',     text: 'Get personalised career guidance' },
-    { href: '/paper-requests', text: 'Request papers for your coaching exam' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/counselors',     text: 'Get personalised career guidance' },
+      { href: '/paper-requests', text: 'Request papers for your coaching exam' },
+    ] : []),
   ],
   '/about': [
-    { href: '/counselors',     text: 'Book a career counseling session' },
-    { href: '/colleges',       text: 'Find and compare colleges' },
     { href: '/contact',        text: 'Contact CareerPilot' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/counselors',     text: 'Book a career counseling session' },
+      { href: '/colleges',       text: 'Find and compare colleges' },
+    ] : []),
   ],
   '/contact': [
     { href: '/about',          text: 'About CareerPilot' },
-    { href: '/counselors',     text: 'Book a career counseling session' },
-    { href: '/colleges',       text: 'Find and compare colleges' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    { href: '/papers',         text: 'Download previous year question papers' },
+    { href: '/exam-calendar',  text: 'Check upcoming entrance exam dates' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/counselors',     text: 'Book a career counseling session' },
+      { href: '/colleges',       text: 'Find and compare colleges' },
+    ] : []),
   ],
   '/exam-calendar': [
     { href: '/papers',         text: 'Download previous year question papers' },
-    { href: '/paper-requests', text: 'Request papers not yet in our library' },
-    { href: '/teachers',       text: 'Find qualified tutors and teachers' },
-    { href: '/counselors',     text: 'Get career and exam guidance' },
-    { href: '/colleges',       text: 'Compare colleges accepting your exam score' },
+    { href: '/jobs',           text: 'Explore internships and entry-level jobs' },
+    { href: '/about',          text: 'About CareerPilot' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/paper-requests', text: 'Request papers not yet in our library' },
+      { href: '/teachers',       text: 'Find qualified tutors and teachers' },
+      { href: '/counselors',     text: 'Get career and exam guidance' },
+      { href: '/colleges',       text: 'Compare colleges accepting your exam score' },
+    ] : []),
   ],
   '/paper-requests': [
     { href: '/papers',         text: 'Browse available question papers' },
     { href: '/exam-calendar',  text: 'View all upcoming exam dates' },
-    { href: '/teachers',       text: 'Find tutors for your target exam' },
-    { href: '/counselors',     text: 'Get personalized exam prep guidance' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/teachers',       text: 'Find tutors for your target exam' },
+      { href: '/counselors',     text: 'Get personalized exam prep guidance' },
+    ] : []),
   ],
   '/counselors': [
     { href: '/exam-calendar',  text: 'Plan around upcoming exam dates' },
-    { href: '/colleges',       text: 'Explore college admission pathways' },
-    { href: '/paper-requests', text: 'Request question papers for exam prep' },
     { href: '/jobs',           text: 'Track job and internship opportunities' },
+    ...(SHOW_EMPTY_NAV ? [
+      { href: '/colleges',       text: 'Explore college admission pathways' },
+      { href: '/paper-requests', text: 'Request question papers for exam prep' },
+    ] : []),
   ],
 };
 

@@ -156,8 +156,8 @@ const AssessmentPage: React.FC = () => {
             {[
               { value: 'Free', label: 'Psychometric Assessment' },
               { value: 'AI', label: 'Career Matching' },
-              { value: '50+', label: 'Career Paths Covered' },
-              { value: '10+', label: 'Subject Streams' }
+              { value: 'Diverse', label: 'Career Paths Covered' },
+              { value: 'All Major', label: 'Subject Streams' }
             ].map((stat, index) => (
               <motion.div
                 key={index}
