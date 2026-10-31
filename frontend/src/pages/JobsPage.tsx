@@ -1147,31 +1147,36 @@ const JobsPage: React.FC = () => {
 
                   {/* Job details content (mobile) */}
                   <div className="p-4 space-y-4 bg-gray-50 dark:bg-gray-900">
+                    {!SHOW_JOB_DESCRIPTIONS && (
+                      <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700 text-center text-xs text-gray-500 dark:text-gray-400">
+                        Full role details are on the employer's career page.
+                      </div>
+                    )}
                     {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
                       <section>
                         <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2 flex items-center gap-1"><Info size={11} />About the Role</p>
                         <p className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">{selectedJob.description}</p>
                       </section>
                     )}
-                    {selectedJob.responsibilities?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.responsibilities?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2 flex items-center gap-1"><CheckCircle size={11} />Responsibilities</p>
                         <ul className="space-y-1.5">{selectedJob.responsibilities.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-green-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
                       </section>
                     )}
-                    {selectedJob.requirements?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.requirements?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-blue-600 mb-2 flex items-center gap-1"><Target size={11} />Requirements</p>
                         <ul className="space-y-1.5">{selectedJob.requirements.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-blue-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
                       </section>
                     )}
-                    {selectedJob.qualifications?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.qualifications?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-purple-600 mb-2 flex items-center gap-1"><Award size={11} />Qualifications</p>
                         <ul className="space-y-1.5">{selectedJob.qualifications.map((item, i) => <li key={i} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-300"><ChevronRight className="text-purple-500 flex-shrink-0 mt-0.5" size={12} /><span>{item}</span></li>)}</ul>
                       </section>
                     )}
-                    {((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
+                    {SHOW_JOB_DESCRIPTIONS && ((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-green-600 mb-2 flex items-center gap-1"><Coffee size={11} />Benefits & Perks</p>
                         <div className="flex flex-wrap gap-1.5">
@@ -1192,7 +1197,7 @@ const JobsPage: React.FC = () => {
                         </div>
                       </section>
                     )}
-                    {selectedJob.customFields?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.customFields?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-3 border border-gray-100 dark:border-gray-700">
                         <p className="text-xs font-bold uppercase tracking-widest text-indigo-600 mb-2 flex items-center gap-1"><LayoutList size={11} />Additional Info</p>
                         <div className="grid grid-cols-2 gap-2">{selectedJob.customFields.map((field, i) => <div key={i} className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-100 dark:border-indigo-800"><p className="text-xs text-indigo-500 font-semibold mb-0.5">{field.label}</p><p className="text-xs font-medium text-gray-800 dark:text-white">{field.value}</p></div>)}</div>
@@ -1364,6 +1369,11 @@ const JobsPage: React.FC = () => {
                 {/* ══ RIGHT PANEL — Job Details (scrollable) ══ */}
                 <div className="flex-1 overflow-y-auto min-h-0 bg-gray-50 dark:bg-gray-900">
                   <div className="p-5 space-y-5">
+                    {!SHOW_JOB_DESCRIPTIONS && (
+                      <div className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700 text-center text-xs text-gray-500 dark:text-gray-400">
+                        Full role details are on the employer's career page.
+                      </div>
+                    )}
 
                     {/* About the Role */}
                     {SHOW_JOB_DESCRIPTIONS && selectedJob.description && (
@@ -1378,7 +1388,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Responsibilities + Requirements side by side if both exist */}
-                    {(selectedJob.responsibilities?.length > 0 || selectedJob.requirements?.length > 0) && (
+                    {SHOW_JOB_DESCRIPTIONS && (selectedJob.responsibilities?.length > 0 || selectedJob.requirements?.length > 0) && (
                       <div className={`grid gap-4 ${selectedJob.responsibilities?.length > 0 && selectedJob.requirements?.length > 0 ? 'grid-cols-1 lg:grid-cols-2' : 'grid-cols-1'}`}>
                         {selectedJob.responsibilities?.length > 0 && (
                           <section className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
@@ -1414,7 +1424,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Qualifications */}
-                    {selectedJob.qualifications?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.qualifications?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
                         <h3 className="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400 mb-3 flex items-center gap-1.5">
                           <Award size={12} />Qualifications
@@ -1460,7 +1470,7 @@ const JobsPage: React.FC = () => {
                                   </div>
                                 </div>
                               )}
-                              {selectedJob.eligibilityCriteria && (
+                              {SHOW_JOB_DESCRIPTIONS && selectedJob.eligibilityCriteria && (
                                 <p className="text-xs text-gray-600 dark:text-gray-300">{selectedJob.eligibilityCriteria}</p>
                               )}
                             </div>
@@ -1493,7 +1503,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Benefits & Perks */}
-                    {((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
+                    {SHOW_JOB_DESCRIPTIONS && ((selectedJob.benefits?.length > 0) || (selectedJob.perks?.length > 0)) && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
                         <h3 className="text-xs font-bold uppercase tracking-widest text-green-600 dark:text-green-400 mb-3 flex items-center gap-1.5">
                           <Coffee size={12} />Benefits & Perks
@@ -1510,7 +1520,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Application Process */}
-                    {selectedJob.applicationProcess && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.applicationProcess && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
                         <h3 className="text-xs font-bold uppercase tracking-widest text-violet-600 dark:text-violet-400 mb-2 flex items-center gap-1.5">
                           <BookOpen size={12} />Application Process
@@ -1520,7 +1530,7 @@ const JobsPage: React.FC = () => {
                     )}
 
                     {/* Custom Fields */}
-                    {selectedJob.customFields?.length > 0 && (
+                    {SHOW_JOB_DESCRIPTIONS && selectedJob.customFields?.length > 0 && (
                       <section className="bg-white dark:bg-gray-800 rounded-xl p-4 border border-gray-100 dark:border-gray-700">
                         <h3 className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-3 flex items-center gap-1.5">
                           <LayoutList size={12} />Additional Information
