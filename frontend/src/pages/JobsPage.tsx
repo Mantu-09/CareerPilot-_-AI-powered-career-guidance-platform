@@ -144,7 +144,7 @@ const EXPERIENCE_LEVELS = [
  * preserving structured metadata (title, company, location, type, experience, salary,
  * deadline, skills) and direct official employer application links.
  */
-const SHOW_JOB_DESCRIPTIONS = false;
+const SHOW_JOB_DESCRIPTIONS = true;
 
 /**
  * Sanitizes and filters skill items for public display in job modals and drawers.
