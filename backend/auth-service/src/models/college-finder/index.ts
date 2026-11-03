@@ -21,6 +21,11 @@ import { CfCutoff } from './CfCutoff.model';
 import { CfMatchCandidate } from './CfMatchCandidate.model';
 import { CfUserShortlist } from './CfUserShortlist.model';
 import { CfChangeLog } from './CfChangeLog.model';
+import { CfStudentPreferences } from './CfStudentPreferences.model';
+import { CfAiUsage } from './CfAiUsage.model';
+import { CfCollegeEmbedding } from './CfCollegeEmbedding.model';
+import { CfAdvisorConversation } from './CfAdvisorConversation.model';
+import { CfAdvisorMessage } from './CfAdvisorMessage.model';
 import { runCfBootstrap, cfCapabilities } from './bootstrap';
 
 // ── Associations ───────────────────────────────────────────────
@@ -52,6 +57,9 @@ function registerCfAssociations(): void {
   CfCollege.hasMany(CfMatchCandidate, { foreignKey: 'suggestedCollegeId', as: 'matchCandidates' });
   CfMatchCandidate.belongsTo(CfCollege, { foreignKey: 'suggestedCollegeId', as: 'suggestedCollege' });
 
+  CfCollege.hasMany(CfCollegeEmbedding, { foreignKey: 'collegeId', as: 'embeddings' });
+  CfCollegeEmbedding.belongsTo(CfCollege, { foreignKey: 'collegeId', as: 'college' });
+
   // Source associations
   CfProgram.belongsTo(CfSource, { foreignKey: 'sourceId', as: 'source' });
   CfRanking.belongsTo(CfSource, { foreignKey: 'sourceId', as: 'source' });
@@ -63,7 +71,14 @@ function registerCfAssociations(): void {
   CfFee.belongsTo(CfProgram, { foreignKey: 'programId', as: 'program' });
   CfPlacement.belongsTo(CfProgram, { foreignKey: 'programId', as: 'program' });
   CfCutoff.belongsTo(CfProgram, { foreignKey: 'programId', as: 'program' });
+
+  // Advisor Conversations → Messages
+  CfAdvisorConversation.hasMany(CfAdvisorMessage, { foreignKey: 'conversationId', as: 'messages', onDelete: 'CASCADE' });
+  CfAdvisorMessage.belongsTo(CfAdvisorConversation, { foreignKey: 'conversationId', as: 'conversation' });
 }
+
+// Automatically register associations upon module load
+registerCfAssociations();
 
 // ── Main init function ─────────────────────────────────────────
 
@@ -96,5 +111,11 @@ export { CfCutoff } from './CfCutoff.model';
 export { CfMatchCandidate } from './CfMatchCandidate.model';
 export { CfUserShortlist } from './CfUserShortlist.model';
 export { CfChangeLog } from './CfChangeLog.model';
+export { CfStudentPreferences } from './CfStudentPreferences.model';
+export { CfAiUsage } from './CfAiUsage.model';
+export { CfCollegeEmbedding } from './CfCollegeEmbedding.model';
+export { CfAdvisorConversation } from './CfAdvisorConversation.model';
+export { CfAdvisorMessage } from './CfAdvisorMessage.model';
 export { cfCapabilities } from './bootstrap';
+export { selectRows, execStatement, assertAllowedDb, makeBaseSlug, buildUniqueSlug, diffFields } from './db-helpers';
 export * from './constants';

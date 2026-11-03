@@ -27,7 +27,7 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 
-import { selectRows } from '../../src/models/college-finder/db-helpers';
+import { selectRows, assertAllowedDb } from '../../src/models/college-finder/db-helpers';
 
 const args = process.argv.slice(2);
 const allowProd = args.includes('--allow-production');
@@ -51,6 +51,7 @@ async function confirmHost(): Promise<boolean> {
 const SEP = '─'.repeat(60);
 
 async function main() {
+  assertAllowedDb('verifyPartC');
   console.log(`\n${'═'.repeat(60)}`);
   console.log('  Part C Verification — cf_colleges');
   console.log(`  Host : ${dbHost}:${dbPort}  DB: ${dbName}`);

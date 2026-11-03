@@ -27,7 +27,7 @@ export const CF_STUDENT_CATEGORIES = ['all', 'general', 'obc', 'sc', 'st', 'ews'
 export type CfStudentCategory = typeof CF_STUDENT_CATEGORIES[number];
 
 // ── Verified status ──────────────────────────────────────────
-export const CF_VERIFIED_STATUSES = ['unverified', 'verified', 'disputed'] as const;
+export const CF_VERIFIED_STATUSES = ['official_source', 'verified', 'unverified', 'disputed'] as const;
 export type CfVerifiedStatus = typeof CF_VERIFIED_STATUSES[number];
 
 // ── College status ───────────────────────────────────────────

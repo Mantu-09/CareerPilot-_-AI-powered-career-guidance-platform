@@ -41,8 +41,11 @@ dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 
 import ExcelJS from 'exceljs';
 import { normalizeStateName } from '../../src/models/college-finder/constants';
+import { assertAllowedDb } from '../../src/models/college-finder/db-helpers';
 
 // ── CLI args ──────────────────────────────────────────────────────────────────
+
+assertAllowedDb('dryRunSkipReport');
 
 const args = process.argv.slice(2);
 function getArg(f: string): string | undefined { const i = args.indexOf(f); return i !== -1 ? args[i + 1] : undefined; }

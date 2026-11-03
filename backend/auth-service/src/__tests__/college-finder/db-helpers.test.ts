@@ -20,7 +20,7 @@ import path from 'path';
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
-import { selectRows, execStatement } from '../../models/college-finder/db-helpers';
+import { selectRows, execStatement, assertAllowedDb } from '../../models/college-finder/db-helpers';
 
 let totalTests = 0;
 let passed = 0;
@@ -36,6 +36,7 @@ function test(label: string, fn: () => void | Promise<void>) {
 const SENTINEL = '_cf_dbhelper_test_sentinel';
 
 async function main() {
+  assertAllowedDb('db-helpers.test');
   console.log('\n🧪 College Finder — db-helpers Tests\n');
 
   const seq = require('../../config/database').default;

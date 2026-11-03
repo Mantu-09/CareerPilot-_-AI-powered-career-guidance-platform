@@ -63,8 +63,12 @@ test('CF_STUDENT_CATEGORIES has 6 entries', () => {
   assert.equal(CF_STUDENT_CATEGORIES.length, 6);
 });
 
-test('CF_VERIFIED_STATUSES has 3 entries', () => {
-  assert.equal(CF_VERIFIED_STATUSES.length, 3);
+test('CF_VERIFIED_STATUSES has 4 entries', () => {
+  assert.equal(CF_VERIFIED_STATUSES.length, 4);
+});
+
+test('CF_VERIFIED_STATUSES includes official_source', () => {
+  assert.ok(CF_VERIFIED_STATUSES.includes('official_source'));
 });
 
 test('CF_COLLEGE_STATUSES has 2 entries', () => {

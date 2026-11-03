@@ -1,0 +1,11 @@
+{
+  "aicteId": ["aicte id", "permanent institute id", "current application number", "institution id", "institute id"],
+  "name": ["name of the institution", "institution name", "institute name", "college name", "name"],
+  "state": ["state", "state/ut", "state name"],
+  "district": ["district", "district name"],
+  "city": ["city", "town", "location"],
+  "program": ["programme", "program", "course", "program name", "course name"],
+  "degreeLevel": ["level", "course level", "degree level", "program level"],
+  "specialization": ["specialization", "course", "discipline", "branch", "department"],
+  "intake": ["approved intake", "intake", "sanctioned intake", "approved intake for the year", "intake capacity"]
+}

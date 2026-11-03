@@ -30,7 +30,7 @@ import ExcelJS from 'exceljs';
 import slugify from 'slugify';
 import { normalizeName } from '../../models/college-finder/normalizeName';
 import { normalizeStateName } from '../../models/college-finder/constants';
-import { selectRows, execStatement } from '../../models/college-finder/db-helpers';
+import { selectRows, execStatement, assertAllowedDb } from '../../models/college-finder/db-helpers';
 import { assertSafeDb } from './testUtils';
 
 let totalTests = 0;
@@ -802,6 +802,7 @@ async function main() {
   });
 
   // ── DB Safety Guard before any DB connection / writes ──────────────
+  assertAllowedDb('importAishe.test');
   assertSafeDb('importAishe.test');
 
   // DB connection for integration tests

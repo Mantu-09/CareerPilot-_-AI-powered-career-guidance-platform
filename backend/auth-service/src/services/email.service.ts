@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { Transporter } from 'nodemailer';
 import { logger } from '../utils/logger';
 
 const smtpHost = process.env.SMTP_HOST;
@@ -26,9 +26,9 @@ const buildFromAddress = (): string | { name: string; address: string } => {
 const isSmtpConfigured = (): boolean =>
   Boolean(smtpHost && smtpPort && smtpUser && smtpPass);
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 
-const getTransporter = (): nodemailer.Transporter => {
+const getTransporter = (): Transporter => {
   if (transporter) return transporter;
 
   if (!isSmtpConfigured()) {

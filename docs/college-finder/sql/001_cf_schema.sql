@@ -320,6 +320,8 @@ CREATE INDEX IF NOT EXISTS idx_cf_colleges_college_type ON cf_colleges(college_t
 CREATE INDEX IF NOT EXISTS idx_cf_colleges_management ON cf_colleges(management);
 CREATE INDEX IF NOT EXISTS idx_cf_colleges_nirf_rank ON cf_colleges(latest_nirf_rank);
 CREATE INDEX IF NOT EXISTS idx_cf_colleges_status ON cf_colleges(status);
+CREATE INDEX IF NOT EXISTS idx_cf_colleges_institution_category ON cf_colleges(institution_category);
+CREATE INDEX IF NOT EXISTS idx_cf_colleges_upper_aishe ON cf_colleges(UPPER(aishe_code));
 CREATE INDEX IF NOT EXISTS idx_cf_colleges_streams ON cf_colleges USING gin (streams);
 
 -- cf_programs

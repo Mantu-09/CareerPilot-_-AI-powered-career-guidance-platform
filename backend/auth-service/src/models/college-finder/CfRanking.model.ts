@@ -1,4 +1,5 @@
 import { DataTypes, Model, Optional } from 'sequelize';
+import { CfVerifiedStatus, CF_VERIFIED_STATUSES } from './constants';
 import sequelize from '../../config/database';
 
 interface CfRankingAttributes {
@@ -11,12 +12,13 @@ interface CfRankingAttributes {
   rankBand: string | null;
   score: number | null;
   sourceId: string | null;
+  verifiedStatus: CfVerifiedStatus;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 type CfRankingCreationAttributes = Optional<CfRankingAttributes,
-  'id' | 'rankingBody' | 'rank' | 'rankBand' | 'score' | 'sourceId'
+  'id' | 'rankingBody' | 'rank' | 'rankBand' | 'score' | 'sourceId' | 'verifiedStatus'
 >;
 
 export class CfRanking extends Model<CfRankingAttributes, CfRankingCreationAttributes> implements CfRankingAttributes {
@@ -29,6 +31,7 @@ export class CfRanking extends Model<CfRankingAttributes, CfRankingCreationAttri
   declare rankBand: string | null;
   declare score: number | null;
   declare sourceId: string | null;
+  declare verifiedStatus: CfVerifiedStatus;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -51,6 +54,12 @@ CfRanking.init(
       type: DataTypes.UUID, allowNull: true,
       references: { model: 'cf_sources', key: 'id' },
       onDelete: 'SET NULL',
+    },
+    verifiedStatus: {
+      type: DataTypes.STRING(20),
+      allowNull: false,
+      defaultValue: 'official_source',
+      validate: { isIn: [CF_VERIFIED_STATUSES as unknown as string[]] },
     },
   },
   {

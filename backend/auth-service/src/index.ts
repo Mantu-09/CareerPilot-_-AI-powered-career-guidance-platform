@@ -30,6 +30,7 @@ import { errorHandler } from './middleware/error.middleware';
 import { sequelize, ensureConnection } from './config/database';
 // ─── College Finder DB layer (rollout-gated) ───────────────────
 import { initCollegeFinderDb } from './models/college-finder';
+import collegeFinderRoutes from './routes/college-finder.routes';
 // Embedded papers + groups (no separate Render services needed)
 import './papers/models';              // registers Sequelize models with shared DB
 import './models/Feedback.model';      // register Feedback + FeedbackHelpful models
@@ -231,6 +232,8 @@ app.use('/api/v1/roommate', roommateRoutes);
 app.use('/api/v1/rentmate', rentmateRoutes);
 app.use('/api/v1/jobs', jobRoutes);
 app.use('/api/v1/colleges', collegeRoutes);
+app.use('/api/v1/colleges', collegeFinderRoutes);
+app.use('/api/v1/cf', collegeFinderRoutes);
 app.use('/api/v1/coaching', coachingRoutes);
 app.use('/api/v1/home-tutors', homeTutorRoutes);
 app.use('/api/v1/profile', profileRoutes);
@@ -743,6 +746,16 @@ io.on('connection', (socket: any) => {
           logger.info('✅ AI cron jobs and embedding sync started');
         } catch (jobErr: any) {
           logger.warn('⚠️ AI background jobs failed to start (non-fatal):', jobErr.message);
+        }
+      }
+
+      // ─── Start College Finder freshness scheduler (Prompt 13) ─────────
+      if (process.env.NODE_ENV === 'production' || process.env.CF_FRESHNESS_JOB_ENABLED === 'true') {
+        try {
+          const { registerFreshnessScheduler } = require('./services/college-finder/freshnessJob');
+          registerFreshnessScheduler();
+        } catch (freshErr: any) {
+          logger.warn('⚠️ College Finder freshness scheduler failed to start (non-fatal):', freshErr.message);
         }
       }
     });

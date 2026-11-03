@@ -18,8 +18,7 @@ import { Sequelize } from 'sequelize';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
-import { selectRows, execStatement } from '../../models/college-finder/db-helpers';
-import { assertSafeDb } from './testUtils';
+import { selectRows, execStatement, assertAllowedDb } from '../../models/college-finder/db-helpers';
 
 
 // Load env
@@ -28,7 +27,7 @@ dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
 // ── DB SAFETY GUARD ──────────────────────────────────────────────────────────
 // Must run before any DB connection — uses env vars loaded above.
-assertSafeDb('boot-verify');
+assertAllowedDb('boot-verify');
 
 const DB_CONFIG = {
   dialect: 'postgres' as const,

@@ -17,9 +17,10 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 
-import { selectRows } from '../../src/models/college-finder/db-helpers';
+import { selectRows, assertAllowedDb } from '../../src/models/college-finder/db-helpers';
 
 async function main() {
+  assertAllowedDb('verifyImport');
   const seqModule = require('../../src/config/database');
   const seq = seqModule.default ?? seqModule;
   await seq.authenticate();

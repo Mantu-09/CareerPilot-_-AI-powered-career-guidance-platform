@@ -24,55 +24,11 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 
-import { selectRows } from '../../src/models/college-finder/db-helpers';
+import { selectRows, assertAllowedDb } from '../../src/models/college-finder/db-helpers';
 
 // ── CLI args ──────────────────────────────────────────────────────────────────
 
-const args     = process.argv.slice(2);
-const allowProd = args.includes('--allow-production');
-
-// ── DB host safety ────────────────────────────────────────────────────────────
-
-const dbHost = process.env.DB_HOST || 'localhost';
-const dbPort = process.env.DB_PORT || '5432';
-const dbName = process.env.DB_NAME || process.env.DB_DATABASE || 'postgres';
-const LOCAL_HOSTS_SET = new Set(['localhost', '127.0.0.1', '::1']);
-const isNonLocal = !LOCAL_HOSTS_SET.has((dbHost || 'localhost').trim().toLowerCase());
-
-async function confirmHost(): Promise<boolean> {
-  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-  return new Promise(resolve => {
-    rl.question(`\nType the DB host to confirm (${dbHost}): `, answer => {
-      rl.close();
-      resolve(answer.trim() === dbHost.trim());
-    });
-  });
-}
-
-async function hostSafetyCheck(): Promise<void> {
-  console.log(`\n${'═'.repeat(60)}`);
-  console.log('  Show Import Runs — Target Database');
-  console.log(`  Host : ${dbHost}:${dbPort}`);
-  console.log(`  DB   : ${dbName}`);
-  console.log(`  Mode : READ-ONLY`);
-  console.log(`${'═'.repeat(60)}\n`);
-
-  if (isNonLocal || process.env.NODE_ENV === 'production') {
-    if (!allowProd) {
-      console.error(
-        'REFUSED: DB host is non-local and --allow-production was not passed.\n' +
-        'Add --allow-production and confirm the DB host interactively to proceed.'
-      );
-      process.exit(1);
-    }
-    const confirmed = await confirmHost();
-    if (!confirmed) {
-      console.error('REFUSED: DB host confirmation did not match. Aborting.');
-      process.exit(1);
-    }
-    console.log('✅ Host confirmed. Proceeding…\n');
-  }
-}
+assertAllowedDb('showImportRuns');
 
 // ── Table formatting ──────────────────────────────────────────────────────────
 
@@ -112,7 +68,7 @@ interface ImportRunRow {
 }
 
 async function main() {
-  await hostSafetyCheck();
+  // assertAllowedDb called at startup
 
   const seqModule = require('../../src/config/database');
   const seq = seqModule.default ?? seqModule;
