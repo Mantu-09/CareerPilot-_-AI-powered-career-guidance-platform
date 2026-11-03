@@ -1,617 +1,577 @@
-import { Helmet } from "react-helmet-async";
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import {
   Search,
   Filter,
   GraduationCap,
-  MapPin,
-  Star,
+  RotateCcw,
+  AlertCircle,
+  Loader2,
+  Building2,
   Award,
-  DollarSign,
-  Briefcase,
-  Heart,
-  ChevronDown,
-  CheckCircle,
-  Home,
-  Wifi,
-  RefreshCw
+  Sparkles,
 } from 'lucide-react';
-import { useAuth } from '../context/AuthContext';
-import { API_BASE_URL } from '../config/apiBaseUrl';
-import { getSEOMetadata, useSEO } from '../seo';
-import { AdBannerHorizontal } from '../components/ads/AdUnit';
+import { CollegeSearchBar } from '../features/college-finder/components/CollegeSearchBar';
+import { AiSearchBar } from '../features/college-finder/components/AiSearchBar';
+import { ProfileWizardModal } from '../features/college-finder/components/ProfileWizardModal';
+import { CompareTray } from '../features/college-finder/components/CompareTray';
+import { FloatingAiButton } from '../features/college-finder/components/FloatingAiButton';
+import { CollegeFilterPanel, FilterState } from '../features/college-finder/components/CollegeFilterPanel';
+import { CollegeCard } from '../features/college-finder/components/CollegeCard';
+import { CollegeSortSelect } from '../features/college-finder/components/CollegeSortSelect';
+import { CollegePagination } from '../features/college-finder/components/CollegePagination';
+import {
+  searchColleges,
+  getFilterOptions,
+  getUserShortlists,
+} from '../features/college-finder/services/collegeFinderApi';
+import {
+  CollegeSummaryItem,
+  FilterOptionsData,
+  CollegeSearchParams,
+} from '../features/college-finder/types/collegeFinder.types';
+import {
+  generateWebSiteJsonLd,
+  generateItemListJsonLd,
+  buildRelCanonicalPagination,
+} from '../features/college-finder/utils/seoHelpers';
 
-interface College {
-  id: string;
-  name: string;
-  slug: string;
-  shortName?: string;
-  type: string;
-  category: string;
-  address: string;
-  city: string;
-  state: string;
-  country: string;
-  email?: string;
-  phone?: string;
-  website?: string;
-  description: string;
-  shortDescription?: string;
-  logo?: string;
-  coverImage?: string;
-  establishedYear?: number;
-  accreditations?: string[];
-  nirfRanking?: number;
-  nirfCategory?: string;
-  totalStudents?: number;
-  totalFaculty?: number;
-  campusSizeAcres?: number;
-  numberOfCourses?: number;
-  entranceExams?: string[];
-  averageFees?: number;
-  feesRange?: string;
-  scholarshipsAvailable: boolean;
-  placementPercentage?: number;
-  averagePackage?: number;
-  highestPackage?: number;
-  topRecruiters?: string[];
-  hostelAvailable: boolean;
-  wifiAvailable: boolean;
-  libraryBooks?: number;
-  sportsAvailable: boolean;
-  overallRating: number;
-  totalReviews: number;
-  isFeatured: boolean;
-  isVerified: boolean;
-  courses?: CollegeCourse[];
-}
+const PAGE_SIZE = 20;
+const SITE_BASE = 'https://careerpilot.software';
+const OG_IMAGE = `${SITE_BASE}/og-image-default.png`;
 
-interface CollegeCourse {
-  id: string;
-  name: string;
-  department: string;
-  level: string;
-  duration: string;
-  totalFees?: number;
-  eligibility?: string;
-  entranceExam?: string;
-}
-
-interface FilterOptions {
-  types: string[];
-  categories: string[];
-  states: string[];
-}
-
-const CollegesPage: React.FC = () => {
-  const { isAuthenticated } = useAuth();
-  useSEO(getSEOMetadata('/colleges'));
+export const CollegesPage: React.FC = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [colleges, setColleges] = useState<College[]>([]);
-  const [featuredColleges, setFeaturedColleges] = useState<College[]>([]);
-  const [savedColleges, setSavedColleges] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [showFilters, setShowFilters] = useState(false);
-  const [filterOptions, setFilterOptions] = useState<FilterOptions>({ types: [], categories: [], states: [] });
 
-  // Filters
-  const [search, setSearch] = useState('');
-  const [selectedType, setSelectedType] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [selectedState, setSelectedState] = useState('');
-  const [sortBy, setSortBy] = useState('ranking');
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  // URL-synced filter values
+  const qParam = searchParams.get('q') || searchParams.get('search') || '';
+  const stateParam = searchParams.get('state') || '';
+  const cityParam = searchParams.get('city') || '';
+  const districtParam = searchParams.get('district') || '';
+  const streamParam = searchParams.get('stream') || '';
+  const categoryParam = searchParams.get('category') || searchParams.get('type') || '';
+  const managementParam = searchParams.get('management') || '';
+  const nirfRankedParam = searchParams.get('nirfRankedOnly') === 'true' || searchParams.get('nirf_ranked') === 'true';
+  const aicteApprovedParam = searchParams.get('aicteApproved') === 'true' || searchParams.get('aicte_approved') === 'true';
+  const sortParam = (searchParams.get('sort') || 'nirf') as any;
+  const pageParam = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
 
-  const fetchColleges = useCallback(async () => {
+  // Local state
+  const [colleges, setColleges] = useState<CollegeSummaryItem[]>([]);
+  const [totalCount, setTotalCount] = useState<number>(0);
+  const [totalPages, setTotalPages] = useState<number>(1);
+  const [facets, setFacets] = useState<FilterOptionsData | null>(null);
+  const [shortlistedIds, setShortlistedIds] = useState<Set<string>>(new Set());
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
+  const [isWizardOpen, setIsWizardOpen] = useState<boolean>(false);
+  const [isAiSearchActive, setIsAiSearchActive] = useState<boolean>(false);
+  const [aiResults, setAiResults] = useState<CollegeSummaryItem[]>([]);
+  const [aiMode, setAiMode] = useState<'llm' | 'fallback' | null>(null);
+
+  // Load facets once on mount
+  useEffect(() => {
+    let isMounted = true;
+    getFilterOptions()
+      .then((data) => {
+        if (isMounted) setFacets(data);
+      })
+      .catch((err) => {
+        console.warn('Facets could not be loaded:', err.message);
+      });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Load user bookmarks if logged in
+  useEffect(() => {
+    let isMounted = true;
+    const token = localStorage.getItem('token') || localStorage.getItem('accessToken');
+    if (token) {
+      getUserShortlists()
+        .then((items) => {
+          if (isMounted) {
+            setShortlistedIds(new Set(items.map((i) => i.collegeId)));
+          }
+        })
+        .catch(() => {
+          // Non-blocking
+        });
+    }
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Fetch colleges when URL params change
+  const fetchCollegesData = useCallback(async () => {
     setLoading(true);
+    setError(null);
     try {
-      const params = new URLSearchParams();
-      if (search) params.append('search', search);
-      if (selectedType) params.append('type', selectedType);
-      if (selectedCategory) params.append('category', selectedCategory);
-      if (selectedState) params.append('state', selectedState);
-      params.append('sortBy', sortBy);
-      params.append('page', page.toString());
-      params.append('limit', '12');
+      const params: CollegeSearchParams = {
+        q: qParam || undefined,
+        state: stateParam || undefined,
+        city: cityParam || undefined,
+        district: districtParam || undefined,
+        stream: streamParam || undefined,
+        category: categoryParam || undefined,
+        management: managementParam || undefined,
+        nirfRankedOnly: nirfRankedParam ? true : undefined,
+        aicteApproved: aicteApprovedParam ? true : undefined,
+        sort: sortParam,
+        page: pageParam,
+        limit: PAGE_SIZE,
+      };
 
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/public?${params}`);
-      const data = await response.json();
-      if (data.success) {
-        setColleges(data.data?.colleges || []);
-        setTotalPages(data.data?.pagination?.totalPages || 1);
-      } else {
-        setColleges([]);
-      }
-    } catch (error) {
-      console.error('Error fetching colleges:', error);
+      const result = await searchColleges(params);
+      setColleges(result.items || []);
+      setTotalCount(result.pagination?.total ?? 0);
+      setTotalPages(result.pagination?.totalPages ?? 1);
+    } catch (err: any) {
+      setError(err.message || 'Failed to fetch colleges');
       setColleges([]);
+      setTotalCount(0);
+      setTotalPages(1);
     } finally {
       setLoading(false);
     }
-  }, [search, selectedType, selectedCategory, selectedState, sortBy, page]);
+  }, [
+    qParam,
+    stateParam,
+    cityParam,
+    districtParam,
+    streamParam,
+    categoryParam,
+    managementParam,
+    nirfRankedParam,
+    aicteApprovedParam,
+    sortParam,
+    pageParam,
+  ]);
 
-  const fetchFeaturedColleges = async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/featured`);
-      const data = await response.json();
-      if (data.success) {
-        setFeaturedColleges(data.data?.colleges || []);
+  useEffect(() => {
+    fetchCollegesData();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [fetchCollegesData]);
+
+  // URL updater helper
+  const updateUrlParams = (updates: Record<string, string | number | boolean | undefined | null>, resetPage = true) => {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, val]) => {
+      if (val === undefined || val === null || val === '' || val === false) {
+        next.delete(key);
       } else {
-        setFeaturedColleges([]);
+        next.set(key, String(val));
       }
-    } catch (error) {
-      console.error('Error fetching featured colleges:', error);
-      setFeaturedColleges([]);
+    });
+
+    if (resetPage) {
+      next.delete('page');
     }
+    setSearchParams(next);
   };
 
-  const fetchFilterOptions = async () => {
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/filters`);
-      const data = await response.json();
-      if (data.success && data.data) {
-        setFilterOptions({
-          types: data.data.types || [],
-          categories: data.data.categories || [],
-          states: data.data.states || []
-        });
-      }
-    } catch (error) {
-      console.error('Error fetching filter options:', error);
+  const handleSearchSubmit = (newQ: string) => {
+    updateUrlParams({ q: newQ.trim() || undefined });
+  };
+
+  const handleFilterChange = (updated: FilterState) => {
+    updateUrlParams({
+      state: updated.state,
+      stream: updated.stream,
+      category: updated.category,
+      management: updated.management,
+      nirfRankedOnly: updated.nirfRankedOnly ? true : undefined,
+      aicteApproved: updated.aicteApproved ? true : undefined,
+    });
+  };
+
+  const handleResetFilters = () => {
+    const next = new URLSearchParams();
+    if (qParam) next.set('q', qParam);
+    setSearchParams(next);
+  };
+
+  const handleSortChange = (newSort: string) => {
+    updateUrlParams({ sort: newSort }, false);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    const next = new URLSearchParams(searchParams);
+    next.set('page', String(newPage));
+    setSearchParams(next);
+  };
+
+  const handleBookmarkToggle = (collegeId: string, isSaved: boolean) => {
+    setShortlistedIds((prev) => {
+      const copy = new Set(prev);
+      if (isSaved) copy.add(collegeId);
+      else copy.delete(collegeId);
+      return copy;
+    });
+  };
+
+  const currentFilters: FilterState = useMemo(
+    () => ({
+      state: stateParam || undefined,
+      stream: streamParam || undefined,
+      category: categoryParam || undefined,
+      management: managementParam || undefined,
+      nirfRankedOnly: nirfRankedParam,
+      aicteApproved: aicteApprovedParam,
+    }),
+    [stateParam, streamParam, categoryParam, managementParam, nirfRankedParam, aicteApprovedParam]
+  );
+
+  const activeFilterCount = Object.values(currentFilters).filter((v) => {
+    if (typeof v === 'boolean') return v === true;
+    return Boolean(v);
+  }).length;
+
+  // ── Dynamic SEO ──────────────────────────────────────────────────────────
+  const hubTitle = (() => {
+    const parts: string[] = [];
+    if (streamParam) parts.push(`${streamParam} Colleges`);
+    if (stateParam) parts.push(`in ${stateParam}`);
+    if (parts.length === 0) return 'College Finder — Search 71,000+ Colleges in India | CareerPilot';
+    return `${parts.join(' ')} | Rankings, Fees & Cutoffs | CareerPilot`;
+  })();
+
+  const hubDesc = (() => {
+    if (streamParam && stateParam) {
+      return `Find verified ${streamParam} colleges in ${stateParam}. Compare NIRF rankings, fees, cutoff trends, and placement data on CareerPilot.`;
     }
-  };
-
-  const fetchSavedColleges = async () => {
-    if (!isAuthenticated) return;
-    try {
-      const token = localStorage.getItem('token');
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/my-wishlist`, {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      const data = await response.json();
-      if (data.success) {
-        const savedList = data.data?.savedColleges || [];
-        setSavedColleges(savedList.map((s: { collegeId: string }) => s.collegeId));
-      }
-    } catch (error) {
-      console.error('Error fetching saved colleges:', error);
+    if (streamParam) {
+      return `Explore verified ${streamParam} colleges across India. Official NIRF rankings, fees, cutoffs, and placement packages — all in one place.`;
     }
-  };
-
-  useEffect(() => {
-    fetchColleges();
-  }, [fetchColleges]);
-
-  useEffect(() => {
-    fetchFeaturedColleges();
-    fetchFilterOptions();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  useEffect(() => {
-    fetchSavedColleges();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
-
-  const handleViewCollege = (college: College) => {
-    const stateStr = college.state ? college.state.toLowerCase().replace(/\s+/g, '-') : 'unknown';
-    const cityStr = college.city ? college.city.toLowerCase().replace(/\s+/g, '-') : 'unknown';
-    navigate(`/colleges/${stateStr}/${cityStr}/${college.slug}`);
-  };
-
-  const handleSaveCollege = async (collegeId: string) => {
-    if (!isAuthenticated) {
-      alert('Please login to save colleges to your wishlist');
-      return;
+    if (stateParam) {
+      return `Browse colleges in ${stateParam}. Compare NIRF rankings, fee structures, entrance cutoffs, and placement data on CareerPilot.`;
     }
+    return 'Find verified colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.';
+  })();
 
-    try {
-      const token = localStorage.getItem('token');
-      const isSaved = savedColleges.includes(collegeId);
+  const hubCanonical = `${SITE_BASE}/colleges`;
 
-      const response = await fetch(`${API_BASE_URL}/api/v1/colleges/${collegeId}/save`, {
-        method: isSaved ? 'DELETE' : 'POST',
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
+  // ItemList for first page results (max 10 for structured data)
+  const itemListJsonLd = useMemo(() => {
+    if (colleges.length === 0) return null;
+    const items = colleges.slice(0, 10).map((c, i) => ({
+      name: c.name,
+      url: `${SITE_BASE}/colleges/${c.slug}`,
+      position: i + 1,
+      description: `${c.management || ''} ${c.collegeType || ''} in ${c.city || c.state}`.trim(),
+    }));
+    return generateItemListJsonLd(items);
+  }, [colleges]);
 
-      const data = await response.json();
-      if (data.success) {
-        setSavedColleges(prev =>
-          isSaved
-            ? prev.filter(id => id !== collegeId)
-            : [...prev, collegeId]
-        );
-      }
-    } catch (error) {
-      console.error('Error saving college:', error);
-    }
-  };
+  // WebSite + SearchAction (Google Sitelinks Searchbox)
+  const webSiteJsonLd = generateWebSiteJsonLd(SITE_BASE);
 
-  const formatCurrency = (amount?: number) => {
-    if (!amount) return 'N/A';
-    if (amount >= 10000000) return `₹${(amount / 10000000).toFixed(2)} Cr`;
-    if (amount >= 100000) return `₹${(amount / 100000).toFixed(2)} L`;
-    return `₹${amount.toLocaleString()}`;
-  };
+  // Pagination rel=prev/next
+  const { prev: paginationPrev, next: paginationNext } = buildRelCanonicalPagination(
+    hubCanonical,
+    pageParam,
+    totalPages
+  );
 
-  const getTypeBadge = (type: string) => {
-    const styles: Record<string, string> = {
-      iit: 'bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300',
-      iim: 'bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300',
-      nit: 'bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300',
-      iiit: 'bg-cyan-100 dark:bg-cyan-900/40 text-cyan-800 dark:text-cyan-200',
-      medical: 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300',
-      university: 'bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300',
-      deemed: 'bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300',
-      private: 'bg-pink-100 dark:bg-pink-900/40 text-pink-800 dark:text-pink-300'
-    };
-    return styles[type] || 'bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-100';
-  };
-
-  const resetFilters = () => {
-    setSearch('');
-    setSelectedType('');
-    setSelectedCategory('');
-    setSelectedState('');
-    setSortBy('ranking');
-    setPage(1);
-  };
-
-
-  if (!loading && colleges.length === 0) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col items-center justify-center p-4 text-center">
-        <Helmet><meta name="robots" content="noindex" /></Helmet>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">We're adding verified listings soon</h2>
-        <p className="text-gray-500 dark:text-gray-400 max-w-md">Our team is working hard to bring you the best options. Please check back later.</p>
-      </div>
-    );
-  }
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-blue-600 to-indigo-700 text-white py-12">
-        <div className="max-w-7xl mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">
-            Discover Your Perfect College
-          </h1>
-          <p className="text-blue-100 text-lg mb-8 max-w-2xl">
-            Explore top colleges and universities across India. Find the right fit for your education journey.
-          </p>
-
-          {/* Search Bar */}
-          <div className="flex flex-col md:flex-row gap-4 max-w-4xl">
-            <div className="flex-1 relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500 dark:text-gray-400" size={20} />
-              <input
-                type="text"
-                placeholder="Search colleges by name, city, or state..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-12 pr-4 py-3 rounded-xl text-gray-800 dark:text-gray-100 focus:ring-2 focus:ring-blue-300 focus:outline-none"
-              />
-            </div>
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-gray-800/20 hover:bg-white dark:bg-gray-800/30 rounded-xl transition-colors"
-            >
-              <Filter size={20} />
-              Filters
-              <ChevronDown size={16} className={`transform transition-transform ${showFilters ? 'rotate-180' : ''}`} />
-            </button>
-          </div>
-
-          {/* Filters Panel */}
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div
-                initial={{ opacity: 0, height: 0 }}
-                animate={{ opacity: 1, height: 'auto' }}
-                exit={{ opacity: 0, height: 0 }}
-                className="mt-4 overflow-hidden"
-              >
-                <div className="bg-white dark:bg-gray-800/10 backdrop-blur-sm rounded-xl p-4">
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <select
-                      value={selectedType}
-                      onChange={(e) => setSelectedType(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
-                    >
-                      <option value="" className="text-gray-800 dark:text-gray-100">All Types</option>
-                      {(filterOptions.types || []).map(type => (
-                        <option key={type} value={type} className="text-gray-800 dark:text-gray-100">{type.toUpperCase()}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={selectedCategory}
-                      onChange={(e) => setSelectedCategory(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
-                    >
-                      <option value="" className="text-gray-800 dark:text-gray-100">All Categories</option>
-                      {(filterOptions.categories || []).map(cat => (
-                        <option key={cat} value={cat} className="text-gray-800 dark:text-gray-100">{cat.charAt(0).toUpperCase() + cat.slice(1)}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={selectedState}
-                      onChange={(e) => setSelectedState(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
-                    >
-                      <option value="" className="text-gray-800 dark:text-gray-100">All States</option>
-                      {(filterOptions.states || []).map(state => (
-                        <option key={state} value={state} className="text-gray-800 dark:text-gray-100">{state}</option>
-                      ))}
-                    </select>
-                    <select
-                      value={sortBy}
-                      onChange={(e) => setSortBy(e.target.value)}
-                      className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800/20 text-white border dark:border-gray-700 border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
-                    >
-                      <option value="ranking" className="text-gray-800 dark:text-gray-100">NIRF Ranking</option>
-                      <option value="rating" className="text-gray-800 dark:text-gray-100">Highest Rating</option>
-                      <option value="fees-low" className="text-gray-800 dark:text-gray-100">Fees: Low to High</option>
-                      <option value="fees-high" className="text-gray-800 dark:text-gray-100">Fees: High to Low</option>
-                      <option value="newest" className="text-gray-800 dark:text-gray-100">Newest First</option>
-                    </select>
-                  </div>
-                  <div className="flex justify-end mt-4">
-                    <button
-                      onClick={resetFilters}
-                      className="text-sm text-white/80 hover:text-white"
-                    >
-                      Reset Filters
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* ── AdSense Banner — between hero and listing ── */}
-        <AdBannerHorizontal adSlot="1265536666" className="mb-8" />
-
-        {/* Featured Colleges */}
-        {(featuredColleges?.length || 0) > 0 && !search && !selectedType && !selectedCategory && !selectedState && (
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-              <Star className="h-6 w-6 text-yellow-500" />
-              Featured Colleges
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {(featuredColleges || []).slice(0, 3).map(college => (
-                <motion.div
-                  key={college.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg dark:shadow-gray-900/30 overflow-hidden border-2 border-yellow-200 dark:border-yellow-700 hover:shadow-xl transition-shadow cursor-pointer"
-                  onClick={() => handleViewCollege(college)}
-                >
-                  <div className="h-32 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
-                    {college.coverImage && (
-                      <img src={college.coverImage} alt="" className="w-full h-full object-cover" />
-                    )}
-                    <div className="absolute top-3 right-3">
-                      <span className="px-2 py-1 bg-yellow-400 text-yellow-900 dark:text-yellow-200 rounded-full text-xs font-medium flex items-center gap-1">
-                        <Star size={12} className="fill-current" /> Featured
-                      </span>
-                    </div>
-                    <div className="absolute -bottom-8 left-4">
-                      <div className="w-16 h-16 bg-white dark:bg-gray-800 rounded-xl shadow-lg dark:shadow-gray-900/30 flex items-center justify-center p-2">
-                        {college.logo ? (
-                          <img src={college.logo} alt="" className="w-full h-full object-contain" />
-                        ) : (
-                          <GraduationCap className="h-8 w-8 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="pt-10 p-4">
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h3 className="font-semibold text-gray-900 dark:text-white line-clamp-1">{college.name}</h3>
-                        <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1 mt-1">
-                          <MapPin size={14} /> {college.city}, {college.state}
-                        </p>
-                      </div>
-                      <button
-                        onClick={(e) => { e.stopPropagation(); handleSaveCollege(college.id); }}
-                        className={`p-2 rounded-full transition-colors ${
-                          savedColleges.includes(college.id)
-                            ? 'text-red-500 bg-red-50 dark:bg-red-900/30'
-                            : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30'
-                        }`}
-                      >
-                        <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-2 mt-3">
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeBadge(college.type)}`}>
-                        {college.type.toUpperCase()}
-                      </span>
-                      {college.nirfRanking && (
-                        <span className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                          <Award size={12} /> NIRF #{college.nirfRanking}
-                        </span>
-                      )}
-                      {college.overallRating > 0 && (
-                        <span className="text-xs text-gray-500 dark:text-gray-400 flex items-center gap-1">
-                          <Star size={12} className="text-yellow-500 fill-current" /> {Number(college.overallRating || 0).toFixed(1)}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </section>
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
+      <Helmet>
+        <title>{hubTitle}</title>
+        <meta name="description" content={hubDesc} />
+        <link rel="canonical" href={hubCanonical} />
+        {/* Gap 3: dynamic OG for filtered URLs */}
+        <meta property="og:title" content={hubTitle} />
+        <meta property="og:description" content={hubDesc} />
+        <meta property="og:url" content={hubCanonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="CareerPilot" />
+        {/* Gap 1: og:image + og:locale */}
+        <meta property="og:image" content={OG_IMAGE} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:locale" content="en_IN" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={hubTitle} />
+        <meta name="twitter:description" content={hubDesc} />
+        <meta name="twitter:image" content={OG_IMAGE} />
+        {/* Gap 4: pagination rel prev/next */}
+        {paginationPrev && <link rel="prev" href={paginationPrev} />}
+        {paginationNext && <link rel="next" href={paginationNext} />}
+        {/* Gap 2: WebSite + SearchAction schema */}
+        <script type="application/ld+json">{JSON.stringify(webSiteJsonLd)}</script>
+        {/* Gap 2: ItemList for visible results */}
+        {itemListJsonLd && (
+          <script type="application/ld+json">{JSON.stringify(itemListJsonLd)}</script>
         )}
+      </Helmet>
 
-        {/* All Colleges */}
-        <section>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-              {search || selectedType || selectedCategory || selectedState
-                ? 'Search Results'
-                : 'All Colleges'}
-            </h2>
-            <p className="text-gray-500 dark:text-gray-400">
-              {(colleges?.length || 0)} colleges found
+      {/* Hero & Search Header */}
+      <section className="bg-gradient-to-br from-indigo-900 via-slate-900 to-indigo-950 text-white py-12 px-4 sm:px-6 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="max-w-3xl mb-8">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
+              <GraduationCap className="w-3.5 h-3.5" />
+              AISHE 2024 Verified Directory
+            </span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3">
+              Discover Verified Colleges in India
+            </h1>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Explore 71,000+ accredited institutions with verified NIRF ranking history,
+              fee structures, cutoff trends, and placement packages.
             </p>
           </div>
 
-          {loading ? (
-            <div className="flex items-center justify-center py-12">
-              <RefreshCw className="h-8 w-8 animate-spin text-blue-600 dark:text-blue-400" />
+          {/* AI Search Bar as primary hero search */}
+          <div className="max-w-3xl space-y-4">
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-indigo-300 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                  Natural Language AI Search
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setIsWizardOpen(true)}
+                  className="text-xs font-bold text-amber-400 hover:text-amber-300 flex items-center gap-1 transition-colors"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  Launch Match Wizard
+                </button>
+              </div>
+              <AiSearchBar
+                onSmartResults={(results, _interp, mode) => {
+                  setIsAiSearchActive(true);
+                  setAiResults(results);
+                  setAiMode(mode);
+                }}
+                onClear={() => {
+                  setIsAiSearchActive(false);
+                  setAiResults([]);
+                  setAiMode(null);
+                }}
+              />
             </div>
-          ) : (colleges?.length || 0) === 0 ? (
-            <div className="text-center py-12 bg-white dark:bg-gray-800 rounded-xl">
-              <GraduationCap className="h-16 w-16 text-gray-300 dark:text-gray-600 dark:text-gray-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-gray-700 dark:text-gray-200 mb-2">No Colleges Found</h3>
-              <p className="text-gray-500 dark:text-gray-400 mb-4">Try adjusting your search or filters</p>
-              <button
-                onClick={resetFilters}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
-              >
-                Reset Filters
-              </button>
-            </div>
-          ) : (
-            <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {(colleges || []).map((college, index) => (
-                  <motion.div
-                    key={college.id}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    className="bg-white dark:bg-gray-800 rounded-xl shadow-sm border dark:border-gray-700 hover:shadow-lg dark:shadow-gray-900/30 transition-shadow cursor-pointer overflow-hidden"
-                    onClick={() => handleViewCollege(college)}
-                  >
-                    <div className="p-5">
-                      <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 bg-gray-100 dark:bg-gray-700 rounded-lg flex items-center justify-center flex-shrink-0">
-                          {college.logo ? (
-                            <img src={college.logo} alt="" className="w-full h-full object-contain rounded-lg" />
-                          ) : (
-                            <GraduationCap className="h-7 w-7 text-gray-400 dark:text-gray-500 dark:text-gray-400" />
-                          )}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-gray-900 dark:text-white line-clamp-2 flex items-center gap-1">
-                            {college.name}
-                            {college.isVerified && <CheckCircle size={14} className="text-blue-500 flex-shrink-0" />}
-                          </h3>
-                          <p className="text-sm text-gray-500 dark:text-gray-400 flex items-center gap-1 mt-1">
-                            <MapPin size={14} /> {college.city}, {college.state}
-                          </p>
-                        </div>
-                        <button
-                          onClick={(e) => { e.stopPropagation(); handleSaveCollege(college.id); }}
-                          className={`p-2 rounded-full transition-colors ${
-                            savedColleges.includes(college.id)
-                              ? 'text-red-500 bg-red-50 dark:bg-red-900/30'
-                              : 'text-gray-400 dark:text-gray-500 dark:text-gray-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-900/30 dark:bg-red-900/30'
-                          }`}
-                        >
-                          <Heart size={18} className={savedColleges.includes(college.id) ? 'fill-current' : ''} />
-                        </button>
-                      </div>
 
-                      <div className="flex flex-wrap gap-2 mt-4">
-                        <span className={`px-2 py-1 rounded-full text-xs font-medium ${getTypeBadge(college.type)}`}>
-                          {college.type.toUpperCase()}
-                        </span>
-                        <span className="px-2 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                          {college.category.charAt(0).toUpperCase() + college.category.slice(1)}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4 mt-4 text-sm">
-                        {college.nirfRanking && (
-                          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400">
-                            <Award size={16} className="text-amber-500" />
-                            <span>NIRF #{college.nirfRanking}</span>
-                          </div>
-                        )}
-                        {college.overallRating > 0 && (
-                          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-                            <Star size={16} className="text-yellow-500 fill-current" />
-                            <span>{Number(college.overallRating || 0).toFixed(1)} ({college.totalReviews})</span>
-                          </div>
-                        )}
-                        {college.averageFees && (
-                          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-                            <DollarSign size={16} className="text-green-500" />
-                            <span>{formatCurrency(college.averageFees)}</span>
-                          </div>
-                        )}
-                        {college.placementPercentage && (
-                          <div className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
-                            <Briefcase size={16} className="text-blue-500" />
-                            <span>{college.placementPercentage}%</span>
-                          </div>
-                        )}
-                      </div>
-
-                      {(college.hostelAvailable || college.wifiAvailable || college.scholarshipsAvailable) && (
-                        <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t dark:border-gray-700">
-                          {college.hostelAvailable && (
-                            <span className="px-2 py-1 bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded text-xs flex items-center gap-1">
-                              <Home size={12} /> Hostel
-                            </span>
-                          )}
-                          {college.wifiAvailable && (
-                            <span className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs flex items-center gap-1">
-                              <Wifi size={12} /> WiFi
-                            </span>
-                          )}
-                          {college.scholarshipsAvailable && (
-                            <span className="px-2 py-1 bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 rounded text-xs flex items-center gap-1">
-                              <Award size={12} /> Scholarships
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
+            {/* Standard Keyword Search & Wizard Button */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+              <div className="flex-1">
+                <CollegeSearchBar
+                  value={qParam}
+                  onChange={(val) => {
+                    if (!val) updateUrlParams({ q: undefined });
+                  }}
+                  onSearch={handleSearchSubmit}
+                />
               </div>
 
-              {/* Pagination */}
-              {totalPages > 1 && (
-                <div className="flex justify-center gap-2 mt-8">
+              <button
+                type="button"
+                onClick={() => setIsWizardOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex-shrink-0"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Profile Wizard</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Listing Layout */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        {/* Results Bar: Filter Trigger (Mobile), Item Counter, Sort Selector */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800 mb-6">
+          <div className="flex items-center gap-3">
+            {/* Mobile Filter Button */}
+            <button
+              type="button"
+              onClick={() => setIsMobileFilterOpen(true)}
+              className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 shadow-sm"
+            >
+              <Filter className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+              <span>Filters</span>
+              {activeFilterCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-indigo-600 text-white font-bold">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+
+            <div>
+              {isAiSearchActive ? (
+                <div>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                      {aiResults.length} AI Matches Found
+                    </p>
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
+                        aiMode === 'llm'
+                          ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300'
+                          : 'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300'
+                      }`}
+                    >
+                      {aiMode === 'llm' ? 'AI-powered' : 'Basic search'}
+                    </span>
+                  </div>
                   <button
-                    onClick={() => setPage(p => Math.max(1, p - 1))}
-                    disabled={page === 1}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
+                    type="button"
+                    onClick={() => {
+                      setIsAiSearchActive(false);
+                      setAiResults([]);
+                      setAiMode(null);
+                    }}
+                    className="text-xs text-indigo-600 dark:text-indigo-400 hover:underline mt-0.5 font-medium"
                   >
-                    Previous
-                  </button>
-                  <span className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg dark:text-gray-300">
-                    Page {page} of {totalPages}
-                  </span>
-                  <button
-                    onClick={() => setPage(p => Math.min(totalPages, p + 1))}
-                    disabled={page === totalPages}
-                    className="px-4 py-2 bg-white dark:bg-gray-800 border dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 dark:bg-gray-900 dark:hover:bg-gray-700 disabled:opacity-50 dark:text-gray-300"
-                  >
-                    Next
+                    Clear AI results &amp; view directory
                   </button>
                 </div>
+              ) : (
+                <>
+                  <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                    {loading ? 'Searching colleges...' : `${totalCount.toLocaleString()} Colleges Found`}
+                  </p>
+                  {qParam && (
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Matches for &ldquo;<span className="font-medium text-slate-800 dark:text-slate-200">{qParam}</span>&rdquo;
+                    </p>
+                  )}
+                </>
               )}
-            </>
-          )}
-        </section>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <CollegeSortSelect value={sortParam} onChange={handleSortChange} />
+          </div>
+        </div>
+
+        {/* Content Area: Sidebar + Grid */}
+        <div className="flex items-start gap-8">
+          {/* Desktop Filter Panel */}
+          <CollegeFilterPanel
+            filters={currentFilters}
+            facets={facets}
+            onChange={handleFilterChange}
+            onReset={handleResetFilters}
+            isMobileOpen={isMobileFilterOpen}
+            onMobileClose={() => setIsMobileFilterOpen(false)}
+          />
+
+          {/* Cards Grid / Skeletons / Empty State */}
+          <div className="flex-1 min-w-0">
+            {/* Loading State Skeletons */}
+            {loading && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {Array.from({ length: 6 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm animate-pulse space-y-4"
+                  >
+                    <div className="flex justify-between items-center">
+                      <div className="h-5 w-24 bg-slate-200 dark:bg-slate-700 rounded-full" />
+                      <div className="h-7 w-7 bg-slate-200 dark:bg-slate-700 rounded-lg" />
+                    </div>
+                    <div className="h-6 w-3/4 bg-slate-200 dark:bg-slate-700 rounded" />
+                    <div className="h-4 w-1/2 bg-slate-200 dark:bg-slate-700 rounded" />
+                    <div className="flex gap-2 pt-2">
+                      <div className="h-4 w-16 bg-slate-200 dark:bg-slate-700 rounded" />
+                      <div className="h-4 w-16 bg-slate-200 dark:bg-slate-700 rounded" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Error State with Retry Button */}
+            {!loading && error && (
+              <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-2xl p-8 text-center max-w-lg mx-auto">
+                <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Unable to Load Colleges</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{error}</p>
+                <button
+                  type="button"
+                  onClick={fetchCollegesData}
+                  className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition-colors"
+                >
+                  Try Again
+                </button>
+              </div>
+            )}
+
+            {/* Clean Empty State (Prompt 10 Requirement) */}
+            {!loading && !error && (isAiSearchActive ? aiResults.length === 0 : colleges.length === 0) && (
+              <div className="bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center max-w-lg mx-auto shadow-sm">
+                <div className="w-14 h-14 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mx-auto mb-4">
+                  <Search className="w-7 h-7" />
+                </div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">
+                  {isAiSearchActive ? 'No colleges found for this description' : 'No colleges match these filters'}
+                </h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mb-6">
+                  {isAiSearchActive
+                    ? 'Try broadening your criteria, removing location constraints, or using different keywords.'
+                    : 'Try adjusting your search keywords, broadening your state selection, or removing some filters.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={isAiSearchActive ? () => { setIsAiSearchActive(false); setAiResults([]); } : handleResetFilters}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl text-sm transition-colors shadow-sm"
+                >
+                  <RotateCcw className="w-4 h-4" />
+                  {isAiSearchActive ? 'Reset to full directory' : 'Clear all filters'}
+                </button>
+              </div>
+            )}
+
+            {/* College Cards Grid */}
+            {!loading && !error && (isAiSearchActive ? aiResults.length > 0 : colleges.length > 0) && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {(isAiSearchActive ? aiResults : colleges).map((college) => (
+                    <CollegeCard
+                      key={college.id}
+                      college={college}
+                      isBookmarked={shortlistedIds.has(college.id)}
+                      onBookmarkToggle={handleBookmarkToggle}
+                    />
+                  ))}
+                </div>
+
+                {/* Pagination */}
+                {!isAiSearchActive && (
+                  <CollegePagination
+                    currentPage={pageParam}
+                    totalPages={totalPages}
+                    totalItems={totalCount}
+                    pageSize={PAGE_SIZE}
+                    onPageChange={handlePageChange}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+        </div>
       </div>
+
+      {/* Profile Wizard Modal */}
+      <ProfileWizardModal
+        isOpen={isWizardOpen}
+        onClose={() => setIsWizardOpen(false)}
+        onSelectCollege={(slug) => navigate(`/colleges/${slug}`)}
+      />
+
+      {/* Floating Compare Tray & AI Button */}
+      <CompareTray />
+      <FloatingAiButton />
     </div>
   );
 };
 
 export default CollegesPage;
-

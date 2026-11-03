@@ -52,7 +52,8 @@
     "format": "prettier --write \"**/*.{js,ts,tsx,json,md}\"",
     "clean": "rimraf node_modules **/node_modules **/dist **/build",
     "db:migrate": "cd backend/auth-service && npm run migrate",
-    "db:seed": "cd backend/auth-service && npm run seed"
+    "db:seed": "cd backend/auth-service && npm run seed",
+    "eval:college": "npx tsx evals/runCollegeEval.ts"
   },
   "keywords": [
     "career-guidance",

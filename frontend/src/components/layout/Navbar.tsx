@@ -92,26 +92,26 @@ const menuConfig = {
       {
         title: 'EXPLORE COLLEGES',
         items: [
-          { to: '/colleges?type=engineering', icon: Layers,     label: 'Engineering', description: 'IITs, NITs, Private colleges',    badge: null },
-          { to: '/colleges?type=medical',     icon: Award,      label: 'Medical',     description: 'AIIMS, Government & Private',     badge: null },
-          { to: '/colleges?type=management',  icon: TrendingUp, label: 'Management',  description: 'IIMs, Top B-Schools',             badge: null },
-          { to: '/colleges?type=arts',        icon: BookOpen,   label: 'Arts & Science',description:'Central & State universities',  badge: null },
+          { to: '/colleges?stream=Engineering',         icon: Layers,     label: 'Engineering', description: 'IITs, NITs, Private colleges',    badge: null },
+          { to: '/colleges?stream=Medical',             icon: Award,      label: 'Medical',     description: 'AIIMS, Government & Private',     badge: null },
+          { to: '/colleges?stream=Management',          icon: TrendingUp, label: 'Management',  description: 'IIMs, Top B-Schools',             badge: null },
+          { to: '/colleges?stream=Arts%20%26%20Science', icon: BookOpen,   label: 'Arts & Science',description:'Central & State universities',  badge: null },
         ],
       },
       {
         title: 'BY LOCATION',
         items: [
-          { to: '/colleges?city=delhi',     icon: MapPin, label: 'Delhi NCR',  description: 'Colleges in Delhi NCR',    badge: null },
-          { to: '/colleges?city=bangalore', icon: MapPin, label: 'Bangalore',  description: 'Colleges in Bangalore',    badge: null },
-          { to: '/colleges?city=mumbai',    icon: MapPin, label: 'Mumbai',     description: 'Colleges in Mumbai',       badge: null },
-          { to: '/colleges?city=pune',      icon: MapPin, label: 'Pune',       description: 'Colleges in Pune',         badge: null },
+          { to: '/colleges?state=Delhi',     icon: MapPin, label: 'Delhi NCR',  description: 'Colleges in Delhi NCR',    badge: null },
+          { to: '/colleges?city=Bangalore',  icon: MapPin, label: 'Bangalore',  description: 'Colleges in Bangalore',    badge: null },
+          { to: '/colleges?city=Mumbai',     icon: MapPin, label: 'Mumbai',     description: 'Colleges in Mumbai',       badge: null },
+          { to: '/colleges?city=Pune',       icon: MapPin, label: 'Pune',       description: 'Colleges in Pune',         badge: null },
         ],
       },
       {
         title: 'ADMISSION HELP',
         items: [
-          { to: '/counselors', icon: MessageSquare, label: 'Admission Counseling', description: 'Guidance', badge: null },
-          { to: '/assessment', icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
+          { to: '/counselors',          icon: MessageSquare, label: 'Admission Counseling', description: 'Guidance', badge: null },
+          { to: '/colleges/predictor',  icon: Brain,         label: 'College Predictor',    description: 'Know your chances', badge: null },
         ],
       },
     ],
@@ -132,14 +132,11 @@ const Navbar: React.FC = () => {
   const isDeadOrEmptyNavPath = (path?: string) => {
     if (SHOW_EMPTY_NAV) return false;
     if (!path) return false;
-    if (path.startsWith('/colleges')) return true;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(path)) return true;
+    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
     return false;
   };
 
-  const activeNavKeys = SHOW_EMPTY_NAV
-    ? (['services', 'resources', 'colleges'] as const)
-    : (['services', 'resources'] as const);
+  const activeNavKeys = ['services', 'resources', 'colleges'] as const;
 
   const showGuidesHub = true;
 

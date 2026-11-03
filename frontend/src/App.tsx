@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { CompareProvider } from './features/college-finder/context/CompareContext';
 import PageLoader from './components/PageLoader';
 import OfflineIndicator from './components/OfflineIndicator';
 import { Toaster } from 'react-hot-toast';
@@ -48,6 +49,12 @@ const TeacherSearchPage = lazy(() => import('./pages/TeacherSearchPage'));
 const TeacherDetailPage = lazy(() => import('./pages/TeacherDetailPage'));
 const CounselorSearchPage = lazy(() => import('./pages/CounselorSearchPage'));
 const CollegesPage = lazy(() => import('./pages/CollegesPage'));
+const CollegeDetailPage = lazy(() => import('./features/college-finder/pages/CollegeDetailPage'));
+const CollegeProgrammaticListingPage = lazy(() => import('./features/college-finder/pages/CollegeProgrammaticListingPage'));
+const CollegePredictorPage = lazy(() => import('./features/college-finder/pages/CollegePredictorPage'));
+const AdvisorChatPage = lazy(() => import('./features/college-finder/pages/AdvisorChatPage'));
+const CollegeComparePage = lazy(() => import('./features/college-finder/pages/CollegeComparePage'));
+const CollegeShortlistPage = lazy(() => import('./features/college-finder/pages/CollegeShortlistPage'));
 const StudyPlannerPage = lazy(() => import('./pages/StudyPlannerPage'));
 const AssessmentPage = lazy(() => import('./pages/AssessmentPage'));
 const TakeAssessmentPage = lazy(() => import('./pages/TakeAssessmentPage'));
@@ -70,6 +77,7 @@ const StudyGroupLobbyPage = lazy(() => import('./pages/StudyGroupLobbyPage'));
 
 // Handwritten Notes (viewers / modals remain lazy)
 const NoteViewerPage = lazy(() => import('./pages/NoteViewerPage'));
+const CfAdminPage = lazy(() => import('./features/college-finder/admin/CfAdminPage'));
 const PropertyDetailPage = lazy(() =>
   import('./pages/accommodation').then((module) => ({ default: module.PropertyDetailPage }))
 );
@@ -142,7 +150,8 @@ function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router>
+        <CompareProvider>
+          <Router>
           <SEORouter />
           {/* 8A — Global offline banner */}
           <OfflineIndicator />
@@ -154,6 +163,13 @@ function App() {
             <Route path="/teachers/:id" element={<LazyRoute><TeacherDetailPage /></LazyRoute>} />
             <Route path="/counselors" element={<LazyRoute><CounselorSearchPage /></LazyRoute>} />
             <Route path="/colleges" element={<LazyRoute><CollegesPage /></LazyRoute>} />
+            <Route path="/colleges/state/:state" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
+            <Route path="/colleges/state/:state/:stream" element={<LazyRoute><CollegeProgrammaticListingPage /></LazyRoute>} />
+            <Route path="/colleges/predictor" element={<LazyRoute><CollegePredictorPage /></LazyRoute>} />
+            <Route path="/colleges/advisor" element={<LazyRoute><AdvisorChatPage /></LazyRoute>} />
+            <Route path="/colleges/compare" element={<LazyRoute><CollegeComparePage /></LazyRoute>} />
+            <Route path="/colleges/shortlist" element={<LazyRoute><CollegeShortlistPage /></LazyRoute>} />
+            <Route path="/colleges/:slug" element={<LazyRoute><CollegeDetailPage /></LazyRoute>} />
             <Route path="/universities" element={<LazyRoute><CollegesPage /></LazyRoute>} />
             <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />
             <Route path="/assessment" element={<LazyRoute><ProtectedRoute><AssessmentPage /></ProtectedRoute></LazyRoute>} />
@@ -256,6 +272,18 @@ function App() {
             <Route path="/home-tutors/my-profile" element={<ProtectedRoute><HomeTutorProfilePage /></ProtectedRoute>} />
             <Route path="/home-tuition" element={<HomeTutorSearchPage />} />
             
+            {/* College Finder Admin Management Tools (Phase 5) */}
+            <Route path="/admin/college-finder/*" element={
+              <ProtectedRoute allowedRoles={['super_admin', 'platform_admin', 'content_manager']}>
+                <LazyRoute><CfAdminPage /></LazyRoute>
+              </ProtectedRoute>
+            } />
+            <Route path="/admin/cf/*" element={
+              <ProtectedRoute allowedRoles={['super_admin', 'platform_admin', 'content_manager']}>
+                <LazyRoute><CfAdminPage /></LazyRoute>
+              </ProtectedRoute>
+            } />
+            
             {/* Admin Routes - AdminLayout handles its own internal routing */}
             <Route path="/admin/*" element={
               <ProtectedRoute allowedRoles={['super_admin', 'platform_admin', 'developer', 'support', 'content_manager', 'moderator']}>
@@ -285,7 +313,8 @@ function App() {
             } />
           </Routes>
           </AppLayout>
-        </Router>
+          </Router>
+        </CompareProvider>
       </AuthProvider>
     </ThemeProvider>
   );

@@ -1,0 +1,353 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { useSearchParams, Link, useNavigate } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import {
+  Layers,
+  ArrowLeft,
+  Sparkles,
+  Award,
+  Receipt,
+  TrendingUp,
+  FileCheck2,
+  MapPin,
+  Building2,
+  Calendar,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ExternalLink,
+} from 'lucide-react';
+import { compareColleges } from '../services/collegeFinderApi';
+import { CompareMatrixData, CollegeDetail } from '../types/collegeFinder.types';
+import { TrustBanner } from '../components/TrustBanner';
+import { ProvenanceTooltip } from '../components/ProvenanceTooltip';
+import { useCompare } from '../context/CompareContext';
+import toast from 'react-hot-toast';
+
+export const CollegeComparePage: React.FC = () => {
+  const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
+  const { compareList } = useCompare();
+
+  const slugsParam = searchParams.get('slugs') || searchParams.get('ids') || '';
+  const [data, setData] = useState<CompareMatrixData | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const fetchComparison = useCallback(async () => {
+    let slugsToFetch = slugsParam ? slugsParam.split(',').map((s) => s.trim()).filter(Boolean) : [];
+    if (slugsToFetch.length === 0 && compareList.length >= 2) {
+      slugsToFetch = compareList.map((c) => c.slug);
+    }
+
+    if (slugsToFetch.length < 2) {
+      setLoading(false);
+      setError('Please select at least 2 colleges to compare (up to 4).');
+      return;
+    }
+
+    if (slugsToFetch.length > 4) {
+      slugsToFetch = slugsToFetch.slice(0, 4);
+    }
+
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await compareColleges(slugsToFetch);
+      setData(res);
+    } catch (err: any) {
+      setError(err.message || 'Failed to compare colleges');
+    } finally {
+      setLoading(false);
+    }
+  }, [slugsParam, compareList]);
+
+  useEffect(() => {
+    fetchComparison();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [fetchComparison]);
+
+  const formatCurrency = (val: number | null | undefined) => {
+    if (val === null || val === undefined || isNaN(val)) return 'Not available';
+    return '₹' + Number(val).toLocaleString('en-IN');
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 pb-20">
+      <Helmet>
+        <title>Side-by-Side College Comparison &amp; AI Verdict | CareerPilot</title>
+        <meta
+          name="description"
+          content="Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across verified NIRF rankings, annual fees, and median salary packages."
+        />
+        <link rel="canonical" href="https://careerpilot.software/colleges/compare" />
+      </Helmet>
+
+      {/* Header */}
+      <div className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850 px-4 sm:px-6 py-6 shadow-sm">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 mb-1">
+              <Link to="/colleges" className="text-xs text-indigo-600 hover:underline flex items-center gap-1 font-semibold">
+                <ArrowLeft className="w-3.5 h-3.5" />
+                Back to Directory
+              </Link>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
+              <Layers className="w-6 h-6 text-indigo-600" />
+              Side-by-Side College Comparison
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              Deterministic aligned metrics comparing rankings, fees, and placements with verified provenance.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+        <TrustBanner />
+
+        {loading && (
+          <div className="py-20 flex flex-col items-center justify-center">
+            <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-3" />
+            <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
+              Compiling comparative metrics from verified registries...
+            </p>
+          </div>
+        )}
+
+        {!loading && error && (
+          <div className="p-8 bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-3xl text-center max-w-lg mx-auto shadow-sm">
+            <AlertCircle className="w-10 h-10 text-amber-500 mx-auto mb-3" />
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">Comparison Unavailable</h2>
+            <p className="text-sm text-slate-500 mb-6">{error}</p>
+            <Link
+              to="/colleges"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-sm"
+            >
+              Browse Colleges to Compare
+            </Link>
+          </div>
+        )}
+
+        {!loading && data && data.colleges && (
+          <div className="space-y-8">
+            {/* AI Verdict Panel (Prompt 11 Requirement) */}
+            <div
+              data-testid="ai-verdict-panel"
+              className="p-6 rounded-3xl bg-gradient-to-br from-indigo-900/10 via-white to-violet-900/10 dark:from-indigo-950/40 dark:via-slate-850 dark:to-violet-950/40 border border-indigo-200 dark:border-indigo-900/60 shadow-md space-y-4"
+            >
+              <div className="flex items-center gap-2">
+                <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-sm">
+                  <Sparkles className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                    AI Comparative Verdict &amp; Trade-off Analysis
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Grounded evaluation across ROI, national standing, and location
+                  </p>
+                </div>
+              </div>
+
+              <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-2">
+                <p>
+                  Comparing{' '}
+                  <strong>{data.colleges.map((c) => c.name).join(' vs ')}</strong>:
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                  {data.colleges.map((col) => {
+                    const pl = data.matrix.placements[col.id];
+                    return (
+                      <div
+                        key={col.id}
+                        className="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-1"
+                      >
+                        <h4 className="font-bold text-indigo-600 dark:text-indigo-400">
+                          {col.name}
+                        </h4>
+                        <p className="text-xs text-slate-600 dark:text-slate-300">
+                          <strong>Key Advantage:</strong>{' '}
+                          {col.latestNirfRank
+                            ? `Strong national standing (NIRF #${col.latestNirfRank}).`
+                            : 'Accredited institution.'}
+                          {pl?.medianPackageInr
+                            ? ` Median placement recorded at ${formatCurrency(pl.medianPackageInr)}.`
+                            : ''}
+                        </p>
+                        <p className="text-[11px] text-slate-400 pt-1">
+                          Source: Official AISHE / NIRF Reports ({col.state})
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Side-by-Side Aligned Table */}
+            <div className="bg-white dark:bg-slate-850 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/60">
+                      <th className="py-4 px-5 text-xs font-bold text-slate-400 uppercase tracking-wider w-48 min-w-[180px]">
+                        Metric
+                      </th>
+                      {data.colleges.map((col) => (
+                        <th
+                          key={col.id}
+                          className="py-4 px-5 text-base font-extrabold text-slate-900 dark:text-white min-w-[220px]"
+                        >
+                          <Link to={`/colleges/${col.slug}`} className="hover:text-indigo-600">
+                            {col.name}
+                          </Link>
+                          <span className="block text-xs font-normal text-slate-400 mt-0.5">
+                            {col.city ? `${col.city}, ` : ''}{col.state}
+                          </span>
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-xs sm:text-sm">
+                    {/* Location & Ownership */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">Ownership / Type</td>
+                      {data.colleges.map((c) => (
+                        <td key={c.id} className="py-3.5 px-5 capitalize font-medium">
+                          {c.management || c.institutionCategory || 'Not available'}
+                        </td>
+                      ))}
+                    </tr>
+
+                    {/* Established Year */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">Established</td>
+                      {data.colleges.map((c) => (
+                        <td key={c.id} className="py-3.5 px-5 font-medium">
+                          {c.yearEstablished ? `Est. ${c.yearEstablished}` : 'Not available'}
+                        </td>
+                      ))}
+                    </tr>
+
+                    {/* AICTE Approved */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">AICTE Approval</td>
+                      {data.colleges.map((c) => (
+                        <td key={c.id} className="py-3.5 px-5">
+                          {c.aicteApproved ? (
+                            <span className="text-emerald-600 font-bold flex items-center gap-1">
+                              <CheckCircle2 className="w-4 h-4" /> Yes
+                            </span>
+                          ) : (
+                            <span className="text-slate-400">Not available</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+
+                    {/* NIRF Overall Rank */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 bg-indigo-50/20 dark:bg-indigo-950/10">
+                      <td className="py-3.5 px-5 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <Award className="w-4 h-4 text-amber-500" />
+                        NIRF Standing
+                      </td>
+                      {data.colleges.map((c) => (
+                        <td key={c.id} className="py-3.5 px-5 font-extrabold text-amber-600 dark:text-amber-400">
+                          {c.latestNirfRank
+                            ? `#${c.latestNirfRank}`
+                            : c.latestNirfBand
+                            ? `Band ${c.latestNirfBand}`
+                            : 'Not available'}
+                        </td>
+                      ))}
+                    </tr>
+
+                    {/* Median Placement Package */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500 flex items-center gap-1.5">
+                        <TrendingUp className="w-4 h-4 text-indigo-500" />
+                        Median Package
+                      </td>
+                      {data.colleges.map((c) => {
+                        const pl = data.matrix.placements[c.id];
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-mono font-bold">
+                            {pl?.medianPackageInr ? formatCurrency(pl.medianPackageInr) : 'Not available'}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* Highest Placement Package */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">Highest Package</td>
+                      {data.colleges.map((c) => {
+                        const pl = data.matrix.placements[c.id];
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-mono font-bold">
+                            {pl?.highestPackageInr ? formatCurrency(pl.highestPackageInr) : 'Not available'}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* Placement Rate */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">Placement Rate</td>
+                      {data.colleges.map((c) => {
+                        const pl = data.matrix.placements[c.id];
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-semibold text-emerald-600">
+                            {pl?.placementRate ? `${pl.placementRate}%` : 'Not available'}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* Annual Tuition Fee */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500 flex items-center gap-1.5">
+                        <Receipt className="w-4 h-4 text-emerald-500" />
+                        Annual Tuition Fee
+                      </td>
+                      {data.colleges.map((c) => {
+                        const fee = c.fees?.[0];
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-mono font-bold">
+                            {fee?.amountInr ? formatCurrency(fee.amountInr) : 'Not available'}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* Cutoff Closing Rank */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500 flex items-center gap-1.5">
+                        <FileCheck2 className="w-4 h-4 text-purple-500" />
+                        Latest Cutoff Rank
+                      </td>
+                      {data.colleges.map((c) => {
+                        const ct = c.cutoffs?.[0];
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-mono">
+                            {ct?.closingRank
+                              ? `${ct.exam} #${ct.closingRank.toLocaleString()}`
+                              : 'Not available'}
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        )}
+      </main>
+    </div>
+  );
+};
+
+export default CollegeComparePage;

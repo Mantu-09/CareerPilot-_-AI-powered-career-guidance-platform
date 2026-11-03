@@ -1,0 +1,8 @@
+{
+  "name": ["name", "institute name", "institution", "college name", "university name"],
+  "rank": ["rank", "overall rank", "category rank"],
+  "city": ["city", "town", "location"],
+  "state": ["state", "state/ut"],
+  "score": ["score", "total score", "overall score"],
+  "rankBand": ["rank band", "band"]
+}
