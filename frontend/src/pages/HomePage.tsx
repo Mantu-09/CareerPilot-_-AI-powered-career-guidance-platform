@@ -107,6 +107,12 @@ const HomePage: React.FC = () => {
       link: '/teachers',
     },
     {
+      icon: BookOpen,
+      title: 'Home Tuition',
+      description: 'Find home tutors near you for personalised one-on-one learning at your doorstep.',
+      link: '/home-tutors',
+    },
+    {
       icon: Brain,
       title: 'Career Counselors',
       description: 'Get guidance from experienced counselors to navigate your career path with clarity.',
@@ -148,7 +154,7 @@ const HomePage: React.FC = () => {
 
   const features = SHOW_EMPTY_NAV
     ? rawFeatures
-    : rawFeatures.filter(f => !['/colleges', '/teachers', '/counselors', '/home-tutors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(f.link));
+    : rawFeatures.filter(f => !['/colleges', '/counselors', '/coaching', '/paper-requests', '/feedback', '/accommodation'].includes(f.link));
 
   // ── Stats ──────────────────────────────────────────────────────────────────
   const stats = [
