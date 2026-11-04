@@ -132,7 +132,7 @@ const Navbar: React.FC = () => {
   const isDeadOrEmptyNavPath = (path?: string) => {
     if (SHOW_EMPTY_NAV) return false;
     if (!path) return false;
-    if (['/teachers', '/counselors', '/roadmaps', '/faq', '/home-tutors', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
+    if (['/counselors', '/roadmaps', '/faq', '/coaching', '/paper-requests', '/feedback'].includes(path)) return true;
     return false;
   };
 
