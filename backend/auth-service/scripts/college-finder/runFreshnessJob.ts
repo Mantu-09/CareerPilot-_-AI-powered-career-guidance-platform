@@ -6,6 +6,8 @@
  */
 
 import { runFreshnessJob } from '../../src/services/college-finder/freshnessJob';
+import { assertAllowedDb } from '../../src/models/college-finder/db-helpers';
+import { sequelize } from '../../src/config/database';
 
 async function main() {
   const args = process.argv.slice(2);
@@ -16,6 +18,9 @@ async function main() {
   console.log(`  Mode: ${dryRun ? 'DRY RUN (No database updates)' : 'LIVE EXECUTION'}`);
   console.log('══════════════════════════════════════════════════════════════════════\n');
 
+  if (!dryRun) {
+    await assertAllowedDb('runFreshnessJob', sequelize);
+  }
   const report = await runFreshnessJob({ dryRun });
 
   console.log('\n───────────────── FRESHNESS SUMMARY ─────────────────');

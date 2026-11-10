@@ -46,7 +46,8 @@ export function validate(schemaMap: SchemaMap) {
       });
       if (error) {
         error.details.forEach((d) => {
-          errorDetails.push({ field: d.path.join('.'), message: d.message });
+          const field = d.path.length > 0 ? d.path.join('.') : ((d.context as any)?.peers?.[0] || (d.context as any)?.missing?.[0] || 'ids');
+          errorDetails.push({ field, message: d.message });
         });
       } else {
         req.params = value;
@@ -60,7 +61,8 @@ export function validate(schemaMap: SchemaMap) {
       });
       if (error) {
         error.details.forEach((d) => {
-          errorDetails.push({ field: d.path.join('.'), message: d.message });
+          const field = d.path.length > 0 ? d.path.join('.') : ((d.context as any)?.peers?.[0] || (d.context as any)?.missing?.[0] || 'ids');
+          errorDetails.push({ field, message: d.message });
         });
       } else {
         req.query = value;
@@ -74,7 +76,8 @@ export function validate(schemaMap: SchemaMap) {
       });
       if (error) {
         error.details.forEach((d) => {
-          errorDetails.push({ field: d.path.join('.'), message: d.message });
+          const field = d.path.length > 0 ? d.path.join('.') : ((d.context as any)?.peers?.[0] || (d.context as any)?.missing?.[0] || 'ids');
+          errorDetails.push({ field, message: d.message });
         });
       } else {
         req.body = value;
@@ -589,10 +592,16 @@ export const predictorInputSchema = Joi.object({
     'string.empty': 'Entrance exam name is required.',
     'any.required': 'Entrance exam name is required.',
   }),
-  rank: Joi.number().integer().min(1).max(5000000).required().messages({
+  rank: Joi.number().integer().min(1).max(5000000).optional().messages({
     'number.min': 'Rank must be a positive integer >= 1.',
     'number.base': 'Rank must be a valid integer.',
-    'any.required': 'Student rank is required.',
+  }),
+  score: Joi.number().min(0).max(1000).allow(null).optional(),
+  rankKind: Joi.string().valid('rank', 'score', 'percentile').default('rank').optional(),
+  counsellingBody: Joi.string().trim().max(100).allow(null, '').optional(),
+  categoryRank: Joi.number().integer().min(1).max(5000000).allow(null).optional().messages({
+    'number.min': 'Category rank must be a positive integer >= 1.',
+    'number.base': 'Category rank must be a valid integer.',
   }),
   category: Joi.string().trim().max(50).required().messages({
     'string.empty': 'Seat category is required.',
@@ -602,6 +611,9 @@ export const predictorInputSchema = Joi.object({
     'string.empty': 'Home state is required.',
     'any.required': 'Home state is required.',
   }),
+  stateQuota: Joi.string().trim().max(100).allow(null, '').optional(),
+  homeUniversity: Joi.string().trim().max(100).allow(null, '').optional(),
+  subReservations: Joi.array().items(Joi.string().trim()).default([]).optional(),
   genderPool: Joi.string().trim().max(50).default('Gender-Neutral').optional(),
   quota: Joi.string().trim().max(50).allow(null, '').optional(),
   preferredStreams: Joi.array().items(Joi.string().trim()).default([]).optional(),
@@ -609,6 +621,37 @@ export const predictorInputSchema = Joi.object({
   branchKeywords: Joi.array().items(Joi.string().trim()).default([]).optional(),
   page: Joi.number().integer().min(1).default(1).optional(),
   limit: Joi.number().integer().min(1).max(50).default(20).optional(),
+}).or('rank', 'score').messages({
+  'object.missing': 'Either rank or score is required.',
+});
+
+export const predictorScenarioSchema = Joi.object({
+  exam: Joi.string().trim().min(1).max(100).required().messages({
+    'string.empty': 'Entrance exam name is required.',
+  }),
+  rank: Joi.number().integer().min(1).max(5000000).required().messages({
+    'number.min': 'Rank must be a positive integer >= 1.',
+  }),
+  categoryRank: Joi.number().integer().min(1).max(5000000).allow(null).optional(),
+  category: Joi.string().trim().max(50).required().messages({
+    'string.empty': 'Seat category is required.',
+  }),
+  homeState: Joi.string().trim().min(1).max(100).required().messages({
+    'string.empty': 'Home state is required.',
+  }),
+  genderPool: Joi.string().trim().max(50).default('Gender-Neutral').optional(),
+  collegeId: Joi.string().uuid().required().messages({
+    'string.guid': 'Valid college UUID is required.',
+  }),
+  programNameRaw: Joi.string().trim().min(1).max(500).required().messages({
+    'string.empty': 'Program name is required.',
+  }),
+  quota: Joi.string().trim().max(100).default('AI').optional(),
+  seatType: Joi.string().trim().max(100).default('OPEN').optional(),
+  round: Joi.string().trim().max(30).default('final').optional(),
+  deltas: Joi.array().items(Joi.number().integer()).default([-2000, -1000, -500, +500, +1000, +2000]).optional(),
+  alternativeCategories: Joi.array().items(Joi.string().trim()).default(['OPEN', 'OBC-NCL', 'EWS']).optional(),
+  alternativeStates: Joi.array().items(Joi.string().trim()).default([]).optional(),
 });
 
 // ── 11. Advisor Chat Input Schemas (Prompt 9) ───────────────────────────────

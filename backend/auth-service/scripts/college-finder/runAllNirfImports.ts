@@ -331,6 +331,94 @@ async function main() {
   // STAGE 5: BENCHMARK CHECKS
   await verifyBenchmarks();
 
+  // STAGE 6: BEFORE VS AFTER RECONCILIATION & UNMATCHED EXPORT
+  const BEFORE_LINK_COUNTS: Record<string, number> = {
+    overall: 62,
+    university: 40,
+    college: 59,
+    engineering: 75,
+    management: 70,
+    pharmacy: 49,
+    medical: 28,
+    state_public_university: 21,
+    research: 35,
+    law: 19,
+    architecture: 25,
+    dental: 18,
+    agriculture: 24,
+    innovation: 8,
+    sdgs: 7,
+    open_university: 1,
+    skill_university: 2,
+  };
+
+  console.log(`\n═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  console.log(`  BEFORE VS AFTER LINK COUNTS PER DISCIPLINE`);
+  console.log(`═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  console.log('Discipline'.padEnd(28) + 'Before'.padStart(8) + 'After'.padStart(8) + 'Gain'.padStart(8) + 'Total Rows'.padStart(12));
+  console.log('─'.repeat(64));
+
+  let totBefore = 0;
+  let totAfter = 0;
+  let totRows = 0;
+
+  for (const s of realSummaries) {
+    const before = BEFORE_LINK_COUNTS[s.category] || 0;
+    const after = s.linked;
+    const gain = after - before;
+    totBefore += before;
+    totAfter += after;
+    totRows += s.rowsRead;
+    const gainStr = gain >= 0 ? `+${gain}` : String(gain);
+    console.log(s.category.padEnd(28) + String(before).padStart(8) + String(after).padStart(8) + gainStr.padStart(8) + String(s.rowsRead).padStart(12));
+  }
+  console.log('─'.repeat(64));
+  const totGain = totAfter - totBefore;
+  console.log('TOTAL'.padEnd(28) + String(totBefore).padStart(8) + String(totAfter).padStart(8) + `+${totGain}`.padStart(8) + String(totRows).padStart(12));
+  console.log(`═════════════════════════════════════════════════════════════════════════════════════════════════════\n`);
+
+  // Export Unmatched Rows
+  const unmatchedRows = allReportRows.filter((r) => r.status === 'unmatched');
+  const unmatchedDir = path.resolve('docs/college-finder/imports/nirf');
+  fs.mkdirSync(unmatchedDir, { recursive: true });
+  const unmatchedCsvPath = path.join(unmatchedDir, 'unmatched.csv');
+
+  const unmatchedLines = ['discipline,rank,name,city,state,reason'];
+  for (const u of unmatchedRows) {
+    const disc = u.file.replace(/^nirf_2025_/, '').replace(/\.csv$/, '').replace(/_\d{4}-\d{2}-\d{2}.*$/, '');
+    const esc = (val: string) => `"${(val || '').replace(/"/g, '""')}"`;
+    unmatchedLines.push(`${esc(disc)},${esc(u.rank)},${esc(u.name)},${esc(u.city)},${esc(u.state)},${esc(u.reason)}`);
+  }
+  fs.writeFileSync(unmatchedCsvPath, unmatchedLines.join('\n'), 'utf8');
+  console.log(`✔ Wrote ${unmatchedRows.length} unmatched rows to ${unmatchedCsvPath}\n`);
+
+  // Newly Auto-Linked Pairs
+  console.log(`═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  console.log(`  ALL UNIQUE AUTO-LINKED INSTITUTION PAIRS`);
+  console.log(`═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  const uniqueLinks = new Map<string, { nirfName: string; aisheName: string; score: number; state: string }>();
+  for (const r of linkedRows) {
+    const key = `${r.name} -> ${r.matchedCollegeName}`;
+    if (!uniqueLinks.has(key)) {
+      uniqueLinks.set(key, { nirfName: r.name, aisheName: r.matchedCollegeName, score: r.score, state: r.state });
+    }
+  }
+
+  const allPairs = Array.from(uniqueLinks.values());
+  console.log(`Total unique auto-linked pairs across all files: ${allPairs.length}`);
+
+  // 30 Random sample for precision check
+  console.log(`\n═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  console.log(`  RANDOM SAMPLE OF 30 AUTO-LINKED PAIRS FOR PRECISION AUDIT`);
+  console.log(`═════════════════════════════════════════════════════════════════════════════════════════════════════`);
+  // Deterministic shuffle
+  const sample = [...allPairs].sort(() => 0.5 - Math.random()).slice(0, 30);
+  sample.forEach((p, idx) => {
+    console.log(`${String(idx + 1).padStart(2)}. [Score: ${p.score.toFixed(4)}] (${p.state})`);
+    console.log(`    NIRF : ${p.nirfName}`);
+    console.log(`    AISHE: ${p.aisheName}\n`);
+  });
+
   await sequelize.close();
 }
 

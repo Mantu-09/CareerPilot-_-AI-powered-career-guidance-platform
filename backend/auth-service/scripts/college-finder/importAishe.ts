@@ -42,6 +42,11 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 
+const devEnvLocal = path.join(__dirname, '../../.env.dev');
+const devEnvRoot = path.join(__dirname, '../../../../.env.dev');
+if (fs.existsSync(devEnvLocal)) dotenv.config({ path: devEnvLocal, override: true });
+else if (fs.existsSync(devEnvRoot)) dotenv.config({ path: devEnvRoot, override: true });
+
 import ExcelJS from 'exceljs';
 import slugify from 'slugify';
 import { v4 as uuidv4 } from 'uuid';
@@ -654,13 +659,29 @@ async function main() {
   const fileHash = await hashFileStream(filePath!);
   const fileName = path.basename(filePath!);
 
-  const source = await CfSource.create({
-    sourceName:   `AISHE ${categoryArg} import — ${fileName}`,
-    documentType: 'aishe_college_list',
-    retrievedAt:  new Date(),
-    licenseNote:  'AISHE data released by Ministry of Education, Government of India',
-    fileChecksum: fileHash,
+  let source = await CfSource.findOne({
+    where: { authorityRole: 'survey' },
   });
+  if (!source) {
+    source = await CfSource.findOne({
+      where: { sourceName: 'AISHE — All India Survey on Higher Education' },
+    });
+  }
+  if (!source) {
+    source = await CfSource.create({
+      sourceName: 'AISHE — All India Survey on Higher Education',
+      authorityRole: 'survey',
+      authorityName: 'Ministry of Education, Government of India',
+      baseUrl: 'https://aishe.gov.in',
+      sourceUrl: 'https://aishe.gov.in/aishe/home',
+      documentType: 'xlsx',
+      license: 'GODL-India',
+      robotsAllowed: 'unknown',
+      fetchMethod: 'manual_upload',
+      refreshCadence: 'annual',
+      notes: 'Primary institution master list. Colleges keyed by AISHE code.',
+    });
+  }
 
   const run = await CfImportRun.create({
     sourceType: 'aishe',
@@ -710,6 +731,7 @@ async function main() {
       styles: 'ignore',
       worksheets: 'emit',
     });
+    reader.model = { sheets: [] };
 
     let firstSheet = true;
 

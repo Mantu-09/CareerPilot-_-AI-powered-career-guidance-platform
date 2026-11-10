@@ -1,0 +1,871 @@
+{
+  "title": "CareerPilot Counselling Copilot Golden Personas Suite",
+  "generated_at": "2026-11-09T17:15:44.229Z",
+  "total_personas": 6,
+  "personas": [
+    {
+      "persona_id": "persona_01_jee_adv_top_ranker",
+      "title": "Top JEE Advanced Aspirant (Dream IIT CSE/MnC)",
+      "description": "JEE Advanced AIR 450, OPEN, Gender-Neutral, Maharashtra domicile. Aiming for Top 5 IITs with heavy weight on Branch and Prestige.",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 450,
+        "categoryRank": null,
+        "category": "OPEN",
+        "gender": "male",
+        "homeState": "Maharashtra",
+        "isPwD": false
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 25,
+        "total_seat_probability": 1,
+        "likely_or_better_count": 25,
+        "reach_count": 0,
+        "target_count": 0,
+        "safe_count": 25,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "Indian Institute of Technology, Delhi",
+            "program": "Abu Dhabi Campus - Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.999,
+            "utility_score": 100,
+            "band": "very_likely"
+          },
+          {
+            "position": 2,
+            "college": "Indian Institute of Technology, Roorkee",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.001,
+            "utility_score": 94.7,
+            "band": "very_likely"
+          },
+          {
+            "position": 3,
+            "college": "Indian Institute of Technology, Kharagpur",
+            "program": "Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 94.7,
+            "band": "very_likely"
+          },
+          {
+            "position": 4,
+            "college": "Indian Institute of Technology, Roorkee",
+            "program": "Data Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 92.1,
+            "band": "very_likely"
+          },
+          {
+            "position": 5,
+            "college": "Indian Institute of Technology, Delhi",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 89.5,
+            "band": "very_likely"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 23,
+            "college": "Indian Institute of Technology, Delhi",
+            "program": "Energy Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 24,
+            "college": "Indian Institute of Technology, Delhi",
+            "program": "Engineering Physics (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 25,
+            "college": "Indian Institute of Technology, Delhi",
+            "program": "Engineering and Computational Mechanics (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 0.016,
+        "top_3_probability": 0.004,
+        "top_5_probability": 0.005,
+        "expected_choice_rank": 11.6,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 8,
+            "probability": 0.004
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 1,
+            "probability": 0.001
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 5,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 14,
+            "probability": 0.007
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 3,
+            "probability": 0.002
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 1969,
+            "probability": 0.985
+          }
+        ]
+      }
+    },
+    {
+      "persona_id": "persona_02_jee_adv_female_ews",
+      "title": "Female JEE Advanced Aspirant (Female Supernumerary Pool)",
+      "description": "JEE Advanced AIR 1,850, GEN-EWS Rank 180, Female, Rajasthan domicile. Utilizing JoSAA Rule 46 Female Supernumerary Quota.",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 1850,
+        "categoryRank": 180,
+        "category": "GEN-EWS",
+        "gender": "female",
+        "homeState": "Rajasthan",
+        "isPwD": false
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 30,
+        "total_seat_probability": 1,
+        "likely_or_better_count": 30,
+        "reach_count": 0,
+        "target_count": 0,
+        "safe_count": 30,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "Indian Institute of Technology, Madras",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "EWS",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.999,
+            "utility_score": 84.2,
+            "band": "very_likely"
+          },
+          {
+            "position": 2,
+            "college": "Indian Institute of Technology, Madras",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.001,
+            "utility_score": 84.2,
+            "band": "very_likely"
+          },
+          {
+            "position": 3,
+            "college": "Indian Institute of Technology, Roorkee",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "EWS",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 84.2,
+            "band": "very_likely"
+          },
+          {
+            "position": 4,
+            "college": "Indian Institute of Technology, Roorkee",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "EWS",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 84.2,
+            "band": "very_likely"
+          },
+          {
+            "position": 5,
+            "college": "Indian Institute of Technology, Roorkee",
+            "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 84.2,
+            "band": "very_likely"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 28,
+            "college": "Indian Institute of Technology, Madras",
+            "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 29,
+            "college": "Indian Institute of Technology, Madras",
+            "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 30,
+            "college": "Indian Institute of Technology, Madras",
+            "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 0.022,
+        "top_3_probability": 0.004,
+        "top_5_probability": 0.004,
+        "expected_choice_rank": 13.9,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 7,
+            "probability": 0.004
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 5,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 6,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 13,
+            "probability": 0.007
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 12,
+            "probability": 0.006
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 1957,
+            "probability": 0.979
+          }
+        ]
+      }
+    },
+    {
+      "persona_id": "persona_03_jee_main_obc_nit_focus",
+      "title": "Competitive JEE Main Aspirant (MNIT Jaipur HS vs Top NITs OS)",
+      "description": "JEE Main AIR 14,200, OBC-NCL Rank 2,900, Gender-Neutral, Rajasthan domicile. Balances MNIT Jaipur Home State vs Top NITs (Trichy, Surathkal, Rourkela) Other State.",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 14200,
+        "categoryRank": 2900,
+        "category": "OBC-NCL",
+        "gender": "male",
+        "homeState": "Rajasthan",
+        "isPwD": false
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 35,
+        "total_seat_probability": 1,
+        "likely_or_better_count": 35,
+        "reach_count": 0,
+        "target_count": 0,
+        "safe_count": 35,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "Jawaharlal Nehru University",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.999,
+            "utility_score": 100,
+            "band": "very_likely"
+          },
+          {
+            "position": 2,
+            "college": "Jawaharlal Nehru University",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.001,
+            "utility_score": 100,
+            "band": "very_likely"
+          },
+          {
+            "position": 3,
+            "college": "Jawaharlal Nehru University",
+            "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 93.8,
+            "band": "very_likely"
+          },
+          {
+            "position": 4,
+            "college": "Jawaharlal Nehru University",
+            "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OPEN",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 93.8,
+            "band": "very_likely"
+          },
+          {
+            "position": 5,
+            "college": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 85.3,
+            "band": "very_likely"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 33,
+            "college": "National Institute of Technology, Calicut",
+            "program": "Energy Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 34,
+            "college": "National Institute of Technology, Calicut",
+            "program": "Energy Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 35,
+            "college": "National Institute of Technology, Calicut",
+            "program": "Engineering Physics (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 0.023,
+        "top_3_probability": 0.003,
+        "top_5_probability": 0.006,
+        "expected_choice_rank": 15,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 5,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 7,
+            "probability": 0.004
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 5,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 17,
+            "probability": 0.009
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 11,
+            "probability": 0.006
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 1955,
+            "probability": 0.978
+          }
+        ]
+      }
+    },
+    {
+      "persona_id": "persona_04_jee_main_sc_moderate",
+      "title": "Moderate JEE Main Aspirant (IIITs, GFTIs, and State Options)",
+      "description": "JEE Main AIR 58,000, SC Rank 2,600, Gender-Neutral, Uttar Pradesh domicile. Value-conscious targeting IIITs, GFTIs, and MNNIT Allahabad.",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 58000,
+        "categoryRank": 2600,
+        "category": "SC",
+        "gender": "male",
+        "homeState": "Uttar Pradesh",
+        "isPwD": false
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 40,
+        "total_seat_probability": 1,
+        "likely_or_better_count": 40,
+        "reach_count": 0,
+        "target_count": 0,
+        "safe_count": 40,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "Jawaharlal Nehru University",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "SC",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.999,
+            "utility_score": 100,
+            "band": "very_likely"
+          },
+          {
+            "position": 2,
+            "college": "Jawaharlal Nehru University",
+            "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "SC",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.001,
+            "utility_score": 90,
+            "band": "very_likely"
+          },
+          {
+            "position": 3,
+            "college": "National Institute of Technology, Patna",
+            "program": "Computer Science and Engineering with Specialization in Data Science (5 Years, Bachelor and Master of Technology (Dual Degree))",
+            "quota": "OS",
+            "seat_type": "SC",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 86.4,
+            "band": "very_likely"
+          },
+          {
+            "position": 4,
+            "college": "University of Hyderabad, Hyderabad",
+            "program": "Computer Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",
+            "quota": "AI",
+            "seat_type": "SC",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 86.4,
+            "band": "very_likely"
+          },
+          {
+            "position": 5,
+            "college": "Birla Institute of Technology, Ranchi",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "SC",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 86.4,
+            "band": "very_likely"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 38,
+            "college": "National Institute of Technology, Rourkela",
+            "program": "Bio Technology (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 39,
+            "college": "National Institute of Technology, Rourkela",
+            "program": "Ceramic Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 40,
+            "college": "National Institute of Technology, Rourkela",
+            "program": "Ceramic Engineering and M.Tech Industrial Ceramic (5 Years, Bachelor and Master of Technology (Dual Degree))",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 0.031,
+        "top_3_probability": 0.003,
+        "top_5_probability": 0.004,
+        "expected_choice_rank": 19.2,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 6,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 5,
+            "probability": 0.003
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 4,
+            "probability": 0.002
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 20,
+            "probability": 0.01
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 26,
+            "probability": 0.013
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 1939,
+            "probability": 0.97
+          }
+        ]
+      }
+    },
+    {
+      "persona_id": "persona_05_neet_ug_top_ranker",
+      "title": "High-Rank NEET UG Candidate (Delhi Quota & AIQ Medical)",
+      "description": "NEET UG AIR 850, OPEN, Gender-Neutral, Delhi schooling domicile. Eligible for 15% AIQ and Delhi Institutional Quota (MAMC, VMMC).",
+      "input": {
+        "exam": "NEET-UG",
+        "rank": 850,
+        "categoryRank": null,
+        "category": "OPEN",
+        "gender": "male",
+        "homeState": "Delhi",
+        "isPwD": false
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 20,
+        "total_seat_probability": 0.02,
+        "likely_or_better_count": 0,
+        "reach_count": 20,
+        "target_count": 0,
+        "safe_count": 0,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "All India Institute of Medical Sciences, New Delhi",
+            "program": "MBBS",
+            "quota": "Foreign Country Quota",
+            "seat_type": "Open",
+            "admission_probability": 0,
+            "marginal_probability": 0.001,
+            "utility_score": 89.5,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 2,
+            "college": "All India Institute of Medical Sciences, New Delhi",
+            "program": "MBBS",
+            "quota": "Open Seat Quota",
+            "seat_type": "Open",
+            "admission_probability": 0,
+            "marginal_probability": 0.001,
+            "utility_score": 89.5,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 3,
+            "college": "Maulana Azad Institute of Dental Sciences",
+            "program": "BDS",
+            "quota": "All India",
+            "seat_type": "Open",
+            "admission_probability": 0,
+            "marginal_probability": 0.001,
+            "utility_score": 89.5,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 4,
+            "college": "Maulana Azad Institute of Dental Sciences",
+            "program": "BDS",
+            "quota": "Delhi NCR Children/Widows of Personnel of the Armed Forces (CW) DU Quota",
+            "seat_type": "Open",
+            "admission_probability": 0,
+            "marginal_probability": 0.001,
+            "utility_score": 89.5,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 5,
+            "college": "Maulana Azad Institute of Dental Sciences",
+            "program": "BDS",
+            "quota": "Delhi University Quota",
+            "seat_type": "Open",
+            "admission_probability": 0,
+            "marginal_probability": 0.001,
+            "utility_score": 89.5,
+            "band": "insufficient_data"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 18,
+            "college": "MAHATMA GANDHI MEDICAL COLLEGE AND RESEARCH INSTITUTE",
+            "program": "MBBS",
+            "quota": "Self-Financed Merit Seat",
+            "admission_probability": 0,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 19,
+            "college": "KING GEORGE MEDICAL UNIVERSITY",
+            "program": "MBBS",
+            "quota": "All India",
+            "admission_probability": 0,
+            "band": "insufficient_data"
+          },
+          {
+            "position": 20,
+            "college": "All India Institute of Medical Sciences, Rishikesh",
+            "program": "MBBS",
+            "quota": "Open Seat Quota",
+            "admission_probability": 0,
+            "band": "insufficient_data"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 1,
+        "top_3_probability": 1,
+        "top_5_probability": 1,
+        "expected_choice_rank": 1,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 2000,
+            "probability": 1
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 0,
+            "probability": 0
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 0,
+            "probability": 0
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 0,
+            "probability": 0
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 0,
+            "probability": 0
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 0,
+            "probability": 0
+          }
+        ]
+      }
+    },
+    {
+      "persona_id": "persona_06_jee_main_pwd",
+      "title": "PwD Candidate (JoSAA Rule 48 Reservation)",
+      "description": "JEE Main AIR 38,000, OBC-NCL-PwD Rank 45, Gender-Neutral, Bihar domicile. Qualifying for PwD reserved seats across NITs and IIITs under JoSAA Rule 48.",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 38000,
+        "categoryRank": 45,
+        "category": "OBC-NCL",
+        "gender": "male",
+        "homeState": "Bihar",
+        "isPwD": true
+      },
+      "optimized_choice_sheet": {
+        "total_choices": 30,
+        "total_seat_probability": 1,
+        "likely_or_better_count": 30,
+        "reach_count": 0,
+        "target_count": 0,
+        "safe_count": 30,
+        "top_choices_sample": [
+          {
+            "position": 1,
+            "college": "Jawaharlal Nehru University",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "AI",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.999,
+            "utility_score": 97.8,
+            "band": "very_likely"
+          },
+          {
+            "position": 2,
+            "college": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0.001,
+            "utility_score": 97.8,
+            "band": "very_likely"
+          },
+          {
+            "position": 3,
+            "college": "National Institute of Technology, Patna",
+            "program": "Artificial Intelligence and Data Science (4 Years, Bachelor of Technology)",
+            "quota": "HS",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 93.9,
+            "band": "very_likely"
+          },
+          {
+            "position": 4,
+            "college": "National Institute of Technology, Patna",
+            "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+            "quota": "HS",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 93.9,
+            "band": "very_likely"
+          },
+          {
+            "position": 5,
+            "college": "National Institute of Technology, Patna",
+            "program": "Computer Science and Engineering with Specialization in Cyber Security (5 Years, Bachelor and Master of Technology (Dual Degree))",
+            "quota": "HS",
+            "seat_type": "OBC-NCL",
+            "admission_probability": 0.999,
+            "marginal_probability": 0,
+            "utility_score": 93.9,
+            "band": "very_likely"
+          }
+        ],
+        "safety_cushion_sample": [
+          {
+            "position": 28,
+            "college": "National Institute of Technology, Tiruchirapalli",
+            "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 29,
+            "college": "Visvesvaraya National Institute of Technology, Nagpur",
+            "program": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          },
+          {
+            "position": 30,
+            "college": "Visvesvaraya National Institute of Technology, Nagpur",
+            "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+            "quota": "OS",
+            "admission_probability": 0.999,
+            "band": "very_likely"
+          }
+        ]
+      },
+      "simulation_outcomes": {
+        "total_runs": 2000,
+        "any_seat_probability": 0.023,
+        "top_3_probability": 0.007,
+        "top_5_probability": 0.008,
+        "expected_choice_rank": 13.6,
+        "histogram": [
+          {
+            "bucket": "Top 3 Choices",
+            "count": 13,
+            "probability": 0.007
+          },
+          {
+            "bucket": "Choices 4–6",
+            "count": 3,
+            "probability": 0.002
+          },
+          {
+            "bucket": "Choices 7–10",
+            "count": 3,
+            "probability": 0.002
+          },
+          {
+            "bucket": "Choices 11–20",
+            "count": 13,
+            "probability": 0.007
+          },
+          {
+            "bucket": "Choices 21+",
+            "count": 13,
+            "probability": 0.007
+          },
+          {
+            "bucket": "No Allotment",
+            "count": 1955,
+            "probability": 0.978
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -249,6 +249,30 @@ export async function searchColleges(req: Request, res: Response) {
       whereConditions.push('(c.aicte_approved = false OR c.aicte_approved IS NULL)');
     }
 
+    // Phase 7: NAAC Accredited Only filter
+    const naacVal = req.query.naacAccreditedOnly ?? req.query.naac_accredited;
+    if (naacVal === 'true' || naacVal === '1') {
+      whereConditions.push(`EXISTS (
+        SELECT 1 FROM cf_accreditations a
+        WHERE a.college_id = c.id
+          AND a.body = 'NAAC'
+          AND a.status = 'accredited'
+          AND (a.valid_to IS NULL OR a.valid_to >= CURRENT_DATE)
+      )`);
+    }
+
+    // Phase 7: NBA Accredited Only filter
+    const nbaVal = req.query.nbaAccreditedOnly ?? req.query.nba_accredited;
+    if (nbaVal === 'true' || nbaVal === '1') {
+      whereConditions.push(`EXISTS (
+        SELECT 1 FROM cf_accreditations a
+        WHERE a.college_id = c.id
+          AND a.body = 'NBA'
+          AND a.status = 'accredited'
+          AND (a.valid_to IS NULL OR a.valid_to >= CURRENT_DATE)
+      )`);
+    }
+
     // NIRF rank range
     if (min_rank && !isNaN(Number(min_rank))) {
       replacements.minRank = Number(min_rank);
@@ -267,6 +291,33 @@ export async function searchColleges(req: Request, res: Response) {
         WHERE r.college_id = c.id
           AND r.ranking_body = 'NIRF'
           AND LOWER(r.category) = :nirfCategory
+      )`);
+    }
+
+    // Phase 6: Branch / Specialisation filter (Offers facet)
+    const { branch, offer } = req.query;
+    const branchVal = (branch || offer) as string | undefined;
+    if (typeof branchVal === 'string' && branchVal.trim().length > 0) {
+      const bKey = branchVal.trim().toLowerCase();
+      const offerPatterns: Record<string, string[]> = {
+        ai_ml: ['%artificial intelligence%', '%machine learning%', '%ai%', '%aiml%'],
+        data_science: ['%data science%', '%big data%'],
+        cyber_security: ['%cyber%', '%information security%'],
+        aerospace: ['%aerospace%', '%aeronautical%'],
+        robotics: ['%robotics%', '%automation%'],
+        iot: ['%internet of things%', '%iot%'],
+        biotech: ['%biotechnology%', '%bioinformatics%'],
+      };
+      const patterns = offerPatterns[bKey] || [`%${escapeLikePattern(bKey)}%`];
+      const pClauses = patterns.map((_, i) => `(p.program_name ILIKE :ob_${i} OR p.canonical_name ILIKE :ob_${i})`).join(' OR ');
+      patterns.forEach((pat, i) => {
+        replacements[`ob_${i}`] = pat;
+      });
+      whereConditions.push(`EXISTS (
+        SELECT 1 FROM cf_programs p
+        WHERE p.college_id = c.id
+          AND p.status != 'closed'
+          AND (${pClauses})
       )`);
     }
 
@@ -327,7 +378,9 @@ export async function searchColleges(req: Request, res: Response) {
         c.data_completeness_score AS "dataCompletenessScore",
         EXISTS (SELECT 1 FROM cf_fees f WHERE f.college_id = c.id) AS "hasFees",
         EXISTS (SELECT 1 FROM cf_placements p WHERE p.college_id = c.id) AS "hasPlacements",
-        EXISTS (SELECT 1 FROM cf_cutoffs cut WHERE cut.college_id = c.id) AS "hasCutoffs"
+        EXISTS (SELECT 1 FROM cf_cutoffs cut WHERE cut.college_id = c.id) AS "hasCutoffs",
+        EXISTS (SELECT 1 FROM cf_accreditations a WHERE a.college_id = c.id AND a.body = 'NAAC' AND a.status = 'accredited' AND (a.valid_to IS NULL OR a.valid_to >= CURRENT_DATE)) AS "hasNaac",
+        EXISTS (SELECT 1 FROM cf_accreditations a WHERE a.college_id = c.id AND a.body = 'NBA' AND a.status = 'accredited' AND (a.valid_to IS NULL OR a.valid_to >= CURRENT_DATE)) AS "hasNba"
       FROM cf_colleges c
       ${whereClause}
       ORDER BY ${orderBy}
@@ -360,6 +413,8 @@ export async function searchColleges(req: Request, res: Response) {
         has_fees: Boolean(c.hasFees),
         has_placements: Boolean(c.hasPlacements),
         has_cutoffs: Boolean(c.hasCutoffs),
+        has_naac: Boolean(c.hasNaac),
+        has_nba: Boolean(c.hasNba),
         streams_source: c.streamsSource || null,
       },
       dataCompletenessScore: c.dataCompletenessScore,
@@ -558,7 +613,7 @@ export async function getCollegeDetail(req: Request, res: Response) {
     const collegeId = college.id;
 
     // Fetch related tables with full provenance { value, academic_year/year, source_name, source_url, verified_status }
-    const [rankings, placements, programs, fees, cutoffs] = await Promise.all([
+    const [rankings, placements, programs, fees, cutoffs, accreditations] = await Promise.all([
       // Rankings across all disciplines and years
       selectRows(
         sequelize,
@@ -604,21 +659,40 @@ export async function getCollegeDetail(req: Request, res: Response) {
         { collegeId },
       ),
 
-      // Programs
+      // Programs (Phase 6: Rich AICTE / JoSAA Programmes & Seat Matrix with History)
       selectRows(
         sequelize,
         `SELECT
-           id,
-           program_name AS "name",
-           degree_level AS "degreeLevel",
-           stream,
-           specialization,
-           duration_years AS "durationYears",
-           intake,
-           entrance_exams AS "entranceExams"
-         FROM cf_programs
-         WHERE college_id = :collegeId
-         ORDER BY degree_level ASC, program_name ASC;`,
+           p.id,
+           p.program_name AS "name",
+           p.canonical_name AS "canonicalName",
+           p.degree_level AS "degreeLevel",
+           p.stream,
+           p.specialization,
+           p.duration_years AS "durationYears",
+           p.intake,
+           p.intake_current AS "intakeCurrent",
+           p.intake_previous AS "intakePrevious",
+           p.affiliating_body AS "affiliatingBody",
+           p.status,
+           p.flags,
+           p.academic_year AS "academicYear",
+           p.verified_status AS "verifiedStatus",
+           p.entrance_exams AS "entranceExams",
+           (
+             SELECT json_agg(json_build_object(
+               'academicYear', h.academic_year,
+               'intake', h.intake,
+               'intakePrevious', h.intake_previous,
+               'status', h.status,
+               'flags', h.flags
+             ) ORDER BY h.academic_year DESC)
+             FROM cf_program_intake_history h
+             WHERE h.program_id = p.id
+           ) AS "intakeHistory"
+         FROM cf_programs p
+         WHERE p.college_id = :collegeId
+         ORDER BY p.degree_level ASC, p.program_name ASC;`,
         { collegeId },
       ),
 
@@ -667,6 +741,34 @@ export async function getCollegeDetail(req: Request, res: Response) {
          ORDER BY ct.year DESC, ct.exam ASC;`,
         { collegeId },
       ),
+
+      // Phase 7: Accreditations
+      selectRows(
+        sequelize,
+        `SELECT
+           a.id,
+           a.program_id AS "programId",
+           a.body,
+           a.framework,
+           a.grade,
+           a.cgpa,
+           a.status,
+           a.mbgl_level AS "mbglLevel",
+           a.cycle,
+           a.valid_from AS "validFrom",
+           a.valid_to AS "validTo",
+           a.source_ref AS "sourceRef",
+           a.method,
+           a.confidence,
+           a.verified_status AS "verifiedStatus",
+           a.retrieved_at AS "retrievedAt",
+           p.program_name AS "programName"
+         FROM cf_accreditations a
+         LEFT JOIN cf_programs p ON p.id = a.program_id
+         WHERE a.college_id = :collegeId
+         ORDER BY a.body ASC, a.valid_to DESC NULLS LAST;`,
+        { collegeId },
+      ),
     ]);
 
     const formattedRankings = rankings.map((r: any) => ({
@@ -695,6 +797,7 @@ export async function getCollegeDetail(req: Request, res: Response) {
           programs,
           fees,
           cutoffs,
+          accreditations,
         },
       },
     });
@@ -849,6 +952,54 @@ export async function compareColleges(req: Request, res: Response) {
       }
     }
 
+    // Fetch Accreditations for compared colleges
+    const accreditationsRows = await selectRows<any>(
+      sequelize,
+      `SELECT
+         a.id,
+         a.college_id AS "collegeId",
+         a.body,
+         a.framework,
+         a.grade,
+         a.cgpa,
+         a.status,
+         a.mbgl_level AS "mbglLevel",
+         a.cycle,
+         a.valid_to AS "validTo",
+         a.source_ref AS "sourceRef"
+       FROM cf_accreditations a
+       WHERE a.college_id::text IN (:collegeIds)
+       ORDER BY a.valid_to DESC NULLS LAST;`,
+      { collegeIds },
+    );
+
+    const accreditationsComparison: Record<string, any> = {};
+    for (const col of colleges) {
+      const colAccreds = accreditationsRows.filter((a) => a.collegeId === col.id);
+      const naac = colAccreds.find((a) => a.body === 'NAAC') || null;
+      const isNaacExpired = naac?.validTo ? new Date(naac.validTo).getTime() < Date.now() : false;
+      const nbaProgs = colAccreds.filter((a) => a.body === 'NBA');
+      const statutory = colAccreds.filter((a) => ['NMC', 'DCI', 'BCI', 'PCI', 'COA', 'INC'].includes(a.body));
+
+      accreditationsComparison[col.id] = {
+        naac: naac ? {
+          framework: naac.framework,
+          grade: naac.grade,
+          cgpa: naac.cgpa,
+          mbglLevel: naac.mbglLevel,
+          status: isNaacExpired ? 'Validity expired' : 'Accredited',
+          isExpired: isNaacExpired,
+          validTo: naac.validTo,
+        } : null,
+        nba: {
+          accreditedProgramsCount: nbaProgs.length,
+          hasTier1: nbaProgs.some((p) => p.grade === 'Tier-I'),
+          washingtonAccordEligible: nbaProgs.some((p) => p.grade === 'Tier-I'),
+        },
+        statutory: statutory.map((s) => ({ body: s.body, grade: s.grade, validTo: s.validTo })),
+      };
+    }
+
     // Assemble Placements Comparison with full provenance
     const placementsComparison: Record<string, any> = {};
     for (const col of colleges) {
@@ -878,6 +1029,7 @@ export async function compareColleges(req: Request, res: Response) {
         matrix: {
           rankings: rankingsMatrix,
           placements: placementsComparison,
+          accreditations: accreditationsComparison,
         },
       },
     });

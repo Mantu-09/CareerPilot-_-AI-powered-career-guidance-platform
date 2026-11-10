@@ -221,17 +221,17 @@ export async function runNirfImport(options: NirfImportOptions): Promise<NirfImp
   let importRunRecord: any = null;
 
   if (!dryRun) {
-    [sourceRecord] = await withRetry(() => CfSource.findOrCreate({
-      where: { sourceName: `NIRF India Rankings ${year} - ${category.toUpperCase()}` },
-      defaults: {
-        sourceName: `NIRF India Rankings ${year} - ${category.toUpperCase()}`,
-        sourceUrl: 'https://www.nirfindia.org/',
-        documentType: 'nirf',
-        academicYear: `${year - 1}-${year}`,
-        retrievedAt: new Date(),
-        licenseNote: `Imported from ${path.basename(file)}`,
-      },
+    sourceRecord = await withRetry(() => CfSource.findOne({
+      where: { authorityRole: 'ranking' },
     }));
+    if (!sourceRecord) {
+      sourceRecord = await withRetry(() => CfSource.findOne({
+        where: { sourceName: 'NIRF Rankings — National Institutional Ranking Framework' },
+      }));
+    }
+    if (!sourceRecord) {
+      throw new Error('Canonical NIRF source not found in cf_sources. Ensure seedSources has been run.');
+    }
 
     importRunRecord = await withRetry(() => CfImportRun.create({
       sourceType: 'nirf',
@@ -332,6 +332,9 @@ export async function runNirfImport(options: NirfImportOptions): Promise<NirfImp
           rankBand: parsedBand,
           score: !isNaN(parsedScore as number) ? parsedScore : null,
           sourceId: sourceRecord.id,
+          sourceRef: `discipline=${category};file=${path.basename(file)}`,
+          method: 'official_table',
+          confidence: 1.0,
           verifiedStatus: 'official_source',
         }));
 
@@ -352,6 +355,9 @@ export async function runNirfImport(options: NirfImportOptions): Promise<NirfImp
               studentsPlaced: !isNaN(placed as number) ? placed : null,
               studentsGraduated: !isNaN(grad as number) ? grad : null,
               sourceId: sourceRecord.id,
+              sourceRef: `discipline=${category};file=${path.basename(file)}`,
+              method: 'official_table',
+              confidence: 1.0,
               verifiedStatus: 'official_source',
             });
           }
@@ -360,13 +366,12 @@ export async function runNirfImport(options: NirfImportOptions): Promise<NirfImp
     } else if (matchRes.status === 'candidate') {
       candidatesCount++;
       if (!dryRun) {
-        const payload = {
+        const currentDiscipline = {
           file: path.basename(file),
           year,
           category,
           rank: rawRank,
           score: rawScore,
-          candidates: matchRes.candidates,
         };
 
         const existingCandidate = await withRetry(() => CfMatchCandidate.findOne({
@@ -378,19 +383,47 @@ export async function runNirfImport(options: NirfImportOptions): Promise<NirfImp
         }));
 
         if (existingCandidate) {
+          const oldPayload: any = existingCandidate.incomingPayload || {};
+          const disciplines: any[] = Array.isArray(oldPayload.disciplines)
+            ? [...oldPayload.disciplines]
+            : oldPayload.category ? [{
+                file: oldPayload.file,
+                year: oldPayload.year,
+                category: oldPayload.category,
+                rank: oldPayload.rank,
+                score: oldPayload.score,
+              }] : [];
+
+          if (!disciplines.some((d: any) => d.year === year && d.category === category)) {
+            disciplines.push(currentDiscipline);
+          }
+
+          const mergedPayload = {
+            ...oldPayload,
+            ...currentDiscipline,
+            disciplines,
+            candidates: matchRes.candidates,
+          };
+
           await existingCandidate.update({
-            incomingDistrict: rawCity,
-            incomingPayload: payload,
-            suggestedCollegeId: matchRes.collegeId || null,
-            similarity: matchRes.score,
+            incomingDistrict: rawCity || existingCandidate.incomingDistrict,
+            incomingPayload: mergedPayload,
+            suggestedCollegeId: matchRes.collegeId || existingCandidate.suggestedCollegeId,
+            similarity: Math.max(matchRes.score, existingCandidate.similarity || 0),
           });
         } else {
+          const initialPayload = {
+            ...currentDiscipline,
+            disciplines: [currentDiscipline],
+            candidates: matchRes.candidates,
+          };
+
           await CfMatchCandidate.create({
             incomingName: rawName,
             incomingState: rawState,
             incomingDistrict: rawCity,
             incomingSource: 'NIRF',
-            incomingPayload: payload,
+            incomingPayload: initialPayload,
             suggestedCollegeId: matchRes.collegeId || null,
             similarity: matchRes.score,
             status: 'pending',

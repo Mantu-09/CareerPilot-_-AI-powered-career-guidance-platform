@@ -1,0 +1,1061 @@
+{
+  "title": "JoSAA Predictor Golden Suite on Official OR-CR (2022 to 2026)",
+  "generated_at": "2026-11-07T17:13:24.589Z",
+  "total_profiles": 12,
+  "all_passed": false,
+  "profiles": [
+    {
+      "profile_id": "profile_01_jee_main_open_os",
+      "description": "JEE Main, OPEN, Other-State (Maharashtra student applying OS), Gender-Neutral, Rank 5,000",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 5000,
+        "category": "OPEN",
+        "homeState": "Maharashtra",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 633,
+        "safe_count": 619,
+        "target_count": 12,
+        "reach_count": 2
+      },
+      "top_safe_examples": [
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Bachelor of Design (4 Years, Bachelor of Design)",
+          "latest_closing_rank": 112117,
+          "cutoff_ratio": 0.04,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 128936,
+          "cutoff_ratio": 0.04,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "Mizoram University, Aizwal",
+          "state": "mizoram",
+          "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 111490,
+          "cutoff_ratio": 0.04,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Malviya National Institute of Technology, Jaipur",
+          "state": "rajasthan",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 5868,
+          "cutoff_ratio": 0.85,
+          "trend": "down"
+        },
+        {
+          "college": "National Institute of Technology, Calicut",
+          "state": "kerala",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 5769,
+          "cutoff_ratio": 0.87,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Information Technology, Allahabad",
+          "state": "uttar pradesh",
+          "program": "Information Technology (Under Flexible Academic Program) (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 5704,
+          "cutoff_ratio": 0.88,
+          "trend": "insufficient_data"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "National Institute of Technology, Warangal",
+          "state": "telangana",
+          "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4623,
+          "cutoff_ratio": 1.08,
+          "trend": "up"
+        },
+        {
+          "college": "National Institute of Technology, Rourkela",
+          "state": "odisha",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4266,
+          "cutoff_ratio": 1.17,
+          "trend": "down"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_02_jee_main_obc_hs_female",
+      "description": "JEE Main, OBC-NCL, Home-State (Maharashtra), Female-only pool, Rank 15,000 (Category Rank 3,800)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 15000,
+        "categoryRank": 3800,
+        "category": "OBC-NCL",
+        "homeState": "Maharashtra",
+        "genderPool": "Female-only (including Supernumerary)"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 605,
+        "safe_count": 568,
+        "target_count": 18,
+        "reach_count": 19
+      },
+      "top_safe_examples": [
+        {
+          "college": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY, ENTREPRENEURSHIP AND MANAGEMENT -THANJAVUR",
+          "state": "tamil nadu",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 41324,
+          "cutoff_ratio": 0.09,
+          "trend": "down"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Bachelor of Design (4 Years, Bachelor of Design)",
+          "latest_closing_rank": 43158,
+          "cutoff_ratio": 0.09,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 44582,
+          "cutoff_ratio": 0.09,
+          "trend": "insufficient_data"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "National Institute of Technology, Kurukshetra",
+          "state": "haryana",
+          "program": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4418,
+          "cutoff_ratio": 0.86,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Information Technology, Allahabad",
+          "state": "uttar pradesh",
+          "program": "B. Tech. Information Technology-Business Informatics (IT- BIn) - Master of Business Administration (MBA) (5 Years, Bachelor of Technology and MBA (Dual Degree))",
+          "latest_closing_rank": 4413,
+          "cutoff_ratio": 0.86,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology, Calicut",
+          "state": "kerala",
+          "program": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4377,
+          "cutoff_ratio": 0.87,
+          "trend": "flat"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Atal Bihari Vajpayee Indian Institute of Information Technology and Management, Gwalior",
+          "state": "madhya pradesh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3603,
+          "cutoff_ratio": 1.05,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Information Technology, Allahabad",
+          "state": "uttar pradesh",
+          "program": "Electronics and Communication Engineering (Under Flexible Academic Program) (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3597,
+          "cutoff_ratio": 1.06,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology, Tiruchirapalli",
+          "state": "tamil nadu",
+          "program": "Instrumentation and Control Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3540,
+          "cutoff_ratio": 1.07,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_03_jee_main_sc_hs_female",
+      "description": "JEE Main, SC, Home-State (Tamil Nadu), Female-only pool, Rank 45,000 (Category Rank 2,100)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 45000,
+        "categoryRank": 2100,
+        "category": "SC",
+        "homeState": "Tamil Nadu",
+        "genderPool": "Female-only (including Supernumerary)"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 603,
+        "safe_count": 571,
+        "target_count": 23,
+        "reach_count": 9
+      },
+      "top_safe_examples": [
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 18402,
+          "cutoff_ratio": 0.11,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "Sant Longowal Institute of Engg. & Tech., Longowal",
+          "state": "punjab",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 18288,
+          "cutoff_ratio": 0.11,
+          "trend": "down"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Bachelor of Design (4 Years, Bachelor of Design)",
+          "latest_closing_rank": 17984,
+          "cutoff_ratio": 0.12,
+          "trend": "insufficient_data"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "National Institute of Technology, Hamirpur",
+          "state": "himachal pradesh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2435,
+          "cutoff_ratio": 0.86,
+          "trend": "up"
+        },
+        {
+          "college": "Indian Institute of Information Technology, Lucknow",
+          "state": "uttar pradesh",
+          "program": "Computer Science and Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2438,
+          "cutoff_ratio": 0.86,
+          "trend": "up"
+        },
+        {
+          "college": "Sardar Vallabhbhai National Institute of Technology, Surat",
+          "state": "gujarat",
+          "program": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2419,
+          "cutoff_ratio": 0.87,
+          "trend": "up"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "National Institute of Technology, Kurukshetra",
+          "state": "haryana",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1954,
+          "cutoff_ratio": 1.07,
+          "trend": "down"
+        },
+        {
+          "college": "Visvesvaraya National Institute of Technology, Nagpur",
+          "state": "maharashtra",
+          "program": "Computer Science and Engineering (Artificial Intelligence and Data Science) (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1904,
+          "cutoff_ratio": 1.1,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology, Tiruchirapalli",
+          "state": "tamil nadu",
+          "program": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1842,
+          "cutoff_ratio": 1.14,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_04_jee_main_st_hs_neutral",
+      "description": "JEE Main, ST, Home-State (Jharkhand), Gender-Neutral, Rank 90,000 (Category Rank 1,900)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 90000,
+        "categoryRank": 1900,
+        "category": "ST",
+        "homeState": "Jharkhand",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 476,
+        "safe_count": 394,
+        "target_count": 47,
+        "reach_count": 35
+      },
+      "top_safe_examples": [
+        {
+          "college": "INDIAN INSTITUTE OF CARPET TECHNOLOGY, BHADOHI",
+          "state": "uttar pradesh",
+          "program": "Carpet  and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 8933,
+          "cutoff_ratio": 0.21,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, SALEM",
+          "state": "tamil nadu",
+          "program": "Handloom and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 9095,
+          "cutoff_ratio": 0.21,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, VARANASI",
+          "state": "uttar pradesh",
+          "program": "Handloom and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 9092,
+          "cutoff_ratio": 0.21,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "National Institute of Technology Goa",
+          "state": "goa",
+          "program": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2228,
+          "cutoff_ratio": 0.85,
+          "trend": "down"
+        },
+        {
+          "college": "National Institute of Technology, Agartala",
+          "state": "tripura",
+          "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2234,
+          "cutoff_ratio": 0.85,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
+          "state": "west bengal",
+          "program": "Information Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2216,
+          "cutoff_ratio": 0.86,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "National Institute of Technology, Rourkela",
+          "state": "odisha",
+          "program": "Metallurgical and Materials Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1806,
+          "cutoff_ratio": 1.05,
+          "trend": "up"
+        },
+        {
+          "college": "National Institute of Technology, Durgapur",
+          "state": "west bengal",
+          "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1807,
+          "cutoff_ratio": 1.05,
+          "trend": "down"
+        },
+        {
+          "college": "Punjab Engineering College , Chandigarh",
+          "state": "chandigarh",
+          "program": "Computer Science Engineering (Artificial Intelligence) (4 Years, B. Tech / B. Tech (Hons.))",
+          "latest_closing_rank": 1802,
+          "cutoff_ratio": 1.05,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_05_jee_main_ews_os_neutral",
+      "description": "JEE Main, EWS, Other-State (Karnataka), Gender-Neutral, Rank 20,000 (Category Rank 2,800)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 20000,
+        "categoryRank": 2800,
+        "category": "EWS",
+        "homeState": "Karnataka",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 540,
+        "safe_count": 480,
+        "target_count": 34,
+        "reach_count": 26
+      },
+      "top_safe_examples": [
+        {
+          "college": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY, ENTREPRENEURSHIP AND MANAGEMENT -THANJAVUR",
+          "state": "tamil nadu",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 20280,
+          "cutoff_ratio": 0.14,
+          "trend": "down"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 20108,
+          "cutoff_ratio": 0.14,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF CARPET TECHNOLOGY, BHADOHI",
+          "state": "uttar pradesh",
+          "program": "Carpet  and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 19980,
+          "cutoff_ratio": 0.14,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
+          "state": "punjab",
+          "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3274,
+          "cutoff_ratio": 0.86,
+          "trend": "up"
+        },
+        {
+          "college": "National Institute of Technology Uttarakhand",
+          "state": "uttarakhand",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3262,
+          "cutoff_ratio": 0.86,
+          "trend": "down"
+        },
+        {
+          "college": "Maulana Azad National Institute of Technology, Bhopal",
+          "state": "madhya pradesh",
+          "program": "Electrical Engineering with E Mobility (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 3229,
+          "cutoff_ratio": 0.87,
+          "trend": "insufficient_data"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "National Institute of Technology, Kurukshetra",
+          "state": "haryana",
+          "program": "ROBOTICS & AUTOMATION (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2646,
+          "cutoff_ratio": 1.06,
+          "trend": "down"
+        },
+        {
+          "college": "Punjab Engineering College , Chandigarh",
+          "state": "chandigarh",
+          "program": "Computer Science Engineering (Artificial Intelligence) (4 Years, B. Tech / B. Tech (Hons.))",
+          "latest_closing_rank": 2635,
+          "cutoff_ratio": 1.06,
+          "trend": "down"
+        },
+        {
+          "college": "Punjab Engineering College , Chandigarh",
+          "state": "chandigarh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 2626,
+          "cutoff_ratio": 1.07,
+          "trend": "down"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_06_jee_adv_pwd_neutral",
+      "description": "JEE Advanced (IIT), OPEN (PwD), All-India (Delhi), Gender-Neutral, Rank 2,500",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 2500,
+        "category": "OPEN (PwD)",
+        "homeState": "Delhi",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "FAIL",
+      "summary": {
+        "total_eligible": 0,
+        "safe_count": 0,
+        "target_count": 0,
+        "reach_count": 0
+      },
+      "top_safe_examples": [],
+      "top_target_examples": [],
+      "top_reach_examples": []
+    },
+    {
+      "profile_id": "profile_07_jee_adv_obc_os_neutral",
+      "description": "JEE Advanced (IIT), OBC-NCL, All-India/Other-State (Rajasthan), Gender-Neutral, Rank 1,800 (Category Rank 350)",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 1800,
+        "categoryRank": 350,
+        "category": "OBC-NCL",
+        "homeState": "Rajasthan",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 371,
+        "safe_count": 364,
+        "target_count": 4,
+        "reach_count": 3
+      },
+      "top_safe_examples": [
+        {
+          "college": "Indian Institute of Technology, Kharagpur",
+          "state": "west bengal",
+          "program": "Architecture  (5 Years, Bachelor of Architecture)",
+          "latest_closing_rank": 7973,
+          "cutoff_ratio": 0.04,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Technology (Banaras Hindu University), Varanasi",
+          "state": "uttar pradesh",
+          "program": "Architecture  (5 Years, Bachelor of Architecture)",
+          "latest_closing_rank": 9002,
+          "cutoff_ratio": 0.04,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Roorkee",
+          "state": "uttarakhand",
+          "program": "Architecture  (5 Years, Bachelor of Architecture)",
+          "latest_closing_rank": 7464,
+          "cutoff_ratio": 0.05,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Indian Institute of Technology, Hyderabad",
+          "state": "telangana",
+          "program": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 405,
+          "cutoff_ratio": 0.86,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Technology, Guwahati",
+          "state": "assam",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 392,
+          "cutoff_ratio": 0.89,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Madras",
+          "state": "tamil nadu",
+          "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 377,
+          "cutoff_ratio": 0.93,
+          "trend": "up"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Indian Institute of Technology, Roorkee",
+          "state": "uttarakhand",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 312,
+          "cutoff_ratio": 1.12,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Hyderabad",
+          "state": "telangana",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 299,
+          "cutoff_ratio": 1.17,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Technology, Bombay",
+          "state": "maharashtra",
+          "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 281,
+          "cutoff_ratio": 1.25,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_08_jee_adv_open_hs_female",
+      "description": "JEE Advanced (IIT), OPEN, Home-State (Karnataka), Female-only pool, Rank 450",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 450,
+        "category": "OPEN",
+        "homeState": "Karnataka",
+        "genderPool": "Female-only (including Supernumerary)"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 373,
+        "safe_count": 370,
+        "target_count": 1,
+        "reach_count": 2
+      },
+      "top_safe_examples": [
+        {
+          "college": "Indian Institute of Technology, Roorkee",
+          "state": "uttarakhand",
+          "program": "Architecture  (5 Years, Bachelor of Architecture)",
+          "latest_closing_rank": 19389,
+          "cutoff_ratio": 0.02,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Technology, Kharagpur",
+          "state": "west bengal",
+          "program": "Architecture  (5 Years, Bachelor of Architecture)",
+          "latest_closing_rank": 24582,
+          "cutoff_ratio": 0.02,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Guwahati",
+          "state": "assam",
+          "program": "Biosciences and Bioengineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 19195,
+          "cutoff_ratio": 0.02,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Indian Institute of Technology, Kharagpur",
+          "state": "west bengal",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 509,
+          "cutoff_ratio": 0.88,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Indian Institute of Technology, Bombay",
+          "state": "maharashtra",
+          "program": "Electrical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 411,
+          "cutoff_ratio": 1.09,
+          "trend": "up"
+        },
+        {
+          "college": "Indian Institute of Technology, Delhi",
+          "state": "delhi",
+          "program": "Mathematics and Computing (5 Years, Bachelor and Master of Technology (Dual Degree))",
+          "latest_closing_rank": 403,
+          "cutoff_ratio": 1.12,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_09_jee_adv_sc_os_female",
+      "description": "JEE Advanced (IIT), SC, Other-State (Uttar Pradesh), Female-only pool, Rank 8,500 (Category Rank 420)",
+      "input": {
+        "exam": "JEE-Advanced",
+        "rank": 8500,
+        "categoryRank": 420,
+        "category": "SC",
+        "homeState": "Uttar Pradesh",
+        "genderPool": "Female-only (including Supernumerary)"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 355,
+        "safe_count": 340,
+        "target_count": 9,
+        "reach_count": 6
+      },
+      "top_safe_examples": [
+        {
+          "college": "Indian Institute of Technology (Banaras Hindu University), Varanasi",
+          "state": "uttar pradesh",
+          "program": "Pharmaceutical Engineering & Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4437,
+          "cutoff_ratio": 0.09,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology (Banaras Hindu University), Varanasi",
+          "state": "uttar pradesh",
+          "program": "Mining Engineering  (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4721,
+          "cutoff_ratio": 0.09,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Mandi",
+          "state": "himachal pradesh",
+          "program": "B.Tech in Materials Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4711,
+          "cutoff_ratio": 0.09,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Indian Institute of Technology, Roorkee",
+          "state": "uttarakhand",
+          "program": "Mathematics & Computing (5 Years, Bachelor of Science and Master of Science (Dual Degree))",
+          "latest_closing_rank": 493,
+          "cutoff_ratio": 0.85,
+          "trend": "up"
+        },
+        {
+          "college": "Indian Institute of Technology, Kharagpur",
+          "state": "west bengal",
+          "program": "Mathematics and Computing (4 Years, Bachelor of Science)",
+          "latest_closing_rank": 492,
+          "cutoff_ratio": 0.85,
+          "trend": "up"
+        },
+        {
+          "college": "Indian Institute of Technology, Kanpur",
+          "state": "uttar pradesh",
+          "program": "Mathematics and Scientific Computing (4 Years, Bachelor of Science)",
+          "latest_closing_rank": 487,
+          "cutoff_ratio": 0.86,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Indian Institute of Technology, Indore",
+          "state": "madhya pradesh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 394,
+          "cutoff_ratio": 1.07,
+          "trend": "down"
+        },
+        {
+          "college": "Indian Institute of Technology, Guwahati",
+          "state": "assam",
+          "program": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 385,
+          "cutoff_ratio": 1.09,
+          "trend": "flat"
+        },
+        {
+          "college": "Indian Institute of Technology, Roorkee",
+          "state": "uttarakhand",
+          "program": "Electronics and Communication Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 376,
+          "cutoff_ratio": 1.12,
+          "trend": "up"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_10_jee_main_open_hs_neutral",
+      "description": "JEE Main, OPEN, Home-State (Rajasthan), Gender-Neutral, Rank 16,000",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 16000,
+        "category": "OPEN",
+        "homeState": "Rajasthan",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 568,
+        "safe_count": 519,
+        "target_count": 28,
+        "reach_count": 21
+      },
+      "top_safe_examples": [
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 128936,
+          "cutoff_ratio": 0.12,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF CARPET TECHNOLOGY, BHADOHI",
+          "state": "uttar pradesh",
+          "program": "Carpet  and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 129089,
+          "cutoff_ratio": 0.12,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, SALEM",
+          "state": "tamil nadu",
+          "program": "Handloom and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 128046,
+          "cutoff_ratio": 0.12,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
+          "state": "west bengal",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 18799,
+          "cutoff_ratio": 0.85,
+          "trend": "down"
+        },
+        {
+          "college": "National Institute of Technology, Calicut",
+          "state": "kerala",
+          "program": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 18652,
+          "cutoff_ratio": 0.86,
+          "trend": "up"
+        },
+        {
+          "college": "National Institute of Technology, Raipur",
+          "state": "chhattisgarh",
+          "program": "Information Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 18583,
+          "cutoff_ratio": 0.86,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "National Institute of Technology, Karnataka",
+          "state": "karnataka",
+          "program": "Chemical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 15093,
+          "cutoff_ratio": 1.06,
+          "trend": "flat"
+        },
+        {
+          "college": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
+          "state": "punjab",
+          "program": "Artificial Intelligence (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 15141,
+          "cutoff_ratio": 1.06,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "Punjab Engineering College , Chandigarh",
+          "state": "chandigarh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 15088,
+          "cutoff_ratio": 1.06,
+          "trend": "down"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_11_jee_main_st_hs_female",
+      "description": "JEE Main, ST, Home-State (Odisha), Female-only pool, Rank 180,000 (Category Rank 3,900)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 180000,
+        "categoryRank": 3900,
+        "category": "ST",
+        "homeState": "Odisha",
+        "genderPool": "Female-only (including Supernumerary)"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 293,
+        "safe_count": 175,
+        "target_count": 61,
+        "reach_count": 57
+      },
+      "top_safe_examples": [
+        {
+          "college": "Sant Longowal Institute of Engg. & Tech., Longowal",
+          "state": "punjab",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 9206,
+          "cutoff_ratio": 0.42,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, SALEM",
+          "state": "tamil nadu",
+          "program": "Handloom and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 9095,
+          "cutoff_ratio": 0.43,
+          "trend": "down"
+        },
+        {
+          "college": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, VARANASI",
+          "state": "uttar pradesh",
+          "program": "Handloom and Textile Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 9092,
+          "cutoff_ratio": 0.43,
+          "trend": "down"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "University of Hyderabad, Hyderabad",
+          "state": "telangana",
+          "program": "Materials Engineering (5 Years, Integrated Master of Technology)",
+          "latest_closing_rank": 4582,
+          "cutoff_ratio": 0.85,
+          "trend": "up"
+        },
+        {
+          "college": "Indian Institute of Information Technology Bhagalpur",
+          "state": "bihar",
+          "program": "Mechatronics Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4565,
+          "cutoff_ratio": 0.85,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology Mizoram",
+          "state": "mizoram",
+          "program": "Mechanical Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 4569,
+          "cutoff_ratio": 0.85,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Indian Institute of Information Technology, Design & Manufacturing, Kancheepuram",
+          "state": "tamil nadu",
+          "program": "B.Tech in Mechanical Engineering and M.Tech in AI and Robotics (5 Years, B.Tech. + M.Tech./MS (Dual Degree))",
+          "latest_closing_rank": 3700,
+          "cutoff_ratio": 1.05,
+          "trend": "down"
+        },
+        {
+          "college": "National Institute of Technology, Patna",
+          "state": "bihar",
+          "program": "Material Science and Engineering (5 Years, Bachelor and Master of Technology (Dual Degree))",
+          "latest_closing_rank": 3678,
+          "cutoff_ratio": 1.06,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology, Durgapur",
+          "state": "west bengal",
+          "program": "Chemistry (5 Years, Integrated Master of Science)",
+          "latest_closing_rank": 3692,
+          "cutoff_ratio": 1.06,
+          "trend": "down"
+        }
+      ]
+    },
+    {
+      "profile_id": "profile_12_jee_main_ews_hs_neutral",
+      "description": "JEE Main, EWS, Home-State (Uttar Pradesh), Gender-Neutral, Rank 8,500 (Category Rank 1,150)",
+      "input": {
+        "exam": "JEE-Main",
+        "rank": 8500,
+        "categoryRank": 1150,
+        "category": "EWS",
+        "homeState": "Uttar Pradesh",
+        "genderPool": "Gender-Neutral"
+      },
+      "status": "PASS",
+      "summary": {
+        "total_eligible": 602,
+        "safe_count": 581,
+        "target_count": 16,
+        "reach_count": 5
+      },
+      "top_safe_examples": [
+        {
+          "college": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY, ENTREPRENEURSHIP AND MANAGEMENT -THANJAVUR",
+          "state": "tamil nadu",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 20280,
+          "cutoff_ratio": 0.06,
+          "trend": "down"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Civil Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 17938,
+          "cutoff_ratio": 0.06,
+          "trend": "down"
+        },
+        {
+          "college": "Shri Mata Vaishno Devi University, Jammu",
+          "state": "jammu and kashmir",
+          "program": "Food Technology (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 20108,
+          "cutoff_ratio": 0.06,
+          "trend": "insufficient_data"
+        }
+      ],
+      "top_target_examples": [
+        {
+          "college": "Malviya National Institute of Technology, Jaipur",
+          "state": "rajasthan",
+          "program": "Mathematics and Computing (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1341,
+          "cutoff_ratio": 0.86,
+          "trend": "insufficient_data"
+        },
+        {
+          "college": "National Institute of Technology, Warangal",
+          "state": "telangana",
+          "program": "Electrical and Electronics Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1324,
+          "cutoff_ratio": 0.87,
+          "trend": "up"
+        },
+        {
+          "college": "National Institute of Technology, Jamshedpur",
+          "state": "jharkhand",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1317,
+          "cutoff_ratio": 0.87,
+          "trend": "down"
+        }
+      ],
+      "top_reach_examples": [
+        {
+          "college": "Visvesvaraya National Institute of Technology, Nagpur",
+          "state": "maharashtra",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1019,
+          "cutoff_ratio": 1.13,
+          "trend": "down"
+        },
+        {
+          "college": "Malviya National Institute of Technology, Jaipur",
+          "state": "rajasthan",
+          "program": "Artificial Intelligence and Data Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1022,
+          "cutoff_ratio": 1.13,
+          "trend": "down"
+        },
+        {
+          "college": "Motilal Nehru National Institute of Technology, Allahabad",
+          "state": "uttar pradesh",
+          "program": "Computer Science and Engineering (4 Years, Bachelor of Technology)",
+          "latest_closing_rank": 1011,
+          "cutoff_ratio": 1.14,
+          "trend": "up"
+        }
+      ]
+    }
+  ]
+}

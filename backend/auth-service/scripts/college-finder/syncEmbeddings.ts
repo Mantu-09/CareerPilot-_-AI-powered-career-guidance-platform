@@ -13,9 +13,9 @@
 
 import readline from 'readline';
 import { sequelize } from '../../src/config/database';
-import { selectRows, execStatement } from '../../src/models/college-finder/db-helpers';
+import { selectRows, execStatement, assertAllowedDb } from '../../src/models/college-finder/db-helpers';
 import { buildCollegeEmbeddingDocument, CollegeDocumentInput } from '../../src/services/college-finder/documentBuilder';
-import { generateQueryEmbedding, CF_VECTOR_NAMESPACE, CF_EMBEDDING_DIMENSIONS } from '../../src/services/college-finder/vectorStore.service';
+import { generateQueryEmbedding, CF_VECTOR_NAMESPACE_V2, CF_EMBEDDING_DIMENSIONS } from '../../src/services/college-finder/vectorStore.service';
 import { logger } from '../../src/utils/logger';
 
 interface SyncCliArgs {
@@ -68,10 +68,13 @@ async function promptConfirmation(question: string): Promise<boolean> {
 
 export async function runSyncEmbeddings(): Promise<void> {
   const flags = parseCliArgs();
+  if (!flags.dryRun) {
+    await assertAllowedDb('syncEmbeddings', sequelize);
+  }
   console.log('══════════════════════════════════════════════════════════════════════');
   console.log('  College Finder — Semantic Embeddings Synchronization');
-  console.log(`  Namespace       : ${CF_VECTOR_NAMESPACE}`);
-  console.log(`  Model           : ${process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-001'} (${CF_EMBEDDING_DIMENSIONS} dimensions)`);
+  console.log(`  Namespace       : ${CF_VECTOR_NAMESPACE_V2}`);
+  console.log(`  Model           : ${process.env.CF_EMBED_MODEL || process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-2'} (${CF_EMBEDDING_DIMENSIONS} dimensions)`);
   console.log(`  Scope           : ${flags.allAishe ? 'FULL AISHE (Explicit opt-in)' : 'Curated (NIRF-ranked or AICTE-approved)'}`);
   console.log(`  Dry Run         : ${flags.dryRun}`);
   console.log('══════════════════════════════════════════════════════════════════════\n');
@@ -84,7 +87,7 @@ export async function runSyncEmbeddings(): Promise<void> {
   `;
   if (!flags.dryRun) {
     try {
-      await execStatement(sequelize, deleteHiddenSql, { namespace: CF_VECTOR_NAMESPACE });
+      await execStatement(sequelize, deleteHiddenSql, { namespace: CF_VECTOR_NAMESPACE_V2 });
       console.log('✔ Cleaned up vectors for hidden/inactive institutions.');
     } catch (cleanErr: any) {
       console.warn('⚠ Could not delete hidden embeddings (table may not exist yet):', cleanErr.message);
@@ -106,20 +109,20 @@ export async function runSyncEmbeddings(): Promise<void> {
       c.streams,
       c.aishe_code,
       c.latest_nirf_rank,
-      c.nirf_category,
-      c.nirf_rank_band,
+      NULL as nirf_category,
+      c.latest_nirf_band as nirf_rank_band,
       c.aicte_approved,
-      c.completeness_score,
+      c.data_completeness_score as completeness_score,
       f.annual_fee,
       p.median_salary
     FROM cf_colleges c
     LEFT JOIN LATERAL (
-      SELECT amount as annual_fee FROM cf_fees
+      SELECT amount_inr as annual_fee FROM cf_fees
       WHERE college_id = c.id AND fee_type IN ('tuition', 'total_course')
       ORDER BY academic_year DESC LIMIT 1
     ) f ON true
     LEFT JOIN LATERAL (
-      SELECT median_salary FROM cf_placements
+      SELECT median_package_inr as median_salary FROM cf_placements
       WHERE college_id = c.id ORDER BY academic_year DESC LIMIT 1
     ) p ON true
     WHERE c.status = 'active'
@@ -137,7 +140,7 @@ export async function runSyncEmbeddings(): Promise<void> {
   }
 
   if (flags.minCompleteness !== undefined) {
-    querySql += ` AND c.completeness_score >= :minCompleteness`;
+    querySql += ` AND c.data_completeness_score >= :minCompleteness`;
     replacements.minCompleteness = flags.minCompleteness;
   }
 
@@ -146,7 +149,7 @@ export async function runSyncEmbeddings(): Promise<void> {
     replacements.streams = flags.streams;
   }
 
-  querySql += ` ORDER BY c.latest_nirf_rank ASC NULLS LAST, c.completeness_score DESC`;
+  querySql += ` ORDER BY c.latest_nirf_rank ASC NULLS LAST, c.data_completeness_score DESC`;
 
   if (flags.limit) {
     querySql += ` LIMIT :limit`;
@@ -165,7 +168,7 @@ export async function runSyncEmbeddings(): Promise<void> {
   const existingRows = await selectRows<{ college_id: string; data_hash: string }>(
     sequelize,
     existingSql,
-    { namespace: CF_VECTOR_NAMESPACE },
+    { namespace: CF_VECTOR_NAMESPACE_V2 },
   ).catch(() => []);
 
   const existingHashMap = new Map<string, string>();
@@ -231,7 +234,7 @@ export async function runSyncEmbeddings(): Promise<void> {
   // 7. Batch Embedding and Upserting with Retry/Backoff
   console.log(`\nStarting batch embedding for ${toUpsert.length} colleges...`);
   const batchSize = 25;
-  const modelName = process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-001';
+  const modelName = process.env.CF_EMBED_MODEL || process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-2';
   let processed = 0;
 
   for (let i = 0; i < toUpsert.length; i += batchSize) {
@@ -256,9 +259,9 @@ export async function runSyncEmbeddings(): Promise<void> {
       if (success && vector.length === CF_EMBEDDING_DIMENSIONS) {
         const upsertSql = `
           INSERT INTO cf_college_embeddings (
-            college_id, namespace, document_text, embedding, model, data_hash, metadata, updated_at
+            college_id, namespace, document_text, embedding, model, data_hash, metadata, created_at, updated_at
           ) VALUES (
-            :collegeId, :namespace, :docText, :vectorStr::vector, :model, :dataHash, :metadata::jsonb, NOW()
+            :collegeId, :namespace, :docText, :vectorStr::vector, :model, :dataHash, :metadata::jsonb, NOW(), NOW()
           )
           ON CONFLICT (college_id, namespace) DO UPDATE SET
             document_text = EXCLUDED.document_text,
@@ -271,7 +274,7 @@ export async function runSyncEmbeddings(): Promise<void> {
 
         await execStatement(sequelize, upsertSql, {
           collegeId: item.doc.college_id,
-          namespace: CF_VECTOR_NAMESPACE,
+          namespace: CF_VECTOR_NAMESPACE_V2,
           docText: item.doc.document_text,
           vectorStr: `[${vector.join(',')}]`,
           model: modelName,
