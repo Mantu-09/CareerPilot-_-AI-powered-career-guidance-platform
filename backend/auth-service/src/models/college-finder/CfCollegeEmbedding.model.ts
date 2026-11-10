@@ -72,7 +72,7 @@ CfCollegeEmbedding.init(
     model: {
       type: DataTypes.STRING(100),
       allowNull: false,
-      defaultValue: process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-001',
+      defaultValue: process.env.CF_EMBED_MODEL || 'gemini-embedding-2',
     },
     dataHash: {
       type: DataTypes.STRING(64),

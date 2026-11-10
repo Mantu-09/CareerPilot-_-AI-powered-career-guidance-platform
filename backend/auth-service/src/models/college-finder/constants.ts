@@ -15,7 +15,7 @@ export const CF_INSTITUTION_CATEGORIES = ['college', 'university', 'standalone']
 export type CfInstitutionCategory = typeof CF_INSTITUTION_CATEGORIES[number];
 
 // ── Degree levels ────────────────────────────────────────────
-export const CF_DEGREE_LEVELS = ['diploma', 'ug', 'pg', 'phd'] as const;
+export const CF_DEGREE_LEVELS = ['diploma', 'ug', 'pg', 'phd', 'integrated', 'fellowship'] as const;
 export type CfDegreeLevel = typeof CF_DEGREE_LEVELS[number];
 
 // ── Fee types ────────────────────────────────────────────────

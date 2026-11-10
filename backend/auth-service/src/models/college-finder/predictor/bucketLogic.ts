@@ -16,11 +16,17 @@ export type TrendDirection = 'up' | 'down' | 'flat' | 'insufficient_data';
 
 export interface PredictorInput {
   exam: string;
-  rank: number;
+  rank?: number;
+  score?: number;
+  rankKind?: 'rank' | 'score' | 'percentile';
+  categoryRank?: number | null;
   category: string;
   homeState: string;
   genderPool?: string;
   quota?: string | null;
+  stateQuota?: string;
+  homeUniversity?: string;
+  subReservations?: string[];
   preferredStreams?: string[];
   preferredStates?: string[];
   branchKeywords?: string[];
@@ -53,10 +59,14 @@ export interface RawCutoffRecord {
   gender_pool?: string | null;
   opening_rank?: number | null;
   closing_rank: number;
+  opening_score?: number | null;
+  closing_score?: number | null;
+  rank_kind?: string | null;
   source_id?: string;
   source_name: string;
   source_url?: string | null;
   verified_status: string;
+  rank_basis?: 'common_rank' | 'category_rank' | null;
 }
 
 export interface YearlyCutoff {
@@ -64,6 +74,9 @@ export interface YearlyCutoff {
   round: string | null;
   closing_rank: number;
   opening_rank?: number | null;
+  opening_score?: number | null;
+  closing_score?: number | null;
+  rank_kind?: string | null;
   quota?: string | null;
   seat_category?: string | null;
   gender_pool?: string | null;
@@ -100,6 +113,7 @@ export interface ProgrammePrediction {
   trend_description: string;
   how_we_calculated: string;
   closing_ranks: YearlyCutoff[];
+  rank_basis?: 'common_rank' | 'category_rank';
 }
 
 export interface PredictionSummary {
@@ -108,6 +122,9 @@ export interface PredictionSummary {
   total_safe: number;
   total_target: number;
   total_reach: number;
+  excluded_missing_category_rank?: number;
+  excluded_unknown_rank_basis?: number;
+  notices?: string[];
 }
 
 export interface GroupedPredictionResult {
@@ -138,6 +155,7 @@ export function classifyBucket(
   rank: number,
   closingRank: number,
   config: PredictorConfig = PREDICTOR_CONFIG,
+  rankBasisLabel: string = 'rank',
 ): BucketClassification {
   if (!closingRank || closingRank <= 0 || !rank || rank <= 0) {
     return {
@@ -157,7 +175,7 @@ export function classifyBucket(
     return {
       bucket: 'safe',
       ratio,
-      how_we_calculated: `Your rank ${formattedRank} is within 85% of closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)}), classifying this programme as Safe.`,
+      how_we_calculated: `Your ${rankBasisLabel} ${formattedRank} is within 85% of closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)}), classifying this programme as Safe.`,
       excluded: false,
     };
   }
@@ -166,7 +184,7 @@ export function classifyBucket(
     return {
       bucket: 'target',
       ratio,
-      how_we_calculated: `Your rank ${formattedRank} is close to closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} <= 1.05), classifying this programme as Target.`,
+      how_we_calculated: `Your ${rankBasisLabel} ${formattedRank} is close to closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} <= 1.05), classifying this programme as Target.`,
       excluded: false,
     };
   }
@@ -175,14 +193,70 @@ export function classifyBucket(
     return {
       bucket: 'reach',
       ratio,
-      how_we_calculated: `Your rank ${formattedRank} is slightly beyond closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} <= 1.25), classifying this programme as Reach (dependent on subsequent counseling rounds).`,
+      how_we_calculated: `Your ${rankBasisLabel} ${formattedRank} is slightly beyond closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} <= 1.25), classifying this programme as Reach (dependent on subsequent counseling rounds).`,
       excluded: false,
     };
   }
 
   return {
     ratio,
-    how_we_calculated: `Your rank ${formattedRank} exceeds 125% of closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} > 1.25). Excluded.`,
+    how_we_calculated: `Your ${rankBasisLabel} ${formattedRank} exceeds 125% of closing rank ${formattedClosing} (cutoff ratio ${ratio.toFixed(2)} > 1.25). Excluded.`,
+    excluded: true,
+  };
+}
+
+/**
+ * Classifies a score-based candidate programme (e.g. TNEA out of 200).
+ * In score-based systems: higher score = better merit (e.g. 200 is best).
+ */
+export function classifyBucketScore(
+  score: number,
+  closingScore: number,
+  scoreMax: number = 200,
+): BucketClassification {
+  if (closingScore === undefined || closingScore === null || score === undefined || score === null) {
+    return {
+      ratio: 0,
+      how_we_calculated: 'Invalid score or closing score value.',
+      excluded: true,
+    };
+  }
+
+  const scoreDiff = score - closingScore;
+  const formattedScore = score.toFixed(2);
+  const formattedClosing = closingScore.toFixed(2);
+  const ratio = closingScore > 0 ? Math.round((score / closingScore) * 100) / 100 : 1;
+
+  if (scoreDiff >= 1.5) {
+    return {
+      bucket: 'safe',
+      ratio,
+      how_we_calculated: `Your aggregate score ${formattedScore} is comfortably above the cutoff mark ${formattedClosing} (+${scoreDiff.toFixed(2)} pts), classifying this programme as Safe.`,
+      excluded: false,
+    };
+  }
+
+  if (scoreDiff >= -1.0) {
+    return {
+      bucket: 'target',
+      ratio,
+      how_we_calculated: `Your aggregate score ${formattedScore} is competitive with the cutoff mark ${formattedClosing} (${scoreDiff >= 0 ? '+' : ''}${scoreDiff.toFixed(2)} pts), classifying this programme as Target.`,
+      excluded: false,
+    };
+  }
+
+  if (scoreDiff >= -3.5) {
+    return {
+      bucket: 'reach',
+      ratio,
+      how_we_calculated: `Your aggregate score ${formattedScore} is within reach of the cutoff mark ${formattedClosing} (${scoreDiff.toFixed(2)} pts), classifying this programme as Reach.`,
+      excluded: false,
+    };
+  }
+
+  return {
+    ratio,
+    how_we_calculated: `Your aggregate score ${formattedScore} is below the cutoff mark ${formattedClosing} by ${Math.abs(scoreDiff).toFixed(2)} pts. Excluded.`,
     excluded: true,
   };
 }
@@ -414,8 +488,10 @@ export function groupAndBucketCutoffs(
   input: PredictorInput,
   config: PredictorConfig = PREDICTOR_CONFIG,
 ): GroupedPredictionResult {
-  // Group key: `${college_id}__${program_id || program_name.toLowerCase()}`
+  // Group key: `${college_id}__${program_id || program_name.toLowerCase()}__${rank_basis}`
   const groups = new Map<string, RawCutoffRecord[]>();
+  let excludedMissingCategoryRank = 0;
+  let excludedUnknownRankBasis = 0;
 
   for (const r of records) {
     if (!r.closing_rank || r.closing_rank <= 0) continue;
@@ -432,8 +508,21 @@ export function groupAndBucketCutoffs(
     // Filter by preferences
     if (!matchesPreferences(r.college_state, r.program_stream, r.program_name, input)) continue;
 
+    // Rank basis safety checks:
+    // 1. Exclude rows with unknown / NULL rank_basis
+    if (!r.rank_basis) {
+      excludedUnknownRankBasis++;
+      continue;
+    }
+
+    // 2. For category_rank rows, exclude if student did not supply a valid category rank
+    if (r.rank_basis === 'category_rank' && (!input.categoryRank || input.categoryRank <= 0)) {
+      excludedMissingCategoryRank++;
+      continue;
+    }
+
     const progKey = (r.program_id || r.program_name).trim().toLowerCase();
-    const key = `${r.college_id}__${progKey}`;
+    const key = `${r.college_id}__${progKey}__${r.rank_basis}`;
 
     if (!groups.has(key)) {
       groups.set(key, []);
@@ -460,10 +549,24 @@ export function groupAndBucketCutoffs(
     const latestYearRows = rows.filter((row) => row.year === latestYear);
     latestYearRows.sort((a, b) => extractRoundNumber(b.round) - extractRoundNumber(a.round));
     const primaryRecord = latestYearRows[0];
+    const isScore = primaryRecord.rank_kind === 'score';
     const primaryClosingRank = primaryRecord.closing_rank;
+    const primaryClosingScore = primaryRecord.closing_score;
+
+    const effectiveRank =
+      primaryRecord.rank_basis === 'category_rank'
+        ? Number(input.categoryRank)
+        : Number(input.rank);
+    const rankBasisLabel =
+      primaryRecord.rank_basis === 'category_rank'
+        ? 'Category Rank'
+        : 'Common Rank (CRL)';
 
     // Classify into bucket
-    const classification = classifyBucket(input.rank, primaryClosingRank, config);
+    const classification = isScore
+      ? classifyBucketScore(Number(input.score ?? input.rank), Number(primaryClosingScore ?? primaryClosingRank))
+      : classifyBucket(effectiveRank, primaryClosingRank, config, rankBasisLabel);
+
     if (classification.excluded || !classification.bucket) {
       continue;
     }
@@ -533,6 +636,7 @@ export function groupAndBucketCutoffs(
       trend_description: trendResult.description,
       how_we_calculated: classification.how_we_calculated,
       closing_ranks: closingRanksSummary,
+      rank_basis: primaryRecord.rank_basis || undefined,
     });
   }
 
@@ -558,6 +662,18 @@ export function groupAndBucketCutoffs(
     return a.college.name.localeCompare(b.college.name);
   });
 
+  const notices: string[] = [];
+  if (excludedMissingCategoryRank > 0) {
+    notices.push(
+      `Seat allocations for reserved categories (EWS, OBC-NCL, SC, ST) use Category Ranks according to official JoSAA rules. Provide your Category Rank to evaluate ${excludedMissingCategoryRank} category-specific cutoff records.`
+    );
+  }
+  if (excludedUnknownRankBasis > 0) {
+    notices.push(
+      `${excludedUnknownRankBasis} cutoff records with specialized or undefined rank basis (such as PwD sub-category ranks) were excluded to maintain prediction safety.`
+    );
+  }
+
   return {
     items: predictions,
     summary: {
@@ -566,6 +682,9 @@ export function groupAndBucketCutoffs(
       total_safe: totalSafe,
       total_target: totalTarget,
       total_reach: totalReach,
+      excluded_missing_category_rank: excludedMissingCategoryRank,
+      excluded_unknown_rank_basis: excludedUnknownRankBasis,
+      notices,
     },
   };
 }

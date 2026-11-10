@@ -1,3 +1,4 @@
+import fs from 'fs';
 import { Sequelize, Options } from 'sequelize';
 import dotenv from 'dotenv';
 import path from 'path';
@@ -5,6 +6,15 @@ import path from 'path';
 // Load env from backend root
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 dotenv.config();
+
+// Auto-load .env.dev when present (for safe isolated development and tests)
+const devEnvLocal = path.join(__dirname, '../../.env.dev');
+const devEnvRoot = path.join(__dirname, '../../../../.env.dev');
+if (fs.existsSync(devEnvLocal)) {
+  dotenv.config({ path: devEnvLocal, override: true });
+} else if (fs.existsSync(devEnvRoot)) {
+  dotenv.config({ path: devEnvRoot, override: true });
+}
 
 const isProduction = process.env.NODE_ENV === 'production';
 const useSQLite = process.env.USE_SQLITE === 'true';

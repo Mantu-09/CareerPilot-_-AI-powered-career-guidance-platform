@@ -36,28 +36,28 @@ interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'passwo
  * User Model
  */
 class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
-  public id!: string;
-  public email!: string;
-  public phone?: string;
-  public password!: string;
-  public role!: UserRole;
-  public status!: UserStatus;
-  public emailVerified!: boolean;
-  public phoneVerified!: boolean;
-  public emailOtp?: string;
-  public emailOtpExpiry?: Date;
-  public phoneOtp?: string;
-  public phoneOtpExpiry?: Date;
-  public passwordResetToken?: string;
-  public passwordResetExpiry?: Date;
-  public sessionVersion!: number;
-  public teacherVerified?: boolean;
-  public counselorVerified?: boolean;
-  public pgOwnerVerified?: boolean;
-  public lastLoginAt?: Date;
+  declare id: string;
+  declare email: string;
+  declare phone?: string;
+  declare password: string;
+  declare role: UserRole;
+  declare status: UserStatus;
+  declare emailVerified: boolean;
+  declare phoneVerified: boolean;
+  declare emailOtp?: string;
+  declare emailOtpExpiry?: Date;
+  declare phoneOtp?: string;
+  declare phoneOtpExpiry?: Date;
+  declare passwordResetToken?: string;
+  declare passwordResetExpiry?: Date;
+  declare sessionVersion: number;
+  declare teacherVerified?: boolean;
+  declare counselorVerified?: boolean;
+  declare pgOwnerVerified?: boolean;
+  declare lastLoginAt?: Date;
 
-  public readonly createdAt!: Date;
-  public readonly updatedAt!: Date;
+  declare readonly createdAt: Date;
+  declare readonly updatedAt: Date;
 
   /**
    * Hash password before saving

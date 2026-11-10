@@ -10,6 +10,7 @@
  */
 
 import { INDIAN_STATES_UTS, normalizeStateName, IndianStateUT } from './constants';
+import { CF_COMPLETENESS_V2_ENABLED } from '../../config/completenessWeights';
 
 export const DEFAULT_COMPLETENESS_INDEX_THRESHOLD = 40;
 export const MAX_SITEMAP_CHUNK_SIZE = 5000;
@@ -22,12 +23,18 @@ export const DEFAULT_SITE_BASE_URL = 'https://careerpilot.software';
  */
 export function isCollegeIndexable(
   completenessScore: number | null | undefined,
-  threshold: number = Number(process.env.CF_INDEX_COMPLETENESS_THRESHOLD || DEFAULT_COMPLETENESS_INDEX_THRESHOLD)
+  threshold: number = Number(process.env.CF_INDEX_COMPLETENESS_THRESHOLD || DEFAULT_COMPLETENESS_INDEX_THRESHOLD),
+  scoreOverallV2?: number | null,
 ): boolean {
-  if (completenessScore === null || completenessScore === undefined || isNaN(completenessScore)) {
+  // Phase 1 v2: use score_overall_v2 when flag is on and value is available
+  const effectiveScore =
+    CF_COMPLETENESS_V2_ENABLED && scoreOverallV2 != null
+      ? scoreOverallV2
+      : completenessScore;
+  if (effectiveScore === null || effectiveScore === undefined || isNaN(effectiveScore as number)) {
     return false;
   }
-  return completenessScore >= threshold;
+  return (effectiveScore as number) >= threshold;
 }
 
 /**

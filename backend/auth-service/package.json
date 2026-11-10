@@ -6,10 +6,13 @@
   "scripts": {
     "prebuild": "cd ../notes-service && npm install && npx tsc && cd ../accommodation-service && npm install && npx tsc && cd ../ai-service && npm install && npx tsc",
     "build": "tsc",
-    "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('../notes-service/dist','dist/notes-service',{recursive:true}); fs.cpSync('../accommodation-service/dist','dist/accommodation-service',{recursive:true}); fs.cpSync('../ai-service/dist','dist/ai-service',{recursive:true}); console.log('✅ All service dists copied');\"",
+    "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('../notes-service/dist','dist/notes-service',{recursive:true}); fs.cpSync('../accommodation-service/dist','dist/accommodation-service',{recursive:true}); fs.cpSync('../ai-service/dist','dist/ai-service',{recursive:true}); console.log('âœ… All service dists copied');\"",
     "dev": "nodemon --exec ts-node src/index.ts",
     "start": "node dist/index.js",
-    "test": "jest"
+    "test": "node test-runner.mjs",
+    "seed:sources": "tsx scripts/college-finder/seedSources.ts",
+    "seed:sources:dry": "tsx scripts/college-finder/seedSources.ts --dry-run",
+    "test:cf": "cd ../.. && npx tsx --test backend/auth-service/src/__tests__/college-finder/*.test.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1111.0",

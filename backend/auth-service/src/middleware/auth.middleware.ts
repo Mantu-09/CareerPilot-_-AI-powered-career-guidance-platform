@@ -44,7 +44,8 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
     ) as { userId: string; role: UserRole; email: string; sessionVersion?: number };
 
     const user = await User.findByPk(decoded.userId);
-    if (!user || decoded.sessionVersion !== user.sessionVersion) {
+    const userSessionVersion = user ? (user.sessionVersion ?? user.getDataValue('sessionVersion')) : null;
+    if (!user || decoded.sessionVersion !== userSessionVersion) {
       return res.status(401).json({
         success: false,
         message: 'Session is no longer valid. Please sign in again.',

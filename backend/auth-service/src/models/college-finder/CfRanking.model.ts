@@ -13,12 +13,13 @@ interface CfRankingAttributes {
   score: number | null;
   sourceId: string | null;
   verifiedStatus: CfVerifiedStatus;
+  isFixture?: boolean;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 type CfRankingCreationAttributes = Optional<CfRankingAttributes,
-  'id' | 'rankingBody' | 'rank' | 'rankBand' | 'score' | 'sourceId' | 'verifiedStatus'
+  'id' | 'rankingBody' | 'rank' | 'rankBand' | 'score' | 'sourceId' | 'verifiedStatus' | 'isFixture'
 >;
 
 export class CfRanking extends Model<CfRankingAttributes, CfRankingCreationAttributes> implements CfRankingAttributes {
@@ -32,6 +33,7 @@ export class CfRanking extends Model<CfRankingAttributes, CfRankingCreationAttri
   declare score: number | null;
   declare sourceId: string | null;
   declare verifiedStatus: CfVerifiedStatus;
+  declare isFixture: boolean;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -60,6 +62,12 @@ CfRanking.init(
       allowNull: false,
       defaultValue: 'official_source',
       validate: { isIn: [CF_VERIFIED_STATUSES as unknown as string[]] },
+    },
+    isFixture: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: false,
+      field: 'is_fixture',
     },
   },
   {
