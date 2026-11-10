@@ -14,7 +14,7 @@ export interface StateCutoffFileDescriptor {
   exam: string;
   stream: StateStream;
   year: number;
-  round: string; // e.g. "Round 1", "Round 2", "Round 3"
+  round: string; // Normalized round identifier, e.g. "1", "2", "3"
   filePath: string;
   url?: string;
   format: 'html' | 'pdf' | 'csv' | 'json';

@@ -23,9 +23,19 @@ async function withEnv(overrides: Record<string, string | undefined>, fn: () => 
     if (v === undefined) delete process.env[k];
     else process.env[k] = v;
   }
+  const origLog = console.log;
+  const origWarn = console.warn;
+  const origError = console.error;
+  // Silence verbose boot banners during unit tests to prevent Node 24 test-runner IPC serialization collisions
+  console.log = () => {};
+  console.warn = () => {};
+  console.error = () => {};
   try {
     await fn();
   } finally {
+    console.log = origLog;
+    console.warn = origWarn;
+    console.error = origError;
     for (const [k, v] of Object.entries(saved)) {
       if (v === undefined) delete process.env[k];
       else process.env[k] = v;

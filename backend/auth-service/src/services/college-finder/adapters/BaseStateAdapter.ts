@@ -110,10 +110,10 @@ export abstract class BaseStateAdapter implements IStateCounsellingAdapter {
         if (seenPaths.has(filePath)) continue;
         seenPaths.add(filePath);
 
-        let round = 'Round 1';
+        let round = '1';
         const roundMatch = f.match(/round[_-]?(\d+)/i) || f.match(/r(\d+)/i);
         if (roundMatch) {
-          round = `Round ${roundMatch[1]}`;
+          round = roundMatch[1];
         }
 
         const ext = path.extname(f).slice(1) as any;

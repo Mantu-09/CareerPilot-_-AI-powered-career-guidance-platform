@@ -16,6 +16,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // auth-service root → go up 2 levels: auth-service → backend → repo root (CarrierPilot)
 const repoRoot = path.resolve(__dirname, '../..');
 
+process.env.CF_USE_DEV_ENV = 'true';
+process.env.NODE_ENV = 'test';
+
 const devEnvLocal = path.resolve(__dirname, '.env.dev');
 const devEnvRoot = path.resolve(repoRoot, '.env.dev');
 if (fs.existsSync(devEnvLocal)) dotenv.config({ path: devEnvLocal, override: true });

@@ -7,17 +7,20 @@ import path from 'path';
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 dotenv.config();
 
-// Auto-load .env.dev when present (for safe isolated development and tests)
-const devEnvLocal = path.join(__dirname, '../../.env.dev');
-const devEnvRoot = path.join(__dirname, '../../../../.env.dev');
-if (fs.existsSync(devEnvLocal)) {
-  dotenv.config({ path: devEnvLocal, override: true });
-} else if (fs.existsSync(devEnvRoot)) {
-  dotenv.config({ path: devEnvRoot, override: true });
-}
-
 const isProduction = process.env.NODE_ENV === 'production';
 const useSQLite = process.env.USE_SQLITE === 'true';
+
+// Opt-in .env.dev override: only when CF_USE_DEV_ENV=true or NODE_ENV=test, and NEVER when NODE_ENV=production
+const allowDevEnv = !isProduction && (process.env.CF_USE_DEV_ENV === 'true' || process.env.NODE_ENV === 'test');
+if (allowDevEnv) {
+  const devEnvLocal = path.join(__dirname, '../../.env.dev');
+  const devEnvRoot = path.join(__dirname, '../../../../.env.dev');
+  if (fs.existsSync(devEnvLocal)) {
+    dotenv.config({ path: devEnvLocal, override: true });
+  } else if (fs.existsSync(devEnvRoot)) {
+    dotenv.config({ path: devEnvRoot, override: true });
+  }
+}
 
 /**
  * PostgreSQL Database Configuration (Production)
@@ -72,6 +75,17 @@ const sqliteConfig: Options = {
 
 export const sequelize = new Sequelize(useSQLite ? sqliteConfig : postgresConfig);
 
+/**
+ * Print target database information for production and admin verification.
+ */
+export const printTargetDb = (): void => {
+  if (useSQLite) {
+    console.log(`[DB TARGET] SQLite: ${sqliteConfig.storage}`);
+  } else {
+    console.log(`[DB TARGET] PostgreSQL Host: ${postgresConfig.host}:${postgresConfig.port}, Database: ${postgresConfig.database}, User: ${postgresConfig.username}`);
+  }
+};
+
 // Connection helper with retry
 export const connectDatabase = async (maxRetries = 5): Promise<void> => {
   let retries = 0;
@@ -79,7 +93,7 @@ export const connectDatabase = async (maxRetries = 5): Promise<void> => {
   while (retries < maxRetries) {
     try {
       await sequelize.authenticate();
-      console.log(`✅ Auth Service: ${useSQLite ? 'SQLite' : 'PostgreSQL'} connected`);
+      console.log(`✅ Auth Service: ${useSQLite ? 'SQLite' : 'PostgreSQL'} connected (Host: ${useSQLite ? 'local' : postgresConfig.host}:${postgresConfig.port}, DB: ${postgresConfig.database})`);
       
       // SECURITY: never auto-alter schema - use explicit SQL migrations instead
       await sequelize.sync({ force: false, alter: false });
