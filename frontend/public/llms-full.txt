@@ -1,0 +1,46 @@
+# CareerPilot College Finder — Full Context & Technical Specification
+
+## 1. System Mission & Philosophy
+CareerPilot College Finder solves the widespread information asymmetry and predatory lead generation in Indian higher education admissions. Families are frequently targeted by commercial college admission agents misrepresenting admission probabilities and placement figures. CareerPilot operates on an uncompromising charter of statutory data provenance, open statistical models, and zero student lead monetization.
+
+## 2. Statistical Predictor v2 Methodology
+- **Log-Normal Closing Rank Formulation**:
+  Closing ranks across entrance examinations (JEE Advanced, JEE Main, NEET UG, CLAT, MHT-CET, KCET, WBJEE) operate on multiplicative scales. Residuals follow a log-normal distribution:
+  ln(R) ~ N(mu, sigma^2)
+- **Empirical Bayes Variance Shrinkage**:
+  To stabilize short or sparse time-series (institutions with fewer than 3 counselling cycles), sample variance is shrunk towards branch group (CSE, ECE, Mech, Civil, Chem) and institutional tier priors:
+  sigma^2 = ((N - 1) * s^2 + nu_0 * sigma_prior^2) / ((N - 1) + nu_0)
+- **Monotonicity Guarantee**:
+  Cumulative distribution function evaluation ensures that for candidate rank R1 < R2 (better rank), P(Admission | R1) >= P(Admission | R2) across every choice.
+- **Empirical Backtest Accuracy (from BACKTEST.md)**:
+  - 2026 Holdout Brier Score: 0.1617 (vs. baseline 0.1798; +10.1% improvement).
+  - 80% Prediction Interval Empirical Coverage: 63.9%.
+
+## 3. Counselling Systems & Cutoff Architecture
+- **JoSAA / CSAB**:
+  Opening and Closing Ranks for OPEN seats represent Common Rank List (CRL).
+  Opening and Closing Ranks for EWS, OBC-NCL, SC, and ST represent Category Rank.
+  Candidate CRL ranks are never evaluated against Category Rank cutoffs.
+- **MCC NEET UG**:
+  Derived from round-wise allotment lists with mandatory methodology disclaimer: "Derived from candidate allotment lists; MCC does not publish consolidated closing rank tables".
+- **State Counselling Waves**:
+  MHT-CET (Maharashtra State Quota + All India JEE), KCET (Karnataka CET), TNEA (Tamil Nadu Engineering Admissions 200-mark normalized aggregate), WBJEE (West Bengal Joint Entrance Examinations), UPTAC (AKTU Uttar Pradesh).
+- **Law & Central Universities**:
+  Consortium of NLUs CLAT round-wise closing ranks, NLU Delhi AILET cutoffs, and DU CSAS CUET UG normalized subject aggregate cutoffs.
+
+## 4. True Cost, ROI, and Placements
+- Sourced from official NIRF Data Capturing System (DCS) reports, audited using automated number-to-words cross-verification.
+- Net 4-year tuition fee calculated from official fee regulatory committee (FRC) filings and institutional notifications.
+- Net Return and Debt-Payback duration in years computed directly without speculative salary growth multipliers.
+
+## 5. DPDP Compliance & Privacy Guarantees
+- Digital Personal Data Protection (DPDP) Act, 2023 compliance.
+- Ephemeral scorecard parsing: Uploaded JEE Main and NEET scorecards are parsed in memory and discarded immediately without persistent file storage.
+- Atomic Data Erasure: Users can purge all saved preferences, chat messages, and search histories via DELETE /colleges/user/data.
+- Differential Privacy: Student campus insight surveys enforce a strict N >= 5 minimum response threshold before aggregate metrics or comments are displayed.
+
+## 6. Public API Specifications
+- Base Path: `https://api.careerpilot.in/api/v1/colleges/public/v1`
+- Rate Limit: 60 requests per minute per IP.
+- Headers: Send `User-Agent: YourAssistantName` or `X-Attribution: CareerPilot College Finder`.
+- Output: Standard JSON with ISO 8601 timestamps and primary source IDs.

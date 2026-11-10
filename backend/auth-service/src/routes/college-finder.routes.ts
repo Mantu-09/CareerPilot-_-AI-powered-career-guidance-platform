@@ -19,7 +19,15 @@ import * as CfAdminCrudController from '../controllers/college-finder/cfAdminCru
 import * as CfAdvisorController from '../controllers/college-finder/cfAdvisor.controller';
 import * as CfSmartSearchController from '../controllers/college-finder/cfSmartSearch.controller';
 import { CfPredictorController } from '../controllers/college-finder/cfPredictor.controller';
+import { CfCounsellingController } from '../controllers/college-finder/cfCounselling.controller';
 import { CfChatController } from '../controllers/college-finder/cfChat.controller';
+import { CfTrustReceiptController } from '../controllers/college-finder/cfTrustReceipt.controller';
+import * as CfClaimController from '../controllers/college-finder/cfClaim.controller';
+import { CfRecognitionController } from '../controllers/college-finder/cfRecognition.controller';
+import * as CfRoiController from '../controllers/college-finder/cfRoi.controller';
+import { CfManagementController } from '../controllers/college-finder/cfManagement.controller';
+import { CfActionabilityController } from '../controllers/college-finder/cfActionability.controller';
+import * as CfLaunchHardeningController from '../controllers/college-finder/cfLaunchHardening.controller';
 import { cfCsvUpload } from '../middleware/cfUpload.middleware';
 import { authenticate, authorize, AuthRequest } from '../middleware/auth.middleware';
 import { UserRole } from '../types';
@@ -47,6 +55,7 @@ import {
   advisorPreferencesSchema,
   smartSearchQuerySchema,
   predictorInputSchema,
+  predictorScenarioSchema,
   advisorChatSchema,
   conversationParamSchema,
   adminCreateCollegeSchema,
@@ -83,6 +92,13 @@ router.get(
   ['/colleges/filters', '/facets'],
   cfPublicLimiter,
   CollegeFinderController.getFilterOptions,
+);
+
+// 2b. Phase 6: Specialisation 'Offers' Facets with live counts
+router.get(
+  ['/colleges/facets/offers', '/facets/offers'],
+  cfPublicLimiter,
+  CfClaimController.getOffersFacets,
 );
 
 // 3. Multi-college comparison matrix (MUST precede :slugOrId to prevent shadowing)
@@ -195,6 +211,14 @@ router.post(
   CfAdvisorController.getRecommendations,
 );
 
+// 4b. Scorecard & Rank Card Multimodal Extraction (Phase 12 Task 8)
+router.post(
+  ['/colleges/scorecard/parse', '/scorecard/parse'],
+  cfAdvisorLimiter,
+  optionalAuthenticate,
+  CfAdvisorController.parseScorecard,
+);
+
 // 5. Tool-using, streaming College Advisor Chat (Prompt 9)
 router.post(
   ['/colleges/college-advisor/chat', '/college-advisor/chat'],
@@ -258,6 +282,15 @@ router.get(
 const adminRoles = [UserRole.SUPER_ADMIN, UserRole.PLATFORM_ADMIN, UserRole.CONTENT_MANAGER];
 const superAdminRoles = [UserRole.SUPER_ADMIN, UserRole.PLATFORM_ADMIN];
 
+// AI Model Health (Phase 0 Task B) — real live call to each configured model
+router.get(
+  ['/admin/health/ai', '/colleges/admin/health/ai'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...superAdminRoles),
+  CfAdvisorController.getAiModelHealth,
+);
+
 // Admin Observability & Cost Metrics (Prompt 13 Requirement 4)
 router.get(
   ['/admin/observability', '/colleges/admin/observability'],
@@ -292,6 +325,145 @@ router.delete(
   authorize(...superAdminRoles),
   CollegeFinderController.deleteCollege,
 );
+
+
+// ==========================================
+// Phase 6: Claim-Your-College & AICTE Admin Endpoints
+// ==========================================
+
+// Public submitter claim endpoint (with institutional domain verification)
+router.post(
+  ['/colleges/:id/claim', '/:id/claim'],
+  cfShortlistLimiter,
+  CfClaimController.submitClaim,
+);
+
+// Admin review & approval endpoints
+router.get(
+  ['/admin/claims', '/colleges/admin/claims'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfClaimController.listClaims,
+);
+
+router.post(
+  ['/admin/claims/:id/approve', '/colleges/admin/claims/:id/approve'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfClaimController.approveClaim,
+);
+
+router.post(
+  ['/admin/claims/:id/reject', '/colleges/admin/claims/:id/reject'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfClaimController.rejectClaim,
+);
+
+// ==========================================
+// Phase 7: Accreditation & Scam Shield Endpoints
+// ==========================================
+
+// Public Verification Endpoint (supports collegeId, name, or brochure text)
+router.get(
+  ['/verify', '/colleges/verify'],
+  cfPublicLimiter,
+  CfRecognitionController.verify,
+);
+
+router.post(
+  ['/verify', '/colleges/verify'],
+  cfPublicLimiter,
+  CfRecognitionController.verify,
+);
+
+// Public College Accreditations Detail
+router.get(
+  ['/colleges/:id/accreditations', '/:id/accreditations'],
+  cfPublicLimiter,
+  CfRecognitionController.getCollegeAccreditations,
+);
+
+// Public Corrections Submission (48-hour response SLA)
+router.post(
+  ['/corrections', '/colleges/corrections'],
+  cfPublicLimiter,
+  CfRecognitionController.submitCorrection,
+);
+
+// Admin Corrections Queue
+router.get(
+  ['/admin/corrections', '/colleges/admin/corrections'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfRecognitionController.listCorrections,
+);
+
+// Admin Resolve Correction
+router.post(
+  ['/admin/corrections/:id/resolve', '/colleges/admin/corrections/:id/resolve'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfRecognitionController.resolveCorrection,
+);
+
+// ==========================================
+// Phase 8: True Cost, Fees, Placements & ROI Endpoints
+// ==========================================
+
+// Public College Fees Detail
+router.get(
+  ['/colleges/:id/fees', '/:id/fees'],
+  cfPublicLimiter,
+  CfRoiController.getCollegeFeesHandler,
+);
+
+// Public College Placements Detail
+router.get(
+  ['/colleges/:id/placements', '/:id/placements'],
+  cfPublicLimiter,
+  CfRoiController.getCollegePlacementsHandler,
+);
+
+// Public College ROI Analysis & Loan Calculator
+router.get(
+  ['/colleges/:id/roi', '/:id/roi'],
+  cfPublicLimiter,
+  CfRoiController.getCollegeRoiHandler,
+);
+
+// Admin Submit Fee Document for Review
+router.post(
+  ['/admin/fees/submit', '/colleges/admin/fees/submit'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfRoiController.submitFeeDocumentHandler,
+);
+
+// Admin List Pending Fee Submissions
+router.get(
+  ['/admin/fees/pending', '/colleges/admin/fees/pending'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfRoiController.listPendingFeesHandler,
+);
+
+// Admin Review Fee Submission (Approve / Reject)
+router.post(
+  ['/admin/fees/:id/review', '/colleges/admin/fees/:id/review'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfRoiController.reviewFeeHandler,
+);
+
 
 // ── Bulk CSV Import Endpoints ─────────────────────────────────────────────────
 
@@ -504,6 +676,237 @@ router.post(
   CfPredictorController.predictColleges,
 );
 
+// 3. What-if Scenario Simulator (Predictor v2)
+router.post(
+  ['/colleges/predictor/scenarios', '/predictor/scenarios'],
+  cfPredictorLimiter,
+  validate({ body: predictorScenarioSchema }),
+  CfPredictorController.simulateScenarios,
+);
+
+// ==========================================
+// Management Profile-Fit Endpoints (Phase 10)
+// ==========================================
+router.get(
+  ['/colleges/management/profiles', '/management/profiles'],
+  cfPublicLimiter,
+  CfManagementController.getProfiles,
+);
+router.post(
+  ['/colleges/management/profile-fit', '/management/profile-fit'],
+  cfPredictorLimiter,
+  CfManagementController.evaluateProfileFit,
+);
+
+// ==========================================
+// Phase 11: Actionability & Verified Voices Endpoints
+// ==========================================
+
+// 1. Official Links & Link Health
+router.get(
+  '/colleges/links/health',
+  cfPublicLimiter,
+  CfActionabilityController.getLinkHealth,
+);
+router.get(
+  ['/colleges/:id/official-links', '/:id/official-links'],
+  cfPublicLimiter,
+  CfActionabilityController.getOfficialLinks,
+);
+
+// 2. Counselling Hubs
+router.get(
+  ['/colleges/counselling/hubs', '/counselling/hubs'],
+  cfPublicLimiter,
+  CfActionabilityController.listCounsellingHubs,
+);
+router.get(
+  ['/colleges/counselling/hubs/:system', '/counselling/hubs/:system'],
+  cfPublicLimiter,
+  CfActionabilityController.getCounsellingHub,
+);
+
+// 3. Campus & Infrastructure
+router.get(
+  '/colleges/campus/stats',
+  cfPublicLimiter,
+  CfActionabilityController.getCampusStats,
+);
+router.get(
+  ['/colleges/:id/campus', '/:id/campus'],
+  cfPublicLimiter,
+  CfActionabilityController.getCampusInfrastructure,
+);
+router.post(
+  ['/colleges/:id/campus', '/:id/campus'],
+  cfShortlistLimiter,
+  authenticate,
+  CfActionabilityController.recordCampusInfrastructure,
+);
+
+// 4. MentorConnect Read-Only Integration
+router.get(
+  '/colleges/mentors/coverage',
+  cfPublicLimiter,
+  CfActionabilityController.getMentorCoverage,
+);
+router.get(
+  ['/colleges/:id/mentors', '/:id/mentors'],
+  cfPublicLimiter,
+  CfActionabilityController.getCollegeMentors,
+);
+
+// 5. Verified Student Insights
+router.get(
+  ['/colleges/:id/insights', '/:id/insights'],
+  cfPublicLimiter,
+  CfActionabilityController.getCollegeInsights,
+);
+router.post(
+  ['/colleges/:id/insights', '/:id/insights'],
+  cfShortlistLimiter,
+  authenticate,
+  CfActionabilityController.submitInsight,
+);
+router.post(
+  '/colleges/insights/:insightId/report',
+  cfPublicLimiter,
+  CfActionabilityController.reportInsight,
+);
+router.patch(
+  '/admin/colleges/insights/:insightId/moderate',
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfActionabilityController.moderateInsight,
+);
+router.post(
+  '/admin/colleges/insights/:insightId/takedown',
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfActionabilityController.takedownInsight,
+);
+router.get(
+  '/admin/colleges/insights/queue',
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfActionabilityController.getModerationQueue,
+);
+
+// 6. Application Deadlines
+router.get(
+  '/colleges/deadlines/upcoming',
+  cfPublicLimiter,
+  CfActionabilityController.listUpcomingDeadlines,
+);
+router.get(
+  ['/colleges/:id/deadlines', '/:id/deadlines'],
+  cfPublicLimiter,
+  CfActionabilityController.getCollegeDeadlines,
+);
+
+// ==========================================
+// Counselling Copilot Endpoints (Phase 5)
+// ==========================================
+
+// 1. Student Counselling Profile
+router.get(
+  ['/colleges/counselling/profile', '/counselling/profile'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.getProfile,
+);
+router.put(
+  ['/colleges/counselling/profile', '/counselling/profile'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.updateProfile,
+);
+
+// 2. Choice List Optimizer
+router.post(
+  ['/colleges/counselling/optimize', '/counselling/optimize'],
+  cfPredictorLimiter,
+  CfCounsellingController.optimizeChoices,
+);
+
+// 3. Saved Choice Lists Management
+router.post(
+  ['/colleges/counselling/choice-lists', '/counselling/choice-lists'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.saveChoiceList,
+);
+router.get(
+  ['/colleges/counselling/choice-lists', '/counselling/choice-lists'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.listChoiceLists,
+);
+router.get(
+  ['/colleges/counselling/choice-lists/:id', '/counselling/choice-lists/:id'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.getChoiceList,
+);
+router.delete(
+  ['/colleges/counselling/choice-lists/:id', '/counselling/choice-lists/:id'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.deleteChoiceList,
+);
+
+// 4. Monte Carlo Outcome Simulation
+router.post(
+  ['/colleges/counselling/choice-lists/:id/simulate', '/counselling/choice-lists/:id/simulate'],
+  cfPredictorLimiter,
+  CfCounsellingController.simulateChoiceList,
+);
+
+// 5. Plain CSV & Printable Worksheet Export
+router.get(
+  ['/colleges/counselling/choice-lists/:id/export', '/counselling/choice-lists/:id/export'],
+  cfPublicLimiter,
+  CfCounsellingController.exportChoiceList,
+);
+
+// 6. Round Strategy Advisor (Freeze, Float, Slide)
+router.post(
+  ['/colleges/counselling/strategy', '/counselling/strategy'],
+  cfPredictorLimiter,
+  CfCounsellingController.adviseRoundStrategy,
+);
+
+// 7. Counselling Timeline Events & Calendar Export
+router.get(
+  ['/colleges/counselling/events', '/counselling/events'],
+  cfPublicLimiter,
+  CfCounsellingController.listEvents,
+);
+router.get(
+  ['/colleges/counselling/events/export-ics', '/counselling/events/export-ics'],
+  cfPublicLimiter,
+  CfCounsellingController.exportIcsCalendar,
+);
+
+// 8. Deadline Alert Subscription (Email + Web Push with DPDP consent)
+router.post(
+  ['/colleges/counselling/alerts/subscribe', '/counselling/alerts/subscribe'],
+  cfShortlistLimiter,
+  authenticate,
+  CfCounsellingController.subscribeAlerts,
+);
+
+// 9. Official Documents Checklist
+router.get(
+  ['/colleges/counselling/documents', '/counselling/documents'],
+  cfPublicLimiter,
+  CfCounsellingController.getDocuments,
+);
+
+
 // ==========================================
 // Sitemaps (Prompt 12)
 // ==========================================
@@ -532,6 +935,99 @@ router.get(
   cfPublicLimiter,
   validate({ query: searchQuerySchema }),
   CollegeFinderController.searchColleges,
+);
+
+// ── Phase 1: Trust Receipt (public, rate-limited) ─────────────────────────
+// GET /api/v1/cf/facts/:table/:id/receipt
+router.get(
+  '/facts/:table/:id/receipt',
+  cfPublicLimiter,
+  CfTrustReceiptController.getFactReceipt,
+);
+
+// ── Phase 1: Freshness Dashboard (admin) ──────────────────────────────────
+router.get(
+  ['/admin/health/freshness', '/colleges/admin/health/freshness'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  async (req: Request, res: Response) => {
+    try {
+      const { selectRows } = await import('../models/college-finder/db-helpers');
+      const seq = (await import('../config/database')).default;
+      const sql = `SELECT college_id, college_name, domain, latest_retrieved_at, staleness_band, row_count
+                   FROM cf_data_freshness
+                   ORDER BY college_name, domain`;
+      const rows = await selectRows(seq, sql, {});
+      res.json({ freshness: rows, generatedAt: new Date().toISOString() });
+    } catch (err: any) {
+      res.status(500).json({ error: 'server_error', message: err.message });
+    }
+  },
+);
+
+// ── Phase 13: Transparency Report (public, rate-limited) ──────────────────
+router.get(
+  ['/colleges/transparency', '/transparency', '/data-and-methods'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getTransparencyReport,
+);
+
+// ── Phase 13: Dynamic XML Sitemap ─────────────────────────────────────────
+router.get(
+  ['/colleges/sitemap.xml', '/sitemap.xml'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getSitemapXml,
+);
+
+// ── Phase 13: Freshness Dashboard & Alerts (admin) ────────────────────────
+router.get(
+  ['/admin/freshness', '/colleges/admin/freshness'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfLaunchHardeningController.getAdminFreshnessDashboard,
+);
+
+router.post(
+  ['/admin/freshness/check', '/colleges/admin/freshness/check'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfLaunchHardeningController.triggerAdminFreshnessCheck,
+);
+
+router.post(
+  ['/admin/freshness/alerts/:id/resolve', '/colleges/admin/freshness/alerts/:id/resolve'],
+  cfAdminLimiter,
+  authenticate,
+  authorize(...adminRoles),
+  CfLaunchHardeningController.resolveAdminFreshnessAlert,
+);
+
+// ── Phase 13: Public Read-Only API for AI Assistants & Researchers ─────────
+router.get(
+  ['/public/v1/colleges', '/colleges/public/v1/colleges'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getPublicColleges,
+);
+
+router.get(
+  ['/public/v1/colleges/:slugOrId', '/colleges/public/v1/colleges/:slugOrId'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getPublicCollegeDetail,
+);
+
+router.get(
+  ['/public/v1/colleges/:slugOrId/cutoffs', '/colleges/public/v1/colleges/:slugOrId/cutoffs'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getPublicCollegeCutoffs,
+);
+
+router.get(
+  ['/public/v1/sources', '/colleges/public/v1/sources'],
+  cfPublicLimiter,
+  CfLaunchHardeningController.getPublicSources,
 );
 
 // 5. Full college profile (lookup by slug, aisheCode, or UUID)

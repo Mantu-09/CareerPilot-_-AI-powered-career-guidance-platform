@@ -1,0 +1,35 @@
+# CareerPilot College Finder
+
+> Authoritative, algorithmic, and neutral higher education counselling intelligence for Indian students and families.
+
+## Overview
+CareerPilot College Finder is an independent decision platform providing verified cutoffs, true cost ROI, statutory accreditations, and log-normal predictive admissions modeling for Indian engineering, medical, management, law, and central university admissions.
+
+- **Canonical URL**: https://careerpilot.in/colleges
+- **Transparency & Neutrality Charter**: https://careerpilot.in/colleges/data-and-methods
+- **API Documentation**: https://careerpilot.in/colleges/public/v1/sources
+
+## Neutrality Charter & Data Invariants
+1. **Zero Paid Rankings**: Institutions cannot pay to alter their rank, visibility, or admission probability.
+2. **Zero Student Lead Selling**: Student contact info, ranks, and test scores are never sold or shared with commercial lead aggregators or private college sales desks.
+3. **Deterministic Expected-Utility Choice Lists**: Recommendations follow open mathematical formulas based on candidate preferences and historical cutoffs.
+4. **Primary Sourced**: Every cutoff carries source authority, round number, academic year, and SHA-256 document checksum.
+
+## Key Statutory Data Sources
+- **AISHE**: Ministry of Education master institution codes (`C-12345`, `U-0123`).
+- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026).
+- **MCC**: NEET UG All India Quota, Central Universities, and Deemed University cutoffs.
+- **NIRF**: Official ranking parameters and DCS placement salary disclosures.
+- **AICTE**: Approved intakes, degree programs, and Extension of Approval (EoA) filings.
+- **NAAC & NBA**: Institutional CGPA, legacy grades, and program accreditation validity.
+- **CLAT & AILET**: National Law University round-wise closing ranks.
+- **CUET UG / DU CSAS**: Common University Entrance Test normalized allotment cutoffs.
+
+## Read-Only Public API
+AI assistants, researchers, and developers may query verified government cutoffs and college metadata via our rate-limited public API (60 req/min):
+- `GET /api/v1/colleges/public/v1/colleges`: Search and filter colleges
+- `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}`: College profile and stats
+- `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}/cutoffs`: Historical closing ranks
+- `GET /api/v1/colleges/public/v1/sources`: Registered primary data sources and freshness
+
+*Attribution requirement: Pass header `User-Agent` or `X-Attribution: CareerPilot College Finder`.*
