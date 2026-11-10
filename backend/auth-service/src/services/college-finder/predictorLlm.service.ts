@@ -251,7 +251,7 @@ export async function generatePredictorAdvice(
   // 2. Attempt Google Gemini REST API
   if (geminiApiKey) {
     try {
-      const model = process.env.CF_LLM_MODEL || 'gemini-2.0-flash';
+      const model = process.env.CF_LLM_MODEL || 'gemini-3.6-flash';
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${geminiApiKey}`;
 
       const payload = {
