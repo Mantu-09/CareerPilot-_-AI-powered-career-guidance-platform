@@ -94,3 +94,19 @@ jobs:
             echo "Review these files manually."
             # Note: not failing here to avoid false positives from process.env usage
           fi
+
+  # ─── DB Safety Gate Verification ──────────────────────────────────────────
+  verify-db-safety-gate:
+    name: Verify DB Safety Gate Coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install dependencies
+        working-directory: backend/auth-service
+        run: npm ci --prefer-offline 2>/dev/null || npm install
+      - name: Run CI DB Gate Verification Test
+        run: npx tsx --test backend/auth-service/src/__tests__/college-finder/ciDbGateCheck.test.ts
+

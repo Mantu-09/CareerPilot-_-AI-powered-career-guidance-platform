@@ -51,8 +51,8 @@ test('CF_INSTITUTION_CATEGORIES has 3 entries', () => {
   assert.equal(CF_INSTITUTION_CATEGORIES.length, 3);
 });
 
-test('CF_DEGREE_LEVELS has 4 entries', () => {
-  assert.equal(CF_DEGREE_LEVELS.length, 4);
+test('CF_DEGREE_LEVELS has 6 entries', () => {
+  assert.equal(CF_DEGREE_LEVELS.length, 6);
 });
 
 test('CF_FEE_TYPES has 4 entries', () => {

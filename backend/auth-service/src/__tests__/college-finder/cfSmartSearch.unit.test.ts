@@ -232,6 +232,36 @@ describe('4. Vector / Pinecone-Down Fallback to SQL-Only Mode', () => {
     assert.strictEqual(res.mode, 'hybrid');
     assert.strictEqual(res.collegeIds.length, 2);
   });
+
+  it('Phase 0 Task B: when college-finder-v2 namespace is completely empty, falls back cleanly to SQL filtering and never returns a blank or broken response', async () => {
+    const mockSql: RankedCandidate[] = [
+      { college_id: 'col-iitb', name: 'IIT Bombay', state: 'Maharashtra', latest_nirf_rank: 3 },
+      { college_id: 'col-iitd', name: 'IIT Delhi', state: 'Delhi', latest_nirf_rank: 2 },
+    ];
+    const emptyV2VectorResults: RankedCandidate[] = [];
+
+    const parsed: ParsedCollegeQuery = {
+      states: ['Maharashtra'],
+      keywords: ['Engineering'],
+      intent: 'find_colleges',
+    };
+
+    const res = await executeHybridSearch('Engineering college in Maharashtra', parsed, {
+      mockSqlCandidates: mockSql,
+      mockVectorCandidates: emptyV2VectorResults,
+    });
+
+    assert.ok(res !== null && res !== undefined, 'Response must never be null/undefined');
+    assert.strictEqual(typeof res, 'object');
+    assert.strictEqual(res.mode, 'sql_only');
+    assert.ok(Array.isArray(res.collegeIds), 'collegeIds must be an array');
+    assert.strictEqual(res.collegeIds.length, 2);
+    assert.strictEqual(res.collegeIds[0], 'col-iitb');
+    assert.strictEqual(res.mergedRanks.length, 2);
+    assert.strictEqual(res.mergedRanks[0].sql_rank, 1);
+    assert.strictEqual(res.mergedRanks[0].semantic_rank, null);
+    assert.ok(res.mergedRanks[0].rrf_score > 0, 'RRF score must be positive number');
+  });
 });
 
 // ── 5. PROMPT INJECTION DEFENSE IN SEARCH QUERIES ─────────────────────────────

@@ -300,7 +300,7 @@ describe('College Advisor Chat — Offline Unit Tests (Prompt 9)', () => {
   // ── 11. TOOL DEFINITIONS ───────────────────────────────────────────────────
 
   describe('11. Tool Definitions Contract', () => {
-    it('verifies all 6 required tools are defined with schema', () => {
+    it('verifies all 9 required tools are defined with schema', () => {
       const toolNames = ADVISOR_TOOL_DEFINITIONS.map((t) => t.name);
       assert.ok(toolNames.includes('search_colleges'));
       assert.ok(toolNames.includes('get_college'));
@@ -308,7 +308,10 @@ describe('College Advisor Chat — Offline Unit Tests (Prompt 9)', () => {
       assert.ok(toolNames.includes('predict_admission'));
       assert.ok(toolNames.includes('shortlist_add'));
       assert.ok(toolNames.includes('shortlist_list'));
-      assert.strictEqual(toolNames.length, 6);
+      assert.ok(toolNames.includes('check_recognition'));
+      assert.ok(toolNames.includes('get_placements'));
+      assert.ok(toolNames.includes('get_roi'));
+      assert.strictEqual(toolNames.length, 9);
     });
   });
 });

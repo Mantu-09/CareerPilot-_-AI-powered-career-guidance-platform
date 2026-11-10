@@ -20,6 +20,13 @@ import path from 'path';
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
+import fs from 'fs';
+const testDevEnv = path.join(__dirname, '../../../.env.dev');
+const testDevEnvRoot = path.join(__dirname, '../../../../.env.dev');
+if (fs.existsSync(testDevEnv)) dotenv.config({ path: testDevEnv, override: true });
+else if (fs.existsSync(testDevEnvRoot)) dotenv.config({ path: testDevEnvRoot, override: true });
+
+
 import { selectRows, execStatement, assertAllowedDb } from '../../models/college-finder/db-helpers';
 
 let totalTests = 0;

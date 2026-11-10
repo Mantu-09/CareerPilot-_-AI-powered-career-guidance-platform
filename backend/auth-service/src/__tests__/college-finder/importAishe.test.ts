@@ -23,6 +23,12 @@ import dotenv from 'dotenv';
 dotenv.config({ path: path.join(__dirname, '../../../../.env') });
 dotenv.config({ path: path.join(__dirname, '../../../.env') });
 
+const testDevEnv = path.join(__dirname, '../../../.env.dev');
+const testDevEnvRoot = path.join(__dirname, '../../../../.env.dev');
+if (fs.existsSync(testDevEnv)) dotenv.config({ path: testDevEnv, override: true });
+else if (fs.existsSync(testDevEnvRoot)) dotenv.config({ path: testDevEnvRoot, override: true });
+
+
 // CF_DB_BOOTSTRAP must be set before any CF model imports
 process.env.CF_DB_BOOTSTRAP = 'true';
 
@@ -422,6 +428,7 @@ async function runUnitTests() {
     const reader = new (ExcelJS.stream.xlsx.WorkbookReader as any)(fp, {
       entries: 'emit', sharedStrings: 'cache', hyperlinks: 'ignore', styles: 'ignore', worksheets: 'emit'
     });
+    reader.model = { sheets: [] };
 
     function colKey(raw: string) { return String(raw).trim().toLowerCase().replace(/[^a-z0-9]/g, ''); }
     const patterns: Array<[RegExp, string]> = [
@@ -450,9 +457,10 @@ async function runUnitTests() {
           if (rn > detectedHeaderRow) rowsProcessed++;
         });
         wsReader.on('error', reject);
+        wsReader.on('end', () => resolve());
       });
       reader.on('error', reject);
-      reader.read().then(() => resolve()).catch(reject);
+      reader.read().catch(reject);
     });
 
     try { fs.unlinkSync(fp); } catch (_) {}
