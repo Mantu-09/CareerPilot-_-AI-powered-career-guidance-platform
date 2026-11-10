@@ -26,6 +26,9 @@ export interface ParsedCollegeQuery {
   management?: string | null;
   keywords: string[];
   intent: 'find_colleges' | 'compare' | 'check_cutoff' | 'check_fees' | 'general';
+  branch?: string | null;
+  maxSeats?: number | null;
+  minSeats?: number | null;
 }
 
 export const PARSE_QUERY_SYSTEM_PROMPT = `You are CareerPilot's College Search Query Understanding Agent.
@@ -237,7 +240,7 @@ export function fallbackParseQuery(text: string): ParsedCollegeQuery {
     keywords.push('affordable');
   }
 
-  const budgetNumMatch = rawLower.match(/(?:budget|fee|fees|under|below|less\s*than|within)\s*(?:of|is|:)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(lakh|lakhs|lpa|k|thousand|cr|crore)?/i);
+  const budgetNumMatch = !/\bseats?\b/i.test(rawLower) ? rawLower.match(/(?:budget|fee|fees|under|below|less\s*than|within)\s*(?:of|is|:)?\s*(?:rs\.?|inr|₹)?\s*(\d+(?:\.\d+)?)\s*(lakh|lakhs|lpa|k|thousand|cr|crore)?/i) : null;
   if (budgetNumMatch) {
     const num = parseFloat(budgetNumMatch[1]);
     const unit = budgetNumMatch[2] ? budgetNumMatch[2].toLowerCase() : '';
@@ -264,6 +267,37 @@ export function fallbackParseQuery(text: string): ParsedCollegeQuery {
     }
   }
 
+  // 9. Branch & Seats Extraction (Phase 6)
+  let branch: string | null = null;
+  let maxSeats: number | null = null;
+  let minSeats: number | null = null;
+
+  if (/\b(ai|artificial\s*intelligence|ai\s*and\s*ml|aiml|machine\s*learning)\b/i.test(rawLower)) {
+    branch = 'Artificial Intelligence';
+    if (!keywords.includes('AI')) keywords.push('AI');
+  } else if (/\b(data\s*science|big\s*data)\b/i.test(rawLower)) {
+    branch = 'Data Science';
+    if (!keywords.includes('Data Science')) keywords.push('Data Science');
+  } else if (/\b(cyber\s*security|cyber|infosec)\b/i.test(rawLower)) {
+    branch = 'Cyber Security';
+    if (!keywords.includes('Cyber Security')) keywords.push('Cyber Security');
+  } else if (/\b(aerospace|aeronautical)\b/i.test(rawLower)) {
+    branch = 'Aerospace Engineering';
+    if (!keywords.includes('Aerospace')) keywords.push('Aerospace');
+  } else if (/\b(cse|computer\s*science)\b/i.test(rawLower)) {
+    branch = 'Computer Science';
+  }
+
+  const underSeatsMatch = rawLower.match(/(?:under|less\s*than|below|within|<=|<)\s*(\d+)\s*seats?/i);
+  if (underSeatsMatch) {
+    maxSeats = parseInt(underSeatsMatch[1], 10);
+  }
+
+  const overSeatsMatch = rawLower.match(/(?:over|more\s*than|above|>=|>)\s*(\d+)\s*seats?/i);
+  if (overSeatsMatch) {
+    minSeats = parseInt(overSeatsMatch[1], 10);
+  }
+
   return {
     stream,
     states,
@@ -275,6 +309,9 @@ export function fallbackParseQuery(text: string): ParsedCollegeQuery {
     management: null,
     keywords: Array.from(new Set(keywords)),
     intent,
+    branch,
+    maxSeats,
+    minSeats,
   };
 }
 
@@ -338,7 +375,7 @@ export async function parseCollegeQuery(
   // 1. Try Gemini
   try {
     const apiKey = process.env.GEMINI_API_KEY;
-    const model = process.env.CF_LLM_MODEL || 'gemini-2.0-flash';
+    const model = process.env.CF_LLM_FAST_MODEL || process.env.CF_LLM_MODEL || 'gemini-3.5-flash-lite';
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
     const response = await axios.post(

@@ -122,6 +122,46 @@ export const ADVISOR_TOOL_DEFINITIONS = [
       properties: {},
     },
   },
+  {
+    name: 'check_recognition',
+    description:
+      'Verify the official government recognition, statutory approvals (UGC, AICTE, NMC, etc.), NAAC/NBA accreditations, and Scam Shield status of a college. Answers questions like "Is X recognised?" or "Is X accredited?" from verified government database records only.',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        college_id: { type: 'STRING', description: 'UUID of the college in the database (optional)' },
+        name: { type: 'STRING', description: 'Name of the college or university to check (e.g. "IIT Bombay", "Commercial University")' },
+      },
+    },
+  },
+  {
+    name: 'get_placements',
+    description:
+      'Retrieve official programme-level placement metrics, median salary, placement rate, higher-studies rate, and graduating batch trends for a college from official NIRF DCS self-disclosures. Answers questions like "What is the placement of IIT Bombay?", "What is the median salary of X?", or "How many students get placed?".',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        college_id: { type: 'STRING', description: 'UUID of the college in the database (optional)' },
+        name: { type: 'STRING', description: 'Name of the college (e.g. "IIT Bombay", "NIT Trichy")' },
+        level: { type: 'STRING', description: 'Programme level: UG4 (4-year UG), PG2 (2-year PG), UG5 (5-year UG), or PG_integrated' },
+      },
+    },
+  },
+  {
+    name: 'get_roi',
+    description:
+      'Calculate the true degree cost, loan EMI scenarios, years of median salary needed to repay, and return on investment (ROI) analysis for a college with visible formulas and receipts. Answers questions like "What will it cost?", "Is college X worth the fee?", or "What is the ROI of X?".',
+    parameters: {
+      type: 'OBJECT',
+      properties: {
+        college_id: { type: 'STRING', description: 'UUID of the college in the database (optional)' },
+        name: { type: 'STRING', description: 'Name of the college (e.g. "IIT Bombay", "BITS Pilani")' },
+        downPaymentInr: { type: 'NUMBER', description: 'Optional down payment amount in INR' },
+        annualInterestRatePct: { type: 'NUMBER', description: 'Optional annual loan interest rate % (default 8.5%)' },
+        tenureYears: { type: 'NUMBER', description: 'Optional loan repayment tenure in years (default 7)' },
+      },
+    },
+  },
 ];
 
 // ── TOOL IMPLEMENTATIONS ──────────────────────────────────────────────────────
@@ -535,6 +575,7 @@ async function runPredictAdmission(
       c.gender_pool AS gender_pool,
       c.opening_rank AS opening_rank,
       c.closing_rank AS closing_rank,
+      c.rank_basis AS rank_basis,
       s.name AS source_name,
       s.url AS source_url,
       c.verified_status AS verified_status
@@ -711,6 +752,205 @@ async function runShortlistList(
   };
 }
 
+/**
+ * 7. check_recognition
+ */
+async function runCheckRecognition(
+  args: any,
+  context: ToolExecutionContext,
+): Promise<ToolResult> {
+  const { verifyCollegeRecognition } = await import('./cfRecognitionService');
+  const result = await verifyCollegeRecognition({
+    collegeId: args.college_id,
+    name: args.name,
+  });
+
+  const groundedNames: string[] = [];
+  if (result.college?.name) groundedNames.push(result.college.name);
+  if (result.statusGrid.recognitionLists.meta?.exactAlertMatch?.name_in_list) {
+    groundedNames.push(result.statusGrid.recognitionLists.meta.exactAlertMatch.name_in_list);
+  }
+
+  const groundedNumbers: number[] = [];
+  if (result.statusGrid.naac.meta?.cgpa) groundedNumbers.push(Number(result.statusGrid.naac.meta.cgpa));
+  if (result.statusGrid.naac.meta?.mbglLevel) groundedNumbers.push(Number(result.statusGrid.naac.meta.mbglLevel));
+  if (result.statusGrid.nba.meta?.totalCount) groundedNumbers.push(Number(result.statusGrid.nba.meta.totalCount));
+
+  return {
+    toolName: 'check_recognition',
+    data: {
+      collegeName: result.college?.name || args.name,
+      aisheCode: result.college?.aisheCode || null,
+      verdict: result.verdict,
+      statusGrid: result.statusGrid,
+      officialLinks: result.officialLinks,
+      advice: 'Confirm on the official website before taking admission or paying fees.',
+    },
+    sources: [
+      { title: 'AISHE (Ministry of Education)', url: 'https://aishe.gov.in', type: 'official_registry' },
+      { title: 'UGC Recognised / Fake Lists', url: 'https://www.ugc.gov.in', type: 'regulatory_notice' },
+      { title: 'NAAC Accreditation Directory', url: 'https://www.naac.gov.in', type: 'accreditation' },
+      { title: 'NBA Programmes Directory', url: 'https://www.nbaind.org', type: 'accreditation' },
+    ],
+    groundedFacts: {
+      names: groundedNames,
+      numbers: groundedNumbers,
+    },
+  };
+}
+
+/**
+ * 8. get_placements
+ */
+async function runGetPlacements(
+  args: any,
+  context: ToolExecutionContext,
+): Promise<ToolResult> {
+  const { getCollegePlacements } = await import('./cfRoiService');
+  const { CfCollege } = await import('../../models/college-finder/CfCollege.model');
+
+  let collegeId = args.college_id;
+  if (!collegeId && args.name) {
+    const col = await CfCollege.findOne({
+      where: {
+        name: { [require('sequelize').Op.iLike]: `%${args.name.trim()}%` },
+      },
+      attributes: ['id', 'name'],
+    });
+    if (col) collegeId = col.id;
+  }
+
+  if (!collegeId) {
+    return {
+      toolName: 'get_placements',
+      data: { error: `Could not identify college "${args.name || ''}". Please provide an exact name.` },
+      groundedFacts: { numbers: [], names: args.name ? [args.name] : [] },
+    };
+  }
+
+  const result = await getCollegePlacements(collegeId, args.level);
+  if (!result || result.placements.length === 0) {
+    return {
+      toolName: 'get_placements',
+      data: {
+        collegeId,
+        message: 'No official NIRF DCS placement disclosures found for this institution.',
+        claimUrl: `/colleges/${collegeId}/claim`,
+      },
+      groundedFacts: { numbers: [], names: [] },
+    };
+  }
+
+  const groundedNumbers: number[] = [];
+  const groundedNames: string[] = [result.collegeName];
+
+  for (const p of result.placements) {
+    if (p.medianSalaryInr) groundedNumbers.push(p.medianSalaryInr);
+    if (p.placementRatePct) groundedNumbers.push(p.placementRatePct);
+    if (p.graduates) groundedNumbers.push(p.graduates);
+    if (p.placed) groundedNumbers.push(p.placed);
+    if (p.graduatingBatchYear) groundedNumbers.push(p.graduatingBatchYear);
+  }
+
+  return {
+    toolName: 'get_placements',
+    data: {
+      collegeName: result.collegeName,
+      latestMedianSalaryInr: result.latestMedianSalaryInr,
+      latestPlacementRatePct: result.latestPlacementRatePct,
+      placements: result.placements,
+      selfDeclaredNotice: 'Placements and salaries are self-declared by the institution to NIRF (not third-party audited).',
+    },
+    sources: [
+      { title: 'NIRF Data Capturing System (DCS)', url: 'https://www.nirfindia.org', type: 'placement_report' },
+    ],
+    groundedFacts: {
+      numbers: Array.from(new Set(groundedNumbers)),
+      names: groundedNames,
+    },
+  };
+}
+
+/**
+ * 9. get_roi
+ */
+async function runGetRoi(
+  args: any,
+  context: ToolExecutionContext,
+): Promise<ToolResult> {
+  const { getCollegeRoiSummary } = await import('./cfRoiService');
+  const { CfCollege } = await import('../../models/college-finder/CfCollege.model');
+
+  let collegeId = args.college_id;
+  if (!collegeId && args.name) {
+    const col = await CfCollege.findOne({
+      where: {
+        name: { [require('sequelize').Op.iLike]: `%${args.name.trim()}%` },
+      },
+      attributes: ['id', 'name'],
+    });
+    if (col) collegeId = col.id;
+  }
+
+  if (!collegeId) {
+    return {
+      toolName: 'get_roi',
+      data: { error: `Could not identify college "${args.name || ''}". Please provide an exact name.` },
+      groundedFacts: { numbers: [], names: args.name ? [args.name] : [] },
+    };
+  }
+
+  const result = await getCollegeRoiSummary(collegeId, {
+    downPaymentInr: args.downPaymentInr ? Number(args.downPaymentInr) : undefined,
+    annualInterestRatePct: args.annualInterestRatePct ? Number(args.annualInterestRatePct) : undefined,
+    tenureYears: args.tenureYears ? Number(args.tenureYears) : undefined,
+  });
+
+  if (!result || !result.roi) {
+    return {
+      toolName: 'get_roi',
+      data: {
+        collegeId,
+        message: 'Insufficient cost or placement data to calculate ROI. Claim this college to supply official fee documents.',
+        claimUrl: `/colleges/${collegeId}/claim`,
+      },
+      groundedFacts: { numbers: [], names: [] },
+    };
+  }
+
+  const groundedNumbers: number[] = [];
+  const groundedNames: string[] = [result.collegeName];
+
+  if (result.roi.cost.totalCostInr) groundedNumbers.push(result.roi.cost.totalCostInr);
+  if (result.roi.cost.tuitionTotalInr) groundedNumbers.push(result.roi.cost.tuitionTotalInr);
+  if (result.roi.loan.monthlyEmiInr) groundedNumbers.push(result.roi.loan.monthlyEmiInr);
+  if (result.roi.loan.totalRepaymentInr) groundedNumbers.push(result.roi.loan.totalRepaymentInr);
+  if (result.roi.medianSalaryInr) groundedNumbers.push(result.roi.medianSalaryInr);
+  if (result.roi.yearsToRepayRatio !== null) groundedNumbers.push(result.roi.yearsToRepayRatio);
+
+  return {
+    toolName: 'get_roi',
+    data: {
+      collegeName: result.collegeName,
+      cost: result.roi.cost,
+      loan: result.roi.loan,
+      medianSalaryInr: result.roi.medianSalaryInr,
+      yearsToRepayRatio: result.roi.yearsToRepayRatio,
+      cautionFlags: result.roi.cautionFlags,
+      honestyPanel: result.honestyPanel,
+      provenance: result.roi.provenance,
+    },
+    sources: [
+      { title: 'NIRF Data Capturing System (DCS)', url: 'https://www.nirfindia.org', type: 'placement_report' },
+      { title: 'Institutional Fee Structure / State Fee Committee', type: 'fee_schedule' },
+    ],
+    groundedFacts: {
+      numbers: Array.from(new Set(groundedNumbers)),
+      names: groundedNames,
+    },
+  };
+}
+
 // ── MAIN DISPATCHER ───────────────────────────────────────────────────────────
 
 /**
@@ -735,6 +975,12 @@ export async function executeAdvisorToolCall(
         return await runShortlistAdd(args, context);
       case 'shortlist_list':
         return await runShortlistList(args, context);
+      case 'check_recognition':
+        return await runCheckRecognition(args, context);
+      case 'get_placements':
+        return await runGetPlacements(args, context);
+      case 'get_roi':
+        return await runGetRoi(args, context);
       default:
         return {
           toolName: name,

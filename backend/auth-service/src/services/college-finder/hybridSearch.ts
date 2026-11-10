@@ -114,7 +114,7 @@ export async function executeHybridSearch(
           c.name,
           c.state,
           c.latest_nirf_rank,
-          c.completeness_score
+          c.data_completeness_score as completeness_score
         FROM cf_colleges c
         WHERE c.status = 'active'
       `;
@@ -138,6 +138,25 @@ export async function executeHybridSearch(
         replacements.collegeType = filters.collegeType;
       }
 
+      // Branch / Specialisation & Seat capacity filter (Phase 6)
+      if (filters.branch || filters.maxSeats || filters.minSeats) {
+        let progClause = `EXISTS (SELECT 1 FROM cf_programs p WHERE p.college_id = c.id AND p.status != 'closed'`;
+        if (filters.branch) {
+          progClause += ` AND (p.program_name ILIKE :branchPattern OR p.canonical_name ILIKE :branchPattern)`;
+          replacements.branchPattern = `%${filters.branch}%`;
+        }
+        if (filters.maxSeats) {
+          progClause += ` AND p.intake <= :maxSeats`;
+          replacements.maxSeats = filters.maxSeats;
+        }
+        if (filters.minSeats) {
+          progClause += ` AND p.intake >= :minSeats`;
+          replacements.minSeats = filters.minSeats;
+        }
+        progClause += `)`;
+        sql += ` AND ${progClause}`;
+      }
+
       // Keyword / Name match
       if (filters.keywords && filters.keywords.length > 0) {
         const kwClause = filters.keywords
@@ -152,7 +171,7 @@ export async function executeHybridSearch(
         replacements.rawQuery = `%${rawQuery.trim()}%`;
       }
 
-      sql += ` ORDER BY c.latest_nirf_rank ASC NULLS LAST, c.completeness_score DESC LIMIT :limit;`;
+      sql += ` ORDER BY c.latest_nirf_rank ASC NULLS LAST, c.data_completeness_score DESC LIMIT :limit;`;
 
       sqlCandidates = await selectRows<RankedCandidate>(sequelize, sql, replacements);
     } catch (err: any) {

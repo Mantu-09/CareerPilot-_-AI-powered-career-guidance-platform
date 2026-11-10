@@ -27,6 +27,7 @@ import {
 } from '../../models/college-finder';
 import { observability } from './observability.service';
 import { logger } from '../../utils/logger';
+import { handleAgentV2ChatStream } from './cfAgentV2.service';
 
 // ── CRISIS DETECTION REGEX ───────────────────────────────────────────────────
 export const CRISIS_PATTERNS =
@@ -94,7 +95,7 @@ export function auditChatHallucinations(
   const invariants = [
     1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20, 24, 25, 30, 50, 60, 80, 85, 90, 100, 105, 125,
     2020, 2021, 2022, 2023, 2024, 2025, 2026,
-    9152987821, // Helpline number
+    14416, 1800, 891, 4416, 18008914416, 9152987821, // Helpline numbers (Tele-MANAS, iCall)
   ];
   invariants.forEach((n) => allowedNumbers.add(n));
 
@@ -175,6 +176,55 @@ export function buildSafeDegradedResponse(toolResults: ToolResult[]): {
       followUps.push('How to order these in choice filling?', 'Explore state quota counseling');
     } else if (tr.toolName === 'shortlist_add' || tr.toolName === 'shortlist_list') {
       responseText += `• ${tr.data.message || `You have ${tr.data.total_bookmarked || 0} colleges in your shortlist.`}\n`;
+    } else if (tr.toolName === 'check_recognition') {
+      const v = tr.data.verdict;
+      responseText += `\n**Recognition Check: ${v?.headline || tr.data.collegeName || 'Verification Result'}**\n`;
+      if (v?.summary) responseText += `${v.summary}\n\n`;
+      if (v?.actionableAdvice) responseText += `*Official Advice*: ${v.actionableAdvice}\n`;
+      followUps.push('View official portal links', 'Submit a correction request');
+    } else if (tr.toolName === 'get_placements') {
+      const p = tr.data;
+      responseText += `\n**Placements: ${p.collegeName}**\n`;
+      if (p.latestMedianSalaryInr) {
+        responseText += `• **Median Salary**: ₹${Number(p.latestMedianSalaryInr).toLocaleString('en-IN')}\n`;
+      }
+      if (p.latestPlacementRatePct !== null && p.latestPlacementRatePct !== undefined) {
+        responseText += `• **Placement Rate**: ${p.latestPlacementRatePct}%\n`;
+      }
+      if (p.placements && p.placements.length > 0) {
+        const latest = p.placements[0];
+        responseText += `• **Graduating Batch**: ${latest.graduatingBatchYear} (${latest.level})\n`;
+        responseText += `• **Placed**: ${latest.placed} out of ${latest.graduates} graduates\n`;
+        if (latest.cautions && latest.cautions.length > 0) {
+          latest.cautions.forEach((c: string) => {
+            responseText += `  ⚠️ *${c}*\n`;
+          });
+        }
+      }
+      responseText += `\n*${p.selfDeclaredNotice || 'Placements self-declared by institution to NIRF.'}*\n`;
+      followUps.push('Calculate loan repayment ROI', 'Compare fees and scholarships');
+    } else if (tr.toolName === 'get_roi') {
+      const r = tr.data;
+      responseText += `\n**True Cost & ROI: ${r.collegeName}**\n`;
+      if (r.cost?.totalCostInr) {
+        responseText += `• **Estimated Degree Cost**: ₹${Number(r.cost.totalCostInr).toLocaleString('en-IN')} (${r.cost.durationYears || 4} years)\n`;
+      }
+      if (r.loan?.monthlyEmiInr) {
+        responseText += `• **Estimated Loan EMI**: ₹${Number(r.loan.monthlyEmiInr).toLocaleString('en-IN')}/month (${r.loan.tenureYears || 7} yrs @ ${r.loan.annualInterestRatePct || 8.5}%)\n`;
+      }
+      if (r.medianSalaryInr) {
+        responseText += `• **Annual Median Salary**: ₹${Number(r.medianSalaryInr).toLocaleString('en-IN')}\n`;
+      }
+      if (r.yearsToRepayRatio !== null && r.yearsToRepayRatio !== undefined) {
+        responseText += `• **Years to Repay**: ${r.yearsToRepayRatio} years of median gross salary\n`;
+      }
+      if (r.cautionFlags && r.cautionFlags.length > 0) {
+        r.cautionFlags.forEach((c: string) => {
+          responseText += `  ⚠️ *${c}*\n`;
+        });
+      }
+      responseText += `\n*${r.provenance?.selfDeclaredNotice || 'Data from official NIRF disclosures and institutional schedules.'}*\n`;
+      followUps.push('Read honesty panel on median vs average', 'Check fee waivers and scholarships');
     }
   }
 
@@ -237,6 +287,12 @@ export async function handleAdvisorChatStream(
   req: Request,
   res: Response,
 ): Promise<void> {
+  // Phase 12: Route to Agent v2 if enabled (default)
+  if (process.env.CF_AGENT_V2 !== 'false' && process.env.CF_AI_ENABLED !== 'false') {
+    const handled = await handleAgentV2ChatStream(params, req, res);
+    if (handled) return;
+  }
+
   const startTime = Date.now();
   const abortController = new AbortController();
 
@@ -380,6 +436,18 @@ export async function handleAdvisorChatStream(
       } else if (lower.includes('shortlist') || lower.includes('bookmark') || lower.includes('saved')) {
         const tr = await executeAdvisorToolCall('shortlist_list', {}, toolExecutionContext);
         recordToolResult(tr);
+      } else if (lower.includes('recogni') || lower.includes('accredit') || lower.includes('fake') || lower.includes('scam') || lower.includes('approved')) {
+        const cleanedName = params.message.replace(/is|recognized|recognised|accredited|fake|scam|approved|\?/gi, '').trim();
+        const tr = await executeAdvisorToolCall('check_recognition', { name: cleanedName || params.message }, toolExecutionContext);
+        recordToolResult(tr);
+      } else if (lower.includes('placement') || lower.includes('package') || lower.includes('salary') || lower.includes('placed')) {
+        const cleanedName = params.message.replace(/what|is|the|placement|package|salary|of|in|how|many|students|placed|\?/gi, '').trim();
+        const tr = await executeAdvisorToolCall('get_placements', { name: cleanedName || params.message }, toolExecutionContext);
+        recordToolResult(tr);
+      } else if (lower.includes('roi') || lower.includes('cost') || lower.includes('fee') || lower.includes('loan') || lower.includes('emi') || lower.includes('worth')) {
+        const cleanedName = params.message.replace(/what|will|it|cost|is|the|roi|fee|fees|of|loan|emi|worth|it|\?/gi, '').trim();
+        const tr = await executeAdvisorToolCall('get_roi', { name: cleanedName || params.message }, toolExecutionContext);
+        recordToolResult(tr);
       } else {
         // Default to search
         const tr = await executeAdvisorToolCall(
@@ -458,7 +526,7 @@ Current Student Message: "${params.message}"`;
       let modelResponseText = '';
       if (geminiApiKey) {
         try {
-          const modelName = process.env.CF_LLM_MODEL || 'gemini-2.0-flash';
+          const modelName = process.env.CF_LLM_MODEL || 'gemini-3.6-flash';
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${geminiApiKey}`;
 
           const payload = {

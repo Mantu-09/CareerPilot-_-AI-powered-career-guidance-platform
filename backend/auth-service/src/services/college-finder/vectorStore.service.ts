@@ -1,4 +1,4 @@
-/**
+﻿/**
  * College Finder — Vector Store Service
  *
  * Implements Prompt 7 Step 2 & 5:
@@ -14,7 +14,10 @@ import { sequelize } from '../../config/database';
 import { selectRows } from '../../models/college-finder/db-helpers';
 import { logger } from '../../utils/logger';
 
+/** Legacy namespace: gemini-embedding-001 (retired Jun 2026). Kept until re-embed completes. */
 export const CF_VECTOR_NAMESPACE = 'college-finder-v1';
+/** Current namespace: gemini-embedding-2 (768-dim via Matryoshka truncation, GA Nov 2026). */
+export const CF_VECTOR_NAMESPACE_V2 = 'college-finder-v2';
 export const CF_EMBEDDING_DIMENSIONS = 768;
 
 export interface VectorSearchResult {
@@ -55,7 +58,7 @@ export async function generateQueryEmbedding(
   }
 
   const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-001';
+  const model = process.env.CF_EMBED_MODEL || process.env.CF_EMBEDDING_MODEL || 'gemini-embedding-2';
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:embedContent?key=${apiKey}`;
 
   const truncated = text.length > 2000 ? text.substring(0, 2000) : text;
@@ -95,7 +98,7 @@ export async function queryVectorStore(params: {
     return [];
   }
 
-  const ns = params.namespace || CF_VECTOR_NAMESPACE;
+  const ns = params.namespace || CF_VECTOR_NAMESPACE_V2;
   const limit = params.limit || 20;
   const threshold = params.threshold || 0.25;
   const seq = params.customSeq || sequelize;
