@@ -21,6 +21,8 @@ import {
   CompareMatrixData,
   AdvisorConversationSummary,
   AdvisorChatMessage,
+  VerificationResult,
+  CorrectionSubmissionInput,
 } from '../types/collegeFinder.types';
 
 const CF_API_BASE = `${API_BASE_URL}/api/v1/colleges`;
@@ -51,12 +53,16 @@ export async function searchColleges(params: CollegeSearchParams): Promise<Colle
   if (params.management) query.append('management', params.management.trim());
   if (params.nirfRankedOnly !== undefined) query.append('nirfRankedOnly', String(params.nirfRankedOnly));
   if (params.aicteApproved !== undefined) query.append('aicteApproved', String(params.aicteApproved));
+  if (params.naacAccreditedOnly !== undefined) query.append('naacAccreditedOnly', String(params.naacAccreditedOnly));
+  if (params.nbaAccreditedOnly !== undefined) query.append('nbaAccreditedOnly', String(params.nbaAccreditedOnly));
   if (params.min_rank !== undefined) query.append('min_rank', String(params.min_rank));
   if (params.max_rank !== undefined) query.append('max_rank', String(params.max_rank));
   if (params.min_completeness !== undefined) query.append('min_completeness', String(params.min_completeness));
   if (params.sort) query.append('sort', params.sort);
   if (params.page !== undefined) query.append('page', String(params.page));
   if (params.limit !== undefined) query.append('limit', String(params.limit));
+  if (params.branch) query.append('branch', params.branch.trim());
+  if (params.offer) query.append('offer', params.offer.trim());
 
   const url = `${CF_API_BASE}?${query.toString()}`;
   const res = await fetch(url);
@@ -93,6 +99,18 @@ export async function getFilterOptions(): Promise<FilterOptionsData> {
     throw new Error(json.message || 'Failed to retrieve filter options');
   }
   return json.data;
+}
+
+export async function getOffersFacets(): Promise<import('../types/collegeFinder.types').OfferFacetItem[]> {
+  try {
+    const url = `${API_BASE_URL}/api/v1/cf/colleges/facets/offers`;
+    const res = await fetch(url);
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json.data || [];
+  } catch {
+    return [];
+  }
 }
 
 export async function getCollegeDetail(slugOrId: string): Promise<CollegeDetail> {
@@ -184,14 +202,18 @@ export async function deleteStudentPreferences(): Promise<void> {
 
 // ── 4. College Predictor (Prompt 8 & 11) ──────────────────────────────────────
 
-export async function getPredictorExams(): Promise<{ exams: string[]; years: number[]; counsellingBodies: string[] }> {
+export async function getPredictorExams(): Promise<{
+  exams: Array<{ exam: string; years: number[]; counselling_bodies: string[]; total_records: number }>;
+  total_exams: number;
+  josaa_metadata?: { years: number[]; retrieval_date: string };
+}> {
   const url = `${CF_API_BASE}/predictor/exams`;
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch predictor exams: ${res.statusText}`);
   }
   const json = await res.json();
-  return json.data || { exams: [], years: [], counsellingBodies: [] };
+  return json.data || { exams: [], total_exams: 0 };
 }
 
 export async function predictAdmission(input: PredictorInput): Promise<PredictorResponseData> {
@@ -390,3 +412,294 @@ export async function clearAllAdvisorConversations(): Promise<void> {
   const res = await fetch(url, { method: 'DELETE', headers: getAuthHeaders() });
   if (!res.ok) throw new Error('Failed to clear conversation history');
 }
+
+
+// ── Phase 7: Verification & Scam Shield API ───────────────────────────────
+
+export async function verifyCollege(params: {
+  collegeId?: string;
+  name?: string;
+  brochureText?: string;
+}): Promise<VerificationResult> {
+  const url = `${API_BASE_URL}/api/v1/cf/verify`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(params),
+  });
+
+  if (!res.ok) {
+    throw new Error(`Verification request failed: ${res.statusText}`);
+  }
+  const json = await res.json();
+  if (!json.success || !json.data) {
+    throw new Error(json.message || 'Failed to verify college recognition');
+  }
+  return json.data;
+}
+
+export async function getCollegeAccreditations(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/cf/colleges/${encodeURIComponent(collegeId)}/accreditations`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error('Failed to fetch college accreditations');
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function submitCorrection(data: CorrectionSubmissionInput): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/cf/corrections`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+
+  if (!res.ok) {
+    const errorJson = await res.json().catch(() => ({}));
+    throw new Error(errorJson.message || 'Failed to submit correction');
+  }
+  return await res.json();
+}
+
+// ── Phase 8: Placements, Fees & ROI API ──────────────────────────────────────
+
+export async function getCollegeFees(collegeId: string, year?: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/cf/colleges/${encodeURIComponent(collegeId)}/fees${year ? `?year=${encodeURIComponent(year)}` : ''}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error('Failed to fetch college fee schedule');
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCollegePlacements(collegeId: string, level?: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/cf/colleges/${encodeURIComponent(collegeId)}/placements${level ? `?level=${encodeURIComponent(level)}` : ''}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error('Failed to fetch college placements');
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCollegeRoi(
+  collegeId: string,
+  options?: {
+    level?: string;
+    duration?: number;
+    downPayment?: number;
+    interestRate?: number;
+    tenure?: number;
+    extras?: number;
+  }
+): Promise<any> {
+  const params = new URLSearchParams();
+  if (options?.level) params.append('level', options.level);
+  if (options?.duration) params.append('duration', String(options.duration));
+  if (options?.downPayment) params.append('downPayment', String(options.downPayment));
+  if (options?.interestRate) params.append('interestRate', String(options.interestRate));
+  if (options?.tenure) params.append('tenure', String(options.tenure));
+  if (options?.extras) params.append('extras', String(options.extras));
+
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const url = `${API_BASE_URL}/api/v1/cf/colleges/${encodeURIComponent(collegeId)}/roi${qs}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error('Failed to calculate college ROI');
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+// ── Phase 10: Management Profile-Fit API ────────────────────────────────────
+
+export async function getManagementProfiles(exam: string = 'CAT'): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/management/profiles?exam=${encodeURIComponent(exam)}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error('Failed to fetch management profiles');
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function evaluateManagementProfileFit(candidate: {
+  catPercentile: number;
+  varcPercentile?: number | null;
+  dilrPercentile?: number | null;
+  qaPercentile?: number | null;
+  workExMonths: number;
+  graduationStream: string;
+  graduationPercentage?: number | null;
+  category?: string;
+  examCode?: string;
+}): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/management/profile-fit`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(candidate),
+  });
+  if (!res.ok) {
+    const errorJson = await res.json().catch(() => ({}));
+    throw new Error(errorJson.message || 'Failed to evaluate management profile fit');
+  }
+  return await res.json();
+}
+
+// ── Phase 11: Actionability & Verified Voices API ────────────────────────────
+
+export async function getCollegeOfficialLinks(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/official-links`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch official links');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getLinkHealthStats(): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/links/health`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch link health stats');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCounsellingHubs(): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/counselling/hubs`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch counselling hubs');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCounsellingHubBySystem(system: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/counselling/hubs/${encodeURIComponent(system)}`;
+  const res = await fetch(url);
+  if (!res.ok) {
+    if (res.status === 404) return null;
+    throw new Error(`Failed to fetch hub for ${system}`);
+  }
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCollegeCampus(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/campus`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch campus infrastructure');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCampusStats(): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/campus/stats`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch campus stats');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCollegeMentors(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/mentors`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch verified mentors');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getMentorCoverage(): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/mentors/coverage`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch mentor coverage');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getCollegeInsights(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/insights`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch student insights');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function submitStudentInsight(collegeId: string, insightData: {
+  hostelRating: number;
+  facultyRating: number;
+  placementRealityRating: number;
+  campusSafetyRating: number;
+  costSurprisesRating: number;
+  reviewText?: string;
+  displayAttributionConsent?: boolean;
+  programName?: string;
+  enrollmentBatchYear?: number;
+  graduationYear?: number;
+}): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/insights`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: getAuthHeaders(),
+    body: JSON.stringify(insightData),
+  });
+  if (!res.ok) {
+    const errorJson = await res.json().catch(() => ({}));
+    throw new Error(errorJson.message || 'Failed to submit student insight');
+  }
+  return await res.json();
+}
+
+export async function reportStudentInsight(insightId: string, reason?: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/insights/${encodeURIComponent(insightId)}/report`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reason }),
+  });
+  if (!res.ok) throw new Error('Failed to report review');
+  return await res.json();
+}
+
+export async function getCollegeDeadlines(collegeId: string): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/${encodeURIComponent(collegeId)}/deadlines`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch application deadlines');
+  const json = await res.json();
+  return json.data;
+}
+
+export async function getUpcomingDeadlines(days: number = 60): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/deadlines/upcoming?days=${days}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Failed to fetch upcoming deadlines');
+  const json = await res.json();
+  return json.data;
+}
+
+// ── Phase 12: Multimodal Scorecard Extraction (Task 8) ────────────────────────
+export async function parseScorecard(payload: {
+  fileBuffer: string;
+  mimeType: string;
+  fileName?: string;
+  storeConsent?: boolean;
+}): Promise<any> {
+  const url = `${API_BASE_URL}/api/v1/colleges/scorecard/parse`;
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const errorJson = await res.json().catch(() => ({}));
+    throw new Error(errorJson.message || 'Failed to extract scorecard credentials');
+  }
+  return await res.json();
+}
+
+

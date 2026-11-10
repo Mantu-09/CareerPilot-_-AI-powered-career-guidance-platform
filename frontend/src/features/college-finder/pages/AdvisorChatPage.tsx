@@ -19,6 +19,10 @@ import {
   Award,
   Loader2,
   LogIn,
+  FileText,
+  Volume2,
+  VolumeX,
+  Globe,
 } from 'lucide-react';
 import {
   streamAdvisorChat,
@@ -36,6 +40,8 @@ import {
 import { TrustBanner } from '../components/TrustBanner';
 import { VoiceInputButton } from '../components/VoiceInputButton';
 import { CollegeCard } from '../components/CollegeCard';
+import { ScorecardUploadModal } from '../components/ScorecardUploadModal';
+import { SUPPORTED_LANGUAGES, getTranslation } from '../i18n';
 import toast from 'react-hot-toast';
 
 export const AdvisorChatPage: React.FC = () => {
@@ -51,6 +57,32 @@ export const AdvisorChatPage: React.FC = () => {
   const [isStreaming, setIsStreaming] = useState(false);
   const [aiMode, setAiMode] = useState<'llm' | 'fallback' | 'gemini' | 'groq' | null>(null);
   const [loadingHistory, setLoadingHistory] = useState(false);
+  const [currentLang, setCurrentLang] = useState('en');
+  const [isScorecardModalOpen, setIsScorecardModalOpen] = useState(false);
+  const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
+
+  const t = getTranslation(currentLang);
+
+  const handleToggleSpeak = (msgId: string, text: string) => {
+    if (!('speechSynthesis' in window)) {
+      toast.error('Text-to-speech not supported in this browser.');
+      return;
+    }
+    if (speakingMsgId === msgId) {
+      window.speechSynthesis.cancel();
+      setSpeakingMsgId(null);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const cleanText = text.replace(/[*#_`]/g, '').slice(0, 500);
+    const langObj = SUPPORTED_LANGUAGES.find((l) => l.code === currentLang);
+    const utterance = new SpeechSynthesisUtterance(cleanText);
+    utterance.lang = langObj?.speechLocale || 'en-IN';
+    utterance.onend = () => setSpeakingMsgId(null);
+    utterance.onerror = () => setSpeakingMsgId(null);
+    setSpeakingMsgId(msgId);
+    window.speechSynthesis.speak(utterance);
+  };
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -259,6 +291,14 @@ export const AdvisorChatPage: React.FC = () => {
                 : m
             )
           );
+        } else if (eventName === 'verified_marker' || data.type === 'verified_marker') {
+          setMessages((prev) =>
+            prev.map((m) =>
+              m.id === assistantMessageId
+                ? { ...m, verifiedMarker: data }
+                : m
+            )
+          );
         } else if (eventName === 'done') {
           setIsStreaming(false);
           setMessages((prev) =>
@@ -319,6 +359,22 @@ export const AdvisorChatPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
+          {/* Language Selector (Phase 12 Task 6) */}
+          <div className="relative inline-flex items-center">
+            <Globe className="w-3.5 h-3.5 text-slate-400 mr-1" />
+            <select
+              value={currentLang}
+              onChange={(e) => setCurrentLang(e.target.value)}
+              className="text-xs bg-slate-100 dark:bg-slate-750 text-slate-700 dark:text-slate-200 rounded-lg px-2 py-1 font-medium border-0 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+            >
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.native} {l.isBeta ? '(Beta)' : ''}
+                </option>
+              ))}
+            </select>
+          </div>
+
           <button
             type="button"
             onClick={handleNewConversation}
@@ -434,7 +490,7 @@ export const AdvisorChatPage: React.FC = () => {
                 <div className="space-y-3 max-w-[90%] sm:max-w-2xl">
                   {/* Bubble Content */}
                   <div
-                    className={`p-4 rounded-2xl text-sm leading-relaxed whitespace-pre-line ${
+                    className={`p-4 rounded-2xl text-sm leading-relaxed whitespace-pre-line relative group ${
                       msg.role === 'user'
                         ? 'bg-indigo-600 text-white rounded-br-none shadow-sm'
                         : 'bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 rounded-bl-none shadow-sm'
@@ -444,7 +500,42 @@ export const AdvisorChatPage: React.FC = () => {
                     {msg.isStreaming && (
                       <span className="inline-block w-2 h-4 bg-indigo-500 animate-pulse ml-1 align-middle" />
                     )}
+
+                    {/* Text to Speech Speaker Button (Phase 12 Task 7) */}
+                    {msg.role === 'assistant' && !msg.isStreaming && (
+                      <button
+                        type="button"
+                        onClick={() => handleToggleSpeak(msg.id, msg.content)}
+                        title={speakingMsgId === msg.id ? 'Stop speaking' : 'Read aloud in selected language'}
+                        className="absolute bottom-2 right-2 p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors opacity-70 hover:opacity-100"
+                      >
+                        {speakingMsgId === msg.id ? (
+                          <VolumeX className="w-4 h-4 text-rose-500 animate-pulse" />
+                        ) : (
+                          <Volume2 className="w-4 h-4" />
+                        )}
+                      </button>
+                    )}
                   </div>
+
+                  {/* Tele-MANAS Crisis Care Banner (Phase 12 Task 5) */}
+                  {msg.content.includes('Tele-MANAS') && (
+                    <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-xl text-xs text-rose-900 dark:text-rose-200 space-y-1 shadow-sm">
+                      <div className="font-bold flex items-center gap-1.5">
+                        <span className="text-base">🤝</span>
+                        <span>{t.advisor.crisisBannerTitle}</span>
+                      </div>
+                      <p className="font-medium">{t.advisor.crisisBannerHelpline}</p>
+                    </div>
+                  )}
+
+                  {/* Verified Marker Badge (Phase 12 Task 2) */}
+                  {msg.role === 'assistant' && (msg.verifiedMarker || (!msg.isStreaming && msg.id !== 'welcome-msg' && msg.id !== 'new-welcome')) && (
+                    <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 dark:text-emerald-300 font-medium">
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                      <span>{t.advisor.groundedBadge}</span>
+                    </div>
+                  )}
 
                   {/* Rendered College Cards from Tools */}
                   {msg.collegeCards && msg.collegeCards.length > 0 && (
@@ -515,7 +606,20 @@ export const AdvisorChatPage: React.FC = () => {
                 />
 
                 <div className="absolute right-2 flex items-center gap-1">
-                  <VoiceInputButton onTranscript={(t) => setInputMessage(t)} />
+                  {/* Scorecard Upload Trigger (Phase 12 Task 8) */}
+                  <button
+                    type="button"
+                    onClick={() => setIsScorecardModalOpen(true)}
+                    title={t.advisor.uploadScorecard}
+                    className="p-2 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition-colors"
+                  >
+                    <FileText className="w-4 h-4" />
+                  </button>
+
+                  <VoiceInputButton
+                    onTranscript={(t) => setInputMessage(t)}
+                    defaultLang={currentLang === 'hi' ? 'hi-IN' : 'en-IN'}
+                  />
 
                   {isStreaming ? (
                     <button
@@ -544,6 +648,18 @@ export const AdvisorChatPage: React.FC = () => {
           </div>
         </main>
       </div>
+
+      {/* Multimodal Scorecard Modal (Phase 12 Task 8) */}
+      <ScorecardUploadModal
+        isOpen={isScorecardModalOpen}
+        onClose={() => setIsScorecardModalOpen(false)}
+        lang={currentLang}
+        onConfirmCredentials={(sc) => {
+          const prompt = `I received rank ${sc.allIndiaRank || 'unspecified'} in ${sc.exam} (${sc.year}) under ${sc.category} category from ${sc.state || 'my state'}. Which colleges are realistic for me?`;
+          setInputMessage(prompt);
+          handleSendMessage(prompt);
+        }}
+      />
     </div>
   );
 };

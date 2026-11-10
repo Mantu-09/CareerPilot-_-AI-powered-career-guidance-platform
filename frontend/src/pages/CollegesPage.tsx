@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams, useNavigate, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
   Search,
@@ -11,6 +11,13 @@ import {
   Building2,
   Award,
   Sparkles,
+  Briefcase,
+  Scale,
+  ShieldCheck,
+  TrendingUp,
+  Info,
+  ChevronRight,
+  Calculator,
 } from 'lucide-react';
 import { CollegeSearchBar } from '../features/college-finder/components/CollegeSearchBar';
 import { AiSearchBar } from '../features/college-finder/components/AiSearchBar';
@@ -41,6 +48,84 @@ const PAGE_SIZE = 20;
 const SITE_BASE = 'https://careerpilot.software';
 const OG_IMAGE = `${SITE_BASE}/og-image-default.png`;
 
+interface StreamTool {
+  label: string;
+  href: string;
+  highlight?: boolean;
+}
+
+interface StreamMeta {
+  name: string;
+  badge: string;
+  description: string;
+  dataNote: string;
+  tools: StreamTool[];
+}
+
+const STREAM_CONFIGS: Record<string, StreamMeta> = {
+  Engineering: {
+    name: 'Engineering & Technology',
+    badge: 'JoSAA + State CETs',
+    description: 'B.Tech / B.E. programmes across 23 IITs, 32 NITs, IIITs, and accredited engineering institutions.',
+    dataNote: 'Official JoSAA 2022–2026 opening & closing ranks across 28 rounds, plus MHT-CET, KCET, TNEA, WBJEE, and UPTAC state allocations. NBA accreditation at programme level.',
+    tools: [
+      { label: 'JoSAA & State CET Predictor', href: '/colleges/predictor?exam=JEE-Main', highlight: true },
+      { label: 'AICTE Approved Intake', href: '/colleges?stream=Engineering&aicteApproved=true' },
+    ],
+  },
+  Medical: {
+    name: 'Medical & Healthcare',
+    badge: 'MCC NEET UG + State 85%',
+    description: 'MBBS, BDS, and allied medical colleges approved by the National Medical Commission (NMC).',
+    dataNote: 'MCC 15% All India Quota derived from round seat allotment lists (cutoff_method = derived_from_allotment). 85% state quota records for Maharashtra, Karnataka, and Tamil Nadu. Verified NMC statutory recognition.',
+    tools: [
+      { label: 'NEET UG Predictor', href: '/colleges/predictor?exam=NEET-UG', highlight: true },
+      { label: 'NMC Approved Colleges', href: '/colleges?stream=Medical' },
+    ],
+  },
+  Management: {
+    name: 'Management & B-Schools',
+    badge: 'Profile Fit Standard',
+    description: 'MBA and PGDM programmes across 21 IIMs, XLRI, and premier management institutes.',
+    dataNote: 'No probability predictions generated: IIMs & premier B-schools evaluate via multi-factor composite scores (Interview + Academics + Diversity). Minimum shortlisting thresholds shown as thresholds, not admission guarantees. Placements sourced from NIRF DCS reports.',
+    tools: [
+      { label: 'Management Profile-Fit Analyzer', href: '/colleges/management/profile-fit', highlight: true },
+      { label: 'NIRF Management Placements', href: '/colleges?stream=Management&nirfRankedOnly=true' },
+    ],
+  },
+  Law: {
+    name: 'Law & Judicial Studies',
+    badge: 'CLAT + AILET Official Cutoffs',
+    description: '5-year integrated B.A. LL.B., B.B.A. LL.B., and LL.M. programmes across 24+ National Law Universities.',
+    dataNote: 'Official published All India Closing Ranks from Consortium of NLUs (CLAT 2024–2025, 5 rounds) and NLU Delhi (AILET 2024–2025). Statutory recognition sourced from the Bar Council of India approved directory.',
+    tools: [
+      { label: 'CLAT Predictor (24+ NLUs)', href: '/colleges/predictor?exam=CLAT', highlight: true },
+      { label: 'AILET Predictor (NLU Delhi)', href: '/colleges/predictor?exam=AILET' },
+      { label: 'BCI Approved Verification', href: '/colleges/verify?body=BCI' },
+    ],
+  },
+  Science: {
+    name: 'Arts, Science & Humanities',
+    badge: 'CUET Central Universities',
+    description: 'Undergraduate and postgraduate programmes across Central Universities including DU, BHU, and JNU.',
+    dataNote: 'DU CSAS closing scores are derived from candidate allocations in official allocation rounds (cutoff_method = derived_from_allotment), not university cutoffs. Where universities do not publish marks, no numeric guesses are shown.',
+    tools: [
+      { label: 'CUET DU CSAS Score Finder', href: '/colleges/predictor?exam=CUET', highlight: true },
+      { label: 'Central University Directory', href: '/colleges?type=Central%20University' },
+    ],
+  },
+  Commerce: {
+    name: 'Commerce & Financial Studies',
+    badge: 'B.Com (Hons) & Professional',
+    description: 'B.Com (Hons), Banking, Insurance, and Financial Markets programmes in premier universities.',
+    dataNote: 'DU CSAS normalized CUET scores derived from official allocation lists. College listings verified against AISHE directory.',
+    tools: [
+      { label: 'B.Com (Hons) Cutoff Finder', href: '/colleges/predictor?exam=CUET', highlight: true },
+      { label: 'Top Commerce Colleges', href: '/colleges?stream=Commerce' },
+    ],
+  },
+};
+
 export const CollegesPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
@@ -55,6 +140,9 @@ export const CollegesPage: React.FC = () => {
   const managementParam = searchParams.get('management') || '';
   const nirfRankedParam = searchParams.get('nirfRankedOnly') === 'true' || searchParams.get('nirf_ranked') === 'true';
   const aicteApprovedParam = searchParams.get('aicteApproved') === 'true' || searchParams.get('aicte_approved') === 'true';
+  const naacAccreditedOnlyParam = searchParams.get('naacAccreditedOnly') === 'true' || searchParams.get('naac_accredited') === 'true';
+  const nbaAccreditedOnlyParam = searchParams.get('nbaAccreditedOnly') === 'true' || searchParams.get('nba_accredited') === 'true';
+  const branchParam = searchParams.get('branch') || '';
   const sortParam = (searchParams.get('sort') || 'nirf') as any;
   const pageParam = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
 
@@ -122,6 +210,9 @@ export const CollegesPage: React.FC = () => {
         management: managementParam || undefined,
         nirfRankedOnly: nirfRankedParam ? true : undefined,
         aicteApproved: aicteApprovedParam ? true : undefined,
+        naacAccreditedOnly: naacAccreditedOnlyParam ? true : undefined,
+        nbaAccreditedOnly: nbaAccreditedOnlyParam ? true : undefined,
+        branch: branchParam || undefined,
         sort: sortParam,
         page: pageParam,
         limit: PAGE_SIZE,
@@ -149,6 +240,9 @@ export const CollegesPage: React.FC = () => {
     managementParam,
     nirfRankedParam,
     aicteApprovedParam,
+    naacAccreditedOnlyParam,
+    nbaAccreditedOnlyParam,
+    branchParam,
     sortParam,
     pageParam,
   ]);
@@ -187,6 +281,9 @@ export const CollegesPage: React.FC = () => {
       management: updated.management,
       nirfRankedOnly: updated.nirfRankedOnly ? true : undefined,
       aicteApproved: updated.aicteApproved ? true : undefined,
+      naacAccreditedOnly: updated.naacAccreditedOnly ? true : undefined,
+      nbaAccreditedOnly: updated.nbaAccreditedOnly ? true : undefined,
+      branch: updated.branch,
     });
   };
 
@@ -223,8 +320,11 @@ export const CollegesPage: React.FC = () => {
       management: managementParam || undefined,
       nirfRankedOnly: nirfRankedParam,
       aicteApproved: aicteApprovedParam,
+      naacAccreditedOnly: naacAccreditedOnlyParam,
+      nbaAccreditedOnly: nbaAccreditedOnlyParam,
+      branch: branchParam || undefined,
     }),
-    [stateParam, streamParam, categoryParam, managementParam, nirfRankedParam, aicteApprovedParam]
+    [stateParam, streamParam, categoryParam, managementParam, nirfRankedParam, aicteApprovedParam, naacAccreditedOnlyParam, nbaAccreditedOnlyParam, branchParam]
   );
 
   const activeFilterCount = Object.values(currentFilters).filter((v) => {
@@ -385,6 +485,92 @@ export const CollegesPage: React.FC = () => {
 
       {/* Main Listing Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+        {/* Phase 10: Stream Navigation Hub */}
+        <div className="mb-8 space-y-4">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2">
+            <button
+              type="button"
+              onClick={() => updateUrlParams({ stream: undefined })}
+              className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                !streamParam
+                  ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-sm'
+                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700'
+              }`}
+            >
+              All Streams
+            </button>
+            {Object.entries(STREAM_CONFIGS).map(([key, meta]) => {
+              const isActive = streamParam.toLowerCase() === key.toLowerCase() || (key === 'Science' && streamParam.toLowerCase() === 'arts and science');
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => updateUrlParams({ stream: key })}
+                  className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
+                    isActive
+                      ? 'bg-indigo-600 text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/60 border border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  {key === 'Science' ? 'Arts & Science' : key}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Stream Information & Supported Decision Tools */}
+          {streamParam && (STREAM_CONFIGS[streamParam] || (streamParam.toLowerCase().includes('science') ? STREAM_CONFIGS['Science'] : null)) && (() => {
+            const activeMeta = STREAM_CONFIGS[streamParam] || STREAM_CONFIGS['Science'];
+            return (
+              <div className="p-6 rounded-3xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+                        {activeMeta.badge}
+                      </span>
+                    </div>
+                    <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">
+                      {activeMeta.name}
+                    </h2>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                      {activeMeta.description}
+                    </p>
+                  </div>
+
+                  {/* Stream Action Tools */}
+                  <div className="flex items-center gap-2 flex-wrap">
+                    {activeMeta.tools.map((t, idx) => (
+                      <Link
+                        key={idx}
+                        to={t.href}
+                        className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+                          t.highlight
+                            ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow'
+                            : 'bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700'
+                        }`}
+                      >
+                        <span>{t.label}</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Honest Governance & Data Availability Note */}
+                <div className="p-3.5 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
+                  <Info className="w-4 h-4 flex-shrink-0 text-indigo-600 dark:text-indigo-400 mt-0.5" />
+                  <div>
+                    <strong className="text-slate-800 dark:text-slate-200 font-semibold block mb-0.5">
+                      Data Availability &amp; Audit Trail
+                    </strong>
+                    <p className="leading-relaxed">{activeMeta.dataNote}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
+        </div>
         {/* Results Bar: Filter Trigger (Mobile), Item Counter, Sort Selector */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800 mb-6">
           <div className="flex items-center gap-3">

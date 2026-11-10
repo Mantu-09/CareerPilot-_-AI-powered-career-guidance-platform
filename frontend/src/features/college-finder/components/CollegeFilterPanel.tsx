@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Filter, X, RotateCcw, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { FilterOptionsData } from '../types/collegeFinder.types';
+import { OffersFacet } from './OffersFacet';
 
 export interface FilterState {
   state?: string;
@@ -9,6 +10,9 @@ export interface FilterState {
   management?: string;
   nirfRankedOnly?: boolean;
   aicteApproved?: boolean;
+  naacAccreditedOnly?: boolean;
+  nbaAccreditedOnly?: boolean;
+  branch?: string;
 }
 
 interface CollegeFilterPanelProps {
@@ -96,6 +100,26 @@ export const CollegeFilterPanel: React.FC<CollegeFilterPanelProps> = ({
             />
             <span className="font-medium">AICTE Approved</span>
           </label>
+
+          <label className="flex items-center gap-2.5 cursor-pointer text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400">
+            <input
+              type="checkbox"
+              checked={Boolean(filters.naacAccreditedOnly)}
+              onChange={(e) => handleFieldChange('naacAccreditedOnly', e.target.checked ? true : undefined)}
+              className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600"
+            />
+            <span className="font-medium">NAAC Accredited Only</span>
+          </label>
+
+          <label className="flex items-center gap-2.5 cursor-pointer text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400">
+            <input
+              type="checkbox"
+              checked={Boolean(filters.nbaAccreditedOnly)}
+              onChange={(e) => handleFieldChange('nbaAccreditedOnly', e.target.checked ? true : undefined)}
+              className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300 dark:border-slate-600"
+            />
+            <span className="font-medium">NBA Accredited Only</span>
+          </label>
         </div>
       </div>
 
@@ -177,6 +201,14 @@ export const CollegeFilterPanel: React.FC<CollegeFilterPanelProps> = ({
             </option>
           ))}
         </select>
+      </div>
+
+      {/* Offers Specialisations Facet (Phase 6) */}
+      <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+        <OffersFacet
+          selectedBranch={filters.branch}
+          onSelectBranch={(b) => handleFieldChange('branch', b)}
+        />
       </div>
     </div>
   );

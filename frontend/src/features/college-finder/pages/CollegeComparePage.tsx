@@ -10,6 +10,7 @@ import {
   TrendingUp,
   FileCheck2,
   MapPin,
+  ShieldCheck,
   Building2,
   Calendar,
   CheckCircle2,
@@ -247,6 +248,60 @@ export const CollegeComparePage: React.FC = () => {
                       ))}
                     </tr>
 
+                    {/* NAAC Accreditation Row */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">NAAC Accreditation</td>
+                      {data.colleges.map((c) => {
+                        const naac = (data.matrix as any).accreditations?.[c.id]?.naac;
+                        return (
+                          <td key={c.id} className="py-3.5 px-5">
+                            {naac ? (
+                              <div className="space-y-0.5">
+                                <span className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1">
+                                  <ShieldCheck className="w-4 h-4 text-blue-600" />
+                                  {naac.grade ? `Grade ${naac.grade}` : naac.mbglLevel ? `Level ${naac.mbglLevel}` : 'Accredited'}
+                                </span>
+                                {naac.isExpired && (
+                                  <span className="text-xs text-amber-600 dark:text-amber-400 block">
+                                    (Validity expired)
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="text-slate-400">Not checked</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* NBA Programmes Row */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40">
+                      <td className="py-3.5 px-5 font-semibold text-slate-500">NBA Accredited</td>
+                      {data.colleges.map((c) => {
+                        const nba = (data.matrix as any).accreditations?.[c.id]?.nba;
+                        return (
+                          <td key={c.id} className="py-3.5 px-5">
+                            {nba?.accreditedProgramsCount > 0 ? (
+                              <div>
+                                <span className="font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1">
+                                  <Award className="w-4 h-4 text-indigo-600" />
+                                  {nba.accreditedProgramsCount} Programme(s)
+                                </span>
+                                {nba.hasTier1 && (
+                                  <span className="text-xs text-indigo-600 dark:text-indigo-400 block font-medium">
+                                    Tier-I (Washington Accord)
+                                  </span>
+                                )}
+                              </div>
+                            ) : (
+                              <span className="text-slate-400">Not checked</span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
                     {/* NIRF Overall Rank */}
                     <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 bg-indigo-50/20 dark:bg-indigo-950/10">
                       <td className="py-3.5 px-5 font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
@@ -316,7 +371,42 @@ export const CollegeComparePage: React.FC = () => {
                         const fee = c.fees?.[0];
                         return (
                           <td key={c.id} className="py-3.5 px-5 font-mono font-bold">
-                            {fee?.amountInr ? formatCurrency(fee.amountInr) : 'Not available'}
+                            {fee?.amountInr ? (
+                              formatCurrency(fee.amountInr)
+                            ) : (
+                              <span className="text-slate-400 font-normal text-xs">
+                                Not available.{' '}
+                                <Link to={`/colleges/${c.id}/claim`} className="text-indigo-600 hover:underline">
+                                  Claim
+                                </Link>
+                              </span>
+                            )}
+                          </td>
+                        );
+                      })}
+                    </tr>
+
+                    {/* Estimated 4-Year Degree Cost */}
+                    <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 bg-emerald-50/30">
+                      <td className="py-3.5 px-5 font-semibold text-slate-700 flex items-center gap-1.5">
+                        <span>💰</span>
+                        Estimated 4-Year Cost
+                      </td>
+                      {data.colleges.map((c) => {
+                        const fee = c.fees?.[0];
+                        const estCost = fee?.amountInr ? (fee.amountInr * 4 + 200000) : null;
+                        return (
+                          <td key={c.id} className="py-3.5 px-5 font-mono font-bold text-emerald-700">
+                            {estCost ? (
+                              formatCurrency(estCost)
+                            ) : (
+                              <span className="text-slate-400 font-normal text-xs">
+                                Partial schedule.{' '}
+                                <Link to={`/colleges/${c.id}/claim`} className="text-indigo-600 hover:underline">
+                                  Claim
+                                </Link>
+                              </span>
+                            )}
                           </td>
                         );
                       })}
