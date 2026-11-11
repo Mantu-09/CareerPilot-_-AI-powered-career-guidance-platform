@@ -516,5 +516,73 @@ describe('JoSAA Ingestion Unit Tests (Phase 2)', () => {
       const resNielit = await resolveJosaaInstitute('National Institute of Electronics and Information Technology, Calicut', seqNielit);
       assert.equal(resNielit.isResolved, false, 'Rule 4 trgm_similarity must reject high prefix score when city/state conflicts');
     });
+
+    it('rejects BIT Patna/Deoghar off-campus -> BIT Mesra Ranchi and keeps NIFTEM Haryana separate from NIFTEM Thanjavur', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+
+      clearResolutionCache();
+      const seqBit: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges')) {
+            return [
+              {
+                id: '89c5d575-cd52-4d66-ab54-4e1400545434',
+                name: 'Birla Institute of Technology, Ranchi',
+                name_normalized: 'birla institute of technology ranchi',
+                state: 'jharkhand',
+                district: 'Ranchi',
+                city: null,
+                sim: 0.72,
+              },
+            ];
+          }
+          return [];
+        },
+      };
+      const resPatna = await resolveJosaaInstitute('Birla Institute of Technology, Patna Off-Campus', seqBit);
+      assert.equal(resPatna.isResolved, false, 'BIT Patna Off-Campus must NOT contaminate BIT Ranchi');
+      const resDeoghar = await resolveJosaaInstitute('Birla Institute of Technology, Deoghar Off-Campus', seqBit);
+      assert.equal(resDeoghar.isResolved, false, 'BIT Deoghar Off-Campus must NOT contaminate BIT Ranchi');
+
+      clearResolutionCache();
+      const seqNiftem: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges')) {
+            return [
+              {
+                id: '4f781f44-88ae-410b-b314-81e80e2deb1f',
+                name: 'NATIONAL INSTITUTE OF FOOD TECHNOLOGY ENTREPRENEURSHIP AND MANAGEMENT',
+                name_normalized: 'national institute of food technology entrepreneurship and management',
+                state: 'haryana',
+                district: 'Sonipat',
+                city: null,
+                sim: 0.90,
+              },
+              {
+                id: '5a38345b-eed6-4d6c-b804-96bb6bf25447',
+                name: 'NATIONAL INSTITUTE OF FOOD TECHNOLOGY, ENTREPRENEURSHIP AND MANAGEMENT -THANJAVUR',
+                name_normalized: 'national institute of food technology entrepreneurship and management thanjavur',
+                state: 'tamil nadu',
+                district: 'Thanjavur',
+                city: null,
+                sim: 0.91,
+              },
+            ];
+          }
+          return [];
+        },
+      };
+      const resThanjavur2022 = await resolveJosaaInstitute(
+        'National Institute of Food Technology, Entrepreneurship and Management (NIFTEM) - Thanjavur',
+        seqNiftem,
+      );
+      if (resThanjavur2022.isResolved) {
+        assert.notEqual(
+          resThanjavur2022.collegeId,
+          '4f781f44-88ae-410b-b314-81e80e2deb1f',
+          'NIFTEM Thanjavur 2022 must NEVER resolve to NIFTEM Haryana/Kundli',
+        );
+      }
+    });
   });
 });

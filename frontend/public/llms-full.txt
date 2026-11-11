@@ -13,9 +13,9 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
 - **Monotonicity Guarantee**:
   Cumulative distribution function evaluation ensures that for candidate rank R1 < R2 (better rank), P(Admission | R1) >= P(Admission | R2) across every choice.
 - **Empirical Backtest Accuracy (from BACKTEST.md, C6 Calibrated)**:
-  - Out-of-Sample Leave-One-Year-Out (LOYO) 3-Yr Pooled (2024–2026, 310,035 probes): Brier Score 0.1667 vs baseline 0.1769 (+5.77% out-of-sample improvement), 80% coverage 79.9%.
-  - Walk-Forward Evaluation: 2024->2025 improves +5.58% (0.1630 vs 0.1726, 73.9% coverage); 2024+2025->2026 clean out-of-sample improves +12.30% (0.1578 vs 0.1800, 81.2% coverage, ECE 3.72%).
-  - Calibration Scope & Honesty: Production model (`v2.1-calibrated-2026`, `k = 1.55` + 25-quantile PAV) was fitted on 2024–2025; hence 2024 (-2.57%) and 2025 (+7.67%) "after" numbers are in-sample for calibration, only 2026 (+12.30%) is a clean out-of-sample test, and the model beats the 15% baseline in 2 of 3 years (2025 and 2026).
+  - Out-of-Sample Leave-One-Year-Out (LOYO) 3-Yr Pooled (2024–2026, 309,749 probes): Brier Score 0.1668 vs baseline 0.1769 (+5.71% out-of-sample improvement), 80% coverage 79.9%.
+  - Walk-Forward Evaluation: 2024->2025 improves +5.57% (0.1630 vs 0.1726, 73.9% coverage); 2024+2025->2026 clean out-of-sample improves +12.29% (0.1578 vs 0.1800, 81.2% coverage, ECE 3.72%).
+  - Calibration Scope & Honesty: Production model (`v2.1-calibrated-2026`, `k = 1.55` + 25-quantile PAV) was fitted on 2024–2025; hence 2024 (-2.58%) and 2025 (+7.67%) "after" numbers are in-sample for calibration, only 2026 (+12.29%) is a clean out-of-sample test, and the model beats the 15% baseline in 2 of 3 years (2025 and 2026) while trailing the baseline in 2024 under every protocol (-3.37% LOYO OOS, -5.72% uncalibrated, -2.58% in-sample calibration).
   - Empirical Bands: Safe (`P >= 85%`, observed 92.9% [marginal 85–89%: 88.8%], about 9 in 10 admitted); Likely (`60%–84%`, observed 74.6%, about 7–8 in 10 admitted — separated from Safe); Target (`35%–59%`, 49.5%); Reach (`< 35%`, 21.4%).
   - Strict Refusal Policy: Every exam without multi-year full national coverage (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) and all 7,096 `< 2`-cycle series return `status: insufficient_data` with zero percentages. Runtime enforces exact DB-to-code `model_version`, `variance_inflation_factor`, and `calibration_checksum` matching.
 
@@ -50,8 +50,8 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
 
 ## 7. Honest Platform Data Coverage
 - **Total Master Institutions**: 71,024 statutory records in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-- **Cutoffs**: 310,104 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions, 308,740 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
-- **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
+- **Cutoffs**: 309,828 rows across 5 years (2022–2026); JoSAA/CSAB (125 institutions, 308,464 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+- **AICTE & JoSAA Programs**: 1,121 approved degree programs with 997 multi-year intake records in `cf_program_intake_history`.
 - **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
 - **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).
 - **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).

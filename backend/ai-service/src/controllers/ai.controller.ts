@@ -959,7 +959,7 @@ export async function getNotifications(req: Request, res: Response) {
       [userId],
     );
 
-    const unreadCount = result.rows.filter((r) => !r.is_read).length;
+    const unreadCount = result.rows.filter((r: any) => !r.is_read).length;
 
     return res.json({
       success: true,
@@ -1146,7 +1146,7 @@ export async function getDashboardStats(req: Request, res: Response) {
         totalMessages: parseInt(sessionStats.rows[0]?.total_messages || '0', 10),
         activeDays: parseInt(activeDaysResult.rows[0]?.active_days || '0', 10),
         currentStreak: parseInt(streakResult.rows[0]?.streak || '0', 10),
-        topicsDiscussed: topicsResult.rows.map((r) => ({
+        topicsDiscussed: topicsResult.rows.map((r: any) => ({
           type: r.memory_type,
           count: parseInt(r.count, 10),
         })),

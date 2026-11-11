@@ -1,5 +1,47 @@
 [
   {
+    "id": "8e2bb202-fdeb-4fcf-b83c-6cb970e10aa4",
+    "slug": "indian-institute-of-science-bangalore",
+    "name": "Indian Institute of Science, Bangalore",
+    "city": "Bangalore",
+    "state": "karnataka",
+    "data_completeness_score": 100,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 196,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9ea56b43-9d4b-462c-8f52-4c841844bc5b",
+    "slug": "indian-institute-of-technology-madras",
+    "name": "Indian Institute of Technology, Madras",
+    "city": "Chennai",
+    "state": "tamil nadu",
+    "data_completeness_score": 100,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4873,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "dacc08b2-fd92-4e39-aca8-7eb827604d38",
+    "slug": "all-india-institute-of-medical-sciences-delhi",
+    "name": "Jawaharlal Nehru University",
+    "city": "New Delhi",
+    "state": "delhi",
+    "data_completeness_score": 100,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 415,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "ba4376c5-73a3-4ec4-bf0a-94f10b4d0f0b",
     "slug": "indian-institute-of-technology-bombay",
     "name": "Indian Institute of Technology, Bombay",
@@ -15,54 +57,12 @@
     "updated_at": "2026-11-06"
   },
   {
-    "id": "8e2bb202-fdeb-4fcf-b83c-6cb970e10aa4",
-    "slug": "indian-institute-of-science-bangalore",
-    "name": "Indian Institute of Science, Bangalore",
-    "city": "Bangalore",
-    "state": "karnataka",
-    "data_completeness_score": 60,
-    "latest_nirf_rank": 1,
-    "streams": [
-      "arts_science"
-    ],
-    "cutoff_count": 196,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "9ea56b43-9d4b-462c-8f52-4c841844bc5b",
-    "slug": "indian-institute-of-technology-madras",
-    "name": "Indian Institute of Technology, Madras",
-    "city": "Chennai",
-    "state": "tamil nadu",
-    "data_completeness_score": 60,
-    "latest_nirf_rank": 1,
-    "streams": [
-      "engineering"
-    ],
-    "cutoff_count": 4873,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "dacc08b2-fd92-4e39-aca8-7eb827604d38",
-    "slug": "all-india-institute-of-medical-sciences-delhi",
-    "name": "Jawaharlal Nehru University",
-    "city": "New Delhi",
-    "state": "delhi",
-    "data_completeness_score": 60,
-    "latest_nirf_rank": 1,
-    "streams": [
-      "other"
-    ],
-    "cutoff_count": 415,
-    "updated_at": "2026-11-06"
-  },
-  {
     "id": "235d8e32-5786-4e4d-a3c6-fc3e63a759a3",
     "slug": "indian-institute-of-technology-delhi",
     "name": "Indian Institute of Technology, Delhi",
     "city": "New Delhi",
     "state": "delhi",
-    "data_completeness_score": 60,
+    "data_completeness_score": 100,
     "latest_nirf_rank": 2,
     "streams": [
       "engineering"
@@ -76,7 +76,7 @@
     "name": "Indian Institute of Technology, Roorkee",
     "city": null,
     "state": "uttarakhand",
-    "data_completeness_score": 55,
+    "data_completeness_score": 95,
     "latest_nirf_rank": 1,
     "streams": [
       "engineering"
@@ -90,7 +90,7 @@
     "name": "National Institute of Technology, Calicut",
     "city": null,
     "state": "kerala",
-    "data_completeness_score": 55,
+    "data_completeness_score": 95,
     "latest_nirf_rank": 2,
     "streams": [
       "engineering"
@@ -99,12 +99,125 @@
     "updated_at": "2026-11-06"
   },
   {
+    "id": "ae191861-1a1a-481f-8f45-bfd380cec117",
+    "slug": "national-law-school-of-india-university-bangalore",
+    "name": "National Law School of India University, Bangalore",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 93,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4691058c-a74f-431a-825b-01be5d2d12e9",
+    "slug": "hindu-college",
+    "name": "Hindu College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 80,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ff2a83f3-c661-4e6c-899d-ea29201ef877",
+    "slug": "indian-institute-of-management-ahmedabad-u-1016",
+    "name": "Indian Institute of Management Ahmedabad",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "management"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9e436d72-af3a-4cdb-89a8-ed46726cccfb",
+    "slug": "indira-gandhi-national-open-university",
+    "name": "Indira Gandhi National Open University",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c8589984-892b-4b5e-9951-7dbc7dacac21",
+    "slug": "jamia-hamdard",
+    "name": "Jamia Hamdard",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2f4bd6fb-04ed-407d-80fe-028f3bcca00e",
+    "slug": "symbiosis-skills-and-professional-university",
+    "name": "SYMBIOSIS SKILLS AND PROFESSIONAL UNIVERSITY",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "70527be7-59e9-487c-b377-f8618195e733",
+    "slug": "birla-institute-of-technology-and-sciences-pilani",
+    "name": "Birla Institute of Technology & Sciences, Pilani",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "d7e6e90d-52b5-4ae3-8f72-ea17d287454a",
+    "slug": "national-dairy-research-institute-karnal",
+    "name": "National Dairy Research Institute, Karnal",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 75,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "4597233a-b430-4a47-a0f5-21bd501f10ad",
     "slug": "indian-institute-of-technology-kharagpur",
     "name": "Indian Institute of Technology, Kharagpur",
     "city": null,
     "state": "west bengal",
-    "data_completeness_score": 55,
+    "data_completeness_score": 75,
     "latest_nirf_rank": 3,
     "streams": [
       "engineering"
@@ -118,7 +231,7 @@
     "name": "Maulana Azad Institute of Dental Sciences",
     "city": null,
     "state": "delhi",
-    "data_completeness_score": 55,
+    "data_completeness_score": 75,
     "latest_nirf_rank": 3,
     "streams": [
       "medical",
@@ -133,7 +246,7 @@
     "name": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
     "city": null,
     "state": "west bengal",
-    "data_completeness_score": 55,
+    "data_completeness_score": 75,
     "latest_nirf_rank": 4,
     "streams": [
       "engineering",
@@ -148,7 +261,7 @@
     "name": "Indian Institute of Technology, Kanpur",
     "city": null,
     "state": "uttar pradesh",
-    "data_completeness_score": 55,
+    "data_completeness_score": 75,
     "latest_nirf_rank": 4,
     "streams": [
       "engineering"
@@ -162,12 +275,407 @@
     "name": "Indian Institute of Technology, Hyderabad",
     "city": null,
     "state": "telangana",
-    "data_completeness_score": 55,
+    "data_completeness_score": 75,
     "latest_nirf_rank": 6,
     "streams": [
       "engineering"
     ],
     "cutoff_count": 4321,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "106b20a1-7c01-4aeb-a8d0-6459921c93f3",
+    "slug": "all-india-institute-of-medical-sciences-new-delhi",
+    "name": "All India Institute of Medical Sciences, New Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 70,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 10,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ce1df190-30b6-4ad8-bd23-cca7393416c2",
+    "slug": "national-law-university-delhi",
+    "name": "National Law University, Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 70,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "21af3e65-9b1b-460d-bbf0-799ded10f0e4",
+    "slug": "jawaharlal-institute-of-post-graduate-medical-education-and-research-puducherry",
+    "name": "Jawaharlal Institute of Post Graduate Medical Education & Research, Puducherry",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 70,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 14,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0fdae838-b387-4c80-97d4-2fd6efca376b",
+    "slug": "gujarat-national-law-university-gandhinagar",
+    "name": "Gujarat National Law University, Gandhinagar",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 70,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 3,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "629a50c6-ce57-4ac9-a7a9-746378d79148",
+    "slug": "university-of-delhi",
+    "name": "University of Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 70,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8a827850-d95e-45e1-b944-66a98d0d38d4",
+    "slug": "miranda-house",
+    "name": "Miranda House",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fa96f353-57c5-42b7-b4b5-f8df5197268b",
+    "slug": "hans-raj-college",
+    "name": "Hans Raj College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fa447a5a-3811-4ca5-bbab-e8886b9e9d4e",
+    "slug": "jss-college-of-pharmacy-c-35006",
+    "name": "JSS College of Pharmacy",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3f2f4631-da30-48ef-b406-970997e4a3c1",
+    "slug": "kirori-mal-college",
+    "name": "Kirori Mal College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f4bd85ce-522b-48cb-8b19-8987a28deda2",
+    "slug": "st-stephenss-college",
+    "name": "St. Stephens's College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "2880036c-c429-4c13-ab99-aedb786d9ab6",
+    "slug": "ramkrishna-mission-vivekananda-centenary-college",
+    "name": "Ramkrishna Mission Vivekananda Centenary College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 6,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "056e56ef-56df-4908-8d3d-913a414f22ff",
+    "slug": "anna-university-chennai",
+    "name": "Anna University, Chennai",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "583e1f6c-d0fc-4766-be3f-c384d239165f",
+    "slug": "indian-institute-of-management-bangalore",
+    "name": "Indian Institute of Management Bangalore",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "management"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8b247977-0560-4aff-9cd3-9c1cdd15a63a",
+    "slug": "symbiosis-university-of-applied-sciences-indore",
+    "name": "Symbiosis University of Applied Sciences, Indore",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a7fb61f3-d7f5-43bd-b651-baf50ac4afe5",
+    "slug": "indian-institute-of-management-kozhikode",
+    "name": "Indian Institute of Management Kozhikode",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "management"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "d6610af1-dfeb-44f5-9c39-730954e6d4cb",
+    "slug": "manipal-academy-of-higher-education-manipal",
+    "name": "Manipal Academy of Higher Education, Manipal",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8ee16fd1-ef0f-43bd-ab6a-2ad687503923",
+    "slug": "panjab-universitychandigarh",
+    "name": "Panjab University,Chandigarh",
+    "city": null,
+    "state": "chandigarh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "7176c6d1-05f8-4dd6-8852-5ce3f80363c7",
+    "slug": "punjab-agricultural-university-ludhiana",
+    "name": "Punjab Agricultural University, Ludhiana",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0bcbed91-40a1-4258-9c4a-a621a575195e",
+    "slug": "shri-vishwakarma-skill-university",
+    "name": "SHRI VISHWAKARMA SKILL UNIVERSITY",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "87e3ce37-2d95-408a-a10d-a28875eb2c8f",
+    "slug": "andhra-university-visakhapatnam",
+    "name": "Andhra University, Visakhapatnam",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8219dfce-e250-4179-9758-51c701c4179f",
+    "slug": "banaras-hindu-university-banaras",
+    "name": "Banaras Hindu University, Banaras",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c94804d3-4134-41b7-9d2a-5acf2c20ede8",
+    "slug": "dr-dypatil-vidyapeeth-pune",
+    "name": "Dr. D.Y.Patil Vidyapeeth, Pune",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0a02f928-84e9-4095-8119-8dca07c563f0",
+    "slug": "indian-institute-of-management-lucknow",
+    "name": "Indian Institute of Management Lucknow",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "management"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2adfd3c9-d7f0-4bb9-9230-8a74acc442aa",
+    "slug": "indian-veterinary-research-institute-izatnagar",
+    "name": "Indian Veterinary Research Institute, Izatnagar",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ff982441-3219-4e20-a4b7-e369f3fb32f6",
+    "slug": "national-institute-of-pharmaceutical-education-and-research-niper-hyderabad",
+    "name": "NATIONAL INSTITUTE OF PHARMACEUTICAL EDUCATION AND RESEARCH (NIPER) HYDERABAD",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "3585f967-a8f3-4fa9-ac41-d79a5439690c",
+    "slug": "sanjay-gandhi-post-graduate-institute-of-medical-sciences-lucknow",
+    "name": "Sanjay Gandhi Post Graduate Institute of Medical Sciences, Lucknow",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "f790b877-d42f-4de2-b33f-572ff750ae6e",
+    "slug": "cochin-university-of-science-and-technology-kochi",
+    "name": "Cochin University of Science & Technology, Kochi",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 6,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 0,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "82e2412f-809d-48a9-ae82-6a453b07d9da",
+    "slug": "indian-institute-of-managementmumbai",
+    "name": "Indian Institute of Management,Mumbai",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 6,
+    "streams": [
+      "management"
+    ],
+    "cutoff_count": 0,
     "updated_at": "2026-11-06"
   },
   {
@@ -182,7 +690,7 @@
       "engineering",
       "management"
     ],
-    "cutoff_count": 311,
+    "cutoff_count": 0,
     "updated_at": "2026-11-06"
   },
   {
@@ -270,6 +778,20 @@
     "updated_at": "2026-11-06"
   },
   {
+    "id": "cf215dbf-4e96-4f3c-9c6d-c17bcd5c8c78",
+    "slug": "kasturba-medical-college-manipal",
+    "name": "Kasturba Medical College, Manipal",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 10,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
     "id": "089c8cb3-3bcd-43c9-b154-8cdb3be8b41d",
     "slug": "visvesvaraya-national-institute-of-technology-nagpur",
     "name": "Visvesvaraya National Institute of Technology, Nagpur",
@@ -337,7 +859,7 @@
       "engineering",
       "management"
     ],
-    "cutoff_count": 149,
+    "cutoff_count": 184,
     "updated_at": "2026-11-06"
   },
   {
@@ -987,35 +1509,6 @@
     "updated_at": "2026-11-06"
   },
   {
-    "id": "106b20a1-7c01-4aeb-a8d0-6459921c93f3",
-    "slug": "all-india-institute-of-medical-sciences-new-delhi",
-    "name": "All India Institute of Medical Sciences, New Delhi",
-    "city": null,
-    "state": "delhi",
-    "data_completeness_score": 50,
-    "latest_nirf_rank": 1,
-    "streams": [
-      "medical",
-      "arts_science"
-    ],
-    "cutoff_count": 10,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "21af3e65-9b1b-460d-bbf0-799ded10f0e4",
-    "slug": "jawaharlal-institute-of-post-graduate-medical-education-and-research-puducherry",
-    "name": "Jawaharlal Institute of Post Graduate Medical Education & Research, Puducherry",
-    "city": null,
-    "state": "puducherry",
-    "data_completeness_score": 50,
-    "latest_nirf_rank": 4,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 14,
-    "updated_at": "2026-11-06"
-  },
-  {
     "id": "d7beca24-e31d-40e8-a759-444a37f846bd",
     "slug": "king-george-medical-university",
     "name": "KING GEORGE MEDICAL UNIVERSITY",
@@ -1060,6 +1553,20 @@
     "updated_at": "2026-11-06"
   },
   {
+    "id": "74ae42d0-b14e-4d0a-b3be-ea6b524a61c5",
+    "slug": "chanakya-national-law-university-patna",
+    "name": "Chanakya National Law University, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 17,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "c760c52f-844c-43ce-ac42-7c67795916bc",
     "slug": "all-india-institute-of-medical-sciences-jodhpur",
     "name": "All India Institute of Medical Sciences, Jodhpur",
@@ -1072,6 +1579,20 @@
       "arts_science"
     ],
     "cutoff_count": 8,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a43e9ced-cb48-4f80-af23-0ef86cf810a6",
+    "slug": "dr-ram-manohar-lohiya-national-law-university-lucknow",
+    "name": "Dr. Ram Manohar Lohiya National Law University, Lucknow",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 21,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 1,
     "updated_at": "2026-11-06"
   },
   {
@@ -1259,13 +1780,56 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "cf215dbf-4e96-4f3c-9c6d-c17bcd5c8c78",
-    "slug": "kasturba-medical-college-manipal",
-    "name": "Kasturba Medical College, Manipal",
+    "id": "d744697e-35cb-41a5-853a-c38616e8fd81",
+    "slug": "adrs-institute-of-technology-and-management",
+    "name": "A.D.R.S. INSTITUTE OF TECHNOLOGY & MANAGEMENT",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "775bbc1e-ce8f-4bcf-9d12-e0d4d807430f",
+    "slug": "abhaya-institute-of-allied-health-sciences",
+    "name": "ABHAYA INSTITUTE OF ALLIED HEALTH SCIENCES",
     "city": null,
     "state": "karnataka",
     "data_completeness_score": 40,
-    "latest_nirf_rank": 10,
+    "latest_nirf_rank": null,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3e98b3d8-0e36-472e-9dda-430570a12749",
+    "slug": "aircraft-maintenance-and-engineering-institute-kolkata",
+    "name": "AIRCRAFT MAINTENANCE & ENGINEERING INSTITUTE KOLKATA",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9cfcb332-efe4-4a3b-abbe-01fbc3371837",
+    "slug": "anbarasu-inst-of-medical-and-research-chennai",
+    "name": "ANBARASU INST OF MEDICAL AND RESEARCH, CHENNAI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
     "streams": [
       "medical"
     ],
@@ -1640,6 +2204,20 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
+    "slug": "government-medical-college-c-73307",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
     "id": "83dc71d4-6693-43fe-9bf0-de7afd0755b0",
     "slug": "government-medical-college-c-63275",
     "name": "GOVERNMENT MEDICAL COLLEGE",
@@ -1679,20 +2257,6 @@
       "medical"
     ],
     "cutoff_count": 7,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
-    "slug": "government-medical-college-c-73307",
-    "name": "GOVERNMENT MEDICAL COLLEGE",
-    "city": null,
-    "state": "madhya pradesh",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 5,
     "updated_at": "2026-11-07"
   },
   {
@@ -2410,6 +2974,20 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
+    "slug": "government-medical-college-c-7198",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
     "id": "ff46d3b0-7209-4d3a-94ff-4cc1b0b40e54",
     "slug": "government-medical-college-c-61797",
     "name": "Government Medical College",
@@ -2429,20 +3007,6 @@
     "name": "Government Medical College",
     "city": null,
     "state": "rajasthan",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 6,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
-    "slug": "government-medical-college-c-7198",
-    "name": "Government Medical College",
-    "city": null,
-    "state": "gujarat",
     "data_completeness_score": 40,
     "latest_nirf_rank": null,
     "streams": [
@@ -3912,6 +4476,34 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "37a40158-2fa1-4120-af35-02337debf8d7",
+    "slug": "sri-krishna-institute-of-technology",
+    "name": "Sri Krishna Institute of Technology",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c6706c6e-b312-4834-b4fc-932789112d64",
+    "slug": "suryodaya-college-of-engineering-and-technology-nagpur",
+    "name": "Suryodaya College of Engineering and Technology, Nagpur.",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
     "id": "89777b8f-460c-49ff-a0f1-81dcec4e31e3",
     "slug": "vinayaka-missions-kirupananda-variyar-medical-college-and-hospital",
     "name": "Vinayaka Mission's Kirupananda Variyar Medical College and Hospital",
@@ -3952,90 +4544,6 @@
     ],
     "cutoff_count": 5,
     "updated_at": "2026-11-07"
-  },
-  {
-    "id": "ae191861-1a1a-481f-8f45-bfd380cec117",
-    "slug": "national-law-school-of-india-university-bangalore",
-    "name": "National Law School of India University, Bangalore",
-    "city": null,
-    "state": "karnataka",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 1,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 7,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "ce1df190-30b6-4ad8-bd23-cca7393416c2",
-    "slug": "national-law-university-delhi",
-    "name": "National Law University, Delhi",
-    "city": null,
-    "state": "delhi",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 2,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 9,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "0fdae838-b387-4c80-97d4-2fd6efca376b",
-    "slug": "gujarat-national-law-university-gandhinagar",
-    "name": "Gujarat National Law University, Gandhinagar",
-    "city": null,
-    "state": "gujarat",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 5,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 3,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "629a50c6-ce57-4ac9-a7a9-746378d79148",
-    "slug": "university-of-delhi",
-    "name": "University of Delhi",
-    "city": null,
-    "state": "delhi",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 5,
-    "streams": [
-      "other"
-    ],
-    "cutoff_count": 5,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "74ae42d0-b14e-4d0a-b3be-ea6b524a61c5",
-    "slug": "chanakya-national-law-university-patna",
-    "name": "Chanakya National Law University, Patna",
-    "city": null,
-    "state": "bihar",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 17,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 1,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "a43e9ced-cb48-4f80-af23-0ef86cf810a6",
-    "slug": "dr-ram-manohar-lohiya-national-law-university-lucknow",
-    "name": "Dr. Ram Manohar Lohiya National Law University, Lucknow",
-    "city": null,
-    "state": "uttar pradesh",
-    "data_completeness_score": 35,
-    "latest_nirf_rank": 21,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 1,
-    "updated_at": "2026-11-06"
   },
   {
     "id": "c38e4f08-3635-4f9d-a352-f0c56aee0252",
@@ -4678,6 +5186,21 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "0bb7587a-8f32-45db-b432-e3664a6f464e",
+    "slug": "maharashtra-national-law-university-mumbai",
+    "name": "Maharashtra National Law University Mumbai",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "management",
+      "law"
+    ],
+    "cutoff_count": 3,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "a461e613-1b91-417d-bcde-7780192d50f1",
     "slug": "malla-reddy-dental-college-for-women",
     "name": "Malla Reddy Dental College for Women",
@@ -4747,6 +5270,20 @@
       "engineering"
     ],
     "cutoff_count": 343,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "67e4d924-142f-4bbf-93a9-68760c02c714",
+    "slug": "national-law-university-jodhpur",
+    "name": "National Law University, Jodhpur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 3,
     "updated_at": "2026-11-06"
   },
   {
@@ -4877,6 +5414,20 @@
     "updated_at": "2026-11-07"
   },
   {
+    "id": "1161534e-ec7a-4667-a75f-41c51afd466b",
+    "slug": "the-west-bengal-national-university-of-juridicial-sciences-kolkata",
+    "name": "The West Bengal National University of Juridicial Sciences, Kolkata",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-06"
+  },
+  {
     "id": "da5e1be0-a7d3-4dd5-884f-92b1e2cf79eb",
     "slug": "uttar-pradesh-university-of-medical-sciences",
     "name": "UTTAR PRADESH UNIVERSITY OF MEDICAL SCIENCES,",
@@ -4904,134 +5455,6 @@
       "arts_science"
     ],
     "cutoff_count": 9,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "d744697e-35cb-41a5-853a-c38616e8fd81",
-    "slug": "adrs-institute-of-technology-and-management",
-    "name": "A.D.R.S. INSTITUTE OF TECHNOLOGY & MANAGEMENT",
-    "city": null,
-    "state": "uttar pradesh",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "engineering",
-      "management"
-    ],
-    "cutoff_count": 8,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "775bbc1e-ce8f-4bcf-9d12-e0d4d807430f",
-    "slug": "abhaya-institute-of-allied-health-sciences",
-    "name": "ABHAYA INSTITUTE OF ALLIED HEALTH SCIENCES",
-    "city": null,
-    "state": "karnataka",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "arts_science"
-    ],
-    "cutoff_count": 8,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "3e98b3d8-0e36-472e-9dda-430570a12749",
-    "slug": "aircraft-maintenance-and-engineering-institute-kolkata",
-    "name": "AIRCRAFT MAINTENANCE & ENGINEERING INSTITUTE KOLKATA",
-    "city": null,
-    "state": "west bengal",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "engineering"
-    ],
-    "cutoff_count": 8,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "9cfcb332-efe4-4a3b-abbe-01fbc3371837",
-    "slug": "anbarasu-inst-of-medical-and-research-chennai",
-    "name": "ANBARASU INST OF MEDICAL AND RESEARCH, CHENNAI",
-    "city": null,
-    "state": "tamil nadu",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 6,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "37a40158-2fa1-4120-af35-02337debf8d7",
-    "slug": "sri-krishna-institute-of-technology",
-    "name": "Sri Krishna Institute of Technology",
-    "city": null,
-    "state": "tamil nadu",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "engineering"
-    ],
-    "cutoff_count": 8,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "c6706c6e-b312-4834-b4fc-932789112d64",
-    "slug": "suryodaya-college-of-engineering-and-technology-nagpur",
-    "name": "Suryodaya College of Engineering and Technology, Nagpur.",
-    "city": null,
-    "state": "maharashtra",
-    "data_completeness_score": 25,
-    "latest_nirf_rank": null,
-    "streams": [
-      "engineering"
-    ],
-    "cutoff_count": 8,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "0bb7587a-8f32-45db-b432-e3664a6f464e",
-    "slug": "maharashtra-national-law-university-mumbai",
-    "name": "Maharashtra National Law University Mumbai",
-    "city": null,
-    "state": "maharashtra",
-    "data_completeness_score": 20,
-    "latest_nirf_rank": null,
-    "streams": [
-      "management",
-      "law"
-    ],
-    "cutoff_count": 3,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "67e4d924-142f-4bbf-93a9-68760c02c714",
-    "slug": "national-law-university-jodhpur",
-    "name": "National Law University, Jodhpur",
-    "city": null,
-    "state": "rajasthan",
-    "data_completeness_score": 20,
-    "latest_nirf_rank": null,
-    "streams": [
-      "law"
-    ],
-    "cutoff_count": 3,
-    "updated_at": "2026-11-06"
-  },
-  {
-    "id": "1161534e-ec7a-4667-a75f-41c51afd466b",
-    "slug": "the-west-bengal-national-university-of-juridicial-sciences-kolkata",
-    "name": "The West Bengal National University of Juridicial Sciences, Kolkata",
-    "city": null,
-    "state": "west bengal",
-    "data_completeness_score": 20,
-    "latest_nirf_rank": null,
-    "streams": [
-      "arts_science"
-    ],
-    "cutoff_count": 4,
     "updated_at": "2026-11-06"
   }
 ]

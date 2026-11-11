@@ -137,11 +137,15 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     // Backtest metrics (Honest Out-of-Sample LOYO + clean untouched 2026 evaluation)
     assert.strictEqual(report.backtestAccuracy.brierScore2026, 0.1578);
     assert.strictEqual(report.backtestAccuracy.baselineBrier2026, 0.18);
-    assert.strictEqual(report.backtestAccuracy.brierScore3Year, 0.1667);
-    assert.strictEqual(report.backtestAccuracy.improvementPercent, 5.77);
+    assert.strictEqual(report.backtestAccuracy.brierScore3Year, 0.1668);
+    assert.strictEqual(report.backtestAccuracy.improvementPercent, 5.71);
     assert.strictEqual(report.backtestAccuracy.coverage80PercentInterval, 79.9);
     assert.strictEqual((report.backtestAccuracy as any).coverage2026Untouched, 81.2);
-    assert.strictEqual((report.backtestAccuracy as any).yearsBeatingBaseline, '2 of 3 years (2025, 2026)');
+    assert.strictEqual(
+      (report.backtestAccuracy as any).yearsBeatingBaseline,
+      '2 of 3 years (2025, 2026; trails the baseline in 2024 under every protocol)'
+    );
+    assert.ok(Array.isArray((report as any).knownCoverageGaps) && (report as any).knownCoverageGaps.length >= 6);
 
     // Statutory sources
     assert.ok(report.statutorySources.length >= 7, 'Must have at least 7 statutory source definitions');

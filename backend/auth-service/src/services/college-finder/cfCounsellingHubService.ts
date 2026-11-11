@@ -53,7 +53,7 @@ export const COUNSELLING_HUBS: Record<string, Omit<CounsellingHubData, 'events'>
     informationBrochureUrl: 'https://josaa.nic.in/business-rules/',
     helpdeskEmail: 'josaa@iitb.ac.in',
     helpdeskPhone: '+91-22-2576-7090',
-    description: 'Centralised seat allocation for 126+ institutes of national importance: 23 IITs, 32 NITs, 26 IIITs, and 45 GFTIs.',
+    description: 'Centralised seat allocation for 125 AISHE-linked institutes of national importance: 23 IITs, 32 NITs/IIEST, 26 IIITs, and 44 GFTIs.',
     documentChecklist: [
       {
         documentName: 'Provisional Seat Allotment Letter',

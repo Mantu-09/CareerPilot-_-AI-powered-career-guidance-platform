@@ -463,6 +463,7 @@ export function validatePublicContentAgainstDb(
     assertForbidden(file, 'No stale +10.07% / 10.1% headline claim', content, /\+?10\.07%|\+?10\.1%\s+(?:improvement|Brier)/i);
     assertForbidden(file, 'No partially in-sample +6.24% pooled headline claim', content, /\+?6\.24%|81\.7%\s*\(Safe/i);
     assertForbidden(file, 'No stale 0.1617 / 63.9% pre-C6 Brier claim', content, /0\.1617|63\.9%/);
+    assertForbidden(file, 'No stale pre-C7-purge 0.1667 / +5.77% / 310,104 claim', content, /0\.1667|\+?5\.77%|310,?104|308,?740|32,?053|310,?035/);
 
     if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {
       checkCoverageNumbers(file, content, true);
