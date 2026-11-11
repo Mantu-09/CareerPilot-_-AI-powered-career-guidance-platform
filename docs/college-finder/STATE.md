@@ -10,7 +10,7 @@
    - Pre-flight checklist covering DB environment host gates, 1.5 GB disk headroom check, and lock safety.
    - Maintenance window plan (02:00–03:30 AM IST, 45 min total, read-only banner during restore).
    - Exact `pg_dump -Fc` and `pg_restore --clean --if-exists` commands with SHA-256 integrity verification.
-   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 310,295 cutoffs, 45 sources).
+   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 310,104 cutoffs, 45 sources).
    - Verification queries: 0 duplicate AISHE codes, 0 duplicate slugs, 0 orphaned foreign keys, 0 dev fixtures promoted.
    - Non-mutating production endpoint smoke test suite.
    - Emergency rollback procedures (single-flag kill switch & pre-promotion dump restoration).
@@ -33,7 +33,7 @@
      3. **Zero Sponsored Placement**: Choice lists follow open mathematical expected-utility equations.
      4. **Audited Primary Sources**: Every cutoff links to its verified authority and SHA-256 document checksum.
    - Complete statutory source & license table (AISHE, JoSAA, MCC, NIRF, AICTE, NAAC, NBA, CLAT) with required attributions.
-   - Predictor v2 backtest accuracy metrics (0.1617 Brier score on 2026 holdout, 10.1% improvement, 63.9% 80%-interval coverage).
+   - Predictor v2.1 C6 calibrated backtest accuracy metrics (0.1659 3-year pooled Brier score [+6.24% improvement over 0.1769 baseline; untouched 2026 holdout: 0.1578, +12.30%], 80.4% empirical 80%-interval coverage).
    - Public corrections log of audited deduplication and catalog reconciliations.
    - Statutory DPDP grievance contact (`grievance@careerpilot.in`).
 
@@ -56,7 +56,7 @@
    - Cold-start analysis documented (keep-alive health ping recommended; zero paid services added).
 
 6. **Security & DPDP Privacy Review (`docs/college-finder/DPDP.md`, Task 6)**:
-   - Verified 8-point DPDP compliance checklist: explicit opt-in consent, purpose limitation, ephemeral memory-only scorecard parsing (zero disk storage), PII scrubbing in logs (`[REDACTED_NAME]`, `[REDACTED_APP_NO]`), atomic right to erasure (`DELETE /colleges/user/data`), differential privacy ($N \ge 5$ threshold), grievance officer contact, and 72-hour breach incident protocol.
+   - Verified 8-point DPDP compliance checklist: explicit opt-in consent, purpose limitation, ephemeral memory-only scorecard parsing (zero disk storage), PII scrubbing in logs (`[REDACTED_NAME]`, `[REDACTED_APP_NO]`), atomic right to erasure (`DELETE /colleges/user/data`), minimum-count suppression ($k \ge 5$ threshold), grievance officer contact, and 72-hour breach incident protocol.
    - Rate limiting verified across all route classes:
      - Public directory & detail: 100 req / 15 min (`cfPublicLimiter`)
      - Rapid typeahead autocomplete: 60 req / 1 min (`cfSuggestLimiter`)
@@ -80,7 +80,7 @@
    - Authored complete v2 audit report with honest numbers per academic domain:
      - **Honest Platform Coverage Summary**:
        - Total institutions: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-       - Cutoffs: 310,295 rows across 5 years (2022–2026); JoSAA/CSAB (127 institutions, 308,931 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+       - Cutoffs: 310,104 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions, 308,740 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
        - Programs: 1,122 AICTE/JoSAA approved degree programs with 998 intake records in `cf_program_intake_history`.
        - Placements: 50 distinct institutions (150 3-year graduating cohort NIRF DCS placement records in `cf_placements`).
        - Rankings: 406 distinct institutions (707 ranking records in `cf_rankings`).
@@ -196,7 +196,7 @@
 
 ---
 
-## Phase 11: Actionability and Verified Voices (Official Links, Counselling Hubs, Physical Campus Provenance, Zero-Leakage MentorConnect, Differential Privacy Student Insights $N \ge 5$, Application Deadlines)
+## Phase 11: Actionability and Voices (Official Links, Counselling Hubs, Physical Campus Provenance, Zero-Leakage MentorConnect, Minimum-Count Suppression Student Insights $k \ge 5$, Application Deadlines)
 
 ### Phase 11 Progress & Status (2026-11-10)
 
@@ -239,10 +239,10 @@
      - Feature flag controlled: `CF_MENTORCONNECT_ENABLED` (defaults to true).
      - **Strict Privacy Guarantee**: Zero personal contact details (`email`, `phone`, `password`, `socialLinks`, `address`) are exposed in any API response or database projection. Only public profile fields (`id`, `displayName`, `role`, `collegeName`, `degree`, `branch`, `graduationYear`, `avatarUrl`, `isVerified`, `headline`, `bio`, `badges`, `connectActionUrl: /mentors/:id`) are returned. All student inquiries are routed through the secure in-app messaging interface.
 
-6. **Verified Student Insights with $N \ge 5$ Privacy Threshold (Task 5)**:
+6. **Student Insights with $k \ge 5$ Minimum-Count Suppression Threshold (Task 5)**:
    - Created `cfStudentInsightService.ts`:
      - Structured 5-dimension surveys (Hostel Quality, Faculty Support, Placement Reality, Campus Safety, Cost Surprises) with 1–5 integer ratings.
-     - **Differential Privacy Threshold ($N \ge 5$)**: To prevent individual identification and small-sample bias, aggregate rating metrics and review comments are **strictly suppressed** if fewer than 5 verified responses exist. The UI indicates a progress lock (e.g. *"3 of 5 reviews submitted — unlocks when 5 verified students participate"*).
+     - **Minimum-Count Suppression ($k \ge 5$)**: To prevent individual identification and small-sample bias, aggregate rating metrics and review comments are **strictly suppressed** if fewer than 5 responses exist. The UI indicates a progress lock (e.g. *"3 of 5 reviews submitted — unlocks when 5 students participate"*).
      - DPDP Compliance: Author attribution defaults to *"Anonymous Student"* unless explicit `displayAttributionConsent` is granted.
      - Moderation Workflow: Submitted insights start as `pending`. Admins can approve or reject reviews. Students can report suspicious reviews; $\ge 3$ flags trigger automatic quarantine.
 
@@ -329,7 +329,7 @@
    - Phase 10 test suite: `phase10LawManagementCentral.test.ts` &rarr; **14/14 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **456/456 tests passed (100% GREEN)**.
    - Frontend TypeScript compilation check: `npx tsc -p frontend/tsconfig.json --noEmit` &rarr; **0 errors (100% GREEN)**.
-   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (Brier score improvement up to +10.07%).
+   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (C6 calibrated 3-year pooled Brier improvement +6.24%; untouched 2026: +12.30%).
 
 ---
 
@@ -401,7 +401,7 @@
 7. **Test Suite & Verification**:
    - Phase 9 test suite: `phase9StateAdapters.test.ts` &rarr; **26/26 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **442/442 tests passed (100% GREEN)**.
-   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (Brier score improvement up to +10.07%).
+   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (C6 calibrated 3-year pooled Brier improvement +6.24%; untouched 2026: +12.30%).
 
 ---
 
@@ -729,21 +729,20 @@
      - High confidence ($\ge 4$ years): 17,746
      - Medium confidence (3 years): 4,184
      - Low confidence (2 years): 3,071
-     - Insufficient data ($< 2$ years): 7,097 (explicitly flagged, never guessed).
+     - Insufficient data ($< 2$ years): 7,096 series across `cf_cutoff_model_params` (explicitly flagged `insufficient_data`; single-cycle exams such as `NEET-UG` refused with zero percentage outputs).
 
 4. **Performance & Query Latency Optimization**:
    - Querying directly against `cf_cutoff_model_params` with composite B-tree index `idx_cf_model_params_lookup (model_version, exam_code, round)`.
    - Query-time seat type and gender pool pruning avoids large joins and dynamic pattern scans.
    - Verified across 12 golden test profiles: **P50 latency 47ms, P95 latency 96ms** (target $< 400\text{ ms}$).
 
-5. **Temporal Walk-Forward Backtesting Harness & Report (`BACKTEST.md`)**:
+5. **Temporal Walk-Forward Backtesting Harness & Report (`BACKTEST.md`, C6 Calibrated)**:
    - Automated evaluation script: `backend/auth-service/scripts/college-finder/runBacktest.ts`.
-   - Validated against multi-year temporal holdouts (trained on $t < Y$, evaluated on year $Y$ final round):
-     - **2025 Holdout**: Predictor v2 Brier **0.1672** vs Baseline **0.1728** (**+3.23% improvement**).
-     - **2026 Holdout**: Predictor v2 Brier **0.1617** vs Baseline **0.1798** (**+10.07% improvement**).
-     - **Rollout Gate Passed**: Predictor v2 beat baseline Brier score on both holdouts $\implies$ **Approved to ship as default** (`CF_PREDICTOR_V2_ENABLED=true`).
-     - 80% prediction interval covers **63.9%** of actual cutoffs (vs 63.2% for baseline).
-     - Calibration deciles: $|\bar{P} - \bar{y}| \le 1.2\% - 1.8\%$ around median admission probabilities.
+   - Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration map fit strictly on **2024 + 2025**; **2026** evaluated strictly untouched:
+     - **3-Year Pooled Result (2024–2026, 310,035 probes)**: C6 calibrated Brier **0.1659** vs Baseline **0.1769** (**+6.24% improvement** over baseline; uncalibrated $k=1.0$: +3.00%).
+     - **Untouched 2026 Holdout**: C6 calibrated Brier **0.1578** vs Baseline **0.1800** (**+12.30% improvement**), ECE 3.72%.
+     - 80% prediction interval empirical coverage across all 3 years rose from **64.4%** to **80.4%** (vs 63.7% for fixed baseline).
+     - Calibrated band thresholds (`Safe >= 60%` [81.7% observed admit rate], `Target 35%–59%` [49.5% observed admit rate], `Reach < 35%` [21.4% observed admit rate]).
 
 6. **Controller & What-If Scenario Simulator API**:
    - `cfPredictor.controller.ts`: supports `CF_PREDICTOR_V2_ENABLED` (default true) and dedicated `simulateScenarios` endpoint.

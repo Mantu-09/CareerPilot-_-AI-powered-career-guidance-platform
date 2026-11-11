@@ -469,6 +469,11 @@ export interface PredictorResultItem {
 }
 
 export interface PredictorResponseData {
+  status?: 'available' | 'insufficient_data' | 'profile_fit_only' | 'not_available';
+  refused?: boolean;
+  reason?: string;
+  message?: string;
+  redirect?: string;
   predictor_version?: string;
   model_version?: string;
   items_v2?: PredictorV2ResultItem[];

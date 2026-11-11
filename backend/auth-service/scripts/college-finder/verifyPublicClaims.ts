@@ -53,6 +53,7 @@ export interface DbClaimMetrics {
   deadlinesTotal: number;
   importRunsTotal: number;
   importRawFilesTotal: number;
+  cutoffModelParamsTotal: number;
 }
 
 export interface ClaimCheckFailure {
@@ -122,6 +123,7 @@ export async function fetchDbClaimMetrics(): Promise<DbClaimMetrics> {
     deadlinesTotal,
     importRunsTotal,
     importRawFilesTotal,
+    cutoffModelParamsTotal,
   ] = await Promise.all([
     scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_colleges'),
     scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_colleges WHERE is_fixture = FALSE'),
@@ -183,6 +185,7 @@ export async function fetchDbClaimMetrics(): Promise<DbClaimMetrics> {
     scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_application_deadlines'),
     scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_import_runs'),
     scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_import_raw_files'),
+    scalarInt(sequelize, 'SELECT count(*)::int AS v FROM cf_cutoff_model_params'),
   ]);
 
   const toMap = (rows: Array<{ k: string; v: number }>): Record<string, number> =>
@@ -231,6 +234,7 @@ export async function fetchDbClaimMetrics(): Promise<DbClaimMetrics> {
     deadlinesTotal,
     importRunsTotal,
     importRawFilesTotal,
+    cutoffModelParamsTotal,
   };
 }
 
@@ -443,6 +447,8 @@ export function validatePublicContentAgainstDb(
     assertForbidden(file, 'No stale 20 fake universities claim', content, /20\s+fake\s+universit/i);
     assertForbidden(file, 'No stale 2016 cutoff range claim', content, /2016\s*[–\-\/]\s*202[46]/);
     assertForbidden(file, 'No "verified" label on MCC/allotment-derived rows', content, /\bMCC\b[^\n.]*\bverified\b|\bverified\b[^\n.]*\bderived_from_allotment\b/i);
+    assertForbidden(file, 'No stale +10.07% / 10.1% headline claim', content, /\+?10\.07%|\+?10\.1%\s+(?:improvement|Brier)/i);
+    assertForbidden(file, 'No stale 0.1617 / 63.9% pre-C6 Brier claim', content, /0\.1617|63\.9%/);
 
     if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {
       checkCoverageNumbers(file, content, true);
@@ -571,6 +577,7 @@ export function validatePublicContentAgainstDb(
         cf_sources: m.sourcesTotal,
         cf_import_runs: m.importRunsTotal,
         cf_import_raw_files: m.importRawFilesTotal,
+        cf_cutoff_model_params: m.cutoffModelParamsTotal,
         cf_programs: m.programsTotal,
         cf_program_intake_history: m.intakeTotal,
         cf_college_embeddings: m.embeddingsCount,
@@ -640,7 +647,9 @@ export function validatePublicContentAgainstDb(
   return { checksRun, failures };
 }
 
-export async function runVerifyPublicClaims(): Promise<PublicClaimsReport> {
+export async function runVerifyPublicClaims(
+  fileOverrides: Record<string, string> = {},
+): Promise<PublicClaimsReport> {
   const targetFiles = [
     'frontend/public/llms.txt',
     'frontend/public/llms-full.txt',
@@ -650,6 +659,7 @@ export async function runVerifyPublicClaims(): Promise<PublicClaimsReport> {
     'frontend/postbuild.js',
     'frontend/src/pages/CollegesPage.tsx',
     'frontend/src/features/college-finder/pages/TransparencyPage.tsx',
+    'frontend/src/features/college-finder/pages/PredictorMethodologyPage.tsx',
     'frontend/src/features/college-finder/pages/AdvisorChatPage.tsx',
     'frontend/src/features/college-finder/pages/CollegeComparePage.tsx',
     'frontend/src/features/college-finder/pages/CollegeDetailPage.tsx',
@@ -661,7 +671,7 @@ export async function runVerifyPublicClaims(): Promise<PublicClaimsReport> {
 
   const filesContent: Record<string, string> = {};
   for (const rel of targetFiles) {
-    const abs = path.resolve(repoRoot, rel);
+    const abs = fileOverrides[rel] ? path.resolve(fileOverrides[rel]) : path.resolve(repoRoot, rel);
     filesContent[rel] = fs.readFileSync(abs, 'utf8');
   }
 
@@ -671,7 +681,18 @@ export async function runVerifyPublicClaims(): Promise<PublicClaimsReport> {
 }
 
 async function cliMain() {
-  const report = await runVerifyPublicClaims();
+  const overrides: Record<string, string> = {};
+  for (const arg of process.argv.slice(2)) {
+    if (arg.startsWith('--override=')) {
+      const spec = arg.slice('--override='.length);
+      const eqIdx = spec.indexOf('=');
+      if (eqIdx > 0) {
+        overrides[spec.slice(0, eqIdx)] = spec.slice(eqIdx + 1);
+      }
+    }
+  }
+
+  const report = await runVerifyPublicClaims(overrides);
   console.log(`[verifyPublicClaims] Target DB Host: ${report.metrics.dbHost} | Database: ${report.metrics.dbName}`);
   console.log('[verifyPublicClaims] Live DB Metrics:');
   console.log(JSON.stringify(report.metrics, null, 2));

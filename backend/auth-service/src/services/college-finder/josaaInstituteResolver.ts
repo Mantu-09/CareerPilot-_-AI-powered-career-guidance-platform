@@ -311,9 +311,29 @@ export async function resolveJosaaInstitute(
     },
   );
 
+  const stopLocTokens = new Set([
+    'technology', 'institute', 'engineering', 'university', 'central',
+    'campus', 'school', 'studies', 'sciences', 'applied', 'national',
+    'india', 'indian', 'off', 'and',
+  ]);
+  const distinctiveLocTokens = josaaLocation
+    ? josaaLocation.split(' ').filter((t) => t.length >= 4 && !stopLocTokens.has(t))
+    : [];
+
   const exactBaseMatches = baseCandidates.filter((c) => {
     const candFullNorm = normalizeInstituteName(c.name);
-    if (candFullNorm === josaaBase || candFullNorm === normName) return true;
+    if (candFullNorm === normName) return true;
+
+    // If raw JoSAA name carries qualifier/location parts (e.g. "School of Engineering, Tezpur University, Napaam, Tezpur"),
+    // prevent a generic department prefix (like "School of Engineering") from falsely matching an unrelated college
+    // in another university/state (such as "School of Engineering, RK University, Rajkot").
+    if (distinctiveLocTokens.length > 0) {
+      const candMeta = normalizeInstituteName(`${c.name} ${c.city || ''} ${c.district || ''} ${c.state || ''}`);
+      const hasLocOverlap = distinctiveLocTokens.some((tok) => candMeta.includes(tok));
+      if (!hasLocOverlap) return false;
+    }
+
+    if (candFullNorm === josaaBase) return true;
     const candBase = normalizeInstituteName(c.name.split(/[,:]/)[0]);
     if (candBase === josaaBase) return true;
     const words = candFullNorm.split(' ');

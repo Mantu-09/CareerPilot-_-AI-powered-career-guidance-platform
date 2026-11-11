@@ -212,19 +212,19 @@ export const PredictorMethodologyPage: React.FC = () => {
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>Official JoSAA Archives (2022–2026):</strong> Over 3,08,000 opening and closing ranks across 28 counselling rounds with cryptographic SHA-256 provenance.
+                <strong>Official JoSAA Archives (2022–2026):</strong> 308,740 opening and closing ranks across 28 counselling rounds with cryptographic SHA-256 provenance.
               </span>
             </div>
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>MCC NEET UG Allotment Data (2026):</strong> Derived from official Medical Counselling Committee allotment lists.
+                <strong>MCC NEET UG Allotment Data (2026):</strong> 1,270 Round 1 allotment-derived rows (`unverified`, refused automated percentages until multi-year history exists).
               </span>
             </div>
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>Backtested Accuracy:</strong> Evaluated using walk-forward temporal backtests on 2024, 2025, and 2026 holdout years. Predictor v2 achieved a <strong>+10.1% Brier score improvement</strong> over traditional rule-of-thumb models with an 80% coverage interval encompassing 63.9% of all official closing ranks.
+                <strong>Backtested Accuracy (C6 Calibrated):</strong> Variance inflation (`k = 1.55`) and monotonic PAV calibration were fitted strictly on 2024–2025 holdouts with 2026 kept untouched. Across all three holdout years (2024–2026, 310,035 probes), Predictor v2.1 achieved a <strong>+6.24% pooled Brier score improvement</strong> (0.1659 vs baseline 0.1769; untouched 2026: 0.1578, +12.30%) with 80% interval coverage rising from 64.4% to <strong>80.4%</strong>. Calibrated thresholds yield empirical admit rates of <strong>81.7% (Safe &ge; 60%)</strong>, <strong>49.5% (Target 35–59%)</strong>, and <strong>21.4% (Reach &lt; 35%)</strong>.
               </span>
             </div>
           </div>

@@ -1,7 +1,7 @@
 /**
  * Export Indexable Colleges Script
  *
- * Extracts the 357 verified indexable colleges (completeness >= 50 or active cutoffs)
+ * Extracts the verified indexable colleges (completeness >= 50 or active cutoffs)
  * into a committed JSON file for static prerendering in postbuild.js without database queries.
  *
  * Usage:

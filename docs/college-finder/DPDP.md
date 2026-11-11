@@ -82,7 +82,7 @@ Students have the statutory right to wipe all personal data permanently:
 | **3. Ephemeral Document Parsing** | Exam scorecards (JEE Main, NEET) are parsed in-memory only and immediately purged from RAM without persistent disk or S3 storage. | ✅ Verified |
 | **4. PII Scrubbing in Logs** | Candidate names, application numbers, roll numbers, phone numbers, and emails are scrubbed (`[REDACTED_NAME]`, `[REDACTED_APP_NO]`) from all application loggers. | ✅ Verified |
 | **5. Atomic Right to Erasure** | `DELETE /api/v1/colleges/user/data` atomically wipes all preferences, chat histories, shortlists, and search memories in a single ACID transaction. | ✅ Verified |
-| **6. Differential Privacy ($N \ge 5$)** | Student campus review ratings and qualitative insights are strictly suppressed unless at least 5 verified students submit ratings, preventing deanonymization. | ✅ Verified |
+| **6. Minimum-Count Suppression ($k \ge 5$)** | Student campus review ratings and qualitative insights are strictly suppressed unless at least 5 students submit ratings, preventing deanonymization. | ✅ Verified |
 | **7. Statutory Grievance Redressal** | Designated Grievance Redressal Officer reachable at `grievance@careerpilot.in` with a 48-hour acknowledgement and 7-day resolution SLA. | ✅ Verified |
 | **8. Breach Incident Protocol** | Formal incident response runbook notifying the Data Protection Board of India (DPBI) and affected users within 72 hours of any security breach. | ✅ Verified |
 

@@ -314,6 +314,13 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
     totalInserted += chunk.length;
   }
 
+  // Prune superseded prior model versions so production exports only calibrated C6 parameters
+  await execStatement(
+    sequelize,
+    `DELETE FROM cf_cutoff_model_params WHERE model_version != :targetModelVersion;`,
+    { targetModelVersion },
+  );
+
   console.log(`\n✅ Finished precomputing parameters for ${targetModelVersion}:`);
   console.log(`   Total series processed: ${seriesMap.size}`);
   console.log(`   Total parameters stored: ${totalInserted}`);

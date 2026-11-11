@@ -114,7 +114,7 @@ const SOURCES: SourceRow[] = [
     robots_allowed: 'unknown',
     fetch_method:   'official_table',
     refresh_cadence:'per_round',
-    notes: 'Opening Rank / Closing Rank (OR-CR) for IITs, NITs, IIITs, GFTIs. 2025 and 2026 data exists for rounds 1–6. Covers JEE Advanced (IITs) and JEE Main (NITs/IIITs/GFTIs).',
+    notes: 'Opening Rank / Closing Rank (OR-CR) for IITs, NITs, IIITs, GFTIs. Archived snapshot dropdowns (<select name="ctl00$ContentPlaceHolder1$ddlroundno">) show Rounds 1–6 in 2022, 2023, and 2025, and Rounds 1–5 in 2024 and 2026. Covers JEE Advanced (IITs) and JEE Main (NITs/IIITs/GFTIs).',
   },
 
   // ── 5. CSAB ─────────────────────────────────────────────────────────────

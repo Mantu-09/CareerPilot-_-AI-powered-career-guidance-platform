@@ -464,7 +464,7 @@
       "engineering",
       "management"
     ],
-    "cutoff_count": 119,
+    "cutoff_count": 167,
     "updated_at": "2026-11-06"
   },
   {
@@ -1115,7 +1115,7 @@
     "streams": [
       "engineering"
     ],
-    "cutoff_count": 1063,
+    "cutoff_count": 1394,
     "updated_at": "2026-11-07"
   },
   {
@@ -1213,7 +1213,7 @@
     "streams": [
       "other"
     ],
-    "cutoff_count": 199,
+    "cutoff_count": 252,
     "updated_at": "2026-11-07"
   },
   {
@@ -1256,20 +1256,6 @@
       "engineering"
     ],
     "cutoff_count": 37,
-    "updated_at": "2026-11-07"
-  },
-  {
-    "id": "d4819914-419e-4acf-801e-5587050dc7d5",
-    "slug": "school-of-engineering-rk-university-rajkot",
-    "name": "School of Engineering, RK University, Rajkot",
-    "city": null,
-    "state": "gujarat",
-    "data_completeness_score": 45,
-    "latest_nirf_rank": null,
-    "streams": [
-      "engineering"
-    ],
-    "cutoff_count": 866,
     "updated_at": "2026-11-07"
   },
   {
@@ -1367,7 +1353,7 @@
     "streams": [
       "engineering"
     ],
-    "cutoff_count": 368,
+    "cutoff_count": 506,
     "updated_at": "2026-11-06"
   },
   {
@@ -1495,7 +1481,7 @@
     "streams": [
       "engineering"
     ],
-    "cutoff_count": 344,
+    "cutoff_count": 449,
     "updated_at": "2026-11-06"
   },
   {
@@ -1668,20 +1654,6 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "442ab0a7-f795-4226-802d-c81f7788c507",
-    "slug": "government-medical-college-c-73154",
-    "name": "GOVERNMENT MEDICAL COLLEGE",
-    "city": null,
-    "state": "telangana",
-    "data_completeness_score": 40,
-    "latest_nirf_rank": null,
-    "streams": [
-      "medical"
-    ],
-    "cutoff_count": 7,
-    "updated_at": "2026-11-07"
-  },
-  {
     "id": "37864eca-b57f-4f9f-af19-0f0b66f656a8",
     "slug": "government-medical-college-c-62603",
     "name": "GOVERNMENT MEDICAL COLLEGE",
@@ -1693,6 +1665,20 @@
       "medical"
     ],
     "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "442ab0a7-f795-4226-802d-c81f7788c507",
+    "slug": "government-medical-college-c-73154",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
     "updated_at": "2026-11-07"
   },
   {
@@ -2410,17 +2396,17 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "e7264cbc-23e7-46b1-8732-51796ec41f67",
-    "slug": "government-medical-college-c-62133",
+    "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
+    "slug": "government-medical-college-c-690",
     "name": "Government Medical College",
     "city": null,
-    "state": "rajasthan",
+    "state": "gujarat",
     "data_completeness_score": 40,
     "latest_nirf_rank": null,
     "streams": [
       "medical"
     ],
-    "cutoff_count": 6,
+    "cutoff_count": 7,
     "updated_at": "2026-11-07"
   },
   {
@@ -2438,17 +2424,17 @@
     "updated_at": "2026-11-07"
   },
   {
-    "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
-    "slug": "government-medical-college-c-690",
+    "id": "e7264cbc-23e7-46b1-8732-51796ec41f67",
+    "slug": "government-medical-college-c-62133",
     "name": "Government Medical College",
     "city": null,
-    "state": "gujarat",
+    "state": "rajasthan",
     "data_completeness_score": 40,
     "latest_nirf_rank": null,
     "streams": [
       "medical"
     ],
-    "cutoff_count": 7,
+    "cutoff_count": 6,
     "updated_at": "2026-11-07"
   },
   {
@@ -5002,7 +4988,7 @@
     "streams": [
       "engineering"
     ],
-    "cutoff_count": 10,
+    "cutoff_count": 8,
     "updated_at": "2026-11-07"
   },
   {

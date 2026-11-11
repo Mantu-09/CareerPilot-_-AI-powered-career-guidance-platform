@@ -330,27 +330,27 @@ export const TransparencyPage: React.FC = () => {
                 Evaluated against official closing ranks via temporal holdout validation (trained strictly on data prior to holdout year).
               </p>
 
-              {/* Accuracy Key Metrics */}
+              {/* Accuracy Key Metrics (C6 Calibrated 3-Year Pooled 2024–2026) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
                 <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-blue-700">0.1617</span>
-                  <span className="text-xs font-semibold text-blue-900">2026 Holdout Brier Score</span>
-                  <span className="block text-[11px] text-blue-600 mt-1">Lower is better</span>
+                  <span className="block text-2xl font-black text-blue-700">0.1659</span>
+                  <span className="text-xs font-semibold text-blue-900">3-Year Pooled Brier Score</span>
+                  <span className="block text-[11px] text-blue-600 mt-1">2026 untouched: 0.1578 (vs 0.1800)</span>
                 </div>
                 <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-emerald-700">+10.1%</span>
-                  <span className="text-xs font-semibold text-emerald-900">Improvement vs Baseline</span>
-                  <span className="block text-[11px] text-emerald-600 mt-1">Beats 15% rule-of-thumb</span>
+                  <span className="block text-2xl font-black text-emerald-700">+6.24%</span>
+                  <span className="text-xs font-semibold text-emerald-900">3-Year Pooled Improvement</span>
+                  <span className="block text-[11px] text-emerald-600 mt-1">vs 0.1769 baseline (2026: +12.30%)</span>
                 </div>
                 <div className="bg-purple-50 border border-purple-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-purple-700">63.9%</span>
+                  <span className="block text-2xl font-black text-purple-700">80.4%</span>
                   <span className="text-xs font-semibold text-purple-900">80% Interval Coverage</span>
-                  <span className="block text-[11px] text-purple-600 mt-1">Empirically calibrated</span>
+                  <span className="block text-[11px] text-purple-600 mt-1">C6 calibrated (up from 64.4%)</span>
                 </div>
                 <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
-                  <span className="block text-2xl font-black text-amber-700">1,12,277</span>
-                  <span className="text-xs font-semibold text-amber-900">Probe Test Predictions</span>
-                  <span className="block text-[11px] text-amber-600 mt-1">Across 10,207 program series</span>
+                  <span className="block text-2xl font-black text-amber-700">310,035</span>
+                  <span className="text-xs font-semibold text-amber-900">Holdout Probe Predictions</span>
+                  <span className="block text-[11px] text-amber-600 mt-1">Across 28,185 series-year trials</span>
                 </div>
               </div>
 
@@ -432,7 +432,7 @@ export const TransparencyPage: React.FC = () => {
                 <li><strong>Purpose Limitation:</strong> Your data is used exclusively to evaluate admission probabilities and provide counselling guidance. It is never sold, leased, or transferred.</li>
                 <li><strong>Ephemeral Scorecard Processing:</strong> Exam scorecards uploaded for document verification are parsed in-memory and discarded immediately without persistent file storage.</li>
                 <li><strong>Right to Complete Erasure:</strong> You can atomically delete your profile, preferences, and advisor conversation history anytime via account settings (<code className="bg-slate-100 px-1 rounded font-mono text-xs">DELETE /colleges/user/data</code>).</li>
-                <li><strong>Differential Privacy:</strong> Student campus reviews are suppressed until at least 5 verified students submit ratings (N &ge; 5) to prevent personal identification.</li>
+                <li><strong>Minimum-Count Suppression (k &ge; 5):</strong> Student campus reviews are suppressed until at least 5 students submit ratings (k &ge; 5) to prevent personal identification.</li>
               </ul>
             </div>
 

@@ -9,17 +9,24 @@
  *   5. High-precision erf / normalCdf numerical correctness.
  */
 
-import { describe, it } from 'node:test';
+import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { sequelize } from '../../config/database';
 import {
   erf,
   normalCdf,
   fitCutoffModel,
   calculateAdmissionProbability,
+  calibrateProbability,
+  VARIANCE_INFLATION_FACTOR,
+  CALIBRATION_KNOTS,
   ModelFitParameters,
 } from '../../models/college-finder/predictor/statisticalModel';
 
 describe('Probabilistic Predictor Property & Calibration Tests', () => {
+  after(async () => {
+    await sequelize.close().catch(() => {});
+  });
   // ── 1. Numerical CDF Accuracy ───────────────────────────────────────────────
   describe('Standard Normal CDF Numerical Correctness', () => {
     it('erf(0) === 0, erf(-x) === -erf(x)', () => {
@@ -131,11 +138,12 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
         lastYearClosingRank: 10000,
       };
 
-      // Exactly at the median: P should be ~50% regardless of sigma
+      // Exactly at the median: raw P = 0.50 -> empirically calibrated (~46%) regardless of sigma
       const atMedianTight = calculateAdmissionProbability(10000, { ...baseParams, sigmaLog: 0.10 });
       const atMedianWide = calculateAdmissionProbability(10000, { ...baseParams, sigmaLog: 0.30 });
-      assert.strictEqual(atMedianTight.probabilityPercent, 50);
-      assert.strictEqual(atMedianWide.probabilityPercent, 50);
+      assert.strictEqual(atMedianTight.probabilityPercent, atMedianWide.probabilityPercent);
+      const expectedMedianPct = Math.round(calibrateProbability(0.5) * 100);
+      assert.strictEqual(atMedianTight.probabilityPercent, expectedMedianPct);
 
       // Slightly above median (borderline safe, rank 9,000):
       // A tighter sigma yields higher confidence of admission than a noisy wide sigma
@@ -222,10 +230,74 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
     });
 
     it('classifies Long shot for P < 15%', () => {
-      // rank = 13,000 is ~1.75 sigma above cutoff -> ~4%
+      // rank = 13,000 is ~1.75 sigma above cutoff -> ~4% raw -> ~9% calibrated
       const res = calculateAdmissionProbability(13000, params);
       assert.strictEqual(res.probabilityBand, 'long_shot');
       assert.ok(res.probability < 0.15);
+    });
+  });
+
+  // ── 6. C6 Variance Inflation & Calibration Map Properties ───────────────────
+  describe('Property 5: C6 Calibration Map & Variance Inflation Invariants', () => {
+    it('CALIBRATION_KNOTS and calibrateProbability are strictly non-decreasing across [0.001, 0.999]', () => {
+      assert.ok(VARIANCE_INFLATION_FACTOR > 1.0, 'Variance inflation factor must exceed 1.0');
+      for (let i = 1; i < CALIBRATION_KNOTS.length; i++) {
+        assert.ok(CALIBRATION_KNOTS[i].x > CALIBRATION_KNOTS[i - 1].x, 'Knot x coordinates must strictly increase');
+        assert.ok(CALIBRATION_KNOTS[i].y >= CALIBRATION_KNOTS[i - 1].y, 'Knot y coordinates must be non-decreasing');
+      }
+      let prev = 0;
+      for (let p = 0.001; p <= 0.999; p += 0.01) {
+        const cal = calibrateProbability(p);
+        assert.ok(cal >= prev - 1e-12, `Calibration monotonicity violated at ${p}`);
+        assert.ok(cal >= 0.001 && cal <= 0.999);
+        prev = cal;
+      }
+    });
+
+    it('CfPredictorController.predictColleges refuses NEET-UG (insufficient_data) and never emits a percentage', async () => {
+      const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
+      const { sequelize } = require('../../config/database');
+      const { assertAllowedDb } = require('../../models/college-finder/db-helpers');
+      await assertAllowedDb('neetRefusal.test', sequelize);
+
+      let capturedStatus = 0;
+      let capturedBody: any = null;
+      const mockReq: any = {
+        body: {
+          exam: 'NEET-UG',
+          rank: 5000,
+          category: 'OPEN',
+          homeState: 'Delhi',
+          genderPool: 'Gender-Neutral',
+        },
+      };
+      const mockRes: any = {
+        status(code: number) {
+          capturedStatus = code;
+          return this;
+        },
+        json(payload: any) {
+          capturedBody = payload;
+          return payload;
+        },
+      };
+
+      await CfPredictorController.predictColleges(mockReq, mockRes);
+
+      assert.strictEqual(capturedStatus, 200);
+      assert.strictEqual(capturedBody.status, 'insufficient_data');
+      assert.strictEqual(capturedBody.refused, true);
+      assert.match(capturedBody.message, /not enough historical data|insufficient/i);
+      assert.strictEqual(capturedBody.items_v2.length, 0);
+      assert.strictEqual(capturedBody.data.length, 0);
+      // Verify response JSON contains zero percentage figures anywhere (e.g. "75%" or probabilityPercent numbers)
+      const serialized = JSON.stringify(capturedBody);
+      assert.strictEqual(/\d+\s*%/.test(serialized), false, `Refusal response must NEVER emit percentages: ${serialized}`);
+      assert.strictEqual(capturedBody.summary.very_likely_count, 0);
+      assert.strictEqual(capturedBody.summary.likely_count, 0);
+      assert.strictEqual(capturedBody.summary.borderline_count, 0);
+      assert.strictEqual(capturedBody.summary.unlikely_count, 0);
+      assert.strictEqual(capturedBody.summary.long_shot_count, 0);
     });
   });
 });

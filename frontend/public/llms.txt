@@ -27,7 +27,7 @@ CareerPilot College Finder is an independent decision platform providing statuto
 
 ## Honest Platform Coverage
 - **Total Institutions**: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-- **Cutoffs**: 310,295 rows across 5 years (2022–2026); JoSAA/CSAB (127 institutions, 308,931 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+- **Cutoffs**: 310,104 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions, 308,740 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
 - **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
 - **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
 - **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).

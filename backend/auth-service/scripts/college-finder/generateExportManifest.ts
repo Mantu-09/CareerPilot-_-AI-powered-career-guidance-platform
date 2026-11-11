@@ -81,10 +81,10 @@ async function main() {
       filter = 'ALL';
       notes = `File paths, byte sizes, row counts & SHA-256 digests only — zero raw HTML/JSON bytes (${totalCount.toLocaleString()} rows, 160 kB)`;
     } else if (table === 'cf_cutoff_model_params') {
-      shipsToProd = 'PENDING C6';
-      filter = 'AFTER C6 REGENERATION';
-      shippedCountStr = `PENDING C6 (dev: ${totalCount.toLocaleString()})`;
-      notes = 'Ships only after C6 re-calibration completes';
+      shipsToProd = 'YES (data)';
+      filter = 'ALL';
+      shippedCountStr = totalCount.toLocaleString();
+      notes = 'C6-calibrated predictor parameters (v2.1-calibrated-2026: k=1.55, PAV calibration; NEET-UG flagged insufficient_data)';
     } else if (schemaOnlyTables.has(table) || table.includes('review_queue')) {
       shipsToProd = 'SCHEMA ONLY';
       filter = 'EMPTY SCHEMA (0 rows)';

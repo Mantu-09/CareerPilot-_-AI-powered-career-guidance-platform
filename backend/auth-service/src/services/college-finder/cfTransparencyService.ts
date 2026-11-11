@@ -244,16 +244,19 @@ export async function getTransparencyData(): Promise<TransparencyReport> {
       trueCostRoi:
         'Audited NIRF DCS median packages compared against 4-year tuition fees to compute true net return and debt-payback period in years.',
       studentInsightPrivacy:
-        'Differential privacy threshold (N >= 5) requiring at least 5 verified student reviews before aggregate ratings or review comments are unlocked, preventing individual identification.',
+        'Minimum-count suppression (k >= 5) requiring at least 5 student reviews before aggregate ratings or review comments are unlocked, preventing individual identification.',
     },
     backtestAccuracy: {
-      model: 'v2.0-lognormal-2026',
-      date: '2026-11-10',
-      brierScore2026: 0.1617,
-      baselineBrier2026: 0.1798,
-      improvementPercent: 10.1,
-      coverage80PercentInterval: 63.9,
-      holdoutYears: '2024, 2025, 2026 (Walk-forward out-of-time evaluation)',
+      model: 'v2.1-calibrated-2026',
+      date: '2026-11-11',
+      brierScore2026: 0.1578,
+      baselineBrier2026: 0.1800,
+      brierScore3Year: 0.1659,
+      baselineBrier3Year: 0.1769,
+      improvementPercent: 6.24,
+      improvementPercent2026: 12.30,
+      coverage80PercentInterval: 80.4,
+      holdoutYears: '2024, 2025, 2026 (2024–2025 tuning, 2026 strictly untouched evaluation)',
     },
     correctionsLog,
     grievanceRedressal: {

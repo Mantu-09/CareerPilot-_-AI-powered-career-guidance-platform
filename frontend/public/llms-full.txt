@@ -12,9 +12,11 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
   sigma^2 = ((N - 1) * s^2 + nu_0 * sigma_prior^2) / ((N - 1) + nu_0)
 - **Monotonicity Guarantee**:
   Cumulative distribution function evaluation ensures that for candidate rank R1 < R2 (better rank), P(Admission | R1) >= P(Admission | R2) across every choice.
-- **Empirical Backtest Accuracy (from BACKTEST.md)**:
-  - 2026 Holdout Brier Score: 0.1617 (vs. baseline 0.1798; +10.1% improvement).
-  - 80% Prediction Interval Empirical Coverage: 63.9%.
+- **Empirical Backtest Accuracy (from BACKTEST.md, C6 Calibrated)**:
+  - 3-Year Pooled Brier Score (2024–2026, 310,035 probes): 0.1659 (vs. baseline 0.1769; +6.24% pooled improvement; up from +3.00% before C6).
+  - Untouched 2026 Evaluation Holdout: Brier Score 0.1578 (vs. baseline 0.1800; +12.30% improvement), ECE 3.72%.
+  - 80% Prediction Interval Empirical Coverage (3-Year Pooled): 80.4% (variance inflation k=1.55 + PAV calibration fit on 2024–2025 only).
+  - Single-Cycle Refusal: Exams with < 2 counselling cycles (e.g., MCC NEET-UG 2026) are refused automated percentages (`insufficient_data`).
 
 ## 3. Counselling Systems & Cutoff Architecture
 - **JoSAA / CSAB**:
@@ -37,7 +39,7 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
 - Digital Personal Data Protection (DPDP) Act, 2023 compliance.
 - Ephemeral scorecard parsing: Uploaded JEE Main and NEET scorecards are parsed in memory and discarded immediately without persistent file storage.
 - Atomic Data Erasure: Users can purge all saved preferences, chat messages, and search histories via DELETE /colleges/user/data.
-- Differential Privacy: Student campus insight surveys enforce a strict N >= 5 minimum response threshold before aggregate metrics or comments are displayed.
+- Minimum-Count Suppression (k >= 5): Student campus insight surveys enforce a strict k >= 5 minimum response threshold before aggregate metrics or comments are displayed.
 
 ## 6. Public API Specifications
 - Base Path: `https://api.careerpilot.in/api/v1/colleges/public/v1`
@@ -47,7 +49,7 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
 
 ## 7. Honest Platform Data Coverage
 - **Total Master Institutions**: 71,024 statutory records in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
-- **Cutoffs**: 310,295 rows across 5 years (2022–2026); JoSAA/CSAB (127 institutions, 308,931 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
+- **Cutoffs**: 310,104 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions, 308,740 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
 - **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
 - **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
 - **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).

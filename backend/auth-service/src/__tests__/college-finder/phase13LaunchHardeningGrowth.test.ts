@@ -134,11 +134,12 @@ describe('Phase 13: Launch Hardening and Growth Suite', () => {
     assert.ok(pillarTitles.includes('Zero Student Lead Selling'), 'Must contain Zero Student Lead Selling pillar');
     assert.ok(pillarTitles.includes('Zero Sponsored Placement in Choice Lists'), 'Must contain Zero Sponsored Placement pillar');
 
-    // Backtest metrics
-    assert.strictEqual(report.backtestAccuracy.brierScore2026, 0.1617);
-    assert.strictEqual(report.backtestAccuracy.baselineBrier2026, 0.1798);
-    assert.strictEqual(report.backtestAccuracy.improvementPercent, 10.1);
-    assert.strictEqual(report.backtestAccuracy.coverage80PercentInterval, 63.9);
+    // Backtest metrics (C6 3-year calibrated pooled + untouched 2026 evaluation)
+    assert.strictEqual(report.backtestAccuracy.brierScore2026, 0.1578);
+    assert.strictEqual(report.backtestAccuracy.baselineBrier2026, 0.18);
+    assert.strictEqual(report.backtestAccuracy.brierScore3Year, 0.1659);
+    assert.strictEqual(report.backtestAccuracy.improvementPercent, 6.24);
+    assert.strictEqual(report.backtestAccuracy.coverage80PercentInterval, 80.4);
 
     // Statutory sources
     assert.ok(report.statutorySources.length >= 7, 'Must have at least 7 statutory source definitions');

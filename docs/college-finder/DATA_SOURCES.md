@@ -8,22 +8,22 @@
 
 ---
 
-## Verified Facts (do not remove or alter without evidence)
+## Normative Archived Source Facts
 
 > [!IMPORTANT]
-> The following facts have been manually verified against primary sources and are normative for all importers, validators, and UI copy.
+> The facts below cite the locally archived HTML/JSON snapshots and statutory tables ingested into PostgreSQL (updated during C5d/C6 reconciliation).
 
 ### JoSAA OR-CR
 - **Status:** **5 YEARS INGESTED (2022–2026 Dev Only)**
-  - Polite fetching authorized by user for development only from `josaa.admissions.nic.in` (single connection, ≥ 3.5s request interval, raw HTML archived with SHA-256).
-  - Source endpoints:
-    - 2026: `https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx` (Rounds 1–5; live concluded at Round 5)
+  - Polite fetching authorized by user for development only from `josaa.admissions.nic.in` (single connection, >= 3.5s request interval, raw HTML archived with SHA-256).
+  - Source endpoints & archived snapshot row counts:
+    - 2026: `https://josaa.admissions.nic.in/applicant/SeatAllotmentResult/CurrentORCR.aspx` (5 archived rounds; dropdown `<select name="ctl00$ContentPlaceHolder1$ddlroundno">` in archived HTML lists Rounds 1–5)
     - 2022–2025: `https://josaa.admissions.nic.in/applicant/seatmatrix/openingclosingrankarchieve.aspx`
-      - 2025: Rounds 1–6 (69,488 rows loaded)
-      - 2024: Rounds 1–5 (54,841 rows loaded; portal only offered Rounds 1–5)
-      - 2023: Rounds 1–6 (61,747 rows loaded)
-      - 2022: Rounds 1–6 (58,114 rows loaded)
-  - Total cutoffs in database: 310,297 rows, 100% `verified_status = 'unverified'`, `method = 'official_table'`.
+      - 2025: 6 archived rounds (`ddlroundno` 1–6 in archived snapshot dropdown)
+      - 2024: 5 archived rounds (`ddlroundno` 1–5 in archived snapshot dropdown)
+      - 2023: 6 archived rounds (`ddlroundno` 1–6 in archived snapshot dropdown)
+      - 2022: 6 archived rounds (`ddlroundno` 1–6 in archived snapshot dropdown)
+  - Total cutoffs in database: 310,104 rows (308,740 JoSAA across 126 approved institutions + 1,270 MCC NEET-UG allotment-derived + 94 State/Law/CUET sample rows); 100% `verified_status = 'unverified'`.
   - `terms_checked_at`: `null` (unverified terms of service)
   - `robots_allowed`: `unknown` (pending user terms check)
   - Default gating: `CF_JOSAA_FETCH_ENABLED=false` (manual file placement or explicit opt-in only)
@@ -36,7 +36,7 @@
   - Any unstated seat type ➔ `NULL` (`unknown`)
 - **Scope:** IITs (JEE Advanced), NITs, IIITs, GFTIs (JEE Main) — 126 unique institutions linked in AISHE (128 crosswalk rows)
 - **Format:** Opening Rank / Closing Rank per institute × branch × category × quota × gender pool × round
-- **Availability:** Published post each counselling round at `josaa.admissions.nic.in`. In 2026, the portal (`currentorcr.aspx`) provided exactly 5 rounds (`ddlroundno` values 1 to 5; Round 6 does not exist for 2026). In 2024, the archive portal provided 5 rounds. In 2025, 2023, and 2022, 6 rounds were provided.
+- **Availability:** Archived HTML snapshots saved locally from `josaa.admissions.nic.in` inspect the `<select name="ctl00$ContentPlaceHolder1$ddlroundno">` dropdown: archived 2026 and 2024 snapshot dropdowns contain options `1` to `5` (no Round 6 option present in the archived dropdowns); archived 2022, 2023, and 2025 snapshot dropdowns contain options `1` to `6`. (Evidence cited from archived snapshot HTML dropdowns only, not externally verified against live JoSAA notices.)
 - **Staging Target:** `docs/college-finder/imports/josaa/raw/<year>/josaa_<year>_round_<round>.html`
 
 ### Phase 10: Law (CLAT & AILET)
@@ -89,9 +89,9 @@
 - **MentorConnect Integration & Zero-Leakage Privacy:**
   - **Architecture:** Feature-flagged under `CF_MENTORCONNECT_ENABLED`. Read-only integration querying the active mentor directory filtered by college.
   - **Zero Contact Leakage Invariant:** The projection whitelist strictly suppresses `email`, `phone`, `password`, `socialLinks`, and `address`. Student contact is exclusively routed through `/mentors/:id` platform messaging.
-- **Verified Student Insights & Quantitative Suppress Threshold ($N \ge 5$):**
+- **Student Insights & Minimum-Count Suppression ($k \ge 5$):**
   - **Structure:** 5-dimension surveys (hostel quality, faculty support, placement reality, campus safety, cost surprises: 1–5 stars + optional moderated qualitative comments).
-  - **Differential Privacy Threshold:** Aggregate score metrics and individual review comments are **strictly suppressed** if fewer than 5 verified student responses exist ($N < 5$). The UI displays a progress badge showing responses needed to reach aggregate quorum.
+  - **Minimum-Count Suppression Threshold:** Aggregate score metrics and individual review comments are **strictly suppressed** if fewer than 5 student responses exist ($k < 5$). The UI displays a progress badge showing responses needed to reach aggregate quorum.
   - **DPDP Compliance & Moderation:** Reviews are attributed as *"Anonymous Student"* unless explicit consent is provided. Moderation state machine (`pending`, `approved`, `rejected`) and 3-flag automatic quarantine prevent abusive or unverified claims.
 - **Application Deadlines:**
   - **Scope:** Reserved strictly for independent institutes running their own autonomous entrance examinations (e.g. BITSAT for BITS Pilani, VITEEE for VIT, MET for Manipal, SLAT for Symbiosis). Each deadline includes verified source URL and last-checked date.

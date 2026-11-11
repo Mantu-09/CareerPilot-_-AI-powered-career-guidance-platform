@@ -15,7 +15,7 @@ process.env.CF_USE_DEV_ENV = 'true';
 process.env.NODE_ENV = 'test';
 process.env.DB_NAME = 'carrierpilot_test';
 
-import { describe, it } from 'node:test';
+import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { sequelize } from '../../config/database';
 import { assertAllowedDb, selectRows } from '../../models/college-finder/db-helpers';
@@ -33,6 +33,9 @@ import {
 import { fallbackParseQuery } from '../../services/college-finder/parseCollegeQuery';
 
 describe('Phase 6: AICTE Programmes & Seat Matrix Suite', () => {
+  after(async () => {
+    await sequelize.close().catch(() => {});
+  });
 
 
 

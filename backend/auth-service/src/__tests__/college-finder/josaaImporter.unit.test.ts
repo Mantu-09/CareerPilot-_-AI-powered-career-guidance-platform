@@ -385,5 +385,33 @@ describe('JoSAA Ingestion Unit Tests (Phase 2)', () => {
         `Expected 0 write queries to cf_institute_codes, but intercepted: ${JSON.stringify(writeQueriesToCrosswalk)}`,
       );
     });
+
+    it('rejects false exact_name match between "School of Engineering, Tezpur University, Napaam, Tezpur" and "School of Engineering, RK University, Rajkot"', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+      clearResolutionCache();
+
+      const mockSeq: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges')) {
+            return [
+              {
+                id: 'd4819914-419e-4acf-801e-5587050dc7d5',
+                name: 'School of Engineering, RK University, Rajkot',
+                name_normalized: 'school of engineering rk university rajkot',
+                state: 'gujarat',
+                district: 'Rajkot',
+                city: null,
+                sim: 0.589,
+              },
+            ];
+          }
+          return [];
+        },
+      };
+
+      const res = await resolveJosaaInstitute('School of Engineering, Tezpur University, Napaam, Tezpur', mockSeq);
+      assert.equal(res.isResolved, false, 'Tezpur University must NOT resolve to RK University Rajkot');
+      assert.equal(res.collegeId, null);
+    });
   });
 });

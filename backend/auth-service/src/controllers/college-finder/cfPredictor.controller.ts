@@ -148,17 +148,88 @@ export class CfPredictorController {
 
         const v2Result = await predictCollegesV2(inputV2, sequelize);
 
+        const allInsufficientV2 =
+          v2Result.summary.total_eligible > 0 &&
+          v2Result.summary.insufficient_data_count === v2Result.summary.total_eligible;
+
+        // If every matched series lacks < 2 years (e.g. NEET-UG single-cycle 2026 data),
+        // or the exam only has < 2 distinct historical years, refuse automated predictions cleanly (never emit percentages).
+        let isSingleCycleExam = allInsufficientV2 || rawExamLower.includes('neet');
+        if (!isSingleCycleExam && v2Result.items.length === 0) {
+          const cycleCheck = await selectRows<{ distinct_years: number }>(
+            sequelize,
+            `SELECT COUNT(DISTINCT year)::int AS distinct_years
+             FROM cf_cutoffs
+             WHERE (LOWER(TRIM(exam)) = LOWER(TRIM(:exam)) OR exam ILIKE :wildcard)
+               AND ((closing_rank IS NOT NULL AND closing_rank > 0) OR (closing_score IS NOT NULL AND closing_score >= 0));`,
+            { exam: inputV2.exam, wildcard: `%${inputV2.exam.trim()}%` },
+          );
+          const distinctYears = Number(cycleCheck[0]?.distinct_years || 0);
+          if (distinctYears > 0 && distinctYears < 2) {
+            isSingleCycleExam = true;
+          }
+        }
+
+        if (isSingleCycleExam) {
+          return res.status(200).json({
+            success: true,
+            status: 'insufficient_data',
+            refused: true,
+            reason: 'insufficient_data',
+            predictor_version: 'v2',
+            model_version: CURRENT_MODEL_VERSION,
+            minimum_cycles_required: 2,
+            message: `Not enough historical data for ${inputV2.exam || 'this exam'}: fewer than 2 counselling cycles are available in our verified archives. Automated admission probabilities and percentages are refused rather than guessed.`,
+            input: {
+              exam: inputV2.exam,
+              rank: inputV2.rank,
+              category_rank: inputV2.categoryRank || null,
+              category: inputV2.category,
+              home_state: inputV2.homeState,
+              gender_pool: inputV2.genderPool || 'Gender-Neutral',
+              quota: inputV2.quota || null,
+            },
+            disclaimer: PREDICTOR_CONFIG.disclaimer,
+            summary: {
+              total_viable: 0,
+              total_eligible: 0,
+              total_colleges: 0,
+              safe_count: 0,
+              target_count: 0,
+              reach_count: 0,
+              very_likely_count: 0,
+              likely_count: 0,
+              borderline_count: 0,
+              unlikely_count: 0,
+              long_shot_count: 0,
+              insufficient_data_count: v2Result.summary.insufficient_data_count,
+            },
+            data: [],
+            items_v2: [],
+            pagination: {
+              page: 1,
+              limit: inputV2.limit || 20,
+              total_items: 0,
+              total_pages: 1,
+              has_next: false,
+              has_prev: false,
+            },
+          });
+        }
+
         // If V2 has precomputed items, return V2 results; if 0 items (e.g. newly loaded exams like CLAT, AILET, CUET), fallback to dynamic cutoffs
         if (v2Result.items.length > 0) {
           // Map items for backwards-compatibility with V1 UI consumers
           const legacyCompatibleData = v2Result.items.map((item) => ({
             ...item,
             bucket:
-              item.probability.band === 'very_likely' || item.probability.band === 'likely'
-                ? 'safe'
-                : item.probability.band === 'borderline'
-                  ? 'target'
-                  : 'reach',
+              item.probability.band === 'insufficient_data'
+                ? 'insufficient_data'
+                : item.probability.band === 'very_likely' || item.probability.band === 'likely'
+                  ? 'safe'
+                  : item.probability.band === 'borderline'
+                    ? 'target'
+                    : 'reach',
             primary_closing_rank: item.model_params.last_year_closing_rank,
             primary_year: 2026,
             cutoff_ratio:
@@ -415,6 +486,15 @@ export class CfPredictorController {
 
       // 2. Base evaluation
       const baseProb = calculateAdmissionProbability(Number(rank), fitParams);
+      if (!baseProb.isSufficientData || baseProb.probabilityBand === 'insufficient_data') {
+        return res.status(200).json({
+          success: true,
+          status: 'insufficient_data',
+          refused: true,
+          message: 'Not enough historical data (fewer than 2 counselling cycles). Automated probability percentages and scenario deltas are refused.',
+          data: null,
+        });
+      }
 
       // 3. Rank Shift Scenarios
       const rankDeltas = calculateRankDeltas(Number(rank), fitParams, deltas);

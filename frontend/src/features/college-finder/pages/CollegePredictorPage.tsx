@@ -595,7 +595,39 @@ export const CollegePredictorPage: React.FC = () => {
         </section>
 
         {/* Prediction Results */}
-        {predictionData && (
+        {predictionData && (predictionData.status === 'insufficient_data' || predictionData.refused || predictionData.status === 'profile_fit_only' || predictionData.status === 'not_available') && (
+          <section className="space-y-4 animate-fadeIn">
+            <div
+              data-testid="predictor-refusal-banner"
+              className="p-6 rounded-3xl bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-100 space-y-3 shadow-sm"
+            >
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
+                <div className="space-y-1.5">
+                  <h3 className="font-extrabold text-base">
+                    {predictionData.status === 'profile_fit_only'
+                      ? 'Profile-Fit Assessment Required'
+                      : 'Not Enough Data — Automated Odds Refused'}
+                  </h3>
+                  <p className="text-sm leading-relaxed">
+                    {predictionData.message ||
+                      'Fewer than 2 historical counselling cycles are available for this exam. Admission percentages are refused rather than guessed.'}
+                  </p>
+                  {predictionData.redirect && (
+                    <Link
+                      to={predictionData.redirect}
+                      className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"
+                    >
+                      Open Profile-Fit Analyzer <ChevronRight className="w-4 h-4" />
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {predictionData && predictionData.status !== 'insufficient_data' && !predictionData.refused && predictionData.status !== 'profile_fit_only' && predictionData.status !== 'not_available' && (
           <section className="space-y-6 animate-fadeIn">
             {/* Mandatory Regulatory Notice */}
             <div

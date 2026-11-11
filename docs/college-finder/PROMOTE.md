@@ -220,13 +220,15 @@ SELECT
   (SELECT count(*) FROM cf_colleges WHERE is_fixture = FALSE) AS row_count,
   71024 AS expected_count
 UNION ALL
-SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 310295
+SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 310104
+UNION ALL
+SELECT 'cf_cutoff_model_params', (SELECT count(*) FROM cf_cutoff_model_params), 32053
 UNION ALL
 SELECT 'cf_sources', (SELECT count(*) FROM cf_sources), 45
 UNION ALL
-SELECT 'cf_import_runs', (SELECT count(*) FROM cf_import_runs), 193
+SELECT 'cf_import_runs', (SELECT count(*) FROM cf_import_runs), 202
 UNION ALL
-SELECT 'cf_import_raw_files', (SELECT count(*) FROM cf_import_raw_files), 117
+SELECT 'cf_import_raw_files', (SELECT count(*) FROM cf_import_raw_files), 126
 UNION ALL
 SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), 1122
 UNION ALL
@@ -359,8 +361,8 @@ curl -s -i -A "Googlebot" "$LIVE_URL/colleges/state/karnataka/engineering" | gre
 ```
 Verify that:
 - `/colleges` serves `<meta name="robots" content="index, follow" />` and contains `"@type": "Dataset"`.
-- Prerendered indexable colleges (357 entries) serve `<meta name="robots" content="index, follow" />` and `"@type": "CollegeOrUniversity"`.
-- Non-prerendered thin colleges (70,667 entries) and non-prerendered `/colleges/state/*` routes serve `<meta name="robots" content="noindex, follow" />` in raw server HTML without JavaScript execution.
+- Prerendered indexable colleges (356 entries) serve `<meta name="robots" content="index, follow" />` and `"@type": "CollegeOrUniversity"`.
+- Non-prerendered thin colleges (70,668 entries) and non-prerendered `/colleges/state/*` routes serve `<meta name="robots" content="noindex, follow" />` in raw server HTML without JavaScript execution.
 
 ---
 

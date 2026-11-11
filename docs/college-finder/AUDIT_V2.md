@@ -16,11 +16,11 @@
 | **Marked Dev Fixtures (`is_fixture = true`)** | **3** | 0 | `C-NURSE-01`, `C-NURSE-02`, `S-8001` | 🛡️ Excluded from prod |
 | **Duplicate AISHE Codes** | **0** | Multiple | Enforced unique index on `aishe_code` | ✅ 0 Duplicates |
 | **Duplicate URL Slugs** | **0** | Multiple | Enforced unique index on `slug` | ✅ 0 Collisions |
-| **Total Cutoff Rows (`cf_cutoffs`)** | **310,295** | 0 | 5 Years (2022–2026) Official JoSAA, MCC, State & Law | ✅ Statutory record matched |
+| **Total Cutoff Rows (`cf_cutoffs`)** | **310,104** | 0 | 5 Years (2022–2026) Official JoSAA, MCC, State & Law | ✅ Statutory record matched |
 | **Total Registered Sources (`cf_sources`)** | **45** | 0 | 100% Primary Statutory Authorities | ✅ Statutory record matched |
 | **NIRF Rankings (`cf_rankings`)** | **707** | — | 406 distinct institutions | ✅ Statutory record matched |
 | **Vector Embeddings (`cf_college_embeddings`)** | **328** | — | 328 distinct institutions (`vector(768)`, `college-finder-v2`) | ✅ Synchronized |
-| **Predictor v2 2026 Brier Score** | **0.1617** | 0.1798 | **+10.07% Improvement** over baseline | ✅ Calibrated |
+| **Predictor v2.1 3-Year Brier Score** | **0.1659** | 0.1769 | **+6.24% 3-Yr Improvement** (2026 untouched: **0.1578**, +12.30%) | ✅ C6 Calibrated |
 
 > **Note on Cryptographic Hashes**: SHA-256 digests recorded in `cf_sources`, `cf_import_runs`, and `cf_import_raw_files` guarantee download and archival integrity against tampering (certifying that raw file snapshots exactly match the source files parsed into the database). They measure file transfer and storage integrity, not the statutory compliance or quality of the institution itself.
 
@@ -31,11 +31,11 @@
 ### Domain 1: Engineering (National & State Counselling)
 - **Primary Entrance Exams**: JEE Advanced, JEE Main, MHT-CET, KCET, TNEA, WBJEE, UPTAC.
 - **Institutions Covered**:
-  - **JoSAA / CSAB**: 127 unique institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 46 GFTIs/CFTIs/SPAs) linked via 128 AISHE crosswalk entries (`scheme = 'JOSAA'`).
+  - **JoSAA / CSAB**: 126 unique institutions (23 IITs, 32 NITs/IIEST, 26 IIITs, 45 GFTIs/CFTIs/SPAs) linked via 128 AISHE crosswalk entries (`scheme = 'JOSAA'`).
   - **State Engineering CAPs**: Top autonomous state engineering institutions across Maharashtra, Karnataka, Tamil Nadu, West Bengal, and Uttar Pradesh.
   - **AICTE Seat Matrix**: 1,122 approved programs with 998 sanctioned intake records and multi-year trend tracking across audited institutions.
 - **Cutoffs Depth**:
-  - **5 Full Years Ingested**: 2022 (Rounds 1–6), 2023 (Rounds 1–6), 2024 (Rounds 1–5; Round 6 not held by JoSAA), 2025 (Rounds 1–6), 2026 (Rounds 1–5).
+  - **5 Years Ingested from Archived Snapshots**: 2022 (`ddlroundno` 1–6), 2023 (`ddlroundno` 1–6), 2024 (`ddlroundno` 1–5 in archived HTML dropdown), 2025 (`ddlroundno` 1–6), 2026 (`ddlroundno` 1–5 in archived HTML dropdown). Round counts cite the archived snapshot dropdown options only.
   - **Rank Basis Attribution**:
     - `OPEN` seats: Evaluated strictly against Common Rank List (CRL).
     - `OBC-NCL`, `SC`, `ST`, `EWS`: Evaluated strictly against respective Category Ranks.
@@ -83,16 +83,16 @@
 
 ---
 
-## 3. Statistical Predictor Accuracy Summary
+## 3. Statistical Predictor Accuracy Summary (C6 Calibrated)
 
-From empirical temporal holdout walk-forward evaluations on official JoSAA counselling closing ranks:
+Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration were tuned strictly on 2024 and 2025 holdouts; 2026 was kept untouched for evaluation:
 
-| Metric | Holdout 2024 | Holdout 2025 | Holdout 2026 | Decision Gate Requirement | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Predictor v2 Brier** | **0.1888** | **0.1672** | **0.1617** | Lower than baseline | ✅ Passed |
-| **Baseline 15% Model** | 0.1782 | 0.1728 | 0.1798 | Rule-of-thumb baseline | — |
-| **Brier Improvement** | **+-5.9%** | **+3.2%** | **+10.1%** | Positive on 2025 & 2026 | ✅ **PASSED** |
-| **80% Prediction Interval Coverage** | **69.6%** | **60.4%** | **63.9%** | Empirical coverage vs 63.2% baseline | ✅ Calibrated |
+| Metric | Holdout 2024 (Dev) | Holdout 2025 (Dev) | Holdout 2026 (Untouched) | **3-Year Pooled (2024–2026)** |
+| :--- | :---: | :---: | :---: | :---: |
+| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | 0.1800 | **0.1769** |
+| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) | **0.1716 (+3.00%)** |
+| **Predictor AFTER C6 Brier ($k=1.55$ + PAV)** | **0.1827** (-2.57%) | **0.1594 (+7.67%)** | **0.1578 (+12.30%)** | **0.1659 (+6.24%)** |
+| **80% Interval Coverage (BEFORE -> AFTER)** | 69.7% -> **82.5%** | 60.5% -> **77.6%** | 63.6% -> **81.2%** | 64.4% -> **80.4%** (nominal 80%) |
 
 ---
 
@@ -117,7 +117,7 @@ Evaluated at 25 concurrent virtual users across core application database operat
    - Purpose limitation: 100% zero student lead monetization, zero marketing sales desks.
    - Ephemeral scorecard processing: Scorecards parsed exclusively in memory and purged immediately without persistent disk storage.
    - One-click atomic erasure: `DELETE /api/v1/colleges/user/data` purges student preferences, shortlists, advisor messages, and search histories in a single transaction.
-   - Differential privacy ($N \ge 5$): Campus review metrics and qualitative feedback suppressed unless at least 5 verified students submit ratings.
+   - Minimum-count suppression ($k \ge 5$): Campus review metrics and qualitative feedback suppressed unless at least 5 students submit ratings.
    - Grievance Redressal Officer: `grievance@careerpilot.in` with 48-hour initial response SLA.
 2. **Mental Health Crisis Interventions**:
    - Regex patterns across 8 Indian languages (English, Hindi, Punjabi, Tamil, Telugu, Bengali, Marathi, Kannada) trigger official MoHFW Tele-MANAS (**14416** / **1800-891-4416**) and iCall (**9152987821**).

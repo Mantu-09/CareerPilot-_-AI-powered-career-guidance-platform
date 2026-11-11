@@ -1556,7 +1556,7 @@ async function prerenderAll() {
   fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
   console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow in raw HTML for non-prerendered rewrites)');
 
-  // Condition 3 & 6: Prerender 357 indexable college detail pages from committed JSON (no DB query at build time)
+  // Condition 3 & 6: Prerender indexable college detail pages from committed JSON (no DB query at build time)
   const indexableCollegesPath = path.join(__dirname, 'src', 'data', 'indexable-colleges.json');
   if (fs.existsSync(indexableCollegesPath)) {
     try {

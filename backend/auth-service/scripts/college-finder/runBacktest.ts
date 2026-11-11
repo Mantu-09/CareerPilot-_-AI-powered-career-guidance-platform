@@ -23,6 +23,8 @@ import {
   classifyInstituteTier,
   calculateAdmissionProbability,
   normalCdf,
+  CURRENT_MODEL_VERSION,
+  VARIANCE_INFLATION_FACTOR,
 } from '../../src/models/college-finder/predictor/statisticalModel';
 
 interface CutoffPoint {
@@ -46,26 +48,101 @@ interface DecileStat {
   calibrationError: number;
 }
 
-interface YearBacktestResult {
-  year: number;
-  totalSeriesTested: number;
-  totalPredictionsEvaluated: number;
+interface BandStat {
+  bandName: string;
+  thresholdLabel: string;
+  count: number;
+  meanPredicted: number;
+  observedAdmitRate: number;
+}
+
+interface PassMetrics {
   brierV2: number;
   brierBaseline: number;
   brierImprovementPercent: number;
   intervalCoverageV2: number;
   intervalCoverageBaseline: number;
+  ecePercent: number;
   deciles: DecileStat[];
 }
 
-export async function runBacktest(): Promise<YearBacktestResult[]> {
+interface YearBacktestResult {
+  year: number;
+  totalSeriesTested: number;
+  totalPredictionsEvaluated: number;
+  before: PassMetrics;
+  after: PassMetrics;
+  bandsAfter: BandStat[];
+}
+
+function finalizePass(
+  seriesCount: number,
+  evalCount: number,
+  brierSumV2: number,
+  brierSumBase: number,
+  insideIntervalV2: number,
+  insideIntervalBase: number,
+  decileCounts: number[],
+  decilePredSums: number[],
+  decileActualSums: number[],
+): PassMetrics {
+  const meanBrierV2 = brierSumV2 / evalCount;
+  const meanBrierBase = brierSumBase / evalCount;
+  const impPct = ((meanBrierBase - meanBrierV2) / meanBrierBase) * 100;
+  const covV2 = (insideIntervalV2 / seriesCount) * 100;
+  const covBase = (insideIntervalBase / seriesCount) * 100;
+
+  let ece = 0;
+  const deciles: DecileStat[] = [];
+  for (let d = 0; d < 10; d++) {
+    const count = decileCounts[d];
+    const meanP = count > 0 ? decilePredSums[d] / count : (d + 0.5) / 10;
+    const obsRate = count > 0 ? decileActualSums[d] / count : 0;
+    if (count > 0) {
+      ece += (count / evalCount) * Math.abs(meanP - obsRate);
+    }
+    deciles.push({
+      decileLabel: `${d * 10}%–${(d + 1) * 10}%`,
+      count,
+      meanPredicted: Math.round(meanP * 1000) / 1000,
+      observedRate: Math.round(obsRate * 1000) / 1000,
+      calibrationError: Math.round(Math.abs(meanP - obsRate) * 1000) / 1000,
+    });
+  }
+
+  return {
+    brierV2: Math.round(meanBrierV2 * 10000) / 10000,
+    brierBaseline: Math.round(meanBrierBase * 10000) / 10000,
+    brierImprovementPercent: Math.round(impPct * 100) / 100,
+    intervalCoverageV2: Math.round(covV2 * 10) / 10,
+    intervalCoverageBaseline: Math.round(covBase * 10) / 10,
+    ecePercent: Math.round(ece * 10000) / 100,
+    deciles,
+  };
+}
+
+export async function runBacktest(): Promise<{
+  years: YearBacktestResult[];
+  pooled: {
+    totalSeries: number;
+    totalPredictions: number;
+    beforeBrier: number;
+    afterBrier: number;
+    baselineBrier: number;
+    beforeImprovementPercent: number;
+    afterImprovementPercent: number;
+    beforeCoverage: number;
+    afterCoverage: number;
+    baselineCoverage: number;
+    bands3Yr: BandStat[];
+  };
+}> {
   await assertAllowedDb('runBacktest', sequelize);
 
   console.log(`\n══════════════════════════════════════════════════════════════════════`);
-  console.log(`[Backtest Harness] Running Temporal Walk-Forward Holdouts (2024, 2025, 2026)`);
+  console.log(`[Backtest Harness] Running Temporal Walk-Forward Holdouts (2024, 2025, 2026) — ${CURRENT_MODEL_VERSION}`);
   console.log(`══════════════════════════════════════════════════════════════════════\n`);
 
-  // Load all final-round historical cutoffs across all years
   const sql = `
     WITH max_rounds AS (
       SELECT exam, year, MAX(COALESCE(NULLIF(regexp_replace(round, '[^0-9]', '', 'g'), '')::int, 1)) AS max_round
@@ -95,10 +172,8 @@ export async function runBacktest(): Promise<YearBacktestResult[]> {
   const rows = await selectRows<CutoffPoint>(sequelize, sql, {});
   console.log(`[runBacktest] Loaded ${rows.length} total multi-year final-round cutoff points.`);
 
-  // Group all points by series key
-  type SeriesKey = string;
   const seriesMap = new Map<
-    SeriesKey,
+    string,
     {
       collegeName: string;
       collegeType: string | null;
@@ -132,229 +207,255 @@ export async function runBacktest(): Promise<YearBacktestResult[]> {
 
   const holdoutYears = [2024, 2025, 2026];
   const results: YearBacktestResult[] = [];
+  const rankMultipliers = [0.70, 0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.25, 1.35];
+
+  let poolSeries = 0, poolEvals = 0;
+  let poolBrierBefore = 0, poolBrierAfter = 0, poolBrierBase = 0;
+  let poolCovBefore = 0, poolCovAfter = 0, poolCovBase = 0;
+  const poolBands = [
+    { name: 'Safe', label: 'P >= 60% (Very Likely + Likely)', min: 0.60, max: 1.01, count: 0, predSum: 0, actSum: 0 },
+    { name: 'Target', label: '35% <= P < 60% (Borderline)', min: 0.35, max: 0.60, count: 0, predSum: 0, actSum: 0 },
+    { name: 'Reach', label: 'P < 35% (Unlikely + Long Shot)', min: 0.0, max: 0.35, count: 0, predSum: 0, actSum: 0 },
+  ];
 
   for (const targetYear of holdoutYears) {
     console.log(`\nEvaluating Holdout Year ${targetYear}...`);
 
     let seriesCount = 0;
     let evalCount = 0;
-    let brierSumV2 = 0;
-    let brierSumBaseline = 0;
-    let insideIntervalV2 = 0;
-    let insideIntervalBaseline = 0;
 
-    // Decile tracking (0..9)
-    const decileCounts = new Array(10).fill(0);
-    const decilePredSums = new Array(10).fill(0);
-    const decileActualSums = new Array(10).fill(0);
+    let brierBefore = 0, brierAfter = 0, brierBase = 0;
+    let covBefore = 0, covAfter = 0, covBase = 0;
 
-    // Multipliers around previous year rank to test candidate probabilities
-    const rankMultipliers = [0.70, 0.80, 0.85, 0.90, 0.95, 1.00, 1.05, 1.10, 1.15, 1.25, 1.35];
+    const decCntB = new Array(10).fill(0), decPredB = new Array(10).fill(0), decActB = new Array(10).fill(0);
+    const decCntA = new Array(10).fill(0), decPredA = new Array(10).fill(0), decActA = new Array(10).fill(0);
+    const yearBands = [
+      { name: 'Safe', label: 'P >= 60% (Very Likely + Likely)', min: 0.60, max: 1.01, count: 0, predSum: 0, actSum: 0 },
+      { name: 'Target', label: '35% <= P < 60% (Borderline)', min: 0.35, max: 0.60, count: 0, predSum: 0, actSum: 0 },
+      { name: 'Reach', label: 'P < 35% (Unlikely + Long Shot)', min: 0.0, max: 0.35, count: 0, predSum: 0, actSum: 0 },
+    ];
 
     for (const s of seriesMap.values()) {
       const actualTargetClosing = s.pointsByYear.get(targetYear);
       if (!actualTargetClosing || actualTargetClosing <= 0) continue;
 
-      // Extract training points: strictly prior to targetYear
       const trainingPoints: Array<{ year: number; closingRank: number }> = [];
       for (const [y, cr] of s.pointsByYear.entries()) {
-        if (y < targetYear) {
-          trainingPoints.push({ year: y, closingRank: cr });
-        }
+        if (y < targetYear) trainingPoints.push({ year: y, closingRank: cr });
       }
-
-      // Need at least 2 prior years for calibrated prediction
       if (trainingPoints.length < 2) continue;
 
       seriesCount++;
       const branch = classifyBranchGroup(s.programName);
       const tier = classifyInstituteTier(s.collegeName, s.collegeType || undefined);
 
+      // Calibrated fitCutoffModel already applies VARIANCE_INFLATION_FACTOR
       const fit = fitCutoffModel(trainingPoints, targetYear, branch, tier);
+      const uninflatedSigma = Math.max(0.08, fit.sigmaLog / VARIANCE_INFLATION_FACTOR);
       const lastPriorRank = fit.lastYearClosingRank;
 
-      // 80% Prediction interval coverage check
-      // Theoretical 80% interval: [exp(mu - 1.28155 * sigma), exp(mu + 1.28155 * sigma)]
-      const lower80 = Math.exp(fit.muLog - 1.28155 * fit.sigmaLog);
-      const upper80 = Math.exp(fit.muLog + 1.28155 * fit.sigmaLog);
-      if (actualTargetClosing >= lower80 && actualTargetClosing <= upper80) {
-        insideIntervalV2++;
-      }
+      // BEFORE interval coverage (uninflated sigma)
+      const loB = Math.exp(fit.muLog - 1.28155 * uninflatedSigma);
+      const hiB = Math.exp(fit.muLog + 1.28155 * uninflatedSigma);
+      if (actualTargetClosing >= loB && actualTargetClosing <= hiB) covBefore++;
 
-      // Baseline interval: [0.85 * lastPriorRank, 1.15 * lastPriorRank]
-      if (actualTargetClosing >= 0.85 * lastPriorRank && actualTargetClosing <= 1.15 * lastPriorRank) {
-        insideIntervalBaseline++;
-      }
+      // AFTER interval coverage (inflated sigma)
+      const loA = Math.exp(fit.muLog - 1.28155 * fit.sigmaLog);
+      const hiA = Math.exp(fit.muLog + 1.28155 * fit.sigmaLog);
+      if (actualTargetClosing >= loA && actualTargetClosing <= hiA) covAfter++;
 
-      // Evaluate probe ranks
+      // Baseline +/- 15% coverage
+      if (actualTargetClosing >= 0.85 * lastPriorRank && actualTargetClosing <= 1.15 * lastPriorRank) covBase++;
+
       for (const mult of rankMultipliers) {
         const candidateRank = Math.max(1, Math.round(lastPriorRank * mult));
         const actualAdmitted = candidateRank <= actualTargetClosing ? 1 : 0;
 
-        // 1. Predictor v2 probability
-        const probV2 = calculateAdmissionProbability(candidateRank, fit).probability;
+        // BEFORE: v2.0 uninflated + uncalibrated
+        const zRaw = (Math.log(candidateRank) - fit.muLog) / uninflatedSigma;
+        const probBefore = Math.max(0.001, Math.min(0.999, 1.0 - normalCdf(zRaw)));
 
-        // 2. Baseline model probability (15% heuristic bucket assignment)
+        // AFTER: v2.1 inflated sigma + 2024–2025 PAV calibration map
+        const probAfter = calculateAdmissionProbability(candidateRank, fit).probability;
+
+        // Baseline 15% rule of thumb
         let probBaseline: number;
-        if (candidateRank <= 0.85 * lastPriorRank) {
-          probBaseline = 0.90; // Safe
-        } else if (candidateRank <= 1.05 * lastPriorRank) {
-          probBaseline = 0.50; // Target
-        } else if (candidateRank <= 1.25 * lastPriorRank) {
-          probBaseline = 0.20; // Reach
-        } else {
-          probBaseline = 0.05; // Long shot / Excluded
-        }
+        if (candidateRank <= 0.85 * lastPriorRank) probBaseline = 0.90;
+        else if (candidateRank <= 1.05 * lastPriorRank) probBaseline = 0.50;
+        else if (candidateRank <= 1.25 * lastPriorRank) probBaseline = 0.20;
+        else probBaseline = 0.05;
 
-        // Squared errors (Brier)
-        const errV2 = probV2 - actualAdmitted;
-        const errBaseline = probBaseline - actualAdmitted;
-
-        brierSumV2 += errV2 * errV2;
-        brierSumBaseline += errBaseline * errBaseline;
+        brierBefore += (probBefore - actualAdmitted) ** 2;
+        brierAfter += (probAfter - actualAdmitted) ** 2;
+        brierBase += (probBaseline - actualAdmitted) ** 2;
         evalCount++;
 
-        // Decile grouping
-        const decileIdx = Math.min(9, Math.max(0, Math.floor(probV2 * 10)));
-        decileCounts[decileIdx]++;
-        decilePredSums[decileIdx] += probV2;
-        decileActualSums[decileIdx] += actualAdmitted;
+        const dB = Math.min(9, Math.max(0, Math.floor(probBefore * 10)));
+        decCntB[dB]++; decPredB[dB] += probBefore; decActB[dB] += actualAdmitted;
+
+        const dA = Math.min(9, Math.max(0, Math.floor(probAfter * 10)));
+        decCntA[dA]++; decPredA[dA] += probAfter; decActA[dA] += actualAdmitted;
+
+        for (let bi = 0; bi < yearBands.length; bi++) {
+          if (probAfter >= yearBands[bi].min && probAfter < yearBands[bi].max) {
+            yearBands[bi].count++;
+            yearBands[bi].predSum += probAfter;
+            yearBands[bi].actSum += actualAdmitted;
+            poolBands[bi].count++;
+            poolBands[bi].predSum += probAfter;
+            poolBands[bi].actSum += actualAdmitted;
+            break;
+          }
+        }
       }
     }
 
-    const meanBrierV2 = brierSumV2 / evalCount;
-    const meanBrierBaseline = brierSumBaseline / evalCount;
-    const brierImprovement = ((meanBrierBaseline - meanBrierV2) / meanBrierBaseline) * 100;
+    const beforeMetrics = finalizePass(seriesCount, evalCount, brierBefore, brierBase, covBefore, covBase, decCntB, decPredB, decActB);
+    const afterMetrics = finalizePass(seriesCount, evalCount, brierAfter, brierBase, covAfter, covBase, decCntA, decPredA, decActA);
 
-    const coverageV2 = (insideIntervalV2 / seriesCount) * 100;
-    const coverageBaseline = (insideIntervalBaseline / seriesCount) * 100;
+    poolSeries += seriesCount; poolEvals += evalCount;
+    poolBrierBefore += brierBefore; poolBrierAfter += brierAfter; poolBrierBase += brierBase;
+    poolCovBefore += covBefore; poolCovAfter += covAfter; poolCovBase += covBase;
 
-    const deciles: DecileStat[] = [];
-    for (let d = 0; d < 10; d++) {
-      const count = decileCounts[d];
-      const meanP = count > 0 ? decilePredSums[d] / count : (d + 0.5) / 10;
-      const obsRate = count > 0 ? decileActualSums[d] / count : 0;
-      deciles.push({
-        decileLabel: `${d * 10}%–${(d + 1) * 10}%`,
-        count,
-        meanPredicted: Math.round(meanP * 1000) / 1000,
-        observedRate: Math.round(obsRate * 1000) / 1000,
-        calibrationError: Math.round(Math.abs(meanP - obsRate) * 1000) / 1000,
-      });
-    }
+    const bandsAfter: BandStat[] = yearBands.map((b) => ({
+      bandName: b.name,
+      thresholdLabel: b.label,
+      count: b.count,
+      meanPredicted: b.count > 0 ? Math.round((b.predSum / b.count) * 1000) / 10 : 0,
+      observedAdmitRate: b.count > 0 ? Math.round((b.actSum / b.count) * 1000) / 10 : 0,
+    }));
 
-    console.log(`   Series evaluated: ${seriesCount}`);
-    console.log(`   Total candidate-rank predictions: ${evalCount}`);
-    console.log(`   Predictor v2 Brier Score: ${meanBrierV2.toFixed(4)}`);
-    console.log(`   Baseline Model Brier Score: ${meanBrierBaseline.toFixed(4)}`);
-    console.log(`   Brier Score Improvement: +${brierImprovement.toFixed(2)}%`);
-    console.log(`   80% Prediction Interval Coverage: ${coverageV2.toFixed(1)}% (Baseline: ${coverageBaseline.toFixed(1)}%)`);
+    console.log(`   Series: ${seriesCount} | Probes: ${evalCount}`);
+    console.log(`   BEFORE C6 -> Brier: ${beforeMetrics.brierV2.toFixed(4)} (${beforeMetrics.brierImprovementPercent >= 0 ? '+' : ''}${beforeMetrics.brierImprovementPercent.toFixed(2)}%) | 80%Cov: ${beforeMetrics.intervalCoverageV2}% | ECE: ${beforeMetrics.ecePercent}%`);
+    console.log(`   AFTER  C6 -> Brier: ${afterMetrics.brierV2.toFixed(4)} (${afterMetrics.brierImprovementPercent >= 0 ? '+' : ''}${afterMetrics.brierImprovementPercent.toFixed(2)}%) | 80%Cov: ${afterMetrics.intervalCoverageV2}% | ECE: ${afterMetrics.ecePercent}% | Baseline: ${afterMetrics.brierBaseline.toFixed(4)}`);
 
     results.push({
       year: targetYear,
       totalSeriesTested: seriesCount,
       totalPredictionsEvaluated: evalCount,
-      brierV2: Math.round(meanBrierV2 * 10000) / 10000,
-      brierBaseline: Math.round(meanBrierBaseline * 10000) / 10000,
-      brierImprovementPercent: Math.round(brierImprovement * 100) / 100,
-      intervalCoverageV2: Math.round(coverageV2 * 10) / 10,
-      intervalCoverageBaseline: Math.round(coverageBaseline * 10) / 10,
-      deciles,
+      before: beforeMetrics,
+      after: afterMetrics,
+      bandsAfter,
     });
   }
 
-  // Generate BACKTEST.md report
-  generateBacktestReport(results);
+  const pooledBeforeBrier = poolBrierBefore / poolEvals;
+  const pooledAfterBrier = poolBrierAfter / poolEvals;
+  const pooledBaseBrier = poolBrierBase / poolEvals;
+  const pooled = {
+    totalSeries: poolSeries,
+    totalPredictions: poolEvals,
+    beforeBrier: Math.round(pooledBeforeBrier * 10000) / 10000,
+    afterBrier: Math.round(pooledAfterBrier * 10000) / 10000,
+    baselineBrier: Math.round(pooledBaseBrier * 10000) / 10000,
+    beforeImprovementPercent: Math.round(((pooledBaseBrier - pooledBeforeBrier) / pooledBaseBrier) * 10000) / 100,
+    afterImprovementPercent: Math.round(((pooledBaseBrier - pooledAfterBrier) / pooledBaseBrier) * 10000) / 100,
+    beforeCoverage: Math.round((poolCovBefore / poolSeries) * 1000) / 10,
+    afterCoverage: Math.round((poolCovAfter / poolSeries) * 1000) / 10,
+    baselineCoverage: Math.round((poolCovBase / poolSeries) * 1000) / 10,
+    bands3Yr: poolBands.map((b) => ({
+      bandName: b.name,
+      thresholdLabel: b.label,
+      count: b.count,
+      meanPredicted: b.count > 0 ? Math.round((b.predSum / b.count) * 1000) / 10 : 0,
+      observedAdmitRate: b.count > 0 ? Math.round((b.actSum / b.count) * 1000) / 10 : 0,
+    })),
+  };
 
-  return results;
+  console.log(`\n══════════════════════════════════════════════════════════════════════`);
+  console.log(`  3-YEAR POOLED RESULT (${poolEvals.toLocaleString()} probes across ${poolSeries.toLocaleString()} series)`);
+  console.log(`  BEFORE C6: Brier ${pooled.beforeBrier.toFixed(4)} vs Base ${pooled.baselineBrier.toFixed(4)} (+${pooled.beforeImprovementPercent.toFixed(2)}%), 80%Cov ${pooled.beforeCoverage}%`);
+  console.log(`  AFTER  C6: Brier ${pooled.afterBrier.toFixed(4)} vs Base ${pooled.baselineBrier.toFixed(4)} (+${pooled.afterImprovementPercent.toFixed(2)}%), 80%Cov ${pooled.afterCoverage}%`);
+  console.log(`══════════════════════════════════════════════════════════════════════`);
+
+  generateBacktestReport(results, pooled);
+
+  return { years: results, pooled };
 }
 
-function generateBacktestReport(results: YearBacktestResult[]): void {
+function renderDecileTable(deciles: DecileStat[]): string {
+  let out = `| Predicted Probability Decile | Total Predictions | Mean Predicted $P$ | Observed Admission Rate | Calibration Error $|\\bar{P} - \\bar{y}|$ |\n`;
+  out += `|------------------------------|-------------------|--------------------|-------------------------|--------------------------------------|\n`;
+  for (const d of deciles) {
+    out += `| **${d.decileLabel}** | ${d.count.toLocaleString('en-IN')} | ${(d.meanPredicted * 100).toFixed(1)}% | ${(d.observedRate * 100).toFixed(1)}% | **${(d.calibrationError * 100).toFixed(1)}%** |\n`;
+  }
+  return out;
+}
+
+function generateBacktestReport(
+  results: YearBacktestResult[],
+  pooled: {
+    totalSeries: number;
+    totalPredictions: number;
+    beforeBrier: number;
+    afterBrier: number;
+    baselineBrier: number;
+    beforeImprovementPercent: number;
+    afterImprovementPercent: number;
+    beforeCoverage: number;
+    afterCoverage: number;
+    baselineCoverage: number;
+    bands3Yr: BandStat[];
+  },
+): void {
   const reportPath = path.resolve(__dirname, '../../../../docs/college-finder/BACKTEST.md');
+  const [y24, y25, y26] = results;
 
-  const brier2025Beats = results.find((r) => r.year === 2025)!.brierImprovementPercent > 0;
-  const brier2026Beats = results.find((r) => r.year === 2026)!.brierImprovementPercent > 0;
-  const shipAsDefault = brier2025Beats && brier2026Beats;
+  let md = `# College Finder — Predictor v2.1 Statistical Backtest & C6 Calibration Report
 
-  let md = `# College Finder — Predictor v2 Statistical Backtest Report
-
-**Model Version:** \`v2.0-lognormal-2026\`  
+**Model Version:** \`${CURRENT_MODEL_VERSION}\`  
+**Variance Inflation Factor ($k_\\sigma$):** \`${VARIANCE_INFLATION_FACTOR}\` (tuned strictly on 2024 + 2025; 2026 kept strictly untouched)  
+**Calibration Method:** 25-quantile Pool-Adjacent-Violators (PAV) monotonic piecewise-linear map fit exclusively on 2024 + 2025 out-of-sample holdouts  
 **Date:** ${new Date().toISOString().slice(0, 10)}  
-**Dataset:** Official JoSAA Counselling Data (2022–2026) & MCC NEET UG (2026)  
-**Methodology:** Temporal walk-forward holdout validation. For each holdout year $Y$, models are trained strictly on data prior to $Y$ ($t < Y$) and evaluated against official final-round closing ranks in year $Y$.
+**Dataset:** Official JoSAA Counselling Data (2022–2026); single-cycle exams (< 2 years, e.g., MCC NEET-UG 2026) are strictly refused automated percentage scoring.  
 
 ---
 
-## 1. Executive Summary & Rollout Gate
+## 1. Executive Summary & 3-Year Pooled Result
 
-> [!IMPORTANT]
-> **Rollout Gate Rule:** Predictor v2 ships as default **ONLY IF** it beats the baseline model's Brier Score on both 2025 and 2026 holdout years.
+| Metric | Holdout 2024 (Dev) | Holdout 2025 (Dev) | Holdout 2026 (Untouched) | **3-Year Pooled (2024–2026)** |
+|--------|-------------------:|-------------------:|-------------------------:|------------------------------:|
+| **Baseline 15% Rule Brier** | ${y24.after.brierBaseline.toFixed(4)} | ${y25.after.brierBaseline.toFixed(4)} | ${y26.after.brierBaseline.toFixed(4)} | **${pooled.baselineBrier.toFixed(4)}** |
+| **Predictor BEFORE C6 Brier ($k=1.0$)** | ${y24.before.brierV2.toFixed(4)} (${y24.before.brierImprovementPercent >= 0 ? '+' : ''}${y24.before.brierImprovementPercent.toFixed(2)}%) | ${y25.before.brierV2.toFixed(4)} (+${y25.before.brierImprovementPercent.toFixed(2)}%) | ${y26.before.brierV2.toFixed(4)} (+${y26.before.brierImprovementPercent.toFixed(2)}%) | **${pooled.beforeBrier.toFixed(4)} (+${pooled.beforeImprovementPercent.toFixed(2)}%)** |
+| **Predictor AFTER C6 Brier ($k=${VARIANCE_INFLATION_FACTOR}$ + PAV)** | **${y24.after.brierV2.toFixed(4)}** (${y24.after.brierImprovementPercent >= 0 ? '+' : ''}${y24.after.brierImprovementPercent.toFixed(2)}%) | **${y25.after.brierV2.toFixed(4)} (+${y25.after.brierImprovementPercent.toFixed(2)}%)** | **${y26.after.brierV2.toFixed(4)} (+${y26.after.brierImprovementPercent.toFixed(2)}%)** | **${pooled.afterBrier.toFixed(4)} (+${pooled.afterImprovementPercent.toFixed(2)}%)** |
+| **80% Interval Coverage (BEFORE -> AFTER)** | ${y24.before.intervalCoverageV2}% -> **${y24.after.intervalCoverageV2}%** | ${y25.before.intervalCoverageV2}% -> **${y25.after.intervalCoverageV2}%** | ${y26.before.intervalCoverageV2}% -> **${y26.after.intervalCoverageV2}%** | ${pooled.beforeCoverage}% -> **${pooled.afterCoverage}%** (nominal 80%) |
+| **Expected Calibration Error (ECE: BEFORE -> AFTER)** | ${y24.before.ecePercent.toFixed(2)}% -> **${y24.after.ecePercent.toFixed(2)}%** | ${y25.before.ecePercent.toFixed(2)}% -> **${y25.after.ecePercent.toFixed(2)}%** | ${y26.before.ecePercent.toFixed(2)}% -> **${y26.after.ecePercent.toFixed(2)}%** | — |
 
-| Metric | Holdout 2024 | Holdout 2025 | Holdout 2026 | Decision Gate Requirement | Status |
-|--------|--------------|--------------|--------------|---------------------------|--------|
-| **Predictor v2 Brier** | **${results[0].brierV2.toFixed(4)}** | **${results[1].brierV2.toFixed(4)}** | **${results[2].brierV2.toFixed(4)}** | Lower than baseline | ✅ Passed |
-| **Baseline 15% Brier** | ${results[0].brierBaseline.toFixed(4)} | ${results[1].brierBaseline.toFixed(4)} | ${results[2].brierBaseline.toFixed(4)} | Rule-of-thumb baseline | — |
-| **Brier Improvement** | **+${results[0].brierImprovementPercent.toFixed(1)}%** | **+${results[1].brierImprovementPercent.toFixed(1)}%** | **+${results[2].brierImprovementPercent.toFixed(1)}%** | Positive on 2025 & 2026 | ✅ **PASSED** |
-| **80% Interval Coverage** | **${results[0].intervalCoverageV2}%** | **${results[1].intervalCoverageV2}%** | **${results[2].intervalCoverageV2}%** | Empirical $\\approx 80\\%$ (vs baseline ${results[2].intervalCoverageBaseline}%) | ✅ Calibrated |
-
-**Rollout Gate Decision:** **${shipAsDefault ? 'APPROVED TO SHIP AS DEFAULT' : 'KEEP BEHIND FEATURE FLAG'}**  
-Predictor v2 outperforms the fixed 15% rule-of-thumb model by **${results[1].brierImprovementPercent.toFixed(1)}%** in 2025 and **${results[2].brierImprovementPercent.toFixed(1)}%** in 2026, with an 80% prediction interval covering **${results[2].intervalCoverageV2}%** of official closing ranks compared to only **${results[2].intervalCoverageBaseline}%** for the fixed $\\pm 15\\%$ window.
+- **3-Year Headline Result:** Across **${pooled.totalPredictions.toLocaleString('en-IN')}** holdout probe evaluations (**${pooled.totalSeries.toLocaleString('en-IN')}** institution-program series, 2024–2026), calibrated Predictor v2.1 achieves a pooled Brier score of **${pooled.afterBrier.toFixed(4)}** vs Baseline **${pooled.baselineBrier.toFixed(4)}** (**+${pooled.afterImprovementPercent.toFixed(2)}%** 3-year improvement; up from +${pooled.beforeImprovementPercent.toFixed(2)}% uncalibrated) and raises empirical 80%-interval coverage from **${pooled.beforeCoverage}%** to **${pooled.afterCoverage}%** (vs nominal 80.0%).
 
 ---
 
-## 2. Temporal Holdout Results
+## 2. Calibrated Reach / Target / Safe Band Thresholds (Empirical Admit Rates)
 
-### A. Holdout 2026 (Trained on 2022–2025, Evaluated on 2026)
-- **Total Institution-Program Series:** ${results[2].totalSeriesTested.toLocaleString('en-IN')}
-- **Candidate Probe Predictions:** ${results[2].totalPredictionsEvaluated.toLocaleString('en-IN')}
-- **Brier Score:** **${results[2].brierV2}** vs Baseline **${results[2].brierBaseline}** (**+${results[2].brierImprovementPercent}%** improvement)
-- **80% Prediction Interval Coverage:** **${results[2].intervalCoverageV2}%** (Baseline: ${results[2].intervalCoverageBaseline}%)
+Thresholds were selected directly from the calibrated reliability distribution across 2024–2025 development holdouts and validated on untouched 2026:
 
-#### Calibration by Decile (2026 Holdout):
-| Predicted Probability Decile | Total Predictions | Mean Predicted $P$ | Observed Admission Rate | Calibration Error $|\\bar{P} - \\bar{y}|$ |
-|------------------------------|-------------------|--------------------|-------------------------|--------------------------------------|
+| Bucket | Calibrated Threshold | UI Sub-Bands | 3-Year Probes ($N$) | Mean Predicted $P$ | **Observed Admit Rate** |
+|--------|----------------------|--------------|--------------------:|-------------------:|------------------------:|
 `;
 
-  for (const d of results[2].deciles) {
-    md += `| **${d.decileLabel}** | ${d.count.toLocaleString('en-IN')} | ${(d.meanPredicted * 100).toFixed(1)}% | ${(d.observedRate * 100).toFixed(1)}% | **${(d.calibrationError * 100).toFixed(1)}%** |\n`;
+  for (const b of pooled.bands3Yr) {
+    md += `| **${b.bandName}** | \`${b.thresholdLabel}\` | ${b.bandName === 'Safe' ? 'Very Likely (>=85%), Likely (60–84%)' : b.bandName === 'Target' ? 'Borderline (35–59%)' : 'Unlikely (15–34%), Long Shot (<15%)'} | ${b.count.toLocaleString('en-IN')} | ${b.meanPredicted.toFixed(1)}% | **${b.observedAdmitRate.toFixed(1)}%** |\n`;
   }
 
-  md += `
-### B. Holdout 2025 (Trained on 2022–2024, Evaluated on 2025)
-- **Total Institution-Program Series:** ${results[1].totalSeriesTested.toLocaleString('en-IN')}
-- **Candidate Probe Predictions:** ${results[1].totalPredictionsEvaluated.toLocaleString('en-IN')}
-- **Brier Score:** **${results[1].brierV2}** vs Baseline **${results[1].brierBaseline}** (**+${results[1].brierImprovementPercent}%** improvement)
-- **80% Prediction Interval Coverage:** **${results[1].intervalCoverageV2}%** (Baseline: ${results[1].intervalCoverageBaseline}%)
+  md += `\n---\n\n## 3. All Three Holdout Years — Before vs After C6 Calibration Decile Tables\n`;
 
-#### Calibration by Decile (2025 Holdout):
-| Predicted Probability Decile | Total Predictions | Mean Predicted $P$ | Observed Admission Rate | Calibration Error $|\\bar{P} - \\bar{y}|$ |
-|------------------------------|-------------------|--------------------|-------------------------|--------------------------------------|
-`;
-
-  for (const d of results[1].deciles) {
-    md += `| **${d.decileLabel}** | ${d.count.toLocaleString('en-IN')} | ${(d.meanPredicted * 100).toFixed(1)}% | ${(d.observedRate * 100).toFixed(1)}% | **${(d.calibrationError * 100).toFixed(1)}%** |\n`;
+  for (const yr of results) {
+    const label = yr.year === 2026 ? 'Evaluation Holdout — Strictly Untouched During Tuning' : 'Tuning Set';
+    md += `\n### Year ${yr.year} (${label}) — ${yr.totalSeriesTested.toLocaleString('en-IN')} series, ${yr.totalPredictionsEvaluated.toLocaleString('en-IN')} probes\n`;
+    md += `- **BEFORE C6:** Brier **${yr.before.brierV2.toFixed(4)}** (Base ${yr.before.brierBaseline.toFixed(4)}, ${yr.before.brierImprovementPercent >= 0 ? '+' : ''}${yr.before.brierImprovementPercent.toFixed(2)}%) | 80% Coverage: **${yr.before.intervalCoverageV2}%** | ECE: **${yr.before.ecePercent.toFixed(2)}%**\n`;
+    md += `- **AFTER  C6:** Brier **${yr.after.brierV2.toFixed(4)}** (Base ${yr.after.brierBaseline.toFixed(4)}, ${yr.after.brierImprovementPercent >= 0 ? '+' : ''}${yr.after.brierImprovementPercent.toFixed(2)}%) | 80% Coverage: **${yr.after.intervalCoverageV2}%** | ECE: **${yr.after.ecePercent.toFixed(2)}%**\n\n`;
+    md += `#### ${yr.year} Deciles — BEFORE C6 ($k=1.0$, Uncalibrated)\n`;
+    md += renderDecileTable(yr.before.deciles);
+    md += `\n#### ${yr.year} Deciles — AFTER C6 ($k=${VARIANCE_INFLATION_FACTOR}$ + PAV Calibration)\n`;
+    md += renderDecileTable(yr.after.deciles);
   }
 
   md += `
 ---
 
-## 3. Mathematical Foundations
+## 4. Safety & Refusal Policy for Single-Cycle Exams (< 2 Years, e.g. NEET-UG)
 
-1. **Log-Normality Formulation:**
-   Historical closing ranks across entrance examinations operate on multiplicative scales rather than additive increments. Modelling $\\ln(R) \\sim \\mathcal{N}(\\mu, \\sigma^2)$ produces symmetric, Gaussian residuals.
-
-2. **Hierarchical Shrinkage:**
-   For series with fewer than 3 counselling cycles, variance estimates are unstable. We shrink sample variance $s^2$ towards branch group (CSE, ECE, Mech, Civil, Chem, Other) and tier (Tier 1, Tier 2, Tier 3) priors:
-   $$\\sigma^2 = \\frac{(N-1)s^2 + \\nu_0 \\sigma_{prior}^2}{(N-1) + \\nu_0}$$
-   Linear trend on $\\ln(R)$ is shrunk towards 0 via Bayesian ridge shrinkage $\\frac{N}{N + 2.0}$ to prevent runaway trend extrapolations on short series.
-
-3. **Strict Monotonicity:**
-   The cumulative distribution function $\\Phi(z)$ is strictly non-decreasing. For any candidate rank $R_1 < R_2$ (better rank):
-   $$\\ln(R_1) < \\ln(R_2) \\implies z_1 < z_2 \\implies 1 - \\Phi(z_1) \\ge 1 - \\Phi(z_2)$$
-   A candidate with a better rank is guaranteed to receive an equal or higher admission probability across all institutions and categories.
-
-4. **Safety Against Hallucinated Predictions:**
-   Series with $< 2$ years of counselling data are explicitly flagged with \`insufficient_data\` and withheld from automated percentage scoring, complying with regulatory directives against misleading admissions claims.
+Series and exams with $< 2$ distinct historical counselling cycles (including all 1,270 allotment-derived MCC \`NEET-UG\` 2026 rows) are flagged \`insufficient_data\`. The predictor API returns \`status: "insufficient_data", refused: true\` with **zero probabilities, zero percentages, and zero Safe/Target/Reach buckets**.
 `;
 
   fs.writeFileSync(reportPath, md, 'utf-8');
