@@ -206,7 +206,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'College Admission Chance Predictor',
     bodyContent: `
-      <p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on verified government allotments.</p>`,
+      <p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on archived government cutoffs and allotment records.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -295,11 +295,11 @@ bodyContent: `
   {
     path: '/colleges/compare',
     title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
-    description: 'Direct side-by-side comparison of Indian colleges. Compare verified NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
+    description: 'Direct side-by-side comparison of Indian colleges. Compare official NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Multi-College Side-by-Side Comparison Engine',
     bodyContent: `
-      <p>Compare colleges side-by-side with verified statutory data on NIRF ranking, placement CTC packages, annual tuition fees, and admission cutoff ranks.</p>`,
+      <p>Compare colleges side-by-side with statutory-sourced data on NIRF ranking, placement CTC packages, annual tuition fees, and admission cutoff ranks.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -316,7 +316,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'AI College Fit & Preference Matcher',
     bodyContent: `
-      <p>Personalized college shortlisting based on verified historical cutoff trends, budget preferences, and location criteria.</p>`,
+      <p>Personalized college shortlisting based on historical cutoff trends, budget preferences, and location criteria.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebApplication",
@@ -331,7 +331,7 @@ bodyContent: `
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Institutional Verification & Correction Request Portal',
     bodyContent: `
-      <p>Institutional claim submission and public data correction tracking for verified higher education data accuracy.</p>`,
+      <p>Institutional claim submission and public data correction tracking for higher education data accuracy.</p>`,
     schema: {
       "@context": "https://schema.org",
       "@type": "WebPage",
@@ -1573,7 +1573,7 @@ async function prerenderAll() {
 
         const locationStr = c.city ? `${c.city}, ${c.state}` : c.state;
         const cTitle = `${c.name} - Cutoffs, Fees, Admissions & Ranking | CareerPilot`;
-        const cDesc = `Explore ${c.name} in ${locationStr}. Check verified cutoff closing ranks, NIRF rank, fee structure, and placement statistics.`;
+        const cDesc = `Explore ${c.name} in ${locationStr}. Check historical cutoff closing ranks, NIRF rank, fee structure, and placement statistics.`;
 
         // Condition 6: College detail pages use CollegeOrUniversity JSON-LD schema (NOT Dataset)
         const cSchema = {
@@ -1591,7 +1591,7 @@ async function prerenderAll() {
         };
 
         const rankText = c.latest_nirf_rank ? `NIRF Rank #${c.latest_nirf_rank}` : 'Statutory higher education institution';
-        const cutoffsText = c.cutoff_count > 0 ? `Includes ${c.cutoff_count} verified historical cutoff closing ranks.` : 'Admission criteria and seat matrix details.';
+        const cutoffsText = c.cutoff_count > 0 ? `Includes ${c.cutoff_count} archived historical cutoff closing ranks.` : 'Admission criteria and seat matrix details.';
         const cBody = `
           <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">${c.name}</h1>
           <p><strong>${c.name}</strong> is a recognized higher educational institution located in ${locationStr}. ${rankText}. ${cutoffsText}</p>

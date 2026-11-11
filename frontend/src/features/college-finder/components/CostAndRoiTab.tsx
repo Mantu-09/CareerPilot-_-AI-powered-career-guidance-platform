@@ -65,7 +65,7 @@ export const CostAndRoiTab: React.FC<CostAndRoiTabProps> = ({ collegeId, college
         </div>
         <h3 className="text-lg font-bold text-gray-900 mb-2">Cost & ROI Data Not Available Yet</h3>
         <p className="text-sm text-gray-600 max-w-md mx-auto mb-6">
-          We do not have verified institutional fee schedules or NIRF DCS disclosures on file for {collegeName}.
+          We do not have published institutional fee schedules or NIRF DCS disclosures on file for {collegeName}.
           Are you an administrator or representative of this institution?
         </p>
         <Link

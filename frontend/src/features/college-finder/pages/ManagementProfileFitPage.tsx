@@ -111,7 +111,7 @@ export const ManagementProfileFitPage: React.FC = () => {
               B-School Class Profile &amp; Shortlist Fit
             </h1>
             <p className="text-sm text-slate-300 mt-2 leading-relaxed">
-              Why no admission probability? Premier Indian B-schools (IIMs, XLRI, FMS) evaluate applicants using multi-factor composite scoring (Interview 30–50%, Academics 15–30%, Work-Ex 10–15%, Diversity 5–10%). A probability calculated from CAT percentile alone is statistically groundless. We show verified shortlisting thresholds and class profile distributions instead.
+              Why no admission probability? Premier Indian B-schools (IIMs, XLRI, FMS) evaluate applicants using multi-factor composite scoring (Interview 30–50%, Academics 15–30%, Work-Ex 10–15%, Diversity 5–10%). A probability calculated from CAT percentile alone is statistically groundless. We show published shortlisting thresholds and class profile distributions instead.
             </p>
           </div>
         </div>

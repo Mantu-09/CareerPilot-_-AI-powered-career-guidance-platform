@@ -160,7 +160,7 @@ export const CollegeDetailPage: React.FC = () => {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-900 py-12 px-4 flex flex-col items-center justify-center">
         <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-4" />
-        <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading verified college facts...</p>
+        <p className="text-slate-600 dark:text-slate-400 font-medium text-sm">Loading statutory college facts...</p>
       </div>
     );
   }
@@ -200,7 +200,7 @@ export const CollegeDetailPage: React.FC = () => {
   const isIndexable = isCollegeIndexable(completeness);
   const canonicalUrl = `https://careerpilot.software/colleges/${college.slug}`;
   const seoTitle = `${college.name} - Fees, Cutoffs, Placements & Ranking | CareerPilot`;
-  const seoDesc = `Explore verified admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${college.city ? `${college.city}, ` : ''}${college.state}. AISHE accredited.`;
+  const seoDesc = `Explore historical admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${college.city ? `${college.city}, ` : ''}${college.state}. AISHE-listed institution.`;
 
   const collegeJsonLd = generateCollegeJsonLd(college);
   const breadcrumbJsonLd = generateBreadcrumbJsonLd([
@@ -500,7 +500,7 @@ export const CollegeDetailPage: React.FC = () => {
                     : 'Not available yet'}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  {college.placements?.[0]?.academicYear ? `Academic Year ${college.placements[0].academicYear}` : 'Verified placement record'}
+                  {college.placements?.[0]?.academicYear ? `Academic Year ${college.placements[0].academicYear}` : 'NIRF DCS placement record'}
                 </p>
               </div>
 
@@ -525,7 +525,7 @@ export const CollegeDetailPage: React.FC = () => {
                 <p className="text-xl font-bold text-indigo-600 dark:text-indigo-400">
                   {college.dataCompletenessScore ?? 0}%
                 </p>
-                <p className="text-xs text-slate-500 mt-1">AISHE &amp; NIRF verified facts</p>
+                <p className="text-xs text-slate-500 mt-1">AISHE &amp; NIRF statutory facts</p>
               </div>
             </div>
 
@@ -711,7 +711,7 @@ export const CollegeDetailPage: React.FC = () => {
           <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <Receipt className="w-5 h-5 text-emerald-600" />
-              Verified Fee Schedule & True Cost of Degree
+              Fee Schedule &amp; True Cost of Degree
             </h2>
             <CostAndRoiTab collegeId={college.id} collegeName={college.name} />
           </section>
@@ -722,7 +722,7 @@ export const CollegeDetailPage: React.FC = () => {
           <section className="bg-white dark:bg-slate-850 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
             <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <TrendingUp className="w-5 h-5 text-indigo-600" />
-              Verified NIRF DCS Placement Reports
+              NIRF DCS Placement Reports
             </h2>
             <PlacementsTab collegeId={college.id} collegeName={college.name} />
           </section>

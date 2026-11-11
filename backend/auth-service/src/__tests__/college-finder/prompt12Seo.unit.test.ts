@@ -242,7 +242,7 @@ describe('Prompt 12: Deterministic Intro & Geographic Adjacency', () => {
       topInstitutions: ['IIT Bombay', 'ICT Mumbai', 'COEP'],
     });
 
-    assert.ok(stateIntro.includes('4,200 verified higher education institutions in Maharashtra'));
+    assert.ok(stateIntro.includes('4,200 AISHE-listed higher education institutions in Maharashtra'));
     assert.ok(stateIntro.includes('45 institutions recognized in official NIRF rankings'));
     assert.ok(stateIntro.includes('IIT Bombay, ICT Mumbai, COEP'));
     assert.ok(!stateIntro.includes('lorem ipsum'));
@@ -259,7 +259,7 @@ describe('Prompt 12: Deterministic Intro & Geographic Adjacency', () => {
       'Engineering'
     );
 
-    assert.ok(streamIntro.includes('350 accredited Engineering colleges and universities in Karnataka'));
+    assert.ok(streamIntro.includes('350 AISHE-listed Engineering colleges and universities in Karnataka'));
     assert.ok(streamIntro.includes('18 institutions ranked by the Ministry of Education'));
     assert.ok(streamIntro.includes('IISc Bangalore, NITK Surathkal'));
   });

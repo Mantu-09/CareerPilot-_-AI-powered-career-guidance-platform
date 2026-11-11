@@ -42,6 +42,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
   let testCollegeId: string;
   let testStudentUser: User;
   let testAdminUser: User;
+  let createdDeadlineId: string | null = null;
 
   before(async () => {
     await assertAllowedDb('phase11ActionabilityVerifiedVoices.test');
@@ -100,7 +101,10 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
   });
 
   after(async () => {
-    // Cleanup temporary test users
+    // Cleanup temporary test users & any test-created deadline row
+    if (createdDeadlineId) {
+      await CfApplicationDeadline.destroy({ where: { id: createdDeadlineId } }).catch(() => {});
+    }
     if (testStudentUser) {
       await CfStudentInsight.destroy({ where: { userId: testStudentUser.id } }).catch(() => {});
       await UserProfile.destroy({ where: { userId: testStudentUser.id } }).catch(() => {});
@@ -421,7 +425,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
         });
       }
 
-      await CfApplicationDeadline.findOrCreate({
+      const [dlRecord, dlCreated] = await CfApplicationDeadline.findOrCreate({
         where: { collegeId: bits.id, examName: 'BITSAT-2025' },
         defaults: {
           id: uuidv4(),
@@ -436,6 +440,9 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
           notes: 'Official BITSAT Session 1 online registration window.',
         },
       });
+      if (dlCreated) {
+        createdDeadlineId = dlRecord.id;
+      }
 
       const deadlines = await cfDeadlinesService.getDeadlinesByCollege(bits.id);
       assert.ok(Array.isArray(deadlines));

@@ -24,7 +24,7 @@ export const StaleDataBanner: React.FC<StaleDataBannerProps> = ({
             {customMessage || (
               <>
                 <span className="font-semibold text-amber-900">Official Release Verification:</span>{' '}
-                {year} data is currently the latest verified government release for {domain}. 
+                {year} data is currently the latest archived government release for {domain}. 
                 The {year + 1} cycle is monitored weekly for new official publications.
               </>
             )}

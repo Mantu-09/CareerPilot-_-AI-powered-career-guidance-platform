@@ -113,16 +113,35 @@ async function main() {
   // Transactional Upsert
   const t = await sequelize.transaction();
   try {
-    // 1. Update source record
+    const runId = uuidv4();
+    const mccPdfUrl = 'https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260824777992744.pdf';
+
+    // 1. Update source record & create cf_import_runs record
     await execStatement(
       sequelize,
       `UPDATE cf_sources
        SET file_checksum = :docHash,
+           source_url = :mccPdfUrl,
            academic_year = '2026',
            retrieved_at = NOW(),
            updated_at = NOW()
        WHERE id = :sourceId`,
-      { docHash: DOC_HASH, sourceId: SOURCE_ID },
+      { docHash: DOC_HASH, mccPdfUrl, sourceId: SOURCE_ID },
+      { transaction: t }
+    );
+
+    await execStatement(
+      sequelize,
+      `INSERT INTO cf_import_runs (
+         id, source_type, file_name, status, dry_run,
+         rows_read, inserted, updated, skipped, unchanged,
+         started_at, finished_at, created_at, updated_at
+       ) VALUES (
+         :runId, 'csv_cutoffs', 'mcc_2026_round_1_rows.json', 'completed', false,
+         :rowsRead, :insertedCount, 0, 0, 0,
+         NOW(), NOW(), NOW(), NOW()
+       )`,
+      { runId, rowsRead: rawData.length, insertedCount: rowsToInsert.length },
       { transaction: t }
     );
 
@@ -146,6 +165,8 @@ async function main() {
       const valueClauses: string[] = [];
       const params: Record<string, any> = {
         sourceId: SOURCE_ID,
+        runId,
+        mccPdfUrl,
         docHash: DOC_HASH,
         year: YEAR,
         round: ROUND,
@@ -155,7 +176,7 @@ async function main() {
         valueClauses.push(`(
           :id_${idx}, :cid_${idx}, NULL, :pname_${idx}, 'NEET-UG', 'NEET-UG', 'MCC',
           :year, :round, :quota_${idx}, :cat_${idx}, :stype_${idx}, 'Gender-Neutral',
-          :orank_${idx}, :crank_${idx}, :seats_${idx}, :sourceId,
+          :orank_${idx}, :crank_${idx}, :seats_${idx}, :sourceId, :runId, :mccPdfUrl,
           'unverified', 'derived_from_allotment', 'derived_from_allotment', 1.0,
           :docHash, 'NEET-UG', 'common_rank', false,
           NOW(), NOW(), NOW()
@@ -176,7 +197,7 @@ async function main() {
         INSERT INTO cf_cutoffs (
           id, college_id, program_id, program_name_raw, exam, exam_code, counselling_body,
           year, round, quota, seat_category, seat_type, gender_pool,
-          opening_rank, closing_rank, seats_allotted, source_id,
+          opening_rank, closing_rank, seats_allotted, source_id, import_run_id, source_ref,
           verified_status, method, cutoff_method, confidence,
           doc_hash, rank_kind, rank_basis, is_preparatory,
           retrieved_at, created_at, updated_at

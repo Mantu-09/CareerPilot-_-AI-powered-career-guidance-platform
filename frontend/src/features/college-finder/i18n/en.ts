@@ -11,7 +11,7 @@ export const en: TranslationStrings = {
     verified: 'Verified',
     unverified: 'Unverified / Disputed',
     betaTag: 'Beta',
-    loading: 'Loading verified data...',
+    loading: 'Loading data...',
     error: 'Something went wrong',
     clear: 'Clear',
     save: 'Save',
@@ -20,7 +20,7 @@ export const en: TranslationStrings = {
   },
   advisor: {
     title: 'CareerPilot AI College Advisor',
-    subtitle: 'Authoritative, grounded guidance powered by verified government admissions data',
+    subtitle: 'Authoritative, grounded guidance powered by statutory admissions data',
     placeholder: 'Ask about cutoffs, fees, placements, scholarships, or counselling steps...',
     askQuestion: 'Ask Advisor',
     speakButton: 'Speak',

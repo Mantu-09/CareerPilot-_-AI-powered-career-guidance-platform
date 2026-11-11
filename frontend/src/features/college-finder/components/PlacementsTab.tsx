@@ -44,7 +44,7 @@ export const PlacementsTab: React.FC<PlacementsTabProps> = ({ collegeId, college
     return (
       <div className="py-12 text-center text-gray-500">
         <div className="animate-spin h-8 w-8 border-4 border-indigo-600 border-t-transparent rounded-full mx-auto mb-3"></div>
-        <p className="text-sm">Loading verified NIRF DCS placement figures...</p>
+        <p className="text-sm">Loading NIRF DCS placement figures...</p>
       </div>
     );
   }

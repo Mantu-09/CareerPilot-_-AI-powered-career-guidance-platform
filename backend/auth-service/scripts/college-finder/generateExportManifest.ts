@@ -1,12 +1,16 @@
 import { Client } from 'pg';
 
 async function main() {
+  const dbHost = process.env.DB_HOST || '127.0.0.1';
+  const dbName = process.env.DB_NAME || 'carrierpilot_dev';
+  console.log(`[generateExportManifest] Target DB Host: ${dbHost} | Database: ${dbName}\n`);
+
   const client = new Client({
-    host: '127.0.0.1',
-    port: 5432,
-    user: 'postgres',
-    password: 'postgres',
-    database: 'carrierpilot_dev'
+    host: dbHost,
+    port: parseInt(process.env.DB_PORT || '5432', 10),
+    user: process.env.DB_USER || 'postgres',
+    password: process.env.DB_PASSWORD || 'postgres',
+    database: dbName,
   });
 
   await client.connect();
@@ -19,7 +23,7 @@ async function main() {
     ORDER BY table_name;
   `);
 
-  console.log('| Table Name | Ships to Prod | Export Filter | Row Count | Notes |');
+  console.log('| Table Name | Ships to Prod | Export Filter | Shipped Count (Dev Total) | Notes |');
   console.log('| :--- | :---: | :--- | :---: | :--- |');
 
   for (const row of tablesRes.rows) {
@@ -28,6 +32,7 @@ async function main() {
 
     const countRes = await client.query(`SELECT count(*) as total FROM ${table}`);
     const totalCount = parseInt(countRes.rows[0].total, 10);
+    let shippedCountStr = totalCount.toLocaleString();
 
     let shipsToProd = 'YES (data)';
     let filter = 'ALL';
@@ -56,28 +61,34 @@ async function main() {
     if (isView) {
       shipsToProd = 'VIEW (definition only)';
       filter = 'CREATE OR REPLACE VIEW';
+      shippedCountStr = `0 (view: ${totalCount.toLocaleString()})`;
       notes = 'SQL view; computed at query time from base tables';
     } else if (table === 'cf_colleges') {
+      const filteredRes = await client.query(`SELECT count(*) as shipped FROM cf_colleges WHERE is_fixture = FALSE AND status = 'active'`);
+      const shippedCount = parseInt(filteredRes.rows[0].shipped, 10);
       filter = "is_fixture = FALSE AND status = 'active'";
-      notes = 'Excludes is_fixture = TRUE test fixtures (71,024 statutory colleges + 3 fixtures excluded)';
+      shippedCountStr = `${shippedCount.toLocaleString()} (dev: ${totalCount.toLocaleString()})`;
+      notes = `Excludes is_fixture = TRUE test fixtures (${shippedCount.toLocaleString()} statutory institutions; ${totalCount - shippedCount} fixture(s) excluded)`;
     } else if (table === 'cf_cutoffs') {
       filter = 'ALL';
-      notes = 'JoSAA, MCC, State & Law cutoffs parsed from archived HTML/JSON snapshots';
+      notes = 'JoSAA, MCC (allotment-derived unverified), State & Law cutoffs parsed from archived HTML/JSON snapshots';
     } else if (table === 'cf_import_runs') {
       shipsToProd = 'YES (data)';
       filter = 'ALL';
-      notes = 'Full provenance audit log (192 import runs, 64 kB)';
+      notes = `Full provenance audit log (${totalCount.toLocaleString()} import runs, 64 kB)`;
     } else if (table === 'cf_import_raw_files') {
       shipsToProd = 'YES (metadata/digests only)';
       filter = 'ALL';
-      notes = 'File paths, byte sizes, row counts & SHA-256 digests only — zero raw HTML/JSON bytes (160 kB)';
+      notes = `File paths, byte sizes, row counts & SHA-256 digests only — zero raw HTML/JSON bytes (${totalCount.toLocaleString()} rows, 160 kB)`;
     } else if (table === 'cf_cutoff_model_params') {
       shipsToProd = 'PENDING C6';
       filter = 'AFTER C6 REGENERATION';
+      shippedCountStr = `PENDING C6 (dev: ${totalCount.toLocaleString()})`;
       notes = 'Ships only after C6 re-calibration completes';
     } else if (schemaOnlyTables.has(table) || table.includes('review_queue')) {
       shipsToProd = 'SCHEMA ONLY';
       filter = 'EMPTY SCHEMA (0 rows)';
+      shippedCountStr = totalCount > 0 ? `0 (dev: ${totalCount.toLocaleString()})` : '0';
       notes = table === 'cf_counselling_allotments'
         ? 'Empty (0 rows); never ships candidate allotment/student data'
         : table === 'cf_match_candidates'
@@ -85,7 +96,7 @@ async function main() {
           : 'User-generated / operational / runtime table; ships schema-only';
     }
 
-    console.log(`| \`${table}\` | **${shipsToProd}** | \`${filter}\` | ${totalCount.toLocaleString()} | ${notes} |`);
+    console.log(`| \`${table}\` | **${shipsToProd}** | \`${filter}\` | ${shippedCountStr} | ${notes} |`);
   }
 
   await client.end();

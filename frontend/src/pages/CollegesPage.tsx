@@ -77,7 +77,7 @@ const STREAM_CONFIGS: Record<string, StreamMeta> = {
     name: 'Medical & Healthcare',
     badge: 'MCC NEET UG + State 85%',
     description: 'MBBS, BDS, and allied medical colleges approved by the National Medical Commission (NMC).',
-    dataNote: 'MCC 15% All India Quota derived from round seat allotment lists (cutoff_method = derived_from_allotment). 85% state quota records for Maharashtra, Karnataka, and Tamil Nadu. Verified NMC statutory recognition.',
+    dataNote: 'MCC 15% All India Quota derived from round seat allotment lists (cutoff_method = derived_from_allotment, unverified). 85% state quota sample records for Maharashtra, Karnataka, and Tamil Nadu. Statutory NMC recognition tracked.',
     tools: [
       { label: 'NEET UG Predictor', href: '/colleges/predictor?exam=NEET-UG', highlight: true },
       { label: 'NMC Approved Colleges', href: '/colleges?stream=Medical' },
@@ -118,7 +118,7 @@ const STREAM_CONFIGS: Record<string, StreamMeta> = {
     name: 'Commerce & Financial Studies',
     badge: 'B.Com (Hons) & Professional',
     description: 'B.Com (Hons), Banking, Insurance, and Financial Markets programmes in premier universities.',
-    dataNote: 'DU CSAS normalized CUET scores derived from official allocation lists. College listings verified against AISHE directory.',
+    dataNote: 'DU CSAS normalized CUET scores derived from official allocation lists. College listings matched against AISHE directory.',
     tools: [
       { label: 'B.Com (Hons) Cutoff Finder', href: '/colleges/predictor?exam=CUET', highlight: true },
       { label: 'Top Commerce Colleges', href: '/colleges?stream=Commerce' },
@@ -343,15 +343,15 @@ export const CollegesPage: React.FC = () => {
 
   const hubDesc = (() => {
     if (streamParam && stateParam) {
-      return `Find verified ${streamParam} colleges in ${stateParam}. Compare NIRF rankings, fees, cutoff trends, and placement data on CareerPilot.`;
+      return `Find ${streamParam} colleges in ${stateParam}. Compare NIRF rankings, fees, cutoff trends, and placement data on CareerPilot.`;
     }
     if (streamParam) {
-      return `Explore verified ${streamParam} colleges across India. Official NIRF rankings, fees, cutoffs, and placement packages — all in one place.`;
+      return `Explore ${streamParam} colleges across India. Official NIRF rankings, fees, cutoffs, and placement packages — all in one place.`;
     }
     if (stateParam) {
       return `Browse colleges in ${stateParam}. Compare NIRF rankings, fee structures, entrance cutoffs, and placement data on CareerPilot.`;
     }
-    return 'Find verified colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.';
+    return 'Find colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.';
   })();
 
   const hubCanonical = `${SITE_BASE}/colleges`;
@@ -416,13 +416,13 @@ export const CollegesPage: React.FC = () => {
           <div className="max-w-3xl mb-8">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-3">
               <GraduationCap className="w-3.5 h-3.5" />
-              AISHE 2024 Verified Directory
+              AISHE Statutory Directory
             </span>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-3">
-              Discover Verified Colleges in India
+              Discover Colleges in India
             </h1>
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Explore 71,000+ accredited institutions with verified NIRF ranking history,
+              Explore 71,000+ AISHE-listed institutions with official NIRF ranking history,
               fee structures, cutoff trends, and placement packages.
             </p>
           </div>

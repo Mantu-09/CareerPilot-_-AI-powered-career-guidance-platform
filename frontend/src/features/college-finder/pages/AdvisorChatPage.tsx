@@ -112,7 +112,7 @@ export const AdvisorChatPage: React.FC = () => {
     if (messages.length === 0) {
       const welcomeText = collegeSlugParam
         ? `Hello! I see you are inquiring about **${collegeSlugParam}**. How can I help you evaluate fees, NIRF rankings, cutoff trends, or comparisons for this college?`
-        : `Hello! I am your AI College Advisor. Ask me anything about 71,000+ verified Indian colleges, official NIRF rankings, cutoff closing ranks, or fee structures.`;
+        : `Hello! I am your AI College Advisor. Ask me anything about 71,000+ AISHE-listed Indian colleges, official NIRF rankings, cutoff closing ranks, or fee structures.`;
 
       setMessages([
         {
@@ -353,7 +353,7 @@ export const AdvisorChatPage: React.FC = () => {
               </span>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Zero hallucinations • Verified NIRF, AISHE &amp; Cutoff Data
+              Grounded responses • Statutory NIRF, AISHE &amp; Cutoff Data
             </p>
           </div>
         </div>

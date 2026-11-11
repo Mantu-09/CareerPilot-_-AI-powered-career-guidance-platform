@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Principles
 
-This runbook defines the verified procedure for promoting the College Finder database tables (`cf_*`), static seeds, and feature flags from the verified development database (`carrierpilot_dev`) to the live production database (`postgres`).
+This runbook defines the audited procedure for promoting the College Finder database tables (`cf_*`), static seeds, and feature flags from the development database (`carrierpilot_dev`) to the live production database (`postgres`).
 
 ### Hard Rules for Production Promotion:
 1. **Never Drop Core Tables**: Only `cf_*` tables and objects are created, modified, or restored. Core application tables (`users`, `user_profiles`, `jobs`, `resumes`, etc.) are NEVER dropped, altered, or truncated.
@@ -40,9 +40,10 @@ Before beginning the promotion window, verify that every item on this checklist 
   WHERE state != 'idle' AND query NOT ILIKE '%pg_stat_activity%'
   ORDER BY duration DESC;
   ```
-- [ ] **Dev Database Verification**: Run the verification script on DEV to ensure all 24 `cf_*` tables are populated and healthy:
+- [ ] **Dev Database Check**: Run the public claims & manifest verification scripts on DEV to ensure all 41 `cf_*` base tables (plus 1 view `cf_data_freshness`) are reconciled and healthy:
   ```bash
-  npx tsx backend/auth-service/scripts/college-finder/verifyDevState.ts
+  npx tsx backend/auth-service/scripts/college-finder/verifyPublicClaims.ts
+  npx tsx backend/auth-service/scripts/college-finder/generateExportManifest.ts
   ```
 - [ ] **All Automated Regression Tests Green**: Full test runner passes 100%:
   ```bash
@@ -121,9 +122,9 @@ cat "${BACKUP_FILE}.sha256"
 
 ---
 
-### Phase B: Export Verified `cf_*` Tables from DEV
+### Phase B: Export Reconciled `cf_*` Tables from DEV
 
-Export exclusively the `cf_*` tables from the verified `carrierpilot_dev` database:
+Export exclusively the allowed `cf_*` tables from the `carrierpilot_dev` database (shipping `cf_import_runs` and `cf_import_raw_files` metadata/digests only, excluding fixture rows and schema-only user/operational tables):
 
 ```bash
 # Set DEV credentials
@@ -172,7 +173,7 @@ psql -h $PROD_DB_HOST -p $PROD_DB_PORT -U $PROD_DB_USER -d $PROD_DB_NAME -c "
 
 ### Phase D: Restore `cf_*` Tables into Production
 
-Restore the verified DEV dump into production:
+Restore the checksummed DEV dump into production:
 
 ```bash
 # Verify checksum prior to restore
@@ -216,12 +217,16 @@ Execute the reconciliation query to compare DEV vs Production row counts:
 ```sql
 SELECT 
   'cf_colleges' AS table_name, 
-  (SELECT count(*) FROM cf_colleges) AS row_count,
+  (SELECT count(*) FROM cf_colleges WHERE is_fixture = FALSE) AS row_count,
   71024 AS expected_count
 UNION ALL
-SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 310297
+SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 310295
 UNION ALL
 SELECT 'cf_sources', (SELECT count(*) FROM cf_sources), 45
+UNION ALL
+SELECT 'cf_import_runs', (SELECT count(*) FROM cf_import_runs), 193
+UNION ALL
+SELECT 'cf_import_raw_files', (SELECT count(*) FROM cf_import_raw_files), 117
 UNION ALL
 SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), 1122
 UNION ALL
@@ -234,6 +239,8 @@ UNION ALL
 SELECT 'cf_placements', (SELECT count(*) FROM cf_placements), 150
 UNION ALL
 SELECT 'cf_accreditations', (SELECT count(*) FROM cf_accreditations), 45
+UNION ALL
+SELECT 'cf_recognition_lists', (SELECT count(*) FROM cf_recognition_lists), 37
 UNION ALL
 SELECT 'cf_management_profiles', (SELECT count(*) FROM cf_management_profiles), 8
 UNION ALL
@@ -345,11 +352,15 @@ curl -s -i -A "Googlebot" "$LIVE_URL/colleges/indian-institute-of-technology-bom
 
 # 3. Non-Prerendered College (Low-Completeness) — must return 200, noindex,follow in RAW HTML via spa-noindex.html rewrite
 curl -s -i -A "Googlebot" "$LIVE_URL/colleges/maa-pateswari-university" | grep -E "HTTP\/|robots"
+
+# 4. Non-Prerendered State & State/Stream Routes — must return 200, noindex,follow in RAW HTML via spa-noindex.html rewrite
+curl -s -i -A "Googlebot" "$LIVE_URL/colleges/state/maharashtra" | grep -E "HTTP\/|robots"
+curl -s -i -A "Googlebot" "$LIVE_URL/colleges/state/karnataka/engineering" | grep -E "HTTP\/|robots"
 ```
 Verify that:
 - `/colleges` serves `<meta name="robots" content="index, follow" />` and contains `"@type": "Dataset"`.
 - Prerendered indexable colleges (357 entries) serve `<meta name="robots" content="index, follow" />` and `"@type": "CollegeOrUniversity"`.
-- Non-prerendered thin colleges (70,667 entries) serve `<meta name="robots" content="noindex, follow" />` in raw server HTML without JavaScript execution.
+- Non-prerendered thin colleges (70,667 entries) and non-prerendered `/colleges/state/*` routes serve `<meta name="robots" content="noindex, follow" />` in raw server HTML without JavaScript execution.
 
 ---
 

@@ -145,7 +145,7 @@ export const CollegeProgramsTab: React.FC<CollegeProgramsTabProps> = ({
             Programmes & Approved Seat Matrix
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Real degrees, branches, approved intake, and historical seat trends verified from official JoSAA & AICTE EoA records.
+            Degrees, branches, approved intake, and historical seat trends sourced from JoSAA &amp; AICTE EoA records.
           </p>
         </div>
 

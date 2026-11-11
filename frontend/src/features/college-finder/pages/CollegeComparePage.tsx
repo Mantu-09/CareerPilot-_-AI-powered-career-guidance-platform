@@ -79,7 +79,7 @@ export const CollegeComparePage: React.FC = () => {
         <title>Side-by-Side College Comparison &amp; AI Verdict | CareerPilot</title>
         <meta
           name="description"
-          content="Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across verified NIRF rankings, annual fees, and median salary packages."
+          content="Compare 2 to 4 Indian universities and engineering/medical colleges side-by-side across official NIRF rankings, annual fees, and median salary packages."
         />
         <link rel="canonical" href="https://careerpilot.software/colleges/compare" />
       </Helmet>
@@ -99,7 +99,7 @@ export const CollegeComparePage: React.FC = () => {
               Side-by-Side College Comparison
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Deterministic aligned metrics comparing rankings, fees, and placements with verified provenance.
+              Deterministic aligned metrics comparing rankings, fees, and placements with statutory source provenance.
             </p>
           </div>
         </div>
@@ -112,7 +112,7 @@ export const CollegeComparePage: React.FC = () => {
           <div className="py-20 flex flex-col items-center justify-center">
             <Loader2 className="w-10 h-10 text-indigo-600 animate-spin mb-3" />
             <p className="text-sm font-semibold text-slate-600 dark:text-slate-400">
-              Compiling comparative metrics from verified registries...
+              Compiling comparative metrics from statutory registries...
             </p>
           </div>
         )}

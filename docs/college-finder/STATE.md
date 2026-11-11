@@ -10,7 +10,7 @@
    - Pre-flight checklist covering DB environment host gates, 1.5 GB disk headroom check, and lock safety.
    - Maintenance window plan (02:00–03:30 AM IST, 45 min total, read-only banner during restore).
    - Exact `pg_dump -Fc` and `pg_restore --clean --if-exists` commands with SHA-256 integrity verification.
-   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 310,297 cutoffs, 45 sources).
+   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 310,295 cutoffs, 45 sources).
    - Verification queries: 0 duplicate AISHE codes, 0 duplicate slugs, 0 orphaned foreign keys, 0 dev fixtures promoted.
    - Non-mutating production endpoint smoke test suite.
    - Emergency rollback procedures (single-flag kill switch & pre-promotion dump restoration).
@@ -19,10 +19,10 @@
 2. **Freshness Monitors & Regulatory Staleness Alerts (`cfFreshnessMonitorService.ts`, Task 2)**:
    - Migration `docs/college-finder/sql/025_launch_hardening_growth.sql` applied to dev database (`carrierpilot_dev`).
    - Created table `cf_freshness_alerts` and added freshness tracking columns (`last_checked_at`, `content_hash`, `last_http_status`, `etag_header`, `last_modified_header`, `domain`) to `cf_sources`.
-   - Proactive monitoring engine checking HTTP headers (ETag, Last-Modified, Content-Length) and content hashes across all 25 registered statutory sources.
+   - Proactive monitoring engine checking HTTP headers (ETag, Last-Modified, Content-Length) and content hashes across all 45 registered statutory sources.
    - Automated alert generation when JoSAA, MCC, NIRF, AICTE, or NAAC publish new data releases.
-   - Domain aggregator computing "last verified" dates across 6 domains (`engineering`, `medical`, `management`, `law`, `central_univ`, `accreditation`).
-   - User-facing `StaleDataBanner.tsx` component displaying honest cycle verification notices: *"Notice: 2026 data is currently the latest verified government release. 2027 cycle releases are monitored weekly."*
+   - Domain aggregator computing last-updated dates across 6 domains (`engineering`, `medical`, `management`, `law`, `central_univ`, `accreditation`).
+   - User-facing `StaleDataBanner.tsx` component displaying honest cycle status notices: *"Notice: 2026 data is currently the latest archived government release. 2027 cycle releases are monitored weekly."*
 
 3. **Public Transparency Page & Neutrality Charter (`TransparencyPage.tsx`, `cfTransparencyService.ts`, Task 3)**:
    - Route: `/colleges/data-and-methods` and `/colleges/transparency` (API: `GET /api/v1/colleges/transparency`).
@@ -79,14 +79,15 @@
 8. **Comprehensive Audit Report v2 (`docs/college-finder/AUDIT_V2.md`, Task 8)**:
    - Authored complete v2 audit report with honest numbers per academic domain:
      - **Honest Platform Coverage Summary**:
-       - Total institutions: 71,027 in `cf_colleges` (71,024 statutory records matched + 3 marked dev fixtures).
-       - Cutoffs: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent verified sample coverage (96 total rows).
+       - Total institutions: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
+       - Cutoffs: 310,295 rows across 5 years (2022–2026); JoSAA/CSAB (127 institutions, 308,931 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
        - Programs: 1,122 AICTE/JoSAA approved degree programs with 998 intake records in `cf_program_intake_history`.
-       - Placements: 150 NIRF DCS institutional placement salary profiles in `cf_placements`.
+       - Placements: 50 distinct institutions (150 3-year graduating cohort NIRF DCS placement records in `cf_placements`).
+       - Rankings: 406 distinct institutions (707 ranking records in `cf_rankings`).
        - Management: 8 premier B-school class profiles and published shortlisting percentiles in `cf_management_profiles`; strictly zero admission probabilities emitted.
        - Vector Embeddings: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
-       - Accreditations: 45 institutional accreditations in `cf_accreditations`.
-       - Statutory Recognition & Scam Shield: 32 fake universities and 5 unapproved institutes in `cf_recognition_lists` with statutory warnings.
+       - Accreditations: 45 accreditation records in `cf_accreditations` covering 38 distinct institutions across 7 bodies (NAAC: 8, BCI: 28, NBA: 5, INC: 1, COA: 1, NMC: 1, PCI: 1; grades live in `cf_accreditations.grade`, sample coverage only).
+       - Statutory Recognition & Scam Shield: 37 records in `cf_recognition_lists` (32 fake universities and 5 unapproved institutes) with statutory warnings.
        - Primary Sources: 45 statutory sources registered in `cf_sources`.
 
 ---
@@ -487,7 +488,7 @@
    - Registered DDL statements in `bootstrap.ts` for automated dev initialization.
 
 2. **Official Accreditation & Recognition Ingestion**:
-   - **NAAC Directory**: Ingested 8 institutions into `cf_accreditations` (6 Legacy `A++` to `A` with CGPAs, 1 MBGL Level 5 for IIT Delhi, 1 Binary for NIT Delhi). Expired validity dates verified dynamically against `CURRENT_DATE`. Zero cross-conversion between legacy and MBGL.
+   - **NAAC Directory**: Ingested 8 NAAC rows into `cf_accreditations` (6 Legacy `A++` to `A` with CGPAs across 6 distinct colleges, 1 MBGL Level 5 for IIT Delhi, 1 Binary for NIT Delhi). Expired validity dates checked dynamically against `CURRENT_DATE`. Zero cross-conversion between legacy and MBGL.
    - **NBA Programme Accreditations**: Ingested 5 programmes linked to `cf_programs` with distinction between Tier-I (Washington Accord substantial equivalence abroad) and Tier-II (domestic accreditation).
    - **Statutory Councils**: Ingested 4 council approvals (NMC, PCI, COA, INC). Unlisted colleges show `'not_checked'` (distinct from `'not_approved'`).
    - **UGC Fake Universities**: Ingested all 32 official UGC fake universities (Official public notice dated February 2026, Section 22(1)/23 of UGC Act 1956) into `cf_recognition_lists`.
@@ -811,7 +812,7 @@
 6. **Dev Pilot Load (2026 Round 1)**:
    - Transactionally loaded into `cf_cutoffs` with `exam_code = 'NEET-UG'`, `rank_kind = 'NEET-UG'`, `rank_basis = 'common_rank'`, `method = 'derived_from_allotment'`, `cutoff_method = 'derived_from_allotment'`, `confidence = 1.0`, `verified_status = 'unverified'`, `doc_hash = '7ee258fa88fe41c25604ff673056d12c82b43bb8ce533d1e76f8f10fa036b7bb'`.
    - Dev DB Row Count: **1,270 cutoff rows** across **214 distinct colleges** (representing 10,516 total allotted seats).
-   - Spot checks verified via live SQL: AIIMS New Delhi (MBBS), Maulana Azad Medical College (MBBS), VMMC & Safdarjung Hospital (MBBS), JIPMER Puducherry (MBBS), Lady Hardinge Medical College (MBBS).
+   - Spot checks matched against official PDF rows (all loaded as `verified_status = 'unverified'`): AIIMS New Delhi (MBBS), Maulana Azad Medical College (MBBS), VMMC & Safdarjung Hospital (MBBS), JIPMER Puducherry (MBBS), Lady Hardinge Medical College (MBBS).
    - **STOP RULE ENFORCED**: Halting execution and awaiting user confirmation of the 5 spot-check sample rows against the official PDF before loading any further rounds or modifying the predictor.
 
 7. **Verification & Test Status**:

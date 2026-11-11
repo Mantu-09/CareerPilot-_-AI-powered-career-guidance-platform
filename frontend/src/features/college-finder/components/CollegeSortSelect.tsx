@@ -28,7 +28,7 @@ export const CollegeSortSelect: React.FC<CollegeSortSelectProps> = ({
         >
           <option value="nirf">NIRF Ranking (Top)</option>
           <option value="relevance">Relevance</option>
-          <option value="completeness">Most Verified Data</option>
+          <option value="completeness">Most Complete Data</option>
           <option value="name">Name (A to Z)</option>
         </select>
         <div className="absolute right-2.5 pointer-events-none text-slate-400 text-xs">▼</div>

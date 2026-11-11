@@ -81,16 +81,16 @@ export function generateCollegesHubMeta(filters: {
 
   if (stream && state) {
     rawTitle = `${stream} Colleges in ${state}${suffix}`;
-    rawDesc = `Discover verified ${stream} colleges in ${state}. Compare NIRF rankings, cutoffs, fees, and placement packages.`;
+    rawDesc = `Discover ${stream} colleges in ${state}. Compare NIRF rankings, cutoffs, fees, and placement packages.`;
   } else if (stream) {
     rawTitle = `${stream} Colleges in India${suffix}`;
-    rawDesc = `Explore accredited ${stream} colleges across India. Official NIRF rankings, fee structures, cutoffs, and placements.`;
+    rawDesc = `Explore AISHE-listed ${stream} colleges across India. Official NIRF rankings, fee structures, cutoffs, and placements.`;
   } else if (state) {
     rawTitle = `Colleges in ${state} | Rankings, Cutoffs & Fees${suffix}`;
-    rawDesc = `Find verified colleges, universities, and institutions in ${state}. Compare NIRF rankings, cutoff closing ranks, fees, and placement packages.`;
+    rawDesc = `Find colleges, universities, and institutions in ${state}. Compare NIRF rankings, cutoff closing ranks, fees, and placement packages.`;
   } else {
     rawTitle = `Explore 71,000+ Colleges in India | Rankings, Cutoffs & Fees${suffix}`;
-    rawDesc = `Find verified colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.`;
+    rawDesc = `Find colleges, universities, and standalone institutions in India. Compare official NIRF rankings, cutoff closing ranks, fees, and placement packages.`;
   }
 
   const title = truncate(rawTitle, 70);
@@ -127,7 +127,7 @@ export function generateCollegeDetailMeta(college: CollegeDetail): CollegeDetail
   const location = locationParts.join(', ');
 
   const rawTitle = `${college.name} - Fees, Cutoffs, Placements & Ranking | CareerPilot`;
-  const rawDesc = `Explore verified admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${location}. AISHE accredited.`;
+  const rawDesc = `Explore historical admission cutoffs, fee structures, placement statistics, and NIRF rankings for ${college.name}, ${location}. AISHE-listed institution.`;
 
   const title = truncate(rawTitle, 70);
   const description = truncate(rawDesc, 160);
@@ -160,8 +160,8 @@ export function generateListingPageMeta(
     : `Top Colleges in ${state} (2025 Rankings & Fees) | CareerPilot`;
 
   const rawDesc = stream
-    ? `Browse ${stats.total.toLocaleString()} verified ${stream} colleges in ${state}. Official NIRF ranking history, entrance cutoffs, tuition fees, and placement packages.`
-    : `Explore ${stats.total.toLocaleString()} accredited colleges and universities in ${state}. Compare verified NIRF rankings, fee structures, cutoffs, and placements.`;
+    ? `Browse ${stats.total.toLocaleString()} AISHE-listed ${stream} colleges in ${state}. Official NIRF ranking history, entrance cutoffs, tuition fees, and placement packages.`
+    : `Explore ${stats.total.toLocaleString()} colleges and universities in ${state}. Compare official NIRF rankings, fee structures, cutoffs, and placements.`;
 
   const title = truncate(rawTitle, 70);
   const description = truncate(rawDesc, 160);
@@ -207,7 +207,7 @@ export function generateWebSiteSchema(baseUrl: string): Record<string, unknown> 
     '@type': 'WebSite',
     name: 'CareerPilot',
     url: baseUrl,
-    description: 'India\'s verified college directory with NIRF rankings, fees, cutoffs, and placement data.',
+    description: 'India\'s statutory-sourced college directory with NIRF rankings, fees, cutoffs, and placement data.',
   };
 }
 

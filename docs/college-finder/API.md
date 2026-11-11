@@ -131,7 +131,7 @@ Host: localhost:5001
 Returns dynamic aggregate counts across all 71,024 active institutions to populate frontend filter sidebars.
 
 - **Route:** `GET /api/v1/colleges/facets` (alias: `GET /api/v1/cf/colleges/filters`)
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 - **Cache-Control:** `public, max-age=60` (plus in-memory cache with 1-hour TTL and admin invalidation)
 
 #### Request Example
@@ -186,7 +186,7 @@ Host: localhost:5001
 Comprehensive search with multi-parameter filtering, sorting, and pagination across all active colleges.
 
 - **Route:** `GET /api/v1/colleges` (alias: `GET /api/v1/cf/colleges` or `GET /api/v1/cf/`)
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 
 #### Query Parameters
 
@@ -278,7 +278,7 @@ Host: localhost:5001
 Fetches the complete profile of an institution including fees, placements, admission cutoffs, programs, and rankings.
 
 - **Route:** `GET /api/v1/cf/colleges/:slugOrId`
-- **Rate Limit:** 100 requests/minute per IP
+- **Rate Limit:** 100 requests / 15 minutes per IP
 - **Cache-Control:** `public, max-age=60`
 
 #### Path Parameter

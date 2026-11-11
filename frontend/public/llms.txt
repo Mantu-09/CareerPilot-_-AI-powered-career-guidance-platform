@@ -26,14 +26,16 @@ CareerPilot College Finder is an independent decision platform providing statuto
 - **CUET UG / DU CSAS**: Common University Entrance Test normalized allotment cutoffs.
 
 ## Honest Platform Coverage
-- **Total Institutions**: 71,027 in `cf_colleges` (71,024 statutory institutions + 3 marked dev fixtures).
-- **Cutoffs**: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (96 total rows).
+- **Total Institutions**: 71,024 statutory institutions in `cf_colleges` (71,027 total rows including 3 marked dev fixtures).
+- **Cutoffs**: 310,295 rows across 5 years (2022–2026); JoSAA/CSAB (127 institutions, 308,931 rows) and MCC NEET-UG (214 institutions, 1,270 allotment-derived unverified rows) provide national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (94 total rows).
 - **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
-- **NIRF Placements**: 150 institutional placement salary records in `cf_placements`.
+- **NIRF Placements**: 50 distinct institutions (150 3-year graduating cohort placement salary records in `cf_placements`).
+- **NIRF Rankings**: 406 distinct institutions (707 ranking records in `cf_rankings`).
 - **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).
 - **Vector Embeddings**: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
-- **Accreditations**: 45 institutional records in `cf_accreditations` across 7 bodies (including 8 NAAC rows: 6 legacy grades A++/A+/A, 1 MBGL, 1 binary; grades live in `cf_accreditations.grade`, sample coverage only).
-- **Scam Shield**: 32 fake universities and 5 unapproved institutes in `cf_recognition_lists` with statutory warnings.
+- **Accreditations**: 45 accreditation records in `cf_accreditations` covering 38 distinct institutions across 7 bodies (NAAC: 8, BCI: 28, NBA: 5, INC: 1, COA: 1, NMC: 1, PCI: 1; grades live in `cf_accreditations.grade`, sample coverage only).
+- **Scam Shield**: 37 records in `cf_recognition_lists` (32 fake universities and 5 unapproved institutes) with statutory warnings.
+- **Registered Sources**: 45 statutory sources in `cf_sources`.
 
 ## Read-Only Public API
 AI assistants, researchers, and developers may query archived statutory cutoffs and college metadata via our rate-limited public API (60 req/min):

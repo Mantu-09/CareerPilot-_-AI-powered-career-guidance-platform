@@ -112,7 +112,7 @@ export const TransparencyPage: React.FC = () => {
                 Data Sources, Methods & Neutrality Charter
               </h1>
               <p className="mt-2 text-base text-slate-600 max-w-3xl">
-                CareerPilot operates on an uncompromising policy of statutory data provenance, open statistical models, and zero student lead monetization. Discover how every cutoff, fee, placement salary, and prediction is verified.
+                CareerPilot operates on an uncompromising policy of statutory data provenance, open statistical models, and zero student lead monetization. Inspect how every cutoff, fee, placement salary, and prediction is sourced and audited.
               </p>
             </div>
             <div className="shrink-0 bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-center">
@@ -236,7 +236,7 @@ export const TransparencyPage: React.FC = () => {
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mb-2">Audited Primary Sources with Provenance</h3>
                   <p className="text-sm text-slate-600 mb-3">
-                    Every cutoff, seat matrix, fee, and salary fact links to its verified primary source, academic year, and SHA-256 document checksum.
+                    Every cutoff, seat matrix, fee, and salary fact links to its statutory primary source, academic year, and SHA-256 snapshot digest (checksums guarantee file transfer integrity).
                   </p>
                   <p className="text-xs text-slate-500 font-mono bg-white p-2 rounded border border-slate-200">
                     Enforcement: Cryptographic trust receipts are accessible per college at /colleges/:id/receipt.
@@ -252,7 +252,7 @@ export const TransparencyPage: React.FC = () => {
           <div className="space-y-6">
             {/* Domain Freshness Monitor Status */}
             <div className="bg-white rounded-2xl shadow-xs border border-slate-200 p-8">
-              <h2 className="text-xl font-bold text-slate-900 mb-4">Domain Freshness & Last Verified Cycles</h2>
+              <h2 className="text-xl font-bold text-slate-900 mb-4">Domain Freshness &amp; Last Synced Cycles</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {(data?.domainFreshness || []).map((dom) => (
                   <div key={dom.domain} className="bg-slate-50 border border-slate-200 rounded-xl p-4">
@@ -260,7 +260,7 @@ export const TransparencyPage: React.FC = () => {
                       <span className="font-semibold text-slate-900 text-sm">{dom.displayName}</span>
                       <span className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
                         <CheckCircle2 className="w-3 h-3" />
-                        Verified
+                        Tracked
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 mb-1">
