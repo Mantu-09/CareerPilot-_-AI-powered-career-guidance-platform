@@ -21,6 +21,8 @@ export interface StateCutoffFileDescriptor {
 }
 
 export interface RawStateCutoffRow {
+  rawState?: string;
+  counsellingBody?: string;
   instituteCode: string;
   instituteNameRaw: string;
   programCode?: string;

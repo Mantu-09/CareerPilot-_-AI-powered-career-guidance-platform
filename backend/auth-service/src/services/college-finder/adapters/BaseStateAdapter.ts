@@ -398,6 +398,10 @@ export abstract class BaseStateAdapter implements IStateCounsellingAdapter {
         source = { id: 'dry-run-source-id' } as any;
       }
     }
+    if (!source) {
+      throw new Error(`Failed to resolve CfSource for ${this.counsellingBody}`);
+    }
+    const resolvedSource = source;
 
     // 2. Create import run
     const importRunId = uuidv4();
@@ -416,7 +420,7 @@ export abstract class BaseStateAdapter implements IStateCounsellingAdapter {
       const roundNumMatch = descriptor.round.match(/\d+/);
       await CfImportRawFile.create({
         importRunId,
-        sourceId: source.id,
+        sourceId: resolvedSource.id,
         filePath: descriptor.filePath,
         sha256,
         byteSize: rawBuffer.length,
@@ -486,7 +490,7 @@ export abstract class BaseStateAdapter implements IStateCounsellingAdapter {
           closingScore: r.closingScore ?? null,
           rankKind: this.rankKind,
           cutoffMethod: r.cutoffMethod || 'official',
-          sourceId: source.id,
+          sourceId: resolvedSource.id,
           importRunId: !options?.isDryRun ? importRunId : null,
           verifiedStatus: 'unverified' as const,
           isPreparatory: false,

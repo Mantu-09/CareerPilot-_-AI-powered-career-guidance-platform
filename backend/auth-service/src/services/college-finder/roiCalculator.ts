@@ -301,6 +301,43 @@ export function calculateRoiAnalysis(
   };
 }
 
+export type RoiCalculationResult = RoiAnalysisResult;
+
+export interface SimpleRoiInput {
+  annualTuitionFeeInr: number;
+  medianSalaryInr: number;
+  durationYears?: number;
+  downPaymentInr?: number;
+  annualInterestRatePct?: number;
+  tenureYears?: number;
+}
+
+/**
+ * Convenience wrapper used by Agent v2 tools for quick annual-tuition ROI estimates.
+ */
+export function calculateDegreeRoi(input: SimpleRoiInput): RoiCalculationResult {
+  const durationYears = input.durationYears ?? 4;
+  const cost = calculateDegreeCost(
+    [
+      {
+        component: 'tuition',
+        amountInr: input.annualTuitionFeeInr,
+        period: 'year',
+        categoryRule: 'general',
+      },
+    ],
+    durationYears,
+    0,
+  );
+  const loan = calculateLoanEmi(
+    cost.totalCostInr ?? input.annualTuitionFeeInr * durationYears,
+    input.downPaymentInr ?? 0,
+    input.annualInterestRatePct ?? 8.5,
+    input.tenureYears ?? 7,
+  );
+  return calculateRoiAnalysis(cost, loan, input.medianSalaryInr, null, null, null, null);
+}
+
 /**
  * Text content for the plain-language honesty panel.
  */

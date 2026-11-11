@@ -194,7 +194,7 @@ export async function initCollegeFinder(seq: Sequelize): Promise<void> {
   }
 
   // Model config verification
-  validateAndGetModelConfig('chat');
+  validateAndGetModelConfig();
 
   // Register associations before sync
   registerCfAssociations();
@@ -252,7 +252,7 @@ export { CfStateCategoryMapping } from './CfStateCategoryMapping.model';
 export { CfManagementProfile } from './CfManagementProfile.model';
 // Phase 11 new model exports
 export { CfOfficialLink } from './CfOfficialLink.model';
-export { CfCampusInfrastructure } from './CfCampusInfrastructure.model';
+export { CfCampusInfrastructure, CampusDataMethod, CampusVerificationState } from './CfCampusInfrastructure.model';
 export { CfStudentInsight } from './CfStudentInsight.model';
 export { CfApplicationDeadline } from './CfApplicationDeadline.model';
 

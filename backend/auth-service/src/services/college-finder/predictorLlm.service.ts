@@ -61,7 +61,12 @@ export function buildDeterministicPredictorAdvice(
   summary: PredictionSummary,
   topItems: ProgrammePrediction[],
 ): PredictorAiAdvice {
-  const formattedRank = input.rank.toLocaleString('en-IN');
+  const formattedRank =
+    input.rank != null
+      ? input.rank.toLocaleString('en-IN')
+      : input.score != null
+        ? input.score.toLocaleString('en-IN')
+        : 'N/A';
   const safeCount = summary.total_safe;
   const targetCount = summary.total_target;
   const reachCount = summary.total_reach;
@@ -137,8 +142,9 @@ export function auditPredictorHallucinations(
   ];
   invariants.forEach((n) => groundedNumbers.add(n));
 
-  // Student input rank
-  groundedNumbers.add(input.rank);
+  // Student input rank / score
+  if (input.rank != null) groundedNumbers.add(input.rank);
+  if (input.score != null) groundedNumbers.add(input.score);
 
   // Summary counts
   groundedNumbers.add(summary.total_colleges);

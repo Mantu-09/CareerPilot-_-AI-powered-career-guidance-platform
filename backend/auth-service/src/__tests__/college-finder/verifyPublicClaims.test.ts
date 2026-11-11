@@ -8,7 +8,7 @@ import {
   validatePublicContentAgainstDb,
   closeVerifyDb,
   PublicClaimsReport,
-} from '../../../scripts/college-finder/verifyPublicClaims';
+} from '../../services/college-finder/cfPublicClaimsVerifier';
 
 describe('Suite 45: Public Claims vs Live Database Metrics Reconciliation', () => {
   let cachedReport: PublicClaimsReport | null = null;

@@ -67,6 +67,8 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
       password: 'dummy_password_for_test',
       role: UserRole.STUDENT,
       status: UserStatus.ACTIVE,
+      emailVerified: true,
+      phoneVerified: false,
     });
 
     // Find or create a test college
@@ -78,12 +80,13 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
       college = await CfCollege.create({
         id: uuidv4(),
         name: 'Indian Institute of Technology Bombay',
+        nameNormalized: 'indian institute of technology bombay',
         slug: testCollegeSlug,
         state: 'Maharashtra',
+        district: 'Mumbai',
         city: 'Mumbai',
-        instituteType: 'IIT',
-        nirfRank: 3,
-        nirfScore: 84.5,
+        institutionCategory: 'university',
+        latestNirfRank: 3,
       });
     }
     testCollegeId = college.id;
@@ -191,7 +194,8 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
       numbers: [3, 21, 2100000, 2024],
       credentials: ['nirf', 'naac'],
       dates: ['2024-06-01'],
-      entities: ['IIT Bombay'],
+      names: ['IIT Bombay'],
+      factsList: [],
     };
 
     // Valid claim citing permitted facts
@@ -225,7 +229,8 @@ describe('Phase 12: Agent v2, Multilingual & Voice Safety Test Suite', () => {
       numbers: [140000, 2024],
       credentials: ['aicte'],
       dates: ['2024'],
-      entities: ['NIT Trichy'],
+      names: ['NIT Trichy'],
+      factsList: [],
     };
 
     const groundedText = 'For NIT Trichy, the annual tuition fee is ₹1,40,000 for the academic year 2024.';

@@ -277,6 +277,12 @@ export class CfLinkCheckerService {
     failed: number;
     queuedForReview: number;
     verifiedPct: number;
+    totalLinks: number;
+    verifiedLinks: number;
+    outdatedLinks: number;
+    failedLinks: number;
+    queuedForReviewLinks: number;
+    healthPercentage: number;
   }> {
     const total = await CfOfficialLink.count();
     const verified = await CfOfficialLink.count({ where: { status: 'verified' } });

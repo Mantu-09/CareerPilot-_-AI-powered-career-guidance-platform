@@ -1,5 +1,6 @@
 import { DataTypes, Model, Optional } from 'sequelize';
 import sequelize from '../../config/database';
+import type { CfSource } from './CfSource.model';
 
 export interface CfManagementProfileAttributes {
   id: string;
@@ -70,6 +71,7 @@ export class CfManagementProfile
   declare thresholdNotice: string;
   declare selectionCriteriaSummary: string | null;
   declare sourceId: string;
+  declare readonly source?: CfSource;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }

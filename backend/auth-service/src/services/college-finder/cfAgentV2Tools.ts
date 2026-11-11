@@ -27,7 +27,6 @@ import { logger } from '../../utils/logger';
 import { groupAndBucketCutoffs, RawCutoffRecord } from '../../models/college-finder/predictor/bucketLogic';
 import { PREDICTOR_CONFIG } from '../../models/college-finder/predictor/config';
 import { calculateDegreeRoi, RoiCalculationResult } from './roiCalculator';
-import { cfChoiceOptimizerService } from './cfChoiceOptimizerService';
 
 // ── TYPES & INTERFACES ────────────────────────────────────────────────────────
 

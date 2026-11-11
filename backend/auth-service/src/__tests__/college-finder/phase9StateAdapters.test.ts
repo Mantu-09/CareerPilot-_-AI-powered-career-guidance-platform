@@ -55,7 +55,7 @@ describe('Phase 9: State Counselling Adapters', () => {
       assert.equal(gopenh.canonicalCategory, 'OPEN');
       assert.equal(gopenh.quotaScope, 'Home University');
       assert.equal(gopenh.genderPool, 'Gender-Neutral');
-      assert.match(gopenh.citationRuleRef, /State CET Cell Information Brochure/);
+      assert.match(gopenh.citationRuleRef || '', /State CET Cell Information Brochure/);
 
       const lobch = lookupStateCategory('Maharashtra', 'MHT-CET', 'LOBCH');
       assert.equal(lobch.canonicalCategory, 'OBC-NCL');
@@ -69,7 +69,7 @@ describe('Phase 9: State Counselling Adapters', () => {
 
       const tfw = lookupStateCategory('Maharashtra', 'MHT-CET', 'TFWS');
       assert.equal(tfw.canonicalCategory, 'OPEN');
-      assert.match(tfw.citationRuleRef, /AICTE Approval Process Handbook/);
+      assert.match(tfw.citationRuleRef || '', /AICTE Approval Process Handbook/);
     });
 
     it('1.3 maps Karnataka KCET categories accurately with Article 371-J reservations', () => {
@@ -82,7 +82,7 @@ describe('Phase 9: State Counselling Adapters', () => {
       const gmHk = lookupStateCategory('Karnataka', 'KCET', 'GM-HK');
       assert.equal(gmHk.canonicalCategory, 'OPEN');
       assert.equal(gmHk.quotaScope, 'Hyderabad-Karnataka');
-      assert.match(gmHk.citationRuleRef, /Article 371-J/);
+      assert.match(gmHk.citationRuleRef || '', /Article 371-J/);
     });
 
     it('1.4 maps Tamil Nadu TNEA community codes accurately', () => {
@@ -97,7 +97,7 @@ describe('Phase 9: State Counselling Adapters', () => {
 
       const sca = lookupStateCategory('Tamil Nadu', 'TNEA', 'SCA');
       assert.equal(sca.canonicalCategory, 'SC');
-      assert.match(sca.citationRuleRef, /Tamil Nadu Act 4 of 2009/);
+      assert.match(sca.citationRuleRef || '', /Tamil Nadu Act 4 of 2009/);
     });
 
     it('1.5 maps West Bengal WBJEE and UP UPTAC codes accurately', () => {
@@ -125,7 +125,7 @@ describe('Phase 9: State Counselling Adapters', () => {
       const tnMed75 = lookupStateCategory('Tamil Nadu', 'TNDME-NEET', '7.5_GOV_BC');
       assert.equal(tnMed75.canonicalCategory, 'OBC-NCL');
       assert.equal(tnMed75.quotaScope, 'State Quota 85%');
-      assert.match(tnMed75.citationRuleRef, /Tamil Nadu Act No\. 34 of 2020/);
+      assert.match(tnMed75.citationRuleRef || '', /Tamil Nadu Act No\. 34 of 2020/);
     });
 
     it('1.7 falls back gracefully for unknown state category codes', () => {
@@ -172,6 +172,8 @@ describe('Phase 9: State Counselling Adapters', () => {
           year: 2025,
           round: 'Round 1',
           instituteCode: '1',
+          instituteNameRaw: 'CEG Anna University',
+          programNameRaw: 'Computer Science and Engineering',
           stateCategoryCode: 'OC',
           openingScore: 185.0, // Error: Opening score lower than closing score in merit ranking
           closingScore: 195.0,
@@ -193,6 +195,8 @@ describe('Phase 9: State Counselling Adapters', () => {
           year: 2025,
           round: 'Round 1',
           instituteCode: '1',
+          instituteNameRaw: 'CEG Anna University',
+          programNameRaw: 'Computer Science and Engineering',
           stateCategoryCode: 'OC',
           openingScore: 205.0,
           closingScore: 201.5, // Exceeds max 200
@@ -213,6 +217,8 @@ describe('Phase 9: State Counselling Adapters', () => {
           year: 2025,
           round: 'Round 1',
           instituteCode: '6006',
+          instituteNameRaw: 'COEP Technological University',
+          programNameRaw: 'Computer Engineering',
           stateCategoryCode: 'GOPENH',
           openingRank: 120,
           closingRank: 650,
@@ -233,6 +239,8 @@ describe('Phase 9: State Counselling Adapters', () => {
           year: 2025,
           round: 'Round 1',
           instituteCode: '6006',
+          instituteNameRaw: 'COEP Technological University',
+          programNameRaw: 'Computer Engineering',
           stateCategoryCode: 'GOPENH',
           openingRank: 12000, // Error: opening rank worse than closing
           closingRank: 8000,
@@ -252,6 +260,8 @@ describe('Phase 9: State Counselling Adapters', () => {
         year: 2025,
         round: 'Round 1',
         instituteCode: '6006',
+        instituteNameRaw: 'COEP Technological University',
+        programNameRaw: 'Computer Engineering',
         stateCategoryCode: 'GOPENH',
         closingScore: 98.5,
         rankKind: 'score', // Mismatch for rank-based MHT-CET adapter
@@ -267,6 +277,8 @@ describe('Phase 9: State Counselling Adapters', () => {
         year: 2025,
         round: 'Round 1',
         instituteCode: '1',
+        instituteNameRaw: 'CEG Anna University',
+        programNameRaw: 'Computer Science and Engineering',
         stateCategoryCode: 'OC',
         closingRank: 450,
         rankKind: 'rank', // Mismatch for score-based TNEA adapter

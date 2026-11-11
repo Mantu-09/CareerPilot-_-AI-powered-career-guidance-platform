@@ -47,8 +47,13 @@ export interface TransparencyReport {
     date: string;
     brierScore2026: number;
     baselineBrier2026: number;
+    brierScore3Year: number;
+    baselineBrier3Year: number;
     improvementPercent: number;
+    improvementPercent2026: number;
     coverage80PercentInterval: number;
+    coverage2026Untouched: number;
+    yearsBeatingBaseline: string;
     holdoutYears: string;
   };
   correctionsLog: Array<{

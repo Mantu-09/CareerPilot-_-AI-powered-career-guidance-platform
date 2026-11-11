@@ -63,7 +63,7 @@ export interface EligibilityResult {
   effectiveRank?: number | null;
   effectiveScore?: number | null;
   rankBasisUsed?: 'common_rank' | 'category_rank';
-  metricUsed?: 'rank' | 'score';
+  metricUsed?: 'rank' | 'score' | 'percentile';
 }
 
 export interface EligiblePool {
@@ -369,7 +369,7 @@ export function resolveEffectiveRank(
 
   // If explicit rank_basis is provided on the cutoff record:
   if (target.rankBasis === 'common_rank') {
-    return { effectiveRank: profile.rank, rankBasis: 'common_rank' };
+    return { effectiveRank: profile.rank ?? null, rankBasis: 'common_rank' };
   }
 
   if (target.rankBasis === 'category_rank') {
@@ -398,7 +398,7 @@ export function resolveEffectiveRank(
   }
 
   // For NEET UG or unreserved OPEN seats: use Common Rank (AIR / CRL)
-  return { effectiveRank: profile.rank, rankBasis: 'common_rank' };
+  return { effectiveRank: profile.rank ?? null, rankBasis: 'common_rank' };
 }
 
 // ── Master Eligibility Evaluator ──────────────────────────────────────────────

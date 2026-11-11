@@ -206,7 +206,7 @@ export class CfManagementService {
       let placementOverview;
       if (placement) {
         const placed = placement.studentsPlaced ?? 0;
-        const total = (placement as any).intake ?? (placement.studentsGraduating ?? placed);
+        const total = (placement as any).intake ?? (placement.studentsGraduated ?? placement.graduates ?? placed);
         const rate = total > 0 ? Math.round((placed / total) * 100) : null;
 
         placementOverview = {

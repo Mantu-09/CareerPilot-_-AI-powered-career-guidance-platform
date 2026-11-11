@@ -12,6 +12,7 @@
 import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { sequelize } from '../../config/database';
+import { assertAllowedDb, selectRows } from '../../models/college-finder/db-helpers';
 import {
   erf,
   normalCdf,
@@ -335,8 +336,6 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
 
     it('refuses queries targeting any of the 7,096 insufficient_data series with status insufficient_data and zero percentages', async () => {
       const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
-      const { sequelize } = require('../../config/database');
-      const { assertAllowedDb, selectRows } = require('../../models/college-finder/db-helpers');
       await assertAllowedDb('insufficientSeriesRefusal.test', sequelize);
 
       const insufficientSample = await selectRows<{

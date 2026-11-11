@@ -301,7 +301,7 @@ Current Student Query: "${sanitizeUntrustedPromptData(params.message)}"`;
                 timeout: 10000,
               });
               modelResponseText = groqRes.data?.choices?.[0]?.message?.content || '';
-              observability.increment('groq_fallback_total');
+              observability.increment('fallback_total');
             } catch (groqErr: any) {
               logger.error(`[Agent v2] Groq fallback also failed: ${groqErr.message}`);
             }

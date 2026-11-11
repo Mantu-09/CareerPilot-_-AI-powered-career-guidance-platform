@@ -125,7 +125,7 @@ describe('College Finder Rate Limiter Enforcement (429 Gates)', () => {
       `Request #61 must be blocked with HTTP 429, got ${blockedRes.status}`,
     );
 
-    const body = await blockedRes.json();
+    const body = (await blockedRes.json()) as { success: boolean; message: string };
     assert.equal(body.success, false);
     assert.ok(
       body.message.includes('Limit 60 reached'),
@@ -176,7 +176,7 @@ describe('College Finder Rate Limiter Enforcement (429 Gates)', () => {
       `Request #101 must be blocked with HTTP 429, got ${blockedRes.status}`,
     );
 
-    const body = await blockedRes.json();
+    const body = (await blockedRes.json()) as { success: boolean; message: string };
     assert.equal(body.success, false);
     assert.ok(body.message.includes('Limit 100 reached'));
   });
@@ -242,7 +242,7 @@ describe('College Finder Rate Limiter Enforcement (429 Gates)', () => {
       `Request #61 on real /public/v1/colleges must return 429, got ${blockedRes.status}`,
     );
 
-    const body = await blockedRes.json();
+    const body = (await blockedRes.json()) as { success: boolean; message: string };
     assert.equal(body.success, false);
     assert.ok(
       body.message.includes('Too many public API requests'),

@@ -24,6 +24,7 @@ import { logger } from '../../utils/logger';
 export interface ToolExecutionContext {
   userId: string;
   collegeSlug?: string | null;
+  userProfile?: Record<string, any> | null;
 }
 
 export interface ToolResult {

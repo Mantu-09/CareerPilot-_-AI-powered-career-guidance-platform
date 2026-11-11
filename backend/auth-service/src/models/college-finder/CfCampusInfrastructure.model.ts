@@ -88,7 +88,7 @@ CfCampusInfrastructure.init(
       field: 'college_id',
     },
     campusAreaAcres: {
-      type: DataTypes.NUMERIC(7, 2),
+      type: DataTypes.DECIMAL(7, 2),
       allowNull: true,
       field: 'campus_area_acres',
     },

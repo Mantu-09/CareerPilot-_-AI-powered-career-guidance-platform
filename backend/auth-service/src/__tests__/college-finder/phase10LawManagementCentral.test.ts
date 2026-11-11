@@ -126,10 +126,14 @@ describe('Phase 10: Law, Management, and Central Universities', () => {
       ]);
 
       const parsed = await adapter.parse(Buffer.from(rawPayload, 'utf-8'), {
+        state: adapter.state,
+        counsellingBody: adapter.counsellingBody,
+        exam: adapter.exam,
+        stream: adapter.stream,
         year: 2024,
         round: '1',
         format: 'json',
-        path: 'clat_sample.json',
+        filePath: 'clat_sample.json',
       });
 
       assert.equal(parsed.length, 2);
@@ -282,10 +286,14 @@ describe('Phase 10: Law, Management, and Central Universities', () => {
       ]);
 
       const parsed = await adapter.parse(Buffer.from(rawPayload, 'utf-8'), {
+        state: adapter.state,
+        counsellingBody: adapter.counsellingBody,
+        exam: adapter.exam,
+        stream: adapter.stream,
         year: 2024,
         round: '1',
         format: 'json',
-        path: 'du_csas_sample.json',
+        filePath: 'du_csas_sample.json',
       });
 
       assert.equal(parsed.length, 1);

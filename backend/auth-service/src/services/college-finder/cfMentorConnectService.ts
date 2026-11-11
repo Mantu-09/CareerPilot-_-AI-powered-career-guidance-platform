@@ -11,7 +11,7 @@
 import { CfCollege } from '../../models/college-finder';
 import { User, UserProfile } from '../../models';
 import { UserRole } from '../../types';
-import { Op } from 'sequelize';
+import { Op, col, where as sequelizeWhere } from 'sequelize';
 import { logger } from '../../utils/logger';
 
 export interface PublicMentorDirectoryItem {
@@ -148,6 +148,8 @@ export class CfMentorConnectService {
   async getCoverageStats(): Promise<{
     totalMentors: number;
     collegesWithMentors: number;
+    totalMentorsCount: number;
+    collegesWithMentorsCount: number;
     coveragePct: number;
   }> {
     // Count active mentors in the platform
@@ -160,9 +162,7 @@ export class CfMentorConnectService {
 
     // Distinct colleges in user profiles
     const distinctColleges = await UserProfile.aggregate('schoolCollege', 'DISTINCT', {
-      where: {
-        schoolCollege: { [Op.ne]: null },
-      },
+      where: sequelizeWhere(col('school_college'), Op.not, null),
       plain: false,
     });
 

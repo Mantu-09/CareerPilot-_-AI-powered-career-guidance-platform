@@ -56,8 +56,10 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
       college = await CfCollege.create({
         id: uuidv4(),
         name: 'Indian Institute of Technology Bombay',
+        nameNormalized: 'indian institute of technology bombay',
         slug: 'iit-bombay-test-phase11',
         state: 'Maharashtra',
+        district: 'Mumbai',
         city: 'Mumbai',
         status: 'active',
         isFixture: true,
@@ -74,6 +76,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
       role: UserRole.STUDENT,
       status: UserStatus.ACTIVE,
       emailVerified: true,
+      phoneVerified: false,
       sessionVersion: 1,
     });
     await UserProfile.create({
@@ -96,6 +99,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
       role: UserRole.ADMIN,
       status: UserStatus.ACTIVE,
       emailVerified: true,
+      phoneVerified: false,
       sessionVersion: 1,
     });
   });
@@ -177,14 +181,14 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
 
       // Check document checklist
       assert.ok(hub.documentChecklist.length >= 5);
-      const obcNcl = hub.documentChecklist.find((d) => d.name.includes('OBC-NCL'));
+      const obcNcl = hub.documentChecklist.find((d: any) => d.name.includes('OBC-NCL'));
       assert.ok(obcNcl, 'OBC-NCL certificate should be in JoSAA checklist');
       assert.ok(
         obcNcl.validityCaveat?.includes('April 1'),
         'Must specify statutory April 1 validity requirement for OBC-NCL certificate'
       );
 
-      const pwd = hub.documentChecklist.find((d) => d.name.includes('PwD'));
+      const pwd = hub.documentChecklist.find((d: any) => d.name.includes('PwD'));
       assert.ok(pwd, 'PwD certificate should be in JoSAA checklist');
       assert.ok(
         pwd.validityCaveat?.includes('disability verification'),
@@ -354,7 +358,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
       assert.ok(reviews.length >= 1);
 
       // Review without consent should be Anonymous
-      const anonymousReview = reviews.find((r) => r.authorName === 'Anonymous Student');
+      const anonymousReview = reviews.find((r: any) => r.authorName === 'Anonymous Student');
       assert.ok(anonymousReview, 'Should find anonymous reviews where consent was false');
     });
 
@@ -400,7 +404,7 @@ describe('Phase 11: Actionability & Verified Voices Test Suite', () => {
 
       // Verify that public query excludes the taken down review
       const publicInsights = await cfStudentInsightService.getCollegeInsights(testCollegeId);
-      const existsInPublic = publicInsights.approvedReviews.some((r) => r.id === submitted.id);
+      const existsInPublic = publicInsights.approvedReviews.some((r: any) => r.id === submitted.id);
       assert.equal(existsInPublic, false, 'Taken down review must NOT appear in public query');
     });
   });
