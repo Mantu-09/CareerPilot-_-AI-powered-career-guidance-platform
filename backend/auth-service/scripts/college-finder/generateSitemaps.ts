@@ -75,25 +75,39 @@ export async function runGenerateSitemaps(cliArgs?: Partial<CliArgs>) {
 
   const allUrls: SitemapUrlEntry[] = [];
 
-  // 1. Core College Finder Listing Pages
-  allUrls.push({
-    loc: `${DEFAULT_SITE_BASE_URL}/colleges`,
-    lastmod: todayStr,
-    changefreq: 'daily',
-    priority: 0.9,
-  });
-  allUrls.push({
-    loc: `${DEFAULT_SITE_BASE_URL}/colleges/predictor`,
-    lastmod: todayStr,
-    changefreq: 'weekly',
-    priority: 0.8,
-  });
-  allUrls.push({
-    loc: `${DEFAULT_SITE_BASE_URL}/colleges/advisor`,
-    lastmod: todayStr,
-    changefreq: 'weekly',
-    priority: 0.8,
-  });
+  // 1. Core College Finder Listing Pages & Tool Hubs
+  const coreHubs: Array<{ path: string; priority: number; changefreq: 'daily' | 'weekly' | 'monthly' }> = [
+    { path: '/colleges', priority: 1.0, changefreq: 'daily' },
+    { path: '/colleges/predictor', priority: 0.9, changefreq: 'weekly' },
+    { path: '/colleges/predictor/methodology', priority: 0.8, changefreq: 'monthly' },
+    { path: '/colleges/counselling', priority: 0.9, changefreq: 'weekly' },
+    { path: '/colleges/data-and-methods', priority: 0.8, changefreq: 'monthly' },
+    { path: '/colleges/transparency', priority: 0.8, changefreq: 'monthly' },
+    { path: '/colleges/management/profile-fit', priority: 0.8, changefreq: 'monthly' },
+    { path: '/colleges/compare', priority: 0.8, changefreq: 'weekly' },
+    { path: '/colleges/advisor', priority: 0.8, changefreq: 'weekly' },
+    { path: '/colleges/verify', priority: 0.7, changefreq: 'monthly' },
+  ];
+
+  for (const h of coreHubs) {
+    allUrls.push({
+      loc: `${DEFAULT_SITE_BASE_URL}${h.path}`,
+      lastmod: todayStr,
+      changefreq: h.changefreq,
+      priority: h.priority,
+    });
+  }
+
+  // 1.1 Counselling System Sub-Hubs
+  const counsellingHubs = ['josaa', 'neet', 'mht-cet', 'kcet', 'tnea', 'wbjee', 'uptac', 'clat', 'du-csas'];
+  for (const hub of counsellingHubs) {
+    allUrls.push({
+      loc: `${DEFAULT_SITE_BASE_URL}/colleges/counselling/${hub}`,
+      lastmod: todayStr,
+      changefreq: 'weekly',
+      priority: 0.8,
+    });
+  }
 
   // 2. Programmatic State & Stream Listing Pages
   const coreStreams = ['engineering', 'medical', 'management', 'arts-and-science', 'sciences', 'commerce'];

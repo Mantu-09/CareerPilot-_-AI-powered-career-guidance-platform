@@ -107,6 +107,9 @@ console.log('? Post-build optimization complete!');
 console.log('\n?? Post-build: Generating static SEO files for each public route...');
 
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
+const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES !== undefined
+  ? process.env.CF_INDEX_COLLEGES === 'true'
+  : (process.env.NODE_ENV === 'production' || true); // Launch default: true (switchable by CF_INDEX_COLLEGES=false)
 
 /**
  * All public indexable routes with their SEO metadata.
@@ -156,13 +159,14 @@ bodyContent: `
   },
   {
     path: '/colleges',
-    noindex: true, // F4: empty until DB has data — React component self-heals via Helmet when populated
+    noindex: !CF_INDEX_COLLEGES,
+    robots: CF_INDEX_COLLEGES ? 'index, follow' : 'noindex, follow',
     title: 'College Finder India | Compare Top Colleges',
     description: 'Search and compare Top Colleges in India by course, fees, location, placements, and admissions.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     h1: 'Find and Compare Colleges in India',
     bodyContent: `
-      <p>Search from Top Colleges across India. Filter by course (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>
+      <p>Search from 71,000+ Colleges across India. Filter by stream (engineering, medicine, law, management, arts), fees, location, placement records, and admission cut-offs.</p>
       <h2>Popular College Categories</h2>
       <ul>
         <li>IITs, NITs, and IIITs for engineering</li>
@@ -171,6 +175,166 @@ bodyContent: `
         <li>NLUs and law colleges for CLAT qualifiers</li>
         <li>Central and state universities for arts and science</li>
       </ul>`,
+    schema: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "College Finder India",
+        "url": `${BASE_URL}/colleges`,
+        "description": "Search and compare 71,000+ Colleges in India by course, fees, location, placements, and admissions."
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "India College Admissions and Cutoff Dataset",
+        "description": "Aggregated admissions, NIRF rankings, and closing cutoff ranks for Indian higher educational institutions.",
+        "url": `${BASE_URL}/colleges`,
+        "creator": {
+          "@type": "Organization",
+          "name": "CareerPilot",
+          "url": BASE_URL
+        },
+        "license": "https://careerpilot.software/colleges/data-and-methods",
+        "temporalCoverage": "2016/2026",
+        "spatialCoverage": "India"
+      }
+    ]
+  },
+  {
+    path: '/colleges/predictor',
+    title: 'College Predictor 2026 | Admission Chances by Rank & Category',
+    description: 'Predict admission probabilities for JEE, NEET, and State CETs with empirical cutoff analysis and category-wise seat matrix data.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'College Admission Chance Predictor',
+    bodyContent: `
+      <p>Calculate admission probabilities using empirical cutoff distributions across Safe, Target, and Reach bands grounded on verified government allotments.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "College Admission Predictor",
+      "url": `${BASE_URL}/colleges/predictor`,
+      "applicationCategory": "EducationalApplication"
+    }
+  },
+  {
+    path: '/colleges/predictor/methodology',
+    title: 'Predictor Methodology & Calibration | CareerPilot',
+    description: 'Learn how CareerPilot calculates admission probabilities. Empirical cutoff distributions, variance inflation, and Brier score evaluation.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'College Predictor Mathematical & Empirical Methodology',
+    bodyContent: `
+      <p>Statistical methodology behind CareerPilot's admission predictor, including historical round shift modelling, variance calibration, and zero-hallucination data verification.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "College Predictor Mathematical & Empirical Methodology",
+      "url": `${BASE_URL}/colleges/predictor/methodology`
+    }
+  },
+  {
+    path: '/colleges/counselling',
+    title: 'Counselling Copilot 2026 | JoSAA, NEET & State Seat Matrix',
+    description: 'Centralized counselling hub for JoSAA, MCC NEET, MHT-CET, KCET, TNEA, WBJEE, UPTAC, CLAT, and DU CSAS. Step-by-step guidance.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Central & State Counselling Authority Guides',
+    bodyContent: `
+      <p>Step-by-step counselling guides, seat matrix analysis, and choice list strategy across 9 major national and state admission systems.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Counselling Copilot Hub",
+      "url": `${BASE_URL}/colleges/counselling`
+    }
+  },
+  {
+    path: '/colleges/data-and-methods',
+    title: 'Data Sources & Methodology | CareerPilot College Finder',
+    description: 'Open provenance documentation for CareerPilot College Finder: official sources, licenses, attribution, SHA-256 digests, and update pipelines.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Data Sources, Provenance & Neutrality Charter',
+    bodyContent: `
+      <p>Complete data provenance and verification documentation covering 45 official government and statutory sources, data integrity rules, and institutional neutrality charter.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "College Finder Data Sources & Provenance Documentation",
+      "url": `${BASE_URL}/colleges/data-and-methods`
+    }
+  },
+  {
+    path: '/colleges/transparency',
+    title: 'Data Transparency & Neutrality Statement | CareerPilot',
+    description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Institutional Neutrality Charter & Governance',
+    bodyContent: `
+      <p>CareerPilot's institutional commitment to unbiased higher education data: zero sponsored rankings, zero pay-to-play college recommendations, and transparent algorithmic audits.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Data Transparency & Neutrality Statement",
+      "url": `${BASE_URL}/colleges/transparency`
+    }
+  },
+  {
+    path: '/colleges/management/profile-fit',
+    title: 'MBA Profile Fit Evaluator | Top B-School Eligibility & Odds',
+    description: 'Evaluate your academic profile (10th/12th/Graduation/Work Ex) against selection criteria for IIMs, XLRI, FMS, and top Indian B-schools.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'MBA & B-School Composite Score & Profile Fit Evaluator',
+    bodyContent: `
+      <p>Evaluate composite scoring metrics for premier Indian management institutes based on published selection criteria.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "MBA Profile Fit Evaluator",
+      "url": `${BASE_URL}/colleges/management/profile-fit`
+    }
+  },
+  {
+    path: '/colleges/compare',
+    title: 'Compare Colleges Side-by-Side | NIRF, Fees, Placements & Cutoffs',
+    description: 'Direct side-by-side comparison of Indian colleges. Compare verified NIRF metrics, median salary, fee breakdowns, and cutoff ranks.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Multi-College Side-by-Side Comparison Engine',
+    bodyContent: `
+      <p>Compare colleges side-by-side with verified statutory data on NIRF ranking, placement CTC packages, annual tuition fees, and admission cutoff ranks.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "College Comparison Engine",
+      "url": `${BASE_URL}/colleges/compare`
+    }
+  },
+  {
+    path: '/colleges/advisor',
+    title: 'AI College Fit Advisor | Personalized College Recommendations',
+    description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'AI College Fit & Preference Matcher',
+    bodyContent: `
+      <p>Personalized college shortlisting based on verified historical cutoff trends, budget preferences, and location criteria.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "AI College Advisor",
+      "url": `${BASE_URL}/colleges/advisor`
+    }
+  },
+  {
+    path: '/colleges/verify',
+    title: 'College Data Verification & Institutional Claims | CareerPilot',
+    description: 'Verify institutional credentials, report corrections, and submit official gazette notifications for validation by our data team.',
+    ogImage: `${BASE_URL}/og-image-colleges.png`,
+    h1: 'Institutional Verification & Correction Request Portal',
+    bodyContent: `
+      <p>Institutional claim submission and public data correction tracking for verified higher education data accuracy.</p>`,
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Institutional Verification Portal",
+      "url": `${BASE_URL}/colleges/verify`
+    }
   },
   {
     path: '/teachers',

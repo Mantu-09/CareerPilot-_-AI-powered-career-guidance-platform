@@ -27,20 +27,27 @@ import { describe, it, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import express, { Request, Response } from 'express';
 import http from 'http';
-import {
-  createCollegeFinderLimiter,
-  cfPublicLimiter,
-  cfPublicApiLimiter,
-} from '../../middleware/collegeFinderRateLimiters';
-import collegeFinderRoutes from '../../routes/college-finder.routes';
 
 describe('College Finder Rate Limiter Enforcement (429 Gates)', () => {
   let app: express.Application;
   let server: http.Server;
   let port: number;
   let baseUrl: string;
+  let createCollegeFinderLimiter: any;
+  let cfPublicLimiter: any;
+  let cfPublicApiLimiter: any;
+  let collegeFinderRoutes: any;
 
   before(async () => {
+    // Dynamic import to guarantee CF_STRICT_RATE_LIMITS is evaluated on limiter initialization
+    const limitersMod = await import('../../middleware/collegeFinderRateLimiters');
+    createCollegeFinderLimiter = limitersMod.createCollegeFinderLimiter;
+    cfPublicLimiter = limitersMod.cfPublicLimiter;
+    cfPublicApiLimiter = limitersMod.cfPublicApiLimiter;
+
+    const routesMod = await import('../../routes/college-finder.routes');
+    collegeFinderRoutes = routesMod.default;
+
     app = express();
     app.set('trust proxy', 1);
 

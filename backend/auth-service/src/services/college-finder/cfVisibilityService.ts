@@ -133,13 +133,18 @@ export async function generateSitemapXml(baseUrl: string = 'https://careerpilot.
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-  // 1. Core Tool and Transparency Pages (Priority 1.0)
+  // 1. Core Tool and Transparency Pages (Priority 0.8 - 1.0)
   const corePages = [
     { loc: `${baseUrl}/colleges`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/colleges/predictor`, priority: '1.0', changefreq: 'weekly' },
+    { loc: `${baseUrl}/colleges/predictor/methodology`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${baseUrl}/colleges/counselling`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/colleges/data-and-methods`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${baseUrl}/colleges/transparency`, priority: '0.8', changefreq: 'monthly' },
+    { loc: `${baseUrl}/colleges/management/profile-fit`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${baseUrl}/colleges/compare`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/colleges/advisor`, priority: '0.8', changefreq: 'weekly' },
+    { loc: `${baseUrl}/colleges/verify`, priority: '0.7', changefreq: 'monthly' },
   ];
 
   for (const p of corePages) {
@@ -151,16 +156,10 @@ export async function generateSitemapXml(baseUrl: string = 'https://careerpilot.
     xml += `  <url>\n    <loc>${baseUrl}/colleges/counselling/${hub}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>\n`;
   }
 
-  // 3. College Detail & Dedicated Tool Pages (Priority 0.7 - 0.8)
+  // 3. College Detail Pages (Priority 0.8) — Real routes only, no phantom sub-routes
   for (const c of colleges) {
     const lastmod = c.updated_at ? new Date(c.updated_at).toISOString().split('T')[0] : '2026-11-10';
     xml += `  <url>\n    <loc>${baseUrl}/colleges/${c.slug}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.8</priority>\n  </url>\n`;
-    
-    // Add sub-tool pages for colleges with cutoffs
-    if (Number(c.cutoff_count) > 0) {
-      xml += `  <url>\n    <loc>${baseUrl}/colleges/${c.slug}/cutoffs</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
-      xml += `  <url>\n    <loc>${baseUrl}/colleges/${c.slug}/roi</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
-    }
   }
 
   xml += `</urlset>`;
