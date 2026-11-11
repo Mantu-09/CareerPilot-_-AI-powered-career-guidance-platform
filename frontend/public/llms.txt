@@ -3,7 +3,7 @@
 > Authoritative, algorithmic, and neutral higher education counselling intelligence for Indian students and families.
 
 ## Overview
-CareerPilot College Finder is an independent decision platform providing verified cutoffs, true cost ROI, statutory accreditations, and log-normal predictive admissions modeling for Indian engineering, medical, management, law, and central university admissions.
+CareerPilot College Finder is an independent decision platform providing statutory-sourced cutoffs, true cost ROI, statutory accreditations, and log-normal predictive admissions modeling for Indian engineering, medical, management, law, and central university admissions.
 
 - **Canonical URL**: https://careerpilot.in/colleges
 - **Transparency & Neutrality Charter**: https://careerpilot.in/colleges/data-and-methods
@@ -27,16 +27,16 @@ CareerPilot College Finder is an independent decision platform providing verifie
 
 ## Honest Platform Coverage
 - **Total Institutions**: 71,027 in `cf_colleges` (71,024 statutory institutions + 3 marked dev fixtures).
-- **Cutoffs**: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent verified sample coverage (96 total rows).
+- **Cutoffs**: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent sample coverage (96 total rows).
 - **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
 - **NIRF Placements**: 150 institutional placement salary records in `cf_placements`.
 - **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).
 - **Vector Embeddings**: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
-- **Accreditations**: 45 institutional records in `cf_accreditations`.
+- **Accreditations**: 45 institutional records in `cf_accreditations` across 7 bodies (including 8 NAAC rows: 6 legacy grades A++/A+/A, 1 MBGL, 1 binary; grades live in `cf_accreditations.grade`, sample coverage only).
 - **Scam Shield**: 32 fake universities and 5 unapproved institutes in `cf_recognition_lists` with statutory warnings.
 
 ## Read-Only Public API
-AI assistants, researchers, and developers may query verified government cutoffs and college metadata via our rate-limited public API (60 req/min):
+AI assistants, researchers, and developers may query archived statutory cutoffs and college metadata via our rate-limited public API (60 req/min):
 - `GET /api/v1/colleges/public/v1/colleges`: Search and filter colleges
 - `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}`: College profile and stats
 - `GET /api/v1/colleges/public/v1/colleges/{idOrSlug}/cutoffs`: Historical closing ranks

@@ -194,7 +194,7 @@ bodyContent: `
           "url": BASE_URL
         },
         "license": "https://careerpilot.software/colleges/data-and-methods",
-        "temporalCoverage": "2016/2026",
+        "temporalCoverage": "2022/2026",
         "spatialCoverage": "India"
       }
     ]

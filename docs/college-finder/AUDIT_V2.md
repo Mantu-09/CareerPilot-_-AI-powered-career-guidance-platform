@@ -76,7 +76,7 @@
 - **Methodology Attribute**: All DU CSAS cutoffs carry `cutoff_method = 'derived_from_allotment'` with explicit student disclaimers.
 
 ### Domain 6: General Institutional Accreditations & Scam Shield
-- **NAAC & NBA**: 45 institutional accreditations in `cf_accreditations` with CGPA, cycle, validity dates, legacy grades (A++, A+, A, B++, etc.), and MBGL binary accreditation levels.
+- **NAAC & NBA**: 45 total accreditation rows in `cf_accreditations` across 7 statutory bodies (NAAC: 8 rows — 6 with legacy grades A++/A+/A for 6 distinct institutions, 1 MBGL, 1 binary; NBA: 5 program accreditations; BCI: 28; and INC, NMC, COA, PCI). NAAC grades live in `cf_accreditations.grade` (row filter `body = 'NAAC'`), not as a column on `cf_colleges`. Sample coverage only — not a comprehensive NAAC directory.
 - **UGC Scam Shield**: 32 fake universities and 5 unapproved institutes listed on the official UGC unrecognised/fake university directory in `cf_recognition_lists` flagged with non-accusatory statutory warnings.
 
 ---

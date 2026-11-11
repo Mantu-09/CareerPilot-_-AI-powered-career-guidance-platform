@@ -75,7 +75,7 @@ export async function runGenerateSitemaps(cliArgs?: Partial<CliArgs>) {
 
   const allUrls: SitemapUrlEntry[] = [];
 
-  // 1. Core College Finder Listing Pages & Tool Hubs (Canonical and Indexable only)
+  // 1. Core College Finder Listing Pages & Tool Hubs (Canonical and Indexable only — must have static prerendered HTML)
   const coreHubs: Array<{ path: string; priority: number; changefreq: 'daily' | 'weekly' | 'monthly' }> = [
     { path: '/colleges', priority: 1.0, changefreq: 'daily' },
     { path: '/colleges/predictor', priority: 0.9, changefreq: 'weekly' },
@@ -96,42 +96,8 @@ export async function runGenerateSitemaps(cliArgs?: Partial<CliArgs>) {
     });
   }
 
-  // 1.1 Counselling System Sub-Hubs
-  const counsellingHubs = ['josaa', 'neet', 'mht-cet', 'kcet', 'tnea', 'wbjee', 'uptac', 'clat', 'du-csas'];
-  for (const hub of counsellingHubs) {
-    allUrls.push({
-      loc: `${DEFAULT_SITE_BASE_URL}/colleges/counselling/${hub}`,
-      lastmod: todayStr,
-      changefreq: 'weekly',
-      priority: 0.8,
-    });
-  }
-
-  // 2. Programmatic State & Stream Listing Pages
-  const coreStreams = ['engineering', 'medical', 'management', 'arts-and-science', 'sciences', 'commerce'];
-
-  for (const st of INDIAN_STATES_UTS) {
-    const stateSlug = slugifyState(st);
-    // State landing page
-    allUrls.push({
-      loc: `${DEFAULT_SITE_BASE_URL}/colleges/state/${stateSlug}`,
-      lastmod: todayStr,
-      changefreq: 'weekly',
-      priority: 0.8,
-    });
-
-    // State + Stream landing pages
-    for (const str of coreStreams) {
-      allUrls.push({
-        loc: `${DEFAULT_SITE_BASE_URL}/colleges/state/${stateSlug}/${str}`,
-        lastmod: todayStr,
-        changefreq: 'weekly',
-        priority: 0.7,
-      });
-    }
-  }
-
-  console.log(`  Added ${allUrls.length} core and programmatic listing URLs.`);
+  // NOTE: State/stream listings and counselling sub-hubs are excluded until their static pages are prerendered.
+  console.log(`  Added ${allUrls.length} core prerendered tool hub URLs.`);
 
   // 3. Indexable College Detail Pages (from committed JSON or Database fallback)
   let indexableCollegeCount = 0;

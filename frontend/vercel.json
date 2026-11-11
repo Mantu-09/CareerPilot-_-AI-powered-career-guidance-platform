@@ -15,6 +15,8 @@
     { "source": "/chatbot", "destination": "/ai-chat", "statusCode": 301 },
     { "source": "/privacy", "destination": "/privacy-policy", "statusCode": 301 },
     { "source": "/dmca", "destination": "/copyright", "statusCode": 301 },
+    { "source": "/roommates", "destination": "/rentmate/discover", "statusCode": 301 },
+    { "source": "/terms-of-service", "destination": "/terms", "statusCode": 301 },
     { "source": "/verify", "destination": "/colleges/verify", "statusCode": 301 },
     { "source": "/colleges/transparency", "destination": "/colleges/data-and-methods", "statusCode": 301 }
   ],
