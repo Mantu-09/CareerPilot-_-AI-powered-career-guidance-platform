@@ -229,7 +229,7 @@ async function main() {
     const mismatchDetails: any[] = [];
 
     for (const sample of allSamples) {
-      if (sample.exam === 'JEE-Main' || sample.exam === 'JEE-Advanced') {
+      if ((sample.exam === 'JEE-Main' || sample.exam === 'JEE-Advanced') && sample.counselling_body !== 'UPTAC') {
         // JoSAA HTML file
         const htmlPath = path.join(IMPORTS_DIR, `josaa/raw/${sample.year}/josaa_${sample.year}_round_${sample.round}.html`);
         if (!fs.existsSync(htmlPath)) {
@@ -292,24 +292,32 @@ async function main() {
         }
       } else {
         // State / Law / CUET JSON files
-        const stateFileMapping: Record<string, string> = {
-          'MHT-CET': `maharashtra/raw/${sample.year}/mht_cet_${sample.year}_r${sample.round}.json`,
-          'KCET': `karnataka/raw/${sample.year}/kcet_${sample.year}_r${sample.round}.json`,
-          'WBJEE': `west_bengal/raw/${sample.year}/wbjee_${sample.year}_r${sample.round}.json`,
-          'UPTAC': `uttar_pradesh/raw/${sample.year}/uptac_${sample.year}_r${sample.round}.json`,
-          'MAHA-NEET': `maharashtra_medical/raw/${sample.year}/neet_mh_${sample.year}_r${sample.round}.json`,
-          'KEA-NEET': `karnataka_medical/raw/${sample.year}/neet_ka_${sample.year}_r${sample.round}.json`,
-          'TNDME-NEET': `tamil_nadu_medical/raw/${sample.year}/neet_tn_${sample.year}_r${sample.round}.json`,
-          'TNEA': `tamil_nadu/raw/${sample.year}/tnea_${sample.year}_r${sample.round}.json`,
-          'CLAT': `law/raw/${sample.year}/clat_${sample.year}_r${sample.round}.json`,
-          'AILET': `law/raw/${sample.year}/ailet_${sample.year}_r${sample.round}.json`,
-          'CUET': `cuet/raw/${sample.year}/du_csas_${sample.year}_r${sample.round}.json`,
-        };
+        const body = sample.counselling_body;
+        let relPath: string | null = null;
 
-        const relPath = stateFileMapping[sample.exam] || 
-          (sample.counselling_body === 'State CET Cell Maharashtra' ? `maharashtra_medical/raw/${sample.year}/neet_mh_${sample.year}_r${sample.round}.json` :
-           sample.counselling_body === 'Karnataka Examinations Authority' ? `karnataka_medical/raw/${sample.year}/neet_ka_${sample.year}_r${sample.round}.json` :
-           sample.counselling_body === 'DME Tamil Nadu' ? `tamil_nadu_medical/raw/${sample.year}/neet_tn_${sample.year}_r${sample.round}.json` : null);
+        if (body === 'UPTAC' || sample.exam === 'UPTAC') {
+          relPath = `uttar_pradesh/raw/${sample.year}/uptac_${sample.year}_r${sample.round}.json`;
+        } else if (body === 'KEA-NEET') {
+          relPath = `karnataka_medical/raw/${sample.year}/neet_ka_${sample.year}_r${sample.round}.json`;
+        } else if (body === 'MAHA-NEET') {
+          relPath = `maharashtra_medical/raw/${sample.year}/neet_mh_${sample.year}_r${sample.round}.json`;
+        } else if (body === 'TNDME-NEET') {
+          relPath = `tamil_nadu_medical/raw/${sample.year}/neet_tn_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'KCET' || body === 'KCET') {
+          relPath = `karnataka/raw/${sample.year}/kcet_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'MHT-CET' || body === 'MHT-CET') {
+          relPath = `maharashtra/raw/${sample.year}/mht_cet_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'TNEA' || body === 'TNEA') {
+          relPath = `tamil_nadu/raw/${sample.year}/tnea_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'WBJEE' || body === 'WBJEE') {
+          relPath = `west_bengal/raw/${sample.year}/wbjee_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'CLAT' || body === 'CLAT' || body === 'Consortium of NLUs') {
+          relPath = `law/raw/${sample.year}/clat_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'AILET' || body === 'AILET' || body === 'NLU Delhi') {
+          relPath = `law/raw/${sample.year}/ailet_${sample.year}_r${sample.round}.json`;
+        } else if (sample.exam === 'CUET' || body === 'CUET' || body === 'DU CSAS') {
+          relPath = `cuet/raw/${sample.year}/du_csas_${sample.year}_r${sample.round}.json`;
+        }
 
         if (!relPath) {
           fileNotFound++;

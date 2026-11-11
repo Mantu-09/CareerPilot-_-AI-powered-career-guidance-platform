@@ -100,7 +100,7 @@ export async function queryVectorStore(params: {
 
   const ns = params.namespace || CF_VECTOR_NAMESPACE_V2;
   const limit = params.limit || 20;
-  const threshold = params.threshold || 0.25;
+  const threshold = params.threshold !== undefined && params.threshold !== null ? params.threshold : 0.25;
   const seq = params.customSeq || sequelize;
 
   const vectorStr = `[${params.queryVector.join(',')}]`;

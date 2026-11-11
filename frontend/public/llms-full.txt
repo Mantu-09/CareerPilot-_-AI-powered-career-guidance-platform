@@ -41,6 +41,17 @@ CareerPilot College Finder solves the widespread information asymmetry and preda
 
 ## 6. Public API Specifications
 - Base Path: `https://api.careerpilot.in/api/v1/colleges/public/v1`
-- Rate Limit: 60 requests per minute per IP.
-- Headers: Send `User-Agent: YourAssistantName` or `X-Attribution: CareerPilot College Finder`.
+- Rate Limit: 60 requests per minute per IP (`cfPublicApiLimiter`).
+- Headers: Attribution requested, not enforced. Recommended: `User-Agent: <YourAssistantName>` or `X-Attribution: CareerPilot College Finder`. All responses include `X-Data-Policy: Government Open Data & Statutory Filings; https://careerpilot.in/colleges/data-and-methods`.
 - Output: Standard JSON with ISO 8601 timestamps and primary source IDs.
+
+## 7. Honest Platform Data Coverage
+- **Total Master Institutions**: 71,027 in `cf_colleges` (71,024 statutory records matched + 3 marked dev fixtures).
+- **Cutoffs**: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent verified sample coverage (96 total rows).
+- **AICTE & JoSAA Programs**: 1,122 approved degree programs with 998 multi-year intake records in `cf_program_intake_history`.
+- **NIRF Placements**: 150 institutional placement salary records in `cf_placements`.
+- **Management Profiles**: 8 premier Indian B-schools in `cf_management_profiles` (CAT/XAT shortlisting thresholds; strictly zero admission probabilities emitted).
+- **Vector Embeddings**: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
+- **Accreditations**: 45 institutional records in `cf_accreditations`.
+- **Scam Shield**: 32 fake universities and 5 unapproved institutes in `cf_recognition_lists` with statutory warnings.
+- **Registered Sources**: 45 statutory sources in `cf_sources`.

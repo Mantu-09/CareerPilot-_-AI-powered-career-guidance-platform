@@ -34,6 +34,7 @@ import { UserRole } from '../types';
 import {
   cfPublicLimiter,
   cfSuggestLimiter,
+  cfPublicApiLimiter,
   cfCompareLimiter,
   cfShortlistLimiter,
   cfAdminLimiter,
@@ -1008,25 +1009,25 @@ router.post(
 // ── Phase 13: Public Read-Only API for AI Assistants & Researchers ─────────
 router.get(
   ['/public/v1/colleges', '/colleges/public/v1/colleges'],
-  cfPublicLimiter,
+  cfPublicApiLimiter,
   CfLaunchHardeningController.getPublicColleges,
 );
 
 router.get(
   ['/public/v1/colleges/:slugOrId', '/colleges/public/v1/colleges/:slugOrId'],
-  cfPublicLimiter,
+  cfPublicApiLimiter,
   CfLaunchHardeningController.getPublicCollegeDetail,
 );
 
 router.get(
   ['/public/v1/colleges/:slugOrId/cutoffs', '/colleges/public/v1/colleges/:slugOrId/cutoffs'],
-  cfPublicLimiter,
+  cfPublicApiLimiter,
   CfLaunchHardeningController.getPublicCollegeCutoffs,
 );
 
 router.get(
   ['/public/v1/sources', '/colleges/public/v1/sources'],
-  cfPublicLimiter,
+  cfPublicApiLimiter,
   CfLaunchHardeningController.getPublicSources,
 );
 

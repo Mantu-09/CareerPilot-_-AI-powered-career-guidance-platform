@@ -20,6 +20,11 @@ if (allowDevEnv) {
   } else if (fs.existsSync(devEnvRoot)) {
     dotenv.config({ path: devEnvRoot, override: true });
   }
+
+  // When running tests (NODE_ENV=test), isolate carrierpilot_dev by targeting carrierpilot_test
+  if (process.env.NODE_ENV === 'test') {
+    process.env.DB_NAME = process.env.DB_NAME_TEST || 'carrierpilot_test';
+  }
 }
 
 /**
@@ -34,7 +39,7 @@ const postgresConfig: Options = {
   database: process.env.DB_NAME || 'carrierpilot',
   username: process.env.DB_USER || 'postgres',
   password: process.env.DB_PASSWORD || '',
-  logging: isProduction ? false : console.log,
+  logging: isProduction || process.env.NODE_ENV === 'test' ? false : console.log,
   pool: {
     max: isProduction ? 5 : 10,
     min: 0,               // Don't maintain idle connections (they go stale on Render free tier)

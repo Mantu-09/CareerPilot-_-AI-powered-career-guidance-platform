@@ -487,6 +487,7 @@ export abstract class BaseStateAdapter implements IStateCounsellingAdapter {
           rankKind: this.rankKind,
           cutoffMethod: r.cutoffMethod || 'official',
           sourceId: source.id,
+          importRunId: !options?.isDryRun ? importRunId : null,
           verifiedStatus: 'unverified' as const,
           isPreparatory: false,
           rankBasis: 'common_rank' as const,

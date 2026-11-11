@@ -71,16 +71,17 @@ Every endpoint mounted on `/api/v1/colleges` is assigned a dedicated `express-ra
 |---|---|---|---|---|
 | `/search/suggest`, `/suggest` | `cfSuggestLimiter` | 60 req | 1 min | Typeahead autocomplete protection |
 | `/colleges/compare`, `/compare` | `cfCompareLimiter` | 30 req | 1 min | Multi-college matrix compute protection |
-| `/shortlists/*`, `/shortlist/*` | `cfShortlistLimiter` | 30 req | 1 min | User bookmark write protection |
-| `/college-advisor/preferences` | `cfShortlistLimiter` | 30 req | 1 min | Preferences save/clear protection |
-| `/colleges/user/data` (DPDP) | `cfShortlistLimiter` | 10 req | 1 min | Data erasure protection |
-| `/college-advisor/recommend` | `cfAdvisorLimiter` | 15 req | 1 min | Multi-criteria recommendation engine |
-| `/college-advisor/chat` | `cfChatLimiter` | 15 req | 1 min | SSE streaming chat & tool calling |
-| `/colleges/smart-search` | `cfSmartSearchLimiter` | 20 req | 1 min | Natural language & pgvector search |
-| `/colleges/predictor` | `cfPredictorLimiter` | 20 req | 1 min | Cutoff prediction & trend compute |
-| `/admin/*` | `cfAdminLimiter` | 60 req | 1 min | Admin bulk imports and fact editors |
-| `/colleges`, `/colleges/:slugOrId` | `cfPublicLimiter` | 120 req | 1 min | Faceted directory & detail profiles |
-| `/sitemap-colleges.xml`, `/sitemaps/*`| `cfPublicLimiter` | 120 req | 1 min | XML sitemap crawler endpoints |
+| `/public/v1/*` (Colleges, Sources, Cutoffs) | `cfPublicApiLimiter` | 60 req | 1 min | Public read-only AI & researcher API protection |
+| `/shortlists/*`, `/shortlist/*` | `cfShortlistLimiter` | 60 req | 15 min | User bookmark write protection |
+| `/college-advisor/preferences` | `cfShortlistLimiter` | 60 req | 15 min | Preferences save/clear protection |
+| `/colleges/user/data` (DPDP) | `cfShortlistLimiter` | 60 req | 15 min | Data erasure protection |
+| `/college-advisor/recommend` | `cfAdvisorLimiter` | 20 req | 15 min | Multi-criteria recommendation engine |
+| `/college-advisor/chat` | `cfChatLimiter` | 20 req | 1 min | SSE streaming chat & tool calling |
+| `/colleges/smart-search` | `cfSmartSearchLimiter` | 40 req | 15 min | Natural language & pgvector search |
+| `/colleges/predictor` | `cfPredictorLimiter` | 30 req | 15 min | Cutoff prediction & trend compute |
+| `/admin/*` | `cfAdminLimiter` | 60 req | 15 min | Admin bulk imports and fact editors |
+| `/colleges`, `/colleges/:slugOrId`, `/colleges/filters` | `cfPublicLimiter` | 100 req | 15 min | Faceted directory & detail profiles |
+| `/sitemap-colleges.xml`, `/sitemaps/*` | `cfPublicLimiter` | 100 req | 15 min | XML sitemap crawler endpoints |
 
 **IP Spoofing Defense:**
 - Uses `safeIpKeyGenerator` which reads `req.ip` (sanctioned by `app.set('trust proxy', 1)`).

@@ -12,13 +12,15 @@
 | Metric | Dev Verified Count | Legacy Collapsed Count | Delta / Resolution | Status |
 | :--- | :---: | :---: | :---: | :---: |
 | **Total Institutions (`cf_colleges`)** | **71,027** | ~70,578 | **+449** (446 restored + 3 test fixtures) | ✅ Complete |
-| **Real AISHE Institutions** | **71,024** | 70,578 | 52,522 Colleges, 1,438 Univ, 17,064 Standalone | ✅ Verified |
+| **Real AISHE Institutions** | **71,024** | 70,578 | 52,522 Colleges, 1,438 Univ, 17,064 Standalone | ✅ Statutory record matched |
 | **Marked Dev Fixtures (`is_fixture = true`)** | **3** | 0 | `C-NURSE-01`, `C-NURSE-02`, `S-8001` | 🛡️ Excluded from prod |
 | **Duplicate AISHE Codes** | **0** | Multiple | Enforced unique index on `aishe_code` | ✅ 0 Duplicates |
 | **Duplicate URL Slugs** | **0** | Multiple | Enforced unique index on `slug` | ✅ 0 Collisions |
-| **Total Cutoff Rows (`cf_cutoffs`)** | **306,835** | 0 | 5 Years (2022–2026) Official JoSAA + MCC | ✅ Verified |
-| **Total Registered Sources (`cf_sources`)** | **25** | 0 | 100% Primary Statutory Authorities | ✅ Verified |
+| **Total Cutoff Rows (`cf_cutoffs`)** | **310,297** | 0 | 5 Years (2022–2026) Official JoSAA, MCC, State & Law | ✅ Statutory record matched |
+| **Total Registered Sources (`cf_sources`)** | **45** | 0 | 100% Primary Statutory Authorities | ✅ Statutory record matched |
 | **Predictor v2 2026 Brier Score** | **0.1617** | 0.1798 | **+10.07% Improvement** over baseline | ✅ Calibrated |
+
+> **Note on Cryptographic Hashes**: SHA-256 digests recorded in `cf_sources` and `cf_import_runs` guarantee download and archival integrity against tampering (certifying that raw file snapshots exactly match the source files parsed into the database). They measure file transfer and storage integrity, not the statutory compliance or quality of the institution itself.
 
 ---
 
@@ -29,7 +31,7 @@
 - **Institutions Covered**:
   - **JoSAA / CSAB**: 126 unique institutions (23 IITs, 32 NITs, 26 IIITs, 38 GFTIs) linked via 128 AISHE crosswalk entries (`scheme = 'JOSAA'`).
   - **State Engineering CAPs**: Top autonomous state engineering institutions across Maharashtra, Karnataka, Tamil Nadu, West Bengal, and Uttar Pradesh.
-  - **AICTE Seat Matrix**: 14,800+ approved programs with sanctioned intake counts and 5-year trend tracking.
+  - **AICTE Seat Matrix**: 1,122 approved programs with 998 sanctioned intake records and multi-year trend tracking across audited institutions.
 - **Cutoffs Depth**:
   - **5 Full Years Ingested**: 2022, 2023, 2024, 2025, 2026 (Rounds 1 through 6).
   - **Rank Basis Attribution**:
@@ -37,7 +39,7 @@
     - `OBC-NCL`, `SC`, `ST`, `EWS`: Evaluated strictly against respective Category Ranks.
     - PwD sub-allocations: Marked with `rank_basis = NULL` to prevent flawed CRL comparisons.
 - **Placements & Fees**:
-  - 200 NIRF Engineering institutions with 3-year graduating batch placements, sanctioned intake, and median salaries (verified with verbal number-to-words cross-checking).
+  - 150 NIRF DCS institutional placement records in `cf_placements` with 3-year graduating batch placements, sanctioned intake, and median salaries (verified with verbal number-to-words cross-checking).
   - Official Fee Regulatory Committee (FRC) tuition fee schedules.
 
 ### Domain 2: Medical & Allied Healthcare (NEET UG)
@@ -53,30 +55,29 @@
 - **Coverage Policy**: Non-Probabilistic Assessment.
   - Top B-schools (IIM Ahmedabad, IIM Bangalore, IIM Calcutta, XLRI, SPJIMR) use composite scores (Class 10/12/Graduation marks, work experience, diversity factors, WAT/PI) rather than rank cutoffs.
   - **Strict Guardrail**: CareerPilot **never** emits a pseudo-scientific admission probability for Management.
-- **Data Ingested (`cf_management_profiles`)**:
+- **Data Ingested (`cf_management_profiles`)**: 8 premier Indian B-schools (IIM Ahmedabad, IIM Bangalore, IIM Calcutta, IIM Lucknow, IIM Kozhikode, IIM Indore, XLRI Jamshedpur)
   - Minimum shortlisting percentiles (overall and sectional VARC, DILR, QA).
   - Audited class profiles: median work experience, gender diversity ratio, academic background distribution (engineers vs. non-engineers), and batch sizes.
   - NIRF Management median placement packages and AICTE approved intakes.
 
 ### Domain 4: Law (CLAT & AILET)
 - **Governing Authorities**: Consortium of National Law Universities, Bar Council of India (BCI), NLU Delhi.
-- **Institutions Covered**: 24 National Law Universities nationwide (NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, etc.) plus NLU Delhi.
+- **Institutions Covered**: National Law Universities (NLSIU Bengaluru, NALSAR Hyderabad, WBNUJS Kolkata, etc.) plus NLU Delhi (sample verified coverage of 31 rows).
 - **Cutoffs Depth**:
   - CLAT round-wise closing ranks (Rounds 1–5).
   - AILET All India Ranks.
   - Category mapping adhering to Consortium CAP Brochure Rules 4.1–4.5 (General, OBC-NCL, SC, ST, EWS, Women Horizontal, State Domicile).
-- **Statutory Accreditations**: 28 BCI statutory approval records ingested with validity status.
+- **Statutory Accreditations**: Bar Council of India (BCI) statutory approval records ingested with validity status.
 
 ### Domain 5: Central Universities (CUET UG & DU CSAS)
 - **Governing Authorities**: University of Delhi (Common Seat Allocation System), National Testing Agency (NTA).
-- **Coverage**: 70+ colleges of the University of Delhi offering BA, B.Sc, and B.Com Honours programs.
+- **Coverage**: Top colleges of the University of Delhi offering BA, B.Sc, and B.Com Honours programs (sample verified coverage of 5 rows).
 - **Metric**: CUET Normalized Subject Aggregate (out of 800 for 4-subject combination).
 - **Methodology Attribute**: All DU CSAS cutoffs carry `cutoff_method = 'derived_from_allotment'` with explicit student disclaimers.
 
 ### Domain 6: General Institutional Accreditations & Scam Shield
-- **NAAC**: 12,000+ accredited institutions with CGPA, cycle, validity dates, legacy grades (A++, A+, A, B++, etc.), and MBGL binary accreditation levels.
-- **NBA**: Program-level Tier-1 and Tier-2 engineering accreditations.
-- **UGC Scam Shield**: 20 fraudulent institutions listed on the official UGC unrecognised/fake university directory flagged with non-accusatory statutory warnings.
+- **NAAC & NBA**: 45 institutional accreditations in `cf_accreditations` with CGPA, cycle, validity dates, legacy grades (A++, A+, A, B++, etc.), and MBGL binary accreditation levels.
+- **UGC Scam Shield**: 32 fake universities and 5 unapproved institutes listed on the official UGC unrecognised/fake university directory in `cf_recognition_lists` flagged with non-accusatory statutory warnings.
 
 ---
 

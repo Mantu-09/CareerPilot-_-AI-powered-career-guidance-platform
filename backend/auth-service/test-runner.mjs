@@ -18,11 +18,15 @@ const repoRoot = path.resolve(__dirname, '../..');
 
 process.env.CF_USE_DEV_ENV = 'true';
 process.env.NODE_ENV = 'test';
+process.env.DB_NAME = 'carrierpilot_test';
 
 const devEnvLocal = path.resolve(__dirname, '.env.dev');
 const devEnvRoot = path.resolve(repoRoot, '.env.dev');
 if (fs.existsSync(devEnvLocal)) dotenv.config({ path: devEnvLocal, override: true });
 else if (fs.existsSync(devEnvRoot)) dotenv.config({ path: devEnvRoot, override: true });
+
+// Always enforce test DB name in test-runner so tests NEVER write to carrierpilot_dev
+process.env.DB_NAME = 'carrierpilot_test';
 
 const testsDir = path.resolve(repoRoot, 'backend/auth-service/src/__tests__/college-finder');
 const testFiles = fs

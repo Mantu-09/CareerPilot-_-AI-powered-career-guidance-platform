@@ -51,6 +51,29 @@ Before beginning the promotion window, verify that every item on this checklist 
 
 ---
 
+## 2.1 Production Database Connection Architecture: Supabase Connection Pooler (Supavisor)
+
+> [!IMPORTANT]
+> **Connection Mode Protocol:**
+> 1. **DDL Migrations & Database Dumps/Restores (`pg_dump`, `pg_restore`, schema SQL):** MUST run over the **direct connection or session-mode pooler** (Port `5432`). Transaction-mode poolers do not support transactional DDL, session variables, or `pg_restore` locks.
+> 2. **Application Web Traffic (Render Web Service):** MUST connect via the **Supavisor transaction pooler** (Port `6543`) with a small pool (`DB_POOL_MAX=10`, `DB_POOL_MIN=2`).
+
+- **Pooler Host (App Traffic):** `<SUPABASE_POOLER_HOST>` (e.g. `aws-0-<region>.pooler.supabase.com`)
+- **Direct Host (DDL / Migrations):** `<SUPABASE_DIRECT_HOST>` (e.g. `db.<PROJECT_REF>.supabase.co`)
+- **Pooler Port:** `6543` (Transaction mode for Express runtime)
+- **Direct / Session Port:** `5432` (For DDL, schema migrations, and backup/restore)
+- **Database Name:** `<PROD_DB_NAME>` (e.g. `postgres`)
+- **User:** `postgres.<PROJECT_REF>`
+- **SSL:** Enforced (`ssl: { rejectUnauthorized: false }`)
+- **Client Pool Sizing:** Configure `DB_POOL_MAX=10` (range: 5–10) and `DB_POOL_MIN=2` in Render environment settings.
+
+**Rationale:**
+1. Supabase direct connections (`db.<PROJECT_REF>.supabase.co:5432`) have a strict server-level connection limit (`max_connections` ~60 on standard tiers). Multiple Render autoscaling containers, background jobs, and operator sessions quickly cause connection starvation: `FATAL: remaining connection slots are reserved for non-replication superuser connections`.
+2. The Supavisor transaction pooler multiplexes thousands of inbound web requests onto a small pool of warm PostgreSQL backend connections, keeping latency low and preventing pool exhaustion.
+3. Keeping client pool size between 5 and 10 per Render container guarantees that even under traffic spikes or zero-downtime rolling redeploys, PostgreSQL connection headroom is never compromised.
+
+---
+
 ## 3. Maintenance Window Plan
 
 - **Recommended Window**: Off-peak traffic hours (**02:00 AM – 03:30 AM IST** / 20:30 – 22:00 UTC).
@@ -70,14 +93,14 @@ Before beginning the promotion window, verify that every item on this checklist 
 
 ### Phase A: Full Production Backup (MANDATORY)
 
-Execute a full, custom-format compressed backup of the live production database:
+Execute a full, custom-format compressed backup of the live production database over the direct/session connection (port 5432):
 
 ```bash
-# Set production credentials
-export PROD_DB_HOST="REDACTED.pooler.supabase.com"
-export PROD_DB_PORT="6543"
-export PROD_DB_NAME="postgres"
-export PROD_DB_USER="postgres.REDACTED_PROJECT_REF"
+# Set production credentials (use placeholders / environment secrets)
+export PROD_DB_HOST="<SUPABASE_DIRECT_HOST>" # Direct host or session pooler (e.g. db.<PROJECT_REF>.supabase.co)
+export PROD_DB_PORT="5432"
+export PROD_DB_NAME="<PROD_DB_NAME>"
+export PROD_DB_USER="postgres.<PROJECT_REF>"
 
 # Set backup filename with timestamp
 BACKUP_FILE="carrierpilot_prod_full_backup_$(date +%Y%m%d_%H%M%S).dump"
@@ -196,23 +219,33 @@ SELECT
   (SELECT count(*) FROM cf_colleges) AS row_count,
   71024 AS expected_count
 UNION ALL
-SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 306835
+SELECT 'cf_cutoffs', (SELECT count(*) FROM cf_cutoffs), 310297
 UNION ALL
-SELECT 'cf_sources', (SELECT count(*) FROM cf_sources), 25
+SELECT 'cf_sources', (SELECT count(*) FROM cf_sources), 45
 UNION ALL
-SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), (SELECT count(*) FROM cf_programs)
+SELECT 'cf_programs', (SELECT count(*) FROM cf_programs), 1122
 UNION ALL
-SELECT 'cf_rankings', (SELECT count(*) FROM cf_rankings), (SELECT count(*) FROM cf_rankings)
+SELECT 'cf_program_intake_history', (SELECT count(*) FROM cf_program_intake_history), 998
 UNION ALL
-SELECT 'cf_placements', (SELECT count(*) FROM cf_placements), (SELECT count(*) FROM cf_placements)
+SELECT 'cf_college_embeddings', (SELECT count(*) FROM cf_college_embeddings), 328
 UNION ALL
-SELECT 'cf_accreditations', (SELECT count(*) FROM cf_accreditations), (SELECT count(*) FROM cf_accreditations)
+SELECT 'cf_rankings', (SELECT count(*) FROM cf_rankings), 707
 UNION ALL
-SELECT 'cf_management_profiles', (SELECT count(*) FROM cf_management_profiles), (SELECT count(*) FROM cf_management_profiles)
+SELECT 'cf_placements', (SELECT count(*) FROM cf_placements), 150
 UNION ALL
-SELECT 'cf_official_links', (SELECT count(*) FROM cf_official_links), (SELECT count(*) FROM cf_official_links)
+SELECT 'cf_accreditations', (SELECT count(*) FROM cf_accreditations), 45
 UNION ALL
-SELECT 'cf_campus_infrastructure', (SELECT count(*) FROM cf_campus_infrastructure), (SELECT count(*) FROM cf_campus_infrastructure)
+SELECT 'cf_management_profiles', (SELECT count(*) FROM cf_management_profiles), 8
+UNION ALL
+SELECT 'cf_fees', (SELECT count(*) FROM cf_fees), 16
+UNION ALL
+SELECT 'cf_fee_components', (SELECT count(*) FROM cf_fee_components), 68
+UNION ALL
+SELECT 'cf_official_links', (SELECT count(*) FROM cf_official_links), 8
+UNION ALL
+SELECT 'cf_campus_infrastructure', (SELECT count(*) FROM cf_campus_infrastructure), 2
+UNION ALL
+SELECT 'cf_application_deadlines', (SELECT count(*) FROM cf_application_deadlines), 3
 ORDER BY table_name;
 ```
 

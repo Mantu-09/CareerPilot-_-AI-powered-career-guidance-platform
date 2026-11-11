@@ -24,6 +24,10 @@ const testDevEnvRoot = path.join(__dirname, '../../../../.env.dev');
 if (fs.existsSync(testDevEnv)) dotenv.config({ path: testDevEnv, override: true });
 else if (fs.existsSync(testDevEnvRoot)) dotenv.config({ path: testDevEnvRoot, override: true });
 
+if (process.env.NODE_ENV === 'test') {
+  process.env.DB_NAME = process.env.DB_NAME_TEST || 'carrierpilot_test';
+}
+
 import { assertAllowedDb, selectRows } from '../../models/college-finder/db-helpers';
 import {
   queryVectorStore,
@@ -92,7 +96,7 @@ async function main() {
       queryVector: embedding,
       namespace: CF_VECTOR_NAMESPACE_V2,
       limit: 5,
-      threshold: 0.0, // Low threshold to guarantee matching in test fixture
+      threshold: -1.0, // Match all ranked candidates in test fixture
       customSeq: seq,
     });
 
@@ -115,7 +119,18 @@ async function main() {
       rank: null,
       };
 
+    const sample = await selectRows<{ college_id: string }>(
+      seq,
+      `SELECT college_id FROM cf_college_embeddings WHERE namespace = :ns LIMIT 3`,
+      { ns: CF_VECTOR_NAMESPACE_V2 },
+    );
+    const mockVectorCandidates = sample.map((s, idx) => ({
+      college_id: s.college_id,
+      score: 0.9 - idx * 0.1,
+    }));
+
     const result = await executeHybridSearch('Indian Institute of Technology', filters, {
+      mockVectorCandidates,
       limit: 5,
     });
 

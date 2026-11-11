@@ -23,7 +23,7 @@
       - 2024: Rounds 1–5 (54,841 rows loaded; portal only offered Rounds 1–5)
       - 2023: Rounds 1–6 (61,747 rows loaded)
       - 2022: Rounds 1–6 (58,114 rows loaded)
-  - Total cutoffs in database: 306,835 rows, 100% `verified_status = 'unverified'`, `method = 'official_table'`.
+  - Total cutoffs in database: 310,297 rows, 100% `verified_status = 'unverified'`, `method = 'official_table'`.
   - `terms_checked_at`: `null` (unverified terms of service)
   - `robots_allowed`: `unknown` (pending user terms check)
   - Default gating: `CF_JOSAA_FETCH_ENABLED=false` (manual file placement or explicit opt-in only)

@@ -15,7 +15,7 @@ All College Finder endpoints are accessible under both `/api/v1/colleges` (canon
 
 | Policy | Implementation | Rule Guarantee |
 |---|---|---|
-| **Rate Limiting** | `express-rate-limit` with standard HTTP headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`) | Suggest: 60/min; Compare: 30/min; Shortlist: 60/min; Admin: 60/min; General Public: 100/min |
+| **Rate Limiting** | `express-rate-limit` with standard HTTP headers (`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`) | Public Directory & Detail: 100/15min; Suggest: 60/min; Public API (`/public/v1/*`): 60/min; Compare: 30/min; Shortlist: 60/15min; Admin: 60/15min |
 | **Strict Input Validation** | Joi v17 middleware validation on `req.query`, `req.params`, and `req.body` | Strips unknown fields, enforces canonical values, returns structured `400` errors (never unhandled `500`) |
 | **Search Safety** | Automatic regex & SQL wildcards escaping (`%` and `_`) | Prevents wildcards DOS and SQL injection via parameterized queries |
 | **Field Whitelisting** | Public projection excludes internal IDs (`source_id`), audit trails, and review queues | Status = `'hidden'` records are completely excluded from search, suggest, detail, and compare |

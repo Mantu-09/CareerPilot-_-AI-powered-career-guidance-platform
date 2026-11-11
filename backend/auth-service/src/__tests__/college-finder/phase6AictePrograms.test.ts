@@ -11,18 +11,13 @@
  *   7. Semantic / NLQ Search Query Understanding for Branches and Seat Capacities
  */
 
+process.env.CF_USE_DEV_ENV = 'true';
+process.env.NODE_ENV = 'test';
+process.env.DB_NAME = 'carrierpilot_test';
+
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import path from 'path';
-import fs from 'fs';
-import dotenv from 'dotenv';
-
-const devEnvLocal = path.join(__dirname, '../../../.env.dev');
-const devEnvRoot = path.join(__dirname, '../../../../../.env.dev');
-if (fs.existsSync(devEnvLocal)) dotenv.config({ path: devEnvLocal, override: true });
-else if (fs.existsSync(devEnvRoot)) dotenv.config({ path: devEnvRoot, override: true });
-
-import sequelize from '../../config/database';
+import { sequelize } from '../../config/database';
 import { assertAllowedDb, selectRows } from '../../models/college-finder/db-helpers';
 import { parseJosaaSeatMatrixHtml } from '../../services/college-finder/josaaSeatMatrixParser';
 import {

@@ -10,7 +10,7 @@
    - Pre-flight checklist covering DB environment host gates, 1.5 GB disk headroom check, and lock safety.
    - Maintenance window plan (02:00–03:30 AM IST, 45 min total, read-only banner during restore).
    - Exact `pg_dump -Fc` and `pg_restore --clean --if-exists` commands with SHA-256 integrity verification.
-   - Table-by-table row count reconciliation query across all 24 `cf_*` tables (71,024 real colleges, 306,835 cutoffs, 25 sources).
+   - Table-by-table row count reconciliation query across all `cf_*` tables (71,024 real colleges, 310,297 cutoffs, 45 sources).
    - Verification queries: 0 duplicate AISHE codes, 0 duplicate slugs, 0 orphaned foreign keys, 0 dev fixtures promoted.
    - Non-mutating production endpoint smoke test suite.
    - Emergency rollback procedures (single-flag kill switch & pre-promotion dump restoration).
@@ -42,7 +42,7 @@
    - Schema.org JSON-LD Generators: `Dataset` (cutoffs and placement salary series), `FAQPage` (counselling hubs), `EducationalOrganization` (college detail profiles).
    - Dynamic XML Sitemap: `GET /api/v1/colleges/sitemap.xml` generating clean URLs for all indexable institutions and counselling hubs.
    - Standard `llms.txt` and `llms-full.txt` placed at `frontend/public/` describing the platform, sources, neutrality charter, and API access rules for AI crawlers.
-   - Public Read-Only API (`/api/v1/colleges/public/v1/...`): Dedicated rate-limited endpoints (60 req/min) for AI assistants and academic researchers with mandatory attribution header check.
+   - Public Read-Only API (`/api/v1/colleges/public/v1/...`): Dedicated rate-limited endpoints (60 req/min) for AI assistants and academic researchers with attribution requested, not enforced; all responses carry standard `X-Data-Policy` headers.
 
 5. **Concurrency & Performance Load Testing (`loadTest.ts`, Task 5)**:
    - Benchmarked 5 core database operations at 25 concurrent virtual users:
@@ -57,7 +57,17 @@
 
 6. **Security & DPDP Privacy Review (`docs/college-finder/DPDP.md`, Task 6)**:
    - Verified 8-point DPDP compliance checklist: explicit opt-in consent, purpose limitation, ephemeral memory-only scorecard parsing (zero disk storage), PII scrubbing in logs (`[REDACTED_NAME]`, `[REDACTED_APP_NO]`), atomic right to erasure (`DELETE /colleges/user/data`), differential privacy ($N \ge 5$ threshold), grievance officer contact, and 72-hour breach incident protocol.
-   - Rate limiting verified across all route classes.
+   - Rate limiting verified across all route classes:
+     - Public directory & detail: 100 req / 15 min (`cfPublicLimiter`)
+     - Rapid typeahead autocomplete: 60 req / 1 min (`cfSuggestLimiter`)
+     - Public AI/researcher API (`/public/v1/*`): 60 req / 1 min (`cfPublicApiLimiter`)
+     - Multi-college comparison: 30 req / 1 min (`cfCompareLimiter`)
+     - Shortlists, preferences, DPDP: 60 req / 15 min (`cfShortlistLimiter`)
+     - Admin CRUD & bulk tools: 60 req / 15 min (`cfAdminLimiter`)
+     - Advisor recommendations: 20 req / 15 min (`cfAdvisorLimiter`)
+     - Natural language smart search: 40 req / 15 min (`cfSmartSearchLimiter`)
+     - Cutoff predictor: 30 req / 15 min (`cfPredictorLimiter`)
+     - Advisor streaming chat: 20 req / 1 min (`cfChatLimiter`)
    - Dependency audit (`npm audit`) reviewed and documented.
    - Parameterized SQL injection resistance verified.
 
@@ -68,12 +78,16 @@
 
 8. **Comprehensive Audit Report v2 (`docs/college-finder/AUDIT_V2.md`, Task 8)**:
    - Authored complete v2 audit report with honest numbers per academic domain:
-     - **Engineering**: 126 JoSAA institutions, 306,835 cutoffs (5 years 2022–2026), 14,800+ AICTE programs, 200 NIRF DCS placement profiles.
-     - **Medical**: MCC NEET UG AIQ, Central, and Deemed cutoffs with derived-allotment disclaimer.
-     - **Management**: 28 B-school profiles in `cf_management_profiles` with CAT/XAT shortlisting thresholds; strictly zero admission probabilities.
-     - **Law**: 24 NLUs (CLAT) + NLU Delhi (AILET) with 28 BCI statutory approvals.
-     - **Central Universities**: 70+ DU colleges (CUET UG) with derived allotment cutoffs.
-     - **Accreditation**: 12,000+ NAAC entries, NBA program accreditations, 20 UGC fake universities flagged.
+     - **Honest Platform Coverage Summary**:
+       - Total institutions: 71,027 in `cf_colleges` (71,024 statutory records matched + 3 marked dev fixtures).
+       - Cutoffs: 310,297 rows across 5 years (2022–2026); JoSAA/CSAB (126 institutions) and MCC NEET-UG provide full national coverage; State Engineering (MHT-CET, KCET, TNEA, WBJEE, UPTAC), Law (CLAT, AILET), and Central Universities (CUET) represent verified sample coverage (96 total rows).
+       - Programs: 1,122 AICTE/JoSAA approved degree programs with 998 intake records in `cf_program_intake_history`.
+       - Placements: 150 NIRF DCS institutional placement salary profiles in `cf_placements`.
+       - Management: 8 premier B-school class profiles and published shortlisting percentiles in `cf_management_profiles`; strictly zero admission probabilities emitted.
+       - Vector Embeddings: 328 institutions embedded (768-dim) in `cf_college_embeddings` (`college-finder-v2`).
+       - Accreditations: 45 institutional accreditations in `cf_accreditations`.
+       - Statutory Recognition & Scam Shield: 32 fake universities and 5 unapproved institutes in `cf_recognition_lists` with statutory warnings.
+       - Primary Sources: 45 statutory sources registered in `cf_sources`.
 
 ---
 
