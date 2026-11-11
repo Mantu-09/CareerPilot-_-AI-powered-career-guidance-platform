@@ -186,28 +186,60 @@ export async function resolveJosaaInstitute(
     return res;
   }
 
-  // 2. Known campus keywords matching for IITs, NITs, and IIITs
+  // 2. Known campus keywords matching for IITs, NITs, and IIITs (whole-phrase boundary & off-campus safe)
+  const pickValidatedCampusMatch = (
+    rows: Array<{ id: string; name: string }>,
+    aliases: string[],
+    requiredPhraseRegex: RegExp,
+    forbiddenPhraseRegex?: RegExp,
+  ): { id: string; name: string } | null => {
+    const inputIncludesDiu = /\bdiu\b|iiitvicd/i.test(normName);
+    const inputIncludesInternational = /\binternational\b/i.test(normName);
+    const filtered = rows.filter((row) => {
+      const cNorm = normalizeInstituteName(row.name);
+      if (!requiredPhraseRegex.test(cNorm)) return false;
+      if (forbiddenPhraseRegex && forbiddenPhraseRegex.test(cNorm)) return false;
+      if (!inputIncludesInternational && /\binternational\b/.test(cNorm)) return false;
+      if (!inputIncludesDiu && /\bdiu\b|international campus diu/.test(cNorm)) return false;
+      // Alias must appear as word/token boundary in candidate name (unless SQL already filtered IIIT district)
+      return true;
+    });
+    if (filtered.length === 0) return null;
+    // Prefer exact normalized length similarity (closest name length / non-campus suffix)
+    filtered.sort((a, b) => {
+      const na = normalizeInstituteName(a.name);
+      const nb = normalizeInstituteName(b.name);
+      const exactA = aliases.some((al) => new RegExp(`\\b${al.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(na)) ? 0 : 1;
+      const exactB = aliases.some((al) => new RegExp(`\\b${al.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(nb)) ? 0 : 1;
+      if (exactA !== exactB) return exactA - exactB;
+      return Math.abs(na.length - normName.length) - Math.abs(nb.length - normName.length);
+    });
+    return filtered[0];
+  };
+
   if (instType === 'IIT') {
     for (const [campus, aliases] of Object.entries(IIT_CAMPUSES)) {
-      const matchesInput = aliases.some((a) => normName.includes(a));
+      const matchesInput = aliases.some((a) => new RegExp(`\\b${a}\\b`).test(normName));
       if (matchesInput) {
-        const campusMatch = await selectRows<{ id: string; name: string }>(
+        const campusMatches = await selectRows<{ id: string; name: string }>(
           seq,
           `SELECT id, name
            FROM cf_colleges
            WHERE name_normalized LIKE '%indian institute of technology%'
              AND (${aliases.map((_, i) => `name_normalized LIKE :alias${i}`).join(' OR ')})
-           LIMIT 1;`,
+           LIMIT 20;`,
           aliases.reduce((acc, a, i) => ({ ...acc, [`alias${i}`]: `%${a}%` }), {}),
         );
 
-        if (campusMatch.length > 0) {
-          const collegeId = campusMatch[0].id;
-          const collegeName = campusMatch[0].name;
-
+        const picked = pickValidatedCampusMatch(
+          campusMatches,
+          aliases,
+          /\bindian institute of technology\b/,
+        );
+        if (picked) {
           const res: InstituteResolutionResult = {
-            collegeId,
-            collegeName,
+            collegeId: picked.id,
+            collegeName: picked.name,
             confidence: 1.0,
             isResolved: true,
             instituteType: instType,
@@ -220,25 +252,27 @@ export async function resolveJosaaInstitute(
     }
   } else if (instType === 'NIT') {
     for (const [campus, aliases] of Object.entries(NIT_CAMPUSES)) {
-      const matchesInput = aliases.some((a) => normName.includes(a));
+      const matchesInput = aliases.some((a) => new RegExp(`\\b${a}\\b`).test(normName));
       if (matchesInput) {
-        const campusMatch = await selectRows<{ id: string; name: string }>(
+        const campusMatches = await selectRows<{ id: string; name: string }>(
           seq,
           `SELECT id, name
            FROM cf_colleges
            WHERE (name_normalized LIKE '%national institute of technology%' OR name_normalized LIKE '%indian institute of engineering science%')
              AND (${aliases.map((_, i) => `name_normalized LIKE :alias${i}`).join(' OR ')})
-           LIMIT 1;`,
+           LIMIT 20;`,
           aliases.reduce((acc, a, i) => ({ ...acc, [`alias${i}`]: `%${a}%` }), {}),
         );
 
-        if (campusMatch.length > 0) {
-          const collegeId = campusMatch[0].id;
-          const collegeName = campusMatch[0].name;
-
+        const picked = pickValidatedCampusMatch(
+          campusMatches,
+          aliases,
+          /(?:\bnational institute of technology\b|\bindian institute of engineering science and technology\b)/,
+        );
+        if (picked) {
           const res: InstituteResolutionResult = {
-            collegeId,
-            collegeName,
+            collegeId: picked.id,
+            collegeName: picked.name,
             confidence: 1.0,
             isResolved: true,
             instituteType: instType,
@@ -251,25 +285,28 @@ export async function resolveJosaaInstitute(
     }
   } else if (instType === 'IIIT') {
     for (const [campus, aliases] of Object.entries(IIIT_CAMPUSES)) {
-      const matchesInput = aliases.some((a) => normName.includes(a));
+      const matchesInput = aliases.some((a) => new RegExp(`\\b${a}\\b`).test(normName));
       if (matchesInput) {
-        const campusMatch = await selectRows<{ id: string; name: string }>(
+        const campusMatches = await selectRows<{ id: string; name: string }>(
           seq,
           `SELECT id, name
            FROM cf_colleges
-           WHERE (name_normalized LIKE '%information technology%' OR name_normalized LIKE '%iiit%')
+           WHERE (name_normalized LIKE '%indian institute of information technology%' OR name_normalized ~ '\\yiiit\\y')
              AND ((${aliases.map((_, i) => `name_normalized LIKE :alias${i}`).join(' OR ')}) OR (${aliases.map((_, i) => `district ILIKE :alias${i}`).join(' OR ')}))
-           LIMIT 1;`,
+           LIMIT 25;`,
           aliases.reduce((acc, a, i) => ({ ...acc, [`alias${i}`]: `%${a}%` }), {}),
         );
 
-        if (campusMatch.length > 0) {
-          const collegeId = campusMatch[0].id;
-          const collegeName = campusMatch[0].name;
-
+        const picked = pickValidatedCampusMatch(
+          campusMatches,
+          aliases,
+          /(?:\bindian institute of information technology\b|\biiit\b)/,
+          /\beducation india\b|\belectronics and information technology\b/,
+        );
+        if (picked) {
           const res: InstituteResolutionResult = {
-            collegeId,
-            collegeName,
+            collegeId: picked.id,
+            collegeName: picked.name,
             confidence: 1.0,
             isResolved: true,
             instituteType: instType,
@@ -314,33 +351,85 @@ export async function resolveJosaaInstitute(
   const stopLocTokens = new Set([
     'technology', 'institute', 'engineering', 'university', 'central',
     'campus', 'school', 'studies', 'sciences', 'applied', 'national',
-    'india', 'indian', 'off', 'and',
+    'india', 'indian', 'off', 'and', 'oil', 'electronics', 'information',
   ]);
+  const expandLocTokenVariants = (tok: string): string[] => {
+    const map: Record<string, string[]> = {
+      aizawl: ['aizawl', 'aizwal'],
+      aizwal: ['aizawl', 'aizwal'],
+      sonepat: ['sonepat', 'sonipat'],
+      sonipat: ['sonepat', 'sonipat'],
+      bhubaneswar: ['bhubaneswar', 'bhubaneshwar'],
+      bhubaneshwar: ['bhubaneswar', 'bhubaneshwar'],
+      tiruchirappalli: ['tiruchirappalli', 'tiruchirapalli', 'trichy'],
+      tiruchirapalli: ['tiruchirappalli', 'tiruchirapalli', 'trichy'],
+      trichy: ['tiruchirappalli', 'tiruchirapalli', 'trichy'],
+      bathinda: ['bathinda', 'bathhinda'],
+      ropar: ['ropar', 'rupnagar'],
+      rupnagar: ['ropar', 'rupnagar'],
+      aurangabad: ['aurangabad', 'chhatrapati sambhajinagar'],
+      allahabad: ['allahabad', 'prayagraj'],
+      katra: ['katra', 'reasi', 'jammu'],
+      haridwar: ['haridwar', 'hardwar'],
+      kashmir: ['kashmir', 'pulwama', 'srinagar'],
+      rajasthan: ['rajasthan', 'jaipur', 'ajmer'],
+    };
+    return map[tok] || [tok];
+  };
   const distinctiveLocTokens = josaaLocation
     ? josaaLocation.split(' ').filter((t) => t.length >= 4 && !stopLocTokens.has(t))
     : [];
+
+  // Satellite / sub-campus clause check: e.g. "Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar"
+  // or "... Off-Campus ...". Terminal campus/state after ':' or containing campus/off-campus MUST match candidate metadata.
+  const colonIdx = rawName.indexOf(':');
+  const terminalClause =
+    colonIdx >= 0
+      ? normalizeInstituteName(rawName.slice(colonIdx + 1))
+      : /\boff[- ]campus\b|\bextension\b|\bcampus\b/i.test(rawName)
+        ? josaaLocation
+        : '';
+  const terminalLocTokens = terminalClause
+    ? terminalClause.split(' ').filter((t) => t.length >= 4 && !stopLocTokens.has(t))
+    : [];
+
+  const passesLocationAndCampusGuards = (c: {
+    name: string;
+    city?: string | null;
+    district?: string | null;
+    state?: string | null;
+  }): boolean => {
+    const candMeta = normalizeInstituteName(`${c.name} ${c.city || ''} ${c.district || ''} ${c.state || ''}`);
+    if (terminalLocTokens.length > 0) {
+      const hasTerminalOverlap = terminalLocTokens.some((tok) =>
+        expandLocTokenVariants(tok).some((v) => candMeta.includes(v)),
+      );
+      if (!hasTerminalOverlap) return false;
+    }
+    if (distinctiveLocTokens.length > 0) {
+      const hasLocOverlap = distinctiveLocTokens.some((tok) =>
+        expandLocTokenVariants(tok).some((v) => candMeta.includes(v)),
+      );
+      if (!hasLocOverlap) return false;
+    }
+    return true;
+  };
 
   const exactBaseMatches = baseCandidates.filter((c) => {
     const candFullNorm = normalizeInstituteName(c.name);
     if (candFullNorm === normName) return true;
 
-    // If raw JoSAA name carries qualifier/location parts (e.g. "School of Engineering, Tezpur University, Napaam, Tezpur"),
-    // prevent a generic department prefix (like "School of Engineering") from falsely matching an unrelated college
-    // in another university/state (such as "School of Engineering, RK University, Rajkot").
-    if (distinctiveLocTokens.length > 0) {
-      const candMeta = normalizeInstituteName(`${c.name} ${c.city || ''} ${c.district || ''} ${c.state || ''}`);
-      const hasLocOverlap = distinctiveLocTokens.some((tok) => candMeta.includes(tok));
-      if (!hasLocOverlap) return false;
-    }
+    // Never match generic bare first-comma segment like "School of Engineering" without strong location alignment
+    if (!passesLocationAndCampusGuards(c)) return false;
 
     if (candFullNorm === josaaBase) return true;
     const candBase = normalizeInstituteName(c.name.split(/[,:]/)[0]);
-    if (candBase === josaaBase) return true;
+    if (candBase === josaaBase && !isGenericInstitutionName(josaaBase)) return true;
     const words = candFullNorm.split(' ');
     if (words.length > 3 && normalizeInstituteName(words.slice(0, -1).join(' ')) === josaaBase) return true;
     const candLocs = [c.city || '', c.district || '', c.state || ''];
     const stripped = stripCandidateLocation(candFullNorm, candLocs);
-    if (stripped === josaaBase) return true;
+    if (stripped === josaaBase && !isGenericInstitutionName(josaaBase)) return true;
     return false;
   });
 
@@ -385,15 +474,17 @@ export async function resolveJosaaInstitute(
     }
   }
 
-  // 4. Trigram similarity matching against cf_colleges using pg_trgm (threshold >= 0.88 with twin guard)
+  // 4. Trigram similarity matching against cf_colleges using pg_trgm (threshold >= 0.88 with twin + location guards)
   const trgmMatches = await selectRows<{
     id: string;
     name: string;
+    city: string | null;
+    district: string | null;
     state: string;
     sim: number;
   }>(
     seq,
-    `SELECT id, name, state,
+    `SELECT id, name, city, district, state,
             similarity(name_normalized, :normName) AS sim
      FROM cf_colleges
      WHERE name_normalized % :normName
@@ -409,8 +500,9 @@ export async function resolveJosaaInstitute(
     const runnerUpSim = trgmMatches.length > 1 ? Number(trgmMatches[1].sim) : 0;
     const hasSafeMargin = trgmMatches.length === 1 || topSim - runnerUpSim > 0.03;
     const isGeneric = isGenericInstitutionName(normalizeInstituteName(top.name));
+    const locationSafe = passesLocationAndCampusGuards(top);
 
-    if (topSim >= 0.88 && hasSafeMargin && !isGeneric) {
+    if (topSim >= 0.88 && hasSafeMargin && !isGeneric && locationSafe) {
       const res: InstituteResolutionResult = {
         collegeId: top.id,
         collegeName: top.name,

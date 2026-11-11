@@ -409,6 +409,7 @@ export interface PredictorV2ResultItem {
     percent: number | null;
     band: ProbabilityBand;
     band_label: string;
+    frequency_text?: string;
     confidence_level: ConfidenceLevel;
     confidence_score: number;
     how_we_calculated: string;
@@ -469,7 +470,7 @@ export interface PredictorResultItem {
 }
 
 export interface PredictorResponseData {
-  status?: 'available' | 'insufficient_data' | 'profile_fit_only' | 'not_available';
+  status?: 'available' | 'insufficient_data' | 'profile_fit_only' | 'not_available' | 'model_version_mismatch';
   refused?: boolean;
   reason?: string;
   message?: string;
@@ -489,6 +490,10 @@ export interface PredictorResponseData {
     unlikely_count?: number;
     long_shot_count?: number;
     insufficient_data_count?: number;
+    total_safe?: number;
+    total_likely?: number;
+    total_target?: number;
+    total_reach?: number;
     excluded_missing_category_rank?: number;
     excluded_unknown_rank_basis?: number;
     notices?: string[];

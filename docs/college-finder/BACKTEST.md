@@ -1,42 +1,56 @@
 # College Finder — Predictor v2.1 Statistical Backtest & C6 Calibration Report
 
 **Model Version:** `v2.1-calibrated-2026`  
-**Variance Inflation Factor ($k_\sigma$):** `1.55` (tuned strictly on 2024 + 2025; 2026 kept strictly untouched)  
+**Variance Inflation Factor ($k_\sigma$):** `1.55` (production parameters fitted strictly on 2024 + 2025; 2026 kept strictly untouched)  
 **Calibration Method:** 25-quantile Pool-Adjacent-Violators (PAV) monotonic piecewise-linear map fit exclusively on 2024 + 2025 out-of-sample holdouts  
 **Date:** 2026-11-11  
-**Dataset:** Official JoSAA Counselling Data (2022–2026); single-cycle exams (< 2 years, e.g., MCC NEET-UG 2026) are strictly refused automated percentage scoring.  
+**Dataset:** Official JoSAA Counselling Data (2022–2026); all single-cycle or sample-only exams (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) and $< 2$-cycle series (7,096 rows) are strictly refused automated percentages.  
 
 ---
 
-## 1. Executive Summary & 3-Year Pooled Result
+## 1. Honest Out-of-Sample Evaluation (LOYO, Walk-Forward & Untouched 2026)
 
-| Metric | Holdout 2024 (Dev) | Holdout 2025 (Dev) | Holdout 2026 (Untouched) | **3-Year Pooled (2024–2026)** |
-|--------|-------------------:|-------------------:|-------------------------:|------------------------------:|
-| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | 0.1800 | **0.1769** |
-| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) | **0.1716 (+3.00%)** |
-| **Predictor AFTER C6 Brier ($k=1.55$ + PAV)** | **0.1827** (-2.57%) | **0.1594 (+7.67%)** | **0.1578 (+12.30%)** | **0.1659 (+6.24%)** |
-| **80% Interval Coverage (BEFORE -> AFTER)** | 69.7% -> **82.5%** | 60.5% -> **77.6%** | 63.6% -> **81.2%** | 64.4% -> **80.4%** (nominal 80%) |
-| **Expected Calibration Error (ECE: BEFORE -> AFTER)** | 6.77% -> **2.10%** | 7.88% -> **1.80%** | 7.03% -> **3.72%** | — |
+> **Important methodological note:** For the production model (`v2.1-calibrated-2026`, calibrated on 2024 + 2025), **2024 and 2025 "AFTER" metrics are in-sample for calibration**; only **2026 (`+12.30%`, Brier `0.1578` vs Baseline `0.1800`, 80% coverage `81.2%`) is a clean out-of-sample evaluation** of the shipped production weights. Across all three evaluation years, the model **beats the 15% baseline in 2 of 3 years** (2025 and 2026; trails in 2024). Across strict **Leave-One-Year-Out (LOYO)** cross-validation, out-of-sample 3-year Brier improvement is **+5.77%** (`0.1667` vs Baseline `0.1769`, 80% coverage `79.9%`).
 
-- **3-Year Headline Result:** Across **3,10,035** holdout probe evaluations (**28,185** institution-program series, 2024–2026), calibrated Predictor v2.1 achieves a pooled Brier score of **0.1659** vs Baseline **0.1769** (**+6.24%** 3-year improvement; up from +3.00% uncalibrated) and raises empirical 80%-interval coverage from **64.4%** to **80.4%** (vs nominal 80.0%).
+### A. Strictly Out-of-Sample Leave-One-Year-Out (LOYO) & Walk-Forward Results
+
+| Evaluation Protocol | Tuning Set | Held-Out Test Year | Tuned $k_\sigma$ | Model Brier | Baseline Brier | Brier Delta | 80% Coverage |
+|---------------------|------------|-------------------:|------------------:|------------:|---------------:|------------:|-------------:|
+| **LOYO Fold (2024)** | 2025+2026 | 2024 (OOS) | 1.575 | 0.1841 | 0.1781 | **-3.37%** | 83.0% |
+| **LOYO Fold (2025)** | 2024+2026 | 2025 (OOS) | 1.475 | 0.1606 | 0.1726 | **+6.96%** | 75.6% |
+| **LOYO Fold (2026)** | 2024+2025 | 2026 (OOS) | 1.550 | 0.1578 | 0.1800 | **+12.30%** | 81.2% |
+| **LOYO 3-Yr Out-of-Sample Pooled** | Out-of-fold 2024–2026 | 2024–2026 (OOS) | — | **0.1667** | **0.1769** | **+5.77%** | **79.9%** |
+| **Walk-Forward (2024 -> 2025)** | 2024 | 2025 (Causal OOS) | 1.400 | 0.1630 | 0.1726 | **+5.58%** | 73.9% |
+| **Walk-Forward (2024+2025 -> 2026)** | 2024+2025 | 2026 (Causal OOS) | 1.550 | 0.1578 | 0.1800 | **+12.30%** | 81.2% |
+
+### B. Production Model (`v2.1-calibrated-2026`) Per-Year Comparison (BEFORE vs AFTER C6)
+
+| Metric | 2024 (AFTER = In-Sample Cal) | 2025 (AFTER = In-Sample Cal) | **2026 (Clean Out-of-Sample)** |
+|--------|-----------------------------:|-----------------------------:|-------------------------------:|
+| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | **0.1800** |
+| **BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) |
+| **AFTER C6 Brier ($k=1.55$ + PAV)** | 0.1827 (-2.57%) [in-sample cal] | 0.1594 (+7.67%) [in-sample cal] | **0.1578 (+12.30%)** |
+| **80% Interval Coverage (BEFORE -> AFTER)** | 69.7% -> **82.5%** | 60.5% -> **77.6%** | 63.6% -> **81.2%** |
+| **Expected Calibration Error (BEFORE -> AFTER)** | 6.77% -> 2.10% | 7.88% -> 1.80% | 7.03% -> **3.72%** |
 
 ---
 
-## 2. Calibrated Reach / Target / Safe Band Thresholds (Empirical Admit Rates)
+## 2. Calibrated Reach / Target / Likely / Safe Thresholds (Empirical Admit Rates)
 
-Thresholds were selected directly from the calibrated reliability distribution across 2024–2025 development holdouts and validated on untouched 2026:
+Marginal `[85%, 90%)` achieves **88.0%** observed admission on 2024–2025 development data (**88.8%** 3-year; **90.3%** clean 2026 OOS), while `[80%, 85%)` drops to **82.5%** Dev / **83.7%** 3-year. Accordingly, **Safe** starts at **`>= 85%`** (**92.9%** overall observed admit rate; **94.5%** clean 2026 OOS) — and the **`60%–84%`** group is separated as **Likely** (**74.6%** overall observed admit rate; **76.2%** clean 2026 OOS) rather than labeled "Safe":
 
-| Bucket | Calibrated Threshold | UI Sub-Bands | 3-Year Probes ($N$) | Mean Predicted $P$ | **Observed Admit Rate** |
-|--------|----------------------|--------------|--------------------:|-------------------:|------------------------:|
-| **Safe** | `P >= 60% (Very Likely + Likely)` | Very Likely (>=85%), Likely (60–84%) | 1,36,545 | 80.8% | **81.7%** |
-| **Target** | `35% <= P < 60% (Borderline)` | Borderline (35–59%) | 57,791 | 47.1% | **49.5%** |
-| **Reach** | `P < 35% (Unlikely + Long Shot)` | Unlikely (15–34%), Long Shot (<15%) | 1,15,699 | 20.5% | **21.4%** |
+| Tier | Calibrated Probability Range | Frequency Framing in UI | 3-Year Probes ($N$) | Mean Predicted $P$ | **Observed Admit Rate** |
+|------|------------------------------|-------------------------|--------------------:|-------------------:|------------------------:|
+| **Safe** | `P >= 85% (about 9 in 10 admitted; >= 85% marginal [85-90%) = 88.8%)` | About 9 in 10 similar past cases were admitted | 52,813 | 92.0% | **92.9%** |
+| **Likely** | `60% <= P < 85% (about 7-8 in 10 admitted)` | About 7–8 in 10 similar past cases were admitted | 83,732 | 73.8% | **74.6%** |
+| **Target** | `35% <= P < 60% (Borderline — about 5 in 10 admitted)` | About 5 in 10 similar past cases were admitted | 57,791 | 47.1% | **49.5%** |
+| **Reach** | `P < 35% (Unlikely + Long Shot — about 2 in 10 admitted)` | About 2 in 10 similar past cases were admitted (Unlikely 26.1%, Long Shot 8.1%) | 1,15,699 | 20.5% | **21.4%** |
 
 ---
 
-## 3. All Three Holdout Years — Before vs After C6 Calibration Decile Tables
+## 3. All Three Evaluation Years — Before vs After C6 Calibration Decile Tables
 
-### Year 2024 (Tuning Set) — 8,569 series, 94,259 probes
+### Year 2024 (AFTER = In-Sample Calibration (see LOYO table above for clean out-of-sample test)) — 8,569 series, 94,259 probes
 - **BEFORE C6:** Brier **0.1882** (Base 0.1781, -5.71%) | 80% Coverage: **69.7%** | ECE: **6.77%**
 - **AFTER  C6:** Brier **0.1827** (Base 0.1781, -2.57%) | 80% Coverage: **82.5%** | ECE: **2.10%**
 
@@ -68,7 +82,7 @@ Thresholds were selected directly from the calibrated reliability distribution a
 | **80%–90%** | 12,646 | 84.5% | 86.7% | **2.2%** |
 | **90%–100%** | 4,821 | 92.6% | 92.7% | **0.1%** |
 
-### Year 2025 (Tuning Set) — 9,439 series, 1,03,829 probes
+### Year 2025 (AFTER = In-Sample Calibration (see LOYO table above for clean out-of-sample test)) — 9,439 series, 1,03,829 probes
 - **BEFORE C6:** Brier **0.1669** (Base 0.1726, +3.32%) | 80% Coverage: **60.5%** | ECE: **7.88%**
 - **AFTER  C6:** Brier **0.1594** (Base 0.1726, +7.67%) | 80% Coverage: **77.6%** | ECE: **1.80%**
 
@@ -100,7 +114,7 @@ Thresholds were selected directly from the calibrated reliability distribution a
 | **80%–90%** | 12,081 | 84.8% | 83.0% | **1.8%** |
 | **90%–100%** | 15,831 | 94.3% | 94.2% | **0.1%** |
 
-### Year 2026 (Evaluation Holdout — Strictly Untouched During Tuning) — 10,177 series, 1,11,947 probes
+### Year 2026 (Clean Out-of-Sample Evaluation Holdout) — 10,177 series, 1,11,947 probes
 - **BEFORE C6:** Brier **0.1620** (Base 0.1800, +9.99%) | 80% Coverage: **63.6%** | ECE: **7.03%**
 - **AFTER  C6:** Brier **0.1578** (Base 0.1800, +12.30%) | 80% Coverage: **81.2%** | ECE: **3.72%**
 
@@ -134,6 +148,6 @@ Thresholds were selected directly from the calibrated reliability distribution a
 
 ---
 
-## 4. Safety & Refusal Policy for Single-Cycle Exams (< 2 Years, e.g. NEET-UG)
+## 4. Safety & Refusal Policy (Incomplete Exams & Insufficient Series)
 
-Series and exams with $< 2$ distinct historical counselling cycles (including all 1,270 allotment-derived MCC `NEET-UG` 2026 rows) are flagged `insufficient_data`. The predictor API returns `status: "insufficient_data", refused: true` with **zero probabilities, zero percentages, and zero Safe/Target/Reach buckets**.
+Every exam without multi-year full national coverage (including `NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, and `UPTAC`) and every $< 2$-cycle series (7,096 `insufficient_data` rows in `cf_cutoff_model_params`) returns `status: "insufficient_data", refused: true` with **zero probabilities, zero percentages, and zero Safe/Likely/Target/Reach buckets**. In addition, runtime service calls verify DB `cf_cutoff_model_params` metadata against compiled model constants (`model_version`, `variance_inflation_factor`, `calibration_checksum`) and refuse to serve odds (HTTP 503 `model_version_mismatch`) on any mismatch.

@@ -448,6 +448,7 @@ export function validatePublicContentAgainstDb(
     assertForbidden(file, 'No stale 2016 cutoff range claim', content, /2016\s*[–\-\/]\s*202[46]/);
     assertForbidden(file, 'No "verified" label on MCC/allotment-derived rows', content, /\bMCC\b[^\n.]*\bverified\b|\bverified\b[^\n.]*\bderived_from_allotment\b/i);
     assertForbidden(file, 'No stale +10.07% / 10.1% headline claim', content, /\+?10\.07%|\+?10\.1%\s+(?:improvement|Brier)/i);
+    assertForbidden(file, 'No partially in-sample +6.24% pooled headline claim', content, /\+?6\.24%|81\.7%\s*\(Safe/i);
     assertForbidden(file, 'No stale 0.1617 / 63.9% pre-C6 Brier claim', content, /0\.1617|63\.9%/);
 
     if (file === 'frontend/public/llms.txt' || file === 'frontend/public/llms-full.txt') {

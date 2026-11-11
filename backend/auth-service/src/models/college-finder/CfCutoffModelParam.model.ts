@@ -22,13 +22,15 @@ export interface CfCutoffModelParamAttributes {
   confidenceLevel: string;
   lastYearClosingRank: number | null;
   intakeSeats: number | null;
+  varianceInflationFactor: number | null;
+  calibrationChecksum: string | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
 type CfCutoffModelParamCreationAttributes = Optional<
   CfCutoffModelParamAttributes,
-  'id' | 'isShrunk' | 'lastYearClosingRank' | 'intakeSeats' | 'createdAt' | 'updatedAt'
+  'id' | 'isShrunk' | 'lastYearClosingRank' | 'intakeSeats' | 'varianceInflationFactor' | 'calibrationChecksum' | 'createdAt' | 'updatedAt'
 >;
 
 export class CfCutoffModelParam
@@ -54,6 +56,8 @@ export class CfCutoffModelParam
   declare confidenceLevel: string;
   declare lastYearClosingRank: number | null;
   declare intakeSeats: number | null;
+  declare varianceInflationFactor: number | null;
+  declare calibrationChecksum: string | null;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 }
@@ -86,6 +90,8 @@ CfCutoffModelParam.init(
     confidenceLevel: { type: DataTypes.STRING(30), allowNull: false, field: 'confidence_level' },
     lastYearClosingRank: { type: DataTypes.INTEGER, allowNull: true, field: 'last_year_closing_rank' },
     intakeSeats: { type: DataTypes.INTEGER, allowNull: true, field: 'intake_seats' },
+    varianceInflationFactor: { type: DataTypes.DOUBLE, allowNull: true, field: 'variance_inflation_factor' },
+    calibrationChecksum: { type: DataTypes.STRING(64), allowNull: true, field: 'calibration_checksum' },
   },
   {
     sequelize,

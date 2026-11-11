@@ -6,21 +6,25 @@
  *   • Scale sigma: historical residual variance with empirical Bayes shrinkage + variance inflation (k = 1.55)
  *   • Monotonic empirical PAV isotonic calibration map fit strictly on 2024–2025 holdout cycles
  *   • Strictly monotonic CDF + calibration: better rank NEVER lowers probability
- *   • Discrete calibrated probability bands & empirically validated Safe/Target/Reach thresholds:
- *       - Safe (>= 60%; empirical 3-year admit rate 81.7%):
- *           Very likely (>= 85%), Likely (60% <= P < 85%)
+ *   • Discrete calibrated probability bands & empirically validated strategy tiers:
+ *       - Safe (>= 85%; marginal [85%, 90%) = 88.0% Dev / 88.8% 3-yr / 90.3% 2026 OOS; overall >= 85% = 92.9%):
+ *           Safe (>= 85%) — more than 9 in 10 similar past cases were admitted
+ *       - Likely (60%–84%; empirical 3-year admit rate 74.6%, 2026 OOS 76.2%):
+ *           Likely (60%–84%) — about 7–8 in 10 similar past cases were admitted
  *       - Target (35%–59%; empirical 3-year admit rate 49.5%):
- *           Borderline (35% <= P < 60%)
+ *           Borderline (35%–59%) — about 5 in 10 similar past cases were admitted
  *       - Reach (< 35%; empirical 3-year admit rate 21.4%):
- *           Unlikely (15% <= P < 35%), Long shot (< 15%)
+ *           Unlikely (15%–34%; ~1 in 4 admitted), Long shot (< 15%; < 1 in 10 admitted)
  *       - If < 2 years data: 'insufficient_data' (refused, never a percentage)
  */
+
+import { createHash } from 'crypto';
 
 export const CURRENT_MODEL_VERSION = 'v2.1-calibrated-2026';
 
 /**
  * Variance inflation factor tuned strictly on 2024+2025 holdout cycles (2026 kept untouched).
- * Raises 80% prediction interval coverage from 64.9% (2024–2025) to 79.9% (81.3% on 2026 untouched).
+ * Raises 80% prediction interval coverage from 64.9% (2024–2025) to 79.9% (81.2% on 2026 untouched).
  */
 export const VARIANCE_INFLATION_FACTOR = 1.55;
 
@@ -84,6 +88,63 @@ export function calibrateProbability(rawProbability: number): number {
 export type ProbabilityBand = 'very_likely' | 'likely' | 'borderline' | 'unlikely' | 'long_shot' | 'insufficient_data';
 export type ConfidenceLevel = 'high' | 'medium' | 'low' | 'insufficient_data';
 
+export interface ModelSpecSignature {
+  modelVersion: string;
+  varianceInflationFactor: number;
+  calibrationKnots: ReadonlyArray<{ x: number; y: number }>;
+}
+
+export const CURRENT_MODEL_SPEC: ModelSpecSignature = {
+  modelVersion: CURRENT_MODEL_VERSION,
+  varianceInflationFactor: VARIANCE_INFLATION_FACTOR,
+  calibrationKnots: CALIBRATION_KNOTS,
+};
+
+/**
+ * Deterministic SHA-256 checksum tying code constants (modelVersion, VARIANCE_INFLATION_FACTOR, CALIBRATION_KNOTS)
+ * to cf_cutoff_model_params rows stored in PostgreSQL.
+ */
+export function computeModelParamsChecksum(spec: ModelSpecSignature = CURRENT_MODEL_SPEC): string {
+  const canonical = JSON.stringify({
+    modelVersion: spec.modelVersion,
+    varianceInflationFactor: Number(spec.varianceInflationFactor.toFixed(6)),
+    calibrationKnots: spec.calibrationKnots.map((k) => ({
+      x: Number(k.x.toFixed(6)),
+      y: Number(k.y.toFixed(6)),
+    })),
+  });
+  return createHash('sha256').update(canonical).digest('hex');
+}
+
+export const EXPECTED_MODEL_CHECKSUM = computeModelParamsChecksum(CURRENT_MODEL_SPEC);
+
+export class ModelVersionMismatchError extends Error {
+  public readonly statusCode = 503;
+  public readonly code = 'model_version_mismatch';
+  constructor(message: string) {
+    super(message);
+    this.name = 'ModelVersionMismatchError';
+  }
+}
+
+export function getFrequencyDescription(band: ProbabilityBand): string {
+  switch (band) {
+    case 'very_likely':
+      return 'about 9 in 10 similar past cases were admitted';
+    case 'likely':
+      return 'about 7–8 in 10 similar past cases were admitted';
+    case 'borderline':
+      return 'about 5 in 10 similar past cases were admitted';
+    case 'unlikely':
+      return 'about 1 in 4 similar past cases were admitted';
+    case 'long_shot':
+      return 'fewer than 1 in 10 similar past cases were admitted';
+    case 'insufficient_data':
+    default:
+      return 'not enough historical data — automated odds withheld';
+  }
+}
+
 export interface HistoricalDataPoint {
   year: number;
   closingRank: number;
@@ -105,10 +166,11 @@ export interface ModelFitParameters {
 }
 
 export interface AdmissionProbability {
-  probability: number; // 0.0 to 1.0 (or null if insufficient data)
-  probabilityPercent: number | null; // e.g. 75
+  probability: number; // 0.0 to 1.0
+  probabilityPercent: number | null; // e.g. 75 (null when insufficient_data)
   probabilityBand: ProbabilityBand;
   bandLabel: string;
+  frequencyText: string;
   confidenceLevel: ConfidenceLevel;
   confidenceScore: number;
   howWeCalculated: string;
@@ -400,11 +462,13 @@ export function calculateAdmissionProbability(
   rankLabel: string = 'Rank',
 ): AdmissionProbability {
   if (params.dataPointsCount < 2 || params.confidenceLevel === 'insufficient_data') {
+    const frequencyText = getFrequencyDescription('insufficient_data');
     return {
       probability: 0,
       probabilityPercent: null,
       probabilityBand: 'insufficient_data',
       bandLabel: 'Insufficient Historical Data',
+      frequencyText,
       confidenceLevel: 'insufficient_data',
       confidenceScore: params.confidenceScore,
       howWeCalculated: 'Fewer than 2 counselling cycles available. Official regulatory rules require withholding automated predictions when data is insufficient.',
@@ -413,11 +477,13 @@ export function calculateAdmissionProbability(
   }
 
   if (!rank || rank <= 0) {
+    const frequencyText = getFrequencyDescription('long_shot');
     return {
       probability: 0,
       probabilityPercent: null,
       probabilityBand: 'long_shot',
-      bandLabel: 'Long shot (< 15%)',
+      bandLabel: 'Reach — Long shot (< 15%)',
+      frequencyText,
       confidenceLevel: params.confidenceLevel,
       confidenceScore: params.confidenceScore,
       howWeCalculated: 'Invalid rank provided.',
@@ -429,42 +495,46 @@ export function calculateAdmissionProbability(
   const z = (logRank - params.muLog) / params.sigmaLog;
   const rawP = 1.0 - normalCdf(z);
 
-  // Apply empirical PAV isotonic calibration map (fit on 2024–2025 holdouts)
+  // Apply empirical PAV isotonic calibration map (fit strictly on 2024–2025 holdouts)
   const clampedP = calibrateProbability(rawP);
   const roundedPercent = Math.round(clampedP * 100);
 
-  // Band classification
+  // Calibrated band classification:
+  // Safe starts at >= 85% (lowest existing cutoff band hitting >= ~88% marginal [85–90%: 88.0% Dev / 88.8% 3-yr / 90.3% OOS26], 92.9% combined >=85%).
+  // Likely covers 60–84% (74.6% 3-yr / 76.2% OOS26) — separated from Safe so 60–84% is never mislabeled Safe.
   let probabilityBand: ProbabilityBand;
   let bandLabel: string;
 
   if (clampedP >= 0.85) {
     probabilityBand = 'very_likely';
-    bandLabel = 'Very likely (>= 85%)';
+    bandLabel = 'Safe (>= 85%)';
   } else if (clampedP >= 0.60) {
     probabilityBand = 'likely';
     bandLabel = 'Likely (60-84%)';
   } else if (clampedP >= 0.35) {
     probabilityBand = 'borderline';
-    bandLabel = 'Borderline (35-59%)';
+    bandLabel = 'Target — Borderline (35-59%)';
   } else if (clampedP >= 0.15) {
     probabilityBand = 'unlikely';
-    bandLabel = 'Unlikely (15-34%)';
+    bandLabel = 'Reach — Unlikely (15-34%)';
   } else {
     probabilityBand = 'long_shot';
-    bandLabel = 'Long shot (< 15%)';
+    bandLabel = 'Reach — Long shot (< 15%)';
   }
 
+  const frequencyText = getFrequencyDescription(probabilityBand);
   const medianProjected = Math.round(Math.exp(params.muLog));
   const formattedRank = rank.toLocaleString('en-IN');
   const formattedMedian = medianProjected.toLocaleString('en-IN');
 
-  const howWeCalculated = `Your ${rankLabel} ${formattedRank} is evaluated against a projected median closing rank of ${formattedMedian} (calibrated volatility sigma ${params.sigmaLog.toFixed(2)}, trend ${(params.trendLog * 100).toFixed(1)}%/yr over ${params.dataPointsCount} cycles with empirical PAV calibration), yielding an estimated admission probability of ${roundedPercent}%.`;
+  const howWeCalculated = `Your ${rankLabel} ${formattedRank} vs projected median closing rank ${formattedMedian} (volatility sigma ${params.sigmaLog.toFixed(2)}, trend ${(params.trendLog * 100).toFixed(1)}%/yr over ${params.dataPointsCount} cycles, PAV-calibrated): ${frequencyText} (~${roundedPercent}% calibrated estimate).`;
 
   return {
     probability: clampedP,
     probabilityPercent: roundedPercent,
     probabilityBand,
     bandLabel,
+    frequencyText,
     confidenceLevel: params.confidenceLevel,
     confidenceScore: params.confidenceScore,
     howWeCalculated,

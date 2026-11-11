@@ -22,9 +22,15 @@ CREATE TABLE IF NOT EXISTS cf_cutoff_model_params (
   confidence_level VARCHAR(30) NOT NULL, -- 'high', 'medium', 'low', 'insufficient_data'
   last_year_closing_rank INT,
   intake_seats INT,
+  variance_inflation_factor DOUBLE PRECISION,
+  calibration_checksum VARCHAR(64),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE cf_cutoff_model_params
+  ADD COLUMN IF NOT EXISTS variance_inflation_factor DOUBLE PRECISION,
+  ADD COLUMN IF NOT EXISTS calibration_checksum VARCHAR(64);
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_cf_model_params_key ON cf_cutoff_model_params (
   model_version, college_id, program_name_raw, exam_code, quota, seat_type, gender_pool, round
@@ -40,4 +46,8 @@ CREATE INDEX IF NOT EXISTS idx_cf_model_params_lookup ON cf_cutoff_model_params 
 
 CREATE INDEX IF NOT EXISTS idx_cf_model_params_confidence ON cf_cutoff_model_params (
   confidence_level
+);
+
+CREATE INDEX IF NOT EXISTS idx_cf_model_params_version_sig ON cf_cutoff_model_params (
+  model_version, variance_inflation_factor, calibration_checksum
 );

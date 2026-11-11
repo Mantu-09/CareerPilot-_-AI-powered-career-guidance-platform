@@ -665,9 +665,15 @@ export async function runCfBootstrap(seq: Sequelize): Promise<void> {
        confidence_level VARCHAR(30) NOT NULL,
        last_year_closing_rank INT,
        intake_seats INT,
+       variance_inflation_factor DOUBLE PRECISION,
+       calibration_checksum VARCHAR(64),
        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
      );`);
+  await safeExec(seq, 'cf_cutoff_model_params_sig_cols',
+    `ALTER TABLE cf_cutoff_model_params
+       ADD COLUMN IF NOT EXISTS variance_inflation_factor DOUBLE PRECISION,
+       ADD COLUMN IF NOT EXISTS calibration_checksum VARCHAR(64);`);
   await safeExec(seq, 'idx_cf_model_params_key',
     `CREATE UNIQUE INDEX IF NOT EXISTS idx_cf_model_params_key ON cf_cutoff_model_params (
        model_version, college_id, program_name_raw, exam_code, quota, seat_type, gender_pool, round
@@ -678,6 +684,8 @@ export async function runCfBootstrap(seq: Sequelize): Promise<void> {
     'CREATE INDEX IF NOT EXISTS idx_cf_model_params_lookup ON cf_cutoff_model_params(model_version, exam_code, round);');
   await safeExec(seq, 'idx_cf_model_params_confidence',
     'CREATE INDEX IF NOT EXISTS idx_cf_model_params_confidence ON cf_cutoff_model_params(confidence_level);');
+  await safeExec(seq, 'idx_cf_model_params_version_sig',
+    'CREATE INDEX IF NOT EXISTS idx_cf_model_params_version_sig ON cf_cutoff_model_params(model_version, variance_inflation_factor, calibration_checksum);');
 
   // ── Phase 5: Counselling Copilot tables ──────────────────────────────────
   await safeExec(seq, 'cf_counselling_profiles_table',

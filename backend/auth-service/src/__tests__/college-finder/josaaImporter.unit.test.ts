@@ -413,5 +413,108 @@ describe('JoSAA Ingestion Unit Tests (Phase 2)', () => {
       assert.equal(res.isResolved, false, 'Tezpur University must NOT resolve to RK University Rajkot');
       assert.equal(res.collegeId, null);
     });
+
+    it('rejects NIT campus_keyword substring collision with Sine International Institute of Technology,Jaipur', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+      clearResolutionCache();
+
+      const mockSeq: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges') && sqlText.includes('national institute of technology')) {
+            return [
+              { id: 'bad-sine', name: 'Sine International Institute of Technology,Jaipur', name_normalized: 'sine international institute of technology jaipur', state: 'rajasthan', district: 'Jaipur', city: null },
+              { id: 'good-mnit', name: 'Malviya National Institute of Technology, Jaipur', name_normalized: 'malviya national institute of technology jaipur', state: 'rajasthan', district: 'Jaipur', city: null },
+            ];
+          }
+          return [];
+        },
+      };
+
+      const res = await resolveJosaaInstitute('Malaviya National Institute of Technology Jaipur', mockSeq);
+      assert.equal(res.isResolved, true);
+      assert.equal(res.collegeId, 'good-mnit');
+      assert.equal(res.collegeName, 'Malviya National Institute of Technology, Jaipur');
+    });
+
+    it('rejects IIIT campus_keyword collisions (IIITM EDUCATION INDIA, NIELIT Agartala, Vadodara Diu)', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+
+      clearResolutionCache();
+      const seqGwalior: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges') && sqlText.includes('information technology')) {
+            return [
+              { id: 'bad-iiitm-edu', name: 'IIITM EDUCATION INDIA', name_normalized: 'iiitm education india', state: 'madhya pradesh', district: 'Gwalior', city: null },
+              { id: 'good-iiitm', name: 'Atal Bihari Vajpayee Indian Institute of Information Technology and Management, Gwalior', name_normalized: 'atal bihari vajpayee indian institute of information technology and management gwalior', state: 'madhya pradesh', district: 'Gwalior', city: null },
+            ];
+          }
+          return [];
+        },
+      };
+      const resGwalior = await resolveJosaaInstitute('Atal Bihari Vajpayee Indian Institute of Information Technology & Management Gwalior', seqGwalior);
+      assert.equal(resGwalior.collegeId, 'good-iiitm');
+
+      clearResolutionCache();
+      const seqVadodara: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges') && sqlText.includes('information technology')) {
+            return [
+              { id: 'bad-diu', name: 'INDIAN INSTITUTE OF INFORMATION TECHNOLOGY VADODARA INTERNATIONAL CAMPUS DIU', name_normalized: 'indian institute of information technology vadodara international campus diu', state: 'daman', district: 'Diu', city: null },
+              { id: 'good-vadodara', name: 'Indian Institute of Information Technology, Vadodara', name_normalized: 'indian institute of information technology vadodara', state: 'gujarat', district: 'Vadodara', city: null },
+            ];
+          }
+          return [];
+        },
+      };
+      const resVad = await resolveJosaaInstitute('Indian Institute of Information Technology(IIIT), Vadodara, Gujrat', seqVadodara);
+      assert.equal(resVad.collegeId, 'good-vadodara');
+
+      clearResolutionCache();
+      const seqAgartala: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges') && sqlText.includes('information technology')) {
+            return [
+              { id: 'bad-nielit', name: 'NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY, AGARTALA', name_normalized: 'national institute of electronics and information technology agartala', state: 'tripura', district: 'West Tripura', city: null },
+            ];
+          }
+          return [];
+        },
+      };
+      const resAg = await resolveJosaaInstitute('Indian Institute of Information Technology, Agartala', seqAgartala);
+      assert.notEqual(resAg.collegeId, 'bad-nielit');
+    });
+
+    it('rejects Rule 3 off-campus colon clause (ICT Mumbai: Odisha Campus -> ICT Mumbai) and Rule 4 cross-city trgm match', async () => {
+      const { resolveJosaaInstitute, clearResolutionCache } = require('../../services/college-finder/josaaInstituteResolver');
+
+      clearResolutionCache();
+      const seqIct: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges')) {
+            return [
+              { id: 'ict-mumbai', name: 'Institute of Chemical Technology, Mumbai', name_normalized: 'institute of chemical technology mumbai', state: 'maharashtra', district: 'Mumbai', city: null, sim: 0.72 },
+            ];
+          }
+          return [];
+        },
+      };
+      const resIct = await resolveJosaaInstitute('Institute of Chemical Technology, Mumbai: Indian Oil Odisha Campus, Bhubaneswar', seqIct);
+      assert.equal(resIct.isResolved, false, 'Odisha Bhubaneswar off-campus must NOT resolve to ICT Mumbai');
+      assert.equal(resIct.collegeId, null);
+
+      clearResolutionCache();
+      const seqNielit: any = {
+        query: async (sqlText: string) => {
+          if (sqlText.includes('FROM cf_colleges') && sqlText.includes('AS sim')) {
+            return [
+              { id: 'nielit-ajmer', name: 'NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY, AJMER', state: 'rajasthan', district: 'Kekri', city: null, sim: 0.91 },
+            ];
+          }
+          return [];
+        },
+      };
+      const resNielit = await resolveJosaaInstitute('National Institute of Electronics and Information Technology, Calicut', seqNielit);
+      assert.equal(resNielit.isResolved, false, 'Rule 4 trgm_similarity must reject high prefix score when city/state conflicts');
+    });
   });
 });

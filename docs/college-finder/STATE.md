@@ -33,7 +33,7 @@
      3. **Zero Sponsored Placement**: Choice lists follow open mathematical expected-utility equations.
      4. **Audited Primary Sources**: Every cutoff links to its verified authority and SHA-256 document checksum.
    - Complete statutory source & license table (AISHE, JoSAA, MCC, NIRF, AICTE, NAAC, NBA, CLAT) with required attributions.
-   - Predictor v2.1 C6 calibrated backtest accuracy metrics (0.1659 3-year pooled Brier score [+6.24% improvement over 0.1769 baseline; untouched 2026 holdout: 0.1578, +12.30%], 80.4% empirical 80%-interval coverage).
+   - Predictor v2.1 honest out-of-sample backtest accuracy metrics (LOYO 3-year out-of-sample Brier score 0.1667 [+5.77% vs 0.1769 baseline, 79.9% coverage]; clean untouched 2026 out-of-sample holdout: 0.1578 [+12.30%], 81.2% coverage; beats baseline in 2 of 3 years; 2024/2025 production after-calibration numbers are in-sample).
    - Public corrections log of audited deduplication and catalog reconciliations.
    - Statutory DPDP grievance contact (`grievance@careerpilot.in`).
 
@@ -329,7 +329,7 @@
    - Phase 10 test suite: `phase10LawManagementCentral.test.ts` &rarr; **14/14 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **456/456 tests passed (100% GREEN)**.
    - Frontend TypeScript compilation check: `npx tsc -p frontend/tsconfig.json --noEmit` &rarr; **0 errors (100% GREEN)**.
-   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (C6 calibrated 3-year pooled Brier improvement +6.24%; untouched 2026: +12.30%).
+   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.77%; walk-forward 2024&rarr;2025 +5.58%, 2024+2025&rarr;2026 clean OOS +12.30%; beats baseline in 2 of 3 years).
 
 ---
 
@@ -401,7 +401,7 @@
 7. **Test Suite & Verification**:
    - Phase 9 test suite: `phase9StateAdapters.test.ts` &rarr; **26/26 tests passed (100% GREEN)**.
    - Full test runner: `node backend/auth-service/test-runner.mjs` &rarr; **442/442 tests passed (100% GREEN)**.
-   - Temporal walk-forward backtest harness: `runBacktest.ts` &rarr; **Passed across holdouts 2024, 2025, 2026** (C6 calibrated 3-year pooled Brier improvement +6.24%; untouched 2026: +12.30%).
+   - Temporal walk-forward & LOYO backtest harness: `runBacktest.ts` &rarr; **Passed across 2024, 2025, 2026** (LOYO OOS +5.77%; walk-forward 2024&rarr;2025 +5.58%, 2024+2025&rarr;2026 clean OOS +12.30%; beats baseline in 2 of 3 years).
 
 ---
 
@@ -615,7 +615,7 @@
 2. **Choice-List Builder (`choiceListOptimizer.ts`)**:
    - Expected-utility logic: Allotment strictly goes to highest-preference choice candidate qualifies for. Therefore, monotonic utility sorting ($U_i$ descending) maximizes candidate welfare and eliminates post-allotment regret.
    - Strict Pareto dominance pruning: drops candidate $B$ if an available candidate $A$ provides $U_A \ge U_B$, $P_A > P_B$, and offers same branch/tier advantages, while strictly protecting user-pinned choices.
-   - Safety Cushion Injection: guarantees list has sufficient `likely` ($\ge 60\%$) or `very_likely` ($\ge 85\%$) choices to achieve cumulative seat probability $\ge 95\%$. Replaces lowest-utility unpinned long-shots with highest-utility safe choices when cushion is unmet.
+   - Safety Cushion Injection: guarantees list has sufficient `likely` ($60\%\text{–}84\%$) or `very_likely` (`Safe`, $\ge 85\%$) choices to achieve cumulative seat probability $\ge 95\%$. Replaces lowest-utility unpinned long-shots with highest-utility safe choices when cushion is unmet.
    - Marginal Allotment Probability: computes $P_k \prod_{j<k}(1-P_j)$ along with cumulative allotment chance, with explicit disclaimer of independent cutoff approximation.
    - Strict deduplication: zero duplicate choices on natural key (`collegeId + programName + quota + seatType + genderPool`).
 
@@ -712,37 +712,36 @@
      - Scale $\sigma$: empirical Bayes hierarchical variance shrinkage towards branch and tier priors for sparse series ($N < 3$ years):
        $$\sigma^2 = \frac{(N-1)s^2 + \nu_0 \sigma_{prior}^2}{(N-1) + \nu_0}$$
      - Linear trend shrinkage: $\beta_{shrunk} = \beta \cdot \frac{N}{N + 2.0}$ preventing runaway extrapolations on short series.
-     - Discrete calibrated probability bands:
-       - `very_likely`: $\ge 85\%$
-       - `likely`: $60\% \le P < 85\%$
-       - `borderline`: $35\% \le P < 60\%$
-       - `unlikely`: $15\% \le P < 35\%$
-       - `long_shot`: $< 15\%$
-       - `insufficient_data`: $< 2$ years of counselling data (flagged safely; never guessed).
+     - Discrete calibrated probability bands & strategy tiers:
+       - `very_likely` (**Safe**): $\ge 85\%$ (observed 92.9%; marginal $85\text{–}89\%$: 88.8%)
+       - `likely` (**Likely**): $60\% \le P < 85\%$ (observed 74.6%; separated from Safe)
+       - `borderline` (**Target**): $35\% \le P < 60\%$ (observed 49.5%)
+       - `unlikely` (**Reach**): $15\% \le P < 35\%$ (observed 26.1%)
+       - `long_shot` (**Reach**): $< 15\%$ (observed 8.1%)
+       - `insufficient_data`: $< 2$ years of counselling data or incomplete exam (flagged safely; never emits percentages).
      - Strict mathematical monotonicity: $\forall R_1 < R_2$ (better rank), $P(R_1) \ge P(R_2)$.
 
 3. **Precomputed Parameters Table (`cf_cutoff_model_params`)**:
    - DDL: `docs/college-finder/sql/016_predictor_v2_params.sql` and rollback `016_predictor_v2_params_rollback.sql`.
    - Sequelize Model: `CfCutoffModelParam.model.ts` registered in `models/college-finder/index.ts` and `bootstrap.ts`.
    - Precompute script: `backend/auth-service/scripts/college-finder/buildPredictorParams.ts`.
-   - Populated **32,098 distinct series** into dev database:
-     - High confidence ($\ge 4$ years): 17,746
-     - Medium confidence (3 years): 4,184
-     - Low confidence (2 years): 3,071
-     - Insufficient data ($< 2$ years): 7,096 series across `cf_cutoff_model_params` (explicitly flagged `insufficient_data`; single-cycle exams such as `NEET-UG` refused with zero percentage outputs).
+   - Populated **32,053 distinct series** into dev & test databases (ships-with-data in production export, carrying `variance_inflation_factor = 1.55` and `calibration_checksum`):
+     - High confidence ($\ge 4$ years): 17,806
+     - Medium confidence (3 years): 4,071
+     - Low confidence (2 years): 3,080
+     - Insufficient data ($< 2$ years): 7,096 series across `cf_cutoff_model_params` (explicitly flagged `insufficient_data`; single-cycle & sample-only exams such as `NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC` refused with zero percentage outputs).
 
 4. **Performance & Query Latency Optimization**:
    - Querying directly against `cf_cutoff_model_params` with composite B-tree index `idx_cf_model_params_lookup (model_version, exam_code, round)`.
    - Query-time seat type and gender pool pruning avoids large joins and dynamic pattern scans.
    - Verified across 12 golden test profiles: **P50 latency 47ms, P95 latency 96ms** (target $< 400\text{ ms}$).
 
-5. **Temporal Walk-Forward Backtesting Harness & Report (`BACKTEST.md`, C6 Calibrated)**:
+5. **Honest Out-of-Sample & Temporal Walk-Forward Evaluation (`BACKTEST.md`, C6 Calibrated)**:
    - Automated evaluation script: `backend/auth-service/scripts/college-finder/runBacktest.ts`.
-   - Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration map fit strictly on **2024 + 2025**; **2026** evaluated strictly untouched:
-     - **3-Year Pooled Result (2024–2026, 310,035 probes)**: C6 calibrated Brier **0.1659** vs Baseline **0.1769** (**+6.24% improvement** over baseline; uncalibrated $k=1.0$: +3.00%).
-     - **Untouched 2026 Holdout**: C6 calibrated Brier **0.1578** vs Baseline **0.1800** (**+12.30% improvement**), ECE 3.72%.
-     - 80% prediction interval empirical coverage across all 3 years rose from **64.4%** to **80.4%** (vs 63.7% for fixed baseline).
-     - Calibrated band thresholds (`Safe >= 60%` [81.7% observed admit rate], `Target 35%–59%` [49.5% observed admit rate], `Reach < 35%` [21.4% observed admit rate]).
+   - Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration map fit strictly on **2024 + 2025**; hence **2024 (-2.57%) and 2025 (+7.67%) production "after" numbers are in-sample for calibration, only 2026 (`0.1578` vs `0.1800`, `+12.30%`, `81.2%` coverage) is a clean out-of-sample test, and the model beats the baseline in 2 of 3 years**:
+     - **Leave-One-Year-Out (LOYO) 3-Year Out-of-Sample Pooled (310,035 probes)**: Brier **0.1667** vs Baseline **0.1769** (**+5.77%** out-of-sample improvement), 80% coverage **79.9%**. Per-fold OOS: 2024 `0.1841 (-3.37%)`, 2025 `0.1606 (+6.96%)`, 2026 `0.1578 (+12.30%)`.
+     - **Causal Walk-Forward**: `2024 -> 2025` `0.1630` vs `0.1726` (**+5.58%**, Cov `73.9%`); `2024+2025 -> 2026` `0.1578` vs `0.1800` (**+12.30%**, Cov `81.2%`).
+     - Empirical tier admit rates: `Safe >= 85%` (**92.9%** overall; marginal `[85, 90%)` **88.8%** 3-yr / **88.0%** Dev), `Likely 60%–84%` (**74.6%** overall / **76.2%** OOS26), `Target 35%–59%` (**49.5%**), `Reach < 35%` (**21.4%**).
 
 6. **Controller & What-If Scenario Simulator API**:
    - `cfPredictor.controller.ts`: supports `CF_PREDICTOR_V2_ENABLED` (default true) and dedicated `simulateScenarios` endpoint.

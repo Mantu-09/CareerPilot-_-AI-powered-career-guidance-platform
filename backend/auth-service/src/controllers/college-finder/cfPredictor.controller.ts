@@ -19,6 +19,8 @@ import {
 import {
   predictCollegesV2,
   PredictorV2Input,
+  assessExamCoveragePolicy,
+  verifyPredictorModelConsistency,
 } from '../../models/college-finder/predictor/probabilisticPredictor';
 import {
   calculateAdmissionProbability,
@@ -26,6 +28,7 @@ import {
   ModelFitParameters,
   ConfidenceLevel,
   CURRENT_MODEL_VERSION,
+  ModelVersionMismatchError,
 } from '../../models/college-finder/predictor/statisticalModel';
 import {
   isCandidateEligible,
@@ -124,12 +127,62 @@ export class CfPredictorController {
         });
       }
 
+      const earlyCoverage = assessExamCoveragePolicy(req.body.exam, req.body.counsellingBody);
+      if (!earlyCoverage.supported) {
+        return res.status(200).json({
+          success: true,
+          status: 'insufficient_data',
+          refused: true,
+          reason: 'insufficient_data',
+          predictor_version: 'v2',
+          model_version: CURRENT_MODEL_VERSION,
+          minimum_cycles_required: 2,
+          message: earlyCoverage.message,
+          input: {
+            exam: req.body.exam,
+            rank: Number(req.body.rank),
+            category_rank: req.body.categoryRank ? Number(req.body.categoryRank) : null,
+            category: req.body.category,
+            home_state: req.body.homeState,
+            gender_pool: req.body.genderPool || 'Gender-Neutral',
+            quota: req.body.quota || null,
+          },
+          disclaimer: PREDICTOR_CONFIG.disclaimer,
+          summary: {
+            total_viable: 0,
+            total_eligible: 0,
+            total_colleges: 0,
+            safe_count: 0,
+            likely_count: 0,
+            target_count: 0,
+            reach_count: 0,
+            very_likely_count: 0,
+            borderline_count: 0,
+            unlikely_count: 0,
+            long_shot_count: 0,
+            insufficient_data_count: 0,
+          },
+          data: [],
+          items_v2: [],
+          pagination: {
+            page: 1,
+            limit: req.body.limit ? Math.min(100, Math.max(1, Number(req.body.limit))) : 20,
+            total_items: 0,
+            total_pages: 1,
+            has_next: false,
+            has_prev: false,
+          },
+        });
+      }
+
       const isV2Enabled = process.env.CF_PREDICTOR_V2_ENABLED !== 'false';
 
       // ── PREDICTOR V2 (Calibrated Log-Normal Probabilities) ────────────────
       if (isV2Enabled) {
         const inputV2: PredictorV2Input = {
           exam: req.body.exam,
+          counsellingBody: req.body.counsellingBody || null,
+          collegeId: req.body.collegeId || null,
           rank: Number(req.body.rank),
           categoryRank: req.body.categoryRank ? Number(req.body.categoryRank) : null,
           category: req.body.category,
@@ -149,28 +202,15 @@ export class CfPredictorController {
         const v2Result = await predictCollegesV2(inputV2, sequelize);
 
         const allInsufficientV2 =
-          v2Result.summary.total_eligible > 0 &&
-          v2Result.summary.insufficient_data_count === v2Result.summary.total_eligible;
+          v2Result.status === 'insufficient_data' ||
+          v2Result.refused === true ||
+          (v2Result.summary.total_eligible > 0 &&
+            v2Result.summary.insufficient_data_count === v2Result.summary.total_eligible);
 
-        // If every matched series lacks < 2 years (e.g. NEET-UG single-cycle 2026 data),
-        // or the exam only has < 2 distinct historical years, refuse automated predictions cleanly (never emit percentages).
-        let isSingleCycleExam = allInsufficientV2 || rawExamLower.includes('neet');
-        if (!isSingleCycleExam && v2Result.items.length === 0) {
-          const cycleCheck = await selectRows<{ distinct_years: number }>(
-            sequelize,
-            `SELECT COUNT(DISTINCT year)::int AS distinct_years
-             FROM cf_cutoffs
-             WHERE (LOWER(TRIM(exam)) = LOWER(TRIM(:exam)) OR exam ILIKE :wildcard)
-               AND ((closing_rank IS NOT NULL AND closing_rank > 0) OR (closing_score IS NOT NULL AND closing_score >= 0));`,
-            { exam: inputV2.exam, wildcard: `%${inputV2.exam.trim()}%` },
-          );
-          const distinctYears = Number(cycleCheck[0]?.distinct_years || 0);
-          if (distinctYears > 0 && distinctYears < 2) {
-            isSingleCycleExam = true;
-          }
-        }
-
-        if (isSingleCycleExam) {
+        // If exam lacks multi-year full coverage (e.g., NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET,
+        // CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) or all matched series are insufficient_data (< 2 cycles),
+        // refuse automated percentages cleanly (never emit percentages).
+        if (allInsufficientV2) {
           return res.status(200).json({
             success: true,
             status: 'insufficient_data',
@@ -179,7 +219,9 @@ export class CfPredictorController {
             predictor_version: 'v2',
             model_version: CURRENT_MODEL_VERSION,
             minimum_cycles_required: 2,
-            message: `Not enough historical data for ${inputV2.exam || 'this exam'}: fewer than 2 counselling cycles are available in our verified archives. Automated admission probabilities and percentages are refused rather than guessed.`,
+            message:
+              v2Result.message ||
+              `Not enough historical data for ${inputV2.exam || 'this exam'}: fewer than 2 full counselling cycles are available. Automated admission probabilities and percentages are refused rather than guessed.`,
             input: {
               exam: inputV2.exam,
               rank: inputV2.rank,
@@ -195,10 +237,10 @@ export class CfPredictorController {
               total_eligible: 0,
               total_colleges: 0,
               safe_count: 0,
+              likely_count: 0,
               target_count: 0,
               reach_count: 0,
               very_likely_count: 0,
-              likely_count: 0,
               borderline_count: 0,
               unlikely_count: 0,
               long_shot_count: 0,
@@ -217,64 +259,73 @@ export class CfPredictorController {
           });
         }
 
-        // If V2 has precomputed items, return V2 results; if 0 items (e.g. newly loaded exams like CLAT, AILET, CUET), fallback to dynamic cutoffs
-        if (v2Result.items.length > 0) {
-          // Map items for backwards-compatibility with V1 UI consumers
-          const legacyCompatibleData = v2Result.items.map((item) => ({
-            ...item,
-            bucket:
-              item.probability.band === 'insufficient_data'
-                ? 'insufficient_data'
-                : item.probability.band === 'very_likely' || item.probability.band === 'likely'
-                  ? 'safe'
+        // Map items for backwards-compatibility with V1 UI consumers
+        const legacyCompatibleData = v2Result.items.map((item) => ({
+          ...item,
+          bucket:
+            item.probability.band === 'insufficient_data'
+              ? 'insufficient_data'
+              : item.probability.band === 'very_likely'
+                ? 'safe'
+                : item.probability.band === 'likely'
+                  ? 'likely'
                   : item.probability.band === 'borderline'
                     ? 'target'
                     : 'reach',
-            primary_closing_rank: item.model_params.last_year_closing_rank,
-            primary_year: 2026,
-            cutoff_ratio:
-              item.model_params.projected_median_rank > 0
-                ? Math.round((inputV2.rank / item.model_params.projected_median_rank) * 100) / 100
-                : 1.0,
-            trend: 'down',
-            how_we_calculated: item.probability.how_we_calculated,
-          }));
+          primary_closing_rank: item.model_params.last_year_closing_rank,
+          primary_year: 2026,
+          cutoff_ratio:
+            item.model_params.projected_median_rank > 0
+              ? Math.round((inputV2.rank / item.model_params.projected_median_rank) * 100) / 100
+              : 1.0,
+          trend: 'down',
+          how_we_calculated: item.probability.how_we_calculated,
+        }));
 
-          return res.status(200).json({
-            success: true,
-            status: 'available',
-            predictor_version: 'v2',
-            model_version: CURRENT_MODEL_VERSION,
-            input: {
-              exam: inputV2.exam,
-              rank: inputV2.rank,
-              category_rank: inputV2.categoryRank || null,
-              category: inputV2.category,
-              home_state: inputV2.homeState,
-              gender_pool: inputV2.genderPool || 'Gender-Neutral',
-              quota: inputV2.quota || null,
-            },
-            disclaimer: PREDICTOR_CONFIG.disclaimer,
-            summary: {
-              ...v2Result.summary,
-              total_colleges: v2Result.summary.total_colleges,
-              total_programmes: v2Result.summary.total_eligible,
-              total_safe: v2Result.summary.very_likely_count + v2Result.summary.likely_count,
-              total_target: v2Result.summary.borderline_count,
-              total_reach: v2Result.summary.unlikely_count + v2Result.summary.long_shot_count,
-            },
-            data: legacyCompatibleData,
-            items_v2: v2Result.items,
-            pagination: {
-              page: v2Result.pagination.page,
-              limit: v2Result.pagination.limit,
-              total_items: v2Result.pagination.total_items,
-              total_pages: v2Result.pagination.total_pages,
-              has_next: v2Result.pagination.page < v2Result.pagination.total_pages,
-              has_prev: v2Result.pagination.page > 1,
-            },
-          });
-        }
+        const safeCount = v2Result.summary.very_likely_count;
+        const likelyCount = v2Result.summary.likely_count;
+        const targetCount = v2Result.summary.borderline_count;
+        const reachCount = v2Result.summary.unlikely_count + v2Result.summary.long_shot_count;
+
+        return res.status(200).json({
+          success: true,
+          status: 'available',
+          predictor_version: 'v2',
+          model_version: CURRENT_MODEL_VERSION,
+          input: {
+            exam: inputV2.exam,
+            rank: inputV2.rank,
+            category_rank: inputV2.categoryRank || null,
+            category: inputV2.category,
+            home_state: inputV2.homeState,
+            gender_pool: inputV2.genderPool || 'Gender-Neutral',
+            quota: inputV2.quota || null,
+          },
+          disclaimer: PREDICTOR_CONFIG.disclaimer,
+          summary: {
+            ...v2Result.summary,
+            total_colleges: v2Result.summary.total_colleges,
+            total_programmes: v2Result.summary.total_eligible,
+            safe_count: safeCount,
+            likely_count: likelyCount,
+            target_count: targetCount,
+            reach_count: reachCount,
+            total_safe: safeCount,
+            total_likely: likelyCount,
+            total_target: targetCount,
+            total_reach: reachCount,
+          },
+          data: legacyCompatibleData,
+          items_v2: v2Result.items,
+          pagination: {
+            page: v2Result.pagination.page,
+            limit: v2Result.pagination.limit,
+            total_items: v2Result.pagination.total_items,
+            total_pages: v2Result.pagination.total_pages,
+            has_next: v2Result.pagination.page < v2Result.pagination.total_pages,
+            has_prev: v2Result.pagination.page > 1,
+          },
+        });
       }
 
       // ── PREDICTOR V1 (Legacy 15% Rule-of-Thumb) ─────────────────────────
@@ -404,6 +455,17 @@ export class CfPredictorController {
         },
       });
     } catch (err: any) {
+      if (err instanceof ModelVersionMismatchError) {
+        logger.error(`[Predictor Controller] Model version mismatch refused: ${err.message}`);
+        return res.status(503).json({
+          success: false,
+          status: 'model_version_mismatch',
+          refused: true,
+          message: err.message,
+          data: [],
+          items_v2: [],
+        });
+      }
       logger.error(`[Predictor Controller] Prediction error: ${err.message}`, {
         error: err.stack,
       });
@@ -423,22 +485,36 @@ export class CfPredictorController {
     try {
       const {
         exam,
+        counsellingBody = null,
         rank,
         categoryRank,
         category,
         homeState,
-        genderPool,
+        genderPool = 'Gender-Neutral',
         collegeId,
         programNameRaw,
-        quota = 'AI',
-        seatType = 'OPEN',
+        quota = null,
+        seatType = null,
         round = 'final',
         deltas = [-2000, -1000, -500, +500, +1000, +2000],
         alternativeCategories = ['OPEN', 'OBC-NCL', 'EWS'],
         alternativeStates = [],
       } = req.body;
 
-      // 1. Fetch precomputed parameter for target program
+      await verifyPredictorModelConsistency(sequelize);
+
+      const coveragePolicy = assessExamCoveragePolicy(exam, counsellingBody);
+      if (!coveragePolicy.supported || !coveragePolicy.normalizedExam) {
+        return res.status(200).json({
+          success: true,
+          status: 'insufficient_data',
+          refused: true,
+          message: coveragePolicy.message,
+          data: null,
+        });
+      }
+
+      // 1. Fetch precomputed parameter for target program (matching exam_code, quota, seat_type, gender_pool)
       const paramSql = `
         SELECT
           p.*,
@@ -448,17 +524,26 @@ export class CfPredictorController {
         FROM cf_cutoff_model_params p
         JOIN cf_colleges c ON c.id = p.college_id
         WHERE p.model_version = :modelVersion
+          AND p.exam_code = :examCode
           AND p.college_id = :collegeId
           AND (p.program_name_raw ILIKE :programName OR :programName ILIKE p.program_name_raw)
           AND p.round = :round
+        ORDER BY
+          CASE WHEN :quota IS NOT NULL AND UPPER(p.quota) = UPPER(:quota) THEN 0 ELSE 1 END,
+          CASE WHEN :seatType IS NOT NULL AND UPPER(p.seat_type) = UPPER(:seatType) THEN 0 ELSE 1 END,
+          CASE WHEN UPPER(p.gender_pool) = UPPER(:genderPool) THEN 0 ELSE 1 END
         LIMIT 10;
       `;
 
       const paramRows = await selectRows<any>(sequelize, paramSql, {
         modelVersion: CURRENT_MODEL_VERSION,
+        examCode: coveragePolicy.normalizedExam,
         collegeId,
         programName: `%${programNameRaw.trim()}%`,
         round,
+        quota,
+        seatType,
+        genderPool,
       });
 
       if (paramRows.length === 0) {
@@ -571,6 +656,16 @@ export class CfPredictorController {
         },
       });
     } catch (err: any) {
+      if (err instanceof ModelVersionMismatchError) {
+        logger.error(`[Predictor Controller] Scenario model version mismatch refused: ${err.message}`);
+        return res.status(503).json({
+          success: false,
+          status: 'model_version_mismatch',
+          refused: true,
+          message: err.message,
+          data: null,
+        });
+      }
       logger.error(`[Predictor Controller] Scenario error: ${err.message}`, {
         error: err.stack,
       });

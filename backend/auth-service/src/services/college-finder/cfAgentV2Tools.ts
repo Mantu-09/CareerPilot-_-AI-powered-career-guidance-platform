@@ -485,62 +485,50 @@ export async function runAgentV2Tool(
       const rank = Math.max(1, Number(args.rank) || 10000);
       const category = String(args.category || 'general').trim();
       const homeState = String(args.homeState || 'Delhi').trim();
-      const quota = args.quota || null;
-      const genderPool = args.genderPool || 'Gender-Neutral';
+      const counsellingBody = args.counsellingBody ? String(args.counsellingBody) : null;
 
       factBuilder.addNumber(rank, `fact:candidate:rank`, 'User Query');
       factBuilder.addName(exam, `fact:candidate:exam`, 'User Query');
       factBuilder.addName(category, `fact:candidate:category`, 'User Query');
       factBuilder.addName(homeState, `fact:candidate:homestate`, 'User Query');
 
-      // Query cutoffs matching candidate
-      const rawCutoffsSql = `
-        SELECT c.id as college_id, c.name as college_name, c.slug as college_slug,
-               c.latest_nirf_rank, cut.program_name_raw as program_name,
-               cut.closing_rank, cut.opening_rank, cut.quota, cut.seat_type,
-               cut.year, cut.round
-        FROM cf_cutoffs cut
-        JOIN cf_colleges c ON c.id = cut.college_id
-        WHERE cut.exam_code ILIKE :exam
-          AND cut.round IN ('6', 'final', '5')
-          AND cut.seat_type ILIKE :category
-          AND cut.closing_rank IS NOT NULL
-        ORDER BY cut.year DESC, cut.closing_rank ASC
-        LIMIT 40;
-      `;
-      const cutoffs = await selectRows<any>(sequelize, rawCutoffsSql, {
-        exam: `%${exam.replace(/-/g, '%')}%`,
-        category: `%${category}%`,
+      const { assessExamCoveragePolicy, predictCollegesV2 } = await import('../../models/college-finder/predictor/probabilisticPredictor');
+      const policy = assessExamCoveragePolicy(exam, counsellingBody);
+      if (!policy.supported) {
+        result = {
+          toolName,
+          data: {
+            exam,
+            status: 'insufficient_data',
+            refused: true,
+            message: policy.message,
+            options: [],
+          },
+          sources: [{ title: 'Official Seat Allocation Authority Archives', type: 'official_cutoffs' }],
+          groundedFacts: factBuilder.build(),
+        };
+        break;
+      }
+
+      const v2 = await predictCollegesV2({
+        exam,
+        counsellingBody,
+        rank,
+        category,
+        homeState,
+        genderPool: String(args.genderPool || 'Gender-Neutral'),
+        limit: 10,
       });
 
-      const options = cutoffs.map((cut) => {
-        const ratio = cut.closing_rank / rank;
-        let bucket: 'Very Likely' | 'Likely' | 'Borderline' | 'Unlikely';
-        let prob = 0.5;
-
-        if (ratio >= 1.25) {
-          bucket = 'Very Likely';
-          prob = 0.85;
-        } else if (ratio >= 1.0) {
-          bucket = 'Likely';
-          prob = 0.65;
-        } else if (ratio >= 0.85) {
-          bucket = 'Borderline';
-          prob = 0.45;
-        } else {
-          bucket = 'Unlikely';
-          prob = 0.15;
-        }
-
-        factBuilder.addNumber(cut.closing_rank, `fact:cutoff:${cut.college_slug}:${cut.closing_rank}`, 'JoSAA / Authority Cutoff');
-        factBuilder.addNumber(Math.round(prob * 100), `fact:prob:${cut.college_slug}:${cut.closing_rank}`, 'Lognormal Calibration');
+      const options = v2.items.map((it) => {
+        factBuilder.addNumber(it.model_params.last_year_closing_rank, `fact:cutoff:${it.college.slug}:${it.model_params.last_year_closing_rank}`, 'JoSAA Cutoff');
         return {
-          college: cut.college_name,
-          slug: cut.college_slug,
-          program: cut.program_name,
-          closing_rank: cut.closing_rank,
-          probability_band: bucket,
-          calibrated_probability: prob,
+          college: it.college.name,
+          slug: it.college.slug,
+          program: it.programme.name,
+          closing_rank: it.model_params.last_year_closing_rank,
+          probability_band: it.probability.band_label,
+          frequency_statement: it.probability.frequency_text,
         };
       });
 
@@ -551,11 +539,12 @@ export async function runAgentV2Tool(
           rank,
           category,
           homeState,
-          total_matches: options.length,
-          options: options.slice(0, 10),
+          status: v2.status,
+          total_matches: v2.summary.total_eligible,
+          options,
           disclaimer: 'Probabilities are calibrated estimates based on historical cutoffs and seat matrices. Never guaranteed.',
         },
-        sources: [{ title: 'Official Seat Allocation Authority (JoSAA / State Portals)', type: 'official_cutoffs' }],
+        sources: [{ title: 'Official Seat Allocation Authority (JoSAA Archives)', type: 'official_cutoffs' }],
         groundedFacts: factBuilder.build(),
       };
       break;

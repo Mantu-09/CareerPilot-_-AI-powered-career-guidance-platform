@@ -201,18 +201,20 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
       lastYearClosingRank: 10000,
     };
 
-    it('classifies Very Likely for P >= 85%', () => {
-      // rank = 8,000 is ~1.5 sigma below cutoff -> ~93%
-      const res = calculateAdmissionProbability(8000, params);
-      assert.strictEqual(res.probabilityBand, 'very_likely');
-      assert.ok(res.probability >= 0.85);
-    });
+    it('classifies Safe (>= 85%) and separates Likely (60-84%) with frequency wording', () => {
+      // rank = 8,000 is ~1.5 sigma below cutoff -> >= 85% Safe
+      const safeRes = calculateAdmissionProbability(8000, params);
+      assert.strictEqual(safeRes.probabilityBand, 'very_likely');
+      assert.match(safeRes.bandLabel, /^Safe \(>= 85%\)/);
+      assert.match(safeRes.frequencyText, /9 in 10 similar past cases/i);
+      assert.ok(safeRes.probability >= 0.85);
 
-    it('classifies Likely for 60% <= P < 85%', () => {
-      // rank = 9,200 is ~0.55 sigma below cutoff -> ~71%
-      const res = calculateAdmissionProbability(9200, params);
-      assert.strictEqual(res.probabilityBand, 'likely');
-      assert.ok(res.probability >= 0.60 && res.probability < 0.85);
+      // Likely (60-84%) must remain distinct from Safe
+      const likelyRes = calculateAdmissionProbability(9200, params);
+      assert.strictEqual(likelyRes.probabilityBand, 'likely');
+      assert.match(likelyRes.bandLabel, /^Likely \(60-84%\)/);
+      assert.match(likelyRes.frequencyText, /7.*8 in 10 similar past cases/i);
+      assert.ok(likelyRes.probability >= 0.60 && likelyRes.probability < 0.85);
     });
 
     it('classifies Borderline for 35% <= P < 60%', () => {
@@ -254,50 +256,247 @@ describe('Probabilistic Predictor Property & Calibration Tests', () => {
       }
     });
 
-    it('CfPredictorController.predictColleges refuses NEET-UG (insufficient_data) and never emits a percentage', async () => {
+    it('CfPredictorController refuses every incomplete/sample/single-cycle exam without emitting percentages', async () => {
       const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
+      const { predictCollegesV2 } = require('../../models/college-finder/predictor/probabilisticPredictor');
       const { sequelize } = require('../../config/database');
       const { assertAllowedDb } = require('../../models/college-finder/db-helpers');
-      await assertAllowedDb('neetRefusal.test', sequelize);
+      await assertAllowedDb('incompleteExamRefusal.test', sequelize);
 
-      let capturedStatus = 0;
-      let capturedBody: any = null;
-      const mockReq: any = {
-        body: {
-          exam: 'NEET-UG',
+      const incompleteQueries: Array<{ label: string; exam: string; counsellingBody?: string }> = [
+        { label: 'NEET-UG', exam: 'NEET-UG' },
+        { label: 'CLAT', exam: 'CLAT' },
+        { label: 'AILET', exam: 'AILET' },
+        { label: 'CUET', exam: 'CUET' },
+        { label: 'KCET', exam: 'KCET' },
+        { label: 'MHT-CET', exam: 'MHT-CET' },
+        { label: 'TNEA', exam: 'TNEA' },
+        { label: 'WBJEE', exam: 'WBJEE' },
+        { label: 'UPTAC (exam)', exam: 'UPTAC' },
+        { label: 'UPTAC (JEE-Main body)', exam: 'JEE-Main', counsellingBody: 'UPTAC' },
+        { label: 'KEA-NEET', exam: 'KEA-NEET' },
+        { label: 'MAHA-NEET', exam: 'MAHA-NEET' },
+        { label: 'TNDME-NEET', exam: 'TNDME-NEET' },
+      ];
+
+      for (const q of incompleteQueries) {
+        let capturedStatus = 0;
+        let capturedBody: any = null;
+        const mockReq: any = {
+          body: {
+            exam: q.exam,
+            counsellingBody: q.counsellingBody,
+            rank: 5000,
+            category: 'OPEN',
+            homeState: 'Delhi',
+            genderPool: 'Gender-Neutral',
+          },
+        };
+        const mockRes: any = {
+          status(code: number) {
+            capturedStatus = code;
+            return this;
+          },
+          json(payload: any) {
+            capturedBody = payload;
+            return payload;
+          },
+        };
+
+        await CfPredictorController.predictColleges(mockReq, mockRes);
+
+        assert.strictEqual(capturedStatus, 200, `${q.label} HTTP status`);
+        assert.strictEqual(capturedBody.status, 'insufficient_data', `${q.label} status must be insufficient_data`);
+        assert.strictEqual(capturedBody.refused, true, `${q.label} refused must be true`);
+        assert.strictEqual(capturedBody.items_v2.length, 0, `${q.label} items_v2 must be empty`);
+        assert.strictEqual(capturedBody.data.length, 0, `${q.label} data must be empty`);
+        assert.strictEqual(capturedBody.summary.safe_count, 0, `${q.label} safe_count must be 0`);
+        assert.strictEqual(capturedBody.summary.likely_count, 0, `${q.label} likely_count must be 0`);
+        assert.strictEqual(capturedBody.summary.borderline_count, 0, `${q.label} borderline_count must be 0`);
+        assert.strictEqual(capturedBody.summary.unlikely_count, 0, `${q.label} unlikely_count must be 0`);
+        assert.strictEqual(capturedBody.summary.long_shot_count, 0, `${q.label} long_shot_count must be 0`);
+        const serialized = JSON.stringify(capturedBody);
+        assert.strictEqual(/\d+\s*%/.test(serialized), false, `${q.label} must NEVER emit percentages: ${serialized}`);
+
+        // Direct service call must also refuse cleanly
+        const v2Direct = await predictCollegesV2({
+          exam: q.exam,
+          counsellingBody: q.counsellingBody,
           rank: 5000,
           category: 'OPEN',
           homeState: 'Delhi',
           genderPool: 'Gender-Neutral',
-        },
-      };
-      const mockRes: any = {
-        status(code: number) {
-          capturedStatus = code;
-          return this;
-        },
-        json(payload: any) {
-          capturedBody = payload;
-          return payload;
-        },
-      };
+        });
+        assert.strictEqual(v2Direct.status, 'insufficient_data', `${q.label} direct V2 status`);
+        assert.strictEqual(v2Direct.refused, true, `${q.label} direct V2 refused`);
+        assert.strictEqual(v2Direct.items.length, 0, `${q.label} direct V2 items`);
+      }
+    });
 
-      await CfPredictorController.predictColleges(mockReq, mockRes);
+    it('refuses queries targeting any of the 7,096 insufficient_data series with status insufficient_data and zero percentages', async () => {
+      const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
+      const { sequelize } = require('../../config/database');
+      const { assertAllowedDb, selectRows } = require('../../models/college-finder/db-helpers');
+      await assertAllowedDb('insufficientSeriesRefusal.test', sequelize);
 
-      assert.strictEqual(capturedStatus, 200);
-      assert.strictEqual(capturedBody.status, 'insufficient_data');
-      assert.strictEqual(capturedBody.refused, true);
-      assert.match(capturedBody.message, /not enough historical data|insufficient/i);
-      assert.strictEqual(capturedBody.items_v2.length, 0);
-      assert.strictEqual(capturedBody.data.length, 0);
-      // Verify response JSON contains zero percentage figures anywhere (e.g. "75%" or probabilityPercent numbers)
-      const serialized = JSON.stringify(capturedBody);
-      assert.strictEqual(/\d+\s*%/.test(serialized), false, `Refusal response must NEVER emit percentages: ${serialized}`);
-      assert.strictEqual(capturedBody.summary.very_likely_count, 0);
-      assert.strictEqual(capturedBody.summary.likely_count, 0);
-      assert.strictEqual(capturedBody.summary.borderline_count, 0);
-      assert.strictEqual(capturedBody.summary.unlikely_count, 0);
-      assert.strictEqual(capturedBody.summary.long_shot_count, 0);
+      const insufficientSample = await selectRows<{
+        college_id: string;
+        program_name_raw: string;
+        exam_code: string;
+        quota: string;
+        seat_type: string;
+        gender_pool: string;
+        college_state: string;
+      }>(
+        sequelize,
+        `SELECT p.college_id, p.program_name_raw, p.exam_code, p.quota, p.seat_type, p.gender_pool, c.state AS college_state
+         FROM cf_cutoff_model_params p
+         JOIN cf_colleges c ON c.id = p.college_id
+         WHERE p.confidence_level = 'insufficient_data'
+           AND p.exam_code IN ('JEE-Main', 'JEE-Advanced')
+           AND p.seat_type = 'OPEN'
+           AND p.quota IN ('AI', 'OS')
+           AND p.gender_pool = 'Gender-Neutral'
+           AND p.round = 'final'
+         LIMIT 1;`,
+        {},
+      );
+      assert.ok(insufficientSample.length > 0, 'Expected at least 1 insufficient_data JoSAA series in cf_cutoff_model_params');
+      const target = insufficientSample[0];
+
+      // Check 1: CfPredictorController.simulateScenarios on the insufficient series
+      let scenStatus = 0;
+      let scenBody: any = null;
+      await CfPredictorController.simulateScenarios(
+        {
+          body: {
+            exam: target.exam_code,
+            rank: 15000,
+            category: 'OPEN',
+            homeState: target.college_state || 'Delhi',
+            genderPool: target.gender_pool,
+            collegeId: target.college_id,
+            programNameRaw: target.program_name_raw,
+            quota: target.quota,
+            seatType: target.seat_type,
+            round: 'final',
+          },
+        } as any,
+        {
+          status(c: number) { scenStatus = c; return this; },
+          json(b: any) { scenBody = b; return b; },
+        } as any,
+      );
+      assert.strictEqual(scenStatus, 200);
+      assert.strictEqual(scenBody.status, 'insufficient_data');
+      assert.strictEqual(scenBody.refused, true);
+      assert.strictEqual(scenBody.data, null);
+      assert.strictEqual(/\d+\s*%/.test(JSON.stringify(scenBody)), false);
+
+      // Check 2: CfPredictorController.predictColleges filtered directly to that insufficient series
+      let predStatus = 0;
+      let predBody: any = null;
+      await CfPredictorController.predictColleges(
+        {
+          body: {
+            exam: target.exam_code,
+            rank: 15000,
+            category: 'OPEN',
+            homeState: 'Delhi',
+            genderPool: 'Gender-Neutral',
+            collegeId: target.college_id,
+            quota: target.quota,
+            branchKeywords: [target.program_name_raw],
+          },
+        } as any,
+        {
+          status(c: number) { predStatus = c; return this; },
+          json(b: any) { predBody = b; return b; },
+        } as any,
+      );
+      assert.strictEqual(predStatus, 200);
+      assert.strictEqual(predBody.status, 'insufficient_data');
+      assert.strictEqual(predBody.refused, true);
+      assert.strictEqual(predBody.items_v2.length, 0);
+      assert.strictEqual(predBody.data.length, 0);
+      assert.strictEqual(/\d+\s*%/.test(JSON.stringify(predBody)), false);
+    });
+
+    it('verifyPredictorModelConsistency and predictor controller refuse to serve odds on parameter/version mismatch', async () => {
+      const { verifyPredictorModelConsistency, predictCollegesV2 } = require('../../models/college-finder/predictor/probabilisticPredictor');
+      const { CfPredictorController } = require('../../controllers/college-finder/cfPredictor.controller');
+      const { CURRENT_MODEL_SPEC } = require('../../models/college-finder/predictor/statisticalModel');
+      const { sequelize } = require('../../config/database');
+      const { assertAllowedDb } = require('../../models/college-finder/db-helpers');
+      await assertAllowedDb('modelMismatchRefusal.test', sequelize);
+
+      // Live DB must match compiled CURRENT_MODEL_SPEC cleanly
+      await verifyPredictorModelConsistency(sequelize, CURRENT_MODEL_SPEC);
+
+      // Mismatch in VARIANCE_INFLATION_FACTOR -> throws ModelVersionMismatchError
+      await assert.rejects(
+        async () => {
+          await verifyPredictorModelConsistency(sequelize, {
+            ...CURRENT_MODEL_SPEC,
+            varianceInflationFactor: 1.99,
+          });
+        },
+        (err: any) => err.code === 'model_version_mismatch',
+      );
+
+      // Mismatch in CALIBRATION_KNOTS -> predictCollegesV2 refuses before scoring
+      await assert.rejects(
+        async () => {
+          await predictCollegesV2(
+            { exam: 'JEE-Main', rank: 10000, category: 'OPEN', homeState: 'Delhi' },
+            sequelize,
+            CURRENT_MODEL_SPEC.modelVersion,
+            { ...CURRENT_MODEL_SPEC, calibrationKnots: [{ x: 0.5, y: 0.99 }] },
+          );
+        },
+        (err: any) => err.code === 'model_version_mismatch',
+      );
+
+      // HTTP controller refuses with 503 model_version_mismatch when DB signature differs
+      const origQuery = sequelize.query.bind(sequelize);
+      let statusCode = 0;
+      let respBody: any = null;
+      try {
+        (sequelize as any).query = async (sql: string, opts: any) => {
+          if (typeof sql === 'string' && sql.includes('FROM cf_cutoff_model_params')) {
+            return [{
+              model_version: 'stale-v1.0',
+              variance_inflation_factor: 1.0,
+              calibration_checksum: '00000000',
+            }];
+          }
+          return origQuery(sql, opts);
+        };
+
+        await CfPredictorController.predictColleges(
+          {
+            body: {
+              exam: 'JEE-Main',
+              rank: 10000,
+              category: 'OPEN',
+              homeState: 'Delhi',
+              genderPool: 'Gender-Neutral',
+            },
+          } as any,
+          {
+            status(c: number) { statusCode = c; return this; },
+            json(b: any) { respBody = b; return b; },
+          } as any,
+        );
+      } finally {
+        (sequelize as any).query = origQuery;
+      }
+
+      assert.strictEqual(statusCode, 503);
+      assert.strictEqual(respBody.status, 'model_version_mismatch');
+      assert.strictEqual(respBody.refused, true);
+      assert.strictEqual(respBody.items_v2.length, 0);
+      assert.strictEqual(/\d+\s*%/.test(JSON.stringify(respBody)), false);
     });
   });
 });

@@ -17,7 +17,7 @@ CareerPilot College Finder is an independent decision platform providing statuto
 
 ## Key Statutory Data Sources
 - **AISHE**: Ministry of Education master institution codes (`C-12345`, `U-0123`).
-- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026).
+- **JoSAA**: Official opening and closing ranks for IITs, NITs, IIITs, GFTIs (2022–2026). Only JoSAA multi-year JEE data supports calibrated predictor odds (LOYO OOS +5.77%, 0.1667 vs 0.1769; clean 2026 OOS +12.30%; 2024/2025 after-calibration metrics are in-sample; beats baseline in 2 of 3 years); all incomplete/single-cycle exams (`NEET-UG`, `KEA-NEET`, `MAHA-NEET`, `TNDME-NEET`, `CLAT`, `AILET`, `CUET`, `KCET`, `MHT-CET`, `TNEA`, `WBJEE`, `UPTAC`) and `< 2`-cycle series refuse automated percentages (`insufficient_data`).
 - **MCC**: NEET UG All India Quota, Central Universities, and Deemed University cutoffs.
 - **NIRF**: Official ranking parameters and DCS placement salary disclosures.
 - **AICTE**: Approved intakes, degree programs, and Extension of Approval (EoA) filings.

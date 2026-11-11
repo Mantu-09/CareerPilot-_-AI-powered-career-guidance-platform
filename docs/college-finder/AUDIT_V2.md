@@ -20,7 +20,7 @@
 | **Total Registered Sources (`cf_sources`)** | **45** | 0 | 100% Primary Statutory Authorities | ✅ Statutory record matched |
 | **NIRF Rankings (`cf_rankings`)** | **707** | — | 406 distinct institutions | ✅ Statutory record matched |
 | **Vector Embeddings (`cf_college_embeddings`)** | **328** | — | 328 distinct institutions (`vector(768)`, `college-finder-v2`) | ✅ Synchronized |
-| **Predictor v2.1 3-Year Brier Score** | **0.1659** | 0.1769 | **+6.24% 3-Yr Improvement** (2026 untouched: **0.1578**, +12.30%) | ✅ C6 Calibrated |
+| **Predictor v2.1 Brier Score (LOYO Out-of-Sample)** | **0.1667** | 0.1769 | **+5.77% LOYO OOS** (Clean 2026 OOS: **0.1578**, +12.30%; beats baseline 2 of 3 yrs) | ✅ C6 Honest OOS |
 
 > **Note on Cryptographic Hashes**: SHA-256 digests recorded in `cf_sources`, `cf_import_runs`, and `cf_import_raw_files` guarantee download and archival integrity against tampering (certifying that raw file snapshots exactly match the source files parsed into the database). They measure file transfer and storage integrity, not the statutory compliance or quality of the institution itself.
 
@@ -83,16 +83,16 @@
 
 ---
 
-## 3. Statistical Predictor Accuracy Summary (C6 Calibrated)
+## 3. Statistical Predictor Accuracy Summary (Honest LOYO, Walk-Forward & Clean 2026)
 
-Variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration were tuned strictly on 2024 and 2025 holdouts; 2026 was kept untouched for evaluation:
+Production variance inflation ($k_\sigma = 1.55$) and 25-quantile PAV isotonic calibration were fitted on 2024 and 2025. Consequently, **2024 and 2025 "after" numbers for the shipped model are in-sample for calibration; only 2026 (`+12.30%`, `0.1578` vs baseline `0.1800`, 80% coverage `81.2%`) is a clean out-of-sample test**, and the model **beats the baseline in 2 of 3 years** (2025 and 2026). Clean Leave-One-Year-Out (LOYO) out-of-sample pooled Brier is **0.1667** vs Baseline **0.1769** (**+5.77%**; 80% coverage **79.9%**); causal walk-forward improves `+5.58%` (`2024->2025`) and `+12.30%` (`2024+2025->2026`). Empirical Safe (`>= 85%`, observed `92.9%`, marginal `[85, 90%)` = `88.8%`) is separated from Likely (`60–84%`, observed `74.6%`).
 
-| Metric | Holdout 2024 (Dev) | Holdout 2025 (Dev) | Holdout 2026 (Untouched) | **3-Year Pooled (2024–2026)** |
+| Metric | 2024 (`AFTER` = In-Sample Cal) | 2025 (`AFTER` = In-Sample Cal) | **2026 (Clean Out-of-Sample)** | **LOYO 3-Yr Out-of-Sample** |
 | :--- | :---: | :---: | :---: | :---: |
-| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | 0.1800 | **0.1769** |
-| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) | **0.1716 (+3.00%)** |
-| **Predictor AFTER C6 Brier ($k=1.55$ + PAV)** | **0.1827** (-2.57%) | **0.1594 (+7.67%)** | **0.1578 (+12.30%)** | **0.1659 (+6.24%)** |
-| **80% Interval Coverage (BEFORE -> AFTER)** | 69.7% -> **82.5%** | 60.5% -> **77.6%** | 63.6% -> **81.2%** | 64.4% -> **80.4%** (nominal 80%) |
+| **Baseline 15% Rule Brier** | 0.1781 | 0.1726 | **0.1800** | **0.1769** |
+| **Predictor BEFORE C6 Brier ($k=1.0$)** | 0.1882 (-5.71%) | 0.1669 (+3.32%) | 0.1620 (+9.99%) | — |
+| **Predictor AFTER / Held-Out Brier** | 0.1827 (-2.57%) [in-sample]; LOYO OOS: 0.1841 (-3.37%) | 0.1594 (+7.67%) [in-sample]; LOYO OOS: 0.1606 (+6.96%) | **0.1578 (+12.30%)** | **0.1667 (+5.77%)** |
+| **80% Interval Coverage** | 69.7% -> 82.5% (LOYO OOS: 83.0%) | 60.5% -> 77.6% (LOYO OOS: 75.6%) | 63.6% -> **81.2%** | **79.9%** (nominal 80%) |
 
 ---
 

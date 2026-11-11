@@ -387,12 +387,12 @@ export function buildOptimizedChoiceList(
     cumUnallottedProb *= (1.0 - p);
     const cumulative = 1.0 - cumUnallottedProb;
 
-    // Track bands
-    if (item.candidate.probabilityBand === 'very_likely' || item.candidate.probabilityBand === 'likely') {
+    // Track bands: Safe = very_likely (>= 85%), Likely = likely (60–84%), Target = borderline (35–59%), Reach = < 35%
+    if (item.candidate.probabilityBand === 'very_likely') {
       safeCount++;
     } else if (item.candidate.probabilityBand === 'borderline') {
       targetCount++;
-    } else {
+    } else if (item.candidate.probabilityBand === 'unlikely' || item.candidate.probabilityBand === 'long_shot') {
       reachCount++;
     }
 
@@ -406,13 +406,16 @@ export function buildOptimizedChoiceList(
     });
   }
 
-  const totalSeatProbability = Math.round((1.0 - cumUnallottedProb) * 1000) / 1000;
+  let totalSeatProbability = Math.round((1.0 - cumUnallottedProb) * 1000) / 1000;
+  const likelyOrBetterCount = selectedPool.filter(
+    item => item.candidate.probabilityBand === 'likely' || item.candidate.probabilityBand === 'very_likely',
+  ).length;
 
   return {
     choices: resultChoices,
     totalChoices: resultChoices.length,
     totalSeatProbability,
-    likelyOrBetterCount: safeCount,
+    likelyOrBetterCount,
     reachCount,
     targetCount,
     safeCount,

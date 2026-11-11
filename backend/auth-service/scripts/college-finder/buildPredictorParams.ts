@@ -18,6 +18,8 @@ import {
   classifyInstituteTier,
   HistoricalDataPoint,
   CURRENT_MODEL_VERSION,
+  VARIANCE_INFLATION_FACTOR,
+  EXPECTED_MODEL_CHECKSUM,
 } from '../../src/models/college-finder/predictor/statisticalModel';
 
 export { CURRENT_MODEL_VERSION };
@@ -71,9 +73,15 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
       confidence_level VARCHAR(30) NOT NULL,
       last_year_closing_rank INT,
       intake_seats INT,
+      variance_inflation_factor DOUBLE PRECISION,
+      calibration_checksum VARCHAR(64),
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
+
+    ALTER TABLE cf_cutoff_model_params
+      ADD COLUMN IF NOT EXISTS variance_inflation_factor DOUBLE PRECISION,
+      ADD COLUMN IF NOT EXISTS calibration_checksum VARCHAR(64);
 
     CREATE UNIQUE INDEX IF NOT EXISTS idx_cf_model_params_key ON cf_cutoff_model_params (
       model_version, college_id, program_name_raw, exam_code, quota, seat_type, gender_pool, round
@@ -81,6 +89,7 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
 
     CREATE INDEX IF NOT EXISTS idx_cf_model_params_exam_college ON cf_cutoff_model_params(exam_code, college_id);
     CREATE INDEX IF NOT EXISTS idx_cf_model_params_confidence ON cf_cutoff_model_params(confidence_level);
+    CREATE INDEX IF NOT EXISTS idx_cf_model_params_version_sig ON cf_cutoff_model_params(model_version, variance_inflation_factor, calibration_checksum);
   `);
 
   // 1. Query all final-round cutoffs across all years
@@ -264,7 +273,7 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
       valueRows.push(`(
         :mv_${idx}, :cid_${idx}, :pnr_${idx}, :ec_${idx}, :q_${idx}, :st_${idx}, :gp_${idx}, :r_${idx},
         :dpc_${idx}, :ymin_${idx}, :ymax_${idx}, :mu_${idx}, :sig_${idx}, :tr_${idx}, :shrunk_${idx},
-        :cs_${idx}, :cl_${idx}, :lycr_${idx}, :is_${idx}, NOW(), NOW()
+        :cs_${idx}, :cl_${idx}, :lycr_${idx}, :is_${idx}, :vif_${idx}, :chk_${idx}, NOW(), NOW()
       )`);
 
       replacements[`mv_${idx}`] = rec.modelVersion;
@@ -286,13 +295,16 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
       replacements[`cl_${idx}`] = rec.confidenceLevel;
       replacements[`lycr_${idx}`] = rec.lastYearClosingRank;
       replacements[`is_${idx}`] = rec.intakeSeats;
+      replacements[`vif_${idx}`] = VARIANCE_INFLATION_FACTOR;
+      replacements[`chk_${idx}`] = EXPECTED_MODEL_CHECKSUM;
     });
 
     const upsertSql = `
       INSERT INTO cf_cutoff_model_params (
         model_version, college_id, program_name_raw, exam_code, quota, seat_type, gender_pool, round,
         data_points_count, year_min, year_max, mu_log, sigma_log, trend_log, is_shrunk,
-        confidence_score, confidence_level, last_year_closing_rank, intake_seats, created_at, updated_at
+        confidence_score, confidence_level, last_year_closing_rank, intake_seats,
+        variance_inflation_factor, calibration_checksum, created_at, updated_at
       ) VALUES ${valueRows.join(',\n')}
       ON CONFLICT (model_version, college_id, program_name_raw, exam_code, quota, seat_type, gender_pool, round)
       DO UPDATE SET
@@ -307,6 +319,8 @@ export async function buildPredictorParams(targetModelVersion: string = CURRENT_
         confidence_level = EXCLUDED.confidence_level,
         last_year_closing_rank = EXCLUDED.last_year_closing_rank,
         intake_seats = EXCLUDED.intake_seats,
+        variance_inflation_factor = EXCLUDED.variance_inflation_factor,
+        calibration_checksum = EXCLUDED.calibration_checksum,
         updated_at = NOW();
     `;
 

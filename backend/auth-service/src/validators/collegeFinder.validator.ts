@@ -619,6 +619,7 @@ export const predictorInputSchema = Joi.object({
   preferredStreams: Joi.array().items(Joi.string().trim()).default([]).optional(),
   preferredStates: Joi.array().items(Joi.string().trim()).default([]).optional(),
   branchKeywords: Joi.array().items(Joi.string().trim()).default([]).optional(),
+  collegeId: Joi.string().uuid().allow(null, '').optional(),
   page: Joi.number().integer().min(1).default(1).optional(),
   limit: Joi.number().integer().min(1).max(50).default(20).optional(),
 }).or('rank', 'score').messages({

@@ -111,12 +111,12 @@ export const PredictorMethodologyPage: React.FC = () => {
           <div className="space-y-3">
             <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex items-start gap-4">
               <span className="px-3 py-1 bg-emerald-600 text-white rounded-lg text-xs font-black uppercase mt-0.5">
-                &ge; 85%
+                Safe (&ge; 85%)
               </span>
               <div>
-                <p className="font-bold text-slate-900 dark:text-white text-sm">Very Likely</p>
+                <p className="font-bold text-slate-900 dark:text-white text-sm">Safe — about 9 in 10 similar past cases were admitted</p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Your rank comfortably exceeds the historical closing range across all recent counselling rounds. Highly reliable choice-filling anchor.
+                  Empirically validated &ldquo;Safe&rdquo; threshold (marginal 85%–89% bin: 88.0% Dev / 88.8% 3-yr / 90.3% clean 2026 OOS; overall &ge; 85%: 92.9% admitted). Your rank comfortably exceeds historical closing ranges.
                 </p>
               </div>
             </div>
@@ -126,9 +126,9 @@ export const PredictorMethodologyPage: React.FC = () => {
                 60%–84%
               </span>
               <div>
-                <p className="font-bold text-slate-900 dark:text-white text-sm">Likely</p>
+                <p className="font-bold text-slate-900 dark:text-white text-sm">Likely — about 7–8 in 10 similar past cases were admitted</p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Strong chance of allotment in normal counselling cycles. Recommended for middle preference choices.
+                  Strong chance of allotment (observed 74.6% overall / 76.2% on clean 2026 out-of-sample holdout), kept separate from &ldquo;Safe&rdquo; because roughly 1 in 4 similar past cases missed out.
                 </p>
               </div>
             </div>
@@ -138,9 +138,9 @@ export const PredictorMethodologyPage: React.FC = () => {
                 35%–59%
               </span>
               <div>
-                <p className="font-bold text-slate-900 dark:text-white text-sm">Borderline</p>
+                <p className="font-bold text-slate-900 dark:text-white text-sm">Target / Borderline — about 5 in 10 similar past cases were admitted</p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Your rank is near the expected closing rank. Admission often hinges on subsequent rounds, seat matrix additions, and student withdrawal trends.
+                  Toss-up range (observed 49.5% admitted). Your rank is near the projected closing median; admission often hinges on later rounds and withdrawal trends.
                 </p>
               </div>
             </div>
@@ -150,9 +150,9 @@ export const PredictorMethodologyPage: React.FC = () => {
                 15%–34%
               </span>
               <div>
-                <p className="font-bold text-slate-900 dark:text-white text-sm">Unlikely</p>
+                <p className="font-bold text-slate-900 dark:text-white text-sm">Reach (Unlikely) — about 1 in 4 similar past cases were admitted</p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Requires significant upward movement or seat expansion in later rounds. Include only as aspirational choices above safe options.
+                  Observed 26.1% admit rate (overall Reach &lt; 35%: 21.4%). Requires favorable cutoff movement or seat expansion; include above Safe and Likely backups.
                 </p>
               </div>
             </div>
@@ -162,9 +162,9 @@ export const PredictorMethodologyPage: React.FC = () => {
                 &lt; 15%
               </span>
               <div>
-                <p className="font-bold text-slate-900 dark:text-white text-sm">Long Shot</p>
+                <p className="font-bold text-slate-900 dark:text-white text-sm">Reach (Long Shot) — fewer than 1 in 10 similar past cases were admitted</p>
                 <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  Historically out of range for your rank. Do not rely on these seats without solid backup options.
+                  Observed 8.1% admit rate. Historically out of range for your rank; never rely on Long Shot seats without Safe and Likely options below them.
                 </p>
               </div>
             </div>
@@ -224,7 +224,7 @@ export const PredictorMethodologyPage: React.FC = () => {
             <div className="flex items-start gap-2">
               <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 flex-shrink-0" />
               <span>
-                <strong>Backtested Accuracy (C6 Calibrated):</strong> Variance inflation (`k = 1.55`) and monotonic PAV calibration were fitted strictly on 2024–2025 holdouts with 2026 kept untouched. Across all three holdout years (2024–2026, 310,035 probes), Predictor v2.1 achieved a <strong>+6.24% pooled Brier score improvement</strong> (0.1659 vs baseline 0.1769; untouched 2026: 0.1578, +12.30%) with 80% interval coverage rising from 64.4% to <strong>80.4%</strong>. Calibrated thresholds yield empirical admit rates of <strong>81.7% (Safe &ge; 60%)</strong>, <strong>49.5% (Target 35–59%)</strong>, and <strong>21.4% (Reach &lt; 35%)</strong>.
+                <strong>Honest Out-of-Sample Accuracy (LOYO &amp; Walk-Forward):</strong> Production variance inflation (<code>k = 1.55</code>) and PAV calibration are fitted on 2024–2025; consequently, <strong>2024 and 2025 &ldquo;after&rdquo; numbers are in-sample for calibration, only 2026 (<code>0.1578</code> vs baseline <code>0.1800</code>, <code>+12.30%</code>, <code>81.2%</code> 80% coverage) is a clean out-of-sample test, and the model beats the baseline in 2 of 3 years</strong> (2025 and 2026). Under strict Leave-One-Year-Out (LOYO) validation across all 3 years (<code>310,035</code> probes), out-of-sample Brier improves by <strong>+5.77%</strong> (<code>0.1667</code> vs <code>0.1769</code>, <code>79.9%</code> coverage); causal walk-forward improves <code>+5.58%</code> (<code>2024&rarr;2025</code>) and <code>+12.30%</code> (<code>2024+2025&rarr;2026</code>). Empirical band admit rates are <strong>92.9% (Safe &ge; 85%)</strong>, <strong>74.6% (Likely 60–84%)</strong>, <strong>49.5% (Target 35–59%)</strong>, and <strong>21.4% (Reach &lt; 35%)</strong>.
               </span>
             </div>
           </div>

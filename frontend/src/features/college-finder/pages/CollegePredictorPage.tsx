@@ -148,12 +148,30 @@ export const CollegePredictorPage: React.FC = () => {
     }
   };
 
+  const getUiFrequencyLabel = (band: ProbabilityBand): string => {
+    switch (band) {
+      case 'very_likely':
+        return 'About 9 in 10 similar past cases were admitted';
+      case 'likely':
+        return 'About 7–8 in 10 similar past cases were admitted';
+      case 'borderline':
+        return 'About 5 in 10 similar past cases were admitted';
+      case 'unlikely':
+        return 'About 1 in 4 similar past cases were admitted';
+      case 'long_shot':
+        return 'Fewer than 1 in 10 similar past cases were admitted';
+      case 'insufficient_data':
+      default:
+        return 'Not enough historical data — odds withheld';
+    }
+  };
+
   const getBandBadge = (band: ProbabilityBand, percent: number | null) => {
     switch (band) {
       case 'very_likely':
         return (
           <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800">
-            Very Likely (&ge; 85%)
+            Safe (&ge; 85%)
           </span>
         );
       case 'likely':
@@ -165,19 +183,19 @@ export const CollegePredictorPage: React.FC = () => {
       case 'borderline':
         return (
           <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 border border-amber-300 dark:border-amber-800">
-            Borderline (35–59%)
+            Target / Borderline (35–59%)
           </span>
         );
       case 'unlikely':
         return (
           <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border border-orange-300 dark:border-orange-800">
-            Unlikely (15–34%)
+            Reach — Unlikely (15–34%)
           </span>
         );
       case 'long_shot':
         return (
           <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-300 dark:border-rose-800">
-            Long Shot (&lt; 15%)
+            Reach — Long Shot (&lt; 15%)
           </span>
         );
       case 'insufficient_data':
@@ -282,14 +300,16 @@ export const CollegePredictorPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/80">
-          <span className="text-[11px] text-slate-400 italic">
-            {item.probability.is_sufficient_data ? 'Log-normal calibrated' : 'Data limited'}
+        <div className="pt-2 flex items-center justify-between gap-2 border-t border-slate-100 dark:border-slate-800/80">
+          <span className="text-[11px] text-slate-500 dark:text-slate-400">
+            {item.probability.is_sufficient_data
+              ? item.probability.frequency_text || getUiFrequencyLabel(item.probability.band)
+              : 'Odds withheld (< 2 yrs data)'}
           </span>
           <button
             type="button"
             onClick={() => setSelectedDrawerItem(item)}
-            className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 hover:underline flex-shrink-0"
           >
             <span>Why this chance?</span>
             <ChevronRight className="w-3.5 h-3.5" />
@@ -667,9 +687,9 @@ export const CollegePredictorPage: React.FC = () => {
                 </p>
               </div>
               <div className="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-center">
-                <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 uppercase">Very Likely</span>
+                <span className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 uppercase">Safe (&ge; 85%)</span>
                 <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-0.5">
-                  {predictionData.summary.very_likely_count ?? predictionData.summary.safe_count}
+                  {predictionData.summary.safe_count ?? predictionData.summary.very_likely_count ?? 0}
                 </p>
               </div>
               <div className="p-3.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-center">
@@ -704,11 +724,11 @@ export const CollegePredictorPage: React.FC = () => {
                 {(
                   [
                     { id: 'all', label: 'All Bands' },
-                    { id: 'very_likely', label: 'Very Likely (>= 85%)' },
+                    { id: 'very_likely', label: 'Safe (>= 85%)' },
                     { id: 'likely', label: 'Likely (60-84%)' },
-                    { id: 'borderline', label: 'Borderline (35-59%)' },
-                    { id: 'unlikely', label: 'Unlikely (15-34%)' },
-                    { id: 'long_shot', label: 'Long Shot (< 15%)' },
+                    { id: 'borderline', label: 'Target / Borderline (35-59%)' },
+                    { id: 'unlikely', label: 'Reach — Unlikely (15-34%)' },
+                    { id: 'long_shot', label: 'Reach — Long Shot (< 15%)' },
                   ] as const
                 ).map((tab) => (
                   <button

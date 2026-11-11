@@ -20,15 +20,149 @@ import {
 import {
   ProbabilityBand,
   ConfidenceLevel,
+  ModelSpecSignature,
+  CURRENT_MODEL_SPEC,
+  ModelVersionMismatchError,
+  computeModelParamsChecksum,
   calculateAdmissionProbability,
   calculateRankDeltas,
+  getFrequencyDescription,
   WhatIfScenario,
   ModelFitParameters,
   CURRENT_MODEL_VERSION,
 } from './statisticalModel';
 
+export interface ExamCoveragePolicyResult {
+  supported: boolean;
+  normalizedExam?: 'JEE-Main' | 'JEE-Advanced';
+  reason?: 'insufficient_data';
+  message?: string;
+}
+
+const INCOMPLETE_COUNSELLING_BODIES = new Set([
+  'uptac',
+  'kea-neet',
+  'kea',
+  'maha-neet',
+  'tndme-neet',
+  'tndme',
+  'mcc',
+  'mht-cet',
+  'kcet',
+  'tnea',
+  'wbjee',
+  'clat',
+  'ailet',
+  'cuet',
+  'du csas',
+  'csas',
+  'csab',
+  'jac',
+]);
+
+/**
+ * Only full multi-year JoSAA cycles (JEE-Main & JEE-Advanced) support probabilistic odds.
+ * Sample-only state/law/CUET boards and single-cycle NEET-UG/MCC boards are strictly refused.
+ */
+export function assessExamCoveragePolicy(
+  exam: string,
+  counsellingBody?: string | null,
+): ExamCoveragePolicyResult {
+  const rawExam = (exam || '').trim().toLowerCase();
+  const rawBody = (counsellingBody || '').trim().toLowerCase();
+
+  if (
+    rawBody &&
+    (INCOMPLETE_COUNSELLING_BODIES.has(rawBody) ||
+      Array.from(INCOMPLETE_COUNSELLING_BODIES).some((b) => rawBody.includes(b)))
+  ) {
+    return {
+      supported: false,
+      reason: 'insufficient_data',
+      message: `Not enough full multi-year historical data for ${counsellingBody}: sample or single-cycle coverage cannot support statistical admission odds. Automated admission probabilities and percentages are refused rather than guessed.`,
+    };
+  }
+
+  if (
+    rawExam === 'jee-advanced' ||
+    rawExam === 'jee advanced' ||
+    rawExam === 'jee_advanced' ||
+    rawExam === 'jeeadvanced' ||
+    rawExam === 'jee-adv'
+  ) {
+    return { supported: true, normalizedExam: 'JEE-Advanced' };
+  }
+
+  if (
+    rawExam === 'jee-main' ||
+    rawExam === 'jee main' ||
+    rawExam === 'jee_main' ||
+    rawExam === 'jeemain' ||
+    rawExam === 'josaa'
+  ) {
+    return { supported: true, normalizedExam: 'JEE-Main' };
+  }
+
+  return {
+    supported: false,
+    reason: 'insufficient_data',
+    message: `Not enough full multi-year historical data for "${exam || 'unknown exam'}": only JoSAA multi-year JEE archives support probabilistic modeling; sample or single-cycle boards (including NEET-UG, KEA-NEET, MAHA-NEET, TNDME-NEET, CLAT, AILET, CUET, KCET, MHT-CET, TNEA, WBJEE, UPTAC) are refused automated percentages.`,
+  };
+}
+
+/**
+ * Runtime integrity gate: guarantees cf_cutoff_model_params rows in DB exactly match
+ * code constants (modelVersion, VARIANCE_INFLATION_FACTOR, CALIBRATION_KNOTS checksum).
+ */
+export async function verifyPredictorModelConsistency(
+  seq: Sequelize = sequelize,
+  expectedSpec: ModelSpecSignature = CURRENT_MODEL_SPEC,
+): Promise<void> {
+  const expectedChecksum = computeModelParamsChecksum(expectedSpec);
+  const rows = await selectRows<{
+    model_version: string;
+    variance_inflation_factor: number | null;
+    calibration_checksum: string | null;
+  }>(
+    seq,
+    `SELECT DISTINCT model_version, variance_inflation_factor, calibration_checksum
+     FROM cf_cutoff_model_params;`,
+    {},
+  );
+
+  if (rows.length === 0) {
+    throw new ModelVersionMismatchError(
+      'Predictor model parameters table (cf_cutoff_model_params) is empty; refusing to serve odds.',
+    );
+  }
+
+  if (rows.length > 1) {
+    throw new ModelVersionMismatchError(
+      `Multiple or inconsistent model versions present in cf_cutoff_model_params (${rows.map((r) => r.model_version).join(', ')}); refusing to serve odds.`,
+    );
+  }
+
+  const dbRow = rows[0];
+  const dbVif = dbRow.variance_inflation_factor !== null && dbRow.variance_inflation_factor !== undefined
+    ? Number(dbRow.variance_inflation_factor)
+    : NaN;
+
+  if (
+    dbRow.model_version !== expectedSpec.modelVersion ||
+    !Number.isFinite(dbVif) ||
+    Math.abs(dbVif - expectedSpec.varianceInflationFactor) > 1e-9 ||
+    dbRow.calibration_checksum !== expectedChecksum
+  ) {
+    throw new ModelVersionMismatchError(
+      `Model version / calibration parameter mismatch between code (${expectedSpec.modelVersion}, k=${expectedSpec.varianceInflationFactor}, sig=${expectedChecksum.slice(0, 12)}) and DB (${dbRow.model_version}, k=${dbRow.variance_inflation_factor}, sig=${String(dbRow.calibration_checksum || 'null').slice(0, 12)}); refusing to serve odds.`,
+    );
+  }
+}
+
 export interface PredictorV2Input {
   exam: string;
+  counsellingBody?: string | null;
+  collegeId?: string | null;
   rank: number;
   categoryRank?: number | null;
   category: string;
@@ -74,9 +208,10 @@ export interface ProgrammePredictionV2 {
   };
   probability: {
     value: number; // 0.0 to 1.0
-    percent: number | null; // e.g. 78
+    percent: number | null; // e.g. 78 (null when insufficient_data)
     band: ProbabilityBand;
     band_label: string;
+    frequency_text: string;
     confidence_level: ConfidenceLevel;
     confidence_score: number;
     how_we_calculated: string;
@@ -103,6 +238,7 @@ export interface ProgrammePredictionV2 {
 export interface PredictorV2Summary {
   total_eligible: number;
   total_colleges: number;
+  safe_count: number;
   very_likely_count: number;
   likely_count: number;
   borderline_count: number;
@@ -114,6 +250,9 @@ export interface PredictorV2Summary {
 }
 
 export interface PredictorV2Result {
+  status?: 'available' | 'insufficient_data';
+  refused?: boolean;
+  message?: string;
   items: ProgrammePredictionV2[];
   summary: PredictorV2Summary;
   pagination: {
@@ -164,8 +303,52 @@ export async function predictCollegesV2(
   input: PredictorV2Input,
   seq: Sequelize = sequelize,
   modelVersion: string = CURRENT_MODEL_VERSION,
+  expectedSpec: ModelSpecSignature = CURRENT_MODEL_SPEC,
 ): Promise<PredictorV2Result> {
   const startTime = Date.now();
+
+  if (modelVersion !== expectedSpec.modelVersion) {
+    throw new ModelVersionMismatchError(
+      `Requested model version "${modelVersion}" does not match compiled code model version "${expectedSpec.modelVersion}".`,
+    );
+  }
+
+  // Runtime check: code constants (modelVersion, VARIANCE_INFLATION_FACTOR, CALIBRATION_KNOTS) must match DB
+  await verifyPredictorModelConsistency(seq, expectedSpec);
+
+  const page = Math.max(1, input.page || 1);
+  const limit = Math.min(100, Math.max(1, input.limit || 20));
+
+  // Enforce multi-year full coverage gate BEFORE querying/scoring any series
+  const coveragePolicy = assessExamCoveragePolicy(input.exam, input.counsellingBody);
+  if (!coveragePolicy.supported || !coveragePolicy.normalizedExam) {
+    return {
+      status: 'insufficient_data',
+      refused: true,
+      message: coveragePolicy.message,
+      items: [],
+      summary: {
+        total_eligible: 0,
+        total_colleges: 0,
+        safe_count: 0,
+        very_likely_count: 0,
+        likely_count: 0,
+        borderline_count: 0,
+        unlikely_count: 0,
+        long_shot_count: 0,
+        insufficient_data_count: 0,
+        execution_time_ms: Date.now() - startTime,
+      },
+      pagination: {
+        page: 1,
+        limit,
+        total_pages: 1,
+        total_items: 0,
+      },
+    };
+  }
+
+  const normalizedExam = coveragePolicy.normalizedExam;
 
   const profile: StudentProfile = {
     exam: input.exam,
@@ -178,21 +361,6 @@ export async function predictCollegesV2(
   };
 
   const targetRound = input.round || 'final';
-  const page = Math.max(1, input.page || 1);
-  const limit = Math.min(100, Math.max(1, input.limit || 20));
-
-  // Canonicalize exam code for indexed B-tree lookup
-  const rawExam = (input.exam || '').trim().toLowerCase();
-  let normalizedExam = 'JEE-Main';
-  if (rawExam.includes('adv')) {
-    normalizedExam = 'JEE-Advanced';
-  } else if (rawExam.includes('neet')) {
-    normalizedExam = 'NEET-UG';
-  } else if (rawExam.includes('main') || rawExam.includes('jee')) {
-    normalizedExam = 'JEE-Main';
-  } else {
-    normalizedExam = input.exam;
-  }
 
   // Determine eligible seat types and gender pools to filter at query time
   const normCat = normalizeCategory(profile.category);
@@ -258,6 +426,8 @@ export async function predictCollegesV2(
       AND p.round = :round
       AND p.seat_type IN (:eligibleSeatTypes)
       AND p.gender_pool IN (:eligibleGenderPools)
+      ${input.collegeId ? 'AND p.college_id = :collegeId' : ''}
+      ${input.quota ? 'AND UPPER(p.quota) = UPPER(:quota)' : ''}
       AND c.status != 'hidden';
   `;
 
@@ -267,6 +437,8 @@ export async function predictCollegesV2(
     round: targetRound,
     eligibleSeatTypes,
     eligibleGenderPools,
+    ...(input.collegeId ? { collegeId: input.collegeId } : {}),
+    ...(input.quota ? { quota: input.quota } : {}),
   });
 
   // 2. Evaluate eligibility and probabilities
@@ -371,6 +543,7 @@ export async function predictCollegesV2(
         percent: probRes.probabilityPercent,
         band: probRes.probabilityBand,
         band_label: probRes.bandLabel,
+        frequency_text: probRes.frequencyText || getFrequencyDescription(probRes.probabilityBand),
         confidence_level: probRes.confidenceLevel,
         confidence_score: probRes.confidenceScore,
         how_we_calculated: probRes.howWeCalculated,
@@ -388,19 +561,53 @@ export async function predictCollegesV2(
       },
       scenarios,
       trust_receipt: {
-        source: 'Official JoSAA / MCC Counseling Archives (2022-2026)',
+        source: 'Official JoSAA Counseling Archives (2022-2026)',
         model_version: r.model_version,
         governance_notice:
-          'Probabilistic admission estimates calculated from log-normal distribution with Bayesian shrinkage. Does not guarantee admission.',
+          'Calibrated admission likelihood from log-normal historical closing ranks and PAV empirical calibration. Does not guarantee admission.',
       },
     });
   }
+
+  // If every matched series in the query has < 2 historical years (insufficient_data),
+  // refuse returning percentages or ranked odds cleanly.
+  if (matchedItems.length > 0 && insufficientDataCount === matchedItems.length) {
+    return {
+      status: 'insufficient_data',
+      refused: true,
+      message:
+        'Not enough historical data (fewer than 2 counselling cycles) for the selected programme series. Automated admission probabilities and percentages are refused rather than guessed.',
+      items: [],
+      summary: {
+        total_eligible: matchedItems.length,
+        total_colleges: collegesSet.size,
+        safe_count: 0,
+        very_likely_count: 0,
+        likely_count: 0,
+        borderline_count: 0,
+        unlikely_count: 0,
+        long_shot_count: 0,
+        insufficient_data_count: insufficientDataCount,
+        execution_time_ms: Date.now() - startTime,
+      },
+      pagination: {
+        page: 1,
+        limit,
+        total_pages: 1,
+        total_items: 0,
+      },
+    };
+  }
+
+  // Filter out individual insufficient_data series so scored listings NEVER carry insufficient items;
+  // insufficient_data series are refused when queried directly and withheld from scored cards.
+  const scoredItems = matchedItems.filter((it) => it.probability.is_sufficient_data);
 
   // 3. Sorting
   const sortBy = input.sortBy || 'chance';
   const sortOrder = input.sortOrder || 'desc';
 
-  matchedItems.sort((a, b) => {
+  scoredItems.sort((a, b) => {
     if (sortBy === 'chance') {
       const diff = b.probability.value - a.probability.value;
       if (Math.abs(diff) > 0.001) return sortOrder === 'desc' ? diff : -diff;
@@ -423,10 +630,10 @@ export async function predictCollegesV2(
   });
 
   // 4. Pagination
-  const totalItems = matchedItems.length;
+  const totalItems = scoredItems.length;
   const totalPages = Math.ceil(totalItems / limit) || 1;
   const offset = (page - 1) * limit;
-  const paginatedItems = matchedItems.slice(offset, offset + limit);
+  const paginatedItems = scoredItems.slice(offset, offset + limit);
 
   // Missing category rank notice
   let missingCategoryRankNotice: string | undefined;
@@ -438,10 +645,13 @@ export async function predictCollegesV2(
   const executionTimeMs = Date.now() - startTime;
 
   return {
+    status: 'available',
+    refused: false,
     items: paginatedItems,
     summary: {
-      total_eligible: totalItems,
+      total_eligible: matchedItems.length,
       total_colleges: collegesSet.size,
+      safe_count: veryLikelyCount,
       very_likely_count: veryLikelyCount,
       likely_count: likelyCount,
       borderline_count: borderlineCount,
