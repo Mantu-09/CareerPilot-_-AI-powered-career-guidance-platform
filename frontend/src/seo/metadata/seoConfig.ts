@@ -244,7 +244,8 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ],
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
-    canonicalUrl: `${BASE_URL}/colleges/transparency`,
+    canonicalUrl: `${BASE_URL}/colleges/data-and-methods`,
+    robots: 'noindex, follow',
     onPage: {
       h1: 'Institutional Neutrality Charter & Governance',
       h2: [
@@ -337,6 +338,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/advisor`,
+    robots: 'noindex, follow',
     onPage: {
       h1: 'AI College Fit & Preference Matcher',
       h2: [
@@ -395,6 +397,7 @@ export const SEO_CONFIG: Record<string, SEOMetadata> = {
     ogImage: `${BASE_URL}/og-image-colleges.png`,
     ogType: 'website',
     canonicalUrl: `${BASE_URL}/colleges/verify`,
+    robots: 'noindex, follow',
     onPage: {
       h1: 'CareerPilot Institutional Data Verification Portal',
       h2: [

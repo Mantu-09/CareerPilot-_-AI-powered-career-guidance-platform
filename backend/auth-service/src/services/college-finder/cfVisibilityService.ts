@@ -133,17 +133,15 @@ export async function generateSitemapXml(baseUrl: string = 'https://careerpilot.
   let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`;
   xml += `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
 
-  // 1. Core Tool and Transparency Pages (Priority 0.8 - 1.0)
+  // 1. Core Tool and Transparency Pages (Priority 0.7 - 1.0) — Canonical and Indexable only
   const corePages = [
     { loc: `${baseUrl}/colleges`, priority: '1.0', changefreq: 'daily' },
     { loc: `${baseUrl}/colleges/predictor`, priority: '1.0', changefreq: 'weekly' },
     { loc: `${baseUrl}/colleges/predictor/methodology`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${baseUrl}/colleges/counselling`, priority: '0.9', changefreq: 'weekly' },
     { loc: `${baseUrl}/colleges/data-and-methods`, priority: '0.8', changefreq: 'monthly' },
-    { loc: `${baseUrl}/colleges/transparency`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${baseUrl}/colleges/management/profile-fit`, priority: '0.8', changefreq: 'monthly' },
     { loc: `${baseUrl}/colleges/compare`, priority: '0.8', changefreq: 'weekly' },
-    { loc: `${baseUrl}/colleges/advisor`, priority: '0.8', changefreq: 'weekly' },
     { loc: `${baseUrl}/colleges/verify`, priority: '0.7', changefreq: 'monthly' },
   ];
 

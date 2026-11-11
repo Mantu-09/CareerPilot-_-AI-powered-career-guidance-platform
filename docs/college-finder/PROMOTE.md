@@ -320,13 +320,36 @@ Activate feature flags sequentially in the production configuration (e.g. Render
 | **2** | `CF_CATALOG_ENABLED` | `true` | Enables public college search, filters, and detail pages |
 | **3** | `CF_PREDICTOR_ENABLED` | `true` | Enables log-normal rank predictor and methodology pages |
 | **4** | `CF_COPILOT_ENABLED` | `true` | Enables JoSAA/MCC guided choice-list builder |
-| **5** | `CF_ROI_ENABLED` | `true` | Enables fees, NIRF placement salaries, and ROI calculator |
+| **5** | `CF_ROI_ENABLED`<br>`CF_INDEX_COLLEGES` *(Vercel)* | `true`<br>`true` | Enables fees, NIRF placement salaries, ROI calculator, and **Frontend Public SEO Indexing**. Set `CF_INDEX_COLLEGES=true` in Vercel Production Environment, trigger deployment, and execute Section 6.1 live Googlebot verification. |
 | **6** | `CF_ACCREDITATION_ENABLED` | `true` | Enables NAAC, NBA, and Scam Shield checks |
 | **7** | `CF_HUBS_ENABLED` | `true` | Enables 9 counselling hub portals and document checklists |
 | **8** | `CF_AI_ENABLED` | `true` | Enables conversational college advisor |
 | **9** | `CF_AGENT_V2` | `true` | Switches advisor to Phase 12 Agent v2 tool-using engine |
 | **10** | `CF_TRANSPARENCY_ENABLED` | `true` | Enables `/colleges/data-and-methods` transparency page |
 | **11** | `CF_ROLLOUT_PERCENTAGE` | `5` &rarr; `50` &rarr; `100` | Staged traffic rollout (see Section 8) |
+
+---
+
+### 7.1 Stage 5 Live Vercel Googlebot Crawl Verification
+
+When activating Stage 5, set `CF_INDEX_COLLEGES=true` in Vercel production environment variables and redeploy. Then repeat the raw Googlebot checks against the live Vercel deployment:
+
+```bash
+LIVE_URL="https://careerpilot.software"
+
+# 1. Directory Hub (/colleges) — must return 200, index,follow, and Dataset JSON-LD
+curl -s -i -A "Googlebot" "$LIVE_URL/colleges" | grep -E "HTTP\/|robots|Dataset"
+
+# 2. Prerendered Indexable College (High-Completeness) — must return 200, index,follow, and CollegeOrUniversity JSON-LD
+curl -s -i -A "Googlebot" "$LIVE_URL/colleges/indian-institute-of-technology-bombay" | grep -E "HTTP\/|robots|CollegeOrUniversity"
+
+# 3. Non-Prerendered College (Low-Completeness) — must return 200, noindex,follow in RAW HTML via spa-noindex.html rewrite
+curl -s -i -A "Googlebot" "$LIVE_URL/colleges/maa-pateswari-university" | grep -E "HTTP\/|robots"
+```
+Verify that:
+- `/colleges` serves `<meta name="robots" content="index, follow" />` and contains `"@type": "Dataset"`.
+- Prerendered indexable colleges (357 entries) serve `<meta name="robots" content="index, follow" />` and `"@type": "CollegeOrUniversity"`.
+- Non-prerendered thin colleges (70,667 entries) serve `<meta name="robots" content="noindex, follow" />` in raw server HTML without JavaScript execution.
 
 ---
 

@@ -75,17 +75,15 @@ export async function runGenerateSitemaps(cliArgs?: Partial<CliArgs>) {
 
   const allUrls: SitemapUrlEntry[] = [];
 
-  // 1. Core College Finder Listing Pages & Tool Hubs
+  // 1. Core College Finder Listing Pages & Tool Hubs (Canonical and Indexable only)
   const coreHubs: Array<{ path: string; priority: number; changefreq: 'daily' | 'weekly' | 'monthly' }> = [
     { path: '/colleges', priority: 1.0, changefreq: 'daily' },
     { path: '/colleges/predictor', priority: 0.9, changefreq: 'weekly' },
     { path: '/colleges/predictor/methodology', priority: 0.8, changefreq: 'monthly' },
     { path: '/colleges/counselling', priority: 0.9, changefreq: 'weekly' },
     { path: '/colleges/data-and-methods', priority: 0.8, changefreq: 'monthly' },
-    { path: '/colleges/transparency', priority: 0.8, changefreq: 'monthly' },
     { path: '/colleges/management/profile-fit', priority: 0.8, changefreq: 'monthly' },
     { path: '/colleges/compare', priority: 0.8, changefreq: 'weekly' },
-    { path: '/colleges/advisor', priority: 0.8, changefreq: 'weekly' },
     { path: '/colleges/verify', priority: 0.7, changefreq: 'monthly' },
   ];
 
@@ -135,45 +133,67 @@ export async function runGenerateSitemaps(cliArgs?: Partial<CliArgs>) {
 
   console.log(`  Added ${allUrls.length} core and programmatic listing URLs.`);
 
-  // 3. Indexable College Detail Pages from Database
+  // 3. Indexable College Detail Pages (from committed JSON or Database fallback)
   let indexableCollegeCount = 0;
   let excludedCount = 0;
 
-  try {
-    const collegeRows = await selectRows<{
-      slug: string;
-      data_completeness_score: number;
-      updated_at?: Date;
-    }>(
-      sequelize,
-      `SELECT slug, data_completeness_score, updated_at
-       FROM cf_colleges
-       WHERE status = 'active'
-       ORDER BY data_completeness_score DESC, latest_nirf_rank ASC NULLS LAST;`
-    );
-
-    for (const col of collegeRows) {
-      if (isCollegeIndexable(col.data_completeness_score, args.threshold)) {
-        const lastmod = col.updated_at
-          ? new Date(col.updated_at).toISOString().split('T')[0]
-          : todayStr;
-
+  const jsonPath = path.resolve(__dirname, '../../../../frontend/src/data/indexable-colleges.json');
+  if (fs.existsSync(jsonPath)) {
+    try {
+      const data = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+      for (const col of data) {
+        if (!col.slug) continue;
         allUrls.push({
           loc: `${DEFAULT_SITE_BASE_URL}/colleges/${col.slug}`,
-          lastmod,
+          lastmod: col.updated_at || todayStr,
           changefreq: 'weekly',
           priority: col.data_completeness_score >= 80 ? 0.8 : 0.6,
         });
         indexableCollegeCount++;
-      } else {
-        excludedCount++;
       }
+      console.log(`  Committed JSON loaded: ${indexableCollegeCount} indexable colleges included from ${jsonPath}`);
+    } catch (err: any) {
+      console.warn(`  [Warning] Could not parse indexable-colleges.json (${err.message}). Falling back to database query.`);
     }
-    console.log(`  Database queried: ${collegeRows.length} active colleges inspected.`);
-    console.log(`  Indexable colleges included (>= ${args.threshold}% completeness): ${indexableCollegeCount}`);
-    console.log(`  Thin colleges excluded (< ${args.threshold}% completeness): ${excludedCount}`);
-  } catch (err: any) {
-    console.warn(`  [Warning] Could not query cf_colleges DB (${err.message}). Generating sitemaps with listing URLs only.`);
+  }
+
+  if (indexableCollegeCount === 0) {
+    try {
+      const collegeRows = await selectRows<{
+        slug: string;
+        data_completeness_score: number;
+        updated_at?: Date;
+      }>(
+        sequelize,
+        `SELECT slug, data_completeness_score, updated_at
+         FROM cf_colleges
+         WHERE status = 'active'
+         ORDER BY data_completeness_score DESC, latest_nirf_rank ASC NULLS LAST;`
+      );
+
+      for (const col of collegeRows) {
+        if (isCollegeIndexable(col.data_completeness_score, args.threshold)) {
+          const lastmod = col.updated_at
+            ? new Date(col.updated_at).toISOString().split('T')[0]
+            : todayStr;
+
+          allUrls.push({
+            loc: `${DEFAULT_SITE_BASE_URL}/colleges/${col.slug}`,
+            lastmod,
+            changefreq: 'weekly',
+            priority: col.data_completeness_score >= 80 ? 0.8 : 0.6,
+          });
+          indexableCollegeCount++;
+        } else {
+          excludedCount++;
+        }
+      }
+      console.log(`  Database queried: ${collegeRows.length} active colleges inspected.`);
+      console.log(`  Indexable colleges included (>= ${args.threshold}% completeness): ${indexableCollegeCount}`);
+      console.log(`  Thin colleges excluded (< ${args.threshold}% completeness): ${excludedCount}`);
+    } catch (err: any) {
+      console.warn(`  [Warning] Could not query cf_colleges DB (${err.message}). Generating sitemaps with listing URLs only.`);
+    }
   }
 
   // 4. Chunk URLs into batches of max 5,000 URLs

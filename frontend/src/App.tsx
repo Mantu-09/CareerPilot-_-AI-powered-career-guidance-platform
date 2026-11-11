@@ -177,11 +177,11 @@ function App() {
             <Route path="/colleges/compare" element={<LazyRoute><CollegeComparePage /></LazyRoute>} />
             <Route path="/colleges/shortlist" element={<LazyRoute><CollegeShortlistPage /></LazyRoute>} />
             <Route path="/colleges/verify" element={<LazyRoute><CollegeVerifyPage /></LazyRoute>} />
-            <Route path="/verify" element={<LazyRoute><CollegeVerifyPage /></LazyRoute>} />
+            <Route path="/verify" element={<Navigate to="/colleges/verify" replace />} />
             <Route path="/colleges/counselling" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
             <Route path="/colleges/counselling/:system" element={<LazyRoute><CounsellingHubPage /></LazyRoute>} />
             <Route path="/colleges/data-and-methods" element={<LazyRoute><TransparencyPage /></LazyRoute>} />
-            <Route path="/colleges/transparency" element={<LazyRoute><TransparencyPage /></LazyRoute>} />
+            <Route path="/colleges/transparency" element={<Navigate to="/colleges/data-and-methods" replace />} />
             <Route path="/colleges/:slug" element={<LazyRoute><CollegeDetailPage /></LazyRoute>} />
             <Route path="/universities" element={<LazyRoute><CollegesPage /></LazyRoute>} />
             <Route path="/study-planner" element={<LazyRoute><ProtectedRoute><StudyPlannerPage /></ProtectedRoute></LazyRoute>} />

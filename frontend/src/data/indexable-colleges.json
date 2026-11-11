@@ -1,0 +1,5051 @@
+[
+  {
+    "id": "ba4376c5-73a3-4ec4-bf0a-94f10b4d0f0b",
+    "slug": "indian-institute-of-technology-bombay",
+    "name": "Indian Institute of Technology, Bombay",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 100,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 5138,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8e2bb202-fdeb-4fcf-b83c-6cb970e10aa4",
+    "slug": "indian-institute-of-science-bangalore",
+    "name": "Indian Institute of Science, Bangalore",
+    "city": "Bangalore",
+    "state": "karnataka",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 196,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9ea56b43-9d4b-462c-8f52-4c841844bc5b",
+    "slug": "indian-institute-of-technology-madras",
+    "name": "Indian Institute of Technology, Madras",
+    "city": "Chennai",
+    "state": "tamil nadu",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4873,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "dacc08b2-fd92-4e39-aca8-7eb827604d38",
+    "slug": "all-india-institute-of-medical-sciences-delhi",
+    "name": "Jawaharlal Nehru University",
+    "city": "New Delhi",
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 415,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "235d8e32-5786-4e4d-a3c6-fc3e63a759a3",
+    "slug": "indian-institute-of-technology-delhi",
+    "name": "Indian Institute of Technology, Delhi",
+    "city": "New Delhi",
+    "state": "delhi",
+    "data_completeness_score": 60,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6076,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "f642ef61-dfc2-46a6-b9f2-352af841075e",
+    "slug": "indian-institute-of-technology-roorkee",
+    "name": "Indian Institute of Technology, Roorkee",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 5588,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "e93fac56-c6e9-4ac7-a416-07194ab09489",
+    "slug": "national-institute-of-technology-calicut",
+    "name": "National Institute of Technology, Calicut",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7238,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4597233a-b430-4a47-a0f5-21bd501f10ad",
+    "slug": "indian-institute-of-technology-kharagpur",
+    "name": "Indian Institute of Technology, Kharagpur",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8643,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "1b2e398d-d276-45fa-8fb7-25a8b82083cb",
+    "slug": "maulana-azad-institute-of-dental-sciences",
+    "name": "Maulana Azad Institute of Dental Sciences",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 3,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 13,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f209e4e0-13a6-4b76-a68a-7c28bb6743e1",
+    "slug": "indian-institute-of-engineering-science-and-technology-shibpur",
+    "name": "INDIAN INSTITUTE OF ENGINEERING SCIENCE AND TECHNOLOGY, SHIBPUR",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 5994,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "3f5375f4-a6e9-4b5f-ba57-f4397900b362",
+    "slug": "indian-institute-of-technology-kanpur",
+    "name": "Indian Institute of Technology, Kanpur",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4524,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9bdc66b3-e1bf-43d0-9ae0-c20315243bb1",
+    "slug": "indian-institute-of-technology-hyderabad",
+    "name": "Indian Institute of Technology, Hyderabad",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 6,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4321,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "14d5f0bb-6299-4e6d-9216-7eb37fdb0dc1",
+    "slug": "institute-of-chemical-technology-mumbai",
+    "name": "Institute of Chemical Technology, Mumbai",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 6,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 311,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "90d21216-1dbb-479f-8f58-5a05fe548a30",
+    "slug": "national-institute-of-technology-rourkela",
+    "name": "National Institute of Technology, Rourkela",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 7,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 11234,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "bdcbc911-22e5-4637-a5b4-e099c10ba310",
+    "slug": "indian-institute-of-technology-guwahati",
+    "name": "Indian Institute of Technology, Guwahati",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 8,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 3737,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "16fb7ab8-fb9e-4fa9-b024-ffc7b1339dae",
+    "slug": "school-of-planning-and-architecture-new-delhi",
+    "name": "School of Planning & Architecture, New Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 8,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 354,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "714ee5c0-7b66-44b1-a149-8e7f5b2c003c",
+    "slug": "national-institute-of-technology-tiruchirapalli",
+    "name": "National Institute of Technology, Tiruchirapalli",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 9,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6700,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "5050098a-eee9-44eb-84a4-cf18e83e3db2",
+    "slug": "indian-institute-of-technology-banaras-hindu-university-varanasi",
+    "name": "Indian Institute of Technology (Banaras Hindu University), Varanasi",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 10,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6000,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "dd81aa2a-a1fb-4c3b-8fce-cd566a25d411",
+    "slug": "indian-institute-of-technology-mandi",
+    "name": "Indian Institute of Technology, Mandi",
+    "city": null,
+    "state": "himachal pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 10,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 3196,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "089c8cb3-3bcd-43c9-b154-8cdb3be8b41d",
+    "slug": "visvesvaraya-national-institute-of-technology-nagpur",
+    "name": "Visvesvaraya National Institute of Technology, Nagpur",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 10,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6249,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "5c2ae5eb-7c2d-4998-9b98-15b8d9705463",
+    "slug": "school-of-planning-and-architecture-bhopal",
+    "name": "School of Planning & Architecture, Bhopal",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 11,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 312,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "7899b029-ef45-4567-9954-42902b2f4296",
+    "slug": "indian-institute-of-technology-indore",
+    "name": "Indian Institute of Technology, Indore",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 12,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2539,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ebf81404-67d2-4354-85fb-6561acee90fd",
+    "slug": "malviya-national-institute-of-technology-jaipur",
+    "name": "Malviya National Institute of Technology, Jaipur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 12,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 5857,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "5a38345b-eed6-4d6c-b804-96bb6bf25447",
+    "slug": "national-institute-of-food-technology-entrepreneurship-and-management-thanjavur",
+    "name": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY, ENTREPRENEURSHIP AND MANAGEMENT -THANJAVUR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 13,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 149,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4b2b032a-7425-42bd-8a22-4e0977c11e22",
+    "slug": "national-institute-of-technology-patna",
+    "name": "National Institute of Technology, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 13,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7927,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "7e14fac2-d3e6-491a-aa5e-907a9230cc77",
+    "slug": "indian-institute-of-technology-indian-school-of-mines-dhanbad",
+    "name": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 15,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4636,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ed830d7a-bcc8-4dea-8be6-61ad57f3c76b",
+    "slug": "maulana-azad-national-institute-of-technology-bhopal",
+    "name": "Maulana Azad National Institute of Technology, Bhopal",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 17,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6692,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a4fd8ff4-2a8d-4134-803c-f00a38722d40",
+    "slug": "national-institute-of-technology-karnataka",
+    "name": "National Institute of Technology, Karnataka",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 17,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6952,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6eebff49-bbe7-43e1-ac4a-c15b9e545708",
+    "slug": "university-of-hyderabad-hyderabad",
+    "name": "University of Hyderabad, Hyderabad",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 18,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 324,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "502d5510-b8ad-4a94-8996-3eb136f3c960",
+    "slug": "indian-institute-of-technology-patna",
+    "name": "Indian Institute of Technology, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 19,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 5431,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6fe54c2c-c3a6-40ff-abec-64d35e9c162f",
+    "slug": "school-of-planning-and-architecture-vijaywada",
+    "name": "School of Planning & Architecture Vijaywada",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 19,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 320,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "89c5d575-cd52-4d66-ab54-4e1400545434",
+    "slug": "birla-institute-of-technology-ranchi",
+    "name": "Birla Institute of Technology, Ranchi",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 22,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 3878,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4f781f44-88ae-410b-b314-81e80e2deb1f",
+    "slug": "national-institute-of-food-technology-entrepreneurship-and-management",
+    "name": "NATIONAL INSTITUTE OF FOOD TECHNOLOGY ENTREPRENEURSHIP AND MANAGEMENT",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 22,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 119,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "b8dbc7b6-f9cb-44ab-9e8d-07743a3f1118",
+    "slug": "vardhman-mahavir-medical-college-and-safdarjung-hospital",
+    "name": "Vardhman Mahavir Medical College & Safdarjung Hospital",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 22,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 15,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "87a8ac7d-ff9a-4e61-8534-991a26f2e6f0",
+    "slug": "institute-of-post-graduate-medical-education-and-research",
+    "name": "Institute of Post Graduate Medical Education & Research",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 23,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "894e6711-d0b0-4ccd-8ef9-ab346406fd9e",
+    "slug": "shri-mata-vaishno-devi-university-jammu",
+    "name": "Shri Mata Vaishno Devi University, Jammu",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 23,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 1013,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "cf00048c-8107-4538-8931-20f72fd80c2f",
+    "slug": "indian-institute-of-technology-gandhinagar",
+    "name": "Indian Institute of Technology, Gandhinagar",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 25,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2487,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "fccbd0a6-39dd-44b9-a9e2-b46d45e48005",
+    "slug": "maulana-azad-medical-college",
+    "name": "Maulana Azad Medical College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 26,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 17,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "2f091428-e5e3-4dd7-a3ab-abea0f0e932a",
+    "slug": "indian-institute-of-technology-jodhpur",
+    "name": "Indian Institute of Technology, Jodhpur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 27,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2928,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "215c78c0-d909-41c3-98b4-c6ea5ba66e3b",
+    "slug": "sree-balaji-dental-college-and-hospital",
+    "name": "SREE BALAJI DENTAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 27,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f22df86e-5f83-4b53-9a68-c785243c3ccd",
+    "slug": "national-institute-of-technology-warangal",
+    "name": "National Institute of Technology, Warangal",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 28,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7970,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6ebc6345-4bf8-4e01-8d58-c706198d40ae",
+    "slug": "national-institute-of-technology-hamirpur",
+    "name": "National Institute of Technology, Hamirpur",
+    "city": null,
+    "state": "himachal pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 30,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6710,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8b8ad49a-6145-4a0d-a2c9-a6a015e87397",
+    "slug": "indian-institute-of-technology-ropar",
+    "name": "Indian Institute of Technology, Ropar",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 32,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2716,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2639d14c-4a99-4ce9-8b97-549995fd611e",
+    "slug": "lady-hardinge-medical-college",
+    "name": "Lady Hardinge Medical College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 32,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 21,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "549b9dd0-28cd-413a-858f-430be2213415",
+    "slug": "national-institute-of-technology-raipur",
+    "name": "National Institute of Technology, Raipur",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 35,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7114,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "7a04562e-3472-4787-8fb8-152ce0be91c2",
+    "slug": "indian-institute-of-technology-bhubaneshwar",
+    "name": "Indian Institute of Technology, Bhubaneshwar",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 39,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2870,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "fa91c2c4-8e48-4642-9176-433f248a2e1e",
+    "slug": "medical-college-c-16424",
+    "name": "Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 41,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "066d17be-c591-4966-aab7-c818c224563c",
+    "slug": "mahatma-gandhi-medical-college-and-research-institute",
+    "name": "MAHATMA GANDHI MEDICAL COLLEGE AND RESEARCH INSTITUTE",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 42,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "29d220c3-17bd-4fcc-8dcb-c1e63d6b295f",
+    "slug": "b-j-medical-college",
+    "name": "B. J. Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 45,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "be59d237-9d4c-4961-8f8c-38842f0b9aa9",
+    "slug": "jawaharlal-nehru-medical-college",
+    "name": "JAWAHARLAL NEHRU MEDICAL COLLEGE",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 46,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "28fe45ca-7a5c-4010-8b28-897630ab8f3e",
+    "slug": "osmania-medical-college-hyderabad",
+    "name": "Osmania Medical College, Hyderabad",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 48,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9fecc492-7a2c-434c-a0e8-77af4f9140e1",
+    "slug": "national-institute-of-technology-durgapur",
+    "name": "National Institute of Technology, Durgapur",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 49,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6245,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "dc0482fa-977b-4133-a2ab-19c8e21b4c96",
+    "slug": "national-institute-of-technology-silchar",
+    "name": "National Institute of Technology, Silchar",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 50,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 3963,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6eef66ef-bb8b-44e2-adcb-add0b1f8663c",
+    "slug": "dr-b-r-ambedkar-national-institute-of-technology-jalandhar",
+    "name": "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 55,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7506,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "86554411-1e49-4dce-8548-2cfedfb8dadd",
+    "slug": "indian-institute-of-technology-jammu",
+    "name": "Indian Institute of Technology Jammu",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 56,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1973,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "91273d58-3d46-4f24-8d5f-d6accc3b571f",
+    "slug": "indian-institute-of-technology-tirupati",
+    "name": "Indian Institute of Technology, Tirupati",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 57,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1529,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "e8c5df3b-2fef-41ab-803b-7a57e670bb4c",
+    "slug": "motilal-nehru-national-institute-of-technology-allahabad",
+    "name": "Motilal Nehru National Institute of Technology, Allahabad",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 62,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6052,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9a88424e-3813-4dbe-a87d-1ea2fe78a7e6",
+    "slug": "indian-institute-of-technology-palakkad",
+    "name": "Indian Institute of Technology, Palakkad",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 64,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1516,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "01f31ea6-8773-4f8d-b75a-365b4a743f93",
+    "slug": "national-institute-of-technology-delhi",
+    "name": "National Institute of Technology Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 65,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 3547,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c1ee30c3-96ea-4897-8334-35b9a608560b",
+    "slug": "sardar-vallabhbhai-national-institute-of-technology-surat",
+    "name": "Sardar Vallabhbhai National Institute of Technology, Surat",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 66,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 6849,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8c0ab8b6-1a71-4316-8b67-6aaac4e13dfe",
+    "slug": "indian-institute-of-technology-bhilai",
+    "name": "Indian Institute of Technology Bhilai",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 72,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1731,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "153f04f7-9f95-4e0d-9ae4-781082fd41a9",
+    "slug": "national-institute-of-technology-srinagar",
+    "name": "National Institute of Technology, Srinagar",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 73,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4922,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "16c8e9d6-ec58-4854-91c9-05a42125daa0",
+    "slug": "assam-university-silchar",
+    "name": "Assam University, Silchar",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 76,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 1362,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9ec4f0fa-690b-493e-bf14-76950d621c13",
+    "slug": "indian-institute-of-technology-dharwad",
+    "name": "Indian Institute of Technology, Dharwad",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 77,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2341,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2b937725-3da8-451c-a999-956f237670df",
+    "slug": "mizoram-university-aizwal",
+    "name": "Mizoram University, Aizwal",
+    "city": null,
+    "state": "mizoram",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 82,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 704,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "5e5a4c98-03db-4de7-bd37-ec71eba4bd53",
+    "slug": "national-institute-of-technology-jamshedpur",
+    "name": "National Institute of Technology, Jamshedpur",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 82,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4917,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0174da11-8bea-4dfc-9811-b706151132fe",
+    "slug": "national-institute-of-technology-meghalaya",
+    "name": "National Institute of Technology Meghalaya",
+    "city": null,
+    "state": "meghalaya",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 83,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1799,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "848df902-f11f-4bea-a1ad-bd66de2978b7",
+    "slug": "national-institute-of-technology-kurukshetra",
+    "name": "National Institute of Technology, Kurukshetra",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 85,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 7856,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "29c5fae8-0c1e-4d36-bec4-7ef097e527ab",
+    "slug": "atal-bihari-vajpayee-indian-institute-of-information-technology-and-management-gwalior",
+    "name": "Atal Bihari Vajpayee Indian Institute of Information Technology and Management, Gwalior",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 93,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 1586,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4015d1e0-4926-437e-996a-2020950df2a1",
+    "slug": "national-institute-of-technology-puducherry",
+    "name": "National Institute of Technology Puducherry",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 55,
+    "latest_nirf_rank": 99,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2407,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "106b20a1-7c01-4aeb-a8d0-6459921c93f3",
+    "slug": "all-india-institute-of-medical-sciences-new-delhi",
+    "name": "All India Institute of Medical Sciences, New Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 10,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "21af3e65-9b1b-460d-bbf0-799ded10f0e4",
+    "slug": "jawaharlal-institute-of-post-graduate-medical-education-and-research-puducherry",
+    "name": "Jawaharlal Institute of Post Graduate Medical Education & Research, Puducherry",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 4,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 14,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "d7beca24-e31d-40e8-a759-444a37f846bd",
+    "slug": "king-george-medical-university",
+    "name": "KING GEORGE MEDICAL UNIVERSITY",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 7,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "13a2a6e0-b2eb-43fc-b52a-b9c1c9436483",
+    "slug": "all-india-institute-of-medical-sciences-rishikesh",
+    "name": "All India Institute of Medical Sciences, Rishikesh",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 13,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 10,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "28338613-5944-4294-8c9e-1289b6e0c431",
+    "slug": "all-india-institute-of-medical-sciences-bhubaneswar",
+    "name": "All India Institute of Medical Sciences, Bhubaneswar",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 14,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c760c52f-844c-43ce-ac42-7c67795916bc",
+    "slug": "all-india-institute-of-medical-sciences-jodhpur",
+    "name": "All India Institute of Medical Sciences, Jodhpur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 19,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "e872bbdb-ef78-4b7c-9755-53b6bf0e69a4",
+    "slug": "all-india-institute-of-medical-sciences-patna",
+    "name": "All India Institute of Medical Sciences, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 27,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "efac24b3-a676-4764-be60-4fc354de57e3",
+    "slug": "all-india-institute-of-medical-sciences-raipur",
+    "name": "All India Institute of Medical Sciences, Raipur",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 50,
+    "latest_nirf_rank": 31,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9355e3c3-a1ca-4a31-8378-ca5888499add",
+    "slug": "ghani-khan-choudhury-institute-of-engineering-and-technology-kotwali-malda",
+    "name": "GHANI KHAN CHOUDHURY INSTITUTE OF ENGINEERING & TECHNOLOGY, KOTWALI, MALDA",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1063,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "45a5844c-38aa-4fa6-8bb9-9eeb41ce290f",
+    "slug": "indian-institute-of-carpet-technology-bhadohi",
+    "name": "INDIAN INSTITUTE OF CARPET TECHNOLOGY, BHADOHI",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 176,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "4ea01f28-1eab-4b03-b39c-34f769ff39ad",
+    "slug": "indian-institute-of-handloom-technology-salem",
+    "name": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, SALEM",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 135,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9a566b6c-c4f1-4db1-8366-ccb7616755d6",
+    "slug": "indian-institute-of-handloom-technology-varanasi",
+    "name": "INDIAN INSTITUTE OF HANDLOOM TECHNOLOGY, VARANASI",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 153,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "676ccb3b-84cf-49b1-b689-0fdd6c46e79b",
+    "slug": "indian-institute-of-information-technology-vadodara-international-campus-diu",
+    "name": "INDIAN INSTITUTE OF INFORMATION TECHNOLOGY VADODARA INTERNATIONAL CAMPUS DIU",
+    "city": null,
+    "state": "dadra and nagar haveli and daman and diu",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 655,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "60fc24d7-595d-4fde-9234-cda355a1eec6",
+    "slug": "national-institute-of-electronics-and-information-technologygorakhpur",
+    "name": "NATIONAL INSTITUTE OF ELECTRONICS & INFORMATION TECHNOLOGY,GORAKHPUR",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 142,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a3109304-d1a2-4c92-9f09-aae65c819567",
+    "slug": "national-institute-of-electronics-and-information-technology-agartala",
+    "name": "NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY, AGARTALA",
+    "city": null,
+    "state": "tripura",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 34,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "dfeeb440-4273-46af-b0e2-fa5e0f807a46",
+    "slug": "nielit-aurangabad",
+    "name": "NIELIT Aurangabad",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 199,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8ec300db-1f40-456d-aa7b-f7a4efcebdda",
+    "slug": "national-institute-of-electronics-and-information-technology-nielit-imphal",
+    "name": "National Institute of Electronics & Information Technology (NIELIT), Imphal",
+    "city": null,
+    "state": "manipur",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 27,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3dda524b-e851-4a0e-b2a0-6ebfdb722ce9",
+    "slug": "national-institute-of-electronics-and-information-technology-nielit-c-8301",
+    "name": "National Institute of Electronics and Information Technology (NIELIT)",
+    "city": null,
+    "state": "mizoram",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 56,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e67f9c51-b7f0-42d9-aaf7-1314dbbafa75",
+    "slug": "national-institute-of-electronics-and-information-technology-nielit-srinagar",
+    "name": "National Institute of Electronics and Information Technology, (NIELIT) Srinagar",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 37,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d4819914-419e-4acf-801e-5587050dc7d5",
+    "slug": "school-of-engineering-rk-university-rajkot",
+    "name": "School of Engineering, RK University, Rajkot",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 45,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 866,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "cf215dbf-4e96-4f3c-9c6d-c17bcd5c8c78",
+    "slug": "kasturba-medical-college-manipal",
+    "name": "Kasturba Medical College, Manipal",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": 10,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "07bf777f-0576-461a-98b5-c0a61253c585",
+    "slug": "aarupadai-veedu-medical-college-and-hospital",
+    "name": "Aarupadai Veedu Medical College and Hospital",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1c3fd7d3-a2fe-4b9d-81b8-0f0ff019aaf2",
+    "slug": "agartala-government-medical-college",
+    "name": "Agartala Government Medical College",
+    "city": null,
+    "state": "tripura",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8081c3ed-acb7-4068-b0f7-a3941b626872",
+    "slug": "bhaarath-medical-college-and-hospital",
+    "name": "BHAARATH MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7dde61ce-663e-4dcd-b498-8b36a7cd065c",
+    "slug": "bankura-sammilani-medical-college",
+    "name": "Bankura Sammilani Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "28f41fa4-5d89-4af2-a4d2-a9b956b9d09d",
+    "slug": "burdwan-medical-college",
+    "name": "Burdwan Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "00d767c8-8687-497b-8ba6-12164ca450db",
+    "slug": "central-institute-of-technology-kokrajhar",
+    "name": "CENTRAL INSTITUTE OF TECHNOLOGY, KOKRAJHAR",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 368,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "7c139147-6e9c-4595-a4ce-ef8c2872e8be",
+    "slug": "chamarajanagar-institute-of-medical-sciences",
+    "name": "CHAMARAJANAGAR INSTITUTE OF MEDICAL SCIENCES",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "dc550a2b-b5e4-4b5f-bcbc-dc6bfb9e4211",
+    "slug": "chhattisgarh-institute-of-medical-science-cims",
+    "name": "CHHATTISGARH INSTITUTE OF MEDICAL SCIENCE (CIMS)",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9c5d28bc-6e09-49f0-83d8-e5bbab391079",
+    "slug": "calcutta-national-medical-college",
+    "name": "Calcutta National Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8ee02d51-79d5-460b-a0b9-565ac065487b",
+    "slug": "central-university-of-haryana-mahendergarh",
+    "name": "Central University of Haryana, Mahendergarh",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 469,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2c8c2cdb-7106-4f02-a918-4bd25bb8e80f",
+    "slug": "central-university-of-jammu",
+    "name": "Central University of Jammu",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 675,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "28149414-129e-42dd-8c0c-4b80f8c3a6c0",
+    "slug": "central-university-of-karnataka-gulbarga",
+    "name": "Central University of Karnataka, Gulbarga",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 118,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9e34ef31-44db-412a-8463-e09dfefdbf69",
+    "slug": "central-university-of-punjab-bathhinda",
+    "name": "Central University of Punjab, Bathhinda",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 55,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "df58c43a-1fdf-40c8-8bdd-2ad982c63a4f",
+    "slug": "central-university-of-rajasthan-jaipur",
+    "name": "Central University of Rajasthan, Jaipur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 458,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "640f7ec0-4ab3-4f84-ad9c-afdc80d7e1e0",
+    "slug": "chhattisgarh-swami-vivekanand-technical-university-bhilai",
+    "name": "Chhattisgarh Swami Vivekanand Technical University, Bhilai",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 344,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "d0622be3-9097-4def-81ef-ed509243f5f6",
+    "slug": "college-of-nursingsafdarjang-hospital",
+    "name": "College of Nursing,Safdarjang Hospital",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a06cefd9-d040-44ab-84ef-9eb55a155500",
+    "slug": "dr-b-r-ambedkar-state-institute-of-medical-sciences-mohali",
+    "name": "DR B R AMBEDKAR STATE INSTITUTE OF MEDICAL SCIENCES MOHALI",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "718d5897-7717-4302-aab7-b38ecad34e49",
+    "slug": "dr-baba-saheb-ambedkar-medical-college",
+    "name": "DR. BABA SAHEB AMBEDKAR MEDICAL COLLEGE",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "71d61a3c-a4e1-4022-8448-8a34fa681122",
+    "slug": "diamond-harbour-government-medical-college-and-hospital",
+    "name": "Diamond Harbour Government Medical College and Hospital",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "61c126c4-bc12-4e08-a645-df1861cb7685",
+    "slug": "dr-radhakrishnan-government-medical-college-hamirpur",
+    "name": "Dr. Radhakrishnan Government Medical College , Hamirpur",
+    "city": null,
+    "state": "himachal pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7212fe86-adc4-426b-b197-d89fdbaadddf",
+    "slug": "dr-shankarrao-chavan-government-medical-college-vishnupuri-nanded",
+    "name": "Dr. Shankarrao Chavan Government Medical College Vishnupuri Nanded",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "739062b8-1c39-4d9f-894f-f839635d45df",
+    "slug": "dr-vaishampayan-memorial-govt-medical-college-solapur",
+    "name": "Dr. Vaishampayan Memorial Govt. Medical College, Solapur",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f84df286-55f8-4218-8609-28bd94ef7803",
+    "slug": "fakhruddin-ali-ahmed-medical-college",
+    "name": "Fakhruddin Ali Ahmed Medical College",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1cbf6c72-18fc-424a-91e6-268615ce01ab",
+    "slug": "government-dental-college-and-hospital",
+    "name": "GOVERNMENT DENTAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fffd2f81-ac46-44f0-87ee-09988fd596df",
+    "slug": "government-dental-college-jaipur",
+    "name": "GOVERNMENT DENTAL COLLEGE, JAIPUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c2b4d80b-25c1-49cb-bb5f-7dc778742d04",
+    "slug": "government-dharmapuri-medical-college-inst-code-244-dharmapuri",
+    "name": "GOVERNMENT DHARMAPURI MEDICAL COLLEGE (Inst. Code - 244), DHARMAPURI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "83dc71d4-6693-43fe-9bf0-de7afd0755b0",
+    "slug": "government-medical-college-c-63275",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "442ab0a7-f795-4226-802d-c81f7788c507",
+    "slug": "government-medical-college-c-73154",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "37864eca-b57f-4f9f-af19-0f0b66f656a8",
+    "slug": "government-medical-college-c-62603",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "237dafbc-1f1a-438d-9fe0-fbdf1447cafe",
+    "slug": "government-medical-college-c-73307",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b6442157-d6a6-4274-8657-47d0e8792954",
+    "slug": "government-medical-college-amravati",
+    "name": "GOVERNMENT MEDICAL COLLEGE AMRAVATI",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b02dc762-687a-49a3-8236-d945e3b706b7",
+    "slug": "government-medical-college-ariyalur",
+    "name": "GOVERNMENT MEDICAL COLLEGE ARIYALUR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "05daab07-fb7e-40c4-a7e4-f33f619a5321",
+    "slug": "government-medical-college-baramulla",
+    "name": "GOVERNMENT MEDICAL COLLEGE BARAMULLA",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0c308e44-238a-46c1-a4b3-a775dddad4c5",
+    "slug": "government-medical-college-baran",
+    "name": "GOVERNMENT MEDICAL COLLEGE BARAN",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7a1f1856-08fe-42d4-ad97-3b00e1054172",
+    "slug": "government-medical-college-buldhana",
+    "name": "GOVERNMENT MEDICAL COLLEGE BULDHANA",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e51827ab-f2ec-4344-9d8b-ac5127446c3a",
+    "slug": "government-medical-college-dindigul",
+    "name": "GOVERNMENT MEDICAL COLLEGE DINDIGUL",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6f283c5d-d4e7-41fb-9574-fc78ae88d6e5",
+    "slug": "government-medical-college-eluru",
+    "name": "GOVERNMENT MEDICAL COLLEGE ELURU",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a5a40dbf-1cf8-4d9c-b387-d59001641064",
+    "slug": "government-medical-college-gadchiroli",
+    "name": "GOVERNMENT MEDICAL COLLEGE GADCHIROLI",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "664fbdbc-412f-4864-ba9c-76b59cf2949f",
+    "slug": "government-medical-college-haridwar",
+    "name": "GOVERNMENT MEDICAL COLLEGE HARIDWAR",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6d05b7c3-3c8f-46bc-96ca-bce4565aaa3c",
+    "slug": "government-medical-college-kallakurichi",
+    "name": "GOVERNMENT MEDICAL COLLEGE KALLAKURICHI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "4f3710d7-9b44-40b0-a86f-509cecf8077a",
+    "slug": "government-medical-college-karimnagar",
+    "name": "GOVERNMENT MEDICAL COLLEGE KARIMNAGAR",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "5b4280d9-43c7-48bb-9036-d5de14b230d4",
+    "slug": "government-medical-college-karur",
+    "name": "GOVERNMENT MEDICAL COLLEGE KARUR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f67aaf61-d8d1-4352-aa59-a5eb37b77a44",
+    "slug": "government-medical-college-krishnagiri",
+    "name": "GOVERNMENT MEDICAL COLLEGE KRISHNAGIRI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "23d70d1d-db24-40ad-b18a-7f8b3e8b1344",
+    "slug": "government-medical-college-mahabubabad",
+    "name": "GOVERNMENT MEDICAL COLLEGE MAHABUBABAD",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "18ff0ca8-1e86-40b2-98d1-0989633b2c97",
+    "slug": "government-medical-college-nagarkurnool",
+    "name": "GOVERNMENT MEDICAL COLLEGE NAGARKURNOOL",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "73741605-f927-43ae-8ff5-91774d47f33f",
+    "slug": "government-medical-college-nagaur",
+    "name": "GOVERNMENT MEDICAL COLLEGE NAGAUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0dff40a7-c507-4c8a-99d9-f16473a17267",
+    "slug": "government-medical-college-namakkal",
+    "name": "GOVERNMENT MEDICAL COLLEGE NAMAKKAL",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "861ef99d-3656-49ef-9f0d-640640a37c42",
+    "slug": "government-medical-college-nandurbar",
+    "name": "GOVERNMENT MEDICAL COLLEGE NANDURBAR",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b28b5a0a-fcbd-48ea-8c75-ba4187842afb",
+    "slug": "government-medical-college-nashik",
+    "name": "GOVERNMENT MEDICAL COLLEGE NASHIK",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8abd1ade-041d-4069-94cc-8145fac09755",
+    "slug": "government-medical-college-ramanathapuram",
+    "name": "GOVERNMENT MEDICAL COLLEGE RAMANATHAPURAM",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6f28c516-e5da-417d-81c5-40eb9b029d94",
+    "slug": "government-medical-college-sawai-madhopur",
+    "name": "GOVERNMENT MEDICAL COLLEGE SAWAI MADHOPUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "23aebec6-2e67-4f82-afb5-cbc36c40ade7",
+    "slug": "government-medical-college-shahdol",
+    "name": "GOVERNMENT MEDICAL COLLEGE SHAHDOL",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "04979120-88b6-48ae-8951-bcb1448037e1",
+    "slug": "government-medical-college-sindhudurg",
+    "name": "GOVERNMENT MEDICAL COLLEGE SINDHUDURG",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8bec4859-a8a0-4fa0-b29f-1e2c59496118",
+    "slug": "government-medical-college-thiruvallur",
+    "name": "GOVERNMENT MEDICAL COLLEGE THIRUVALLUR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "992b42e2-953c-44bd-a641-7c426cc8f16f",
+    "slug": "government-medical-college-tiruppur",
+    "name": "GOVERNMENT MEDICAL COLLEGE TIRUPPUR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "47ce187e-c616-45d7-9e3d-2f01a1499416",
+    "slug": "government-medical-college-virudhunagar",
+    "name": "GOVERNMENT MEDICAL COLLEGE VIRUDHUNAGAR",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1b6e271a-6363-4112-a494-362b6299e65f",
+    "slug": "government-medical-college-vizianagaram",
+    "name": "GOVERNMENT MEDICAL COLLEGE VIZIANAGARAM",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "afd46b38-ab77-4f6f-86ba-310b1cdba4fb",
+    "slug": "government-medical-college-banswara",
+    "name": "GOVERNMENT MEDICAL COLLEGE, BANSWARA",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e45f51b0-9aaf-4b2a-9178-53639190eb04",
+    "slug": "government-medical-college-chandrapur",
+    "name": "GOVERNMENT MEDICAL COLLEGE, CHANDRAPUR",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "226488bd-5bc0-4a9f-9c87-671aa51c1e82",
+    "slug": "government-medical-college-ernakulam",
+    "name": "GOVERNMENT MEDICAL COLLEGE, ERNAKULAM",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1f6b7cbb-ec23-4903-a39f-c8149db9c140",
+    "slug": "government-medical-college-jalgaon",
+    "name": "GOVERNMENT MEDICAL COLLEGE, JALGAON",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1d8e5311-f222-43f3-ad7f-f5fae6ede98c",
+    "slug": "government-medical-college-jalna",
+    "name": "GOVERNMENT MEDICAL COLLEGE, JALNA",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0491aac8-4337-4ba8-8e6f-972e100a075b",
+    "slug": "government-medical-college-jhunjhunu",
+    "name": "GOVERNMENT MEDICAL COLLEGE, JHUNJHUNU",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "318c7fab-2728-454a-a78f-2d66c958713c",
+    "slug": "government-medical-college-nagapattinam",
+    "name": "GOVERNMENT MEDICAL COLLEGE, NAGAPATTINAM",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "82e3866d-6901-4471-8d3c-9b30515e5294",
+    "slug": "government-medical-college-nandyal",
+    "name": "GOVERNMENT MEDICAL COLLEGE, NANDYAL",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8c0efd0e-c3da-4ca0-a314-2efff1d11e0c",
+    "slug": "government-medical-college-siddipet",
+    "name": "GOVERNMENT MEDICAL COLLEGE, SIDDIPET",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ffee1e23-5c03-4af9-9842-0b532c3fbf94",
+    "slug": "government-medical-college-the-nilgiris",
+    "name": "GOVERNMENT MEDICAL COLLEGE, THE NILGIRIS",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ea762a95-34f7-45ac-abec-608e4b3c0efa",
+    "slug": "government-medical-college-thrissur",
+    "name": "GOVERNMENT MEDICAL COLLEGE, THRISSUR",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "36387a2e-71f4-4b65-9722-c1fd088eabff",
+    "slug": "government-medical-college-washim",
+    "name": "GOVERNMENT MEDICAL COLLEGE, WASHIM",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0e79eac2-bc1d-4ac6-842e-8149804b340a",
+    "slug": "government-medical-collegehingoli",
+    "name": "GOVERNMENT MEDICAL COLLEGE,HINGOLI",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "899da8f2-c04e-49a3-bdc2-eb12089c795c",
+    "slug": "government-medical-collegemachilipatnam",
+    "name": "GOVERNMENT MEDICAL COLLEGE,MACHILIPATNAM",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3cad882e-d4f4-4a8c-ab21-b6c29ee26c77",
+    "slug": "govt-medical-college-doda",
+    "name": "GOVT MEDICAL COLLEGE DODA",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "4aa99162-7626-4cd3-871b-a2b504827756",
+    "slug": "govt-dental-college-alappuzha",
+    "name": "GOVT. DENTAL COLLEGE ALAPPUZHA",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d3cf8e78-3833-45da-99a0-557381963658",
+    "slug": "govt-medical-college-kota",
+    "name": "GOVT. MEDICAL COLLEGE KOTA",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e7158fe4-1724-434a-b70b-ddd14d18abe7",
+    "slug": "govt-medical-college-nizamabad",
+    "name": "GOVT. MEDICAL COLLEGE, NIZAMABAD",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c74316d9-2a78-4f60-a879-76494bba6e44",
+    "slug": "gati-shakti-vishwavidyalaya",
+    "name": "Gati Shakti Vishwavidyalaya",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 849,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "1730ceeb-3370-4ed9-9581-f9cb86926438",
+    "slug": "gauhati-medical-college",
+    "name": "Gauhati Medical College",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "5b285d48-7608-43c8-88db-c224136528e1",
+    "slug": "goa-dental-college-and-hospital-bambolim",
+    "name": "Goa Dental College & Hospital Bambolim",
+    "city": null,
+    "state": "goa",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fb1bbec1-5954-470e-8de7-ac91d300914e",
+    "slug": "goverment-medical-college-shivpuri",
+    "name": "Goverment Medical College, Shivpuri",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "dfb6c60d-83ba-42d8-b46c-b2133efb7de7",
+    "slug": "government-dental-college-hyderabad",
+    "name": "Government Dental College, Hyderabad",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e7264cbc-23e7-46b1-8732-51796ec41f67",
+    "slug": "government-medical-college-c-62133",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ff46d3b0-7209-4d3a-94ff-4cc1b0b40e54",
+    "slug": "government-medical-college-c-61797",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a5fa2911-9e77-4069-a9ed-1759249bfd35",
+    "slug": "government-medical-college-c-690",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1ee8b31c-8f7d-4297-8a6f-2a3937268b36",
+    "slug": "government-medical-college-c-7198",
+    "name": "Government Medical College",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "575ccd08-a125-46f3-80f8-a254dabe7928",
+    "slug": "government-medical-college-anantnag",
+    "name": "Government Medical College Anantnag",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e8d277a3-07b9-411f-9b5f-01a8fe94ff0c",
+    "slug": "government-medical-college-barmer",
+    "name": "Government Medical College Barmer",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e2539c9a-2991-4c86-b63e-d220a66812b4",
+    "slug": "government-medical-college-idukki",
+    "name": "Government Medical College Idukki",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fa049947-a328-48d1-a5b1-fd85ed3200a3",
+    "slug": "government-medical-college-kathua",
+    "name": "Government Medical College Kathua",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "999bdc82-e302-42b0-b5f4-dc53e7796333",
+    "slug": "government-medical-college-mahabubnagar",
+    "name": "Government Medical College Mahabubnagar",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "339fc089-b1d3-4814-bea6-966516eec1dd",
+    "slug": "government-medical-college-pudukkottai",
+    "name": "Government Medical College Pudukkottai",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "578efdb1-dca1-4c29-88d5-3f52e8b702ad",
+    "slug": "government-medical-college-and-esic-hospital",
+    "name": "Government Medical College and ESIC Hospital",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 11,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "84d1d18d-d41f-4db7-b5a9-c6c1e9a12cb0",
+    "slug": "govt-medical-college-datia",
+    "name": "Govt Medical College Datia",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fde6ae70-ce3f-40c8-8a51-227d843afd63",
+    "slug": "govt-medical-college-rajouri",
+    "name": "Govt Medical College Rajouri",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ac38095d-3ba0-4ef5-911a-a05b997680b4",
+    "slug": "govt-dental-college-rims-kadapa",
+    "name": "Govt. Dental College (RIMS), Kadapa",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e4539c3c-44e0-402a-8ab2-232417179637",
+    "slug": "govt-medical-college",
+    "name": "Govt. Medical College",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f59c0243-ec9f-4ab5-bb1a-1ace93123c53",
+    "slug": "govt-medical-college-srinagar",
+    "name": "Govt. Medical College Srinagar,",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9e87e828-3ce1-4cd4-916b-0d6efd255516",
+    "slug": "guntur-medical-college-guntur",
+    "name": "Guntur Medical College, Guntur",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "52fde206-5187-4c8f-a858-a57064e3667b",
+    "slug": "gurukul-kangri-vishwavidyalaya-haridwar",
+    "name": "Gurukul Kangri Vishwavidyalaya, Haridwar",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 665,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "1b05e033-1dca-4ae2-8457-cf50323e6ccc",
+    "slug": "hassan-institute-of-medical-sciences",
+    "name": "Hassan Institute of Medical Sciences",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "271aef2f-65e3-47f5-942b-a186ac4a6eee",
+    "slug": "indira-gandhi-institute-of-dental-sciences",
+    "name": "INDIRA GANDHI INSTITUTE OF DENTAL SCIENCES",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c74250c5-40fc-4073-b0dd-06f9fb2c178b",
+    "slug": "institute-of-infrastructure-technology-research-and-management-iitram",
+    "name": "INSTITUTE OF INFRASTRUCTURE TECHNOLOGY RESEARCH AND MANAGEMENT (IITRAM)",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 627,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "b884946f-1b0b-46c7-9a6e-963b4e2021a5",
+    "slug": "international-institute-of-information-technology-bhubaneshwar",
+    "name": "INTERNATIONAL INSTITUTE OF INFORMATION TECHNOLOGY BHUBANESHWAR",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 840,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a6f07d04-166d-4a8a-a66b-919b2f5ed13c",
+    "slug": "indian-institute-of-information-technology",
+    "name": "Indian Institute of Information Technology",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1215,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "e307d662-752c-428e-8985-bc0f1fba81f2",
+    "slug": "indian-institute-of-information-technology-agartala",
+    "name": "Indian Institute of Information Technology Agartala",
+    "city": null,
+    "state": "tripura",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 305,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8aa51b39-f422-4e88-8c26-77c78e1da2cb",
+    "slug": "indian-institute-of-information-technology-bhagalpur",
+    "name": "Indian Institute of Information Technology Bhagalpur",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1100,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "3459a8c7-fe21-4037-b6a2-bcd48ed351a0",
+    "slug": "indian-institute-of-information-technology-design-and-manufacturing-kurnool",
+    "name": "Indian Institute of Information Technology Design And Manufacturing, Kurnool",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1719,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "5f7da1b4-bb35-423c-b1f1-d502eabd7cda",
+    "slug": "indian-institute-of-information-technology-raichur",
+    "name": "Indian Institute of Information Technology Raichur",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 825,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ed4e627c-2c9d-4b56-90d2-39b430d4ee11",
+    "slug": "indian-institute-of-information-technology-surat",
+    "name": "Indian Institute of Information Technology Surat",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 967,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "f14559d9-9b1e-44ca-9dff-fb1481511748",
+    "slug": "indian-institute-of-information-technology-allahabad",
+    "name": "Indian Institute of Information Technology, Allahabad",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1442,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "bb321579-06dd-44c3-927e-394de78e06e4",
+    "slug": "indian-institute-of-information-technology-design-and-manufacturing-kancheepuram",
+    "name": "Indian Institute of Information Technology, Design & Manufacturing, Kancheepuram",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2729,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0bd68e6f-5a04-4bed-afdc-d7c5b0381da9",
+    "slug": "indian-institute-of-information-technology-dharwad",
+    "name": "Indian Institute of Information Technology, Dharwad",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 945,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "57be08a9-445b-4174-9688-8f6f24869b4c",
+    "slug": "indian-institute-of-information-technology-guwahati",
+    "name": "Indian Institute of Information Technology, Guwahati",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 762,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "efc16064-e485-4732-803a-69a8cc3fd25d",
+    "slug": "indian-institute-of-information-technology-kalyani",
+    "name": "Indian Institute of Information Technology, Kalyani",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 688,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6d601e4d-8737-40b4-a7d3-c5791da05116",
+    "slug": "indian-institute-of-information-technology-kota",
+    "name": "Indian Institute of Information Technology, Kota",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 867,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "553969be-d56a-44c3-858b-9bcacfa59279",
+    "slug": "indian-institute-of-information-technology-kottayam",
+    "name": "Indian Institute of Information Technology, Kottayam",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1434,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "accdffde-6718-44df-ba67-de87cdae9b92",
+    "slug": "indian-institute-of-information-technology-lucknow",
+    "name": "Indian Institute of Information Technology, Lucknow",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1380,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "29bafc40-1540-4fab-a356-384ab0efc9ec",
+    "slug": "indian-institute-of-information-technology-nagpur",
+    "name": "Indian Institute of Information Technology, Nagpur",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1258,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "50d372db-3107-462b-bc3e-35acafc8b932",
+    "slug": "indian-institute-of-information-technology-pune",
+    "name": "Indian Institute of Information Technology, Pune",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 978,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "42f36773-90c0-47d6-a16a-723b7a99fa3c",
+    "slug": "indian-institute-of-information-technology-ranchi",
+    "name": "Indian Institute of Information Technology, Ranchi",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 820,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "021df080-4e3e-4e6a-9a78-b5c0cabda6c9",
+    "slug": "indian-institute-of-information-technology-senapati",
+    "name": "Indian Institute of Information Technology, Senapati",
+    "city": null,
+    "state": "manipur",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1020,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c43fca3b-e4e5-4d72-b072-9eb3568ad475",
+    "slug": "indian-institute-of-information-technology-sonipat",
+    "name": "Indian Institute of Information Technology, Sonipat",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 542,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "79f32ff6-2f93-414d-b813-cbb958ddf5a8",
+    "slug": "indian-institute-of-information-technology-sri-city",
+    "name": "Indian Institute of Information Technology, Sri City",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 854,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9172d80e-f5f4-4bbb-8db5-e77cbf0e626d",
+    "slug": "indian-institute-of-information-technology-srirangam",
+    "name": "Indian Institute of Information Technology, Srirangam",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 920,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4b9b24f0-624f-4df4-939d-00f4caaaf2ec",
+    "slug": "indian-institute-of-information-technology-una",
+    "name": "Indian Institute of Information Technology, UNA",
+    "city": null,
+    "state": "himachal pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 810,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c5442d96-4a9a-44e2-ad67-c2e9a4f1e1d4",
+    "slug": "indian-institute-of-information-technology-vadodara",
+    "name": "Indian Institute of Information Technology, Vadodara",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1166,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "12f14426-199a-4c9a-9a04-312d3083440e",
+    "slug": "indian-institute-of-technology-goa",
+    "name": "Indian Institute of Technology, Goa",
+    "city": null,
+    "state": "goa",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1087,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "b5aaecf1-264b-4375-a803-47c42e399fb7",
+    "slug": "indira-gandhi-medical-college-and-research-institute",
+    "name": "Indira Gandhi Medical College & Research Institute",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0fc93b0f-e189-461c-b87f-2d5a7ed0731e",
+    "slug": "indira-gandhi-medical-college-shimla",
+    "name": "Indira Gandhi Medical College, Shimla",
+    "city": null,
+    "state": "himachal pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "2107d778-049a-45d6-bf50-3f5de7a4910a",
+    "slug": "islamic-university-of-science-and-technology-pulwama",
+    "name": "Islamic University of Science & Technology, Pulwama",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 110,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "323c87b7-9229-46c6-af8b-dac26d725f99",
+    "slug": "jawaharlal-nehru-institute-of-medical-sciences",
+    "name": "Jawaharlal Nehru Institute of Medical Sciences",
+    "city": null,
+    "state": "manipur",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "70aa9d66-c6f2-4ce9-a1dd-79fe7c813a2e",
+    "slug": "k-s-hegde-medical-academy",
+    "name": "K. S. HEGDE MEDICAL ACADEMY",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "026bae31-6a91-41bd-8d5c-1812c51bd962",
+    "slug": "kakatiya-medical-college-warangal",
+    "name": "Kakatiya Medical College, Warangal",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3603123f-34a1-4b59-9bd2-82ee0e5b0982",
+    "slug": "kodagu-institute-of-medical-sciences",
+    "name": "Kodagu Institute of Medical Sciences",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "df488687-0d05-44ef-be74-5553392fca5b",
+    "slug": "koppal-institute-of-medical-sciences-koppal",
+    "name": "Koppal Institute of Medical Sciences Koppal",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "2718b839-13b9-4c55-b01c-4095ea688d32",
+    "slug": "krishna-institute-of-medical-sciences",
+    "name": "Krishna Institute of Medical Sciences",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a998989c-2fe4-4774-9cf8-83924e4c45f1",
+    "slug": "kurnool-medical-college-kurnool",
+    "name": "Kurnool Medical College, Kurnool",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f44314b7-62e5-404c-874b-730dcbcf2e5e",
+    "slug": "late-shrimati-indira-gandhi-memorial-government-medical-college-kanker",
+    "name": "Late Shrimati Indira Gandhi Memorial Government Medical College Kanker",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "80060929-2cc6-4f6b-ad2a-e670facfedc3",
+    "slug": "m-g-m-medical-college-indore",
+    "name": "M G M MEDICAL COLLEGE, INDORE",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1c33a4c6-bb40-464e-a8ac-bb168baafcac",
+    "slug": "mp-shah-medical-college-jamnagar",
+    "name": "M.P. SHAH MEDICAL COLLEGE, JAMNAGAR",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "cea01a87-ab3c-4a9d-94ac-c103ee693b0f",
+    "slug": "mahamaya-rajkiya-allopathic-medical-college",
+    "name": "MAHAMAYA RAJKIYA ALLOPATHIC MEDICAL COLLEGE",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c3e8127b-32b6-4a2c-8b85-498f718e67ff",
+    "slug": "murshidabad-medical-college-and-hospital",
+    "name": "MURSHIDABAD MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "94eb9efd-e88c-4317-a00d-61a618163e5e",
+    "slug": "mandya-institute-of-medical-sciences",
+    "name": "Mandya Institute of Medical Sciences",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c631f282-0199-453c-8a20-d44ec6db5adb",
+    "slug": "midnapore-medical-college",
+    "name": "Midnapore Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "248a9eb8-1441-4ba4-b3e5-9af803a8f7e0",
+    "slug": "nagaland-institute-of-medical-sciences-and-research-kohima",
+    "name": "NAGALAND INSTITUTE OF MEDICAL SCIENCES AND RESEARCH KOHIMA",
+    "city": null,
+    "state": "nagaland",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b76a1a24-ad07-4c70-8094-69722818ba8f",
+    "slug": "national-institute-of-electronics-and-information-technology-ajmer",
+    "name": "NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY, AJMER",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 68,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "372be314-c15f-4cfb-9a0a-0dea8fcd80a6",
+    "slug": "national-institute-of-electronics-and-information-technologynielit",
+    "name": "NATIONAL INSTITUTE OF ELECTRONICS AND INFORMATION TECHNOLOGY,NIELIT",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 107,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a61ecbb6-f8a4-4b55-926b-75e067194a3d",
+    "slug": "national-institute-of-advanced-manufacturing-technology",
+    "name": "National Institute of Advanced Manufacturing Technology",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1179,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2f44d8bd-60df-4b9b-8e78-483499009ea6",
+    "slug": "national-institute-of-technology-arunachal-pradesh",
+    "name": "National Institute of Technology Arunachal Pradesh",
+    "city": null,
+    "state": "arunachal pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1944,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9409c78c-0b69-427a-89c0-b4d6283810a6",
+    "slug": "national-institute-of-technology-goa",
+    "name": "National Institute of Technology Goa",
+    "city": null,
+    "state": "goa",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2738,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "993ae29d-050b-4d8d-84aa-e196e40a25cf",
+    "slug": "national-institute-of-technology-manipur",
+    "name": "National Institute of Technology Manipur",
+    "city": null,
+    "state": "manipur",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2208,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2461160e-efa9-4cb0-b82a-b6549835ee40",
+    "slug": "national-institute-of-technology-mizoram",
+    "name": "National Institute of Technology Mizoram",
+    "city": null,
+    "state": "mizoram",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1863,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "b9dcb848-3afb-4e25-903d-c08072cb4546",
+    "slug": "national-institute-of-technology-nagaland",
+    "name": "National Institute of Technology Nagaland",
+    "city": null,
+    "state": "nagaland",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1522,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "45288baf-8ad0-4e20-8cf2-3e0be7c8e6b8",
+    "slug": "national-institute-of-technology-sikkim",
+    "name": "National Institute of Technology Sikkim",
+    "city": null,
+    "state": "sikkim",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1898,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a95606a5-6bd3-4ff9-9629-46a86a366c05",
+    "slug": "national-institute-of-technology-uttarakhand",
+    "name": "National Institute of Technology Uttarakhand",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2370,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4034b2c5-eee0-4103-afef-1f26b612aa20",
+    "slug": "national-institute-of-technology-agartala",
+    "name": "National Institute of Technology, Agartala",
+    "city": null,
+    "state": "tripura",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 5983,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "4a45020e-a8cc-44d5-8762-da410097d866",
+    "slug": "national-institute-of-technology-andhra-pradesh",
+    "name": "National Institute of Technology, Andhra Pradesh",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 4649,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c171a2e6-f011-4821-9578-1f00901ce77a",
+    "slug": "netaji-subhash-chandra-bose-medical-college-jabalpur",
+    "name": "Netaji Subhash Chandra Bose Medical College, Jabalpur",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0538614c-cb00-405f-9980-a16081376f8d",
+    "slug": "north-bengal-medical-college",
+    "name": "North Bengal Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6a93cd01-a3ef-438b-8a28-ac478ae31f59",
+    "slug": "north-eastern-hill-university-shillong",
+    "name": "North Eastern Hill University, Shillong",
+    "city": null,
+    "state": "meghalaya",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 580,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "3ee144ec-d74c-45eb-80fa-622ea827fa64",
+    "slug": "north-eastern-regional-institute-of-science-and-technology-papum-pare-itanagar",
+    "name": "North Eastern Regional Institute of Science & Technology, Papum Pare, Itanagar",
+    "city": null,
+    "state": "arunachal pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "arts_science"
+    ],
+    "cutoff_count": 353,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "457a0fb9-3a0d-425d-9e79-9b5132b3b525",
+    "slug": "pt-jnm-medical-college-raipur",
+    "name": "PT. J.N.M. MEDICAL COLLEGE, RAIPUR",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7695c14b-a0ae-4b3a-b21e-0ea386f49c60",
+    "slug": "pandhi-dwarka-prasad-mishra-indian-institute-of-information-technology-and-manufacturing-jabalpur",
+    "name": "Pandhi Dwarka Prasad Mishra Indian Institute of Information Technology & Manufacturing , Jabalpur",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1473,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "2fbf3ede-58ca-42b3-b83f-d12134837c76",
+    "slug": "puducherry-technological-university-puducherry",
+    "name": "Puducherry Technological University, Puducherry",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 1787,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "1fd2e974-6503-48cc-9463-ef660114cdf7",
+    "slug": "punjab-engineering-college-chandigarh",
+    "name": "Punjab Engineering College , Chandigarh",
+    "city": null,
+    "state": "chandigarh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 2565,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "72d9c83c-e1dc-4494-b6db-7d317adeb0c9",
+    "slug": "r-g-kar-medical-college",
+    "name": "R G Kar Medical College",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3c2491c3-2cf9-40ee-865e-12bd80936d09",
+    "slug": "raiganj-government-medical-college-and-hospital",
+    "name": "RAIGANJ GOVERNMENT MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7afba94b-f4a2-4ec3-8f69-ea967f53a7fa",
+    "slug": "rnt-medical-college-udaipur",
+    "name": "RNT MEDICAL COLLEGE, UDAIPUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "4468d0d3-488a-42f4-8546-79f91e6c89c8",
+    "slug": "ruhs-college-of-medical-sciences-jaipur",
+    "name": "RUHS College of Medical Sciences, Jaipur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "85320125-89a7-4538-a876-a9cbb8a654cd",
+    "slug": "raichur-institute-of-medical-sciences",
+    "name": "Raichur Institute of Medical Sciences",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "72f2ff84-4620-471a-b14d-6b922a9f35a6",
+    "slug": "raja-rajeswari-medical-college-and-hospital",
+    "name": "Raja Rajeswari Medical College & Hospital",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d48d4211-ccba-4bc8-a96f-570c9bab6daf",
+    "slug": "rajendra-institute-of-medical-sciences-rims",
+    "name": "Rajendra Institute of Medical Sciences (RIMS)",
+    "city": null,
+    "state": "jharkhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3cf7f916-b311-4c11-a9f0-24ac5d4fbfc3",
+    "slug": "rajiv-gandhi-national-aviation-university",
+    "name": "Rajiv Gandhi National Aviation University",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 173,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "cdb0be83-bf4e-4622-837e-83813e1ee731",
+    "slug": "rajiv-institute-of-medical-sciences",
+    "name": "Rajiv Institute of Medical Sciences,",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7c27d95e-7e61-4eaa-9f75-6d0c0f716c5e",
+    "slug": "s-m-s-medical-college-jaipur",
+    "name": "S M S MEDICAL COLLEGE, JAIPUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "f21ef94b-20b4-4547-8b75-ff84fdb34b01",
+    "slug": "scb-medical-college-cuttack",
+    "name": "S.C.B. Medical College, Cuttack",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8ce27fda-ac90-4fae-bcb6-5b088db8bdbc",
+    "slug": "shri-jagannath-medical-college-and-hospital",
+    "name": "SHRI JAGANNATH MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9a13b12f-b9c1-41e0-8a3f-92c14eeb5555",
+    "slug": "shri-kalyan-govt-medical-college-sikar",
+    "name": "SHRI KALYAN GOVT MEDICAL COLLEGE SIKAR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "cee289bc-ba3b-412d-a1dd-b06e9327c7e4",
+    "slug": "shri-sathya-sai-medical-college-and-research-institute",
+    "name": "SHRI SATHYA SAI MEDICAL COLLEGE AND RESEARCH INSTITUTE",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "eeb366ca-2486-4bfe-bde8-0c13d184c829",
+    "slug": "sivagangai-government-medical-college-inst-code-572-sivagangai",
+    "name": "SIVAGANGAI GOVERNMENT MEDICAL COLLEGE (Inst. Code - 572), SIVAGANGAI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "bc318279-c1d2-42bf-8ee1-a0cc9438630b",
+    "slug": "soban-singh-jeena-government-institute-of-medical-science-and-research",
+    "name": "SOBAN SINGH JEENA GOVERNMENT INSTITUTE OF MEDICAL SCIENCE AND RESEARCH",
+    "city": null,
+    "state": "uttarakhand",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "814cb87f-5b7a-4ac2-82c6-51127872736b",
+    "slug": "sree-balaji-medical-college-and-hospital",
+    "name": "SREE BALAJI MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9fb3cc62-f2af-422d-929c-096a984080b1",
+    "slug": "sri-lakshmi-narayana-institute-of-medical-sciences",
+    "name": "SRI LAKSHMI NARAYANA INSTITUTE OF MEDICAL SCIENCES",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6cdcaf58-efbf-4ac4-917a-4f0af77f0559",
+    "slug": "sri-siddhartha-institute-of-medical-sciences-and-research-centre",
+    "name": "SRI SIDDHARTHA INSTITUTE OF MEDICAL SCIENCES AND RESEARCH CENTRE",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ef3ef16f-c582-41ae-b452-be42c4e9b0d4",
+    "slug": "symbiosis-medical-college-for-women",
+    "name": "SYMBIOSIS MEDICAL COLLEGE FOR WOMEN",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c376d52e-3adb-4bf5-9e53-e9abf3f860b9",
+    "slug": "saheed-laxman-nayak-medical-college-and-hospital",
+    "name": "Saheed Laxman Nayak Medical College and Hospital",
+    "city": null,
+    "state": "odisha",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "bf47c5f0-dc91-489a-9427-868271eec99a",
+    "slug": "sant-longowal-institute-of-engg-and-tech-longowal",
+    "name": "Sant Longowal Institute of Engg. & Tech., Longowal",
+    "city": null,
+    "state": "punjab",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 1638,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "536f792a-eb97-4966-90e8-b0283a61e1eb",
+    "slug": "sri-devaraj-urs-medical-college",
+    "name": "Sri Devaraj Urs Medical College",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "89777b8f-460c-49ff-a0f1-81dcec4e31e3",
+    "slug": "vinayaka-missions-kirupananda-variyar-medical-college-and-hospital",
+    "name": "Vinayaka Mission's Kirupananda Variyar Medical College and Hospital",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6ef10a8e-5c01-449c-b7f8-2468cfbfc740",
+    "slug": "vinayaka-missions-medical-college-and-hospital",
+    "name": "Vinayaka Mission's Medical College and Hospital",
+    "city": null,
+    "state": "puducherry",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "5c28bf40-6380-4a33-8855-a34e8a8e6148",
+    "slug": "zoram-medical-college",
+    "name": "Zoram Medical College",
+    "city": null,
+    "state": "mizoram",
+    "data_completeness_score": 40,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ae191861-1a1a-481f-8f45-bfd380cec117",
+    "slug": "national-law-school-of-india-university-bangalore",
+    "name": "National Law School of India University, Bangalore",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 1,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "ce1df190-30b6-4ad8-bd23-cca7393416c2",
+    "slug": "national-law-university-delhi",
+    "name": "National Law University, Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 2,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "0fdae838-b387-4c80-97d4-2fd6efca376b",
+    "slug": "gujarat-national-law-university-gandhinagar",
+    "name": "Gujarat National Law University, Gandhinagar",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 3,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "629a50c6-ce57-4ac9-a7a9-746378d79148",
+    "slug": "university-of-delhi",
+    "name": "University of Delhi",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 5,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "74ae42d0-b14e-4d0a-b3be-ea6b524a61c5",
+    "slug": "chanakya-national-law-university-patna",
+    "name": "Chanakya National Law University, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 17,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "a43e9ced-cb48-4f80-af23-0ef86cf810a6",
+    "slug": "dr-ram-manohar-lohiya-national-law-university-lucknow",
+    "name": "Dr. Ram Manohar Lohiya National Law University, Lucknow",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": 21,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "c38e4f08-3635-4f9d-a352-f0c56aee0252",
+    "slug": "autonomous-state-medical-college-s-25642",
+    "name": "AUTONOMOUS STATE MEDICAL COLLEGE",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7df8cec0-105f-41fe-a91e-2493ea2051b6",
+    "slug": "all-india-institute-of-medical-science-gorakhpur",
+    "name": "All India Institute of Medical Science Gorakhpur",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "78c5416a-2a30-43b1-b84b-73885dccd36f",
+    "slug": "all-india-institute-of-medical-science-kalyani",
+    "name": "All India Institute of Medical Science Kalyani",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "6a054589-df9d-4bdf-a95b-3e98831d2945",
+    "slug": "all-india-institute-of-medical-science-jammu",
+    "name": "All India Institute of Medical Science, Jammu",
+    "city": null,
+    "state": "jammu and kashmir",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 10,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "8213b6e5-43f2-46dd-895d-ff06a0e87736",
+    "slug": "all-india-institute-of-medical-sciences-madurai",
+    "name": "All India Institute of Medical Sciences Madurai",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "34da5d13-3ef3-4c35-88a1-84abdefe2503",
+    "slug": "all-india-institute-of-medical-sciences-nagpur",
+    "name": "All India Institute of Medical Sciences Nagpur",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "95d515dd-be4c-41fc-a4c7-b408fd97acce",
+    "slug": "all-india-institute-of-medical-sciences-mangalagiri",
+    "name": "All India Institute of Medical Sciences, Mangalagiri",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "e9b27c92-92a3-44b7-90e9-400fddc750aa",
+    "slug": "amrita-school-of-medicine-kochi",
+    "name": "Amrita School of Medicine, Kochi",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1cdbefa4-3952-4cc6-8beb-8c983e1177a1",
+    "slug": "andhra-medical-college-visakhapatnam",
+    "name": "Andhra Medical College, Visakhapatnam",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0915d689-8295-4474-97e2-75c17df8bef1",
+    "slug": "barasat-government-medical-college-and-hospital-barasat",
+    "name": "BARASAT GOVERNMENT MEDICAL COLLEGE AND HOSPITAL, BARASAT",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "567ccde5-9a78-4c50-972b-851867bba032",
+    "slug": "bundelkhand-medical-college",
+    "name": "Bundelkhand Medical College",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0827efa0-83d2-4f4c-9ff5-d1f52c48d1fd",
+    "slug": "chikkamagaluru-institute-of-medical-sciences",
+    "name": "CHIKKAMAGALURU INSTITUTE OF MEDICAL SCIENCES",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b71495c6-1956-466d-b6a3-07892e83f48b",
+    "slug": "college-of-nursing-c-60639",
+    "name": "COLLEGE OF NURSING",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "710be1a5-2d53-497d-ad47-8f2adb3d2cae",
+    "slug": "dhubri-medical-college-dhubri",
+    "name": "DHUBRI MEDICAL COLLEGE, DHUBRI",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "022ad9fa-d8f0-4a07-8cb7-4ef26df4b3f2",
+    "slug": "diphu-medical-college-and-hospital",
+    "name": "DIPHU MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d7567dfb-98bd-4d71-a924-4d1f92b73289",
+    "slug": "employees-state-insurance-medical-college",
+    "name": "EMPLOYEES STATE INSURANCE MEDICAL COLLEGE",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 12,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "da0baeee-9cb3-41c6-8519-1ea6ea11b8b7",
+    "slug": "esic-medical-college-and-hospital-alwar",
+    "name": "ESIC MEDICAL COLLEGE AND HOSPITAL ALWAR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "ec97326f-192d-4c99-a28d-c5630cef2841",
+    "slug": "gsvm-medical-college",
+    "name": "G.S.V.M. MEDICAL COLLEGE,",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "de9004cb-392a-42d7-a008-3042c118b622",
+    "slug": "gandhi-medical-college-bhopal",
+    "name": "GANDHI MEDICAL COLLEGE BHOPAL",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b88e83c0-2e2d-413b-979a-4a6c3d606bf4",
+    "slug": "gitam-institute-of-medical-sciences-and-research",
+    "name": "GITAM INSTITUTE OF MEDICAL SCIENCES AND RESEARCH",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b8ee2236-8643-4d5a-9edf-7c806967a670",
+    "slug": "gmers-medical-college-navsari",
+    "name": "GMERS MEDICAL COLLEGE, NAVSARI",
+    "city": null,
+    "state": "gujarat",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "665238cd-bd95-463b-867b-4008c7939d67",
+    "slug": "government-medical-college-c-70934",
+    "name": "GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "019ff8e8-8436-47e0-96e9-5d17be047222",
+    "slug": "government-medical-college-alwar",
+    "name": "GOVERNMENT MEDICAL COLLEGE ALWAR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7ce69641-ed1f-4f62-b9f6-dbd820d4f056",
+    "slug": "government-medical-college-chittorgarh",
+    "name": "GOVERNMENT MEDICAL COLLEGE CHITTORGARH",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8b0b7cf4-b0e1-41a6-9f00-837cc405d4c4",
+    "slug": "government-medical-college-dausa",
+    "name": "GOVERNMENT MEDICAL COLLEGE DAUSA",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7466d5e3-98ff-416f-905e-b6aa8ea90d5e",
+    "slug": "government-medical-college-hanumangarh",
+    "name": "GOVERNMENT MEDICAL COLLEGE HANUMANGARH",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "dfedf6fe-70d6-4b73-be4f-3cd6e64c8236",
+    "slug": "government-medical-college-mahasamund",
+    "name": "GOVERNMENT MEDICAL COLLEGE MAHASAMUND",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3b3cf8e9-b70a-487e-b0d9-1fb4ed3becb4",
+    "slug": "government-medical-college-rajanna-sircilla",
+    "name": "GOVERNMENT MEDICAL COLLEGE RAJANNA SIRCILLA",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b4690549-1a93-4284-ab3b-4c8f01f63488",
+    "slug": "government-medical-college-sangareddy",
+    "name": "GOVERNMENT MEDICAL COLLEGE SANGAREDDY",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1c8f01bb-a911-46a4-afd4-ae77903a1b64",
+    "slug": "government-medical-college-satna",
+    "name": "GOVERNMENT MEDICAL COLLEGE SATNA",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "febba083-9d78-493a-97e7-85d91b71caf0",
+    "slug": "government-medical-college-wanaparthy",
+    "name": "GOVERNMENT MEDICAL COLLEGE WANAPARTHY",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7d8a5917-3d20-44bc-bf58-133d4898f4d9",
+    "slug": "government-medical-college-dungarpur",
+    "name": "GOVERNMENT MEDICAL COLLEGE, DUNGARPUR",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "7950e18b-e41d-4284-a2e3-2a124d6e6a6a",
+    "slug": "government-medical-college-kamareddy",
+    "name": "GOVERNMENT MEDICAL COLLEGE, KAMAREDDY",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a8e08b66-6c93-4e08-9348-c1f9ced846d2",
+    "slug": "government-medical-college-karauli",
+    "name": "GOVERNMENT MEDICAL COLLEGE, KARAULI",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d9dd44b4-8a65-4e0b-9fe2-fa60c7dd269f",
+    "slug": "government-medical-college-konni",
+    "name": "GOVERNMENT MEDICAL COLLEGE, KONNI",
+    "city": null,
+    "state": "kerala",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3490cfad-ee64-4b66-b420-d2593ab62de9",
+    "slug": "government-medical-college-korba",
+    "name": "GOVERNMENT MEDICAL COLLEGE, KORBA",
+    "city": null,
+    "state": "chhattisgarh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "4409b660-2483-4192-b15c-4cc0b19bf6b4",
+    "slug": "government-medical-college-mancherial",
+    "name": "GOVERNMENT MEDICAL COLLEGE, MANCHERIAL",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6b079744-cd17-4ca1-8780-0c1697881367",
+    "slug": "govt-college-of-dentistry",
+    "name": "GOVT. COLLEGE OF DENTISTRY",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "other"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c064accc-6326-4ce2-aa90-363af49e878b",
+    "slug": "gondia-government-medical-college-gondia",
+    "name": "Gondia Government Medical College Gondia",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "be407699-5634-417c-96da-951d2ec5849b",
+    "slug": "government-dental-college-dibrugarh",
+    "name": "Government Dental College Dibrugarh",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "fd5983d9-49ae-42ce-956b-47cf265b9139",
+    "slug": "government-medical-college-nagpur",
+    "name": "Government Medical College, Nagpur",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 12,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "2cd274e3-4bfe-4e2d-bd2d-d401d001b43e",
+    "slug": "haveri-institute-of-medical-sciences-haveri",
+    "name": "HAVERI INSTITUTE OF MEDICAL SCIENCES HAVERI",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "61951716-4ace-4be7-a1e6-5262557fa507",
+    "slug": "indira-gandhi-institute-of-medical-sciences-patna",
+    "name": "Indira Gandhi Institute of Medical Sciences, Patna",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "9c303c0b-792f-425a-94a9-f3dc003b4244",
+    "slug": "jhargram-government-medical-college-and-hospital",
+    "name": "JHARGRAM GOVERNMENT MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "8c2af89c-f67f-4538-b22e-020835272537",
+    "slug": "maharshi-devraha-baba-autonomous-state-medical-college-deoria",
+    "name": "MAHARSHI DEVRAHA BABA AUTONOMOUS STATE MEDICAL COLLEGE DEORIA",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "a461e613-1b91-417d-bcde-7780192d50f1",
+    "slug": "malla-reddy-dental-college-for-women",
+    "name": "Malla Reddy Dental College for Women",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "44df7572-5e76-4cf0-bed2-f7174f33eb13",
+    "slug": "malla-reddy-institute-of-dental-sciences",
+    "name": "Malla Reddy Institute of Dental Sciences",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "d5a80bd7-e3a0-4fa5-ab72-e4ef51f6cfbd",
+    "slug": "malla-reddy-institute-of-medical-sciences",
+    "name": "Malla Reddy Institute of Medical Sciences",
+    "city": null,
+    "state": "telangana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 1,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "6b0ea157-2f80-49d4-a0d5-d3f46ff2b286",
+    "slug": "nalbari-medical-college-nalbari",
+    "name": "NALBARI MEDICAL COLLEGE, NALBARI",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b82a8c44-7817-4313-862e-34e21c0ed605",
+    "slug": "national-institute-of-technical-teachers-training-and-research-bhopal",
+    "name": "NATIONAL INSTITUTE OF TECHNICAL TEACHERS' TRAINING & RESEARCH, BHOPAL",
+    "city": null,
+    "state": "madhya pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 343,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "f8bc41df-39be-40df-b23e-9bed7e5b5974",
+    "slug": "north-delhi-municipal-corporation-medical-college",
+    "name": "North Delhi Municipal Corporation Medical College",
+    "city": null,
+    "state": "delhi",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c45d22c0-8708-47f6-bdd4-307d1d426d9a",
+    "slug": "patna-medical-college",
+    "name": "Patna Medical College",
+    "city": null,
+    "state": "bihar",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "b7572e12-fab4-4a90-ac13-9f69540c2708",
+    "slug": "rajiv-gandhi-institute-of-medical-sciences-kadapa",
+    "name": "Rajiv Gandhi Institute of Medical Sciences, Kadapa",
+    "city": null,
+    "state": "andhra pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "5f899007-c68f-4fe4-b331-93a5af3818f1",
+    "slug": "snmedical-college-agra",
+    "name": "S.N.MEDICAL COLLEGE, AGRA",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "e008d970-96fa-4677-829d-42d55dce65bc",
+    "slug": "sarat-chandra-chattopadhyay-government-medical-college-and-hospitaluluberiahowrah",
+    "name": "SARAT CHANDRA CHATTOPADHYAY GOVERNMENT MEDICAL COLLEGE AND HOSPITAL,ULUBERIA,HOWRAH",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "1297ad4e-24cf-4572-942b-47fcd3036525",
+    "slug": "shaheed-hasan-khan-mewati-govt-medical-college-nalhar",
+    "name": "SHAHEED HASAN KHAN MEWATI GOVT. MEDICAL COLLEGE, NALHAR",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3f02e69f-6f9b-4ca9-b5a4-620b0f5eade2",
+    "slug": "shri-atal-bihari-vajpayee-government-medical-college",
+    "name": "SHRI ATAL BIHARI VAJPAYEE GOVERNMENT MEDICAL COLLEGE",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 7,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "79dac278-62d2-4dc8-b59c-73ecb8bf133b",
+    "slug": "sri-ramachandra-medical-college-and-research-institute",
+    "name": "Sri Ramachandra Medical College and Research Institute",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 2,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "5e770bea-f8b1-4ada-b3cf-b39f0b9301a7",
+    "slug": "tezpur-medical-college-and-hospital",
+    "name": "TEZPUR MEDICAL COLLEGE AND HOSPITAL",
+    "city": null,
+    "state": "assam",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 5,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "da5e1be0-a7d3-4dd5-884f-92b1e2cf79eb",
+    "slug": "uttar-pradesh-university-of-medical-sciences",
+    "name": "UTTAR PRADESH UNIVERSITY OF MEDICAL SCIENCES,",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 35,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "f7aae8e8-972f-4eb3-876d-14f128312a7a",
+    "slug": "all-india-institute-of-medical-sciences-rewari",
+    "name": "All India Institute of Medical Sciences, Rewari",
+    "city": null,
+    "state": "haryana",
+    "data_completeness_score": 30,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical",
+      "arts_science"
+    ],
+    "cutoff_count": 9,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "d744697e-35cb-41a5-853a-c38616e8fd81",
+    "slug": "adrs-institute-of-technology-and-management",
+    "name": "A.D.R.S. INSTITUTE OF TECHNOLOGY & MANAGEMENT",
+    "city": null,
+    "state": "uttar pradesh",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering",
+      "management"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "775bbc1e-ce8f-4bcf-9d12-e0d4d807430f",
+    "slug": "abhaya-institute-of-allied-health-sciences",
+    "name": "ABHAYA INSTITUTE OF ALLIED HEALTH SCIENCES",
+    "city": null,
+    "state": "karnataka",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "3e98b3d8-0e36-472e-9dda-430570a12749",
+    "slug": "aircraft-maintenance-and-engineering-institute-kolkata",
+    "name": "AIRCRAFT MAINTENANCE & ENGINEERING INSTITUTE KOLKATA",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "9cfcb332-efe4-4a3b-abbe-01fbc3371837",
+    "slug": "anbarasu-inst-of-medical-and-research-chennai",
+    "name": "ANBARASU INST OF MEDICAL AND RESEARCH, CHENNAI",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "medical"
+    ],
+    "cutoff_count": 6,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "37a40158-2fa1-4120-af35-02337debf8d7",
+    "slug": "sri-krishna-institute-of-technology",
+    "name": "Sri Krishna Institute of Technology",
+    "city": null,
+    "state": "tamil nadu",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 8,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "c6706c6e-b312-4834-b4fc-932789112d64",
+    "slug": "suryodaya-college-of-engineering-and-technology-nagpur",
+    "name": "Suryodaya College of Engineering and Technology, Nagpur.",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 25,
+    "latest_nirf_rank": null,
+    "streams": [
+      "engineering"
+    ],
+    "cutoff_count": 10,
+    "updated_at": "2026-11-07"
+  },
+  {
+    "id": "0bb7587a-8f32-45db-b432-e3664a6f464e",
+    "slug": "maharashtra-national-law-university-mumbai",
+    "name": "Maharashtra National Law University Mumbai",
+    "city": null,
+    "state": "maharashtra",
+    "data_completeness_score": 20,
+    "latest_nirf_rank": null,
+    "streams": [
+      "management",
+      "law"
+    ],
+    "cutoff_count": 3,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "67e4d924-142f-4bbf-93a9-68760c02c714",
+    "slug": "national-law-university-jodhpur",
+    "name": "National Law University, Jodhpur",
+    "city": null,
+    "state": "rajasthan",
+    "data_completeness_score": 20,
+    "latest_nirf_rank": null,
+    "streams": [
+      "law"
+    ],
+    "cutoff_count": 3,
+    "updated_at": "2026-11-06"
+  },
+  {
+    "id": "1161534e-ec7a-4667-a75f-41c51afd466b",
+    "slug": "the-west-bengal-national-university-of-juridicial-sciences-kolkata",
+    "name": "The West Bengal National University of Juridicial Sciences, Kolkata",
+    "city": null,
+    "state": "west bengal",
+    "data_completeness_score": 20,
+    "latest_nirf_rank": null,
+    "streams": [
+      "arts_science"
+    ],
+    "cutoff_count": 4,
+    "updated_at": "2026-11-06"
+  }
+]

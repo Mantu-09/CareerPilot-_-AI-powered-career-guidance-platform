@@ -64,6 +64,16 @@
       "source": "/privacy",
       "destination": "/privacy-policy",
       "statusCode": 301
+    },
+    {
+      "source": "/verify",
+      "destination": "/colleges/verify",
+      "statusCode": 301
+    },
+    {
+      "source": "/colleges/transparency",
+      "destination": "/colleges/data-and-methods",
+      "statusCode": 301
     }
   ],
   "rewrites": [
@@ -116,8 +126,8 @@
       "destination": "/colleges/index.html"
     },
     {
-      "source": "/colleges/:id",
-      "destination": "/index.html"
+      "source": "/colleges/:slug",
+      "destination": "/spa-noindex.html"
     },
     {
       "source": "/teachers",

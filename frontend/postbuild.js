@@ -107,9 +107,8 @@ console.log('? Post-build optimization complete!');
 console.log('\n?? Post-build: Generating static SEO files for each public route...');
 
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-default.png`;
-const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES !== undefined
-  ? process.env.CF_INDEX_COLLEGES === 'true'
-  : (process.env.NODE_ENV === 'production' || true); // Launch default: true (switchable by CF_INDEX_COLLEGES=false)
+// Pre-launch default is FALSE. Set to 'true' in Vercel production environment only at Phase 14B Stage 5.
+const CF_INDEX_COLLEGES = process.env.CF_INDEX_COLLEGES === 'true';
 
 /**
  * All public indexable routes with their SEO metadata.
@@ -263,6 +262,8 @@ bodyContent: `
   },
   {
     path: '/colleges/transparency',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'Data Transparency & Neutrality Statement | CareerPilot',
     description: 'CareerPilot Neutrality Charter: Unbiased college rankings, objective cutoff tracking, and independent admission guidance without commercial distortion.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -273,7 +274,7 @@ bodyContent: `
       "@context": "https://schema.org",
       "@type": "Article",
       "headline": "Data Transparency & Neutrality Statement",
-      "url": `${BASE_URL}/colleges/transparency`
+      "url": `${BASE_URL}/colleges/data-and-methods`
     }
   },
   {
@@ -308,6 +309,8 @@ bodyContent: `
   },
   {
     path: '/colleges/advisor',
+    noindex: true,
+    robots: 'noindex, follow',
     title: 'AI College Fit Advisor | Personalized College Recommendations',
     description: 'Find colleges matching your rank, budget, preferred state, and branch goals. Objective algorithmic shortlisting.',
     ogImage: `${BASE_URL}/og-image-colleges.png`,
@@ -1544,6 +1547,78 @@ async function prerenderAll() {
   fs.writeFileSync(indexPath, rootHtml);
   const rootWords = (rootSsrBody || rootRoute.bodyContent || '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   console.log(`  ✅ Updated root: build/index.html (${rootWords} words)   "${rootRoute.title}"`);
+
+  // Condition 1: Generate build/spa-noindex.html for non-prerendered /colleges/:slug rewrites
+  const spaNoindexPath = path.join(buildDir, 'spa-noindex.html');
+  let spaNoindexHtml = baseHtml;
+  spaNoindexHtml = spaNoindexHtml.replace(/<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/g, '');
+  spaNoindexHtml = spaNoindexHtml.replace('</head>', '  <meta name="robots" content="noindex, follow" />\n</head>');
+  fs.writeFileSync(spaNoindexPath, spaNoindexHtml, 'utf8');
+  console.log('  🔒 Generated fallback: build/spa-noindex.html (noindex,follow in raw HTML for non-prerendered rewrites)');
+
+  // Condition 3 & 6: Prerender 357 indexable college detail pages from committed JSON (no DB query at build time)
+  const indexableCollegesPath = path.join(__dirname, 'src', 'data', 'indexable-colleges.json');
+  if (fs.existsSync(indexableCollegesPath)) {
+    try {
+      const rawData = fs.readFileSync(indexableCollegesPath, 'utf8');
+      const indexableColleges = JSON.parse(rawData);
+      console.log(`\n🏛️  Prerendering ${indexableColleges.length} indexable college pages from indexable-colleges.json...`);
+
+      let collegePrerenderCount = 0;
+      for (const c of indexableColleges) {
+        if (!c.slug) continue;
+        const cPath = `/colleges/${c.slug}`;
+        const cDir = path.join(buildDir, 'colleges', c.slug);
+        fs.mkdirSync(cDir, { recursive: true });
+
+        const locationStr = c.city ? `${c.city}, ${c.state}` : c.state;
+        const cTitle = `${c.name} - Cutoffs, Fees, Admissions & Ranking | CareerPilot`;
+        const cDesc = `Explore ${c.name} in ${locationStr}. Check verified cutoff closing ranks, NIRF rank, fee structure, and placement statistics.`;
+
+        // Condition 6: College detail pages use CollegeOrUniversity JSON-LD schema (NOT Dataset)
+        const cSchema = {
+          "@context": "https://schema.org",
+          "@type": "CollegeOrUniversity",
+          "name": c.name,
+          "url": `${BASE_URL}${cPath}`,
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": c.city || undefined,
+            "addressRegion": c.state,
+            "addressCountry": "IN"
+          },
+          ...(c.latest_nirf_rank ? { "award": `NIRF Rank #${c.latest_nirf_rank}` } : {})
+        };
+
+        const rankText = c.latest_nirf_rank ? `NIRF Rank #${c.latest_nirf_rank}` : 'Statutory higher education institution';
+        const cutoffsText = c.cutoff_count > 0 ? `Includes ${c.cutoff_count} verified historical cutoff closing ranks.` : 'Admission criteria and seat matrix details.';
+        const cBody = `
+          <h1 style="font-size:32px;font-weight:700;color:#0f172a;margin-bottom:20px;line-height:1.25">${c.name}</h1>
+          <p><strong>${c.name}</strong> is a recognized higher educational institution located in ${locationStr}. ${rankText}. ${cutoffsText}</p>
+          <h2>Admissions & Cutoffs Overview</h2>
+          <p>Explore official closing ranks across rounds, category reservations (General, OBC-NCL, SC, ST, EWS), and domicile seat quotas. Verified against statutory gazette archives.</p>`;
+
+        const cRoute = {
+          path: cPath,
+          title: cTitle,
+          description: cDesc,
+          robots: 'index, follow',
+          schema: cSchema,
+          h1: c.name,
+          bodyContent: cBody
+        };
+
+        const cHtml = buildRouteHtml(baseHtml, cRoute, false);
+        fs.writeFileSync(path.join(cDir, 'index.html'), cHtml, 'utf8');
+        collegePrerenderCount++;
+      }
+      console.log(`  ✅ Prerendered ${collegePrerenderCount} college detail pages with CollegeOrUniversity JSON-LD & index,follow.`);
+    } catch (err) {
+      console.error('  ⚠️  Error prerendering indexable colleges:', err.message);
+    }
+  } else {
+    console.warn(`  ⚠️  indexable-colleges.json not found at ${indexableCollegesPath}`);
+  }
 
   console.log('\n✅ SEO prerendering complete! Static HTML generated for all public routes.\n');
 
