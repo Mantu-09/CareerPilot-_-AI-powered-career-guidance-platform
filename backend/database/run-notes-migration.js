@@ -30,11 +30,11 @@ const pool = new Pool(
         query_timeout: 60_000,
       }
     : {
-        host:     'REDACTED.pooler.supabase.com',
-        port:     6543,
-        database: 'postgres',
-        user:     'postgres.REDACTED_PROJECT_REF',
-        password: process.env.DB_PASSWORD || 'CHANGE_THIS_DB_PASSWORD',
+        host:     process.env.DB_HOST     || 'localhost',
+        port:     parseInt(process.env.DB_PORT || '6543', 10),
+        database: process.env.DB_NAME     || 'postgres',
+        user:     process.env.DB_USER     || 'postgres',
+        password: process.env.DB_PASSWORD || '',
         ssl: { rejectUnauthorized: false },
         connectionTimeoutMillis: 30_000,
         query_timeout: 60_000,
